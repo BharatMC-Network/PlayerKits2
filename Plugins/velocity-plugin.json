@@ -1,0 +1,1 @@
+{"id":"bharatmc-login","name":"BharatMC-Login","version":"5.0.0","description":"Custom High-Performance Auth system for BharatMC","authors":["BharatMC"],"dependencies":[{"id":"nanolimbovelocity","optional":false},{"id":"floodgate","optional":true}],"main":"com.bharatmc.login.BharatLogin"}

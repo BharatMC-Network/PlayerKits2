@@ -1,0 +1,23 @@
+# Gradle files
+.gradle/
+build/
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
+swear-logs.txt
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Ignore the build result JARs but keep the one you use if needed
+# Actually usually better to build them on demand
+build/libs/

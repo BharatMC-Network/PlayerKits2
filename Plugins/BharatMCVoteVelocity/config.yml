@@ -1,0 +1,26 @@
+# BharatMC Vote Velocity Plugin Configuration
+# This plugin forwards NuVotifier votes to the BharatMC backend
+
+# Enable vote forwarding to backend
+enabled: true
+
+# Backend API URL (your production backend)
+backend-url: https://api.bharatmc.net
+
+# Plugin API key (must match PLUGIN_API_KEY env var on backend)
+plugin-api-key: jd5ghyhshj6t56yh5rqkctgat3vi5l
+
+# Include voter IP address in payload (optional, for fraud detection)
+include-address: false
+
+# Debug mode (logs vote details + payload + backend response)
+debug: false
+
+# Retry settings for forwarding votes to backend (network hiccups)
+# Total attempts = 1 + retry-attempts
+retry-attempts: 0
+retry-delay-ms: 1000
+
+# Auto-tracked voting service names (auto-populated by plugin)
+# This helps you see which voting sites are sending votes
+seen-services: ""

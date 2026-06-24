@@ -1,0 +1,105 @@
+menu-title: "&8Playtime Rewards"
+menu-size: 54
+
+rewards:
+  # Example of how to add custom console commands and lore to a reward:
+  # 1:
+  #   hours: 1
+  #   shards: 10
+  #   money: 1000
+  #   exp: 0
+  #   commands:
+  #     - "eco give %player% 300"
+  #     - "lsc giveitem %player% heart_tier1 1"
+  #   custom-lore:
+  #     - "&8- &c1x Tier 1 Heart"
+  #     - "&8- &e$300 Bonus Cash"
+  1:  {hours: 1, shards: 10, money: 1000, exp: 0}
+  2:  {hours: 2, shards: 15, money: 2000, exp: 0}
+  3:  {hours: 4, shards: 20, money: 3000, exp: 0}
+  4:  {hours: 6, shards: 25, money: 5000, exp: 0}
+  5:  {hours: 8, shards: 50, money: 10000, exp: 5}
+
+  6:  {hours: 10, shards: 35, money: 15000, exp: 5}
+  7:  {hours: 12, shards: 40, money: 20000, exp: 5}
+  8:  {hours: 15, shards: 50, money: 25000, exp: 10}
+  9:  {hours: 18, shards: 60, money: 30000, exp: 10}
+  10: {hours: 20, shards: 100, money: 50000, exp: 20}
+
+  11: {hours: 25, shards: 75, money: 60000, exp: 25}
+  12: {hours: 30, shards: 80, money: 70000, exp: 30}
+  13: {hours: 35, shards: 90, money: 80000, exp: 35}
+  14: {hours: 40, shards: 100, money: 90000, exp: 40}
+  15: {hours: 45, shards: 200, money: 150000, exp: 50}
+
+  16: {hours: 50, shards: 120, money: 175000, exp: 60}
+  17: {hours: 55, shards: 130, money: 200000, exp: 70}
+  18: {hours: 60, shards: 140, money: 225000, exp: 80}
+  19: {hours: 65, shards: 150, money: 250000, exp: 90}
+  20: {hours: 70, shards: 350, money: 500000, exp: 100}
+
+  21: {hours: 75, shards: 170, money: 550000, exp: 110}
+  22: {hours: 80, shards: 180, money: 600000, exp: 120}
+  23: {hours: 85, shards: 190, money: 650000, exp: 130}
+  24: {hours: 90, shards: 200, money: 700000, exp: 140}
+  25: {hours: 100, shards: 500, money: 1000000, exp: 200}
+
+  26: {hours: 110, shards: 225, money: 1100000, exp: 220}
+  27: {hours: 120, shards: 250, money: 1200000, exp: 240}
+  28: {hours: 130, shards: 275, money: 1300000, exp: 260}
+  29: {hours: 140, shards: 300, money: 1400000, exp: 280}
+  30: {hours: 150, shards: 1000, money: 2000000, exp: 350}
+
+  31: {hours: 160, shards: 325, money: 2200000, exp: 380}
+  32: {hours: 170, shards: 350, money: 2400000, exp: 410}
+  33: {hours: 180, shards: 375, money: 2600000, exp: 440}
+  34: {hours: 190, shards: 400, money: 2800000, exp: 470}
+  35: {hours: 200, shards: 1500, money: 4000000, exp: 600}
+
+  36: {hours: 210, shards: 450, money: 4200000, exp: 650}
+  37: {hours: 220, shards: 500, money: 4400000, exp: 700}
+  38: {hours: 230, shards: 550, money: 4600000, exp: 750}
+  39: {hours: 240, shards: 600, money: 4800000, exp: 800}
+  40: {hours: 250, shards: 2500, money: 7000000, exp: 1000}
+
+  41: {hours: 260, shards: 650, money: 7500000, exp: 1100}
+  42: {hours: 270, shards: 700, money: 8000000, exp: 1200}
+  43: {hours: 280, shards: 750, money: 8500000, exp: 1300}
+  44: {hours: 290, shards: 800, money: 9000000, exp: 1400}
+  45: {hours: 300, shards: 5000, money: 12000000, exp: 2000}
+
+  46: {hours: 310, shards: 900, money: 13000000, exp: 2200}
+  47: {hours: 320, shards: 1000, money: 14000000, exp: 2400}
+  48: {hours: 330, shards: 1100, money: 15000000, exp: 2600}
+  49: {hours: 340, shards: 1200, money: 16000000, exp: 2800}
+  50: {hours: 350, shards: 7500, money: 20000000, exp: 3500}
+
+  51: {hours: 360, shards: 1300, money: 21000000, exp: 3800}
+  52: {hours: 370, shards: 1400, money: 22000000, exp: 4100}
+  53: {hours: 380, shards: 1500, money: 23000000, exp: 4400}
+  54: {hours: 390, shards: 1600, money: 24000000, exp: 4700}
+  55: {hours: 400, shards: 10000, money: 30000000, exp: 5000}
+
+  56: {hours: 420, shards: 1750, money: 32000000, exp: 5500}
+  57: {hours: 440, shards: 1900, money: 34000000, exp: 6000}
+  58: {hours: 460, shards: 2050, money: 36000000, exp: 6500}
+  59: {hours: 480, shards: 2200, money: 38000000, exp: 7000}
+  60: {hours: 500, shards: 12500, money: 50000000, exp: 8000}
+
+  61: {hours: 550, shards: 2500, money: 55000000, exp: 9000}
+  62: {hours: 600, shards: 3000, money: 60000000, exp: 10000}
+  63: {hours: 650, shards: 3500, money: 65000000, exp: 11000}
+  64: {hours: 700, shards: 4000, money: 70000000, exp: 12000}
+  65: {hours: 750, shards: 15000, money: 80000000, exp: 14000}
+
+  66: {hours: 800, shards: 5000, money: 85000000, exp: 15000}
+  67: {hours: 850, shards: 6000, money: 90000000, exp: 16000}
+  68: {hours: 900, shards: 7000, money: 95000000, exp: 17000}
+  69: {hours: 950, shards: 8000, money: 100000000, exp: 18000}
+  70: {hours: 1000, shards: 25000, money: 120000000, exp: 22000}
+
+  71: {hours: 1050, shards: 10000, money: 125000000, exp: 24000}
+  72: {hours: 1100, shards: 12500, money: 130000000, exp: 26000}
+  73: {hours: 1150, shards: 15000, money: 140000000, exp: 28000}
+  74: {hours: 1175, shards: 20000, money: 150000000, exp: 30000}
+  75: {hours: 1200, shards: 50000, money: 200000000, exp: 50000}

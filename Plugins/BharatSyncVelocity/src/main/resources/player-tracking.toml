@@ -1,0 +1,35 @@
+# Player Tracking Configuration for BharatMC Store Velocity Plugin
+
+[player-tracking]
+# Enable/disable player tracking
+enabled = true
+
+# How often to send player data (in seconds)
+tracking-interval = 60
+
+# Webstore backend URL
+webstore-url = "https://bharatmc.net"
+
+# API key for authentication (set via system property: -Dbharatmc.api.key=your_key)
+# api-key = ""
+
+# Debug settings
+debug = false
+log-level = "INFO"
+
+# Performance settings
+enable-caching = true
+cache-duration = 30
+
+# Data retention
+max-history-days = 30
+cleanup-interval = 3600
+
+# Server filtering (optional)
+# servers = ["lobby", "survival", "creative", "skyblock"]
+# exclude-servers = ["test", "dev"]
+
+# Advanced settings
+thread-pool-size = 2
+http-pool-size = 5
+enable-metrics = true

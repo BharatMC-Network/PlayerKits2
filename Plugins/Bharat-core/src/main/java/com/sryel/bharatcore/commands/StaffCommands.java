@@ -1,0 +1,681 @@
+package com.sryel.bharatcore.commands;
+
+import com.sryel.bharatcore.BharatCore;
+import com.sryel.bharatcore.utils.CC;
+import net.kyori.adventure.title.Title;
+import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
+import org.bukkit.Sound;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import revxrsal.commands.annotation.*;
+import revxrsal.commands.annotation.Suggest;
+import revxrsal.commands.bukkit.annotation.CommandPermission;
+
+import java.time.Duration;
+
+public class StaffCommands {
+
+    private final BharatCore plugin;
+
+    public StaffCommands(BharatCore plugin) {
+        this.plugin = plugin;
+    }
+
+    @Command("announce")
+    @CommandPermission("bharatcore.broadcast")
+    @Description("Broadcast an announcement title to everyone in red")
+    public void announce(CommandSender sender, String message) {
+        String title = "<red>Announcement";
+        String subtitle = "<white>" + message;
+
+        int time = plugin.getConfig().getInt("chat-settings.broadcast-settings.title-timespan", 4);
+        Title titleComp = Title.title(CC.parseMixed(title), CC.parseMixed(subtitle), 
+                Title.Times.times(Duration.ofMillis(500), Duration.ofSeconds(time), Duration.ofMillis(500)));
+        
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            p.showTitle(titleComp);
+            if (plugin.getConfig().getBoolean("chat-settings.broadcast-settings.enable-sounds", true)) {
+                p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 2f);
+                p.playSound(p.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 1f, 1f);
+            }
+        }
+        CC.send(sender, "<green>Sent announcement!");
+    }
+
+    @Command("vanish")
+    @CommandPermission("bharatcore.staff.vanish")
+    @Description("Toggle vanish status for yourself or others")
+    public void vanish(Player sender, @Optional @Suggest("@players") Player target) {
+        Player p = (target == null) ? sender : target;
+        if (target != null && !sender.hasPermission("bharatcore.vanish.others")) {
+            CC.send(sender, "<red>No permission to toggle vanish for others.");
+            return;
+        }
+
+        plugin.getStaffManager().toggleVanish(p);
+        boolean vanished = plugin.getStaffManager().isVanished(p.getUniqueId());
+        plugin.getAuditManager().log(sender, "VANISH", (vanished ? "Enabled" : "Disabled") + " for " + p.getName());
+        
+        if (p != sender) {
+            String status = vanished ? "<green>Enabled" : "<red>Disabled";
+            CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Vanish " + status + " <gray>for <#22deff>" + p.getName());
+        }
+    }
+
+    @Command("fly")
+    @Description("Toggle flight for yourself or others")
+    public void fly(Player sender, @Optional @Suggest("@players") Player target) {
+        if (target == null && !sender.hasPermission("bharatcore.fly") && !sender.hasPermission("bharatcore.perks.fly")) {
+            CC.send(sender, "<red>You don't have permission for flight!");
+            return;
+        }
+        if (target != null && !sender.hasPermission("bharatcore.fly.others") && !sender.hasPermission("bharatcore.fly") && !sender.hasPermission("bharatcore.perks.fly")) {
+            CC.send(sender, "<red>You don't have permission to toggle flight for others!");
+            return;
+        }
+        Player p = (target == null) ? sender : target;
+        if (target != null && !sender.hasPermission("bharatcore.fly.others")) {
+            CC.send(sender, "<red>No permission to toggle fly for others.");
+            return;
+        }
+
+        boolean fly = !p.getAllowFlight();
+        if (fly) {
+            // Enable flight: set allowFlight first, THEN setFlying
+            p.setAllowFlight(true);
+            p.setFlying(true);
+        } else {
+            // Disable flight: stop flying first, THEN remove the allowFlight flag
+            // This prevents the client desync / float glitch
+            p.setFlying(false);
+            p.setAllowFlight(false);
+        }
+        plugin.getAuditManager().log(sender, "FLY", (fly ? "Enabled" : "Disabled") + " for " + p.getName());
+
+        String status = fly ? "<green>Enabled" : "<red>Disabled";
+        if (p == sender) {
+            CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Flight " + status);
+        } else {
+            CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Flight " + status + " <gray>for <#22deff>" + p.getName());
+            CC.send(p, "<#22deff>STAFF <color:#666666>• <gray>Your flight was " + status + " <gray>by <#22deff>" + sender.getName());
+        }
+    }
+
+    @Command("flyspeed")
+    @CommandPermission("bharatcore.speed")
+    @Description("Set your fly speed")
+    public void flySpeed(Player sender, @Range(min = 0, max = 10) float speed, @Optional @Suggest("@players") Player target) {
+        Player p = (target == null) ? sender : target;
+        if (target != null && !sender.hasPermission("bharatcore.speed.others")) {
+            CC.send(sender, "<red>No permission to set fly speed for others.");
+            return;
+        }
+
+        p.setFlySpeed(speed / 10f);
+        String msg = "<#22deff>STAFF <color:#666666>• <gray>Fly speed set to <#22deff>" + speed;
+        if (p != sender) {
+            CC.send(sender, msg + " <gray>for <#22deff>" + p.getName());
+            CC.send(p, msg + " <gray>by <#22deff>" + sender.getName());
+        } else {
+            CC.send(sender, msg);
+        }
+    }
+
+    @Command("walkspeed")
+    @CommandPermission("bharatcore.speed")
+    @Description("Set your walk speed")
+    public void walkSpeed(Player sender, @Range(min = -10, max = 10) float speed, @Optional @Suggest("@players") Player target) {
+        Player p = (target == null) ? sender : target;
+        if (target != null && !sender.hasPermission("bharatcore.speed.others")) {
+            CC.send(sender, "<red>No permission to set walk speed for others.");
+            return;
+        }
+
+        p.setWalkSpeed(speed / 10f);
+        String msg = "<#22deff>STAFF <color:#666666>• <gray>Walk speed set to <#22deff>" + speed;
+        if (p != sender) {
+            CC.send(sender, msg + " <gray>for <#22deff>" + p.getName());
+            CC.send(p, msg + " <gray>by <#22deff>" + sender.getName());
+        } else {
+            CC.send(sender, msg);
+        }
+    }
+
+    @Command({"gm", "gamemode"})
+    @CommandPermission("bharatcore.gamemode")
+    @Description("Change your gamemode")
+    // @Suggest("c|s|a|sp|creative|survival|adventure|spectator")
+    public void gamemode(CommandSender sender, String mode, @Optional @Suggest("@players") Player target) {
+        GameMode gm = switch (mode.toLowerCase()) {
+            case "c", "creative", "1" -> GameMode.CREATIVE;
+            case "s", "survival", "0" -> GameMode.SURVIVAL;
+            case "a", "adventure", "2" -> GameMode.ADVENTURE;
+            case "sp", "spectator", "3" -> GameMode.SPECTATOR;
+            default -> null;
+        };
+
+        if (gm == null) {
+            CC.send(sender, "<red>Invalid gamemode.");
+            return;
+        }
+
+        if (!sender.hasPermission("bharatcore.gamemode." + gm.name().toLowerCase()) && !sender.hasPermission("bharatcore.gamemode.*")) {
+            CC.send(sender, "<red>No permission for " + gm.name() + " mode.");
+            return;
+        }
+
+        Player p = target;
+        if (p == null) {
+            if (!(sender instanceof Player playerSender)) {
+                CC.send(sender, "<red>Console must specify a player.");
+                return;
+            }
+            p = playerSender;
+        } else if (!sender.hasPermission("bharatcore.gamemode.others")) {
+            CC.send(sender, "<red>No permission to change others' gamemode.");
+            return;
+        }
+
+        p.setGameMode(gm);
+        plugin.getAuditManager().log(sender, "GAMEMODE", "Set " + p.getName() + " to " + gm.name());
+        String gmText = gm.name();
+        String prefix = plugin.getConfig().getString("staff-settings.gamemode.prefix", "<color:#d14dff>[Gamemode] </color>");
+
+        if (p == sender) {
+            CC.send(sender, prefix + "<green>Gamemode set to <yellow>" + gmText);
+        } else {
+            CC.send(sender, prefix + "<green>Set <yellow>" + p.getName() + " <green>to <yellow>" + gmText);
+            CC.send(p, prefix + "<green>Your gamemode was set to <yellow>" + gmText + " <green>by <yellow>" + sender.getName());
+        }
+
+        // Title & Sound
+        if (plugin.getConfig().getBoolean("staff-settings.gamemode.enable-sound", true)) {
+            p.playSound(p.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1f);
+        }
+        if (plugin.getConfig().getBoolean("staff-settings.gamemode.enable-title", true)) {
+            p.showTitle(Title.title(
+                CC.parseMixed("<green>Gamemode Updated"),
+                CC.parseMixed("<gray>Now: <yellow>" + gmText),
+                Title.Times.times(Duration.ofMillis(250), Duration.ofMillis(1500), Duration.ofMillis(500))
+            ));
+        }
+    }
+
+    @Command("gmc") @CommandPermission("bharatcore.gamemode.creative") public void gmc(CommandSender s, @Optional Player t) { gamemode(s, "c", t); }
+    @Command("gms") @CommandPermission("bharatcore.gamemode.survival") public void gms(CommandSender s, @Optional Player t) { gamemode(s, "s", t); }
+    @Command("gma") @CommandPermission("bharatcore.gamemode.adventure") public void gma(CommandSender s, @Optional Player t) { gamemode(s, "a", t); }
+    @Command("gmsp") @CommandPermission("bharatcore.gamemode.spectator") public void gmsp(CommandSender s, @Optional Player t) { gamemode(s, "sp", t); }
+
+    @Command({"tp", "teleport"})
+    @Description("Teleport to a player or coordinates")
+    public void tpUnified(
+            CommandSender sender,
+            @Suggest("@players") String arg1,
+            @Optional @Suggest("@players") String arg2,
+            @Optional String arg3,
+            @Optional String arg4,
+            @Optional String arg5,
+            @Optional String arg6
+    ) {
+        if (arg2 == null) {
+            // Case 1: /tp <player>
+            if (!(sender instanceof Player playerSender)) {
+                CC.send(sender, "<red>Console must specify a destination.");
+                return;
+            }
+            if (!playerSender.hasPermission("bharatcore.teleport")) {
+                CC.send(playerSender, "<red>I'm sorry, but you do not have permission to perform this command.");
+                return;
+            }
+            Player target = org.bukkit.Bukkit.getPlayer(arg1);
+            if (target == null) {
+                CC.send(playerSender, "<red>Player not found: " + arg1);
+                return;
+            }
+            playerSender.teleport(target.getLocation());
+            CC.send(playerSender, "<#22deff>STAFF <color:#666666>• <gray>Teleported to <#22deff>" + target.getName());
+            
+        } else if (arg3 == null) {
+            // Case 2: /tp <player> <destination>
+            if (!sender.hasPermission("bharatcore.teleport.others")) {
+                CC.send(sender, "<red>I'm sorry, but you do not have permission to perform this command.");
+                return;
+            }
+            Player target = org.bukkit.Bukkit.getPlayer(arg1);
+            Player destination = org.bukkit.Bukkit.getPlayer(arg2);
+            if (target == null) {
+                CC.send(sender, "<red>Player not found: " + arg1);
+                return;
+            }
+            if (destination == null) {
+                CC.send(sender, "<red>Player not found: " + arg2);
+                return;
+            }
+            target.teleport(destination.getLocation());
+            CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Teleported <#22deff>" + target.getName() + " <gray>to <#22deff>" + destination.getName());
+            
+        } else {
+            // Cases 3 and 4 (3+ arguments)
+            if (isNumericOrRelative(arg1)) {
+                // Case 3: /tp <x> <y> <z> [yaw] [pitch]
+                if (!(sender instanceof Player playerSender)) {
+                    CC.send(sender, "<red>Console must specify a player to teleport.");
+                    return;
+                }
+                if (!playerSender.hasPermission("bharatcore.teleport")) {
+                    CC.send(playerSender, "<red>I'm sorry, but you do not have permission to perform this command.");
+                    return;
+                }
+                
+                double locX = parseCoordinate(playerSender.getLocation().getX(), arg1);
+                double locY = parseCoordinate(playerSender.getLocation().getY(), arg2);
+                double locZ = parseCoordinate(playerSender.getLocation().getZ(), arg3);
+                
+                float locYaw = arg4 != null ? (float) parseCoordinate(playerSender.getLocation().getYaw(), arg4) : playerSender.getLocation().getYaw();
+                float locPitch = arg5 != null ? (float) parseCoordinate(playerSender.getLocation().getPitch(), arg5) : playerSender.getLocation().getPitch();
+                
+                org.bukkit.Location loc = new org.bukkit.Location(playerSender.getWorld(), locX, locY, locZ, locYaw, locPitch);
+                playerSender.teleport(loc);
+                CC.send(playerSender, "<#22deff>STAFF <color:#666666>• <gray>Teleported to <#22deff>" + String.format("%.1f, %.1f, %.1f", locX, locY, locZ));
+                
+            } else {
+                // Case 4: /tp <player> <x> <y> <z> [yaw] [pitch]
+                if (!sender.hasPermission("bharatcore.teleport.others")) {
+                    CC.send(sender, "<red>I'm sorry, but you do not have permission to perform this command.");
+                    return;
+                }
+                
+                Player target = org.bukkit.Bukkit.getPlayer(arg1);
+                if (target == null) {
+                    CC.send(sender, "<red>Player not found: " + arg1);
+                    return;
+                }
+                
+                double locX = parseCoordinate(target.getLocation().getX(), arg2);
+                double locY = parseCoordinate(target.getLocation().getY(), arg3);
+                double locZ = parseCoordinate(target.getLocation().getZ(), arg4);
+                
+                float locYaw = arg5 != null ? (float) parseCoordinate(target.getLocation().getYaw(), arg5) : target.getLocation().getYaw();
+                float locPitch = arg6 != null ? (float) parseCoordinate(target.getLocation().getPitch(), arg6) : target.getLocation().getPitch();
+                
+                org.bukkit.Location loc = new org.bukkit.Location(target.getWorld(), locX, locY, locZ, locYaw, locPitch);
+                target.teleport(loc);
+                CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Teleported <#22deff>" + target.getName() + " <gray>to <#22deff>" + String.format("%.1f, %.1f, %.1f", locX, locY, locZ));
+            }
+        }
+    }
+
+    private double parseCoordinate(double current, String input) {
+        try {
+            if (input.startsWith("~")) {
+                if (input.length() == 1) return current;
+                return current + Double.parseDouble(input.substring(1));
+            }
+            return Double.parseDouble(input);
+        } catch (NumberFormatException e) {
+            return current;
+        }
+    }
+
+    @Command({"tphere", "s"})
+    @CommandPermission("bharatcore.teleport.others")
+    @Description("Teleport a player to you")
+    public void tpHere(Player sender, @Suggest("@players") Player target) {
+        target.teleport(sender.getLocation());
+        CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Teleported <#22deff>" + target.getName() + " <gray>to your location.");
+        CC.send(target, "<#22deff>STAFF <color:#666666>• <gray>You were teleported to <#22deff>" + sender.getName());
+    }
+
+    @Command("tpall")
+    @CommandPermission("bharatcore.teleport.all")
+    @Description("Teleport all online players to you")
+    public void tpAll(Player sender) {
+        plugin.getAuditManager().log(sender, "TELEPORT ALL", "Teleported all players to self");
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (p.equals(sender)) continue;
+            p.teleport(sender.getLocation());
+            CC.send(p, "<#22deff>STAFF <color:#666666>• <gray>All players were teleported to <#22deff>" + sender.getName());
+        }
+        CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Teleported all players to your location.");
+    }
+
+    @Command("invsee")
+    @CommandPermission("bharatcore.staff.invsee")
+    @Description("View a player's inventory")
+    public void invsee(Player sender, @Suggest("@players") String targetName) {
+        if (sender.getName().equalsIgnoreCase(targetName)) {
+            CC.send(sender, "<red>You cannot invsee yourself.");
+            return;
+        }
+
+        org.bukkit.OfflinePlayer target = Bukkit.getOfflinePlayer(targetName);
+        if (target == null || (!target.hasPlayedBefore() && !target.isOnline())) {
+            CC.send(sender, "<red>Player not found.");
+            return;
+        }
+
+        plugin.getProfileManager().loadProfile(target.getUniqueId(), targetName).thenAccept(profile -> {
+            plugin.getAuditManager().log(sender, "INVSEE", "Inspecting " + targetName);
+            com.sryel.bharatcore.utils.SchedulerUtil.runSync(() -> {
+                sender.openInventory(new com.sryel.bharatcore.gui.InvSeeMenu(sender, target.getUniqueId(), targetName).getInventory());
+            });
+        });
+    }
+
+    @Command("endersee")
+    @CommandPermission("bharatcore.staff.endersee")
+    @Description("View a player's enderchest")
+    public void endersee(Player sender, @Suggest("@players") String targetName) {
+        if (sender.getName().equalsIgnoreCase(targetName)) {
+            sender.openInventory(sender.getEnderChest());
+            return;
+        }
+
+        org.bukkit.OfflinePlayer target = Bukkit.getOfflinePlayer(targetName);
+        if (target == null || (!target.hasPlayedBefore() && !target.isOnline())) {
+            CC.send(sender, "<red>Player not found.");
+            return;
+        }
+
+        plugin.getProfileManager().loadProfile(target.getUniqueId(), targetName).thenAccept(profile -> {
+            plugin.getAuditManager().log(sender, "ENDERSEE", "Inspecting " + targetName);
+            com.sryel.bharatcore.utils.SchedulerUtil.runSync(() -> {
+                new com.sryel.bharatcore.gui.EnderSeeMenu(sender, target.getUniqueId(), targetName).open();
+            });
+        });
+    }
+
+    @Command("freeze")
+    @CommandPermission("bharatcore.staff.freeze")
+    @Description("Freeze/Unfreeze a player")
+    public void freeze(Player sender, @Suggest("@players") Player target) {
+        if (target.hasPermission("bharatcore.freeze.exempt")) {
+            CC.send(sender, "<red>You cannot freeze this player.");
+            return;
+        }
+        plugin.getFreezeManager().toggleFreeze(target);
+        boolean frozen = plugin.getFreezeManager().isFrozen(target.getUniqueId());
+        plugin.getAuditManager().log(sender, "FREEZE", (frozen ? "Froze" : "Unfroze") + " " + target.getName());
+        CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>" + (frozen ? "<red>Frozen" : "<green>Unfrozen") + " <#22deff>" + target.getName());
+    }
+
+    @Command("unfreeze")
+    @CommandPermission("bharatcore.staff.freeze")
+    public void unfreeze(Player sender, @Suggest("@players") Player target) {
+        if (!plugin.getFreezeManager().isFrozen(target.getUniqueId())) {
+            CC.send(sender, "<red>That player is not frozen.");
+            return;
+        }
+        plugin.getFreezeManager().setFrozen(target, false, false);
+        CC.send(sender, "<#22deff>STAFF <color:#666666>• <green>Unfrozen <#22deff>" + target.getName());
+    }
+
+    @Command({"ss", "screenshare"})
+    @CommandPermission("bharatcore.staff.freeze")
+    @Description("Force a player into a Screen-Share GUI")
+    public void screenShare(Player sender, @Suggest("@players") Player target) {
+        if (target.hasPermission("bharatcore.freeze.exempt")) {
+            CC.send(sender, "<red>You cannot freeze this player.");
+            return;
+        }
+
+        if (plugin.getFreezeManager().isScreenShareFrozen(target.getUniqueId())) {
+            plugin.getFreezeManager().setFrozen(target, false, false);
+            plugin.getAuditManager().log(sender, "SCREEN-SHARE", "Removed Screen-Share from " + target.getName());
+            CC.send(sender, "<#22deff>STAFF <color:#666666>• <green>Removed Screen-Share from <#22deff>" + target.getName());
+        } else {
+            plugin.getFreezeManager().setFrozen(target, true, true);
+            plugin.getAuditManager().log(sender, "SCREEN-SHARE", "Forced Screen-Share GUI on " + target.getName());
+            CC.send(sender, "<#22deff>STAFF <color:#666666>• <green>Forced Screen-Share on <#22deff>" + target.getName());
+        }
+    }
+
+    @Command("audit")
+    @CommandPermission("bharatcore.audit.admin")
+    @Description("Toggle server-wide audit broadcasting")
+    public void toggleAudit(CommandSender sender) {
+        boolean current = plugin.getConfig().getBoolean("staff-settings.audit-broadcast", true);
+        boolean newState = !current;
+        plugin.getConfig().set("staff-settings.audit-broadcast", newState);
+        plugin.saveConfig();
+        
+        String status = newState ? "<green>Enabled" : "<red>Disabled";
+        CC.send(sender, "<#22deff>AUDIT <color:#666666>• <gray>Admin broadcasting " + status);
+        plugin.getAuditManager().log(sender, "AUDIT_CONFIG", "Broadcasting set to " + newState);
+    }
+
+    @Command({"spectate", "vsp"})
+    @CommandPermission("bharatcore.spectate")
+    @Description("Spectate a player and return to your location when finished")
+    public void spectate(Player sender, @Optional @Suggest("@players") Player target) {
+        plugin.getSpectateManager().toggleSpectate(sender, target);
+    }
+
+    @Command("rename")
+    @CommandPermission("bharatcore.staff.rename")
+    @Description("Rename the item in your hand with MiniMessage support")
+    public void rename(Player p, String name) {
+        org.bukkit.inventory.ItemStack item = p.getInventory().getItemInMainHand();
+        if (item.getType() == org.bukkit.Material.AIR) {
+            CC.send(p, "<red>You must be holding an item to rename it!");
+            return;
+        }
+        org.bukkit.inventory.meta.ItemMeta meta = item.getItemMeta();
+        meta.displayName(CC.parseMixed(name));
+        item.setItemMeta(meta);
+        CC.send(p, "<green>Item renamed!");
+    }
+
+    @Command("lore")
+    @CommandPermission("bharatcore.staff.lore")
+    @Description("Manage item lore with MiniMessage support")
+    public void lore(Player p, String action, String text) {
+        org.bukkit.inventory.ItemStack item = p.getInventory().getItemInMainHand();
+        if (item.getType() == org.bukkit.Material.AIR) {
+            CC.send(p, "<red>You must be holding an item!");
+            return;
+        }
+        org.bukkit.inventory.meta.ItemMeta meta = item.getItemMeta();
+        java.util.List<net.kyori.adventure.text.Component> lore = meta.lore();
+        if (lore == null) lore = new java.util.ArrayList<>();
+
+        switch (action.toLowerCase()) {
+            case "add" -> lore.add(CC.parseMixed(text));
+            case "set" -> {
+                lore.clear();
+                for (String line : text.split("\\|")) {
+                    lore.add(CC.parseMixed(line));
+                }
+            }
+            case "clear" -> lore.clear();
+            default -> {
+                CC.send(p, "<red>Invalid action! Use: add, set (use | for lines), clear");
+                return;
+            }
+        }
+        meta.lore(lore);
+        item.setItemMeta(meta);
+        CC.send(p, "<green>Item lore updated!");
+    }
+
+    private boolean isNumericOrRelative(String str) {
+        if (str == null) return false;
+        if (str.startsWith("~")) return true;
+        try {
+            Double.parseDouble(str);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+    @Command({"list", "online"})
+    @Description("Show all online players")
+    public void list(CommandSender sender) {
+        boolean canSeeVanished = sender.hasPermission("bharatcore.staff.seevanish");
+
+        java.util.List<Player> visible = new java.util.ArrayList<>();
+        java.util.List<Player> vanished = new java.util.ArrayList<>();
+
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (plugin.getStaffManager().isVanished(p.getUniqueId())) {
+                vanished.add(p);
+            } else {
+                visible.add(p);
+            }
+        }
+
+        int visibleCount = visible.size();
+        int totalCount = canSeeVanished ? visibleCount + vanished.size() : visibleCount;
+
+        CC.send(sender, "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+
+        if (canSeeVanished) {
+            CC.send(sender, "  &fOnline Players &8(&a" + visibleCount + " visible &8+ &7" + vanished.size() + " vanished&8)");
+        } else {
+            CC.send(sender, "  &fOnline Players &8(&a" + visibleCount + "/" + Bukkit.getMaxPlayers() + "&8)");
+        }
+
+        CC.send(sender, "");
+
+        // Visible players
+        if (!visible.isEmpty()) {
+            StringBuilder vis = new StringBuilder("  &a● &f");
+            for (int i = 0; i < visible.size(); i++) {
+                vis.append(visible.get(i).getName());
+                if (i < visible.size() - 1) vis.append("&8, &f");
+            }
+            CC.send(sender, vis.toString());
+        }
+
+        // Vanished players — only shown to staff with seevanish perm
+        if (canSeeVanished && !vanished.isEmpty()) {
+            CC.send(sender, "");
+            StringBuilder van = new StringBuilder("  &7◌ &8[V] &7");
+            for (int i = 0; i < vanished.size(); i++) {
+                van.append(vanished.get(i).getName());
+                if (i < vanished.size() - 1) van.append("&8, &7");
+            }
+            CC.send(sender, van.toString());
+        }
+
+        if (visibleCount == 0 && (vanished.isEmpty() || !canSeeVanished)) {
+            CC.send(sender, "  &7No players online.");
+        }
+
+        CC.send(sender, "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+    }
+
+    @Command({"whois", "realname", "seen"})
+    @CommandPermission("bharatcore.staff.whois")
+    @Description("Check information about a player")
+    public void whois(CommandSender sender, @Suggest("@players") String targetName) {
+        Player target = Bukkit.getPlayer(targetName);
+        
+        // If not found by exact name, try finding by their active nickname
+        if (target == null) {
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                String nick = plugin.getNickManager().getNick(p.getUniqueId());
+                if (nick != null && nick.equalsIgnoreCase(targetName)) {
+                    target = p;
+                    break;
+                }
+            }
+        }
+
+        org.bukkit.OfflinePlayer offlineTarget = target != null ? target : Bukkit.getOfflinePlayer(targetName);
+        
+        if (target == null && (!offlineTarget.hasPlayedBefore() && !offlineTarget.isOnline())) {
+            CC.send(sender, "<red>Player not found (neither by real name nor nickname).");
+            return;
+        }
+
+        CC.send(sender, "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        CC.send(sender, "  &b&lWHOIS &8&l» &f" + (target != null ? target.getName() : targetName));
+        CC.send(sender, "");
+
+        if (target != null) {
+            CC.send(sender, "  &7Status: &aOnline");
+            CC.send(sender, "  &7Real Name: &f" + target.getName());
+            CC.send(sender, "  &7UUID: &f" + target.getUniqueId());
+            CC.send(sender, "  &7IP: &f" + target.getAddress().getAddress().getHostAddress());
+            CC.send(sender, "  &7Gamemode: &f" + target.getGameMode().name());
+            CC.send(sender, "  &7Health: &f" + Math.round(target.getHealth()) + "&8/&f" + Math.round(target.getMaxHealth()));
+            CC.send(sender, "  &7Location: &f" + target.getWorld().getName() + " &8(&f" + target.getLocation().getBlockX() + "&8, &f" + target.getLocation().getBlockY() + "&8, &f" + target.getLocation().getBlockZ() + "&8)");
+            String nick = plugin.getNickManager().getNick(target.getUniqueId());
+            if (nick != null) {
+                CC.send(sender, "  &7Nickname: &r" + nick);
+            }
+        } else {
+            CC.send(sender, "  &7Status: &cOffline");
+            CC.send(sender, "  &7Real Name: &f" + offlineTarget.getName());
+            CC.send(sender, "  &7UUID: &f" + offlineTarget.getUniqueId());
+            long lastPlayed = offlineTarget.getLastPlayed();
+            if (lastPlayed > 0) {
+                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("MMM dd, yyyy HH:mm:ss");
+                CC.send(sender, "  &7Last Seen: &f" + sdf.format(new java.util.Date(lastPlayed)));
+            }
+        }
+        CC.send(sender, "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+    }
+
+    @Command("sudo")
+    @CommandPermission("bharatcore.staff.sudo")
+    @Description("Force a player to execute a command or send a message")
+    public void sudo(CommandSender sender, @Suggest("@players") Player target, String commandOrMsg) {
+        if (target.hasPermission("bharatcore.sudo.exempt") && !sender.hasPermission("bharatcore.admin")) {
+            CC.send(sender, "<red>You cannot sudo this player.");
+            return;
+        }
+        
+        plugin.getAuditManager().log(sender, "SUDO", "Forced " + target.getName() + " to run: " + commandOrMsg);
+        
+        if (commandOrMsg.startsWith("c:")) {
+            target.chat(commandOrMsg.substring(2));
+            CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Forced <#22deff>" + target.getName() + " <gray>to chat: <white>" + commandOrMsg.substring(2));
+        } else {
+            target.performCommand(commandOrMsg);
+            CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Forced <#22deff>" + target.getName() + " <gray>to run: <white>/" + commandOrMsg);
+        }
+    }
+
+    @Command({"burn", "ignite"})
+    @CommandPermission("bharatcore.staff.burn")
+    @Description("Set a player on fire")
+    public void burn(Player sender, @Suggest("@players") Player target, @Optional Integer seconds) {
+        if (target.hasPermission("bharatcore.burn.exempt")) {
+            CC.send(sender, "<red>You cannot burn this player.");
+            return;
+        }
+        int ticks = (seconds != null ? seconds : 5) * 20;
+        target.setFireTicks(ticks);
+        plugin.getAuditManager().log(sender, "BURN", "Set " + target.getName() + " on fire for " + (ticks/20) + "s");
+        CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Set <#22deff>" + target.getName() + " <gray>on fire for " + (ticks/20) + " seconds.");
+    }
+
+    @Command({"give", "i"})
+    @CommandPermission("bharatcore.staff.give")
+    @Description("Give an item to a player")
+    public void give(Player sender, @Suggest("@players") Player target, String material, @Optional Integer amount) {
+        org.bukkit.Material mat = org.bukkit.Material.matchMaterial(material);
+        if (mat == null) {
+            CC.send(sender, "<red>Invalid item material.");
+            return;
+        }
+        int amt = amount != null ? amount : 1;
+        org.bukkit.inventory.ItemStack item = new org.bukkit.inventory.ItemStack(mat, amt);
+        
+        java.util.HashMap<Integer, org.bukkit.inventory.ItemStack> leftOver = target.getInventory().addItem(item);
+        if (!leftOver.isEmpty()) {
+            for (org.bukkit.inventory.ItemStack drop : leftOver.values()) {
+                target.getWorld().dropItemNaturally(target.getLocation(), drop);
+            }
+            CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Inventory full, dropped items for <#22deff>" + target.getName());
+        } else {
+            CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Gave <white>" + amt + "x " + mat.name() + " <gray>to <#22deff>" + target.getName());
+        }
+        CC.send(target, "<#22deff>ITEM <color:#666666>• <gray>You received <white>" + amt + "x " + mat.name());
+        plugin.getAuditManager().log(sender, "GIVE", "Gave " + amt + "x " + mat.name() + " to " + target.getName());
+    }
+}

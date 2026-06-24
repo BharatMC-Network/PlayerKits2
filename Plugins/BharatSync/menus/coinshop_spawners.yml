@@ -1,0 +1,239 @@
+menu_title: '&8Coinshop | Spawners'
+open_command: spawners
+register_command: true
+size: 35
+
+items:
+
+  'return':
+    material: BARRIER
+    slot: 31
+    display_name: "&#FF2424&lRETURN TO MENU"
+    lore:
+      - "&8Coinshop Category"
+      - ""
+      - "&#FF2424Information"
+      - "&fClick here to return to the"
+      - "&fmain Coinshop menu!"
+      - ""
+      - "&e‣ Click to Return"
+    click_commands:
+      - '[openmenu] coinshop'
+
+
+  'zombie':
+    material: SPAWNER
+    slot: 10
+    amount: 1
+
+
+
+
+    display_name: "&#9510FFZombie Spawner"
+    lore:
+      - "&8Spawner Item"
+      - ""
+      - "&#9510FFInformation"
+      - "&fCollect some Shards and redeem"
+      - "&fawesome and insane spawners!"
+      - ""
+      - "&#9510FF₹ &fPrice: &#9510FF1500 Shards"
+      - "&#9510FFℹ &fBalance: &#9510FF%coinsengine_balance_shards%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] smartspawner give spawner %player_name% zombie 1'
+      - '[console] shards remove %player_name% 1500'
+      - '[message] &r'
+      - '[message] &#FF2424[!] &fYou successfully bought &#9510FFZombie &fSpawner!'
+      - '[message] &r'
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%coinsengine_balance_raw_shards%'
+          output: '1500'
+
+
+  'guardian':
+    material: SPAWNER
+    slot: 11
+    amount: 1
+
+
+
+
+    display_name: "&#9510FFGuardian Spawner"
+    lore:
+      - "&8Spawner Item"
+      - ""
+      - "&#9510FFInformation"
+      - "&fCollect some Shards and redeem"
+      - "&fawesome and insane spawners!"
+      - ""
+      - "&#9510FF₹ &fPrice: &#9510FF1500 Shards"
+      - "&#9510FFℹ &fBalance: &#9510FF%coinsengine_balance_shards%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] smartspawner give spawner %player_name% guardian 1'
+      - '[console] shards remove %player_name% 1500'
+      - '[message] &r'
+      - '[message] &#FF2424[!] &fYou successfully bought &#9510FFGuardian &fSpawner!'
+      - '[message] &r'
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%coinsengine_balance_raw_shards%'
+          output: '1500'
+
+
+  'enderman':
+    material: SPAWNER
+    slot: 12
+    amount: 1
+
+
+
+
+    display_name: "&#9510FFEnderman Spawner"
+    lore:
+      - "&8Spawner Item"
+      - ""
+      - "&#9510FFInformation"
+      - "&fCollect some Shards and redeem"
+      - "&fawesome and insane spawners!"
+      - ""
+      - "&#9510FF₹ &fPrice: &#9510FF1500 Shards"
+      - "&#9510FFℹ &fBalance: &#9510FF%coinsengine_balance_shards%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] smartspawner give spawner %player_name% enderman 1'
+      - '[console] shards remove %player_name% 1500'
+      - '[message] &r'
+      - '[message] &#FF2424[!] &fYou successfully bought &#9510FFEnderman &fSpawner!'
+      - '[message] &r'
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%coinsengine_balance_raw_shards%'
+          output: '1500'
+
+
+  'creeper':
+    material: SPAWNER
+    slot: 13
+    amount: 1
+
+
+
+
+    display_name: "&#9510FFCreeper Spawner"
+    lore:
+      - "&8Spawner Item"
+      - ""
+      - "&#9510FFInformation"
+      - "&fCollect some Shards and redeem"
+      - "&fawesome and insane spawners!"
+      - ""
+      - "&#9510FF₹ &fPrice: &#9510FF1500 Shards"
+      - "&#9510FFℹ &fBalance: &#9510FF%coinsengine_balance_shards%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] smartspawner give spawner %player_name% creeper 1'
+      - '[console] shards remove %player_name% 1500'
+      - '[message] &r'
+      - '[message] &#FF2424[!] &fYou successfully bought &#9510FFCreeper &fSpawner!'
+      - '[message] &r'
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%coinsengine_balance_raw_shards%'
+          output: '1500'
+
+
+  'pillager':
+    material: SPAWNER
+    slot: 14
+    amount: 1
+
+
+
+
+    display_name: "&#9510FFPillager Spawner"
+    lore:
+      - "&8Spawner Item"
+      - ""
+      - "&#9510FFInformation"
+      - "&fCollect some Shards and redeem"
+      - "&fawesome and insane spawners!"
+      - ""
+      - "&#9510FF₹ &fPrice: &#9510FF2500 Shards"
+      - "&#9510FFℹ &fBalance: &#9510FF%coinsengine_balance_shards%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] smartspawner give spawner %player_name% pillager 1'
+      - '[console] shards remove %player_name% 2500'
+      - '[close]'
+
+
+  'iron_golem':
+    material: SPAWNER
+    slot: 15
+    amount: 1
+
+
+
+
+    display_name: "&#9510FFIron Golem Spawner"
+    lore:
+      - "&8Spawner Item"
+      - ""
+      - "&#9510FFInformation"
+      - "&fCollect some Shards and redeem"
+      - "&fawesome and insane spawners!"
+      - ""
+      - "&#9510FF₹ &fPrice: &#9510FF2500 Shards"
+      - "&#9510FFℹ &fBalance: &#9510FF%coinsengine_balance_shards%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] smartspawner give spawner %player_name% iron_golem 1'
+      - '[console] shards remove %player_name% 2500'
+      - '[close]'
+
+
+  'allay':
+    material: SPAWNER
+    slot: 16
+    amount: 1
+
+
+
+
+    display_name: "&#9510FFAllay Spawner"
+    lore:
+      - "&8Spawner Item"
+      - ""
+      - "&#9510FFInformation"
+      - "&fCollect some Shards and redeem"
+      - "&fawesome and insane spawners!"
+      - ""
+      - "&#9510FF₹ &fPrice: &#9510FF2500 Shards"
+      - "&#9510FFℹ &fBalance: &#9510FF%coinsengine_balance_shards%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] smartspawner give spawner %player_name% allay 1'
+      - '[console] shards remove %player_name% 2500'
+      - '[close]'

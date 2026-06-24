@@ -1,0 +1,19 @@
+{
+  "token": "MTQ5OTAzMjg4NzIwMTEwMzkwMg.GWAmaB.6j7uXV1NewmbsQRUxJwm8QGAzJrY8fmbTwJTJw",
+  "redis": {
+    "host": "db.sryel.com",
+    "port": 9140,
+    "password": "password"
+  },
+  "database": {
+    "host": "db.sryel.com",
+    "port": 9180,
+    "database": "bharatpvp",
+    "username": "brdshado",
+    "password": "Brahmdev@#$123"
+  },
+  "messages": {
+    "login_alert": "🚨 **Login Security Alert (BharatMC)**\n\nPlayer **{username}** is attempting to join from a new IP:\n**{ip}**\n\n**Was this you?** If not, click Block and change your password immediately.",
+    "link_otp": "🔐 **BharatMC Account Linking**\n\nPlayer **{username}** wants to link this Discord account to their Minecraft profile.\n\nYour One-Time Password (OTP) is:\n# **{otp}**\n\n**To verify, type this in-game:**\n/2fa discord verify {otp}"
+  }
+}

@@ -1,0 +1,1 @@
+{"id":"bharatmc-login","name":"BharatMC-Login","version":"1.0-SNAPSHOT","description":"Custom High-Performance Auth system for BharatMC","authors":["BharatMC"],"dependencies":[{"id":"limboapi","optional":false},{"id":"floodgate","optional":true}],"main":"com.bharatmc.login.BharatLogin"}

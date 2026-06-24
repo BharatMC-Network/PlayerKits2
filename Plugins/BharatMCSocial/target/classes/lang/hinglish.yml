@@ -1,0 +1,196 @@
+# =======================================================
+# BharatMC Social — Language Framework (Hinglish)
+# All color codes use & prefix. Placeholders: {player}, {sender}, {receiver}, {message}, {server}, {max}, {count}, {time}
+# =======================================================
+
+# ─── General ──────────────────────────────────────────────────
+general:
+  players-only:       "&cSirf players hi yeh command use kar sakte hain."
+  no-permission:      "&cAapko is command ko use karne ki permission nahi hai."
+  no-player:          "&cPlayer '&f{player}&c' online nahi hai ya exist nahi karta."
+  player-not-found:   "&cPlayer '&f{player}&c' nahi mila."
+  error:              "&cError aaya. Kripya phir try karein."
+  unknown:            "Unknown"
+  unknown-server:     "?"
+  loading:            "Loading..."
+  web-tag:            "[Web]"
+  reload-success:     "&a✅ BharatMC Social config reload ho gaya."
+  reload-fail:        "&c❌ Reload fail hua: {error}"
+
+# ─── Messages (/msg /r) ────────────────────────────────────────
+msg:
+  format-receive:     "&8[&bDM&8] &7{sender} &f→ &7{receiver}&8: &f{message}"
+  format-sent:        "&8[&bDM → {receiver}&8] &f{message}"
+  reply-format:       "&8[&bDM&8] &7{sender}&8: &f{message}"
+  self:               "&cAap khud ko message nahi bhej sakte."
+  no-reply:           "&cAapke paas reply karne ke liye koi nahi hai!"
+  rate-limited:       "&cItni jaldi message mat bhejo!"
+  too-long:           "&cMessage bahut lamba hai! Maximum {max} characters."
+  blocked:            "&cIs player ne aapko block kiya hai, ya aapne inko."
+  dnd:                "&cYe player DND mode mein hai."
+  disabled:           "&cIs player ne private messages band kiya hua hai."
+  offline-fallback:   "&7{player} offline hai. Message &e/mail inbox&7 mein save ho gaya."
+  usage:              "&cUsage: &f/msg <player> <message>"
+
+# ─── Friend System (/friend) ───────────────────────────────────
+friend:
+  header:             "&8&m                                        "
+  help-title:         "&b  👥 &lFriend Commands"
+  list-title:         "&b  👥 &lAapke Dost &7({player})"
+  online-title:       "&a  🟢 &lOnline Dost"
+  requests-title:     "&e  📬 &lPending Friend Requests"
+  empty-list:         "  &7Aapka koi dost nahi hai. &8/friend add <player>&7 se add karein!"
+  empty-online:       "  &7Koi dost online nahi hai."
+  empty-requests:     "  &7Koi pending friend request nahi hai."
+  online-entry:       "  &a● &f{player} &8[&a{server}&8]"
+  offline-entry:      "  &8● &7{player} &8(Last seen: {server} · {time})"
+  request-entry:      "  &e● &f{player}  &a[/friend accept {player}]  &c[/friend deny {player}]"
+  request-sent:       "&a✦ Friend request bheja gaya &f{player}&a ko!"
+  request-received:   "&a✦ &f{player} &ane aapko friend request bheja! &8(/friend requests)"
+  request-pending:    "&cAapne pehle se &f{player}&c ko request bheja hua hai."
+  accepted:           "&a✦ Ab aap aur &f{player}&a dost hain!"
+  accepted-notify:    "&a✦ &f{player} &ane aapki friend request accept ki!"
+  denied:             "&7&f{player}&7 ki friend request reject ho gayi."
+  removed:            "&7&f{player}&7 ko friends list se hata diya."
+  self:               "&cAap khud ko friend nahi bana sakte."
+  already-friends:    "&c&f{player}&c pehle se aapka dost hai."
+  not-friends:        "&c&f{player}&c aapka dost nahi hai."
+  max-reached:        "&cAap maximum &f{max}&c dost rakh sakte ho."
+  request-not-found:  "&c&f{player}&c ki request nahi mili. Use &f/friend accept <player>&c."
+  accept-error:       "&cRequest nahi mili ya pehle hi accept ho chuki hai."
+  usage-add:          "&cUsage: &f/friend add <player>"
+  usage-remove:       "&cUsage: &f/friend remove <player>"
+  usage-accept:       "&cUsage: &f/friend accept <player>"
+  usage-deny:         "&cUsage: &f/friend deny <player>"
+  help-add:           "  &f/friend add &7<player>   &8— Request bhejo"
+  help-remove:        "  &f/friend remove &7<player> &8— Dost hatao"
+  help-list:          "  &f/friend list            &8— Sabhi dost"
+  help-online:        "  &f/friend online          &8— Online dost"
+  help-requests:      "  &f/friend requests        &8— Pending requests"
+  help-accept:        "  &f/friend accept &7<player> &8— Request accept karo"
+  help-deny:          "  &f/friend deny &7<player>   &8— Request reject karo"
+
+# ─── Online/Offline Notifications ─────────────────────────────
+notify:
+  friend-online:      "&a● &f{player} &7ab &aonline &7hai &8[&a{server}&8]"
+  friend-offline:     "&8● &7{player} &8ab offline ho gaya."
+
+# ─── Mail (/mail) ──────────────────────────────────────────────
+mail:
+  header:             "&8&m                                   "
+  title:              "&e  📬 &lMail Inbox &7({count} messages)"
+  entry:              "  &e[{id}] &f{sender} &8· &7{message} &8| &7{time}"
+  empty:              "  &7Aapka inbox khaali hai."
+  sent:               "&a✅ Mail bheja gaya &f{player}&a ko!"
+  cleared:            "&7Mail inbox clear ho gaya."
+  read-all:           "&7Sabhi mails read mark ho gaye."
+  inbox-full:         "&c{player}&c ka inbox full hai (max {max} messages)."
+  too-long:           "&cMessage bahut lamba hai! Maximum {max} characters."
+  usage:              "&cUsage: &f/mail send <player> <message>"
+  received-notify:    "&e📬 &f{player} &7ne aapko ek mail bheja! &8(/mail inbox)"
+  deliver-notify:     "&7Aapke paas &e{count}&7 unread mail(s) hain. Use &e/mail inbox&7 to read."
+  unread-notify:      "&e📬 &7Aapke paas {count} unread mail hain! &8(/mail inbox)"
+  unread-badge:       "&e📬 &7{count} unread mail(s)"
+
+# ─── Ignore / Block (/ignore /unignore /ignorelist) ───────────
+ignore:
+  blocked:            "&7&f{player}&7 ko block kar diya."
+  unblocked:          "&7&f{player}&7 ko unblock kar diya."
+  self:               "&cAap khud ko block nahi kar sakte."
+  not-blocked:        "&c&f{player}&c block list mein nahi hai."
+  header:             "&8&m                              "
+  title:              "&c  🚫 &lBlocked Players"
+  empty:              "  &7Aapne kisi ko block nahi kiya hai."
+  entry:              "  &c● &f{player}  &8(/unignore {player})"
+  usage-ignore:       "&cUsage: &f/ignore <player>"
+  usage-unignore:     "&cUsage: &f/unignore <player>"
+
+# ─── Do Not Disturb (/dnd) ────────────────────────────────────
+dnd:
+  enabled:            "&c🔕 DND mode &lon&r&7 — Koi aapko message nahi bhej sakta."
+  enabled-bar:        "&c🔕 Do Not Disturb: ON"
+  disabled:           "&a🔔 DND mode &loff&r&7 — Ab aapko messages aayenge."
+  disabled-bar:       "&a🔔 Do Not Disturb: OFF"
+
+# ─── Status (/status) ─────────────────────────────────────────
+status:
+  header:             "&8&m                          "
+  title:              "&b  💬 Status Commands"
+  set-success:        "&a✅ Status set: &f{status}"
+  set-too-long:       "&cStatus max 64 characters ka ho sakta hai."
+  cleared:            "&7Aapka status clear ho gaya."
+  view:               "&7{player} ka status: &f{status}"
+  no-status:          "&7{player} ne custom status set nahi kiya hai."
+  disabled:           "&cStatus feature abhi disabled hai."
+  usage-set:          "&cUsage: &f/status set <message>"
+  help-set:           "  &f/status set &7<message>"
+  help-clear:         "  &f/status clear"
+  help-view:          "  &f/status view &7[player]"
+
+# ─── Profile (/profile) ───────────────────────────────────────
+profile:
+  header:             "&8&m                                    "
+  title:              "&b  👤 &lProfile &8— &f{player}"
+  status-online:      "  &7Status: &aOnline &8[&a{server}&8]{dnd}"
+  status-offline:     "  &7Status: &8Offline"
+  dnd-tag:            " &c[DND]"
+  friends-count:      "  &7Friends: &f(loading...)"
+  action-msg:         "  &8/msg {player} <message> &7— DM Bhejo"
+  action-add:         "  &8/friend add {player}  &7— Dost Banao"
+  action-mail:        "  &8/mail send {player} <msg> &7— Mail Bhejo"
+
+# ─── Last Seen (/lastseen) ────────────────────────────────────
+lastseen:
+  online:             "&a● &f{player} &7abhi &aonline &7hai &8[&a{server}&8]"
+  offline:            "&8● &7{player} &8— Last seen: &f{server} &8· &7{time}"
+  usage:              "&cUsage: &f/lastseen <player>"
+
+# ─── Emotes (/emote /hug etc.) ────────────────────────────────
+emote:
+  disabled:           "&cEmotes abhi disabled hain."
+  invalid:            "&cInvalid emote. Available: &f{list}"
+  self:               "&cAap khud ko emote nahi kar sakte!"
+  cooldown:           "&cEmote cooldown: &f{seconds}s &cbaaki hai."
+  dnd:                "&c{player} DND mode mein hai."
+  usage:              "&cUsage: &f/emote <type> <player>"
+  hug-sender:         "&f{sender} &7ne &f{receiver} &7ko hug kiya! 🤗"
+  hug-receiver:       "&f{sender} &7ne aapko hug kiya! 🤗"
+  wave-sender:        "&f{sender} &7ne &f{receiver} &7ko wave kiya! 👋"
+  wave-receiver:      "&f{sender} &7ne aapko wave kiya! 👋"
+  gg-sender:          "&f{sender}&8: &aGG &f{receiver}&a! 🏆"
+  gg-receiver:        "&f{sender}&8: &aGG aapko! 🏆"
+  highfive-sender:    "&f{sender} &7ne &f{receiver} &7ko high-five diya! ✋"
+  highfive-receiver:  "&f{sender} &7ne aapko high-five diya! ✋"
+  poke-sender:        "&f{sender} &7ne &f{receiver} &7ko poke kiya! 👉"
+  poke-receiver:      "&f{sender} &7ne aapko poke kiya! 👉"
+
+# ─── Report (/report) ─────────────────────────────────────────
+report:
+  usage:              "&cUsage: &f/report <player> <reason>"
+  self:               "&cAap khud ko report nahi kar sakte."
+  cooldown:           "&cAapne is player ko pehle hi report kiya hai. 10 min ruko."
+  success:            "&a✅ Report bheja gaya! Staff jaldi dekhega."
+  success-detail:     "&7Report: &f{player} &8— &7{reason}"
+  error:              "&cReport bhejne mein error aaya. Phir try karein."
+
+# ─── Social Help Menu (/social) ───────────────────────────────
+social:
+  header:             "&8&m                                        "
+  title:              "&b  💬 &lBharatMC Social &7v1.0.0"
+  website:            "  &7Website: &fbharatmc.net/profile/social"
+  cmd-msg:            "  &f/msg &7<player> <msg>   &8— Encrypted DM"
+  cmd-reply:          "  &f/r &7<msg>             &8— Reply"
+  cmd-friend:         "  &f/friend &7<sub>        &8— Friend system"
+  cmd-mail:           "  &f/mail &7<sub>          &8— Offline mail"
+  cmd-ignore:         "  &f/ignore &7<player>     &8— Block player"
+  cmd-dnd:            "  &f/dnd                  &8— Do Not Disturb"
+  cmd-status:         "  &f/status &7<sub>        &8— Custom status"
+  cmd-profile:        "  &f/profile &7[player]    &8— Social profile"
+  cmd-lastseen:       "  &f/lastseen &7<player>   &8— Last online"
+  cmd-emote:          "  &f/emote &7<type> <p>    &8— Social emotes"
+  cmd-report:         "  &f/report &7<player> <r> &8— Report player"
+
+# ─── Connection Events ─────────────────────────────────────────
+events:
+  mail-on-join:       "&e📬 &7Aapke paas &e{count}&7 unread mail(s) hain. Use &e/mail inbox&7 to read."
+  key-upload-fail:    "&cEncryption key upload nahi hua. Encrypted messaging shayad kaam na kare."

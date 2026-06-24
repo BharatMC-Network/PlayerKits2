@@ -1,0 +1,163 @@
+menu_title: '&8Your Profile'
+open_command: profile
+register_command: true
+size: 36
+
+items:
+  item_0:
+    material: GRAY_STAINED_GLASS_PANE
+    slots: 
+      - 0-36
+    display_name: '&7'
+
+  info:
+    material: head-%player_name%
+    slot: 10
+    display_name: "&#FFBA20Your Profile"
+    lore:
+      - "&8Statistics"
+      - ""
+      - "&#FFBA20Information"
+      - "&fView all the information about your"
+      - "&fplayer profile on the current realm!"
+      - ""
+      - "&#FFBA20♦ &fJoin Date: &#FFBA20%player_first_join_date%"
+
+  kills:
+    material: DIAMOND_SWORD
+    slot: 12
+
+    display_name: "&#FF0000Your Kills"
+    lore:
+      - "&8Statistics"
+      - ""
+      - "&#FF0000Information"
+      - "&fYour total kills on the current realm!"
+      - ""
+      - "&#FF0000♦ &fKills: &#FF0000%statistic_player_kills%"
+
+  deaths:
+    material: SKELETON_SKULL
+    slot: 13
+
+    display_name: "&#FF4F00Your Deaths"
+    lore:
+      - "&8Statistics"
+      - ""
+      - "&#FF4F00Information"
+      - "&fYour total deaths on the current realm!"
+      - ""
+      - "&#FF4F00♦ &fKills: &#FF4F00%statistic_deaths%"
+
+  playtime:
+    material: CLOCK
+    slot: 14
+
+    display_name: "&#FFF020Your Playtime"
+    lore:
+      - "&8Statistics"
+      - ""
+      - "&#FFF020Information"
+      - "&fYour total playtime on the current realm!"
+      - ""
+      - "&#FFF020♦ &fPlaytime: &#FFF020%statistic_hours_played%h %statistic_time_played:minutes%m"
+
+
+  money:
+    material: EMERALD
+    slot: 15
+
+    display_name: "&#08FF00Your Money"
+    lore:
+      - "&8Statistics"
+      - ""
+      - "&#08FF00Information"
+      - "&fHow much money you have"
+      - "&fon the current realm!"
+      - ""
+      - "&#08FF00♦ &fMoney: &#08FF00%vault_eco_balance_formatted%"
+
+  coins:
+    material: SUNFLOWER
+    slot: 16
+
+    display_name: "&#BDFF20Your Coins"
+    lore:
+      - "&8Statistics"
+      - ""
+      - "&#BDFF20Information"
+      - "&fHow much coins you have"
+      - "&fon the current realm!"
+      - ""
+      - "&#BDFF20♦ &fCoins: &#BDFF20%bmc_coins%"
+
+
+  shards:
+    material: AMETHYST_SHARD
+    slot: 21
+
+    display_name: "&#B900FFYour Shards"
+    lore:
+      - "&8Statistics"
+      - ""
+      - "&#B900FFInformation"
+      - "&fHow much shards you have"
+      - "&fon the current realm!"
+      - ""
+      - "&#B900FF♦ &fShards: &#B900FF%coinsengine_balance_Shards%"
+
+
+  heart:
+    material: RED_DYE
+    slot: 23
+
+    display_name: "&#FF2A36Your Hearts"
+    lore:
+      - "&8Statistics"
+      - ""
+      - "&#FF2A36Information"
+      - "&fHow much hearts you have"
+      - "&fon the current realm!"
+      - ""
+      - "&#FF2A36♦ &fHearts: &#FF2A36%lifesteal_hearts%"
+
+  kdr:
+    material: NETHERITE_AXE
+    slot: 24
+
+    display_name: "&#FF3200Your K/D Ratio"
+    lore:
+      - "&8Statistics"
+      - ""
+      - "&#FF3200Information"
+      - "&fHow much K/D ratio you have"
+      - "&fon the current realm!"
+      - ""
+      - "&#FF3200♦ &fK.D: &#FF3200%kdratio_ratio%"
+
+  rank:
+    material: NAME_TAG
+    slot: 25
+
+    display_name: "&#9862FFYour Rank"
+    lore:
+      - "&8Statistics"
+      - ""
+      - "&#9862FFInformation"
+      - "&fYour current rank on the current realm!"
+      - ""
+      - "&#9862FF♦ &fYour Rank: &f%vault_prefix%"
+      
+      
+  coinflip_wins:
+    material: HEAVY_CORE
+    slot: 22
+
+    display_name: "&#FF70A4Coinflip Wins"
+    lore:
+      - "&8Statistics"
+      - ""
+      - "&#FF70A4Information"
+      - "&fYour total coinflip wins on the current realm!"
+      - ""
+      - "&#FF70A4♦ &fYour Wins: &#FF70A4%deluxecoinflip_wins%"

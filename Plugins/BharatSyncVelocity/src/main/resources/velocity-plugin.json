@@ -1,0 +1,40 @@
+{
+  "id": "BharatSyncVelocity",
+  "name": "BharatMC Store Velocity",
+  "version": "1.0.0",
+  "description": "Velocity plugin for BharatMC Store command execution and BMC coin management",
+  "authors": ["BharatMC"],
+  "main": "net.bharatmc.sync.velocity.BharatSyncVelocity",
+  "dependencies": [
+    {
+      "id": "gson",
+      "optional": false
+    }
+  ],
+  "commands": {
+    "bmcv": {
+      "description": "Main command for BharatMC Store Velocity",
+      "usage": "/bmcv <reload|status|test|fetch>",
+      "permission": "bharatmc.store.admin"
+    },
+    "bmc": {
+      "description": "BMC coin management and shop system",
+      "usage": "/bmc <balance|coins|verify|status|announcements|changelogs|vote> [subcommand] [args...]",
+      "permission": "bharatmc.store.user"
+    }
+  },
+  "permissions": {
+    "bharatmc.store.admin": {
+      "description": "Allows access to admin commands",
+      "default": "op"
+    },
+    "bharatmc.store.user": {
+      "description": "Allows access to BMC coin commands",
+      "default": true
+    },
+    "bharatmc.store.pay": {
+      "description": "Allows players to pay BMC coins to other players",
+      "default": false
+    }
+  }
+}

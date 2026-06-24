@@ -1,0 +1,75 @@
+# ================================================
+# BMC COINS CONFIGURATION
+# ================================================
+# This file controls BMC coin operations and features
+
+# ================================================
+# COIN OPERATIONS
+# ================================================
+
+# Enable balance checking
+enable-balance: true
+
+# Enable coin payments between players
+enable-pay: false
+
+# Enable in-game coin purchases
+enable-buy: true
+
+# ================================================
+# PAYMENT SETTINGS
+# ================================================
+
+# Minimum payment amount
+minimum-payment: 1.0
+
+# Maximum payment amount (0 = unlimited)
+maximum-payment: 0
+
+# Enable payment confirmations
+require-payment-confirmation: true
+
+# Payment confirmation timeout (seconds)
+payment-confirmation-timeout: 30
+
+# ================================================
+# TRANSFER SETTINGS
+# ================================================
+
+# Transfer fee (percentage, 0 = no fee)
+transfer-fee-percentage: 0.0
+
+# ================================================
+# BALANCE LIMITS
+# ================================================
+
+# Warn when balance is low
+enable-low-balance-warning: true
+
+# Low balance threshold
+low-balance-threshold: 10.0
+
+# Low balance warning message
+low-balance-message: "&7[&eBMC&7] &cWarning: Your balance is low! &7(%bmc_balance% coins)"
+
+# ================================================
+# DUPLICATE PREVENTION
+# ================================================
+
+# Enable duplicate operation prevention
+# Prevents accidental double-execution of commands
+enable-duplicate-prevention: true
+
+# Duplicate check time window (seconds)
+duplicate-check-window: 2
+
+# Balance cache duration (seconds)
+balance-cache-time: 10
+
+# ================================================
+# ADMIN SETTINGS
+# ================================================
+
+# List of valid usernames allowed to use admin commands (give/take/set).
+# If this list is not empty, only these players (and console) can use admin economy commands.
+admin-users: []

@@ -1,0 +1,23 @@
+# ==========================================
+# BharatPVP Configuration Base
+# ==========================================
+
+# SERVER IDENTITY
+# Critical for Redis multi-server networking.
+server:
+  # Type must be "LOBBY" or "ARENA"
+  type: "LOBBY"
+
+# DATABASE CONFIGURATION (HikariCP / PostgreSQL)
+database:
+  host: "129.154.245.197"
+  port: 9180
+  database: "bharatpvp"
+  username: "brdshado"
+  password: "Brahmdev@#$123"
+
+# REDIS SYNCHRONIZATION (Lettuce)
+redis:
+  host: "db.sryel.com"
+  port: 6379
+  password: "Roiz@#$123"

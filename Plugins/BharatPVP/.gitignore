@@ -1,0 +1,14 @@
+.gradle/
+build/
+bin/
+*.log
+*.lock
+.DS_Store
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+gradle/
+gradlew
+gradlew.bat

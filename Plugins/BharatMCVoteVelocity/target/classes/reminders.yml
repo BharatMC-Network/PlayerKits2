@@ -1,0 +1,25 @@
+# Vote Reminder Configuration
+enabled: true
+
+# Interval in seconds (300 = 5 minutes)
+interval: 300
+
+# Sound to play (Velocity sound support depends on client capability/proxy version, might be limited)
+# Usually purely chat based on Velocity.
+sound:
+  enabled: true
+  name: "ENTITY_EXPERIENCE_ORB_PICKUP"
+
+# Messages to broadcast (randomly chosen or sequential? We will use sequential/random)
+messages:
+  - "&a&lVOTE: &eYou haven't voted today! Vote now at &bvote.bharatmc.net"
+  - "&a&lVOTE: &eSupport the server and get rewards! &b/vote"
+  - "&a&lVOTE: &eTop voters of the month win store credit! &bvote.bharatmc.net"
+
+# reminders:
+#   default:
+#     interval: 300
+#     messages:
+#       - type: chat
+#         content: "&eHey {player}, vote now!"
+

@@ -1,0 +1,343 @@
+package net.bharatmc.social.managers;
+
+import com.velocitypowered.api.proxy.Player;
+import com.velocitypowered.api.proxy.ProxyServer;
+import net.bharatmc.social.BharatMCSocial;
+import net.bharatmc.social.api.SocialApiClient;
+import net.bharatmc.social.config.SocialConfig;
+import net.bharatmc.social.crypto.ECDHKeyManager;
+import net.bharatmc.social.crypto.ECDHKeyManager.EncryptedMessage;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import org.slf4j.Logger;
+
+import java.util.*;
+import java.util.concurrent.*;
+
+/**
+ * MessageRouter — core message routing engine.
+ *
+ * Responsibilities:
+ *  - Encrypts outgoing /msg messages with both GAME and WEB public keys
+ *  - Decrypts incoming messages for display in-game
+ *  - Tracks "last sender" per player for /r replies
+ *  - Enforces rate limits (per player)
+ *  - Falls back to /mail for offline players
+ *  - Sends formatted chat messages & action bars
+ */
+public class MessageRouter {
+
+    private final BharatMCSocial plugin;
+    private final ProxyServer server;
+    private final SocialConfig config;
+    private final SocialApiClient apiClient;
+    private final ECDHKeyManager keyManager;
+    private final Logger logger;
+
+    // Last sender per player UUID (for /r command)
+    private final Map<UUID, UUID> lastSenders = new ConcurrentHashMap<>();
+    private final Map<UUID, String> lastSenderNames = new ConcurrentHashMap<>();
+
+    // Rate limiting: uuid → last message timestamp
+    private final Map<UUID, Long> lastMessageTime = new ConcurrentHashMap<>();
+
+    // DND list (loaded from API on join, cached here)
+    private final Set<UUID> dndPlayers = ConcurrentHashMap.newKeySet();
+
+    // Toggle msg off list
+    private final Set<UUID> msgDisabledPlayers = ConcurrentHashMap.newKeySet();
+
+    // Purged tracker for warnings
+    private final Set<UUID> purgedPlayers = ConcurrentHashMap.newKeySet();
+
+    public MessageRouter(BharatMCSocial plugin) {
+        this.plugin = plugin;
+        this.server = plugin.getServer();
+        this.config = plugin.getConfig();
+        this.apiClient = plugin.getApiClient();
+        this.keyManager = plugin.getKeyManager();
+        this.logger = plugin.getLogger();
+    }
+
+    /**
+     * Handle a /msg command from a player.
+     */
+    public void routePrivateMessage(Player sender, String recipientName, String plaintext) {
+        UUID senderUuid = sender.getUniqueId();
+        String senderName = sender.getUsername();
+
+        // Rate limit check
+        if (isRateLimited(senderUuid)) {
+            sendChat(sender, plugin.getLang().get("msg.rate-limited"));
+            return;
+        }
+
+        // Self-message check
+        if (senderName.equalsIgnoreCase(recipientName)) {
+            sendChat(sender, plugin.getLang().get("msg.self"));
+            return;
+        }
+
+        // Max length check
+        if (plaintext.length() > config.getMaxMessageLength()) {
+            sendChat(sender, plugin.getLang().raw("msg.max-length", "{max}", String.valueOf(config.getMaxMessageLength())));
+            return;
+        }
+
+        // Find recipient — first check online players
+        Optional<Player> onlineRecipient = server.getPlayer(recipientName);
+        UUID recipientUuid;
+        String recipientUuidStr;
+
+        if (onlineRecipient.isPresent()) {
+            recipientUuid = onlineRecipient.get().getUniqueId();
+            recipientUuidStr = recipientUuid.toString();
+
+            // Check DND
+            if (dndPlayers.contains(recipientUuid)) {
+                sendChat(sender, plugin.getLang().get("msg.dnd"));
+                return;
+            }
+            // Check msg disabled
+            if (msgDisabledPlayers.contains(recipientUuid)) {
+                sendChat(sender, plugin.getLang().get("msg.disabled"));
+                return;
+            }
+        } else {
+            // Player offline — resolve UUID from API, then send to mail
+            apiClient.resolvePlayer(recipientName).thenAccept(playerData -> {
+                if (playerData == null || !playerData.has("uuid")) {
+                    sendChat(sender, plugin.getLang().raw("general.no-player", "{player}", recipientName));
+                    return;
+                }
+                UUID offlineUuid = UUID.fromString(playerData.get("uuid").getAsString());
+                // Send as mail (offline messaging)
+                apiClient.sendMail(senderUuid, senderName, offlineUuid, plaintext)
+                    .thenAccept(ok -> {
+                        if (ok) {
+                            sendChat(sender, plugin.getLang().raw("msg.offline-fallback", "{player}", recipientName));
+                        } else {
+                            sendChat(sender, plugin.getLang().raw("general.no-player", "{player}", recipientName));
+                        }
+                    });
+            });
+            return;
+        }
+
+        final UUID finalRecipientUuid = recipientUuid;
+        final Player finalRecipient = onlineRecipient.get();
+
+        // Fetch recipient's public keys (game + web)
+        apiClient.fetchPublicKeys(finalRecipientUuid).thenAccept(keys -> {
+            if (keys == null) {
+                // Fallback: send unencrypted if no keys found (first-time player)
+                deliverUnencryptedMessage(sender, finalRecipient, senderName, recipientName, plaintext);
+                return;
+            }
+
+            // Cache the game public key for ECDH
+            if (keys.has("game_public_key") && !keys.get("game_public_key").isJsonNull()) {
+                keyManager.cacheRemotePublicKey(finalRecipientUuid, keys.get("game_public_key").getAsString());
+            }
+
+            // Encrypt with GAME key
+            EncryptedMessage gameEncrypted = keyManager.encrypt(senderUuid, finalRecipientUuid, plaintext);
+
+            // Encrypt with WEB key (if available)
+            EncryptedMessage webEncrypted = null;
+            if (keys.has("web_public_key") && !keys.get("web_public_key").isJsonNull()) {
+                // We need sender's keypair to derive shared secret with recipient's web key
+                // Cache the web key temporarily for this
+                UUID tempWebUuid = UUID.nameUUIDFromBytes(("web:" + finalRecipientUuid).getBytes());
+                keyManager.cacheRemotePublicKey(tempWebUuid, keys.get("web_public_key").getAsString());
+                webEncrypted = keyManager.encrypt(senderUuid, tempWebUuid, plaintext);
+            }
+
+            // Get sender's current server context
+            String serverContext = sender.getCurrentServer()
+                    .map(s -> s.getServerInfo().getName())
+                    .orElse("Lobby");
+
+            // Store via API (async — don't block game thread)
+            final EncryptedMessage finalWebEnc = webEncrypted;
+            apiClient.sendEncryptedMessage(
+                senderUuid, senderName,
+                finalRecipientUuid, recipientName,
+                gameEncrypted != null ? gameEncrypted : createFallbackEncryption(plaintext),
+                finalWebEnc,
+                serverContext
+            );
+
+            // Show message to sender
+            Component toSenderMsg = plugin.getLang().raw("msg.sent-format",
+                "{receiver}", recipientName,
+                "{message}", plaintext);
+            sendChat(sender, toSenderMsg);
+
+            // Deliver to recipient in-game (decrypt immediately)
+            if (gameEncrypted != null) {
+                // Ensure recipient has sender's public key cached
+                String senderPubKey = keyManager.getPublicKeyBase64(senderUuid);
+                if (senderPubKey != null) {
+                    keyManager.cacheRemotePublicKey(senderUuid, senderPubKey);
+                }
+
+                String decrypted = keyManager.decrypt(
+                    finalRecipientUuid, senderUuid,
+                    gameEncrypted.ciphertext, gameEncrypted.iv, gameEncrypted.authTag
+                );
+
+                Component displayMsg = plugin.getLang().raw("msg.format",
+                    "{sender}", senderName,
+                    "{message}", decrypted != null ? decrypted : "(encrypted)");
+
+                sendChat(finalRecipient, displayMsg);
+                if (isPurged(senderUuid)) {
+                    sendChat(finalRecipient, Component.text(" "));
+                    sendChat(finalRecipient, Component.text("          §c§lWARNING: §7This user (" + senderName + ") was previously purged or unregistered."));
+                    sendChat(finalRecipient, Component.text(" "));
+                } else {
+                    sendActionBar(finalRecipient, plugin.getLang().raw("msg.received-notify", "{sender}", senderName));
+                }
+            } else {
+                // Fallback no encryption
+                deliverUnencryptedMessage(sender, finalRecipient, senderName, recipientName, plaintext);
+            }
+
+            // Track for /r
+            lastSenders.put(finalRecipientUuid, senderUuid);
+            lastSenderNames.put(finalRecipientUuid, senderName);
+            lastSenders.put(senderUuid, finalRecipientUuid);
+            lastSenderNames.put(senderUuid, recipientName);
+
+            // Update rate limit
+            lastMessageTime.put(senderUuid, System.currentTimeMillis());
+
+        }).exceptionally(e -> {
+            logger.error("❌ Error routing message: " + e.getMessage());
+            sendChat(sender, plugin.getLang().get("general.error"));
+            return null;
+        });
+    }
+
+    /**
+     * Handle /r (reply) command.
+     */
+    public void routeReply(Player sender, String message) {
+        UUID lastSenderUuid = lastSenders.get(sender.getUniqueId());
+        String lastSenderName = lastSenderNames.get(sender.getUniqueId());
+
+        if (lastSenderUuid == null || lastSenderName == null) {
+            sendChat(sender, plugin.getLang().get("msg.no-reply"));
+            return;
+        }
+
+        routePrivateMessage(sender, lastSenderName, message);
+    }
+
+    /**
+     * Decrypt and show a message to a player (called by WS bridge for web→game).
+     */
+    public void deliverDecryptedMessageToPlayer(Player recipient, UUID senderUuid, String senderName,
+                                                 String ciphertext, String iv, String authTag,
+                                                 String serverContext) {
+        String decrypted = null;
+        if (senderUuid != null) {
+            decrypted = keyManager.decrypt(recipient.getUniqueId(), senderUuid, ciphertext, iv, authTag);
+        }
+
+        String displaySender = senderName + " " + serverContext;
+        Component msg = plugin.getLang().raw("msg.format",
+            "{sender}", displaySender,
+            "{message}", decrypted != null ? decrypted : "(encrypted)");
+
+        sendChat(recipient, msg);
+        if (senderUuid != null && isPurged(senderUuid)) {
+            sendChat(recipient, Component.text(" "));
+            sendChat(recipient, Component.text("          §c§lWARNING: §7This user (" + senderName + ") was previously purged or unregistered."));
+            sendChat(recipient, Component.text(" "));
+        } else {
+            sendActionBar(recipient, plugin.getLang().raw("msg.received-notify-web", "{sender}", senderName));
+        }
+
+        if (senderUuid != null) {
+            lastSenders.put(recipient.getUniqueId(), senderUuid);
+            lastSenderNames.put(recipient.getUniqueId(), senderName);
+        }
+    }
+
+    public void sendActionBarAndChat(Player player, Component msg) {
+        sendChat(player, msg);
+        sendActionBar(player, msg);
+    }
+
+    public void sendChat(Player player, Component msg) {
+        player.sendMessage(msg);
+    }
+
+    public void sendActionBar(Player player, Component msg) {
+        player.sendActionBar(msg);
+    }
+
+    // DND / toggle management (called by commands)
+
+    public boolean isDnd(UUID uuid)          { return dndPlayers.contains(uuid); }
+    public void setDnd(UUID uuid, boolean on) {
+        if (on) dndPlayers.add(uuid); else dndPlayers.remove(uuid);
+    }
+
+    public boolean isMsgDisabled(UUID uuid)            { return msgDisabledPlayers.contains(uuid); }
+    public void setMsgDisabled(UUID uuid, boolean off) {
+        if (off) msgDisabledPlayers.add(uuid); else msgDisabledPlayers.remove(uuid);
+    }
+
+    public boolean isPurged(UUID uuid)                 { return purgedPlayers.contains(uuid); }
+    public void setPurged(UUID uuid, boolean purged)   {
+        if (purged) purgedPlayers.add(uuid); else purgedPlayers.remove(uuid);
+    }
+
+    public Optional<UUID> getLastSender(UUID uuid) {
+        return Optional.ofNullable(lastSenders.get(uuid));
+    }
+
+    public void cleanup(UUID uuid) {
+        lastSenders.remove(uuid);
+        lastSenderNames.remove(uuid);
+        lastMessageTime.remove(uuid);
+        dndPlayers.remove(uuid);
+        msgDisabledPlayers.remove(uuid);
+        purgedPlayers.remove(uuid);
+    }
+
+    // ── Private ───────────────────────────────────────────────
+
+    private boolean isRateLimited(UUID uuid) {
+        long now = System.currentTimeMillis();
+        long last = lastMessageTime.getOrDefault(uuid, 0L);
+        long minInterval = 1000L / config.getRateLimitPerSecond();
+        return (now - last) < minInterval;
+    }
+
+    private void deliverUnencryptedMessage(Player sender, Player recipient,
+                                           String senderName, String recipientName, String plaintext) {
+        Component toSender = plugin.getLang().raw("msg.sent-format",
+            "{receiver}", recipientName, "{message}", plaintext);
+        Component toRecipient = plugin.getLang().raw("msg.format",
+            "{sender}", senderName, "{message}", plaintext);
+        sendChat(sender, toSender);
+        sendChat(recipient, toRecipient);
+        if (isPurged(sender.getUniqueId())) {
+            sendChat(recipient, Component.text(" "));
+            sendChat(recipient, Component.text("          §c§lWARNING: §7This user (" + senderName + ") was previously purged or unregistered."));
+            sendChat(recipient, Component.text(" "));
+        } else {
+            sendActionBar(recipient, plugin.getLang().raw("msg.received-notify", "{sender}", senderName));
+        }
+    }
+
+    private EncryptedMessage createFallbackEncryption(String plaintext) {
+        // No-op fallback — returns plaintext as "ciphertext" (used only when no keys)
+        String encoded = Base64.getEncoder().encodeToString(plaintext.getBytes());
+        return new EncryptedMessage(encoded, "AAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAA");
+    }
+}

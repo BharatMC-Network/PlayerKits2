@@ -1,0 +1,1 @@
+{"id":"bharatsync-velocity","name":"BharatSync Velocity","version":"1.0.0","description":"Velocity proxy integration for BharatSync","authors":["BharatMC"],"dependencies":[{"id":"bharatmc-login","optional":true}],"main":"net.bharatmc.sync.velocity.BharatSyncVelocity"}

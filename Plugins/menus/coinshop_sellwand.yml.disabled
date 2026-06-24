@@ -1,0 +1,152 @@
+size: 36
+menu_title: '&8Coinshop | Sell Wands'
+open_command: sellwands
+register_command: true
+items:
+
+  return:
+    material: BARRIER
+    slot: 31
+    display_name: "&#FF2424&lRETURN TO MENU"
+    lore:
+      - "&8Coinshop Category"
+      - ""
+      - "&#FF2424Information"
+      - "&fClick here to return to the"
+      - "&fmain Coinshop menu!"
+      - ""
+      - "&e‣ Click to Return"
+    click_commands:
+      - '[openmenu] coinshop'
+
+# ================= Tier 1 =================
+  'tier-1':
+    material: Blaze_Rod
+    display_name: "&#f9e110&lSELLWAND &7(&#FCFC54Tier 1&7)"
+    slot: 11
+
+
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#f9e110Information:"
+      - "&fUse this wand to quickly sell"
+      - "&fthe contents of a chest!"
+      - ""
+      - "&#f9e110● &fMultiplier: &#f9e1101.0x"
+      - "&#f9e110● &fUses: &#f9e110100"
+      - ""
+      - "&#f9e110Purchase"
+      - "&#f9e110₹ &fPrice: &#f9e110600"
+      - "&#f9e110ℹ &fBalance: &#f9e110%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] sellwand give %player_name% normal-sellwand 1'
+      - '[console] coins remove %player_name% 600'
+      - '[message] '
+      - '[message] &#f9e110[✔] &fYou successfully bought a &#f9e110Tier 1 &fSell Wand!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%bmc_coins%'
+          output: '600'
+          deny_commands:
+            - '[message] '
+            - "[message] &#f9e110[✘] &fNot enough Coins!"
+            - "[message] &#f9e110Coins: &f%bmc_coins%/600"
+            - '[message] '
+            - '[close]'
+
+
+
+# ================= Tier 2 =================
+  'tier-2':
+    material: Blaze_Rod
+    display_name: "&#2AA5FF&lSELLWAND &7(&#4EB2FBTier 2&7)"
+    slot: 13
+
+
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#2AA5FFInformation:"
+      - "&fUse this wand to quickly sell"
+      - "&fthe contents of a chest!"
+      - ""
+      - "&#2AA5FF● &fMultiplier: &#2AA5FF1.5x"
+      - "&#2AA5FF● &fUses: &#2AA5FF200"
+      - ""
+      - "&#2AA5FFPurchase"
+      - "&#2AA5FF₹ &fPrice: &#2AA5FF1500"
+      - "&#2AA5FFℹ &fBalance: &#2AA5FF%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] sellwand give %player_name% container-sellwand 1'
+      - '[console] coins remove %player_name% 1500'
+      - '[message] '
+      - '[message] &#2AA5FF[✔] &fYou successfully bought a &#2AA5FFTier 2 &fSell Wand!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%bmc_coins%'
+          output: '1500'
+          deny_commands:
+            - '[message] '
+            - "[message] &#2AA5FF[✘] &fNot enough Coins!"
+            - "[message] &#2AA5FFCoins: &f%bmc_coins%/1500"
+            - '[message] '
+            - '[close]'
+
+
+# ================= Tier 2 =================
+  'tier-3':
+    material: Blaze_Rod
+    display_name: "&#FF2A2A&lSELLWAND &7(&#FF4343Tier 3&7)"
+    slot: 15
+
+
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#FF2A2AInformation:"
+      - "&fUse this wand to quickly sell"
+      - "&fthe contents of a chest!"
+      - ""
+      - "&#FF2A2A● &fMultiplier: &#FF2A2A1.0x"
+      - "&#FF2A2A● &fUses: &#FF2A2A∞"
+      - ""
+      - "&#FF2A2APurchase"
+      - "&#FF2A2A₹ &fPrice: &#FF2A2A3500"
+      - "&#FF2A2Aℹ &fBalance: &#FF2A2A%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] sellwand give %player_name% unlimited-sellwand 1'
+      - '[console] coins remove %player_name% 3500'
+      - '[message] '
+      - '[message] &#FF2A2A[✔] &fYou successfully bought a &#FF2A2ATier 3 &fSell Wand!'
+      - '[message] '
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%bmc_coins%'
+          output: '3500'
+          deny_commands:
+            - '[message] '
+            - "[message] &#FF2A2A[✘] &fNot enough Coins!"
+            - "[message] &#FF2A2ACoins: &f%bmc_coins%/3500"
+            - '[message] '
+            - '[close]'

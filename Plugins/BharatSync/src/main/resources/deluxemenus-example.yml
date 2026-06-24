@@ -1,0 +1,245 @@
+# DeluxeMenus Configuration Example for BMC Coins Integration
+# This file shows how to integrate BMC coin commands with DeluxeMenus GUIs
+
+# Main BMC Coins Menu
+bmc-coins-menu:
+  title: "&6&lBMC Coins &7- &eWallet"
+  size: 54
+  items:
+    # Balance Display Item
+    balance-display:
+      material: GOLD_INGOT
+      slot: 13
+      display-name: "&6&lYour BMC Coins"
+      lore:
+        - "&7Current Balance: &a%bmc_balance% coins"
+        - ""
+        - "&eClick to refresh balance"
+      commands:
+        - "bmccoins balance"
+        - "tellraw %player% {\"text\":\"§6[BMC] Balance refreshed!\"}"
+    
+    # Buy Items Section
+    buy-items:
+      material: DIAMOND_SWORD
+      slot: 20
+      display-name: "&a&lBuy Items"
+      lore:
+        - "&7Purchase items with BMC coins"
+        - "&7Click to open shop"
+      commands:
+        - "tellraw %player% {\"text\":\"§e[Store] Opening item shop...\"}"
+        - "bmccoins buy diamond_sword 1"
+    
+    # Transfer Coins
+    transfer-coins:
+      material: EMERALD
+      slot: 22
+      display-name: "&b&lTransfer Coins"
+      lore:
+        - "&7Send coins to other players"
+        - "&7Click to open transfer GUI"
+      commands:
+        - "tellraw %player% {\"text\":\"§e[Store] Opening transfer menu...\"}"
+    
+    # Transaction History
+    transaction-history:
+      material: BOOK
+      slot: 24
+      display-name: "&d&lTransaction History"
+      lore:
+        - "&7View your recent transactions"
+        - "&7Click to view history"
+      commands:
+        - "bmccoins history %player% 10"
+    
+    # Close Menu
+    close-menu:
+      material: BARRIER
+      slot: 49
+      display-name: "&c&lClose Menu"
+      commands:
+        - "close"
+
+# Admin Coins Management Menu
+admin-coins-menu:
+  title: "&c&lAdmin &7- &eCoin Management"
+  size: 54
+  permission: bharatmc.store.admin
+  items:
+    # Give Coins
+    give-coins:
+      material: GOLD_BLOCK
+      slot: 20
+      display-name: "&a&lGive Coins"
+      lore:
+        - "&7Give coins to a player"
+        - "&7Click to open give GUI"
+      commands:
+        - "tellraw %player% {\"text\":\"§e[Admin] Opening give coins menu...\"}"
+    
+    # Take Coins
+    take-coins:
+      material: REDSTONE_BLOCK
+      slot: 22
+      display-name: "&c&lTake Coins"
+      lore:
+        - "&7Remove coins from a player"
+        - "&7Click to open take GUI"
+      commands:
+        - "tellraw %player% {\"text\":\"§e[Admin] Opening take coins menu...\"}"
+    
+    # Set Coins
+    set-coins:
+      material: IRON_BLOCK
+      slot: 24
+      display-name: "&e&lSet Coins"
+      lore:
+        - "&7Set a player's coin amount"
+        - "&7Click to open set GUI"
+      commands:
+        - "tellraw %player% {\"text\":\"§e[Admin] Opening set coins menu...\"}"
+    
+    # Check Player
+    check-player:
+      material: PLAYER_HEAD
+      slot: 26
+      display-name: "&b&lCheck Player"
+      lore:
+        - "&7Check player's coin information"
+        - "&7Click to open check GUI"
+      commands:
+        - "tellraw %player% {\"text\":\"§e[Admin] Opening check player menu...\"}"
+
+# Item Shop Menu
+item-shop-menu:
+  title: "&6&lItem Shop &7- &eBMC Coins"
+  size: 54
+  items:
+    # Diamond Sword
+    diamond-sword:
+      material: DIAMOND_SWORD
+      slot: 20
+      display-name: "&b&lDiamond Sword"
+      lore:
+        - "&7Price: &a100 BMC Coins"
+        - "&7Click to purchase"
+      commands:
+        - "bmccoins buy diamond_sword 1"
+        - "tellraw %player% {\"text\":\"§a[Store] Purchased Diamond Sword!\"}"
+    
+    # Diamond Pickaxe
+    diamond-pickaxe:
+      material: DIAMOND_PICKAXE
+      slot: 22
+      display-name: "&b&lDiamond Pickaxe"
+      lore:
+        - "&7Price: &a150 BMC Coins"
+        - "&7Click to purchase"
+      commands:
+        - "bmccoins buy diamond_pickaxe 1"
+        - "tellraw %player% {\"text\":\"§a[Store] Purchased Diamond Pickaxe!\"}"
+    
+    # Diamond Armor Set
+    diamond-helmet:
+      material: DIAMOND_HELMET
+      slot: 24
+      display-name: "&b&lDiamond Helmet"
+      lore:
+        - "&7Price: &a80 BMC Coins"
+        - "&7Click to purchase"
+      commands:
+        - "bmccoins buy diamond_helmet 1"
+        - "tellraw %player% {\"text\":\"§a[Store] Purchased Diamond Helmet!\"}"
+    
+    # Back to Main Menu
+    back-to-main:
+      material: ARROW
+      slot: 45
+      display-name: "&7&lBack to Main Menu"
+      commands:
+        - "openmenu bmc-coins-menu"
+
+# Transfer Coins Menu
+transfer-coins-menu:
+  title: "&b&lTransfer Coins"
+  size: 54
+  items:
+    # Transfer to Player 1
+    transfer-player1:
+      material: PLAYER_HEAD
+      slot: 20
+      display-name: "&a&lTransfer to Player1"
+      lore:
+        - "&7Send 50 coins to Player1"
+        - "&7Click to transfer"
+      commands:
+        - "bmccoins pay Player1 50"
+        - "tellraw %player% {\"text\":\"§a[Store] Transferred 50 coins to Player1!\"}"
+    
+    # Transfer to Player 2
+    transfer-player2:
+      material: PLAYER_HEAD
+      slot: 22
+      display-name: "&a&lTransfer to Player2"
+      lore:
+        - "&7Send 100 coins to Player2"
+        - "&7Click to transfer"
+      commands:
+        - "bmccoins pay Player2 100"
+        - "tellraw %player% {\"text\":\"§a[Store] Transferred 100 coins to Player2!\"}"
+    
+    # Custom Amount Transfer
+    custom-transfer:
+      material: WRITABLE_BOOK
+      slot: 24
+      display-name: "&e&lCustom Transfer"
+      lore:
+        - "&7Transfer custom amount"
+        - "&7Use: /bmccoins pay <player> <amount>"
+      commands:
+        - "tellraw %player% {\"text\":\"§e[Store] Use: /bmccoins pay <player> <amount>\"}"
+
+# Command Examples for DeluxeMenus Actions
+# These can be used in DeluxeMenus action sections:
+
+# Balance Check Action
+balance-check-action:
+  - "bmccoins balance %player%"
+  - "tellraw %player% {\"text\":\"§6[BMC] Balance checked!\"}"
+
+# Buy Item Action
+buy-item-action:
+  - "bmccoins buy %item_id% %quantity%"
+  - "tellraw %player% {\"text\":\"§a[Store] Item purchased!\"}"
+
+# Transfer Coins Action
+transfer-coins-action:
+  - "bmccoins pay %target_player% %amount%"
+  - "tellraw %player% {\"text\":\"§a[Store] Coins transferred!\"}"
+
+# Admin Give Coins Action
+admin-give-action:
+  - "bmccoins give %target_player% %amount%"
+  - "tellraw %player% {\"text\":\"§a[Admin] Coins given!\"}"
+
+# Admin Take Coins Action
+admin-take-action:
+  - "bmccoins take %target_player% %amount%"
+  - "tellraw %player% {\"text\":\"§c[Admin] Coins taken!\"}"
+
+# Admin Set Coins Action
+admin-set-action:
+  - "bmccoins set %target_player% %amount%"
+  - "tellraw %player% {\"text\":\"§e[Admin] Coins set!\"}"
+
+# Admin Reset Coins Action
+admin-reset-action:
+  - "bmccoins reset %target_player%"
+  - "tellraw %player% {\"text\":\"§c[Admin] Coins reset!\"}"
+
+# Check Player Action
+check-player-action:
+  - "bmccoins check %target_player%"
+  - "tellraw %player% {\"text\":\"§b[Admin] Player info checked!\"}"
+

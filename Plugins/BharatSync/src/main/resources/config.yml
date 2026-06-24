@@ -1,0 +1,229 @@
+# ================================================
+# BharatMC Store Backend Plugin Configuration
+# ================================================
+# This file contains all configurable options for the Backend plugin
+#
+# Additional Configuration Files:
+# - verification.yml - Verification system settings (recommended)
+# - coins.yml - BMC coins operation settings (recommended)
+# - broadcast.yml - (unused)
+# - messages.yml - Message localization (required)
+# - actionbar.yml - Action bar notifications (optional)
+#
+# See README_CONFIG.md for complete configuration guide
+
+
+# ================================================
+# SERVER CONFIGURATION
+# ================================================
+# Server name - set to: survival, skyblock, lobby, etc.
+# Can be overridden with SERVER_NAME environment variable
+server-name: "survival"
+
+# ================================================
+# POLLING & PERFORMANCE CONFIGURATION
+# ================================================
+# How often to check for new commands (seconds)
+# Can be overridden with POLL_INTERVAL environment variable
+poll-interval: 30
+
+# Maximum commands to process per poll cycle
+max-commands-per-poll: 50
+
+# Command processing timeout (seconds)
+command-timeout: 10
+
+# ================================================
+# DEBUG & LOGGING CONFIGURATION
+# ================================================
+# Enable debug mode for detailed logging
+# When enabled: Shows ALL logs (API requests, responses, database queries, cache operations, performance metrics)
+# When disabled: Shows only IMPORTANT logs (errors, warnings, command executions, donor announcements)
+debug-mode: false
+
+# Log level: TRACE, DEBUG, INFO, WARN, ERROR
+log-level: "INFO"
+
+# Log API requests and responses (only works when debug-mode is enabled)
+log-api-requests: false
+
+# Log database operations (only works when debug-mode is enabled)
+log-database-operations: ${LOG_DATABASE_OPERATIONS:false}
+
+# Log performance metrics (only works when debug-mode is enabled)
+log-performance-metrics: ${LOG_PERFORMANCE_METRICS:false}
+
+# Log cache operations (only works when debug-mode is enabled)
+log-cache-operations: ${LOG_CACHE_OPERATIONS:false}
+
+# ================================================
+# PLAYER HANDLING CONFIGURATION
+# ================================================
+# How long to wait for offline players (seconds)
+offline-player-timeout: 300
+
+# Maximum offline player jobs to queue
+max-offline-jobs: 100
+
+# Send notifications to players about queued items
+player-notifications: true
+
+# ================================================
+# NETWORK CONFIGURATION
+# ================================================
+# HTTP request timeout (seconds)
+http-timeout: 15
+
+# Connection timeout (seconds)
+connection-timeout: 10
+
+# Retry failed requests
+retry-failed-requests: true
+
+# Maximum retry attempts
+max-retry-attempts: 3
+
+# ================================================
+# SECURITY CONFIGURATION
+# ================================================
+# Validate API responses
+validate-api-responses: true
+
+# Rate limiting (requests per minute)
+rate-limit: 60
+
+# Allowed Plugins for Internal API Access
+# Plugins starting with 'BharatMC' are allowed by default.
+# Add other trusted plugin names here.
+api:
+  allowed-plugins:
+    - "MyTrustedPlugin"
+
+# ================================================
+# REDIS REAL-TIME SYNC
+# ================================================
+# Enable Redis for sub-millisecond command delivery.
+# Connection details are securely hardcoded in the plugin backend.
+redis:
+  enabled: true
+
+# ================================================
+# FEATURE TOGGLES
+# ================================================
+# Enable command execution
+enable-command-execution: true
+
+# Enable offline player handling
+enable-offline-handling: true
+
+# Enable player join detection
+enable-player-join: true
+
+# ================================================
+# ACCOUNT LINKING CONFIGURATION
+# ================================================
+# Note: Detailed account linking settings are in verification.yml
+# This section contains quick overrides (legacy support)
+# (Config key 'verification' kept for backward compatibility)
+
+verification:
+  # Require account linking for in-game coin operations (balance, pay, buy, etc.)
+  # Set to false to allow players to use coins immediately after joining
+  # Set to true to require web store account linking for all coin operations
+  require-for-ingame-operations: false
+  
+  # Require account linking for web store BMC coin purchases
+  # This should always be true for security (proves ownership of in-game account)
+  require-for-webstore-purchases: true
+  
+  # Auto-create User accounts for in-game players (when they join/use coins)
+  # When true: Creates web store account automatically when player uses coins
+  # When false: Players must register on web store first
+  auto-create-accounts: true
+  
+  # Enable account linking reminders in-game
+  # When false: No reminders sent (useful if linking not required for in-game)
+  enable-ingame-reminders: false
+  
+  # Use separate verification.yml file (recommended)
+  use-separate-config: true
+
+# ================================================
+# NOTIFICATION CONFIGURATION
+# ================================================
+# Show full message in initial notification (true) or just title + preview (false)
+show-full-message: false
+
+# Maximum characters to show in preview (when show-full-message is false)
+preview-length: 80
+
+# Enable reminder notifications for announcements/changelogs
+enable-reminders: true
+
+# Reminder intervals in minutes (e.g., [30, 60, 120] = remind after 30min, 1hr, 2hr)
+reminder-intervals: [30, 60, 120]
+
+# Maximum number of reminders per announcement/changelog
+max-reminders: 3
+
+# Reminder message format
+reminder-message: "&7Reminder: &e{title} &7- Click here: &b{link}"
+
+# ================================================
+# MESSAGES & LOCALIZATION
+# ================================================
+# Default language for messages
+language: "en"
+
+# Custom message prefix
+message-prefix: "§a[Store]"
+
+# Currency symbol used in placeholders and messages
+currency-symbol: ""
+
+# ================================================
+# PLUGIN INFORMATION
+# ================================================
+plugin-version: "1.0.1"
+config-version: "2.2"
+
+# ================================================
+# NPC SKIN SYNC
+# ================================================
+# Automatically updates FancyNPCs skins when leaderboards refresh
+npc-sync:
+  enabled: true
+  # Format: <leaderboard_type>_<rank>: "npc_name"
+  # Valid leaderboard types: monthly_donors, leaderboard_donators, leaderboard_coins
+  leaderboards:
+    # --- Top 3 Monthly Donators ---
+    monthly_donors_1: "top_monthly_1"
+    monthly_donors_2: "top_monthly_2"
+    monthly_donors_3: "top_monthly_3"
+    
+    # --- Top 3 Coins ---
+    leaderboard_coins_1: "top_coins_1"
+    leaderboard_coins_2: "top_coins_2"
+    leaderboard_coins_3: "top_coins_3"
+
+    # --- Top 3 Voters ---
+    leaderboard_voters_1: "top_voters_1"
+    leaderboard_voters_2: "top_voters_2"
+    leaderboard_voters_3: "top_voters_3"
+
+# ================================================
+# REWARDS CONFIGURATION (PLACEHOLDER)
+# ================================================
+# Note: Rewards are currently managed exclusively in the web panel. 
+# This section is kept here for future reference/formatting as requested.
+# rewards:
+#   vote-party:
+#     commands:
+#       - "eco give {player} 1000"
+#       - "give {player} diamond 1"
+#   daily-bonus:
+#     commands:
+#       - "eco give {player} 500"
+#   vote-rewards:
+#     commands:
+#       - "eco give {player} 100"

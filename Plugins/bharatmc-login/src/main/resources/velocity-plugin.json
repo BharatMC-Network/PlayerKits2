@@ -1,0 +1,10 @@
+{
+  "id": "bharatmc-login",
+  "name": "BharatMC-Login",
+  "version": "${version}",
+  "description": "Custom High-Performance Auth system for BharatMC",
+  "authors": [
+    "brdshado"
+  ],
+  "main": "com.bharatmc.login.BharatLogin"
+}

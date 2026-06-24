@@ -1,0 +1,550 @@
+package com.sryel.bharatcore.commands;
+
+import com.sryel.bharatcore.BharatCore;
+import com.sryel.bharatcore.utils.CC;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.WeatherType;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.SkullMeta;
+import com.sryel.bharatcore.gui.PerksMenu;
+import revxrsal.commands.annotation.Command;
+import revxrsal.commands.annotation.Default;
+import revxrsal.commands.annotation.Description;
+import revxrsal.commands.annotation.Optional;
+import revxrsal.commands.bukkit.annotation.CommandPermission;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+public class PerkCommands implements Listener {
+
+    private final BharatCore plugin;
+
+    /** Players currently in god mode — cleared on quit. */
+    private final Set<UUID> godPlayers = ConcurrentHashMap.newKeySet();
+
+    public PerkCommands(BharatCore plugin) {
+        this.plugin = plugin;
+    }
+
+    // ──────────────────────────────────────────────────────────────────────────
+    //  Internal helpers
+    // ──────────────────────────────────────────────────────────────────────────
+
+    private boolean onCooldown(Player player, String perkName) {
+        return plugin.getPerkCooldownManager().isOnCooldown(player, perkName);
+    }
+
+    /** Called from JoinLeaveListener on player quit to free memory. */
+    public void handleQuit(UUID uuid) {
+        godPlayers.remove(uuid);
+    }
+
+    // ──────────────────────────────────────────────────────────────────────────
+    //  Events
+    // ──────────────────────────────────────────────────────────────────────────
+
+    /** Cancel all damage for players in god mode. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onEntityDamage(EntityDamageEvent event) {
+        if (event.getEntity() instanceof Player p && godPlayers.contains(p.getUniqueId())) {
+            event.setCancelled(true);
+        }
+    }
+
+    // ──────────────────────────────────────────────────────────────────────────
+    //  Perk Commands
+    // ──────────────────────────────────────────────────────────────────────────
+
+    @Command("heal")
+    @Description("Heal yourself or another player")
+    @CommandPermission("bharatcore.perks.heal")
+    public void heal(Player sender, @Optional Player target) {
+        if (onCooldown(sender, "heal")) return;
+
+        Player p = (target != null) ? target : sender;
+        if (target != null && !sender.hasPermission("bharatcore.perks.heal.others")) {
+            CC.send(sender, "<red>You don't have permission to heal others!");
+            return;
+        }
+
+        p.setHealth(p.getMaxHealth());
+        p.setFoodLevel(20);
+        p.setFireTicks(0);
+        p.getActivePotionEffects().forEach(effect -> p.removePotionEffect(effect.getType()));
+
+        CC.send(p, "<green>You have been healed!");
+        if (target != null && target != sender) {
+            CC.send(sender, "<green>You healed <white>" + target.getName() + "<green>!");
+        }
+    }
+
+    @Command("feed")
+    @Description("Restore your hunger")
+    @CommandPermission("bharatcore.perks.feed")
+    public void feed(Player sender, @Optional Player target) {
+        if (onCooldown(sender, "feed")) return;
+
+        Player p = (target != null) ? target : sender;
+        if (target != null && !sender.hasPermission("bharatcore.perks.feed.others")) {
+            CC.send(sender, "<red>You don't have permission to feed others!");
+            return;
+        }
+
+        p.setFoodLevel(20);
+        p.setSaturation(20);
+        CC.send(p, "<green>Your hunger has been restored!");
+        if (target != null && target != sender) {
+            CC.send(sender, "<green>You fed <white>" + target.getName() + "<green>!");
+        }
+    }
+
+    @Command("ptime")
+    @Description("Set your personal time")
+    @CommandPermission("bharatcore.perks.ptime")
+    public void ptime(Player p, @Default("reset") String time) {
+        if (onCooldown(p, "ptime")) return;
+
+        if (time.equalsIgnoreCase("reset")) {
+            p.resetPlayerTime();
+            CC.send(p, "<green>Your personal time has been reset to server time.");
+            return;
+        }
+
+        long ticks;
+        switch (time.toLowerCase()) {
+            case "day"      -> ticks = 1000;
+            case "noon"     -> ticks = 6000;
+            case "night"    -> ticks = 13000;
+            case "midnight" -> ticks = 18000;
+            default -> {
+                try {
+                    ticks = Long.parseLong(time);
+                } catch (NumberFormatException e) {
+                    CC.send(p, "<red>Invalid time! Use: day, noon, night, midnight, reset, or a number.");
+                    return;
+                }
+            }
+        }
+        p.setPlayerTime(ticks, false);
+        CC.send(p, "<green>Your personal time has been set to <white>" + time + "<green>.");
+    }
+
+    @Command("pweather")
+    @Description("Set your personal weather")
+    @CommandPermission("bharatcore.perks.pweather")
+    public void pweather(Player p, @Default("reset") String weather) {
+        if (onCooldown(p, "pweather")) return;
+
+        if (weather.equalsIgnoreCase("reset")) {
+            p.resetPlayerWeather();
+            CC.send(p, "<green>Your personal weather has been reset to server weather.");
+            return;
+        }
+
+        if (weather.equalsIgnoreCase("sun") || weather.equalsIgnoreCase("clear")) {
+            p.setPlayerWeather(WeatherType.CLEAR);
+            CC.send(p, "<green>Your personal weather has been set to <white>SUNNY<green>.");
+        } else if (weather.equalsIgnoreCase("rain") || weather.equalsIgnoreCase("storm")) {
+            p.setPlayerWeather(WeatherType.DOWNFALL);
+            CC.send(p, "<green>Your personal weather has been set to <white>RAINING<green>.");
+        } else {
+            CC.send(p, "<red>Invalid weather! Use: sun, rain, or reset.");
+        }
+    }
+
+    @Command({"craft", "workbench", "wb"})
+    @Description("Open a virtual crafting table")
+    @CommandPermission("bharatcore.perks.craft")
+    public void craft(Player p) {
+        if (onCooldown(p, "craft")) return;
+        p.openWorkbench(p.getLocation(), true);
+        p.setMetadata("bharatcore_virtual_inv", new org.bukkit.metadata.FixedMetadataValue(plugin, p.getOpenInventory().getTopInventory()));
+    }
+
+    @Command({"enderchest", "ec"})
+    @Description("Open your virtual ender chest")
+    @CommandPermission("bharatcore.perks.ec")
+    public void enderchest(Player p) {
+        if (onCooldown(p, "ec")) return;
+        p.openInventory(p.getEnderChest());
+    }
+
+    @Command("anvil")
+    @Description("Open a virtual anvil")
+    @CommandPermission("bharatcore.perks.anvil")
+    public void anvil(Player p) {
+        if (onCooldown(p, "anvil")) return;
+        p.openAnvil(p.getLocation(), true);
+        p.setMetadata("bharatcore_virtual_inv", new org.bukkit.metadata.FixedMetadataValue(plugin, p.getOpenInventory().getTopInventory()));
+    }
+
+    @Command("grindstone")
+    @Description("Open a virtual grindstone")
+    @CommandPermission("bharatcore.perks.grindstone")
+    public void grindstone(Player p) {
+        if (onCooldown(p, "grindstone")) return;
+        p.openGrindstone(p.getLocation(), true);
+        p.setMetadata("bharatcore_virtual_inv", new org.bukkit.metadata.FixedMetadataValue(plugin, p.getOpenInventory().getTopInventory()));
+    }
+
+    @Command("stonecutter")
+    @Description("Open a virtual stonecutter")
+    @CommandPermission("bharatcore.perks.stonecutter")
+    public void stonecutter(Player p) {
+        if (onCooldown(p, "stonecutter")) return;
+        p.openStonecutter(p.getLocation(), true);
+        p.setMetadata("bharatcore_virtual_inv", new org.bukkit.metadata.FixedMetadataValue(plugin, p.getOpenInventory().getTopInventory()));
+    }
+
+    @Command("loom")
+    @Description("Open a virtual loom")
+    @CommandPermission("bharatcore.perks.loom")
+    public void loom(Player p) {
+        if (onCooldown(p, "loom")) return;
+        p.openLoom(p.getLocation(), true);
+        p.setMetadata("bharatcore_virtual_inv", new org.bukkit.metadata.FixedMetadataValue(plugin, p.getOpenInventory().getTopInventory()));
+    }
+
+    @Command("cartography")
+    @Description("Open a virtual cartography table")
+    @CommandPermission("bharatcore.perks.cartography")
+    public void cartography(Player p) {
+        if (onCooldown(p, "cartography")) return;
+        p.openCartographyTable(p.getLocation(), true);
+        p.setMetadata("bharatcore_virtual_inv", new org.bukkit.metadata.FixedMetadataValue(plugin, p.getOpenInventory().getTopInventory()));
+    }
+
+    @Command("smithing")
+    @Description("Open a virtual smithing table")
+    @CommandPermission("bharatcore.perks.smithing")
+    public void smithing(Player p) {
+        if (onCooldown(p, "smithing")) return;
+        p.openSmithingTable(p.getLocation(), true);
+        p.setMetadata("bharatcore_virtual_inv", new org.bukkit.metadata.FixedMetadataValue(plugin, p.getOpenInventory().getTopInventory()));
+    }
+
+    @Command("enchant")
+    @Description("Open a virtual enchanting table")
+    @CommandPermission("bharatcore.perks.enchant")
+    public void enchant(Player p) {
+        if (onCooldown(p, "enchant")) return;
+        p.openEnchanting(p.getLocation(), true);
+        p.setMetadata("bharatcore_virtual_inv", new org.bukkit.metadata.FixedMetadataValue(plugin, p.getOpenInventory().getTopInventory()));
+    }
+
+    @Command("enchantadmin")
+    @Description("Directly apply an enchantment to the item in your hand")
+    @CommandPermission("bharatcore.enchant.admin")
+    public void enchantAdmin(Player sender, 
+                             @revxrsal.commands.annotation.Suggest("@enchantments") org.bukkit.enchantments.Enchantment enchantment, 
+                             @Default("1") int level) {
+        ItemStack item = sender.getInventory().getItemInMainHand();
+        
+        if (item.getType() == Material.AIR) {
+            CC.send(sender, "<red>You must be holding an item to enchant it!");
+            return;
+        }
+
+        if (level < 0 || level > 255) {
+            CC.send(sender, "<red>Enchantment level must be between 0 and 255!");
+            return;
+        }
+
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return;
+
+        String enchantName = enchantment.getKey().getKey();
+        if (level == 0) {
+            meta.removeEnchant(enchantment);
+            item.setItemMeta(meta);
+            CC.send(sender, "<green>Removed <white>" + enchantName + "<green> from your item.");
+        } else {
+            // This will ALWAYS replace the old level with the new one
+            meta.addEnchant(enchantment, level, true);
+            item.setItemMeta(meta);
+            CC.send(sender, "<green>Applied <white>" + enchantName + " " + level + "<green> to your item (replaced old level).");
+        }
+    }
+
+    @Command("hat")
+    @Description("Wear the item in your hand as a hat")
+    @CommandPermission("bharatcore.perks.hat")
+    public void hat(Player p) {
+        if (onCooldown(p, "hat")) return;
+
+        ItemStack inHand = p.getInventory().getItemInMainHand();
+        if (inHand.getType() == Material.AIR) {
+            CC.send(p, "<red>You must be holding an item to use it as a hat!");
+            return;
+        }
+
+        ItemStack currentHat = p.getInventory().getHelmet();
+        p.getInventory().setHelmet(inHand);
+        p.getInventory().setItemInMainHand(currentHat);
+        CC.send(p, "<green>Enjoy your new hat!");
+    }
+
+    @Command("condense")
+    @Description("Turn ingots into blocks automatically")
+    @CommandPermission("bharatcore.perks.condense")
+    public void condense(Player p) {
+        if (onCooldown(p, "condense")) return;
+
+        Map<Material, Material> map = new HashMap<>();
+        map.put(Material.IRON_INGOT,      Material.IRON_BLOCK);
+        map.put(Material.GOLD_INGOT,      Material.GOLD_BLOCK);
+        map.put(Material.DIAMOND,         Material.DIAMOND_BLOCK);
+        map.put(Material.EMERALD,         Material.EMERALD_BLOCK);
+        map.put(Material.LAPIS_LAZULI,    Material.LAPIS_BLOCK);
+        map.put(Material.REDSTONE,        Material.REDSTONE_BLOCK);
+        map.put(Material.COAL,            Material.COAL_BLOCK);
+        map.put(Material.COPPER_INGOT,    Material.COPPER_BLOCK);
+        map.put(Material.NETHERITE_INGOT, Material.NETHERITE_BLOCK);
+
+        int condensedCount = 0;
+        for (Map.Entry<Material, Material> entry : map.entrySet()) {
+            int amount = 0;
+            for (ItemStack item : p.getInventory().getContents()) {
+                if (item != null && item.getType() == entry.getKey()) {
+                    amount += item.getAmount();
+                }
+            }
+            int blocks = amount / 9;
+            if (blocks > 0) {
+                p.getInventory().remove(entry.getKey());
+                int remaining = amount % 9;
+                if (remaining > 0) p.getInventory().addItem(new ItemStack(entry.getKey(), remaining));
+                Map<Integer, ItemStack> overflow = p.getInventory().addItem(new ItemStack(entry.getValue(), blocks));
+                if (!overflow.isEmpty()) {
+                    for (ItemStack item : overflow.values()) {
+                        p.getWorld().dropItemNaturally(p.getLocation(), item);
+                    }
+                }
+                condensedCount += blocks;
+            }
+        }
+
+        if (condensedCount > 0) {
+            CC.send(p, "<green>Condensed your ingots into <white>" + condensedCount + " <green>blocks!");
+        } else {
+            CC.send(p, "<red>No items to condense in your inventory.");
+        }
+    }
+
+    @Command("top")
+    @Description("Teleport to the highest block")
+    @CommandPermission("bharatcore.perks.top")
+    public void top(Player p) {
+        if (onCooldown(p, "top")) return;
+        Block highest = p.getWorld().getHighestBlockAt(p.getLocation());
+        p.teleport(highest.getLocation().add(0.5, 1, 0.5).setDirection(p.getLocation().getDirection()));
+        CC.send(p, "<green>Teleported to the top!");
+    }
+
+    @Command("near")
+    @Description("See nearby players")
+    @CommandPermission("bharatcore.perks.near")
+    public void near(Player p) {
+        if (onCooldown(p, "near")) return;
+
+        double radius = 200;
+        StringBuilder sb = new StringBuilder("<#7AFB00><bold>Nearby Players:</bold> ");
+        boolean found = false;
+
+        for (Player target : p.getWorld().getPlayers()) {
+            if (target == p) continue;
+            double dist = p.getLocation().distance(target.getLocation());
+            if (dist <= radius) {
+                if (found) sb.append("<gray>, ");
+                sb.append("<white>").append(target.getName()).append(" <gray>(").append((int) dist).append("m)");
+                found = true;
+            }
+        }
+
+        if (!found) {
+            CC.send(p, "<red>No players nearby.");
+        } else {
+            CC.send(p, sb.toString());
+        }
+    }
+
+    @Command({"trash", "disposal"})
+    @Description("Open a trash menu")
+    @CommandPermission("bharatcore.perks.trash")
+    public void trash(Player p) {
+        if (onCooldown(p, "trash")) return;
+        p.openInventory(Bukkit.createInventory(null, 36, CC.parseMixed("<red>Disposal (Items will be deleted)")));
+    }
+
+    @Command({"repair", "fix"})
+    @Description("Repair the item in your hand")
+    @CommandPermission("bharatcore.perks.repair")
+    public void repair(Player p) {
+        if (onCooldown(p, "repair")) return;
+
+        ItemStack item = p.getInventory().getItemInMainHand();
+        if (item.getType() == Material.AIR) {
+            CC.send(p, "<red>You must be holding an item to repair it!");
+            return;
+        }
+
+        ItemMeta meta = item.getItemMeta();
+        if (!(meta instanceof Damageable damageable)) {
+            CC.send(p, "<red>This item cannot be repaired!");
+            return;
+        }
+
+        if (damageable.getDamage() == 0) {
+            CC.send(p, "<yellow>This item is already at full durability.");
+            return;
+        }
+
+        damageable.setDamage(0);
+        item.setItemMeta(meta);
+        CC.send(p, plugin.getConfig().getString("perk-settings.repair-success", "&bPERKS &6• &7Your item has been &arepaired&7."));
+        CC.send(p, "<green>Your item has been repaired!");
+        p.playSound(p.getLocation(), Sound.BLOCK_ANVIL_USE, 1.0f, 1.0f);
+    }
+
+    // ──────────────────────────────────────────────────────────────────────────
+    //  New Perks
+    // ──────────────────────────────────────────────────────────────────────────
+
+    @Command({"ext", "extinguish"})
+    @Description("Extinguish fire on yourself or another player")
+    @CommandPermission("bharatcore.perks.ext")
+    public void ext(Player sender, @Optional Player target) {
+        if (onCooldown(sender, "ext")) return;
+
+        Player p = (target != null) ? target : sender;
+        if (target != null && !sender.hasPermission("bharatcore.perks.ext.others")) {
+            CC.send(sender, "<red>You don't have permission to extinguish others!");
+            return;
+        }
+
+        if (p.getFireTicks() <= 0) {
+            CC.send(sender, "<yellow>" + (p == sender ? "You are" : p.getName() + " is") + " not on fire!");
+            return;
+        }
+
+        p.setFireTicks(0);
+        CC.send(p, "<green>You have been extinguished!");
+        if (target != null && target != sender) {
+            CC.send(sender, "<green>You extinguished <white>" + target.getName() + "<green>!");
+        }
+    }
+
+    @Command("god")
+    @Description("Toggle invincibility for yourself or another player")
+    @CommandPermission("bharatcore.perks.god")
+    public void god(Player sender, @Optional Player target) {
+        if (onCooldown(sender, "god")) return;
+
+        Player p = (target != null) ? target : sender;
+        if (target != null && !sender.hasPermission("bharatcore.perks.god.others")) {
+            CC.send(sender, "<red>You don't have permission to toggle god mode for others!");
+            return;
+        }
+
+        boolean nowGod = godPlayers.add(p.getUniqueId());
+        if (!nowGod) {
+            // Was already in set → toggle off
+            godPlayers.remove(p.getUniqueId());
+            CC.send(p, "<red><bold>✗</bold> <gray>God mode <red>disabled<gray>.");
+            if (target != null && target != sender) {
+                CC.send(sender, "<gray>Disabled god mode for <white>" + p.getName() + "<gray>.");
+            }
+        } else {
+            CC.send(p, "<green><bold>✔</bold> <gray>God mode <green>enabled<gray>.");
+            if (target != null && target != sender) {
+                CC.send(sender, "<gray>Enabled god mode for <white>" + p.getName() + "<gray>.");
+            }
+        }
+    }
+
+    @Command({"ci", "clearinventory", "clearinv"})
+    @Description("Clear your own inventory")
+    @CommandPermission("bharatcore.perks.ci")
+    public void clearInventory(Player sender, @Optional Player target) {
+        if (onCooldown(sender, "ci")) return;
+
+        Player p = (target != null) ? target : sender;
+        if (target != null && !sender.hasPermission("bharatcore.perks.ci.others")) {
+            CC.send(sender, "<red>You don't have permission to clear others' inventory!");
+            return;
+        }
+
+        p.getInventory().clear();
+        CC.send(p, "<green>Your inventory has been cleared!");
+        if (target != null && target != sender) {
+            CC.send(sender, "<green>Cleared <white>" + p.getName() + "'s<green> inventory!");
+        }
+    }
+
+    @Command("suicide")
+    @Description("End your own life")
+    @CommandPermission("bharatcore.perks.suicide")
+    public void suicide(Player p) {
+        if (onCooldown(p, "suicide")) return;
+
+        // Temporarily remove god mode so suicide works
+        boolean wasGod = godPlayers.remove(p.getUniqueId());
+        p.setHealth(0);
+        if (wasGod) {
+            // Re-add god mode so it persists after respawn if they still have perm
+            // (Death removes the player from godPlayers — they re-toggle manually)
+        }
+    }
+
+    @Command("skull")
+    @Description("Get a player head with your skin")
+    @CommandPermission("bharatcore.perks.skull")
+    public void skull(Player sender, @Optional Player target) {
+        if (onCooldown(sender, "skull")) return;
+
+        Player owner = (target != null) ? target : sender;
+        if (target != null && !sender.hasPermission("bharatcore.perks.skull.others")) {
+            CC.send(sender, "<red>You don't have permission to get other players' skulls!");
+            return;
+        }
+
+        ItemStack skull = new ItemStack(Material.PLAYER_HEAD);
+        SkullMeta meta = (SkullMeta) skull.getItemMeta();
+        meta.setOwningPlayer(owner);
+        meta.displayName(CC.parseMixed("<white>" + owner.getName() + "'s Head"));
+        skull.setItemMeta(meta);
+
+        java.util.Map<Integer, ItemStack> leftover = sender.getInventory().addItem(skull);
+        if (!leftover.isEmpty()) {
+            CC.send(sender, "<red>Your inventory is full!");
+        } else {
+            CC.send(sender, "<green>Added <white>" + owner.getName() + "'s head<green> to your inventory!");
+        }
+    }
+
+    @Command("perks")
+    @Description("Open the perks selection menu")
+    public void perks(Player sender) {
+        if (!plugin.isModuleEnabled("perks")) {
+            CC.send(sender, "<red>The perks module is disabled.");
+            return;
+        }
+        new PerksMenu(sender, 1).open();
+    }
+}

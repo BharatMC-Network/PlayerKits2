@@ -1,0 +1,815 @@
+title: "<dark_gray>Tags Selector - Page {page}/{max_page}"
+size: 54
+
+# The slots where tags will be dynamically populated.
+tag-slots:
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+
+filler:
+  material: BLACK_STAINED_GLASS_PANE
+  name: " "
+  slots: [0,1,2,3,4,5,6,7,8,9, 17,18, 26,27, 35,36,37,38,39,40,41,42,43,44, 47,51,52,53]
+
+toggle-button:
+  slot: 46
+
+next-page:
+  slot: 50
+  material: ARROW
+  name: "<green>Next Page"
+
+prev-page:
+  slot: 48
+  material: ARROW
+  name: "<red>Previous Page"
+
+close-button:
+  slot: 49
+  material: BARRIER
+  name: "<red><bold>CLOSE"
+
+reset-button:
+  slot: 45
+  material: CAULDRON
+  name: "<red><bold>CLEAR TAG"
+  lore:
+    - "<gray>Click to remove your current tag"
+
+# Global Lores injected at the bottom of the item dynamically
+status-lores:
+  equipped:
+    - ""
+    - "<green>■ <bold>CURRENTLY EQUIPPED"
+  unlocked:
+    - ""
+    - "<green>■ Status: Unlocked"
+    - "<yellow>► Click to equip!"
+  locked:
+    - ""
+    - "<red>■ Status: Locked"
+    - "<#FFD300>₹ <white>Price: <#FFD300>{price} Coins"
+    - "<gray>Click to purchase this tag!"
+
+# ---------------------------------------------
+# Tag definitions
+# ---------------------------------------------
+# price:    (integer) — coin cost in the coinshop. Remove to hide from shop.
+# commands: (list)    — optional DeluxeMenus-style actions executed on purchase.
+#           If omitted, the shop auto-grants the 'permission' node.
+#   Supported:  [givepermission] <node>
+#               [console] <command>
+#               [player] <command>
+#               [message] <text>
+# permission: override default bharatcore.tag.<id>
+# ---------------------------------------------
+# ---------------------------------------------
+# Tag definitions
+# ---------------------------------------------
+tags:
+  # ================= COMMON TAGS: 200 Coins =================
+  noob:
+    name: '<#808080><bold>Noob Tag'
+    tag-string: "&8[&7ɴ&#808080ᴏ&#909090ᴏ&#A0A0A0ʙ&8]"
+    permission: "bharatcore.tag.noob"
+    price: 200
+    lore:
+      - "<gray>Let everyone know your status."
+    commands:
+      - "[givepermission] bharatcore.tag.noob"
+
+  gamer:
+    name: '<#00FF88><bold>Gamer Tag'
+    tag-string: "&8[&#00FF88ɢ&#1BFF94ᴀ&#37FF9Fᴍ&#52FFAAᴇ&#6EFFB5ʀ&8]"
+    permission: "bharatcore.tag.gamer"
+    price: 200
+    lore:
+      - "<gray>True gamers only."
+    commands:
+      - "[givepermission] bharatcore.tag.gamer"
+
+  grinder:
+    name: '<#FFAA00><bold>Grinder Tag'
+    tag-string: "&8[&#FFAA00ɢ&#FFB41Aʀ&#FFBE33ɪ&#FFC84Dɴ&#FFD266ᴅ&#FFDC80ᴇ&#FFE699ʀ&8]"
+    permission: "bharatcore.tag.grinder"
+    price: 200
+    lore:
+      - "<gray>Respect the daily grind."
+    commands:
+      - "[givepermission] bharatcore.tag.grinder"
+
+  survival:
+    name: '<#F1FF00><bold>Survival Tag'
+    tag-string: "&#F1FF00ꜱ&#F3ED05ᴜ&#F4DC09ʀ&#F6CA0Eᴠ&#F5B611ɪ&#F2A113ᴠ&#EE8B15ᴀ&#EB7617ʟ"
+    permission: "bharatcore.tag.survival"
+    price: 200
+    lore:
+      - "<gray>Built for the grind."
+      - "<yellow>Survive. Expand. Dominate."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.survival"
+
+  rabbit:
+    name: '<#4AB833><bold>Rabbit Tag'
+    tag-string: "&#4AB833ʀ&#6BC629ᴀ&#8DD41Fʙ&#AEE314ʙ&#D0F10Aɪ&#F1FF00ᴛ"
+    permission: "bharatcore.tag.rabbit"
+    price: 200
+    lore:
+      - "<gray>Fast and agile."
+      - "<green>Stay ahead of everyone."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.rabbit"
+
+  fishy:
+    name: '<#3692F8><bold>Fishy Tag'
+    tag-string: "&#3692F8ꜰ&#3F7FEDɪ&#486CE2ꜱ&#4751E7ʜ&#4635EBʏ"
+    permission: "bharatcore.tag.fishy"
+    price: 200
+    lore:
+      - "<gray>Something feels off..."
+      - "<blue>Swim through anything."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.fishy"
+
+  leaflet:
+    name: '<#37CA20><bold>Leaflet Tag'
+    tag-string: "&#37CA20ʟ&#2ED31Cᴇ&#25DC18ᴀ&#1CE514ꜰ&#12ED0Fʟ&#09F60Bᴇ&#00FF07ᴛ"
+    permission: "bharatcore.tag.leaflet"
+    price: 200
+    lore:
+      - "<gray>Nature’s blessing."
+      - "<green>Grow beyond limits."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.leaflet"
+
+  spring:
+    name: '<#03FF00><bold>Spring Tag'
+    tag-string: "&#03FF00ꜱ&#05FF17ᴘ&#07FF2Fʀ&#08FF46ɪ&#0AFF5Eɴ&#0CFF75ɢ"
+    permission: "bharatcore.tag.spring"
+    price: 200
+    lore:
+      - "<gray>Fresh beginnings."
+      - "<green>Everything blooms."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.spring"
+
+  minecraft:
+    name: '<#3AD51A><bold>Minecraft Tag'
+    tag-string: "&#3AD51Aᴍ&#33DA32ɪ&#2CE049ɴ&#24E561ᴇ&#1DEA78ᴄ&#16EF90ʀ&#0FF5A7ᴀ&#07FABFꜰ&#00FFD6ᴛ"
+    permission: "bharatcore.tag.minecraft"
+    price: 200
+    lore:
+      - "<gray>The core of it all."
+      - "<green>True survival legend."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.minecraft"
+
+  maze:
+    name: '<#FF0000><bold>Maze Tag'
+    tag-string: "&#FF0000ᴍ&#FF3000ᴀ&#FF6100ᴢ&#FF9100ᴇ"
+    permission: "bharatcore.tag.maze"
+    price: 200
+    lore:
+      - "<gray>Lost but never stuck."
+      - "<gold>Find your own path."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.maze"
+
+  copper:
+    name: '<#B87333><bold>Copper Tag'
+    tag-string: "&#B87333ᴄ&#B87333ᴏ&#B87333ᴘ&#B87333ᴘ&#B87333ᴇ&#B87333ʀ"
+    permission: "bharatcore.tag.copper"
+    price: 200
+    lore:
+      - "<gray>Simple but strong."
+      - "<gold>Foundation of wealth."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.copper"
+
+  apple:
+    name: '<#FF0404><bold>Apple Tag'
+    tag-string: "&#FF0404ᴀ&#EB1919ᴘ&#D62E2Eᴘ&#D53434ʟ&#D33939ᴇ"
+    permission: "bharatcore.tag.apple"
+    price: 200
+    lore:
+      - "<gray>Click here to select this tag."
+    commands:
+      - "[givepermission] bharatcore.tag.apple"
+
+  pear:
+    name: '<#04FF1F><bold>Pear Tag'
+    tag-string: "&#04FF1Fᴘ&#20E43Aᴇ&#32D550ᴀ&#39D363ʀ"
+    permission: "bharatcore.tag.pear"
+    price: 200
+    lore:
+      - "<gray>Click here to select this tag."
+    commands:
+      - "[givepermission] bharatcore.tag.pear"
+
+  male:
+    name: '<#5D36EB><bold>Male Tag'
+    tag-string: "&#5D36EBᴍ&#5449E8ᴀ&#4B5BE4ʟ&#4968DFᴇ &#4775DA♂"
+    permission: "bharatcore.tag.male"
+    price: 0
+    lore:
+      - "<gray>Click here to select this tag."
+    commands:
+      - "[givepermission] bharatcore.tag.male"
+
+  female:
+    name: '<#FF69B4><bold>Female Tag'
+    tag-string: "&#FF69B4ꜰ&#FF85C2ᴇ&#FF9ED0ᴍ&#FFB8DFᴀ&#FFD1EDʟ&#FFEBFBᴇ &#FF69B4♀"
+    permission: "bharatcore.tag.female"
+    price: 0
+    lore:
+      - "<gray>Click here to select this tag."
+    commands:
+      - "[givepermission] bharatcore.tag.female"
+
+  # ================= RARE TAGS: 468 Coins =================
+  striker:
+    name: '<#F1FF00><bold>Striker Tag'
+    tag-string: "&#F1FF00ꜱ&#F3F500ᴛ&#F6EB00ʀ&#F8E200ɪ&#FAD800ᴋ&#FDCE00ᴇ&#FFC400ʀ"
+    permission: "bharatcore.tag.striker"
+    price: 468
+    lore:
+      - "<gray>The legendary striker tag."
+    commands:
+      - "[givepermission] bharatcore.tag.striker"
+
+  ace:
+    name: '<#00E5FF><bold>Ace Tag'
+    tag-string: "&#00E5FF&lᴀ&#27C6FF&lᴄ&#4DA6FF&lᴇ"
+    permission: "bharatcore.tag.ace"
+    price: 468
+    lore:
+      - "<gray>The high-flying ace tag."
+    commands:
+      - "[givepermission] bharatcore.tag.ace"
+
+  trader:
+    name: '<#00C896><bold>Trader Tag'
+    tag-string: "&#00C896ᴛ&#1FD3A1ʀ&#3FDEACᴀ&#5EE9B7ᴅ&#7EF4C2ᴇ&#9EFFCDʀ"
+    permission: "bharatcore.tag.trader"
+    price: 468
+    lore:
+      - "<gray>Master of deals."
+      - "<green>Profit is your game."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.trader"
+
+  wealthy:
+    name: '<#FFD700><bold>Wealthy Tag'
+    tag-string: "&#FFD700ʀ&#FFC300ɪ&#FFAF00ᴄ&#FF9B00ʜ &#FFD700$"
+    permission: "bharatcore.tag.wealthy"
+    price: 468
+    lore:
+      - "<gray>Overflowing with wealth."
+      - "<gold>Your balance speaks loud."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.wealthy"
+
+  cool:
+    name: '<#DA1CBD><bold>Cool Tag'
+    tag-string: "&#DA1CBDᴄ&#CB24C0ᴏ&#BD2BC4ᴏ&#AE33C7ʟ &#9F3ACA✌"
+    permission: "bharatcore.tag.cool"
+    price: 468
+    lore:
+      - "<gray>Click here to select this tag."
+    commands:
+      - "[givepermission] bharatcore.tag.cool"
+
+  hype:
+    name: '<#EB17DC><bold>Hype Tag'
+    tag-string: "&#EB17DCʜ&#C40FE8ʏ&#9C08F3ᴘ&#7500FFᴇ"
+    permission: "bharatcore.tag.hype"
+    price: 468
+    lore:
+      - "<gray>Energy never drops."
+      - "<light_purple>Pure hype aura."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.hype"
+
+  dope:
+    name: '<#008DFF><bold>Dope Tag'
+    tag-string: "&#008DFFᴅ&#109DF8ᴏ&#1FACF0ᴘ&#2FBCE9ᴇ"
+    permission: "bharatcore.tag.dope"
+    price: 468
+    lore:
+      - "<gray>Clean and stylish."
+      - "<blue>Simple but powerful."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.dope"
+
+  grindr:
+    name: '<#FFBA00><bold>Grindr Tag'
+    tag-string: "&#FFBA00ɢ&#FFB600ʀ&#FFB200ɪ&#FCB000ɴ&#F6AF01ᴅ&#F0AF02ᴇ&#EAAF03ʀ"
+    permission: "bharatcore.tag.grindr"
+    price: 468
+    lore:
+      - "<gray>Non-stop grinding."
+      - "<gold>Work hard, earn more."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.grindr"
+
+  doctor:
+    name: '<#338DB8><bold>Doctor Tag'
+    tag-string: "&#338DB8ᴅ&#29A2C6ᴏ&#1FB7D4ᴄ&#14CBE3ᴛ&#0AE0F1ᴏ&#00F5FFʀ"
+    permission: "bharatcore.tag.doctor"
+    price: 468
+    lore:
+      - "<gray>Always prepared."
+      - "<aqua>Healing the grind."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.doctor"
+
+  giraffe:
+    name: '<#E48021><bold>Giraffe Tag'
+    tag-string: "&#E48021ɢ&#E98B1Cɪ&#ED9716ʀ&#F2A211ᴀ&#F6AD0Bꜰ&#FBB906ꜰ&#FFC400ᴇ"
+    permission: "bharatcore.tag.giraffe"
+    price: 468
+    lore:
+      - "<gray>See above all."
+      - "<gold>Height is power."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.giraffe"
+
+  kuribo:
+    name: '<#FF6700><bold>Kuribo Tag'
+    tag-string: "&#FF6700ᴋ&#FF6B00ᴜ&#FF7000ʀ&#FB8405ɪ&#F3A70Eʙ&#EBCB17ᴏ"
+    permission: "bharatcore.tag.kuribo"
+    price: 468
+    lore:
+      - "<gray>Small but mighty."
+      - "<gold>Never underestimate."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.kuribo"
+
+  kirby:
+    name: '<#FF00E3><bold>Kirby Tag'
+    tag-string: "&#FF00E3ᴋ&#FF27E8ɪ&#FF4EECʀ&#FE60ECʙ&#FC71ECʏ"
+    permission: "bharatcore.tag.kirby"
+    price: 468
+    lore:
+      - "<gray>Cute but dangerous."
+      - "<light_purple>Power in disguise."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.kirby"
+
+  dolphin:
+    name: '<#20D1BC><bold>Dolphin Tag'
+    tag-string: "&#20D1BCᴅ&#1BBFC7ᴏ&#15ADD2ʟ&#109BDEᴘ&#0B88E9ʜ&#0576F4ɪ&#0064FFɴ"
+    permission: "bharatcore.tag.dolphin"
+    price: 468
+    lore:
+      - "<gray>Ride the waves."
+      - "<aqua>Speed meets grace."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.dolphin"
+
+  # ================= EPIC TAGS: 828 Coins =================
+  killer:
+    name: '<#F45454><bold>Killer Tag'
+    tag-string: "&#F45454ᴋ&#F65A5Aɪ&#F85F5Fʟ&#FA6565ʟ&#FB6B6Bᴇ&#FD7070ʀ"
+    permission: "bharatcore.tag.killer"
+    price: 828
+    lore:
+      - "<gray>The lethal killer tag."
+    commands:
+      - "[givepermission] bharatcore.tag.killer"
+
+  slayer:
+    name: '<#C54E4E><bold>Slayer Tag'
+    tag-string: "&#C54E4E&#C54E4Eꜱ&#BA3F3Fʟ&#AF2F2Fᴀ&#A42020ʏ&#991010ᴇ&#8E0101ʀ"
+    permission: "bharatcore.tag.slayer"
+    price: 828
+    lore:
+      - "<gray>The fearsome slayer tag."
+    commands:
+      - "[givepermission] bharatcore.tag.slayer"
+
+  rampage:
+    name: '<#FF8312><bold>Rampage Tag'
+    tag-string: "&#FF8312ʀ&#F66D0Fᴀ&#ED570Cᴍ&#E54209ᴘ&#DC2C06ᴀ&#D31603ɢ&#CA0000ᴇ"
+    permission: "bharatcore.tag.rampage"
+    price: 828
+    lore:
+      - "<gray>The chaotic rampage tag."
+    commands:
+      - "[givepermission] bharatcore.tag.rampage"
+
+  hunter:
+    name: '<#FF5555><bold>Hunter Tag'
+    tag-string: "&8[&#FF5555ʜ&#FF6666ᴜ&#FF7777ɴ&#FF8888ᴛ&#FF9999ᴇ&#FFAAAAʀ&8]"
+    permission: "bharatcore.tag.hunter"
+    price: 828
+    lore:
+      - "<gray>The relentless hunter."
+    commands:
+      - "[givepermission] bharatcore.tag.hunter"
+
+  warrior:
+    name: '<#55FFFF><bold>Warrior Tag'
+    tag-string: "&8[&#55FFFFᴡ&#66FFFFᴀ&#77FFFFʀ&#88FFFFʀ&#99FFFFɪ&#AAFFFFᴏ&#BBFFFFʀ&8]"
+    permission: "bharatcore.tag.warrior"
+    price: 828
+    lore:
+      - "<gray>A veteran of the battlefield."
+    commands:
+      - "[givepermission] bharatcore.tag.warrior"
+
+  champion:
+    name: '<#55FF55><bold>Champion Tag'
+    tag-string: "&8[&#55FF55ᴄ&#66FF66ʜ&#77FF77ᴀ&#88FF88ᴍ&#99FF99ᴘ&#AAFFAAɪ&#BBFFBBᴏ&#CCFFCCɴ&8]"
+    permission: "bharatcore.tag.champion"
+    price: 828
+    lore:
+      - "<gray>Arise, champion of the arena."
+    commands:
+      - "[givepermission] bharatcore.tag.champion"
+
+  master:
+    name: '<#FF00E3><bold>Master Tag'
+    tag-string: "&#FF00E3ᴍ&#E500EEᴀ&#CB00F9ꜱ&#AD00FFᴛ&#8C00FFᴇ&#6B00FFʀ"
+    permission: "bharatcore.tag.master"
+    price: 828
+    lore:
+      - "<gray>Skill perfected."
+      - "<light_purple>Only few reach this level."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.master"
+
+  clout:
+    name: '<#00FFFF><bold>Clout Tag'
+    tag-string: "&#003BFFᴄ&#1869F4ʟ&#2F96E9ᴏ&#18CBF4ᴜ&#00FFFFᴛ"
+    permission: "bharatcore.tag.clout"
+    price: 828
+    lore:
+      - "<gray>All eyes on you."
+      - "<aqua>Influence the server."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.clout"
+
+  danger:
+    name: '<#F0AC15><bold>Danger Tag'
+    tag-string: "&#F0AC15ᴅ&#E3AF21ᴀ&#D7B22Eɴ&#CAB53Aɢ&#B79D31ᴇ&#A48528ʀ &#F0AC15☣"
+    permission: "bharatcore.tag.danger"
+    price: 828
+    lore:
+      - "<gray>Click here to select this tag."
+    commands:
+      - "[givepermission] bharatcore.tag.danger"
+
+  dangerous:
+    name: '<#FF0000><bold>Dangerous Tag'
+    tag-string: "&#FF0000ᴅ&#FF2000ᴀ&#FF4000ɴ&#FF6100ɢ&#FF8100ᴇ&#FF9800ʀ&#FFA600ᴏ&#FFB300ᴜ&#FFC100ꜱ ☣"
+    permission: "bharatcore.tag.dangerous"
+    price: 828
+    lore:
+      - "<gray>Handle with caution."
+      - "<red>You are a threat."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.dangerous"
+
+  warden:
+    name: '<#8E1AD5><bold>Warden Tag'
+    tag-string: "&#8E1AD5ᴡ&#A015DDᴀ&#B210E6ʀ&#C30AEEᴅ&#D505F7ᴇ&#E700FFɴ"
+    permission: "bharatcore.tag.warden"
+    price: 828
+    lore:
+      - "<gray>Silent but deadly."
+      - "<dark_purple>Fear the darkness."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.warden"
+
+  blade:
+    name: '<#FF7700><bold>Blade Tag'
+    tag-string: "&#FF7700ʙ&#FF7700ʟ&#FF6E00ᴀ&#FF6500ᴅ&#FF5C00ᴇ"
+    permission: "bharatcore.tag.blade"
+    price: 828
+    lore:
+      - "<gray>Cut through anything."
+      - "<gold>Precision matters."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.blade"
+
+  # ================= LEGENDARY TAGS: 1188 Coins =================
+  god:
+    name: '<#FF9F31><bold>God Tag'
+    tag-string: "&#FF9F31ɢ&#FFAF54ᴏ&#FFBF76ᴅ"
+    permission: "bharatcore.tag.god"
+    price: 1188
+    lore:
+      - "<gray>The divine god tag."
+    commands:
+      - "[givepermission] bharatcore.tag.god"
+
+  assassin:
+    name: '<#6A00FF><bold>Assassin Tag'
+    tag-string: "&#6A00FF&lᴀ&#7700FF&lꜱ&#8300FF&lꜱ&#9000FF&lᴀ&#9C00FF&lꜱ&#A900FF&lꜱ&#B500FF&lɪ&#C200FF&lɴ"
+    permission: "bharatcore.tag.assassin"
+    price: 1188
+    lore:
+      - "<gray>The elusive assassin tag."
+    commands:
+      - "[givepermission] bharatcore.tag.assassin"
+
+  reaper:
+    name: '<#8B0000><bold>Reaper Tag'
+    tag-string: "&#8B0000&lʀ&#A20000&lᴇ&#B90000&lᴀ&#D10000&lᴘ&#E80000&lᴇ&#FF0000&lʀ"
+    permission: "bharatcore.tag.reaper"
+    price: 1188
+    lore:
+      - "<gray>The grim reaper tag."
+    commands:
+      - "[givepermission] bharatcore.tag.reaper"
+
+  legend:
+    name: '<#FF55FF><bold>Legend Tag'
+    tag-string: "&8[&#FF55FFʟ&#FF66FFᴇ&#FF77FFɢ&#FF88FFᴇ&#FF99FFɴ&#FFAAFFᴅ&8]"
+    permission: "bharatcore.tag.legend"
+    price: 1188
+    lore:
+      - "<gray>A legendary presence."
+    commands:
+      - "[givepermission] bharatcore.tag.legend"
+
+  lifesteal:
+    name: '<#EB1717><bold>Lifesteal Tag'
+    tag-string: "&#EB1717ʟ&#EB2617ɪ&#EB3517ꜰ&#EB4417ᴇ&#EB5317ꜱ&#EB6217ᴛ&#EB7117ᴇ&#EB8017ᴀ&#EB8F17ʟ"
+    permission: "bharatcore.tag.lifesteal"
+    price: 1188
+    lore:
+      - "<gray>Every hit matters."
+      - "<red>Steal. Survive. Repeat."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.lifesteal"
+
+  prison:
+    name: '<#EB17D4><bold>Prison Tag'
+    tag-string: "&#EB17D4ᴘ&#D217D9ʀ&#BA17DDɪ&#A117E2ꜱ&#8917E6ᴏ&#7017EBɴ"
+    permission: "bharatcore.tag.prison"
+    price: 1188
+    lore:
+      - "<gray>Grind never stops."
+      - "<light_purple>Break through limits."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.prison"
+
+  skyblock:
+    name: '<#33EB17><bold>Skyblock Tag'
+    tag-string: "&#33EB17ꜱ&#2FE735ᴋ&#2BE454ʏ&#27E072ʙ&#23DC90ʟ&#1FD8AEᴏ&#1BD5CDᴄ&#17D1EBᴋ"
+    permission: "bharatcore.tag.skyblock"
+    price: 1188
+    lore:
+      - "<gray>Sky is your domain."
+      - "<green>Build above limits."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.skyblock"
+
+  xmas:
+    name: '<#FF0000><bold>Xmas Tag'
+    tag-string: "&#FF0000x&#F8B7B7ᴍ&#FF0000ᴀ&#F8B7B7ꜱ"
+    permission: "bharatcore.tag.xmas"
+    price: 1188
+    lore:
+      - "<gray>Festive spirit."
+      - "<red>Seasonal vibes."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.xmas"
+
+  halloween:
+    name: '<#FFCF00><bold>Halloween Tag'
+    tag-string: "&#FFCF00ʜ&#F9B720ᴀ&#F29E40ʟ&#EC8660ʟ&#E56E80ᴏ&#DF559Fᴡ&#D83DBFᴇ&#D224DFᴇ&#CB0CFFɴ"
+    permission: "bharatcore.tag.halloween"
+    price: 1188
+    lore:
+      - "<gray>Spooky energy."
+      - "<light_purple>Fear the night."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.halloween"
+
+  easter:
+    name: '<#FFCF00><bold>Easter Tag'
+    tag-string: "&#FFCF00ᴇ&#FFB802ᴀ&#FFA105ꜱ&#FF8907ᴛ&#FF720Aᴇ&#FF5B0Cʀ"
+    permission: "bharatcore.tag.easter"
+    price: 1188
+    lore:
+      - "<gray>Hidden surprises."
+      - "<gold>Luck is everywhere."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.easter"
+
+  santa:
+    name: '<#FF0000><bold>Santa Tag'
+    tag-string: "&b❄ &#FF0000ꜱ&#F8B7B7ᴀ&#FF0000ɴ&#F8B7B7ᴛ&#FF0000ᴀ &b❄"
+    permission: "bharatcore.tag.santa"
+    price: 1188
+    lore:
+      - "<gray>Gift bringer."
+      - "<red>Spread the joy."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.santa"
+
+  # ================= MYTHIC TAGS: 2000 Coins =================
+  mythic:
+    name: '<#AA00AA><bold>Mythic Tag'
+    tag-string: "&8[&#AA00AAᴍ&#B31AB3ʏ&#BC33BCᴛ&#C54DC5ʜ&#CE66CEɪ&#D780D7ᴄ&8]"
+    permission: "bharatcore.tag.mythic"
+    price: 2000
+    lore:
+      - "<gray>Purely of myth and fable."
+    commands:
+      - "[givepermission] bharatcore.tag.mythic"
+
+  immortal:
+    name: '<#FF1B80><bold>Immortal Tag'
+    tag-string: "&8[&#FF1B80ɪ&#FF338Dᴍ&#FF4C9Aᴍ&#FF64A7ᴏ&#FF7CB4ʀ&#FF95C1ᴛ&#FFADCEᴀ&#FFC6DBʟ&8]"
+    permission: "bharatcore.tag.immortal"
+    price: 2000
+    lore:
+      - "<gray>Unmatched, forever living."
+    commands:
+      - "[givepermission] bharatcore.tag.immortal"
+
+  hacker:
+    name: '<#60FF00><bold>Hacker Tag'
+    tag-string: "&f &k!!! &#60FF00ʜ&#4FE104ᴀ&#3DC308ᴄ&#2CA40Bᴋ&#1A860Fᴇ&#096813ʀ &f &k!!!"
+    permission: "bharatcore.tag.hacker"
+    price: 2000
+    lore:
+      - "<gray>Click here to select this tag."
+    commands:
+      - "[givepermission] bharatcore.tag.hacker"
+
+  rich:
+    name: '<#E6961A><bold>Rich Tag'
+    tag-string: "&#E6961Aʀ&#E9B22Eɪ&#EBCE42ᴄ&#EEEA56ʜ &#DAD41C$"
+    permission: "bharatcore.tag.rich"
+    price: 2000
+    lore:
+      - "<gray>Click here to select this tag."
+    commands:
+      - "[givepermission] bharatcore.tag.rich"
+
+  verified:
+    name: '<#5E93E6><bold>Verified Tag'
+    tag-string: "&#5E93E6ᴠ&#5997E7ᴇ&#539CE8ʀ&#4EA0E9ɪ&#4AA1E8ꜰ&#479FE5ɪ&#459CE3ᴇ&#429AE0ᴅ &#7BBFE6✔"
+    permission: "bharatcore.tag.verified"
+    price: 2000
+    lore:
+      - "<gray>Click here to select this tag."
+    commands:
+      - "[givepermission] bharatcore.tag.verified"
+
+  iq200:
+    name: '<#FF0404><bold>IQ 200 Tag'
+    tag-string: "&#FF0404I&#EB1919Q &#D62E2E2&#D534340&#D339390"
+    permission: "bharatcore.tag.iq200"
+    price: 2000
+    lore:
+      - "<gray>Click here to select this tag."
+    commands:
+      - "[givepermission] bharatcore.tag.iq200"
+
+  apostle:
+    name: '<#FFA704><bold>Apostle Tag'
+    tag-string: "&#FFA704ᴀ&#EAB712ᴘ&#D4C620ᴏ&#BFD62Eꜱ&#C6C332ᴛ&#CCB035ʟ&#D39D39ᴇ"
+    permission: "bharatcore.tag.apostle"
+    price: 2000
+    lore:
+      - "<gray>Click here to select this tag."
+    commands:
+      - "[givepermission] bharatcore.tag.apostle"
+
+  vindicator:
+    name: '<#006EFF><bold>Vindicator Tag'
+    tag-string: "&#006EFFᴠ&#0083FFɪ&#0097FFɴ&#00ACFFᴅ&#00C1FFɪ&#00D1F2ᴄ&#00DCD9ᴀ&#00E8C0ᴛ&#00F3A6ᴏ&#00FF8Dʀ"
+    permission: "bharatcore.tag.vindicator"
+    price: 2000
+    lore:
+      - "<gray>No mercy given."
+      - "<aqua>You finish what you start."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.vindicator"
+
+  keyall:
+    name: '<#F1FF00><bold>KeyAll Tag'
+    tag-string: "&#F1FF00ᴋ&#F3E606ᴇ&#F6CD0Dʏ&#F5B211ᴀ&#F09414ʟ&#EB7617ʟ"
+    permission: "bharatcore.tag.keyall"
+    price: 2000
+    lore:
+      - "<gray>Luck favors you."
+      - "<gold>Unlock everything."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.keyall"
+
+  poseidon:
+    name: '<#00FFEA><bold>Poseidon Tag'
+    tag-string: "&#00FFEAᴘ&#16FFE8ᴏ&#2DFFE5ꜱ&#43FFE3ᴇ&#53F7E6ɪ&#5DE8EDᴅ&#67D8F5ᴏ&#71C9FCɴ"
+    permission: "bharatcore.tag.poseidon"
+    price: 2000
+    lore:
+      - "<gray>Ruler of the seas."
+      - "<aqua>Power flows like water."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.poseidon"
+
+  premium:
+    name: '<#FFD700><bold>Premium Tag'
+    tag-string: "&#FFD700ᴘ&#FFC300ʀ&#FFAF00ᴇ&#FF9B00ᴍ&#FF8700ɪ&#FF7300ᴜ&#FF5F00ᴍ"
+    permission: "bharatcore.tag.premium"
+    price: 2000
+    lore:
+      - "<gray>Top-tier status."
+      - "<gold>Only for the elite."
+      - ""
+      - "<yellow>Click to equip!"
+    commands:
+      - "[givepermission] bharatcore.tag.premium"
+

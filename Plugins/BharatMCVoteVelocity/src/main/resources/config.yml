@@ -1,0 +1,25 @@
+# BharatMC Vote Velocity - config.yml
+# Set enabled to true to forward votes to the backend.
+
+enabled: true
+
+# (Backend URL and API Key are hardcoded in the plugin jar for security)
+
+# Optional: include voter address in payload (not required by backend)
+include-address: false
+
+# Debug mode (logs vote details + payload + backend response)
+debug: true
+
+# Retry settings for forwarding votes to backend (network hiccups)
+# Total attempts = 1 + retry-attempts
+retry-attempts: 0
+retry-delay-ms: 1000
+
+# Auto-updated: NuVotifier service names seen by this proxy
+# The plugin will append newly detected serviceName values here when votes arrive.
+seen-services: ""
+
+# Message to broadcast when a vote is received
+# Placeholders: {player}, {service}
+vote-broadcast-message: "&a&lVOTE &8» &e{player} &7has cast a vote on &b{service}&7. &dVote Party Progress: {voteparty_votes}/{voteparty_target}"

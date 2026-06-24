@@ -1,0 +1,96 @@
+package dev.strafbefehl.BharatHub.command.commands;
+
+import cl.bgmp.minecraft.util.commands.CommandContext;
+import cl.bgmp.minecraft.util.commands.annotations.Command;
+import cl.bgmp.minecraft.util.commands.exceptions.CommandException;
+import dev.strafbefehl.BharatHub.DeluxeHubPlugin;
+import dev.strafbefehl.BharatHub.Permissions;
+import dev.strafbefehl.BharatHub.module.modules.world.BuildMode;
+import dev.strafbefehl.BharatHub.config.ConfigType;
+import dev.strafbefehl.BharatHub.config.Messages;
+import dev.strafbefehl.BharatHub.module.ModuleType;
+import dev.strafbefehl.BharatHub.module.modules.player.PvPMode;
+import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public class BuildModeCommand {
+	private final DeluxeHubPlugin plugin;
+	private static final DeluxeHubPlugin PLUGIN = JavaPlugin.getPlugin(DeluxeHubPlugin.class);
+
+	public BuildModeCommand(DeluxeHubPlugin plugin) {
+		this.plugin = plugin;
+	}
+
+	@Command(
+			aliases = {"buildmode"},
+			desc = "Toggle build mode."
+	)
+	public void buildMode(final CommandContext args, final CommandSender sender) throws CommandException {
+		FileConfiguration config = PLUGIN.getConfigManager().getFile(ConfigType.SETTINGS).getConfig();
+		final BuildMode bm = (BuildMode) plugin.getModuleManager().getModule(ModuleType.BUILD_MODE);
+		if (bm == null) {
+			sender.sendMessage("§cBuild Mode module is not enabled!");
+			return;
+		}
+		Player target;
+		if(args.argsLength() >= 1){
+			if (!(sender.hasPermission(Permissions.COMMAND_BUILD_MODE_OTHERS.getPermission()))) {
+				Messages.NO_PERMISSION.send(sender);
+				return;
+			}
+			target = Bukkit.getPlayer(args.getString(0));
+			if(target == null){
+				Messages.BUILD_MODE_COMMAND_TARGET_NOT_FOUND.send(sender, "%target%", args.getString(0));
+				return;
+			}
+
+			if (config.getBoolean("pvp_mode.enabled") && !config.getBoolean("multiple_worlds")) {
+				PvPMode pvpMode = (PvPMode) plugin.getModuleManager().getModule(ModuleType.PVP_MODE);
+				if (pvpMode.isPlayerInPvPMode(target.getUniqueId())) {
+					Messages.BUILD_MODE_COMMAND_TARGET_IN_PVP_MODE.send(sender, "%target%", target.getDisplayName());
+					return;
+				}
+			}
+
+
+
+		}else{
+			if (!(sender instanceof Player)) throw new CommandException("Console cannot use build mode");
+			target = (Player) sender;
+
+			if (config.getBoolean("pvp_mode.enabled") && !config.getBoolean("multiple_worlds")) {
+				if(((PvPMode) plugin.getModuleManager().getModule(ModuleType.PVP_MODE)).isPlayerInPvPMode(target.getUniqueId())){
+					Messages.BUILD_MODE_COMMAND_IN_PVP_MODE.send(sender);
+					return;
+				}
+			}
+
+			if (!(sender.hasPermission(Permissions.COMMAND_BUILD_MODE.getPermission())) || !(sender.hasPermission(Permissions.COMMAND_BUILD_MODE_OTHERS.getPermission()))) {
+				if(bm.isPresent(((Player) sender).getUniqueId())){
+					remove(bm, target);
+					return;
+				}
+				Messages.NO_PERMISSION.send(sender);
+				return;
+			}
+		}
+
+		if (bm.isPresent(target.getUniqueId())) {
+			remove(bm, target);
+			return;
+		}
+		bm.addPlayer(target);
+		Messages.BUILD_MODE_ENABLED.send(target);
+		if(args.argsLength() >= 1) Messages.BUILD_MODE_COMMAND_ENABLED_FOR_TARGET.send(sender, "%target%", target.getDisplayName());
+	}
+
+	private void remove(BuildMode instance, Player target){
+		instance.removePlayer(target.getUniqueId());
+		target.setAllowFlight(true);
+		Messages.BUILD_MODE_DISABLED.send(target);
+	}
+}
+

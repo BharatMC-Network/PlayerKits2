@@ -1,0 +1,769 @@
+menu_title: '&8Coinshop | Chat Colors'
+open_command: chatcolors
+register_command: true
+size: 45
+
+items:
+  return:
+    material: BARRIER
+    slot: 40
+    display_name: "&#FF2424&lRETURN TO MENU"
+    lore:
+      - "&8Coinshop Category"
+      - ""
+      - "&#FF2424Information"
+      - "&fClick here to return to the"
+      - "&fmain Coinshop menu!"
+      - ""
+      - "&e‣ Click to Return"
+    click_commands:
+      - '[openmenu] coinshop'
+
+# ================= RED =================
+  red:
+    material: RED_CANDLE
+    slot: 10
+    priority: 2
+
+
+    display_name: "&#FF1010&lRED"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FF1010Information"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in red"
+        - ""
+        - "&#FF1010● &fUsage &#FF1010/chatcolor red"
+        - ""
+        - "&#FF1010Purchase"
+        - "&#FF1010₹ &fPrice: &#FF1010600"
+        - "&#FF1010ℹ &fBalance: &#FF1010%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "600"
+        deny_commands:
+            - "[message] "
+            - "[message] &#FF188E[✘] &fNot enough Coins!"
+            - "[message] &#FF188ECoins: &f%bmc_coins%/600"
+            - "[message] "
+            - "[close]"
+    click_commands:
+        - "[givepermission] color.red"
+        - "[console] coins remove %player_name% 600"
+        - "[message] "
+        - "[message] &#FF1010[✔] &fRed chat color unlocked!"
+        - "[message] "
+        - "[close]"
+  red-claimed:
+    material: RED_CANDLE
+    slot: 10
+    priority: 1
+    display_name: "&#FF1010&lRED [UNLOCKED]"
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "color.red"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FF1010Information"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in red"
+        - ""
+        - "&#FF1010● &fUsage &#FF1010/chatcolor red"
+        - ""
+        - "&#FF1010Purchase"
+        - "&#FF1010₹ &fPrice: &#FF1010600"
+        - "&#FF1010ℹ &fBalance: &#FF1010%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#FF1010[✔] &fYou already own this chat color."
+        - "[message] "
+        - "[close]"
+
+
+# ================= ORANGE =================
+  orange:
+    material: ORANGE_CANDLE
+    slot: 11
+    priority: 2
+
+
+    display_name: "&#FF6100&lORANGE"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FF6100Information"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in orange"
+        - ""
+        - "&#FF6100● &fUsage &#FF6100/chatcolor orange"
+        - ""
+        - "&#FF6100Purchase"
+        - "&#FF6100₹ &fPrice: &#FF6100600"
+        - "&#FF6100ℹ &fBalance: &#FF6100%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "600"
+        deny_commands:
+            - "[message] "
+            - "[message] &#FF6100[✘] &fNot enough Coins!"
+            - "[message] &#FF6100Coins: &f%bmc_coins%/600"
+            - "[message] "
+            - "[close]"
+    click_commands:
+        - "[givepermission] color.orange"
+        - "[console] coins remove %player_name% 600"
+        - "[message] "
+        - "[message] &#FF6100[✔] &fRed chat color unlocked!"
+        - "[message] "
+        - "[close]"
+  orange-claimed:
+    material: ORANGE_CANDLE
+    slot: 11
+    priority: 1
+    display_name: "&#FF6100&lORANGE [UNLOCKED]"
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "color.orange"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FF6100Information"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in orange"
+        - ""
+        - "&#FF6100● &fUsage &#FF6100/chatcolor orange"
+        - ""
+        - "&#FF6100Purchase"
+        - "&#FF6100₹ &fPrice: &#FF6100600"
+        - "&#FF6100ℹ &fBalance: &#FF6100%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+    click_commands:
+        - "[message] "
+        - "[message] &#FF6100[✔] &fYou already own this chat color."
+        - "[message] "
+        - "[close]"
+
+# ================= YELLOW =================
+  yellow:
+    material: YELLOW_CANDLE
+    slot: 12
+    priority: 2
+
+
+    display_name: "&#FFFC10&lYELLOW"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FFFC10Information"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in yellow"
+        - ""
+        - "&#FFFC10● &fUsage &#FFFC10/chatcolor yellow"
+        - ""
+        - "&#FFFC10Purchase"
+        - "&#FFFC10₹ &fPrice: &#FFFC10600"
+        - "&#FFFC10ℹ &fBalance: &#FFFC10%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "600"
+        deny_commands:
+            - "[message] "
+            - "[message] &#FFFC10[✘] &fNot enough Coins!"
+            - "[message] &#FFFC10Coins: &f%bmc_coins%/600"
+            - "[message] "
+            - "[close]"
+
+    click_commands:
+        - "[givepermission] color.yellow"
+        - "[console] coins remove %player_name% 600"
+        - "[message] "
+        - "[message] &#FFFC10[✔] &fYellow chat color unlocked!"
+        - "[message] "
+        - "[close]"
+
+
+  yellow-claimed:
+    material: YELLOW_CANDLE
+    slot: 12
+    priority: 1
+    display_name: "&#FFFC10&lYELLOW [UNLOCKED]"
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "color.yellow"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FFFC10Information"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in yellow"
+        - ""
+        - "&#FFFC10● &fUsage &#FFFC10/chatcolor yellow"
+        - ""
+        - "&#FFFC10Purchase"
+        - "&#FFFC10₹ &fPrice: &#FFFC10600"
+        - "&#FFFC10ℹ &fBalance: &#FFFC10%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+    click_commands:
+        - "[message] "
+        - "[message] &#FFFC10[✔] &fYou already own this chat color."
+        - "[message] "
+        - "[close]"
+        
+# ================= GREEN =================
+  green:
+    material: LIME_CANDLE
+    slot: 13
+    priority: 2
+
+
+    display_name: "&#10FF11&lGREEN"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#10FF11Information"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in green"
+        - ""
+        - "&#10FF11● &fUsage &#10FF11/chatcolor green"
+        - ""
+        - "&#10FF11Purchase"
+        - "&#10FF11₹ &fPrice: &#10FF11600"
+        - "&#10FF11ℹ &fBalance: &#10FF11%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "600"
+        deny_commands:
+            - "[message] "
+            - "[message] &#10FF11[✘] &fNot enough Coins!"
+            - "[message] &#10FF11Coins: &f%bmc_coins%/600"
+            - "[message] "
+            - "[close]"
+
+    click_commands:
+        - "[givepermission] color.green"
+        - "[console] coins remove %player_name% 600"
+        - "[message] "
+        - "[message] &#10FF11[✔] &fGreen chat color unlocked!"
+        - "[message] "
+        - "[close]"
+  green-claimed:
+    material: LIME_CANDLE
+    slot: 13
+    priority: 1
+    display_name: "&#10FF11&lGREEN [UNLOCKED]"
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "color.green"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#10FF11Information"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in green"
+        - ""
+        - "&#10FF11● &fUsage &#10FF11/chatcolor green"
+        - ""
+        - "&#10FF11Purchase"
+        - "&#10FF11₹ &fPrice: &#10FF11600"
+        - "&#10FF11ℹ &fBalance: &#10FF11%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+    click_commands:
+        - "[message] "
+        - "[message] &#10FF11[✔] &fYou already own this chat color."
+        - "[message] "
+        - "[close]"
+        
+# ================= AQUA =================
+  aqua:
+    material: CYAN_CANDLE
+    slot: 14
+    priority: 2
+
+
+    display_name: "&#10CBFF&lAQUA"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#10CBFFInformation"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in aqua"
+        - ""
+        - "&#10CBFF● &fUsage &#10CBFF/chatcolor aqua"
+        - ""
+        - "&#10CBFFPurchase"
+        - "&#10CBFF₹ &fPrice: &#10CBFF600"
+        - "&#10CBFFℹ &fBalance: &#10CBFF%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "600"
+        deny_commands:
+            - "[message] "
+            - "[message] &#10CBFF[✘] &fNot enough Coins!"
+            - "[message] &#10CBFFCoins: &f%bmc_coins%/600"
+            - "[message] "
+            - "[close]"
+
+    click_commands:
+        - "[givepermission] color.aqua"
+        - "[console] coins remove %player_name% 600"
+        - "[message] "
+        - "[message] &#10CBFF[✔] &fAqua chat color unlocked!"
+        - "[message] "
+        - "[close]"
+
+
+  aqua-claimed:
+    material: CYAN_CANDLE
+    slot: 14
+    priority: 1
+    display_name: "&#10CBFF&lAQUA [UNLOCKED]"
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "color.aqua"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#10CBFFInformation"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in aqua"
+        - ""
+        - "&#10CBFF● &fUsage &#10CBFF/chatcolor aqua"
+        - ""
+        - "&#10CBFFPurchase"
+        - "&#10CBFF₹ &fPrice: &#10CBFF600"
+        - "&#10CBFFℹ &fBalance: &#10CBFF%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#10CBFF[✔] &fYou already own this chat color."
+        - "[message] "
+        - "[close]"
+
+# ================= PURPLE =================
+  purple:
+    material: PURPLE_CANDLE
+    slot: 15
+    priority: 2
+
+
+    display_name: "&#CF10FF&lPURPLE"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#CF10FFInformation"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in purple"
+        - ""
+        - "&#CF10FF● &fUsage &#CF10FF/chatcolor purple"
+        - ""
+        - "&#CF10FFPurchase"
+        - "&#CF10FF₹ &fPrice: &#CF10FF600"
+        - "&#CF10FFℹ &fBalance: &#CF10FF%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "600"
+        deny_commands:
+            - "[message] "
+            - "[message] &#CF10FF[✘] &fNot enough Coins!"
+            - "[message] &#CF10FFCoins: &f%bmc_coins%/600"
+            - "[message] "
+            - "[close]"
+
+    click_commands:
+        - "[givepermission] color.purple"
+        - "[console] coins remove %player_name% 600"
+        - "[message] "
+        - "[message] &#CF10FF[✔] &fPurple chat color unlocked!"
+        - "[message] "
+        - "[close]"
+
+
+  purple-claimed:
+    material: PURPLE_CANDLE
+    slot: 15
+    priority: 1
+    display_name: "&#CF10FF&lPURPLE [UNLOCKED]"
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "color.purple"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#CF10FFInformation"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in purple"
+        - ""
+        - "&#CF10FF● &fUsage &#CF10FF/chatcolor purple"
+        - ""
+        - "&#CF10FFPurchase"
+        - "&#CF10FF₹ &fPrice: &#CF10FF600"
+        - "&#CF10FFℹ &fBalance: &#CF10FF%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#CF10FF[✔] &fYou already own this chat color."
+        - "[message] "
+        - "[close]"
+
+# ================= PINK =================
+  pink:
+    material: PINK_CANDLE
+    slot: 16
+    priority: 2
+
+
+    display_name: "&#FF10C4&lPINK"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FF10C4Information"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in pink"
+        - ""
+        - "&#FF10C4● &fUsage &#FF10C4/chatcolor pink"
+        - ""
+        - "&#FF10C4Purchase"
+        - "&#FF10C4₹ &fPrice: &#FF10C4600"
+        - "&#FF10C4ℹ &fBalance: &#FF10C4%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "600"
+        deny_commands:
+            - "[message] "
+            - "[message] &#FF10C4[✘] &fNot enough Coins!"
+            - "[message] &#FF10C4Coins: &f%bmc_coins%/600"
+            - "[message] "
+            - "[close]"
+
+    click_commands:
+        - "[givepermission] color.pink"
+        - "[console] coins remove %player_name% 600"
+        - "[message] "
+        - "[message] &#FF10C4[✔] &fPink chat color unlocked!"
+        - "[message] "
+        - "[close]"
+
+
+  pink-claimed:
+    material: PINK_CANDLE
+    slot: 16
+    priority: 1
+    display_name: "&#FF10C4&lPINK [UNLOCKED]"
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "color.pink"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FF10C4Information"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in pink"
+        - ""
+        - "&#FF10C4● &fUsage &#FF10C4/chatcolor pink"
+        - ""
+        - "&#FF10C4Purchase"
+        - "&#FF10C4₹ &fPrice: &#FF10C4600"
+        - "&#FF10C4ℹ &fBalance: &#FF10C4%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#FF10C4[✔] &fYou already own this chat color."
+        - "[message] "
+        - "[close]"
+
+# ================= BLUE =================
+  blue:
+    material: BLUE_CANDLE
+    slot: 21
+    priority: 2
+
+
+    display_name: "&#3424FF&lBLUE"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#3424FFInformation"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in blue"
+        - ""
+        - "&#3424FF● &fUsage &#3424FF/chatcolor blue"
+        - ""
+        - "&#3424FFPurchase"
+        - "&#3424FF₹ &fPrice: &#3424FF600"
+        - "&#3424FFℹ &fBalance: &#3424FF%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "600"
+        deny_commands:
+            - "[message] "
+            - "[message] &#3424FF[✘] &fNot enough Coins!"
+            - "[message] &#3424FFCoins: &f%bmc_coins%/600"
+            - "[message] "
+            - "[close]"
+
+    click_commands:
+        - "[givepermission] color.blue"
+        - "[console] coins remove %player_name% 600"
+        - "[message] "
+        - "[message] &#3424FF[✔] &fBlue chat color unlocked!"
+        - "[message] "
+        - "[close]"
+
+
+  blue-claimed:
+    material: BLUE_CANDLE
+    slot: 21
+    priority: 1
+    display_name: "&#3424FF&lBLUE [UNLOCKED]"
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "color.blue"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#3424FFInformation"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in blue"
+        - ""
+        - "&#3424FF● &fUsage &#3424FF/chatcolor blue"
+        - ""
+        - "&#3424FFPurchase"
+        - "&#3424FF₹ &fPrice: &#3424FF600"
+        - "&#3424FFℹ &fBalance: &#3424FF%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#3424FF[✔] &fYou already own this chat color."
+        - "[message] "
+        - "[close]"
+
+# ================= GOLD =================
+  gold:
+    material: ORANGE_CANDLE
+    slot: 22
+    priority: 2
+
+
+    display_name: "&#FFB624&lGOLD"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FFB624Information"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in gold"
+        - ""
+        - "&#FFB624● &fUsage &#FFB624/chatcolor gold"
+        - ""
+        - "&#FFB624Purchase"
+        - "&#FFB624₹ &fPrice: &#FFB624600"
+        - "&#FFB624ℹ &fBalance: &#FFB624%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "600"
+        deny_commands:
+            - "[message] "
+            - "[message] &#FFB624[✘] &fNot enough Coins!"
+            - "[message] &#FFB624Coins: &f%bmc_coins%/600"
+            - "[message] "
+            - "[close]"
+
+    click_commands:
+        - "[givepermission] color.gold"
+        - "[console] coins remove %player_name% 600"
+        - "[message] "
+        - "[message] &#FFB624[✔] &fGold chat color unlocked!"
+        - "[message] "
+        - "[close]"
+
+
+  gold-claimed:
+    material: ORANGE_CANDLE
+    slot: 22
+    priority: 1
+    display_name: "&#FFB624&lGOLD [UNLOCKED]"
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "color.gold"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FFB624Information"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in gold"
+        - ""
+        - "&#FFB624● &fUsage &#FFB624/chatcolor gold"
+        - ""
+        - "&#FFB624Purchase"
+        - "&#FFB624₹ &fPrice: &#FFB624600"
+        - "&#FFB624ℹ &fBalance: &#FFB624%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#FFB624[✔] &fYou already own this chat color."
+        - "[message] "
+        - "[close]"
+
+# ================= WHITE =================
+  white:
+    material: WHITE_CANDLE
+    slot: 23
+    priority: 2
+
+
+    display_name: "&f&lWHITE"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&fInformation"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in white"
+        - ""
+        - "&f● &fUsage &f/chatcolor white"
+        - ""
+        - "&fPurchase"
+        - "&f₹ &fPrice: &f600"
+        - "&fℹ &fBalance: &f%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "600"
+        deny_commands:
+            - "[message] "
+            - "[message] &f[✘] &fNot enough Coins!"
+            - "[message] &fCoins: &f%bmc_coins%/600"
+            - "[message] "
+            - "[close]"
+
+    click_commands:
+        - "[givepermission] color.white"
+        - "[console] coins remove %player_name% 600"
+        - "[message] "
+        - "[message] &f[✔] &fWhite chat color unlocked!"
+        - "[message] "
+        - "[close]"
+
+
+  white-claimed:
+    material: WHITE_CANDLE
+    slot: 23
+    priority: 1
+    display_name: "&f&lWHITE [UNLOCKED]"
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "color.white"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&fInformation"
+        - "&fPurchase this to unlock the"
+        - "&fability to type in white"
+        - ""
+        - "&f● &fUsage &f/chatcolor white"
+        - ""
+        - "&fPurchase"
+        - "&f₹ &fPrice: &f600"
+        - "&fℹ &fBalance: &f%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &f[✔] &fYou already own this chat color."
+        - "[message] "
+        - "[close]"

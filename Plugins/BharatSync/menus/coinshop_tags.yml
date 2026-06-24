@@ -1,0 +1,1571 @@
+menu_title: '&8Coinshop | Tags'
+open_command: servertags
+size: 54
+items:
+
+ return:
+  material: BARRIER
+  slot: 49
+  display_name: "&#FF2424&lRETURN TO MENU"
+  lore:
+    - "&8Coinshop Category"
+    - ""
+    - "&#FF2424Information"
+    - "&fClick here to return to the"
+    - "&fmain Coinshop menu!"
+    - ""
+    - "&e‣ Click to Return"
+  click_commands:
+    - '[openmenu] coinshop'
+# ================= TOXIC =================
+ toxic:
+  material: NAME_TAG
+  slot: 10
+  priority: 2
+
+
+  display_name: "&#00FF7F&lTOXIC"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#00FF7FInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#00FF7F₹ &fPrice: &#00FF7F720 Coins"
+    - "&#00FF7Fℹ &fBalance: &#00FF7F%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#00FF7F[✘] &fNot enough Coins!"
+      - "[message] &#00FF7FCoins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.toxic"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#00FF7F[✔] &fYou successfully bought &#00FF7F&lTOXIC &fTag!"
+    - "[message] "
+    - "[close]"
+
+ toxic-claimed:
+  material: NAME_TAG
+  slot: 10
+  priority: 1
+  display_name: "&#00FF7F&lTOXIC [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.toxic"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#00FF7FInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#00FF7F₹ &fPrice: &#00FF7F720 Coins"
+    - "&#00FF7Fℹ &fBalance: &#00FF7F%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#00FF7F[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= EPIC =================
+ epic:
+  material: NAME_TAG
+  slot: 11
+  priority: 2
+
+
+  display_name: "&#A855F7&lEPIC"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#A855F7Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#A855F7₹ &fPrice: &#A855F7720 Coins"
+    - "&#A855F7ℹ &fBalance: &#A855F7%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#A855F7[✘] &fNot enough Coins!"
+      - "[message] &#A855F7Coins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.epic"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#A855F7[✔] &fYou successfully bought &#A855F7&lEPIC &fTag!"
+    - "[message] "
+    - "[close]"
+
+ epic-claimed:
+  material: NAME_TAG
+  slot: 11
+  priority: 1
+  display_name: "&#A855F7&lEPIC [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.epic"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#A855F7Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#A855F7₹ &fPrice: &#A855F7720 Coins"
+    - "&#A855F7ℹ &fBalance: &#A855F7%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#A855F7[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= BOYZ =================
+ boyz:
+  material: NAME_TAG
+  slot: 12
+  priority: 2
+
+
+  display_name: "&#3B82F6&lBOYZ"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#3B82F6Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#3B82F6₹ &fPrice: &#3B82F6720 Coins"
+    - "&#3B82F6ℹ &fBalance: &#3B82F6%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#3B82F6[✘] &fNot enough Coins!"
+      - "[message] &#3B82F6Coins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.boyz"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#3B82F6[✔] &fYou successfully bought &#3B82F6&lBOYZ &fTag!"
+    - "[message] "
+    - "[close]"
+
+ boyz-claimed:
+  material: NAME_TAG
+  slot: 12
+  priority: 1
+  display_name: "&#3B82F6&lBOYZ [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.boyz"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#3B82F6Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#3B82F6₹ &fPrice: &#3B82F6720 Coins"
+    - "&#3B82F6ℹ &fBalance: &#3B82F6%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#3B82F6[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= DEVIL =================
+ devil:
+  material: NAME_TAG
+  slot: 13
+  priority: 2
+
+
+  display_name: "&#DC2626&lDEVIL"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#DC2626Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#DC2626₹ &fPrice: &#DC2626720 Coins"
+    - "&#DC2626ℹ &fBalance: &#DC2626%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#DC2626[✘] &fNot enough Coins!"
+      - "[message] &#DC2626Coins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.devil"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#DC2626[✔] &fYou successfully bought &#DC2626&lDEVIL &fTag!"
+    - "[message] "
+    - "[close]"
+
+ devil-claimed:
+  material: NAME_TAG
+  slot: 13
+  priority: 1
+  display_name: "&#DC2626&lDEVIL [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.devil"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#DC2626Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#DC2626₹ &fPrice: &#DC2626720 Coins"
+    - "&#DC2626ℹ &fBalance: &#DC2626%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#DC2626[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= GRINDER =================
+ grinder:
+  material: NAME_TAG
+  slot: 14
+  priority: 2
+
+
+  display_name: "&#FACC15&lGRINDER"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#FACC15Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#FACC15₹ &fPrice: &#FACC15720 Coins"
+    - "&#FACC15ℹ &fBalance: &#FACC15%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#FACC15[✘] &fNot enough Coins!"
+      - "[message] &#FACC15Coins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.grinder"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#FACC15[✔] &fYou successfully bought &#FACC15&lGRINDER &fTag!"
+    - "[message] "
+    - "[close]"
+
+ grinder-claimed:
+  material: NAME_TAG
+  slot: 14
+  priority: 1
+  display_name: "&#FACC15&lGRINDER [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.grinder"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#FACC15Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#FACC15₹ &fPrice: &#FACC15720 Coins"
+    - "&#FACC15ℹ &fBalance: &#FACC15%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#FACC15[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= EVIL =================
+ evil:
+  material: NAME_TAG
+  slot: 15
+  priority: 2
+
+
+  display_name: "&#7F1D1D&lEVIL"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#7F1D1DInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#7F1D1D₹ &fPrice: &#7F1D1D720 Coins"
+    - "&#7F1D1Dℹ &fBalance: &#7F1D1D%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#7F1D1D[✘] &fNot enough Coins!"
+      - "[message] &#7F1D1DCoins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.evil"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#7F1D1D[✔] &fYou successfully bought &#7F1D1D&lEVIL &fTag!"
+    - "[message] "
+    - "[close]"
+
+ evil-claimed:
+  material: NAME_TAG
+  slot: 15
+  priority: 1
+  display_name: "&#7F1D1D&lEVIL [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.evil"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#7F1D1DInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#7F1D1D₹ &fPrice: &#7F1D1D720 Coins"
+    - "&#7F1D1Dℹ &fBalance: &#7F1D1D%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#7F1D1D[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= LEGENDARY =================
+ legendary:
+  material: NAME_TAG
+  slot: 16
+  priority: 2
+
+
+  display_name: "&#F59E0B&lLEGENDARY"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#F59E0BInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#F59E0B₹ &fPrice: &#F59E0B720 Coins"
+    - "&#F59E0Bℹ &fBalance: &#F59E0B%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#F59E0B[✘] &fNot enough Coins!"
+      - "[message] &#F59E0BCoins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.legendary"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#F59E0B[✔] &fYou successfully bought &#F59E0B&lLEGENDARY &fTag!"
+    - "[message] "
+    - "[close]"
+
+ legendary-claimed:
+  material: NAME_TAG
+  slot: 16
+  priority: 1
+  display_name: "&#F59E0B&lLEGENDARY [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.legendary"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#F59E0BInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#F59E0B₹ &fPrice: &#F59E0B720 Coins"
+    - "&#F59E0Bℹ &fBalance: &#F59E0B%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#F59E0B[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= BOOSTER =================
+ booster:
+  material: NAME_TAG
+  slot: 19
+  priority: 2
+
+
+  display_name: "&#22C55E&lBOOSTER"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#22C55EInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#22C55E₹ &fPrice: &#22C55E720 Coins"
+    - "&#22C55Eℹ &fBalance: &#22C55E%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#22C55E[✘] &fNot enough Coins!"
+      - "[message] &#22C55ECoins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.booster"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#22C55E[✔] &fYou successfully bought &#22C55E&lBOOSTER &fTag!"
+    - "[message] "
+    - "[close]"
+
+ booster-claimed:
+  material: NAME_TAG
+  slot: 19
+  priority: 1
+  display_name: "&#22C55E&lBOOSTER [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.booster"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#22C55EInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#22C55E₹ &fPrice: &#22C55E720 Coins"
+    - "&#22C55Eℹ &fBalance: &#22C55E%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#22C55E[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= KING =================
+ king:
+  material: NAME_TAG
+  slot: 20
+  priority: 2
+
+
+  display_name: "&#FDE047&lKING"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#FDE047Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#FDE047₹ &fPrice: &#FDE047720 Coins"
+    - "&#FDE047ℹ &fBalance: &#FDE047%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#FDE047[✘] &fNot enough Coins!"
+      - "[message] &#FDE047Coins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.king"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#FDE047[✔] &fYou successfully bought &#FDE047&lKING &fTag!"
+    - "[message] "
+    - "[close]"
+
+ king-claimed:
+  material: NAME_TAG
+  slot: 20
+  priority: 1
+  display_name: "&#FDE047&lKING [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.king"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#FDE047Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#FDE047₹ &fPrice: &#FDE047720 Coins"
+    - "&#FDE047ℹ &fBalance: &#FDE047%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#FDE047[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= DEMON =================
+ demon:
+  material: NAME_TAG
+  slot: 21
+  priority: 2
+
+
+  display_name: "&#991B1B&lDEMON"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#991B1BInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#991B1B₹ &fPrice: &#991B1B720 Coins"
+    - "&#991B1Bℹ &fBalance: &#991B1B%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#991B1B[✘] &fNot enough Coins!"
+      - "[message] &#991B1BCoins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.demon"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#991B1B[✔] &fYou successfully bought &#991B1B&lDEMON &fTag!"
+    - "[message] "
+    - "[close]"
+
+ demon-claimed:
+  material: NAME_TAG
+  slot: 21
+  priority: 1
+  display_name: "&#991B1B&lDEMON [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.demon"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#991B1BInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#991B1B₹ &fPrice: &#991B1B720 Coins"
+    - "&#991B1Bℹ &fBalance: &#991B1B%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#991B1B[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= PROTOTYPE =================
+ prototype:
+  material: NAME_TAG
+  slot: 22
+  priority: 2
+
+
+  display_name: "&#38BDF8&lPROTOTYPE"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#38BDF8Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#38BDF8₹ &fPrice: &#38BDF8720 Coins"
+    - "&#38BDF8ℹ &fBalance: &#38BDF8%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#38BDF8[✘] &fNot enough Coins!"
+      - "[message] &#38BDF8Coins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.prototype"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#38BDF8[✔] &fYou successfully bought &#38BDF8&lPROTOTYPE &fTag!"
+    - "[message] "
+    - "[close]"
+
+ prototype-claimed:
+  material: NAME_TAG
+  slot: 22
+  priority: 1
+  display_name: "&#38BDF8&lPROTOTYPE [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.prototype"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#38BDF8Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#38BDF8₹ &fPrice: &#38BDF8720 Coins"
+    - "&#38BDF8ℹ &fBalance: &#38BDF8%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#38BDF8[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= RIZZ =================
+ rizz:
+  material: NAME_TAG
+  slot: 23
+  priority: 2
+
+
+  display_name: "&#FB7185&lRIZZ"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#FB7185Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#FB7185₹ &fPrice: &#FB7185720 Coins"
+    - "&#FB7185ℹ &fBalance: &#FB7185%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#FB7185[✘] &fNot enough Coins!"
+      - "[message] &#FB7185Coins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.rizz"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#FB7185[✔] &fYou successfully bought &#FB7185&lRIZZ &fTag!"
+    - "[message] "
+    - "[close]"
+
+ rizz-claimed:
+  material: NAME_TAG
+  slot: 23
+  priority: 1
+  display_name: "&#FB7185&lRIZZ [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.rizz"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#FB7185Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#FB7185₹ &fPrice: &#FB7185720 Coins"
+    - "&#FB7185ℹ &fBalance: &#FB7185%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#FB7185[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= GG =================
+ gg:
+  material: NAME_TAG
+  slot: 24
+  priority: 2
+
+
+  display_name: "&#4ADE80&lGG"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#4ADE80Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#4ADE80₹ &fPrice: &#4ADE80720 Coins"
+    - "&#4ADE80ℹ &fBalance: &#4ADE80%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#4ADE80[✘] &fNot enough Coins!"
+      - "[message] &#4ADE80Coins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.gg"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#4ADE80[✔] &fYou successfully bought &#4ADE80&lGG &fTag!"
+    - "[message] "
+    - "[close]"
+
+ gg-claimed:
+  material: NAME_TAG
+  slot: 24
+  priority: 1
+  display_name: "&#4ADE80&lGG [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.gg"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#4ADE80Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#4ADE80₹ &fPrice: &#4ADE80720 Coins"
+    - "&#4ADE80ℹ &fBalance: &#4ADE80%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#4ADE80[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= RICH =================
+ rich:
+  material: NAME_TAG
+  slot: 25
+  priority: 2
+
+
+  display_name: "&#16A34A&lRICH"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#16A34AInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#16A34A₹ &fPrice: &#16A34720 Coins"
+    - "&#16A34Aℹ &fBalance: &#16A34A%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#16A34A[✘] &fNot enough Coins!"
+      - "[message] &#16A34ACoins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.rich"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#16A34A[✔] &fYou successfully bought &#16A34A&lRICH &fTag!"
+    - "[message] "
+    - "[close]"
+
+ rich-claimed:
+  material: NAME_TAG
+  slot: 25
+  priority: 1
+  display_name: "&#16A34A&lRICH [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.rich"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#16A34AInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#16A34A₹ &fPrice: &#16A34720 Coins"
+    - "&#16A34Aℹ &fBalance: &#16A34A%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#16A34A[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= BLOOD =================
+ blood:
+  material: NAME_TAG
+  slot: 28
+  priority: 2
+
+
+  display_name: "&#B91C1C&lBLOOD"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#B91C1CInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#B91C1C₹ &fPrice: &#B91C1C720 Coins"
+    - "&#B91C1Cℹ &fBalance: &#B91C1C%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#B91C1C[✘] &fNot enough Coins!"
+      - "[message] &#B91C1CCoins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.blood"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#B91C1C[✔] &fYou successfully bought &#B91C1C&lBLOOD &fTag!"
+    - "[message] "
+    - "[close]"
+
+ blood-claimed:
+  material: NAME_TAG
+  slot: 28
+  priority: 1
+  display_name: "&#B91C1C&lBLOOD [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.blood"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#B91C1CInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#B91C1C₹ &fPrice: &#B91C1C720 Coins"
+    - "&#B91C1Cℹ &fBalance: &#B91C1C%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#B91C1C[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= EZ =================
+ ez:
+  material: NAME_TAG
+  slot: 29
+  priority: 2
+
+
+  display_name: "&#EF4444&lEZ"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#EF4444Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#EF4444₹ &fPrice: &#EF4444720 Coins"
+    - "&#EF4444ℹ &fBalance: &#EF4444%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#EF4444[✘] &fNot enough Coins!"
+      - "[message] &#EF4444Coins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.ez"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#EF4444[✔] &fYou successfully bought &#EF4444&lEZ &fTag!"
+    - "[message] "
+    - "[close]"
+
+ ez-claimed:
+  material: NAME_TAG
+  slot: 29
+  priority: 1
+  display_name: "&#EF4444&lEZ [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.ez"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#EF4444Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#EF4444₹ &fPrice: &#EF4444720 Coins"
+    - "&#EF4444ℹ &fBalance: &#EF4444%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#EF4444[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= GIRL =================
+ girl:
+  material: NAME_TAG
+  slot: 30
+  priority: 2
+
+
+  display_name: "&#EC4899&lGIRL"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#EC4899Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#EC4899₹ &fPrice: &#EC4899720 Coins"
+    - "&#EC4899ℹ &fBalance: &#EC4899%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#EC4899[✘] &fNot enough Coins!"
+      - "[message] &#EC4899Coins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.girl"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#EC4899[✔] &fYou successfully bought &#EC4899&lGIRL &fTag!"
+    - "[message] "
+    - "[close]"
+
+ girl-claimed:
+  material: NAME_TAG
+  slot: 30
+  priority: 1
+  display_name: "&#EC4899&lGIRL [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.girl"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#EC4899Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#EC4899₹ &fPrice: &#EC4899720 Coins"
+    - "&#EC4899ℹ &fBalance: &#EC4899%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#EC4899[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= BOY =================
+ boy:
+  material: NAME_TAG
+  slot: 31
+  priority: 2
+
+
+  display_name: "&#2563EB&lBOY"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#2563EBInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#2563EB₹ &fPrice: &#2563EB720 Coins"
+    - "&#2563EBℹ &fBalance: &#2563EB%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#2563EB[✘] &fNot enough Coins!"
+      - "[message] &#2563EBCoins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.boy"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#2563EB[✔] &fYou successfully bought &#2563EB&lBOY &fTag!"
+    - "[message] "
+    - "[close]"
+
+ boy-claimed:
+  material: NAME_TAG
+  slot: 31
+  priority: 1
+  display_name: "&#2563EB&lBOY [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.boy"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#2563EBInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#2563EB₹ &fPrice: &#2563EB720 Coins"
+    - "&#2563EBℹ &fBalance: &#2563EB%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#2563EB[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= W =================
+ w:
+  material: NAME_TAG
+  slot: 32
+  priority: 2
+
+
+  display_name: "&#DB2777&lW"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#DB2777Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#DB2777₹ &fPrice: &#DB2777720 Coins"
+    - "&#DB2777ℹ &fBalance: &#DB2777%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#DB2777[✘] &fNot enough Coins!"
+      - "[message] &#DB2777Coins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.w"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#DB2777[✔] &fYou successfully bought &#DB2777&lW &fTag!"
+    - "[message] "
+    - "[close]"
+
+ w-claimed:
+  material: NAME_TAG
+  slot: 32
+  priority: 1
+  display_name: "&#DB2777&lW [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.w"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#DB2777Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#DB2777₹ &fPrice: &#DB2777720 Coins"
+    - "&#DB2777ℹ &fBalance: &#DB2777%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#DB2777[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= PRO =================
+ pro:
+  material: NAME_TAG
+  slot: 33
+  priority: 2
+
+
+  display_name: "&#2563EB&lPRO"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#2563EBInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#2563EB₹ &fPrice: &#2563EB720 Coins"
+    - "&#2563EBℹ &fBalance: &#2563EB%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#2563EB[✘] &fNot enough Coins!"
+      - "[message] &#2563EBCoins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.pro"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#2563EB[✔] &fYou successfully bought &#2563EB&lPRO &fTag!"
+    - "[message] "
+    - "[close]"
+
+ pro-claimed:
+  material: NAME_TAG
+  slot: 33
+  priority: 1
+  display_name: "&#2563EB&lPRO [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.pro"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#2563EBInformation"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#2563EB₹ &fPrice: &#2563EB720 Coins"
+    - "&#2563EBℹ &fBalance: &#2563EB%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#2563EB[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"
+
+
+# ================= DEADLIEST =================
+ deadliest:
+  material: NAME_TAG
+  slot: 34
+  priority: 2
+
+
+  display_name: "&#EF4444&lDEADLIEST"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#EF4444Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#EF4444₹ &fPrice: &#EF4444720 Coins"
+    - "&#EF4444ℹ &fBalance: &#EF4444%bmc_coins%"
+    - ""
+    - "&e‣ Click to Purchase"
+
+  click_requirement:
+    requirements:
+      balance:
+        type: ">="
+        input: "%bmc_coins%"
+        output: "720"
+    deny_commands:
+      - "[message] "
+      - "[message] &#EF4444[✘] &fNot enough Coins!"
+      - "[message] &#EF4444Coins: &f%bmc_coins%/720"
+      - "[message] "
+      - "[close]"
+
+  click_commands:
+    - "[givepermission] deluxetags.tag.deadliest"
+    - "[console] coins remove %player_name% 720"
+    - "[message] "
+    - "[message] &#EF4444[✔] &fYou successfully bought &#EF4444&lDEADLIEST &fTag!"
+    - "[message] "
+    - "[close]"
+
+ deadliest-claimed:
+  material: NAME_TAG
+  slot: 34
+  priority: 1
+  display_name: "&#EF4444&lDEADLIEST [UNLOCKED]"
+
+
+  view_requirement:
+    requirements:
+      owned:
+        type: has permission
+        permission: "deluxetags.tag.deadliest"
+
+  lore:
+    - "&8Coinshop Item"
+    - ""
+    - "&#EF4444Information"
+    - "&fPurchase this to unlock a"
+    - "&fnew tag to display in chat!"
+    - ""
+    - "&#EF4444₹ &fPrice: &#EF4444720 Coins"
+    - "&#EF4444ℹ &fBalance: &#EF4444%bmc_coins%"
+    - ""
+    - "&e‣ Already Unlocked"
+
+  click_commands:
+    - "[message] "
+    - "[message] &#EF4444[✔] &fYou already own this tag."
+    - "[message] "
+    - "[close]"

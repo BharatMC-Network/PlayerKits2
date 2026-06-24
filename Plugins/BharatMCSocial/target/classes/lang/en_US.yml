@@ -1,0 +1,193 @@
+# BharatMC Social — English (en_US)
+# All color codes use & prefix. Placeholders: {player}, {sender}, {receiver}, {message}, {server}, {max}, {count}, {time}
+
+# ─── General ──────────────────────────────────────────────────
+general:
+  players-only:       "&cOnly players can use this command."
+  no-permission:      "&cYou don't have permission to use this."
+  no-player:          "&cPlayer '&f{player}&c' is not online or does not exist."
+  player-not-found:   "&cPlayer '&f{player}&c' was not found."
+  error:              "&cAn error occurred. Please try again."
+  unknown:            "Unknown"
+  unknown-server:     "?"
+  loading:            "Loading..."
+  web-tag:            "[Web]"
+  reload-success:     "&a✅ BharatMC Social config reloaded."
+  reload-fail:        "&c❌ Reload failed: {error}"
+
+# ─── Messages (/msg /r) ────────────────────────────────────────
+msg:
+  format-receive:     "&8[&bDM&8] &7{sender} &f→ &7{receiver}&8: &f{message}"
+  format-sent:        "&8[&bDM → {receiver}&8] &f{message}"
+  reply-format:       "&8[&bDM&8] &7{sender}&8: &f{message}"
+  self:               "&cYou cannot message yourself."
+  no-reply:           "&cYou have no one to reply to!"
+  rate-limited:       "&cPlease slow down! You are sending messages too quickly."
+  too-long:           "&cMessage too long! Maximum {max} characters."
+  blocked:            "&cThis player has blocked you, or you have blocked them."
+  dnd:                "&cThis player has Do Not Disturb mode enabled."
+  disabled:           "&cThis player has private messages disabled."
+  offline-fallback:   "&7{player} is offline. Message saved to &e/mail inbox&7."
+  usage:              "&cUsage: &f/msg <player> <message>"
+
+# ─── Friend System (/friend) ───────────────────────────────────
+friend:
+  header:             "&8&m                                        "
+  help-title:         "&b  👥 &lFriend Commands"
+  list-title:         "&b  👥 &lFriend List &7({player})"
+  online-title:       "&a  🟢 &lOnline Friends"
+  requests-title:     "&e  📬 &lPending Friend Requests"
+  empty-list:         "  &7No friends yet. Use &8/friend add <player>&7 to add one!"
+  empty-online:       "  &7No friends are currently online."
+  empty-requests:     "  &7No pending friend requests."
+  online-entry:       "  &a● &f{player} &8[&a{server}&8]"
+  offline-entry:      "  &8● &7{player} &8(Last: {server} · {time})"
+  request-entry:      "  &e● &f{player}  &a[/friend accept {player}]  &c[/friend deny {player}]"
+  request-sent:       "&a✦ Friend request sent to &f{player}&a!"
+  request-received:   "&a✦ &f{player} &asent you a friend request! &8(/friend requests)"
+  request-pending:    "&cYou already sent a request to &f{player}&c."
+  accepted:           "&a✦ You are now friends with &f{player}&a!"
+  accepted-notify:    "&a✦ &f{player} &aaccepted your friend request!"
+  denied:             "&7Declined &f{player}&7's friend request."
+  removed:            "&7Removed &f{player}&7 from your friends list."
+  self:               "&cYou cannot friend yourself."
+  already-friends:    "&c&f{player}&c is already your friend."
+  not-friends:        "&c&f{player}&c is not in your friends list."
+  max-reached:        "&cYou have reached the maximum of &f{max}&c friends."
+  request-not-found:  "&cNo pending request from &f{player}&c. Use &f/friend accept <player>&c."
+  accept-error:       "&cRequest not found or already accepted."
+  usage-add:          "&cUsage: &f/friend add <player>"
+  usage-remove:       "&cUsage: &f/friend remove <player>"
+  usage-accept:       "&cUsage: &f/friend accept <player>"
+  usage-deny:         "&cUsage: &f/friend deny <player>"
+  help-add:           "  &f/friend add &7<player>   &8— Send request"
+  help-remove:        "  &f/friend remove &7<player> &8— Remove friend"
+  help-list:          "  &f/friend list            &8— All friends"
+  help-online:        "  &f/friend online          &8— Online friends"
+  help-requests:      "  &f/friend requests        &8— Pending requests"
+  help-accept:        "  &f/friend accept &7<player> &8— Accept request"
+  help-deny:          "  &f/friend deny &7<player>   &8— Deny request"
+
+# ─── Online/Offline Notifications ─────────────────────────────
+notify:
+  friend-online:      "&a● &f{player} &7is now &aonline &8[&a{server}&8]"
+  friend-offline:     "&8● &7{player} &8is now offline."
+
+# ─── Mail (/mail) ──────────────────────────────────────────────
+mail:
+  header:             "&8&m                                   "
+  title:              "&e  📬 &lMail Inbox &7({count} messages)"
+  entry:              "  &e[{id}] &f{sender} &8· &7{message} &8| &7{time}"
+  empty:              "  &7Your inbox is empty."
+  sent:               "&a✅ Mail sent to &f{player}&a!"
+  cleared:            "&7Mail inbox cleared."
+  read-all:           "&7All mails marked as read."
+  inbox-full:         "&c{player}&c's inbox is full (max {max} messages)."
+  too-long:           "&cMessage too long! Maximum {max} characters."
+  usage:              "&cUsage: &f/mail send <player> <message>"
+  received-notify:    "&e📬 &7You have a mail from &f{player}&7! &8(/mail inbox)"
+  deliver-notify:     "&7You have &e{count}&7 unread mail(s). Use &e/mail inbox&7 to read."
+  unread-badge:       "&e📬 &7{count} unread mail(s)"
+
+# ─── Ignore / Block (/ignore /unignore /ignorelist) ───────────
+ignore:
+  blocked:            "&7&f{player}&7 has been blocked."
+  unblocked:          "&7&f{player}&7 has been unblocked."
+  self:               "&cYou cannot block yourself."
+  not-blocked:        "&c&f{player}&c is not in your ignore list."
+  header:             "&8&m                              "
+  title:              "&c  🚫 &lIgnore List"
+  empty:              "  &7No players are blocked."
+  entry:              "  &c● &f{player}  &8(/unignore {player})"
+  usage-ignore:       "&cUsage: &f/ignore <player>"
+  usage-unignore:     "&cUsage: &f/unignore <player>"
+
+# ─── Do Not Disturb (/dnd) ────────────────────────────────────
+dnd:
+  enabled:            "&c🔕 DND mode &lon&r&7 — No one can message you now."
+  enabled-bar:        "&c🔕 Do Not Disturb: ON"
+  disabled:           "&a🔔 DND mode &loff&r&7 — You can receive messages again."
+  disabled-bar:       "&a🔔 Do Not Disturb: OFF"
+
+# ─── Status (/status) ─────────────────────────────────────────
+status:
+  header:             "&8&m                          "
+  title:              "&b  💬 Status Commands"
+  set-success:        "&a✅ Status set: &f{status}"
+  set-too-long:       "&cStatus must be 64 characters or less."
+  cleared:            "&7Your status has been cleared."
+  view:               "&7{player}'s status: &f{status}"
+  no-status:          "&7{player} has no custom status set."
+  disabled:           "&cStatus feature is currently disabled."
+  usage-set:          "&cUsage: &f/status set <message>"
+  help-set:           "  &f/status set &7<message>"
+  help-clear:         "  &f/status clear"
+  help-view:          "  &f/status view &7[player]"
+
+# ─── Profile (/profile) ───────────────────────────────────────
+profile:
+  header:             "&8&m                                    "
+  title:              "&b  👤 &lProfile &8— &f{player}"
+  status-online:      "  &7Status: &aOnline &8[&a{server}&8]{dnd}"
+  status-offline:     "  &7Status: &8Offline"
+  dnd-tag:            " &c[DND]"
+  friends-count:      "  &7Friends: &f(loading...)"
+  action-msg:         "  &8/msg {player} <message> &7— Send DM"
+  action-add:         "  &8/friend add {player}  &7— Add friend"
+  action-mail:        "  &8/mail send {player} <msg> &7— Send mail"
+
+# ─── Last Seen (/lastseen) ────────────────────────────────────
+lastseen:
+  online:             "&a● &f{player} &7is &acurrently online &8[&a{server}&8]"
+  offline:            "&8● &7{player} &8— Last seen: &f{server} &8· &7{time}"
+  usage:              "&cUsage: &f/lastseen <player>"
+
+# ─── Emotes (/emote /hug etc.) ────────────────────────────────
+emote:
+  disabled:           "&cEmotes are currently disabled."
+  invalid:            "&cInvalid emote. Available: &f{list}"
+  self:               "&cYou cannot emote yourself!"
+  cooldown:           "&cEmote cooldown: &f{seconds}s &cremaining."
+  dnd:                "&c{player} has DND mode on."
+  usage:              "&cUsage: &f/emote <type> <player>"
+  hug-sender:         "&f{sender} &7gave &f{receiver} &7a hug! 🤗"
+  hug-receiver:       "&f{sender} &7hugged you! 🤗"
+  wave-sender:        "&f{sender} &7waved at &f{receiver}&7! 👋"
+  wave-receiver:      "&f{sender} &7waved at you! 👋"
+  gg-sender:          "&f{sender}&8: &aGG &f{receiver}&a! 🏆"
+  gg-receiver:        "&f{sender}&8: &aGG you! 🏆"
+  highfive-sender:    "&f{sender} &7high-fived &f{receiver}&7! ✋"
+  highfive-receiver:  "&f{sender} &7high-fived you! ✋"
+  poke-sender:        "&f{sender} &7poked &f{receiver}&7! 👉"
+  poke-receiver:      "&f{sender} &7poked you! 👉"
+
+# ─── Report (/report) ─────────────────────────────────────────
+report:
+  usage:              "&cUsage: &f/report <player> <reason>"
+  self:               "&cYou cannot report yourself."
+  cooldown:           "&cYou already reported this player. Try again in 10 minutes."
+  success:            "&a✅ Report submitted! Staff will review it shortly."
+  success-detail:     "&7Report: &f{player} &8— &7{reason}"
+  error:              "&cFailed to submit report. Please try again."
+
+# ─── Social Help Menu (/social) ───────────────────────────────
+social:
+  header:             "&8&m                                        "
+  title:              "&b  💬 &lBharatMC Social &7v1.0.0"
+  website:            "  &7Website: &fbharatmc.net/profile/social"
+  cmd-msg:            "  &f/msg &7<player> <msg>   &8— Encrypted DM"
+  cmd-reply:          "  &f/r &7<msg>             &8— Reply"
+  cmd-friend:         "  &f/friend &7<sub>        &8— Friend system"
+  cmd-mail:           "  &f/mail &7<sub>          &8— Offline mail"
+  cmd-ignore:         "  &f/ignore &7<player>     &8— Block player"
+  cmd-dnd:            "  &f/dnd                  &8— Do Not Disturb"
+  cmd-status:         "  &f/status &7<sub>        &8— Custom status"
+  cmd-profile:        "  &f/profile &7[player]    &8— Social profile"
+  cmd-lastseen:       "  &f/lastseen &7<player>   &8— Last online"
+  cmd-emote:          "  &f/emote &7<type> <p>    &8— Social emotes"
+  cmd-report:         "  &f/report &7<player> <r> &8— Report player"
+
+# ─── Connection Events ─────────────────────────────────────────
+events:
+  mail-on-join:       "&e📬 &7You have &e{count}&7 unread mail(s). Use &e/mail inbox&7 to read."
+  key-upload-fail:    "&cFailed to upload encryption key. Encrypted messaging may be limited."

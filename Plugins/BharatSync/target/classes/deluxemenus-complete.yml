@@ -1,0 +1,603 @@
+# Comprehensive DeluxeMenus Configuration for BMC Coins
+# This file shows ALL available placeholders and command integrations
+
+# ================================================
+# COMPLETE PLACEHOLDER LIST
+# ================================================
+# SIMPLE COINS PLACEHOLDERS (NEW - RECOMMENDED):
+# %bmc_coins%                      - Simple coins number (e.g., "10", "32", "43")
+# %bmc_balance%                    - Same as above (alternative syntax)
+# %bmc_amount%                     - Same as above (alternative syntax)
+# %bmc_coins_PlayerName%           - Other player's simple coins
+# %bmc_balance_PlayerName%         - Other player's simple coins
+# %bmc_amount_PlayerName%          - Other player's simple coins
+
+# OLD BALANCE PLACEHOLDERS (REMOVED):
+# These placeholders have been removed to avoid conflicts.
+# Use %bmc_coins% instead for simple coin display.
+
+# Status Placeholders:
+# %bmc_status%                     - Verification status ("Verified", "Pending", "Not Registered")
+# %bmc_is_verified%                - Boolean verification ("true"/"false")
+# %bmc_is_registered%              - Boolean registration ("true"/"false")
+# %bmc_is_pending%                 - Boolean pending ("true"/"false")
+# %bmc_status_PlayerName%          - Other player's status
+# %bmc_is_verified_PlayerName%    - Other player's verification
+# %bmc_is_registered_PlayerName%   - Other player's registration
+# %bmc_is_pending_PlayerName%     - Other player's pending status
+
+# Transaction Placeholders:
+# %bmc_total_transactions%         - Total transaction count
+# %bmc_last_transaction%           - Last transaction date
+# %bmc_coins_spent%                - Total coins spent
+# %bmc_coins_earned%               - Total coins earned
+# %bmc_total_transactions_PlayerName% - Other player's transaction count
+# %bmc_last_transaction_PlayerName% - Other player's last transaction
+# %bmc_coins_spent_PlayerName%     - Other player's coins spent
+# %bmc_coins_earned_PlayerName%    - Other player's coins earned
+
+# Ranking Placeholders:
+# %bmc_rank%                       - Player's rank number
+# %bmc_rank_formatted%             - Formatted rank ("#1", "#2", "Unranked")
+# %bmc_top_player%                 - Top player's name
+# %bmc_top_balance%                - Top player's balance
+# %bmc_rank_PlayerName%            - Other player's rank
+# %bmc_rank_formatted_PlayerName%  - Other player's formatted rank
+
+# Server Placeholders:
+# %bmc_server%                     - Server name
+# %bmc_plugin_version%             - Plugin version
+# %bmc_api_connected%              - API connection status ("true"/"false")
+# %bmc_last_update%                - Last balance update time
+
+# Time Placeholders:
+# %bmc_join_date%                  - Player join date
+# %bmc_last_seen%                  - Player last seen
+# %bmc_playtime%                   - Player playtime (e.g., "5h 30m")
+# %bmc_join_date_PlayerName%       - Other player's join date
+# %bmc_last_seen_PlayerName%       - Other player's last seen
+# %bmc_playtime_PlayerName%        - Other player's playtime
+
+# ================================================
+# USAGE EXAMPLES
+# ================================================
+# Simple Coins Display (RECOMMENDED):
+# display-name: "&6Coins: &e%bmc_coins%"
+# lore:
+#   - "&7You have &a%bmc_coins% &7coins"
+#   - "&7Top player has &e%bmc_coins_coins_TopPlayer% &7coins"
+
+# Chat Format:
+# format: "&7[%bmc_coins%] &f%player%: %message%"
+
+# Scoreboard:
+# lines:
+#   - "&6Coins: &e%bmc_coins%"
+
+# ================================================
+# MAIN BMC COINS MENU
+# ================================================
+bmc-main-menu:
+  title: "&6&lBMC Coins &7- &e%player_name%"
+  size: 54
+  items:
+    # Balance Display
+    balance-display:
+      material: GOLD_INGOT
+      slot: 13
+      display-name: "&6&lYour BMC Coins"
+      lore:
+        - "&7Balance: &a%bmc_balance_formatted%"
+        - "&7Short: &e%bmc_balance_short%"
+        - "&7Status: &f%bmc_status%"
+        - "&7Last Update: &7%bmc_last_update%"
+        - ""
+        - "&eClick to refresh balance"
+      commands:
+        - "bmccoins balance"
+        - "tellraw %player% {\"text\":\"§6[BMC] Balance refreshed!\"}"
+    
+    # Status Indicators
+    verified-status:
+      material: LIME_DYE
+      slot: 15
+      display-name: "&a&l✓ Verified"
+      lore:
+        - "&7Your account is verified"
+        - "&7You can use all BMC features"
+      requirements:
+        - "%bmc_is_verified% == true"
+    
+    pending-status:
+      material: YELLOW_DYE
+      slot: 15
+      display-name: "&e&l⏳ Pending"
+      lore:
+        - "&7Your account is pending verification"
+        - "&7Please complete verification process"
+      requirements:
+        - "%bmc_is_pending% == true"
+    
+    not-registered-status:
+      material: RED_DYE
+      slot: 15
+      display-name: "&c&l✗ Not Registered"
+      lore:
+        - "&7You are not registered on the server"
+        - "&7Please join the server first"
+      requirements:
+        - "%bmc_is_registered% == false"
+    
+    # Transaction Stats
+    transaction-stats:
+      material: BOOK
+      slot: 20
+      display-name: "&b&lTransaction Stats"
+      lore:
+        - "&7Total Transactions: &f%bmc_total_transactions%"
+        - "&7Last Transaction: &f%bmc_last_transaction%"
+        - "&7Coins Spent: &c%bmc_coins_spent%"
+        - "&7Coins Earned: &a%bmc_coins_earned%"
+        - ""
+        - "&eClick to view detailed history"
+      commands:
+        - "bmccoins history %player% 20"
+    
+    # Player Ranking
+    player-ranking:
+      material: DIAMOND
+      slot: 22
+      display-name: "&d&lYour Ranking"
+      lore:
+        - "&7Rank: &f%bmc_rank_formatted%"
+        - "&7Balance: &a%bmc_balance_formatted%"
+        - ""
+        - "&7Top Player: &e%bmc_top_player%"
+        - "&7Top Balance: &a%bmc_top_balance%"
+        - ""
+        - "&eClick to view full leaderboard"
+      commands:
+        - "bmccoins info"
+    
+    # Player Info
+    player-info:
+      material: PLAYER_HEAD
+      slot: 24
+      display-name: "&b&l%player_name%"
+      lore:
+        - "&7Join Date: &f%bmc_join_date%"
+        - "&7Last Seen: &f%bmc_last_seen%"
+        - "&7Playtime: &f%bmc_playtime%"
+        - "&7Server: &f%bmc_server%"
+        - ""
+        - "&eClick to refresh info"
+      commands:
+        - "bmccoins check %player%"
+    
+    # Quick Actions
+    buy-items:
+      material: DIAMOND_SWORD
+      slot: 29
+      display-name: "&a&lBuy Items"
+      lore:
+        - "&7Purchase items with BMC coins"
+        - "&7Current Balance: &a%bmc_balance_formatted%"
+        - ""
+        - "&eClick to open shop"
+      commands:
+        - "tellraw %player% {\"text\":\"§e[Store] Opening item shop...\"}"
+    
+    transfer-coins:
+      material: EMERALD
+      slot: 31
+      display-name: "&b&lTransfer Coins"
+      lore:
+        - "&7Send coins to other players"
+        - "&7Current Balance: &a%bmc_balance_formatted%"
+        - ""
+        - "&eClick to open transfer menu"
+      commands:
+        - "tellraw %player% {\"text\":\"§e[Store] Use: /bmccoins pay <player> <amount>\"}"
+    
+    view-history:
+      material: CLOCK
+      slot: 33
+      display-name: "&d&lTransaction History"
+      lore:
+        - "&7View your recent transactions"
+        - "&7Total: &f%bmc_total_transactions% transactions"
+        - ""
+        - "&eClick to view history"
+      commands:
+        - "bmccoins history %player% 10"
+    
+    # Server Info
+    server-info:
+      material: NETHER_STAR
+      slot: 40
+      display-name: "&e&lServer Info"
+      lore:
+        - "&7Server: &f%bmc_server%"
+        - "&7Plugin Version: &f%bmc_plugin_version%"
+        - "&7API Status: &f%bmc_api_connected%"
+        - ""
+        - "&7Last Update: &f%bmc_last_update%"
+    
+    # Close Menu
+    close-menu:
+      material: BARRIER
+      slot: 49
+      display-name: "&c&lClose Menu"
+      commands:
+        - "close"
+
+# ================================================
+# ADMIN MANAGEMENT MENU
+# ================================================
+admin-coins-menu:
+  title: "&c&lAdmin Panel &7- &e%target_player%"
+  size: 54
+  permission: bharatmc.store.admin
+  items:
+    # Target Player Info
+    target-info:
+      material: PLAYER_HEAD
+      slot: 13
+      display-name: "&b&l%target_player%"
+      lore:
+        - "&7Balance: &a%bmc_balance_%target_player%%"
+        - "&7Status: &f%bmc_status_%target_player%%"
+        - "&7Verified: &f%bmc_is_verified_%target_player%%"
+        - "&7Registered: &f%bmc_is_registered_%target_player%%"
+        - "&7Rank: &f%bmc_rank_formatted_%target_player%%"
+        - "&7Transactions: &f%bmc_total_transactions_%target_player%%"
+        - "&7Join Date: &f%bmc_join_date_%target_player%%"
+        - "&7Playtime: &f%bmc_playtime_%target_player%%"
+        - ""
+        - "&eClick to refresh info"
+      commands:
+        - "bmccoins check %target_player%"
+    
+    # Give Coins Options
+    give-10:
+      material: GOLD_INGOT
+      slot: 20
+      display-name: "&a&lGive 10 Coins"
+      lore:
+        - "&7Give 10 BMC coins to %target_player%"
+        - "&7Current Balance: &a%bmc_balance_%target_player%%"
+        - ""
+        - "&eClick to give coins"
+      commands:
+        - "bmccoins give %target_player% 10"
+        - "tellraw %player% {\"text\":\"§a[Admin] Gave 10 coins to %target_player%\"}"
+    
+    give-50:
+      material: GOLD_BLOCK
+      slot: 21
+      display-name: "&a&lGive 50 Coins"
+      lore:
+        - "&7Give 50 BMC coins to %target_player%"
+        - "&7Current Balance: &a%bmc_balance_%target_player%%"
+        - ""
+        - "&eClick to give coins"
+      commands:
+        - "bmccoins give %target_player% 50"
+        - "tellraw %player% {\"text\":\"§a[Admin] Gave 50 coins to %target_player%\"}"
+    
+    give-100:
+      material: GOLD_BLOCK
+      slot: 22
+      display-name: "&a&lGive 100 Coins"
+      lore:
+        - "&7Give 100 BMC coins to %target_player%"
+        - "&7Current Balance: &a%bmc_balance_%target_player%%"
+        - ""
+        - "&eClick to give coins"
+      commands:
+        - "bmccoins give %target_player% 100"
+        - "tellraw %player% {\"text\":\"§a[Admin] Gave 100 coins to %target_player%\"}"
+    
+    # Take Coins Options
+    take-10:
+      material: REDSTONE
+      slot: 24
+      display-name: "&c&lTake 10 Coins"
+      lore:
+        - "&7Take 10 BMC coins from %target_player%"
+        - "&7Current Balance: &a%bmc_balance_%target_player%%"
+        - ""
+        - "&eClick to take coins"
+      commands:
+        - "bmccoins take %target_player% 10"
+        - "tellraw %player% {\"text\":\"§c[Admin] Took 10 coins from %target_player%\"}"
+    
+    take-50:
+      material: REDSTONE_BLOCK
+      slot: 25
+      display-name: "&c&lTake 50 Coins"
+      lore:
+        - "&7Take 50 BMC coins from %target_player%"
+        - "&7Current Balance: &a%bmc_balance_%target_player%%"
+        - ""
+        - "&eClick to take coins"
+      commands:
+        - "bmccoins take %target_player% 50"
+        - "tellraw %player% {\"text\":\"§c[Admin] Took 50 coins from %target_player%\"}"
+    
+    take-100:
+      material: REDSTONE_BLOCK
+      slot: 26
+      display-name: "&c&lTake 100 Coins"
+      lore:
+        - "&7Take 100 BMC coins from %target_player%"
+        - "&7Current Balance: &a%bmc_balance_%target_player%%"
+        - ""
+        - "&eClick to take coins"
+      commands:
+        - "bmccoins take %target_player% 100"
+        - "tellraw %player% {\"text\":\"§c[Admin] Took 100 coins from %target_player%\"}"
+    
+    # Set Coins Options
+    set-0:
+      material: IRON_INGOT
+      slot: 30
+      display-name: "&e&lSet to 0"
+      lore:
+        - "&7Set %target_player%'s coins to 0"
+        - "&7Current Balance: &a%bmc_balance_%target_player%%"
+        - ""
+        - "&eClick to set coins"
+      commands:
+        - "bmccoins set %target_player% 0"
+        - "tellraw %player% {\"text\":\"§e[Admin] Set %target_player%'s coins to 0\"}"
+    
+    set-100:
+      material: IRON_BLOCK
+      slot: 31
+      display-name: "&e&lSet to 100"
+      lore:
+        - "&7Set %target_player%'s coins to 100"
+        - "&7Current Balance: &a%bmc_balance_%target_player%%"
+        - ""
+        - "&eClick to set coins"
+      commands:
+        - "bmccoins set %target_player% 100"
+        - "tellraw %player% {\"text\":\"§e[Admin] Set %target_player%'s coins to 100\"}"
+    
+    set-1000:
+      material: IRON_BLOCK
+      slot: 32
+      display-name: "&e&lSet to 1000"
+      lore:
+        - "&7Set %target_player%'s coins to 1000"
+        - "&7Current Balance: &a%bmc_balance_%target_player%%"
+        - ""
+        - "&eClick to set coins"
+      commands:
+        - "bmccoins set %target_player% 1000"
+        - "tellraw %player% {\"text\":\"§e[Admin] Set %target_player%'s coins to 1000\"}"
+    
+    # Reset Coins
+    reset-coins:
+      material: BARRIER
+      slot: 40
+      display-name: "&c&lReset Coins"
+      lore:
+        - "&7Reset %target_player%'s coins to 0"
+        - "&7Current Balance: &a%bmc_balance_%target_player%%"
+        - ""
+        - "&cClick to reset coins"
+      commands:
+        - "bmccoins reset %target_player%"
+        - "tellraw %player% {\"text\":\"§c[Admin] Reset %target_player%'s coins\"}"
+    
+    # Back to Main Menu
+    back-to-main:
+      material: ARROW
+      slot: 45
+      display-name: "&7&lBack to Main Menu"
+      commands:
+        - "openmenu bmc-main-menu"
+
+# ================================================
+# ITEM SHOP MENU
+# ================================================
+item-shop-menu:
+  title: "&6&lItem Shop &7- &eBMC Coins"
+  size: 54
+  items:
+    # Balance Display
+    balance-display:
+      material: GOLD_INGOT
+      slot: 4
+      display-name: "&6&lYour Balance"
+      lore:
+        - "&7Current: &a%bmc_balance_formatted%"
+        - "&7Short: &e%bmc_balance_short%"
+        - "&7Status: &f%bmc_status%"
+        - ""
+        - "&eClick to refresh"
+      commands:
+        - "bmccoins balance"
+    
+    # Diamond Sword
+    diamond-sword:
+      material: DIAMOND_SWORD
+      slot: 20
+      display-name: "&b&lDiamond Sword"
+      lore:
+        - "&7Price: &a100 BMC Coins"
+        - "&7Your Balance: &a%bmc_balance_formatted%"
+        - ""
+        - "&eClick to purchase"
+      commands:
+        - "bmccoins buy diamond_sword 1"
+        - "tellraw %player% {\"text\":\"§a[Store] Purchased Diamond Sword!\"}"
+    
+    # Diamond Pickaxe
+    diamond-pickaxe:
+      material: DIAMOND_PICKAXE
+      slot: 22
+      display-name: "&b&lDiamond Pickaxe"
+      lore:
+        - "&7Price: &a150 BMC Coins"
+        - "&7Your Balance: &a%bmc_balance_formatted%"
+        - ""
+        - "&eClick to purchase"
+      commands:
+        - "bmccoins buy diamond_pickaxe 1"
+        - "tellraw %player% {\"text\":\"§a[Store] Purchased Diamond Pickaxe!\"}"
+    
+    # Diamond Armor Set
+    diamond-helmet:
+      material: DIAMOND_HELMET
+      slot: 24
+      display-name: "&b&lDiamond Helmet"
+      lore:
+        - "&7Price: &a80 BMC Coins"
+        - "&7Your Balance: &a%bmc_balance_formatted%"
+        - ""
+        - "&eClick to purchase"
+      commands:
+        - "bmccoins buy diamond_helmet 1"
+        - "tellraw %player% {\"text\":\"§a[Store] Purchased Diamond Helmet!\"}"
+    
+    diamond-chestplate:
+      material: DIAMOND_CHESTPLATE
+      slot: 29
+      display-name: "&b&lDiamond Chestplate"
+      lore:
+        - "&7Price: &a120 BMC Coins"
+        - "&7Your Balance: &a%bmc_balance_formatted%"
+        - ""
+        - "&eClick to purchase"
+      commands:
+        - "bmccoins buy diamond_chestplate 1"
+        - "tellraw %player% {\"text\":\"§a[Store] Purchased Diamond Chestplate!\"}"
+    
+    diamond-leggings:
+      material: DIAMOND_LEGGINGS
+      slot: 31
+      display-name: "&b&lDiamond Leggings"
+      lore:
+        - "&7Price: &a110 BMC Coins"
+        - "&7Your Balance: &a%bmc_balance_formatted%"
+        - ""
+        - "&eClick to purchase"
+      commands:
+        - "bmccoins buy diamond_leggings 1"
+        - "tellraw %player% {\"text\":\"§a[Store] Purchased Diamond Leggings!\"}"
+    
+    diamond-boots:
+      material: DIAMOND_BOOTS
+      slot: 33
+      display-name: "&b&lDiamond Boots"
+      lore:
+        - "&7Price: &a90 BMC Coins"
+        - "&7Your Balance: &a%bmc_balance_formatted%"
+        - ""
+        - "&eClick to purchase"
+      commands:
+        - "bmccoins buy diamond_boots 1"
+        - "tellraw %player% {\"text\":\"§a[Store] Purchased Diamond Boots!\"}"
+    
+    # Back to Main Menu
+    back-to-main:
+      material: ARROW
+      slot: 45
+      display-name: "&7&lBack to Main Menu"
+      commands:
+        - "openmenu bmc-main-menu"
+
+# ================================================
+# LEADERBOARD MENU
+# ================================================
+leaderboard-menu:
+  title: "&6&lBMC Leaderboard &7- &eTop Players"
+  size: 54
+  items:
+    # Top Player Display
+    top-player:
+      material: GOLD_BLOCK
+      slot: 13
+      display-name: "&6&l#1 &e%bmc_top_player%"
+      lore:
+        - "&7Balance: &a%bmc_top_balance% BMC Coins"
+        - "&7Server: &f%bmc_server%"
+        - ""
+        - "&eClick to refresh leaderboard"
+      commands:
+        - "bmccoins info"
+    
+    # Your Ranking
+    your-ranking:
+      material: DIAMOND
+      slot: 22
+      display-name: "&b&lYour Ranking"
+      lore:
+        - "&7Rank: &f%bmc_rank_formatted%"
+        - "&7Balance: &a%bmc_balance_formatted%"
+        - "&7Short: &e%bmc_balance_short%"
+        - ""
+        - "&eClick to check your rank"
+      commands:
+        - "bmccoins check %player%"
+    
+    # Back to Main Menu
+    back-to-main:
+      material: ARROW
+      slot: 45
+      display-name: "&7&lBack to Main Menu"
+      commands:
+        - "openmenu bmc-main-menu"
+
+# ================================================
+# COMMAND EXAMPLES FOR DELUXEMENUS ACTIONS
+# ================================================
+
+# Balance Check Action
+balance-check-action:
+  - "bmccoins balance %player%"
+  - "tellraw %player% {\"text\":\"§6[BMC] Balance checked!\"}"
+
+# Buy Item Action
+buy-item-action:
+  - "bmccoins buy %item_id% %quantity%"
+  - "tellraw %player% {\"text\":\"§a[Store] Item purchased!\"}"
+
+# Transfer Coins Action
+transfer-coins-action:
+  - "bmccoins pay %target_player% %amount%"
+  - "tellraw %player% {\"text\":\"§a[Store] Coins transferred!\"}"
+
+# Admin Give Coins Action
+admin-give-action:
+  - "bmccoins give %target_player% %amount%"
+  - "tellraw %player% {\"text\":\"§a[Admin] Coins given!\"}"
+
+# Admin Take Coins Action
+admin-take-action:
+  - "bmccoins take %target_player% %amount%"
+  - "tellraw %player% {\"text\":\"§c[Admin] Coins taken!\"}"
+
+# Admin Set Coins Action
+admin-set-action:
+  - "bmccoins set %target_player% %amount%"
+  - "tellraw %player% {\"text\":\"§e[Admin] Coins set!\"}"
+
+# Admin Reset Coins Action
+admin-reset-action:
+  - "bmccoins reset %target_player%"
+  - "tellraw %player% {\"text\":\"§c[Admin] Coins reset!\"}"
+
+# Check Player Action
+check-player-action:
+  - "bmccoins check %target_player%"
+  - "tellraw %player% {\"text\":\"§b[Admin] Player info checked!\"}"
+
+# View History Action
+view-history-action:
+  - "bmccoins history %player% 20"
+  - "tellraw %player% {\"text\":\"§d[Store] History loaded!\"}"
+

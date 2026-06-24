@@ -1,0 +1,76 @@
+# ==========================================
+# Warps Menu Configuration
+# ==========================================
+
+menu_title: '&0☀ ᴡᴀʀᴘꜱ'
+size: 27
+
+items:
+
+  'filler':
+    material: GRAY_STAINED_GLASS_PANE
+    display_name: "&f"
+    # Note: Slots [0-26] is handled automatically by the plugin filling everything with filler first.
+
+  'crates':
+    material: YELLOW_SHULKER_BOX
+    slot: 10
+    display_name: "&#ffeb14&lᴄʀᴀᴛᴇꜱ"
+    lore:
+      - "&8ѕᴇʀᴠᴇʀ ᴡᴀʀᴘ"
+      - ""
+      - "&#ffeb14ɪɴꜰᴏʀᴍᴀᴛɪᴏɴ:"
+      - "&fᴛʀʏ ʏᴏᴜʀ ʟᴜᴄᴋ ʙʏ ᴏᴘᴇɴɪɴɢ ᴄʀᴀᴛᴇꜱ"
+      - "&fᴀɴᴅ ɢᴇᴛ ᴀᴡᴇꜱᴏᴍᴇ ʀᴇᴡᴀʀᴅꜱ!"
+      - ""
+      - "&#ffeb14➠ &l&nᴄʟɪᴄᴋ&#ffeb14 ᴛᴏ ᴛᴇʟᴇᴘᴏʀᴛ"
+
+  'arena':
+    material: NETHERITE_SWORD
+    slot: 12
+    display_name: "&#F81342&lᴘᴠᴘ ᴀʀᴇɴᴀ"
+    lore:
+      - "&8ѕᴇʀᴠᴇʀ ᴡᴀʀᴘ"
+      - ""
+      - "&#F81342ɪɴꜰᴏʀᴍᴀᴛɪᴏɴ:"
+      - "&fꜰɪɢʜᴛ ᴛᴏ ᴛʜᴇ ᴅᴇᴀᴛʜ ɪɴ ᴛʜᴇ"
+      - "&fᴘᴠᴘ ᴀʀᴇɴᴀ &fᴀɴᴅ ɢᴇᴛ ʟᴏᴏᴛꜱ!"
+      - ""
+      - "&#F81342➠ &l&nᴄʟɪᴄᴋ&#f81342 ᴛᴏ ᴛᴇʟᴇᴘᴏʀᴛ"
+
+  'afk':
+    material: LIGHT_BLUE_BED
+    slot: 14
+    display_name: "&#00DFF7&lᴀꜰᴋ ᴢᴏɴᴇ"
+    lore:
+      - "&8ѕᴇʀᴠᴇʀ ᴡᴀʀᴘ"
+      - ""
+      - "&#00DFF7ɪɴꜰᴏʀᴍᴀᴛɪᴏɴ:"
+      - "&fꜱᴛᴀʏ ᴀꜰᴋ ɪɴ ᴛʜᴇ ᴀꜰᴋ ᴢᴏɴᴇ ᴛᴏ"
+      - "&fɢᴇᴛ ᴀᴡᴇꜱᴏᴍᴇ ʀᴇᴡᴀʀᴅꜱ & ᴀꜰᴋ ꜱʜᴀʀᴅꜱ!"
+      - ""
+      - "&#00DFF7➠ &l&nᴄʟɪᴄᴋ&#00dff7 ᴛᴏ ᴛᴇʟᴇᴘᴏʀᴛ"
+
+  'leaderboard':
+    material: OAK_HANGING_SIGN
+    slot: 16
+    display_name: "&#ffd400&lʟᴇᴀᴅᴇʀʙᴏᴀʀᴅꜱ"
+    lore:
+      - "&8ѕᴇʀᴠᴇʀ ᴡᴀʀᴘ"
+      - ""
+      - "&#ffd400ɪɴꜰᴏʀᴍᴀᴛɪᴏɴ:"
+      - "&fᴡᴀᴛᴄʜ ᴏᴜᴛ ᴛʜᴇ ᴛᴏᴘ ᴘʟᴀʏᴇʀꜱ"
+      - "&fᴏꜰ ʏᴏᴜʀꜱᴇʀᴠᴇʀ ʟɪꜰᴇꜱᴛᴇᴀʟ!"
+      - ""
+      - "&#ffd400➠ &l&nᴄʟɪᴄᴋ&#ffd400 ᴛᴏ ᴛᴇʟᴇᴘᴏʀᴛ"
+
+# This section defines the style for warps that are NOT explicitly listed above.
+# If you run /setwarp MyWarp, it will use these settings unless you add 'MyWarp' to the items list.
+default-warp-item:
+  material: ENDER_EYE
+  display_name: "<#0C7FEC><bold>{name}"
+  lore:
+    - ""
+    - " <gray>» <white>Click to teleport to <#0C7FEC>{name}"
+    - ""
+

@@ -1,0 +1,35 @@
+{
+  "id": "bharatmcsocial",
+  "name": "BharatMC Social",
+  "version": "1.0.0",
+  "description": "Cross-platform social plugin — /msg, /friend, /mail, emotes, E2E encryption, website sync",
+  "authors": ["BharatMC"],
+  "main": "net.bharatmc.social.BharatMCSocial",
+  "dependencies": [],
+  "permissions": {
+    "bharatmc.social.msg": {
+      "description": "Allows sending private messages",
+      "default": true
+    },
+    "bharatmc.social.friend": {
+      "description": "Allows using the friend system",
+      "default": true
+    },
+    "bharatmc.social.mail": {
+      "description": "Allows using offline mail",
+      "default": true
+    },
+    "bharatmc.social.emote": {
+      "description": "Allows using social emotes",
+      "default": true
+    },
+    "bharatmc.social.block": {
+      "description": "Allows blocking/ignoring players",
+      "default": true
+    },
+    "bharatmc.social.admin": {
+      "description": "Admin access to social system",
+      "default": "op"
+    }
+  }
+}

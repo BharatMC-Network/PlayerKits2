@@ -1,0 +1,40 @@
+bharatmc-social:
+  # API credentials are baked into the plugin JAR (PluginCredentials.java).
+  # Do NOT add keys here — they will be ignored and overridden at startup.
+  api:
+    timeout-seconds: 10  # HTTP request timeout (seconds). Safe to adjust.
+
+  encryption:
+    enabled: true
+    key-rotation-days: 30
+
+  chat:
+    max-message-length: 256
+    rate-limit-messages-per-second: 1
+
+  friends:
+    max-friends: 100
+    request-expiry-days: 30
+    show-server: true
+    notify-online: true
+    notify-offline: true
+
+  mail:
+    max-inbox-size: 50
+    max-message-length: 500
+
+  status:
+    show-server: true
+    format: "&a● &f{player} &8[&a{server}&8]"
+    offline-format: "&8● &7{player} &8(Last: {server} · {time})"
+
+  emotes:
+    enabled: true
+    cooldown-seconds: 5
+
+  debug: false
+
+  # Language for all in-game messages.
+  # Supported: en_US | hinglish
+  # Note: hi_IN (Devanagari) is NOT supported — Minecraft font does not render it.
+  language: en_US

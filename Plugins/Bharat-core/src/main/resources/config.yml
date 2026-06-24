@@ -1,0 +1,643 @@
+# ==========================================
+# Module Toggles
+# Enable (true) or Disable (false) core features here.
+# Disabling a module entirely halts its logic and commands.
+# ==========================================
+modules:
+  # Combat Logger: Prevents players from running away from PvP.
+  combat: true
+
+  # Master Chat System: Enables all chat-related features (Format, Mentions, Emojis, Filters).
+  chat: true
+
+  # Enables player-to-player teleportation systems.
+  # Commands: /tpa, /tpahere, /tpaccept, /tpdeny, /tpatoggle
+  tpa: true
+
+  # Enables the home system, letting players save personal locations.
+  # Commands: /home, /sethome, /delhome, /homes (Opens GUI)
+  homes: true
+
+  # Enables a centralized safe location for players to return to.
+  # Commands: /spawn, /setspawn
+  spawn: true
+
+  # Enables server-wide public teleport locations.
+  # Commands: /warp, /setwarp, /delwarp, /warps (Opens GUI)
+  warps: true
+
+  # Enables the custom lightweight world manager (replaces Multiverse-Core).
+  # Commands: /world tp, /world create, /world delete, /world list
+  # If you disable this, you can safely install Multiverse-Core instead.
+  worlds: true
+
+  # Enables chat and tab tags that players can display next to their name.
+  # Commands: /tags (Opens GUI)
+  tags: true
+
+  # Enables custom name colorization for chat and tablist.
+  # Commands: /namecolor (Opens GUI)
+  namecolor: true
+
+  # Enables gradient and custom text color selection for typing in chat.
+  # Commands: /chatcolor (Opens GUI)
+  chatcolor: true
+
+  # Enables moderation filters blocking spam, flood, caps, and swears.
+  chat-filters: true
+
+  # Should Bharat-core control the chat layout (MiniMessage tags, LuckPerms prefixes, Tags)?
+  # WARNING: Set to FALSE if you use an external plugin like ChatControl or VentureChat.
+  chat-format: true
+
+  # Enables server events like Join/Quit messages, Welcome Titles, & ActionBars.
+  # Also handles downloading player heads asynchronously on join.
+  announcements: true
+
+  # Enables moderation and admin utilities.
+  # Commands: /vanish, /fly, /flyspeed, /walkspeed, /gm (and gamemode aliases)
+  staff: true
+
+  # Enables "pinging" players in chat when typing their name, playing a sound.
+  # Commands: /togglementions
+  mentions: true
+
+  # Enables the social system (Private Messaging, Ignoring, SocialSpy).
+  # Commands: /msg, /r, /socialspy, /ignore
+  social: true
+
+  # Enables the system for players to submit tickets against rule breakers.
+  # Commands: /report <player> <reason>
+  reports: true
+
+  # Enables the helpop system for contacting staff.
+  # Commands: /helpop <message>
+  helpop: true
+
+  # Enables the cosmetic glow system.
+  # Commands: /glow (Staff/Donors)
+  # Disabling this saves substantial performance on large tablists.
+  glow: true
+
+  # Enables the economy module (Vault compatible).
+  # Commands: /bal, /pay, /eco
+  economy: true
+
+  # Enables the shards currency and shard shop.
+  # Commands: /shards, /shardsadmin, /shardshop, /afkzone
+  shards: true
+  
+  # Enables the smooth anti-flicker night vision module.
+  # Commands: /nv
+  nightvision: true
+
+  # Enables the ping command.
+  # Commands: /ping
+  ping: true
+
+  # Enables the playtime tracking system.
+  # Commands: /playtime
+  playtime: true
+
+  # Enables the custom-command system, hooking into custom_commands.yml
+  # Disabling this saves memory if you don't use dynamic alias commands.
+  custom-commands: true
+
+  # Enables automatic teleportation to spawn when falling into the void.
+  # Useful for hub worlds or skyblock-style maps.
+  void-spawn: true
+
+  # Enables player utility perks (Heal, Feed, Virtual Workstations, etc.)
+  # Most commands require specific permissions (bharatcore.perks.<command>)
+  perks: true
+
+  # Enables the server-wide auditing system (logs to logs/audit.log and broadcasts to admins).
+  audit: true
+
+  # Enables the in-game Coin Shop where players spend BMC Coins on cosmetics.
+  # Commands: /coinshop
+  # Requires BharatSync to be installed for coin transactions.
+  # Disable on servers where the coin shop is not relevant (e.g. practice, minigame servers).
+  coinshop: true
+
+  # Enables the Anti-Exploit and Anti-Cheat system.
+  # Protects against Baritone, Meteor Client crashes, AnchorAura, BowSpam, and malicious payload channels.
+  anti-exploit: true
+
+  # Enables the Team/Party system for group chat and alliances.
+  # Commands: /team
+  teams: true
+
+# ==========================================
+# Storage Configuration
+# Supported Engines: MYSQL, POSTGRES, MONGODB, H2
+# H2 is a professional embedded SQL engine (zero setup required).
+# ==========================================
+storage:
+  # Choose between: H2, MYSQL, POSTGRES
+  type: "H2"
+  host: "localhost"
+  port: "5432"
+  name: "bharatmc"
+  user: "postgres"
+  password: ""
+  # Connection Pool Settings
+  pool-size: 15
+  connection-timeout-ms: 15000
+  # Network Sync Delay (in Milliseconds)
+  # Delays loading player data slightly on join to allow previous server quit-saves to complete.
+  join-load-delay-ms: 300
+
+server-name: "BharatMC"
+
+# ==========================================
+
+# -----------------
+# Chat Module Settings
+# -----------------
+chat-settings:
+  # Interactive Player Name Settings (Hover & Click)
+  # Supports MiniMessage and Placeholders
+  interactive-player-name:
+    enabled: true
+    # Command executed when clicking a name (use / if you want a command)
+    click-command: "/msg {player_name} "
+    # Suggests the command in chat box instead of running it instantly (safer for msg)
+    click-action: "SUGGEST_COMMAND" # Options: RUN_COMMAND, SUGGEST_COMMAND, OPEN_URL, COPY_TO_CLIPBOARD
+    
+    # Hover stats (supports PAPI)
+    hover-text:
+      - "<#7AFB00><bold>{player_name}'s Statistics"
+      - "<gray>STATISTICS"
+      - ""
+      - "<red>❤ <white>Hearts: <red>%player_health_rounded%"
+      - "<#fdd835>⌛ <white>Playtime: <#fdd835>%bharatcore_playtime_formatted%"
+      - "<#7AFB00>★ <white>Rank: %luckperms_prefix%"
+      - "<#42a5f5>🔎 <white>First Join: <gray>%player_first_join_date%"
+      - "<#66bb6a>💰 <white>Balance: <#66bb6a>%vault_eco_balance_formatted%"
+      - "<#9e9e9e>☠ <white>Deaths: <#9e9e9e>%bharatcore_deaths%"
+      - "<#DC143C>⚔ <white>Kills: <#DC143C>%bharatcore_kills%"
+      - "<#A303F9>✧ <white>Shards: <#A303F9>%bharatcore_shards%"
+      - ""
+      - "<#7AFB00>Click To Message {player_name}"
+
+  format: "%luckperms_prefix%{player_name} %bharatcore_equipped_tag% <#7AFB00>» <gray>{message}"
+  
+  mentions:
+    # Prefix for toggle command feedback
+    prefix: "<#ffe474><bold>MENTIONS </bold><gray>→ <reset>"
+    # Highlight applied to the player name in chat
+    highlight-color: "<#7AFB00>"
+    # The sound played to the player when they are mentioned (Minecraft Sound Key)
+    sound: "entity.experience_orb.pickup"
+  
+  anti-swear:
+    # Set to true to drop the entire message, false to replace blocked words with asterisks
+    cancel-message: false
+    replacement: "***"
+    notify-admins: true
+    blocked-words:
+      - "fuck"
+      - "shit"
+      - "bitch"
+      - "asshole"
+    
+    # Words that should NEVER be blocked, even if they contain a blocked word.
+    # Example: If "ass" is blocked, adding "glass" here will allow players to say "glass".
+    whitelisted-words:
+      - "spawn"
+      - "glass"
+      - "grass"
+      - "classic"
+      - "pawn"
+
+  emojis:
+    # ------------------
+    # Required Permission: bharatcore.emoji.<key without colons>
+    # Alternatively: bharatcore.emoji.* to use all
+    # ------------------
+    "<3": "❤"
+    ":)": "😊"
+    ":(": "☹"
+    ":D": "😄"
+    ":>": "😉"
+    ":star:": "⭐"
+    ":skull:": "☠"
+    ":smile:": "😊"
+    ":fire:": "🔥"
+    ":check:": "✔"
+    ":cross:": "✖"
+    ":warning:": "⚠"
+    ":peace:": "✌"
+    ":music:": "♫"
+    ":sun:": "☀"
+    ":moon:": "☾"
+    ":cloud:": "☁"
+    ":umbrella:": "☂"
+    ":snowman:": "☃"
+    ":coffee:": "☕"
+    ":sword:": "⚔"
+    ":shield:": "🛡"
+    ":pickaxe:": "⛏"
+    ":bow:": "🏹"
+    ":crown:": "♚"
+    ":gem:": "💎"
+    ":money:": "💲"
+    ":clock:": "⌚"
+    ":heart_eyes:": "😍"
+    ":laughing:": "😆"
+    ":sad:": "☹"
+    ":angry:": "😠"
+    ":poop:": "💩"
+    ":ghost:": "👻"
+    ":alien:": "👽"
+    ":robot:": "🤖"
+    ":rocket:": "🚀"
+    ":yes:": "✔"
+    ":no:": "✖"
+    ":thinking:": "🤔"
+    ":cool:": "😎"
+    ":ok:": "👌"
+    ":clap:": "👏"
+    ":eyes:": "👀"
+    ":100:": "💯"
+    ":party:": "🎉"
+    ":shrug:": "¯\\_(ツ)_/¯"
+    ":tableflip:": "(╯°□°）╯︵ ┻━┻"
+    ":heart:": "❤"
+    ":broken_heart:": "💔"
+    ":crying:": "😢"
+    ":joy:": "😂"
+    ":wink:": "😉"
+    ":kiss:": "😘"
+    ":tongue:": "😛"
+    ":sleeping:": "😴"
+    ":sunglasses:": "😎"
+
+  # --- Chat Moderation (Caps, Swears, etc.) ---
+  chat-moderation:
+    caps:
+      enabled: true
+      # Max uppercase characters allowed before filtering
+      max-amount: 5
+      # If true, converts caps to lowercase. If false, cancels the message.
+      replace-with-lowercase: true
+      # Staff notification format
+      notification: "<red>CORE &7• <yellow>{player} <white>shouted: <gray>{message}"
+      permission-notify: "bharatcore.notify"
+
+    anti-swear:
+      enabled: true
+      # Notification to staff when a swear is blocked
+      notification: "<red>CORE &7• <yellow>{player} <white>swore: <red>{word}"
+
+    flood:
+      enabled: true
+      # If true, trims the flood instead of cancelling the message
+      replace: true
+      # Pattern rules (Repeated chars, long strings, length)
+      pattern: "(\\w)\\1{5,}|(\\w{28,})|([^\\wñ]{20,})|(^.{220,}$)"
+      # Staff notification format
+      notification: "<red>CORE &7• <yellow>{player} <white>flooded: <gray>{message}"
+
+    spam:
+      enabled: true
+      # The minimum similarity (0-100) to block a message
+      similarity-percentage: 80
+      # How many previous messages to check against (to prevent A-B-A alternation)
+      # Set to 1 to only check against the immediate last message.
+      history-size: 3
+      # How long (in seconds) a message stays in the spam memory
+      lookback-seconds: 20
+      # If true, removes spaces/symbols and maps leetspeak before comparing messages.
+      # Blocks advanced bypasses like "s.p.a.m" or alternating dots.
+      use-normalization: true
+      # Messages shorter than this will be ignored by the spam filter (useful for "gg")
+      min-message-length: 0
+      # Staff notification format
+      notification: "<red>CORE &7• <yellow>{player} <white>spammed: <gray>{message}"
+
+    anti-ad:
+      enabled: true
+      # Approved domains/IPs that are allowed in chat
+      whitelist:
+        - "bharatmc.net"
+        - "play.bharatmc.net"
+      # Staff notification format
+      notification: "<red>CORE &7• <yellow>{player} <white>advertised: <red>{word}"
+      permission-notify: "bharatcore.notify"
+  broadcast-settings:
+    # Permissions
+    permission-chat: "broadcast.chat"
+    permission-title: "broadcast.title"
+    permission-actionbar: "broadcast.actionbar"
+    permission-targeted: "broadcast.targeted" # For /alert <player>
+
+    # Formats (MiniMessage support)
+    chat-format: "<#5C8CFB>&lʙʀᴏᴀᴅᴄᴀsᴛ &7• &f{message}"
+    actionbar-format: "<#5C8CFB>&lʙʀᴏᴀᴅᴄᴀsᴛ &7• &f{message}"
+    
+    # Use | for Title/Subtitle split
+    title-format: "<#5C8CFB>&lʙʀᴏᴀᴅᴄᴀsᴛ|<white>{message}"
+    
+    # Targeted Alert Formats (e.g., /alert <player> warn <msg>)
+    # These are only seen by the TARGETED player
+    targeted:
+      warn: "<red>WARN &7• <gray>{message}"
+      alert: "<yellow>ALERT &7• <gray>{message}"
+      info: "<aqua>INFO &7• <gray>{message}"
+
+    # Toggles
+    enable-sounds: true
+    empty-lines-chat: true
+    title-timespan: 4 # Seconds
+
+# -----------------
+# Announcements Module Settings
+# -----------------
+announcement-settings:
+  # The join/quit messages (MiniMessage tags!)
+  # Set to "" to disable specific messages
+  join-message: "<color:#7AFB00><bold>✔</bold> <color:#7AFB00>{player_name}"
+  quit-message: "<color:#FF4A4A><bold>✘</bold> <color:#FF4A4A>{player_name}"
+
+  # Group-based Join/Quit Messages (Priority from top to bottom)
+  # If enabled, the plugin checks these groups first. If a player has the permission, 
+  # it uses that specific message instead of the default one above.
+  group-messages:
+    enabled: true
+    join:
+      owner:
+        permission: "bharatcore.join.owner"
+        message: "<#FF0000><bold>OWNER</bold> <white>{player_name} <gray>joined the lobby!"
+      admin:
+        permission: "bharatcore.join.admin"
+        message: "<#FF5555><bold>ADMIN</bold> <white>{player_name} <gray>joined the lobby!"
+      vip:
+        permission: "bharatcore.join.vip"
+        message: "<#FFFF55><bold>VIP</bold> <white>{player_name} <gray>joined the lobby!"
+    quit:
+      owner:
+        permission: "bharatcore.quit.owner"
+        message: "<#FF0000><bold>OWNER</bold> <white>{player_name} <gray>left the lobby!"
+      admin:
+        permission: "bharatcore.quit.admin"
+        message: "<#FF5555><bold>ADMIN</bold> <white>{player_name} <gray>left the lobby!"
+  
+  # When a player joins for the FIRST time!
+  # {joins} will be replaced with the total unique player count from your database
+  unique-join-message:
+    - ""
+    - "<gradient:#7AFB00:#DFFF00><bold>★ UNIQUE JOIN ★</bold></gradient>"
+    - "<gray>Welcome <white>{player_name} <gray>to <gradient:#7AFB00:#DFFF00>BharatMC!</gradient>"
+    - "<gray>You are our <gradient:#7AFB00:#DFFF00>#{joins}</gradient> unique explorer!"
+    - ""
+
+  # Advanced Head Welcome Message (Head + Text to the right)
+  head-welcome:
+    enabled: true
+    # The horizontal line (separator) above and below the message
+    line: "<dark_gray><st>                                                            "
+    # The 8 lines appearing to the right of the player's head (Supports MiniMessage)
+    # Available Placeholders: {player_name}, {server_name}
+    welcome-lines:
+      - " <white><bold>WELCOME <gray>to <#fdd835><bold>{server_name}"
+      - " <gray>(Economy Survival)"
+      - ""
+      - " <white>This is Economy Survival, <#66bb6a>Player Economy"
+      - " <#fdd835>Balanced System<gray>, Everything like Vanilla."
+      - " <#DC143C>Enjoy <#DC143C>❤"
+      - ""
+      - " <white>bharatmc.net"
+
+  # Join Title Module (Cinematic Welcome)
+  join-title:
+    enabled: true
+    title: "<#7AFB00><bold>SURVIVAL"
+    subtitle: "<gray>Minecraft Economy Survival"
+    fade-in: 10 # in ticks (20 ticks = 1 second)
+    stay: 70 # in ticks
+    fade-out: 20 # in ticks
+    join-delay: 20 # Delay before showing the title after join (in ticks)
+
+# -----------------
+# Team Module Settings
+# -----------------
+# -----------------
+# Home Module Settings
+# -----------------
+home-settings:
+  # Default limit for players without specific permissions
+  default-max-homes: 1
+  # If true, permissions like bharatcore.homes.5 and bharatcore.homes.10 will sum up (15 homes)
+  # If false, only the highest value will be used (10 homes)
+  permission-stacking: false
+  # Warmup before teleporting to a home (sync with teleport-settings)
+  warmup: 5
+  
+  # Mode can be 'whitelist' (only allow in these worlds) or 'blacklist' (block in these worlds)
+  # Set to 'none' to disable world restrictions
+  world-restriction-mode: "whitelist"
+  restricted-worlds:
+    - "world"
+    - "world_nether"
+
+# -----------------
+# Spawn Module Settings
+# -----------------
+spawn-settings:
+  # If true, players who die will respawn at /spawn if they have no /sethome
+  respawn-at-spawn-if-no-home: true
+  # Warmup before teleporting to spawn
+  warmup: 5
+  # If true, all players teleport to spawn on join (even if not first join)
+  teleport-on-join: false
+  # If true, new players teleport to spawn on their first join
+  teleport-on-first-join: true
+
+# -----------------
+team-settings:
+  # Default Limits (Base limits for everyone)
+  default-max-members: 8
+  default-max-allies: 1
+  default-max-warps: 1
+  default-max-homes: 1
+  
+  max-name-length: 12
+  name-regex: "^[a-zA-Z]+$" # Only letters as per original script
+  
+  # Upgrade Limits (Max extra limits a team can buy with Shards)
+  upgrade-max-members: 5
+  upgrade-max-warps: 4
+  upgrade-max-homes: 2
+  
+  # Messages and Formats
+  prefix: "&8» "
+  team-chat-format: "<#0C7FEC>[TEAM] <player> <gray>» <white><message>"
+  
+  # Forbidden words to prevent offensive team names
+  forbidden-words:
+    - "fword"
+    - "cword"
+    - "badword"
+    - "anotherbadword"
+
+# -----------------
+# Teleportation Module Settings
+# -----------------
+teleport-settings:
+  spawn-warmup: 5
+  home-warmup: 5
+  warp-warmup: 5
+  tpa-warmup: 5
+  tpa-expiry: 120
+
+# -----------------
+# Staff Module Settings
+# -----------------
+staff-settings:
+  # Automatically vanish OPs and staff on join
+  auto-vanish: true
+  vanish-enabled: "<color:#22deff>VANISH <color:#666666>• <gray>Vanish <green>Enabled"
+  vanish-disabled: "<color:#22deff>VANISH <color:#666666>• <gray>Vanish <red>Disabled"
+  vanish-actionbar: "<color:#22deff>VANISHED <color:#666666>• <gray>You are currently hidden"
+
+  # Whether to broadcast audit logs to online staff with permission
+  # Requirement: players must have 'bharatcore.audit.view' to see alerts.
+  # Command: '/audit toggle' requires 'bharatcore.audit.admin'.
+  audit-broadcast: true
+
+  gamemode:
+    prefix: "&5[&dGamemode&8] &d"
+    enable-sound: true
+    enable-title: true
+    staff-alerts: true
+
+# -----------------
+# Report Module Settings
+# -----------------
+report-settings:
+  enabled: true
+  # Set your Discord webhook URL here (do NOT commit real webhooks to git)
+  webhook-url: "YOUR_DISCORD_WEBHOOK_URL_HERE"
+  cooldown: 300 # Cooldown in seconds between reports for the same player (to prevent spam)
+  
+  # Notification sent to staff when a new report arrives
+  staff-notification: "<#FF0000>REPORT &7• <yellow>{player} &7reported <red>{target} &7for <gray>{reason}"
+  
+  # Messages
+  success: "<green>Your report for <white>{player} <green>has been sent to our staff. Thank you!"
+  cooldown-message: "<red>Please wait before reporting again!"
+  usage: "<red>Usage: /report <player> <reason>"
+
+# -----------------
+# HelpOp Module Settings
+# -----------------
+helpop-settings:
+  enabled: true
+  # Set your Discord webhook URL here (do NOT commit real webhooks to git)
+  webhook-url: "YOUR_DISCORD_WEBHOOK_URL_HERE"
+  cooldown: 60 # Cooldown in seconds
+  
+  # Format sent to staff players
+  staff-format: "<#22deff>HELPOP &7• <yellow>{player} <gray>» <white>{message}"
+  
+  # Messages
+  success: "<green>Your message has been sent to all online staff!"
+  cooldown-message: "<red>Please wait before using HelpOp again!"
+  usage: "<red>Usage: /helpop <message>"
+
+# -----------------
+# Glow Module Settings
+# -----------------
+glow-settings:
+  # Worlds where glow is allowed. Use "*" for all worlds.
+  # Example: ["world", "world_nether", "world_the_end"]
+  enabled-worlds:
+    - "*"
+
+# -----------------
+# Economy Module Settings
+# -----------------
+economy-settings:
+  currency-name-plural: "Money"
+  currency-name-singular: "Money"
+  symbol: "$"
+  starting-balance: 500.0
+
+# -----------------
+# AFK Zone Settings
+# -----------------
+afk-zone-settings:
+  reward-interval: 60
+  require-movement: false
+  # Messages shown on Action Bar
+  enter-message: "<#7AFB00>Entering AFK Zone - Stay here for rewards!"
+  leave-message: "<#FF4B4B>Leaving AFK Zone - Countdown stopped."
+  actionbar-progress: "<#A303F9>✧ <white>AFK EARNINGS <#A303F9>• <#7AFB00>{shards} <gray>Shards"
+  title-timer: ""
+  subtitle-timer: "<#7AFB00>⌛ <gray>Reward in: <white>{timer}"
+
+# -----------------
+# Shards Module Settings
+# -----------------
+shards-settings:
+  starting-balance: 0.0
+
+# -----------------
+# Void Spawn Settings
+# -----------------
+void-spawn-settings:
+  # List of worlds where players should be teleported back to spawn from void
+  # Use "*" for all worlds
+  enabled-worlds:
+    - "spawn"
+  
+  # List of worlds where falling into the void acts normally (player dies)
+  blacklisted-worlds:
+    - "world_the_end"
+  
+  # The Y level at which players are teleported back (usually <= 0)
+  void-y-level: 0.0
+  
+  # Teleport back to the main spawn location?
+  # If false, it will use the current world's spawn location
+  use-main-spawn: true
+  
+  # Play a sound when teleported?
+  sound: "entity.enderman.teleport"
+  
+  # Show a message? (Leave empty to disable)
+  message: "<red>⚠ <gray>You fell into the void and were teleported back to spawn!"
+  
+  # Message shown when teleported to a safe location in a non-whitelisted world
+  safe-location-message: "<yellow>⚠ <gray>You fell into the void and were teleported to a safe location!"
+
+# ==========================================
+# Combat Logger Module
+# Prevent players from fleeing PvP via disconnects or teleports.
+# ==========================================
+combat:
+  # How long (in seconds) the combat tag lasts after a hit.
+  combat-duration: 15
+  
+  # List of commands players are ALLOWED to use while in combat.
+  # If empty, a default set of messaging commands will be allowed.
+  whitelisted-commands:
+    - "/msg"
+    - "/m"
+    - "/tell"
+    - "/w"
+    - "/r"
+    - "/reply"
+
+# ==========================================
+# Security Settings
+# ==========================================
+security:
+  # List of exact usernames that are allowed to receive the "owner" rank or the "*" permission.
+  # If any player not on this list is given the owner rank (even by console),
+  # BharatCore will instantly remove the rank and log the security exploit.
+  allowed-owners:
+    - "brdshado"
+    - "roizplayz"

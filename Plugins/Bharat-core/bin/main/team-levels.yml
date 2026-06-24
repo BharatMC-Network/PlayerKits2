@@ -1,0 +1,25 @@
+levels:
+  2:
+    requirements:
+      player_kills: 50
+      mobs_killed: 1000
+      blocks_broken: 10000
+      cost_shards: 500
+      cost_eco: 10000
+    rewards:
+      max_allies_bonus: 1
+      max_members_bonus: 2
+      max_warps_bonus: 1
+      unlock_colors: true
+  3:
+    requirements:
+      player_kills: 250
+      mobs_killed: 5000
+      blocks_broken: 50000
+      cost_shards: 2500
+      cost_eco: 50000
+    rewards:
+      max_allies_bonus: 2
+      max_members_bonus: 5
+      max_warps_bonus: 2
+      eco_boost_multiplier: 1.1

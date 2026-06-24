@@ -1,0 +1,13 @@
+name: BharatKeyall
+version: 1.0.0
+main: com.sryel.bharatkeyall.BharatKeyall
+api-version: 1.13
+author: brdshado
+description: A target-based Keyall plugin for BharatMC.
+softdepend: [Bharat-core, PlaceholderAPI]
+
+commands:
+  keyall:
+    description: Main command for BharatKeyall.
+    permission: bharatkeyall.admin
+    aliases: [bkeyall, bk]

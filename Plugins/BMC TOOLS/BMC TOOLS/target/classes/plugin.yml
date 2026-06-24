@@ -1,0 +1,21 @@
+name: BMCTools
+version: 1.0.0
+main: net.bharatmc.bmctools.BMCToolsPlugin
+api-version: '1.20'
+folia-supported: true
+author: Raptor
+website: https://bharatmc.net
+description: Premium BharatMC custom tools by Raptor_ji with global anti-dupe expiration tracking.
+softdepend:
+  - LuckPerms
+  - BharatMCCore
+  - BharatMC
+commands:
+  bmctools:
+    description: Give and manage BharatMC custom tools.
+    usage: /bmctools <give|reload>
+    permission: bmctools.admin
+permissions:
+  bmctools.admin:
+    description: Allows access to BMCTools admin commands.
+    default: op

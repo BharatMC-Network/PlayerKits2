@@ -1,0 +1,213 @@
+menu_title: Lifesteal | Ranks
+open_command: ranks
+size: 27
+items:
+  item_13:
+    material: SHULKER_SPAWN_EGG
+    slot: 11
+    display_name: '&#55FF1A&lIMMORTAL &fRank'
+    lore:
+    - '&7Server Rank'
+    - ''
+    - '&#55FF1A● &8[&#55FF1A&lIMMORTAL&8] &f%player_name%'
+    - '&#55FF1A● &f1,000 Coins'
+    - '&#55FF1A● &fImmortal Kit'
+    - '&#55FF1A● &fCreate up to 10 Auction House Listing'
+    - '&#55FF1A● &fCreate up to 6 Homes'
+    - '&#55FF1A● &f2x Lifesteal XP Multiplier'
+    - '&#55FF1A● &f4 Personal Vaults'
+    - '&#55FF1A● &f12 Hour Death Ban'
+    - ''
+    - '&#55FF1A● &f/enderchest'
+    - '&#55FF1A● &f/tpahere'
+    - '&#55FF1A● &f/ptime'
+    - '&#55FF1A● &f/hat'
+    - '&#55FF1A● &f/hide'
+    - ''
+    - '&#FFCB1C▶ &nLeft Click&r &#FFCB1Cto Purchase'
+    - '&#FFCB1C▶ &nRight Click&r &#FFCB1Cto Preview Kit'
+
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] store'
+      - '[close]'
+    right_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] playerkits preview IMMORTAL'
+  item_14:
+    material: MAGMA_CUBE_SPAWN_EGG
+    slot: 12
+    display_name: '&#1ABEFF&lDEADLIEST &fRank'
+    lore:
+    - '&7Rank'
+    - ''
+    - '&#1ABEFF● &8[&#1ABEFF&lDEADLIEST&8] &f%player_name%'
+    - '&#1ABEFF● &f2,500 Coins'
+    - '&#1ABEFF● &fDon+ Kit'
+    - '&#1ABEFF● &fCreate up to 15 Auction House Listing'
+    - '&#1ABEFF● &fCreate up to 21 Homes'
+    - '&#1ABEFF● &f2x Lifesteal XP Multiplier'
+    - '&#1ABEFF● &f4 Personal Vaults'
+    - '&#1ABEFF● &f6 Hour Death Ban'
+    - ''
+    - '&#1ABEFF● &f/enderchest'
+    - '&#1ABEFF● &f/nick'
+    - '&#1ABEFF● &f/ptime'
+    - '&#1ABEFF● &f/hat'
+    - '&#1ABEFF● &f/anvil'
+    - '&#1ABEFF● &f/hide'
+    - ''
+    - '&#FFCB1C▶ &nLeft Click&r &#FFCB1Cto Purchase'
+    - '&#FFCB1C▶ &nRight Click&r &#FFCB1Cto Preview'
+
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] store'
+      - '[close]'
+    right_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] playerkits preview DEADLIEST'
+ 
+  item_15:
+    material: ALLAY_SPAWN_EGG
+    slot: 13
+    display_name: '&#1AF6FF&lSUPREME &fRank'
+    lore:
+    - '&7Rank'
+    - ''
+    - '&#1AF6FF● &8[&#1AF6FF&lSUPREME&8] &f%player_name%'
+    - '&#1AF6FF● &f2,500 Coins'
+    - '&#1AF6FF● &fDon+ Kit'
+    - '&#1AF6FF● &fCreate up to 20 Auction House Listing'
+    - '&#1AF6FF● &fCreate up to 21 Homes'
+    - '&#1AF6FF● &f2x Lifesteal XP Multiplier'
+    - '&#1AF6FF● &f4 Personal Vaults'
+    - '&#1AF6FF● &f6 Hour Death Ban'
+    - ''
+    - '&#1AF6FF● &f/enderchest'
+    - '&#1AF6FF● &f/nick'
+    - '&#1AF6FF● &f/ptime'
+    - '&#1AF6FF● &f/hat'
+    - '&#1AF6FF● &f/anvil'
+    - '&#1AF6FF● &f/hide'
+    - ''
+    - '&#FFCB1C▶ &nLeft Click&r &#FFCB1Cto Purchase'
+    - '&#FFCB1C▶ &nRight Click&r &#FFCB1Cto Preview'
+
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] store'
+      - '[close]'
+    right_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] playerkits preview SUPREME'
+
+  item_16:
+    material: PARROT_SPAWN_EGG
+    slot: 14
+    display_name: '&#FF1A48&lGOD &fRank'
+    lore:
+    - '&7Rank'
+    - ''
+    - '&#FF1A48● &8[&#FF1A48&lGOD&8] &f%player_name%'
+    - '&#FF1A48● &f2,500 Coins'
+    - '&#FF1A48● &fDon+ Kit'
+    - '&#FF1A48● &fCreate up to 25 Auction House Listing'
+    - '&#FF1A48● &fCreate up to 15 Homes'
+    - '&#FF1A48● &f2x Lifesteal XP Multiplier'
+    - '&#FF1A48● &f10 Personal Vaults'
+    - '&#FF1A48● &f6 Hour Death Ban'
+    - ''
+    - '&#FF1A48● &f/enderchest'
+    - '&#FF1A48● &f/nick'
+    - '&#FF1A48● &f/ptime'
+    - '&#FF1A48● &f/hat'
+    - '&#FF1A48● &f/anvil'
+    - '&#FF1A48● &f/hide'
+    - '&#FF1A48● &f/grindstone'
+    - ''
+    - '&#FFCB1C▶ &nLeft Click&r &#FFCB1Cto Purchase'
+    - '&#FFCB1C▶ &nRight Click&r &#FFCB1Cto Preview'
+
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] store'
+      - '[close]'
+    right_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] playerkits preview GOD'
+
+
+
+  item_16:
+    material: PARROT_SPAWN_EGG
+    slot: 14
+    display_name: '&#FF1A48&lGOD &fRank'
+    lore:
+    - '&7Rank'
+    - ''
+    - '&#FF1A48● &8[&#FF1A48&lGOD&8] &f%player_name%'
+    - '&#FF1A48● &f2,500 Coins'
+    - '&#FF1A48● &fDon+ Kit'
+    - '&#FF1A48● &fCreate up to 25 Auction House Listing'
+    - '&#FF1A48● &fCreate up to 15 Homes'
+    - '&#FF1A48● &f2x Lifesteal XP Multiplier'
+    - '&#FF1A48● &f10 Personal Vaults'
+    - '&#FF1A48● &f6 Hour Death Ban'
+    - ''
+    - '&#FF1A48● &f/enderchest'
+    - '&#FF1A48● &f/nick'
+    - '&#FF1A48● &f/ptime'
+    - '&#FF1A48● &f/hat'
+    - '&#FF1A48● &f/anvil'
+    - '&#FF1A48● &f/hide'
+    - '&#FF1A48● &f/grindstone'
+    - ''
+    - '&#FFCB1C▶ &nLeft Click&r &#FFCB1Cto Purchase'
+    - '&#FFCB1C▶ &nRight Click&r &#FFCB1Cto Preview'
+
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] store'
+      - '[close]'
+    right_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] playerkits preview GOD'
+
+
+  item_10:
+    material: ENDERMAN_SPAWN_EGG
+    slot: 15
+    display_name: '&#55FF1A&lC&#38FB8D&lU&#1AF6FF&lS&#FF1A48&lT&#FF472E&lO&#FF7314&lM &fRank'
+    lore:
+    - '&7Rank'
+    - ''
+    - '&#FF1A48● &8[&#55FF1A&lC&#38FB8D&lU&#1AF6FF&lS&#FF1A48&lT&#FF472E&lO&#FF7314&lM&8] &f%player_name%'
+    - '&#FF1A48● &f2,500 Coins'
+    - '&#FF1A48● &fDon+ Kit'
+    - '&#FF1A48● &fCreate up to 100 Auction House Listing'
+    - '&#FF1A48● &fCreate up to 35 Homes'
+    - '&#FF1A48● &f2x Lifesteal XP Multiplier'
+    - '&#FF1A48● &f20 Personal Vaults'
+    - '&#FF1A48● &f6 Hour Death Ban'
+    - '&#FF1A48● &fCustom Name Gradient'
+    - '&#FF1A48● &fSit Anywhere'
+    - ''
+    - '&#FF1A48● &f/enderchest'
+    - '&#FF1A48● &f/nick'
+    - '&#FF1A48● &f/ptime'
+    - '&#FF1A48● &f/hat'
+    - '&#FF1A48● &f/anvil'
+    - '&#FF1A48● &f/hide'
+    - '&#FF1A48● &f/grindstone'
+    - ''
+    - '&#FFCB1C▶ &nLeft Click&r &#FFCB1Cto Purchase'
+    - '&#FFCB1C▶ &nRight Click&r &#FFCB1Cto Preview'
+
+    left_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[player] store'
+      - '[close]'
+    right_click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[message] &aCustom Kit'

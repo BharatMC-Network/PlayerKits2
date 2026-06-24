@@ -1,0 +1,159 @@
+# ========================================================== #
+#                    BharatKeyall Config                     #
+# ========================================================== #
+
+# ==================== PERFORMANCE ========================= #
+# Delay (in ticks) between each batch. 20 ticks = 1 second.
+# Staggering reward execution prevents TPS drops during large keyalls.
+stagger-delay-ticks: 2
+# How many players receive rewards in a single batch.
+players-per-batch: 10
+
+# ==================== TIMERS & COOLDOWNS ================== #
+# Cooldown applied to a specific tier after it is triggered (in seconds).
+# 3600 = 1 hour. This prevents players from leaving and re-joining to claim
+# the same tier multiple times in one day.
+tier-cooldown-seconds: 3600
+
+# ==================== STATE MACHINE (HYPE) ================ #
+# How long (in seconds) the server must STAY at the target player count before the final countdown begins.
+# This prevents instant keyalls and builds hype. (120 = 2 minutes)
+stabilize-seconds: 120
+
+# If the player count drops below the target during the stabilization period, how long (in seconds)
+# do players have to get the count back up before the keyall is completely cancelled? (300 = 5 minutes)
+recovery-seconds: 300
+
+# ==================== ANTI-SPAM =========================== #
+# To prevent spam if a player repeatedly joins and leaves right under the target:
+# How many seconds must pass before another "Approach Announcement" (e.g., 1 player left) can be broadcast?
+approach-cooldown-seconds: 60
+
+# To prevent spam when player count fluctuates exactly at the target:
+# How many seconds must pass before another Stabilization or Recovery broadcast can be sent?
+state-broadcast-cooldown-seconds: 30
+
+# ==================== PERIODIC MESSAGES =================== #
+# Periodic announcement of the next target
+periodic-announcement:
+  enabled: true
+  interval-seconds: 3600 # 1 hour
+  messages:
+    - title: "&b&lKEYALL"
+      subtitle: "&7Only &b{remaining} &7players left to reach &b{target} &7players!"
+      sound: "ENTITY_EXPERIENCE_ORB_PICKUP;1.0;1.0"
+      broadcast: [] # Leave empty to only send the title, or add lines for a chat broadcast
+    - title: "&e&lINVITE FRIENDS"
+      subtitle: "&7We are &e{remaining} &7players away from a Keyall drop!"
+      sound: "ENTITY_PLAYER_LEVELUP;1.0;1.0"
+      broadcast: []
+
+# ==================== AFK SUPPORT ========================= #
+# Set to true to use Bharat-core's AFK Manager to ignore AFK players for rewards.
+ignore-afk-players: false
+
+# (Requires Bharat-core)
+# Set to true to completely ignore vanished staff members for Keyall logic.
+ignore-vanished-players: true
+
+# ==================== SYSTEM MESSAGES ===================== #
+messages:
+  prefix: "&8[&bBharatKeyall&8] &7"
+  no-permission: "&cYou do not have permission to use this command."
+  reloaded: "&aPlugin configuration reloaded successfully."
+  manual-keyall: "&aManual keyall triggered."
+  cooldown-active: "&cCannot trigger keyall, global cooldown is active."
+  
+  # Broadcasted exactly when a keyall finishes to hype up the NEXT available target.
+  next-tier-announcement:
+    - ""
+    - "&b&lNEXT TARGET &8| &fReach &b{target} players &fto unlock the next Keyall!"
+    - ""
+    
+  # Broadcasts for the State Machine logic. {time} is in minutes, {target} is player target.
+  stabilize-started: "&aTarget reached! Hold the player count for {time} minutes to unlock the Keyall!"
+  recovery-started: "&cA player left! You have {time} minutes to get back to {target} players or the Keyall is cancelled!"
+  recovery-failed: "&cKeyall cancelled. You failed to reach {target} players in time."
+  recovery-recovered: "&aPlayer count restored! Keyall stabilization resumed!"
+  
+  # For PlaceholderAPI (%bharatkeyall_status% and %bharatkeyall_cooldown%)
+  cooldown-format: "%H%h %M%m %S%s"
+  cooldown-none: "Ready!"
+
+# ==================== PLACEHOLDERS ======================== #
+# When a Keyall is on cooldown but the server is actively working towards the NEXT target,
+# the %bharatkeyall_status% Placeholder will alternate between showing the Cooldown Timer and the Next Target.
+# How many seconds should it show each one before switching?
+status-placeholder-alternate-seconds: 75
+
+# ==================== MILESTONES (TIERS) ================== #
+# You can define unlimited tiers here. The name (e.g. tier-50) doesn't matter,
+# but the target-players determines the exact player count needed.
+milestones:
+  # Example: When the server reaches 50 players
+  tier-50:
+    target-players: 50
+    
+    # Send Approach broadcasts when exactly X players are remaining to reach the target.
+    announce-when-remaining: [10, 5, 3, 2, 1]
+    
+    # The message broadcasted when approaching the target. 
+    approach-broadcast:
+      - "&8&m----------------------------------------"
+      - "&b&lKEYALL &8| &fOnly &b{remaining} &fplayers left for Keyall!"
+      - "&8&m----------------------------------------"
+    
+    # Countdown before the keyall is given (in seconds) AFTER stabilization. Set to 0 for instant.
+    countdown-seconds: 5
+    countdown-broadcast: "&bKeyall happening in {time} seconds!"
+    countdown-title: "&b&l{time}"
+    countdown-subtitle: "&7Keyall incoming..."
+    countdown-sound: "BLOCK_NOTE_BLOCK_PLING;1.0;1.0"
+
+    # Commands to execute from the console when the countdown finishes.
+    # Use [CONSOLE] prefix to execute the command ONCE globally (e.g. for crates giveall).
+    # Use [PLAYER] prefix (or no prefix) to execute the command individually for EVERY online valid player.
+    rewards:
+      - "[CONSOLE] crate key giveall partykey 1"
+      - "[PLAYER] eco give {player} 5000"
+      
+    # Final message broadcasted to the whole server when the keyall drops.
+    broadcasts:
+      - "&8&m----------------------------------------"
+      - "&b&lKEYALL &8| &fWe reached &b50 players&f!"
+      - "&7Everyone online has received a &dParty Key&7!"
+      - "&8&m----------------------------------------"
+      
+    # Optional sound when the keyall drops. Leave empty to disable. Format: SOUND_NAME;VOLUME;PITCH
+    sound: "ENTITY_PLAYER_LEVELUP;1.0;1.0"
+    # Optional title and subtitle when the keyall drops
+    title: "&b&l50 PLAYERS!"
+    subtitle: "&7Enjoy your keys!"
+
+  # Example: When the server reaches 100 players
+  tier-100:
+    target-players: 100
+
+    announce-when-remaining: [20, 10, 5, 3, 2, 1]
+    approach-broadcast:
+      - "&8&m----------------------------------------"
+      - "&d&lEPIC KEYALL &8| &fOnly &d{remaining} &fplayers left!"
+      - "&8&m----------------------------------------"
+    
+    countdown-seconds: 10
+    countdown-broadcast: "&dEpic Keyall happening in {time} seconds!"
+    countdown-title: "&d&l{time}"
+    countdown-subtitle: "&7Get ready..."
+    countdown-sound: "BLOCK_NOTE_BLOCK_PLING;1.0;1.0"
+
+    rewards:
+      - "[CONSOLE] crate key giveall partykey 1"
+      - "[PLAYER] eco give {player} 15000"
+    broadcasts:
+      - "&8&m----------------------------------------"
+      - "&d&lEPIC KEYALL &8| &fWe reached &d100 players&f!"
+      - "&7Everyone online has received a &bParty Key&7!"
+      - "&8&m----------------------------------------"
+    sound: "UI_TOAST_CHALLENGE_COMPLETE;1.0;1.0"
+    title: "&d&l100 PLAYERS!"
+    subtitle: "&7Thank you for playing!"

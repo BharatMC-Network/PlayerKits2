@@ -1,0 +1,207 @@
+# ================================================
+# BharatMC Store Velocity Plugin Configuration
+# ================================================
+# This file contains all configurable options for the Velocity plugin
+
+
+# ================================================
+# SERVER CONFIGURATION
+# ================================================
+# Server name - auto-detected from velocity.toml
+# REQUIRED: Set this to your server name or leave empty for auto-detection
+server-name: ""
+api-url: "http://129.154.245.197:8888"
+api-key: "KbTC1cfjm6OvSRtRGTzqPVQtttNLroRm4TaDPOpO"
+
+# ================================================
+# POLLING & PERFORMANCE CONFIGURATION
+# ================================================
+# How often to check for new commands (seconds)
+poll-interval: 30
+
+# Maximum commands to process per poll cycle
+max-commands-per-poll: 50
+
+# Command processing timeout (seconds)
+command-timeout: 10
+
+# ================================================
+# DEBUG & LOGGING CONFIGURATION
+# ================================================
+# Enable debug mode for detailed logging
+# When enabled: Shows ALL logs (API requests, responses, database queries, cache operations, performance metrics)
+# When disabled: Shows only IMPORTANT logs (errors, warnings, command executions, donor announcements)
+debug-mode: false
+
+# Log level: TRACE, DEBUG, INFO, WARN, ERROR
+log-level: "INFO"
+
+# Log API requests and responses (only works when debug-mode is enabled)
+log-api-requests: false
+
+# Log database operations (only works when debug-mode is enabled)
+log-database-operations: false
+
+# Log performance metrics (only works when debug-mode is enabled)
+log-performance-metrics: false
+
+# Log cache operations (only works when debug-mode is enabled)
+log-cache-operations: false
+
+# ================================================
+# PLAYER HANDLING CONFIGURATION
+# ================================================
+# How long to wait for offline players (seconds)
+offline-player-timeout: 300
+
+# Maximum offline player jobs to queue
+max-offline-jobs: 100
+
+# Send notifications to players about queued items
+player-notifications: true
+
+# ================================================
+# NETWORK CONFIGURATION
+# ================================================
+# HTTP request timeout (seconds)
+http-timeout: 15
+
+# Connection timeout (seconds)
+connection-timeout: 10
+
+# Retry failed requests
+retry-failed-requests: true
+
+# Maximum retry attempts
+max-retry-attempts: 3
+
+# ================================================
+# SECURITY CONFIGURATION
+# ================================================
+# Validate API responses
+validate-api-responses: true
+
+# Rate limiting (requests per minute)
+rate-limit: 60
+
+# ================================================
+# ADMIN PERMISSIONS CONFIGURATION
+# ================================================
+# (Owner UUID is hardcoded in the plugin jar for security)
+
+# Additional admin UUIDs (if needed in future)
+# Format: ["uuid1", "uuid2", "uuid3"]
+additional-admin-uuids: []
+
+# Allow console to use admin commands
+console-admin-access: true
+
+# Admin command logging
+log-admin-commands: true
+
+# ================================================
+# NOTIFICATION CONFIGURATION
+# ================================================
+# Show full message in initial notification (true) or just title + preview (false)
+show-full-message: false
+
+# Maximum characters to show in preview (when show-full-message is false)
+preview-length: 80
+
+# Enable reminder notifications for announcements/changelogs
+enable-reminders: true
+
+# Reminder intervals in minutes (e.g., [30, 60, 120] = remind after 30min, 1hr, 2hr)
+reminder-intervals: [30, 60, 120]
+
+# Maximum number of reminders per announcement/changelog
+max-reminders: 3
+
+# Reminder message format
+reminder-message: "&7Reminder: &e{title} &7- Click here: &b{link}"
+
+# ================================================
+# FEATURE TOGGLES
+# ================================================
+# Enable command execution - ENABLED for command routing
+enable-command-execution: true
+
+# Enable offline player handling - DISABLED for proxy server
+enable-offline-handling: false
+
+# Enable server switch detection - ENABLED for player routing
+enable-server-switch: true
+
+# Enable player join detection - ENABLED for player routing
+enable-player-join: true
+
+# ================================================
+# JPREMIUM INTEGRATION CONFIGURATION
+# ================================================
+# Enable JPremium player tracking (registration and login events)
+enable-jpremium-tracking: true
+
+# JPremium batch processing configuration
+jpremium-batch-size: 10
+jpremium-batch-delay: 30
+
+# JPremium API configuration
+jpremium-api-timeout: 5
+jpremium-retry-attempts: 3
+
+# Enable JPremium statistics collection
+enable-jpremium-stats: true
+
+# JPremium statistics update interval (seconds)
+jpremium-stats-interval: 300
+
+# Enable JPremium player state tracking
+enable-player-state-tracking: true
+
+# JPremium player state cleanup interval (minutes)
+player-state-cleanup-interval: 60
+
+# ================================================
+# MESSAGES & LOCALIZATION
+# ================================================
+# Default language for messages
+language: "en"
+
+# Custom message prefix
+message-prefix: "§a[Store]"
+
+# ================================================
+# WEBSOCKET CONFIGURATION
+# ================================================
+# Enable WebSocket for real-time event broadcasts
+# If disabled, plugin will use polling mode instead
+websocket-enabled: true
+
+# (WebSocket URL is hardcoded in the plugin jar for security)
+
+# Heartbeat interval in seconds (keep-alive)
+websocket-heartbeat-interval: 30
+
+# Connection timeout in seconds (how long to wait for connection)
+websocket-connection-timeout: 30
+
+# Maximum reconnection attempts before giving up
+websocket-max-reconnect-attempts: 10
+
+# Delay between reconnection attempts in seconds (uses exponential backoff)
+websocket-reconnect-delay: 5
+
+# ================================================
+# REDIS CONFIGURATION (REAL-TIME SYNC)
+# ================================================
+# Enable Redis for sub-second command delivery latency
+redis-enabled: true
+redis-host: "db.sryel.com"
+redis-port: 6379
+redis-password: "Roiz@#$780"
+
+# ================================================
+# PLUGIN INFORMATION
+# ================================================
+plugin-version: "1.0.1"
+config-version: "2.0"

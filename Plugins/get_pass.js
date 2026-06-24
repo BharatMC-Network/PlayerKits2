@@ -1,0 +1,1 @@
+const { Client } = require('pg'); const client = new Client({ user: 'brdshado', host: '129.154.245.197', database: 'bharatmc', password: 'Roiz@#$780', port: 5432 }); client.connect().then(() => { client.query("SELECT ingame_password FROM users WHERE LOWER(minecraft_username) = 'roizplayz'", (err, res) => { console.log(res.rows); client.end(); }); });

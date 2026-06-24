@@ -1,0 +1,1858 @@
+quests:
+  vote_quest_1:
+    display:
+      name: "&aVote Key Quest #1"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 128
+        block: "OAK_LOG"
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_2:
+    display:
+      name: "&aVote Key Quest #2"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "mobkilling"
+        amount: 25
+        mob:
+         - "ZOMBIE"
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_3:
+    display:
+      name: "&aVote Key Quest #3"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 128
+        block: "WHEAT"
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_4:
+    display:
+      name: "&aVote Key Quest #4"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "5"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_5:
+    display:
+      name: "&aVote Key Quest #5"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "2"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_6:
+    display:
+      name: "&aVote Key Quest #6"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "crafting"
+        amount: 32
+        item:
+          type: "BREAD"
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_7:
+    display:
+      name: "&aVote Key Quest #7"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "fishingcertain"
+        amount: 5
+        item: "COD"
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_8:
+    display:
+      name: "&aVote Key Quest #8"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "trading"
+        amount: 5
+        mob: "VILLAGER"
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_9:
+    display:
+      name: "&aVote Key Quest #9"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "enchanting"
+        amount: 2
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_10:
+    display:
+      name: "&aVote Key Quest #10"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "brewing"
+        amount: 2
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_11:
+    display:
+      name: "&aVote Key Quest #11"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "smelting"
+        amount: 64
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_12:
+    display:
+      name: "&aVote Key Quest #12"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "playtime"
+        amount: 15
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_13:
+    display:
+      name: "&aVote Key Quest #13"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "breeding"
+        amount: 5
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_14:
+    display:
+      name: "&aVote Key Quest #14"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "taming"
+        amount: 2
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  vote_quest_15:
+    display:
+      name: "&aVote Key Quest #15"
+      lore:
+        - "&7Complete tasks to earn a Vote Key!"
+    tasks:
+      task1:
+        type: "essentials_moneyearn"
+        amount: 5000
+    rewards:
+      - "console: crates key give {player} vote 1"
+
+  common_quest_1:
+    display:
+      name: "&7Common Key Quest #1"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "mobkilling"
+        amount: 50
+        mob:
+         - "ZOMBIE"
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_2:
+    display:
+      name: "&7Common Key Quest #2"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 256
+        block: "WHEAT"
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_3:
+    display:
+      name: "&7Common Key Quest #3"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "10"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_4:
+    display:
+      name: "&7Common Key Quest #4"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "5"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_5:
+    display:
+      name: "&7Common Key Quest #5"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "crafting"
+        amount: 64
+        item:
+          type: "BREAD"
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_6:
+    display:
+      name: "&7Common Key Quest #6"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "fishingcertain"
+        amount: 10
+        item: "COD"
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_7:
+    display:
+      name: "&7Common Key Quest #7"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "trading"
+        amount: 10
+        mob: "VILLAGER"
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_8:
+    display:
+      name: "&7Common Key Quest #8"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "enchanting"
+        amount: 5
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_9:
+    display:
+      name: "&7Common Key Quest #9"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "brewing"
+        amount: 5
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_10:
+    display:
+      name: "&7Common Key Quest #10"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "smelting"
+        amount: 128
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_11:
+    display:
+      name: "&7Common Key Quest #11"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "playtime"
+        amount: 30
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_12:
+    display:
+      name: "&7Common Key Quest #12"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "breeding"
+        amount: 10
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_13:
+    display:
+      name: "&7Common Key Quest #13"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "taming"
+        amount: 5
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_14:
+    display:
+      name: "&7Common Key Quest #14"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "essentials_moneyearn"
+        amount: 10000
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  common_quest_15:
+    display:
+      name: "&7Common Key Quest #15"
+      lore:
+        - "&7Complete tasks to earn a Common Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 256
+        block: "OAK_LOG"
+    rewards:
+      - "console: crates key give {player} common 1"
+
+  rare_quest_1:
+    display:
+      name: "&bRare Key Quest #1"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 512
+        block: "WHEAT"
+      task2:
+        type: "placeholderapi_evaluate"
+        evaluates: "25"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_2:
+    display:
+      name: "&bRare Key Quest #2"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "25"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+      task2:
+        type: "crafting"
+        amount: 128
+        item:
+          type: "BREAD"
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_3:
+    display:
+      name: "&bRare Key Quest #3"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "10"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+      task2:
+        type: "trading"
+        amount: 25
+        mob: "VILLAGER"
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_4:
+    display:
+      name: "&bRare Key Quest #4"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "crafting"
+        amount: 128
+        item:
+          type: "BREAD"
+      task2:
+        type: "brewing"
+        amount: 10
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_5:
+    display:
+      name: "&bRare Key Quest #5"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "fishingcertain"
+        amount: 25
+        item: "COD"
+      task2:
+        type: "playtime"
+        amount: 60
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_6:
+    display:
+      name: "&bRare Key Quest #6"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "trading"
+        amount: 25
+        mob: "VILLAGER"
+      task2:
+        type: "taming"
+        amount: 10
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_7:
+    display:
+      name: "&bRare Key Quest #7"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "enchanting"
+        amount: 10
+      task2:
+        type: "blockbreak"
+        amount: 512
+        block: "OAK_LOG"
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_8:
+    display:
+      name: "&bRare Key Quest #8"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "brewing"
+        amount: 10
+      task2:
+        type: "blockbreak"
+        amount: 512
+        block: "WHEAT"
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_9:
+    display:
+      name: "&bRare Key Quest #9"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "smelting"
+        amount: 256
+      task2:
+        type: "placeholderapi_evaluate"
+        evaluates: "10"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_10:
+    display:
+      name: "&bRare Key Quest #10"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "playtime"
+        amount: 60
+      task2:
+        type: "fishingcertain"
+        amount: 25
+        item: "COD"
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_11:
+    display:
+      name: "&bRare Key Quest #11"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "breeding"
+        amount: 25
+      task2:
+        type: "enchanting"
+        amount: 10
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_12:
+    display:
+      name: "&bRare Key Quest #12"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "taming"
+        amount: 10
+      task2:
+        type: "smelting"
+        amount: 256
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_13:
+    display:
+      name: "&bRare Key Quest #13"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "essentials_moneyearn"
+        amount: 25000
+      task2:
+        type: "breeding"
+        amount: 25
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_14:
+    display:
+      name: "&bRare Key Quest #14"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 512
+        block: "OAK_LOG"
+      task2:
+        type: "essentials_moneyearn"
+        amount: 25000
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  rare_quest_15:
+    display:
+      name: "&bRare Key Quest #15"
+      lore:
+        - "&7Complete tasks to earn a Rare Key!"
+    tasks:
+      task1:
+        type: "mobkilling"
+        amount: 100
+        mob:
+         - "ZOMBIE"
+      task2:
+        type: "mobkilling"
+        amount: 100
+        mob:
+         - "ZOMBIE"
+    rewards:
+      - "console: crates key give {player} rare 1"
+
+  epic_quest_1:
+    display:
+      name: "&dEpic Key Quest #1"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "40"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+      task2:
+        type: "placeholderapi_evaluate"
+        evaluates: "20"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_2:
+    display:
+      name: "&dEpic Key Quest #2"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "20"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+      task2:
+        type: "fishingcertain"
+        amount: 50
+        item: "COD"
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_3:
+    display:
+      name: "&dEpic Key Quest #3"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "crafting"
+        amount: 256
+        item:
+          type: "BREAD"
+      task2:
+        type: "enchanting"
+        amount: 20
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_4:
+    display:
+      name: "&dEpic Key Quest #4"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "fishingcertain"
+        amount: 50
+        item: "COD"
+      task2:
+        type: "smelting"
+        amount: 512
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_5:
+    display:
+      name: "&dEpic Key Quest #5"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "trading"
+        amount: 50
+        mob: "VILLAGER"
+      task2:
+        type: "breeding"
+        amount: 50
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_6:
+    display:
+      name: "&dEpic Key Quest #6"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "enchanting"
+        amount: 20
+      task2:
+        type: "essentials_moneyearn"
+        amount: 50000
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_7:
+    display:
+      name: "&dEpic Key Quest #7"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "brewing"
+        amount: 20
+      task2:
+        type: "mobkilling"
+        amount: 250
+        mob:
+         - "ZOMBIE"
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_8:
+    display:
+      name: "&dEpic Key Quest #8"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "smelting"
+        amount: 512
+      task2:
+        type: "placeholderapi_evaluate"
+        evaluates: "40"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_9:
+    display:
+      name: "&dEpic Key Quest #9"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "playtime"
+        amount: 120
+      task2:
+        type: "crafting"
+        amount: 256
+        item:
+          type: "BREAD"
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_10:
+    display:
+      name: "&dEpic Key Quest #10"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "breeding"
+        amount: 50
+      task2:
+        type: "trading"
+        amount: 50
+        mob: "VILLAGER"
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_11:
+    display:
+      name: "&dEpic Key Quest #11"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "taming"
+        amount: 20
+      task2:
+        type: "brewing"
+        amount: 20
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_12:
+    display:
+      name: "&dEpic Key Quest #12"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "essentials_moneyearn"
+        amount: 50000
+      task2:
+        type: "playtime"
+        amount: 120
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_13:
+    display:
+      name: "&dEpic Key Quest #13"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 1024
+        block: "OAK_LOG"
+      task2:
+        type: "taming"
+        amount: 20
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_14:
+    display:
+      name: "&dEpic Key Quest #14"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "mobkilling"
+        amount: 250
+        mob:
+         - "ZOMBIE"
+      task2:
+        type: "blockbreak"
+        amount: 1024
+        block: "OAK_LOG"
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  epic_quest_15:
+    display:
+      name: "&dEpic Key Quest #15"
+      lore:
+        - "&7Complete tasks to earn a Epic Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 1024
+        block: "WHEAT"
+      task2:
+        type: "blockbreak"
+        amount: 1024
+        block: "WHEAT"
+    rewards:
+      - "console: crates key give {player} epic 1"
+
+  legendary_quest_1:
+    display:
+      name: "&eLegendary Key Quest #1"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "30"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+      task2:
+        type: "crafting"
+        amount: 512
+        item:
+          type: "BREAD"
+      task3:
+        type: "fishingcertain"
+        amount: 100
+        item: "COD"
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_2:
+    display:
+      name: "&eLegendary Key Quest #2"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "crafting"
+        amount: 512
+        item:
+          type: "BREAD"
+      task2:
+        type: "trading"
+        amount: 100
+        mob: "VILLAGER"
+      task3:
+        type: "brewing"
+        amount: 35
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_3:
+    display:
+      name: "&eLegendary Key Quest #3"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "fishingcertain"
+        amount: 100
+        item: "COD"
+      task2:
+        type: "brewing"
+        amount: 35
+      task3:
+        type: "breeding"
+        amount: 100
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_4:
+    display:
+      name: "&eLegendary Key Quest #4"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "trading"
+        amount: 100
+        mob: "VILLAGER"
+      task2:
+        type: "playtime"
+        amount: 180
+      task3:
+        type: "blockbreak"
+        amount: 2048
+        block: "OAK_LOG"
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_5:
+    display:
+      name: "&eLegendary Key Quest #5"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "enchanting"
+        amount: 35
+      task2:
+        type: "taming"
+        amount: 35
+      task3:
+        type: "placeholderapi_evaluate"
+        evaluates: "50"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_6:
+    display:
+      name: "&eLegendary Key Quest #6"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "brewing"
+        amount: 35
+      task2:
+        type: "blockbreak"
+        amount: 2048
+        block: "OAK_LOG"
+      task3:
+        type: "fishingcertain"
+        amount: 100
+        item: "COD"
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_7:
+    display:
+      name: "&eLegendary Key Quest #7"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "smelting"
+        amount: 1024
+      task2:
+        type: "blockbreak"
+        amount: 2048
+        block: "WHEAT"
+      task3:
+        type: "brewing"
+        amount: 35
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_8:
+    display:
+      name: "&eLegendary Key Quest #8"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "playtime"
+        amount: 180
+      task2:
+        type: "placeholderapi_evaluate"
+        evaluates: "30"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+      task3:
+        type: "breeding"
+        amount: 100
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_9:
+    display:
+      name: "&eLegendary Key Quest #9"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "breeding"
+        amount: 100
+      task2:
+        type: "fishingcertain"
+        amount: 100
+        item: "COD"
+      task3:
+        type: "blockbreak"
+        amount: 2048
+        block: "OAK_LOG"
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_10:
+    display:
+      name: "&eLegendary Key Quest #10"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "taming"
+        amount: 35
+      task2:
+        type: "enchanting"
+        amount: 35
+      task3:
+        type: "placeholderapi_evaluate"
+        evaluates: "50"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_11:
+    display:
+      name: "&eLegendary Key Quest #11"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "essentials_moneyearn"
+        amount: 100000
+      task2:
+        type: "smelting"
+        amount: 1024
+      task3:
+        type: "fishingcertain"
+        amount: 100
+        item: "COD"
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_12:
+    display:
+      name: "&eLegendary Key Quest #12"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 2048
+        block: "OAK_LOG"
+      task2:
+        type: "breeding"
+        amount: 100
+      task3:
+        type: "brewing"
+        amount: 35
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_13:
+    display:
+      name: "&eLegendary Key Quest #13"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "mobkilling"
+        amount: 500
+        mob:
+         - "ZOMBIE"
+      task2:
+        type: "essentials_moneyearn"
+        amount: 100000
+      task3:
+        type: "breeding"
+        amount: 100
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_14:
+    display:
+      name: "&eLegendary Key Quest #14"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 2048
+        block: "WHEAT"
+      task2:
+        type: "mobkilling"
+        amount: 500
+        mob:
+         - "ZOMBIE"
+      task3:
+        type: "blockbreak"
+        amount: 2048
+        block: "OAK_LOG"
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  legendary_quest_15:
+    display:
+      name: "&eLegendary Key Quest #15"
+      lore:
+        - "&7Complete tasks to earn a Legendary Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "50"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+      task2:
+        type: "placeholderapi_evaluate"
+        evaluates: "50"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+      task3:
+        type: "placeholderapi_evaluate"
+        evaluates: "50"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+    rewards:
+      - "console: crates key give {player} legendary 1"
+
+  ultimate_quest_1:
+    display:
+      name: "&6Ultimate Key Quest #1"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "crafting"
+        amount: 1024
+        item:
+          type: "BREAD"
+      task2:
+        type: "fishingcertain"
+        amount: 250
+        item: "COD"
+      task3:
+        type: "trading"
+        amount: 200
+        mob: "VILLAGER"
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_2:
+    display:
+      name: "&6Ultimate Key Quest #2"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "fishingcertain"
+        amount: 250
+        item: "COD"
+      task2:
+        type: "enchanting"
+        amount: 50
+      task3:
+        type: "smelting"
+        amount: 2048
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_3:
+    display:
+      name: "&6Ultimate Key Quest #3"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "trading"
+        amount: 200
+        mob: "VILLAGER"
+      task2:
+        type: "smelting"
+        amount: 2048
+      task3:
+        type: "taming"
+        amount: 50
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_4:
+    display:
+      name: "&6Ultimate Key Quest #4"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "enchanting"
+        amount: 50
+      task2:
+        type: "breeding"
+        amount: 250
+      task3:
+        type: "mobkilling"
+        amount: 1000
+        mob:
+         - "ZOMBIE"
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_5:
+    display:
+      name: "&6Ultimate Key Quest #5"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "brewing"
+        amount: 50
+      task2:
+        type: "essentials_moneyearn"
+        amount: 250000
+      task3:
+        type: "placeholderapi_evaluate"
+        evaluates: "40"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_6:
+    display:
+      name: "&6Ultimate Key Quest #6"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "smelting"
+        amount: 2048
+      task2:
+        type: "mobkilling"
+        amount: 1000
+        mob:
+         - "ZOMBIE"
+      task3:
+        type: "trading"
+        amount: 200
+        mob: "VILLAGER"
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_7:
+    display:
+      name: "&6Ultimate Key Quest #7"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "playtime"
+        amount: 300
+      task2:
+        type: "placeholderapi_evaluate"
+        evaluates: "75"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+      task3:
+        type: "smelting"
+        amount: 2048
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_8:
+    display:
+      name: "&6Ultimate Key Quest #8"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "breeding"
+        amount: 250
+      task2:
+        type: "crafting"
+        amount: 1024
+        item:
+          type: "BREAD"
+      task3:
+        type: "taming"
+        amount: 50
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_9:
+    display:
+      name: "&6Ultimate Key Quest #9"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "taming"
+        amount: 50
+      task2:
+        type: "trading"
+        amount: 200
+        mob: "VILLAGER"
+      task3:
+        type: "mobkilling"
+        amount: 1000
+        mob:
+         - "ZOMBIE"
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_10:
+    display:
+      name: "&6Ultimate Key Quest #10"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "essentials_moneyearn"
+        amount: 250000
+      task2:
+        type: "brewing"
+        amount: 50
+      task3:
+        type: "placeholderapi_evaluate"
+        evaluates: "40"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_11:
+    display:
+      name: "&6Ultimate Key Quest #11"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 4096
+        block: "OAK_LOG"
+      task2:
+        type: "playtime"
+        amount: 300
+      task3:
+        type: "trading"
+        amount: 200
+        mob: "VILLAGER"
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_12:
+    display:
+      name: "&6Ultimate Key Quest #12"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "mobkilling"
+        amount: 1000
+        mob:
+         - "ZOMBIE"
+      task2:
+        type: "taming"
+        amount: 50
+      task3:
+        type: "smelting"
+        amount: 2048
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_13:
+    display:
+      name: "&6Ultimate Key Quest #13"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 4096
+        block: "WHEAT"
+      task2:
+        type: "blockbreak"
+        amount: 4096
+        block: "OAK_LOG"
+      task3:
+        type: "taming"
+        amount: 50
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_14:
+    display:
+      name: "&6Ultimate Key Quest #14"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "75"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+      task2:
+        type: "blockbreak"
+        amount: 4096
+        block: "WHEAT"
+      task3:
+        type: "mobkilling"
+        amount: 1000
+        mob:
+         - "ZOMBIE"
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  ultimate_quest_15:
+    display:
+      name: "&6Ultimate Key Quest #15"
+      lore:
+        - "&7Complete tasks to earn a Ultimate Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "40"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+      task2:
+        type: "placeholderapi_evaluate"
+        evaluates: "40"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+      task3:
+        type: "placeholderapi_evaluate"
+        evaluates: "40"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+    rewards:
+      - "console: crates key give {player} ultimate 1"
+
+  emperor_quest_1:
+    display:
+      name: "&4Emperor Key Quest #1"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "fishingcertain"
+        amount: 500
+        item: "COD"
+      task2:
+        type: "trading"
+        amount: 500
+        mob: "VILLAGER"
+      task3:
+        type: "enchanting"
+        amount: 100
+      task4:
+        type: "brewing"
+        amount: 100
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_2:
+    display:
+      name: "&4Emperor Key Quest #2"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "trading"
+        amount: 500
+        mob: "VILLAGER"
+      task2:
+        type: "brewing"
+        amount: 100
+      task3:
+        type: "playtime"
+        amount: 600
+      task4:
+        type: "taming"
+        amount: 100
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_3:
+    display:
+      name: "&4Emperor Key Quest #3"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "enchanting"
+        amount: 100
+      task2:
+        type: "playtime"
+        amount: 600
+      task3:
+        type: "essentials_moneyearn"
+        amount: 500000
+      task4:
+        type: "blockbreak"
+        amount: 8192
+        block: "WHEAT"
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_4:
+    display:
+      name: "&4Emperor Key Quest #4"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "brewing"
+        amount: 100
+      task2:
+        type: "taming"
+        amount: 100
+      task3:
+        type: "blockbreak"
+        amount: 8192
+        block: "WHEAT"
+      task4:
+        type: "fishingcertain"
+        amount: 500
+        item: "COD"
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_5:
+    display:
+      name: "&4Emperor Key Quest #5"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "smelting"
+        amount: 4096
+      task2:
+        type: "blockbreak"
+        amount: 8192
+        block: "OAK_LOG"
+      task3:
+        type: "crafting"
+        amount: 2048
+        item:
+          type: "BREAD"
+      task4:
+        type: "smelting"
+        amount: 4096
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_6:
+    display:
+      name: "&4Emperor Key Quest #6"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "playtime"
+        amount: 600
+      task2:
+        type: "blockbreak"
+        amount: 8192
+        block: "WHEAT"
+      task3:
+        type: "enchanting"
+        amount: 100
+      task4:
+        type: "essentials_moneyearn"
+        amount: 500000
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_7:
+    display:
+      name: "&4Emperor Key Quest #7"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "breeding"
+        amount: 500
+      task2:
+        type: "placeholderapi_evaluate"
+        evaluates: "50"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+      task3:
+        type: "playtime"
+        amount: 600
+      task4:
+        type: "placeholderapi_evaluate"
+        evaluates: "100"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_8:
+    display:
+      name: "&4Emperor Key Quest #8"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "taming"
+        amount: 100
+      task2:
+        type: "fishingcertain"
+        amount: 500
+        item: "COD"
+      task3:
+        type: "essentials_moneyearn"
+        amount: 500000
+      task4:
+        type: "trading"
+        amount: 500
+        mob: "VILLAGER"
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_9:
+    display:
+      name: "&4Emperor Key Quest #9"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "essentials_moneyearn"
+        amount: 500000
+      task2:
+        type: "enchanting"
+        amount: 100
+      task3:
+        type: "blockbreak"
+        amount: 8192
+        block: "WHEAT"
+      task4:
+        type: "playtime"
+        amount: 600
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_10:
+    display:
+      name: "&4Emperor Key Quest #10"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 8192
+        block: "OAK_LOG"
+      task2:
+        type: "smelting"
+        amount: 4096
+      task3:
+        type: "crafting"
+        amount: 2048
+        item:
+          type: "BREAD"
+      task4:
+        type: "blockbreak"
+        amount: 8192
+        block: "OAK_LOG"
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_11:
+    display:
+      name: "&4Emperor Key Quest #11"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "mobkilling"
+        amount: 2000
+        mob:
+         - "ZOMBIE"
+      task2:
+        type: "breeding"
+        amount: 500
+      task3:
+        type: "enchanting"
+        amount: 100
+      task4:
+        type: "placeholderapi_evaluate"
+        evaluates: "50"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_12:
+    display:
+      name: "&4Emperor Key Quest #12"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "blockbreak"
+        amount: 8192
+        block: "WHEAT"
+      task2:
+        type: "essentials_moneyearn"
+        amount: 500000
+      task3:
+        type: "playtime"
+        amount: 600
+      task4:
+        type: "enchanting"
+        amount: 100
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_13:
+    display:
+      name: "&4Emperor Key Quest #13"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "100"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+      task2:
+        type: "mobkilling"
+        amount: 2000
+        mob:
+         - "ZOMBIE"
+      task3:
+        type: "essentials_moneyearn"
+        amount: 500000
+      task4:
+        type: "breeding"
+        amount: 500
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_14:
+    display:
+      name: "&4Emperor Key Quest #14"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "placeholderapi_evaluate"
+        evaluates: "50"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%ujobs_level_miner%"
+      task2:
+        type: "placeholderapi_evaluate"
+        evaluates: "100"
+        operator: "GREATER_THAN_OR_EQUAL"
+        placeholder: "%auraskills_level_farming%"
+      task3:
+        type: "blockbreak"
+        amount: 8192
+        block: "WHEAT"
+      task4:
+        type: "mobkilling"
+        amount: 2000
+        mob:
+         - "ZOMBIE"
+    rewards:
+      - "console: crates key give {player} emperor 1"
+
+  emperor_quest_15:
+    display:
+      name: "&4Emperor Key Quest #15"
+      lore:
+        - "&7Complete tasks to earn a Emperor Key!"
+    tasks:
+      task1:
+        type: "crafting"
+        amount: 2048
+        item:
+          type: "BREAD"
+      task2:
+        type: "crafting"
+        amount: 2048
+        item:
+          type: "BREAD"
+      task3:
+        type: "crafting"
+        amount: 2048
+        item:
+          type: "BREAD"
+      task4:
+        type: "crafting"
+        amount: 2048
+        item:
+          type: "BREAD"
+    rewards:
+      - "console: crates key give {player} emperor 1"
+

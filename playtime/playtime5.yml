@@ -1,0 +1,1517 @@
+﻿size: 54
+menu_title: 'Playtime Levels [5/7]'
+
+open_requirement:
+  requirements:
+    permission:
+      type: has permission
+      permission: playtimelevels.open
+      deny_commands:
+        - "[message] &cYou don't have permission to use playtime levels!"
+
+items:
+
+  'filler':
+    material: GRAY_STAINED_GLASS_PANE
+    display_name: "&0"
+    data: 1
+    slots: [0-53]
+
+  'statistics':
+    material: head-%player_name%
+    slot: 40
+    update: true
+    display_name: "&#51F1FF&lPlaytime Levels"
+    lore:
+      - ""
+      - "&#51F1FFInformation:"
+      - "&8&l| &7Playtime levels are achieveable tiers where"
+      - "&8&l| &7you can get rewards by just playing! (or afking)"
+      - "&8&l| &7The more you play the more inâ€”game rewards"
+      - "&8&l| &7you will receive!"
+      - ""
+      - "&#51F1FFStatistics:"
+      - "&8&l| &fLevel: &#80FF86%rp_playtimelevels_level%"
+      - "&8&l| &fPlaytime: &#80FF86%statistic_hours_played%h %statistic_time_played:minutes%m"
+
+  'prev':
+    material: RED_CANDLE
+    slot: 39
+    display_name: "&7[â†] &cPrevious Page"
+    lore:
+      - ""
+      - "&8&l| &fHead to the previous page to"
+      - "&8&l| &fobtain more rewards!"
+      - ""
+      - "&#fcfc54&lâž¥ CONTINUE"
+
+    click_commands:
+      - '[openguimenu] playtime4'
+
+  'next':
+    material: LIME_CANDLE
+    slot: 41
+    display_name: "&7[â†’] &aNext Page"
+    lore:
+      - ""
+      - "&8&l| &fHead to the next page to"
+      - "&8&l| &fobtain more rewards!"
+      - ""
+      - "&#fcfc54&lâž¥ CONTINUE"
+
+    click_commands:
+      - '[openguimenu] playtime6'
+
+# ----------- # ----------- # ----------- # ----------- # ----------- # ----------- #
+
+
+  # -- #   LEVEL 85   # -- #
+  'level-85':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2M0ZDdhM2JjM2RlODMzZDMwMzJlODVhMGJmNmYyYmVmNzY4Nzg2MmIzYzZiYzQwY2U3MzEwNjRmNjE1ZGQ5ZCJ9fX0=
+    slot: 10
+    priority: 2
+    update: true
+    display_name: "&#cf4242&lLevel 85"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f760 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$15,000"
+      - "&8&l| &f185 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '760'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.85'
+      - '[console] consolelog %player_name% just claimed Level 85 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 15000'
+      - '[giveexp] 185'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 85! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-85':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 10
+    priority: 1
+    update: true
+    display_name: "&#cf4242&lLevel 85"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.85' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f760 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$15,000"
+      - "&8&l| &f185 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 86   # -- #
+  'level-86':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTMzMzBmYmVkMzc3YzI0NGY0ODdlNGJjNTY4MmQxNWFmNDBkM2NlNGMzMmVlMDNmYzI0YTdmOTUyZTdkMjlhOSJ9fX0=
+    slot: 11
+    priority: 2
+    update: true
+    display_name: "&#f1b13e&lLevel 86"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f768 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$12,500"
+      - "&8&l| &f190 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '768'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.86'
+      - '[console] consolelog %player_name% just claimed Level 86 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 12500'
+      - '[giveexp] 190'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 86! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-86':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 11
+    priority: 1
+    update: true
+    display_name: "&#f1b13e&lLevel 86"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.86' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f768 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$12,500"
+      - "&8&l| &f190 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 87   # -- #
+  'level-87':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjlhMDMwY2EyYjJjNmZlNjdmZTgwOTdkM2NkMjA2OTY5ZmM1YzAwMTdjNjBiNmI0MDk5MGM3NzJhNmYwYWMwYSJ9fX0=
+    slot: 12
+    priority: 2
+    update: true
+    display_name: "&#e4e429&lLevel 87"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f776 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F925 Shards"
+      - "&8&l| &f$20,000"
+      - "&8&l| &f200 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '776'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.87'
+      - '[console] consolelog %player_name% just claimed Level 87 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 25'
+      - '[console] eco give %player_name% 20000'
+      - '[giveexp] 200'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 87! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-87':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 12
+    priority: 1
+    update: true
+    display_name: "&#e4e429&lLevel 87"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.87' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f776 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F925 Shards"
+      - "&8&l| &f$20,000"
+      - "&8&l| &f200 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+
+  # -- #   LEVEL 88   # -- #
+  'level-88':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTc2OTVmOTZkZGE2MjZmYWFhMDEwZjRhNWYyOGE1M2NkNjZmNzdkZTBjYzI4MGU3YzU4MjVhZDY1ZWVkYzcyZSJ9fX0=
+    slot: 13
+    priority: 2
+    update: true
+    display_name: "&#81d11c&lLevel 88"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f784 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$10,000"
+      - "&8&l| &f100 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '784'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.88'
+      - '[console] consolelog %player_name% just claimed Level 88 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 10000'
+      - '[giveexp] 100'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 88! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-88':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 13
+    priority: 1
+    update: true
+    display_name: "&#81d11c&lLevel 88"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.88' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f784 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$10,000"
+      - "&8&l| &f100 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 89   # -- #
+  'level-89':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmI4MTg4NmZmODliNDdlOTg3NWY5Y2E5MjM0NjhjMTY0ZGUyZjJlNTIyNDBkNTkwZGE5YWUxYTY5ODhiNTM4OSJ9fX0=
+    slot: 14
+    priority: 2
+    update: true
+    display_name: "&#8db7f1&lLevel 89"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f792 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$12,500"
+      - "&8&l| &f125 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '792'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.89'
+      - '[console] consolelog %player_name% just claimed Level 89 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 12500'
+      - '[giveexp] 125'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 89! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-89':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 14
+    priority: 1
+    update: true
+    display_name: "&#8db7f1&lLevel 89"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.89' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f792 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$12,500"
+      - "&8&l| &f125 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 90   # -- #
+  'level-90':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTQ4NzJjOGY3YTZjZWY3OTg2NDc2OWYwY2ZmNzFlZjIzZjU2NTY1NjdkZTAwMDFhZWYzNmM2YjYxNjJhYjAyZCJ9fX0=
+    slot: 15
+    priority: 2
+    update: true
+    display_name: "&#ae63d5&lLevel 90"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f800 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F910 Shards"
+      - "&8&l| &f$15,000"
+      - "&8&l| &f150 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '800'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.90'
+      - '[console] consolelog %player_name% just claimed Level 90 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 10'
+      - '[console] eco give %player_name% 15000'
+      - '[giveexp] 150'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 90! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-90':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 15
+    priority: 1
+    update: true
+    display_name: "&#ae63d5&lLevel 90"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.90' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f800 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F910 Shards"
+      - "&8&l| &f$15,000"
+      - "&8&l| &f150 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 91   # -- #
+  'level-91':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmMxYjRjYjdmNmYxNjEyMjNiZjBiM2U2YjNkOGFhZDRjMTBhYmIyNGJhNTI1NGYwZWY0MDBjOTY3NGY5YTYzIn19fQ==
+    slot: 16
+    priority: 2
+    update: true
+    display_name: "&#f4b2d3&lLevel 91"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f808 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$20,000"
+      - "&8&l| &f175 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '808'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.91'
+      - '[console] consolelog %player_name% just claimed Level 91 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 20000'
+      - '[giveexp] 175'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 91! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-91':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 16
+    priority: 1
+    update: true
+    display_name: "&#f4b2d3&lLevel 91"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.91' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f808 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$20,000"
+      - "&8&l| &f175 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 92   # -- #
+  'level-92':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2M0ZDdhM2JjM2RlODMzZDMwMzJlODVhMGJmNmYyYmVmNzY4Nzg2MmIzYzZiYzQwY2U3MzEwNjRmNjE1ZGQ5ZCJ9fX0=
+    slot: 19
+    priority: 2
+    update: true
+    display_name: "&#cf4242&lLevel 92"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f816 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$25,000"
+      - "&8&l| &f200 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '816'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.92'
+      - '[console] consolelog %player_name% just claimed Level 92 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 25000'
+      - '[giveexp] 200'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 92! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-92':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 19
+    priority: 1
+    update: true
+    display_name: "&#cf4242&lLevel 92"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.92' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f816 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$25,000"
+      - "&8&l| &f200 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 93   # -- #
+  'level-93':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTMzMzBmYmVkMzc3YzI0NGY0ODdlNGJjNTY4MmQxNWFmNDBkM2NlNGMzMmVlMDNmYzI0YTdmOTUyZTdkMjlhOSJ9fX0=
+    slot: 20
+    priority: 2
+    update: true
+    display_name: "&#f1b13e&lLevel 93"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f824 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$30,000"
+      - "&8&l| &f225 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '824'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.93'
+      - '[console] consolelog %player_name% just claimed Level 93 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 30000'
+      - '[giveexp] 225'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 93! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-93':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 20
+    priority: 1
+    update: true
+    display_name: "&#f1b13e&lLevel 93"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.93' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f824 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$30,000"
+      - "&8&l| &f225 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 94   # -- #
+  'level-94':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjlhMDMwY2EyYjJjNmZlNjdmZTgwOTdkM2NkMjA2OTY5ZmM1YzAwMTdjNjBiNmI0MDk5MGM3NzJhNmYwYWMwYSJ9fX0=
+    slot: 21
+    priority: 2
+    update: true
+    display_name: "&#e4e429&lLevel 94"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f832 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F910 Shards"
+      - "&8&l| &f$35,000"
+      - "&8&l| &f250 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '832'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.94'
+      - '[console] consolelog %player_name% just claimed Level 94 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 10'
+      - '[console] eco give %player_name% 35000'
+      - '[giveexp] 250'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 94! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-94':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 21
+    priority: 1
+    update: true
+    display_name: "&#e4e429&lLevel 94"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.94' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f832 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F910 Shards"
+      - "&8&l| &f$35,000"
+      - "&8&l| &f250 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 95   # -- #
+  'level-95':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTc2OTVmOTZkZGE2MjZmYWFhMDEwZjRhNWYyOGE1M2NkNjZmNzdkZTBjYzI4MGU3YzU4MjVhZDY1ZWVkYzcyZSJ9fX0=
+    slot: 22
+    priority: 2
+    update: true
+    display_name: "&#81d11c&lLevel 95"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f840 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$40,000"
+      - "&8&l| &f275 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '840'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.95'
+      - '[console] consolelog %player_name% just claimed Level 95 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 40000'
+      - '[giveexp] 275'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 95! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-95':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 22
+    priority: 1
+    update: true
+    display_name: "&#81d11c&lLevel 95"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.95' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f840 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$40,000"
+      - "&8&l| &f275 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 96   # -- #
+  'level-96':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmI4MTg4NmZmODliNDdlOTg3NWY5Y2E5MjM0NjhjMTY0ZGUyZjJlNTIyNDBkNTkwZGE5YWUxYTY5ODhiNTM4OSJ9fX0=
+    slot: 23
+    priority: 2
+    update: true
+    display_name: "&#8db7f1&lLevel 96"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f848 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$45,000"
+      - "&8&l| &f300 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '848'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.96'
+      - '[console] consolelog %player_name% just claimed Level 96 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 45000'
+      - '[giveexp] 300'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 96! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-96':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 23
+    priority: 1
+    update: true
+    display_name: "&#8db7f1&lLevel 96"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.96' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f848 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$45,000"
+      - "&8&l| &f300 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 97   # -- #
+  'level-97':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTQ4NzJjOGY3YTZjZWY3OTg2NDc2OWYwY2ZmNzFlZjIzZjU2NTY1NjdkZTAwMDFhZWYzNmM2YjYxNjJhYjAyZCJ9fX0=
+    slot: 24
+    priority: 2
+    update: true
+    display_name: "&#ae63d5&lLevel 97"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f856 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$50,000"
+      - "&8&l| &f325 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '856'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.97'
+      - '[console] consolelog %player_name% just claimed Level 97 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 50000'
+      - '[giveexp] 325'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 97! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-97':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 24
+    priority: 1
+    update: true
+    display_name: "&#ae63d5&lLevel 97"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.97' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f856 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$50,000"
+      - "&8&l| &f325 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 98   # -- #
+  'level-98':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmMxYjRjYjdmNmYxNjEyMjNiZjBiM2U2YjNkOGFhZDRjMTBhYmIyNGJhNTI1NGYwZWY0MDBjOTY3NGY5YTYzIn19fQ==
+    slot: 25
+    priority: 2
+    update: true
+    display_name: "&#f4b2d3&lLevel 98"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f864 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$60,000"
+      - "&8&l| &f350 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '864'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.98'
+      - '[console] consolelog %player_name% just claimed Level 98 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 60000'
+      - '[giveexp] 350'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 98! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-98':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 25
+    priority: 1
+    update: true
+    display_name: "&#f4b2d3&lLevel 98"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.98' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f864 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$60,000"
+      - "&8&l| &f350 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 99   # -- #
+  'level-99':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2M0ZDdhM2JjM2RlODMzZDMwMzJlODVhMGJmNmYyYmVmNzY4Nzg2MmIzYzZiYzQwY2U3MzEwNjRmNjE1ZGQ5ZCJ9fX0=
+    slot: 28
+    priority: 2
+    update: true
+    display_name: "&#cf4242&lLevel 99"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f872 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F910 Shards"
+      - "&8&l| &f$70,000"
+      - "&8&l| &f375 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '872'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.99'
+      - '[console] consolelog %player_name% just claimed Level 99 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 10'
+      - '[console] eco give %player_name% 70000'
+      - '[giveexp] 375'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 99! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-99':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 28
+    priority: 1
+    update: true
+    display_name: "&#cf4242&lLevel 99"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.99' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f872 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F910 Shards"
+      - "&8&l| &f$70,000"
+      - "&8&l| &f375 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 100   # -- #
+  'level-100':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTMzMzBmYmVkMzc3YzI0NGY0ODdlNGJjNTY4MmQxNWFmNDBkM2NlNGMzMmVlMDNmYzI0YTdmOTUyZTdkMjlhOSJ9fX0=
+    slot: 29
+    priority: 2
+    update: true
+    display_name: "&#f1b13e&lLevel 100"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f880 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$80,000"
+      - "&8&l| &f400 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '880'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.100'
+      - '[console] consolelog %player_name% just claimed Level 100 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 80000'
+      - '[giveexp] 400'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 100! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-100':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 29
+    priority: 1
+    update: true
+    display_name: "&#f1b13e&lLevel 100"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.100' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f880 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$80,000"
+      - "&8&l| &f400 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 101   # -- #
+  'level-101':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjlhMDMwY2EyYjJjNmZlNjdmZTgwOTdkM2NkMjA2OTY5ZmM1YzAwMTdjNjBiNmI0MDk5MGM3NzJhNmYwYWMwYSJ9fX0=
+    slot: 30
+    priority: 2
+    update: true
+    display_name: "&#e4e429&lLevel 101"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f888 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$90,000"
+      - "&8&l| &f500 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '888'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.101'
+      - '[console] consolelog %player_name% just claimed Level 101 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 90000'
+      - '[giveexp] 500'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 101! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-101':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 30
+    priority: 1
+    update: true
+    display_name: "&#e4e429&lLevel 101"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.101' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f888 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$90,000"
+      - "&8&l| &f500 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+  # -- #   LEVEL 102   # -- #
+  'level-102':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTc2OTVmOTZkZGE2MjZmYWFhMDEwZjRhNWYyOGE1M2NkNjZmNzdkZTBjYzI4MGU3YzU4MjVhZDY1ZWVkYzcyZSJ9fX0=
+    slot: 31
+    priority: 2
+    update: true
+    display_name: "&#81d11c&lLevel 102"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f896 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F910 Shards"
+      - "&8&l| &f$50,000"
+      - "&8&l| &f600 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '896'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.102'
+      - '[console] consolelog %player_name% just claimed Level 102 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 10'
+      - '[console] eco give %player_name% 50000'
+      - '[giveexp] 600'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 102! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-102':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 31
+    priority: 1
+    update: true
+    display_name: "&#81d11c&lLevel 102"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.102' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f896 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F910 Shards"
+      - "&8&l| &f$50,000"
+      - "&8&l| &f600 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+
+  # -- #   LEVEL 103   # -- #
+  'level-103':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmI4MTg4NmZmODliNDdlOTg3NWY5Y2E5MjM0NjhjMTY0ZGUyZjJlNTIyNDBkNTkwZGE5YWUxYTY5ODhiNTM4OSJ9fX0=
+    slot: 32
+    priority: 2
+    update: true
+    display_name: "&#8db7f1&lLevel 103"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f904 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$60,000"
+      - "&8&l| &f700 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '904'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.103'
+      - '[console] consolelog %player_name% just claimed Level 103 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 10'
+      - '[console] eco give %player_name% 60000'
+      - '[giveexp] 700'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 61! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-103':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 32
+    priority: 1
+    update: true
+    display_name: "&#8db7f1&lLevel 103"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.103' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f904 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F915 Shards"
+      - "&8&l| &f$60,000"
+      - "&8&l| &f700 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+
+  # -- #   LEVEL 104   # -- #
+  'level-104':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTQ4NzJjOGY3YTZjZWY3OTg2NDc2OWYwY2ZmNzFlZjIzZjU2NTY1NjdkZTAwMDFhZWYzNmM2YjYxNjJhYjAyZCJ9fX0=
+    slot: 33
+    priority: 2
+    update: true
+    display_name: "&#ae63d5&lLevel 104"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f912 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F920 Shards"
+      - "&8&l| &f$70,000"
+      - "&8&l| &f800 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '912'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.104'
+      - '[console] consolelog %player_name% just claimed Level 104 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 15'
+      - '[console] eco give %player_name% 70000'
+      - '[giveexp] 800'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 104! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-104':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 33
+    priority: 1
+    update: true
+    display_name: "&#ae63d5&lLevel 104"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.104' 
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f912 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F920 Shards"
+      - "&8&l| &f$70,000"
+      - "&8&l| &f800 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"
+
+
+
+
+  # -- #   LEVEL 105   # -- #
+  'level-105':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmMxYjRjYjdmNmYxNjEyMjNiZjBiM2U2YjNkOGFhZDRjMTBhYmIyNGJhNTI1NGYwZWY0MDBjOTY3NGY5YTYzIn19fQ==
+    slot: 34
+    priority: 2
+    update: true
+    display_name: "&#f4b2d3&lLevel 105"
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f920 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F950 Shards"
+      - "&8&l| &f$100,000"
+      - "&8&l| &f1,000 EXP"
+      - ""
+      - "&#fcfc54&lâž¥ CLICK TO REDEEM"
+
+    click_requirement:
+      requirements:
+        playtime:
+          type: '>='
+          input: '%statistic_hours_played%'
+          output: '920'
+          deny_commands:
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou don't have enough playtime to rankup to this level!"
+            - "[message] &8&l[&c&l!&8&l] &#FF7C7CYou only have &f%statistic_hours_played% hour(s)&#FF7C7C."
+
+    click_commands:
+      - '[givepermission] meta.playtimelevels.105'
+      - '[console] consolelog %player_name% just claimed Level 105 on Playtime Levels!'
+
+      - '[console] shardsadmin give %player_name% 50'
+      - '[console] eco give %player_name% 100000'
+      - '[giveexp] 1000'
+
+      - "[broadcast] &f"
+      - "[broadcast] &8&l[&a&l!&8&l] &#57FF6B%player_name% is now Level 105! &7(/playtime)"
+      - "[broadcast] &f"
+      - "[sound] ENTITY_EXPERIENCE_ORB_PICKUP"
+      - "[refresh]"
+
+
+  'locked-105':
+    material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY3YTJmMjE4YTZlNmUzOGYyYjU0NWY2YzE3NzMzZjRlZjliYmIyODhlNzU0MDI5NDljMDUyMTg5ZWUifX19
+    slot: 34
+    priority: 1
+    update: true
+    display_name: "&#f4b2d3&lLevel 105"
+    view_requirement:
+      requirements:
+        claimed:
+          type: has permission
+          permission: 'meta.playtimelevels.105'
+    lore:
+      - ""
+      - "&#f80026Requirement:"
+      - "&8&l| &f920 Hours of Playtime"
+      - ""
+      - "&#3ae108Rewards:"
+      - "&8&l| &#A303F950 Shards"
+      - "&8&l| &f$100,000"
+      - "&8&l| &f1,000 EXP"
+      - ""
+      - "&#FF3B3B&lâž¥ THIS REWARD HAS BEEN CLAIMED"

@@ -1,0 +1,404 @@
+menu_title: '&8Coinshop | Keys'
+open_command: keys
+register_command: true
+size: 54
+
+items:
+  'return':
+    material: BARRIER
+    slot: 49
+    display_name: "&#FF2424&lRETURN TO MENU"
+
+    lore:
+      - "&8Coinshop Category"
+      - ""
+      - "&#FF2424Information"
+      - "&fClick here to return to the"
+      - "&fmain Coinshop menu!"
+      - ""
+      - "&e‣ Click to Return"
+    click_commands:
+      - '[openmenu] coinshop'
+##################	 PARTY CRATE KEYS	##################
+#Party 1x
+  'party_1':
+    material: RED_CANDLE
+    slot: 11
+    amount: 1
+
+
+
+    display_name: "&#FF0808&l1X LEGENDARY KEY"
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#FF0808Information"
+      - "&fPurchase this key to open"
+      - "&fthe Legendary Crate"
+      - ""
+      - "&#FF0808Purchase"
+      - "&#FF0808₹ &fPrice: &#FF08083,490"
+      - "&#FF0808ℹ &fBalance: &#FF0808%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] crate key give %player_name% legendary 1'
+      - '[console] bmc take %player_name% 3490'
+      - '[message] &r'
+      - '[message] &#FF0808[!] &fYou successfully bought &#FF08081x Legendary &fKey!'
+      - '[message] &r'
+      - '[close]'
+
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%bmc_coins%'
+          output: '3490'
+          deny_commands:
+            - '[message] &r'
+            - '[message] &#FF0808[!] &fYou don''t have enough Coins!'
+            - '[message] &r'
+            - '[close]'
+
+#Party 3x
+  'party_3':
+    material: RED_CANDLE
+    slot: 20
+    amount: 1
+
+
+
+    display_name: "&#FF0808&l3X LEGENDARY KEY"
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#FF0808Information"
+      - "&fPurchase this key to open"
+      - "&fthe Legendary Crate"
+      - ""
+      - "&#FF0808Purchase"
+      - "&#FF0808₹ &fPrice: &#FF080810,470"
+      - "&#FF0808ℹ &fBalance: &#FF0808%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] crate key give %player_name% common 3'
+      - '[console] bmc take %player_name% 10470'
+      - '[message] &r'
+      - '[message] &#FF0808[!] &fYou successfully bought &#FF08083x Legendary &fKey!'
+      - '[message] &r'
+      - '[close]'
+
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%bmc_coins%'
+          output: '10470'
+          deny_commands:
+            - '[message] &r'
+            - '[message] &#FF0808[!] &fYou don''t have enough Coins!'
+            - '[message] &r'
+            - '[close]'
+
+
+#Party 5x
+  'party_5':
+    material: RED_CANDLE
+    slot: 29
+    amount: 1
+
+
+
+    display_name: "&#FF0808&l5X LEGENDARY KEY"
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#FF0808Information"
+      - "&fPurchase this key to open"
+      - "&fthe Legendary Crate"
+      - ""
+      - "&#FF0808Purchase"
+      - "&#FF0808₹ &fPrice: &#FF080817,450"
+      - "&#FF0808ℹ &fBalance: &#FF0808%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] crate key give %player_name% common 5'
+      - '[console] bmc take %player_name% 17450'
+      - '[message] &r'
+      - '[message] &#FF0808[!] &fYou successfully bought &#FF08085x Common &fKey!'
+      - '[message] &r'
+      - '[close]'
+
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%bmc_coins%'
+          output: '17450'
+          deny_commands:
+            - '[message] &r'
+            - '[message] &#FFE031[!] &fYou don''t have enough Coins!'
+            - '[message] &r'
+            - '[close]'
+
+
+
+##################	 EPIC CRATE KEYS	##################
+#Epic 1x
+  'epic_1':
+    material: YELLOW_CANDLE
+    slot: 13
+    amount: 1
+
+
+
+    display_name: "&#FFE408&l1X ECONOMY KEY"
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#FFE408Information"
+      - "&fPurchase this key to open"
+      - "&fthe Economy Crate"
+      - ""
+      - "&#FFE408Purchase"
+      - "&#FFE408₹ &fPrice: &#FFE4081,990"
+      - "&#FFE408ℹ &fBalance: &#FFE408%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] crate key give %player_name% economy 1'
+      - '[console] bmc take %player_name% 1990'
+      - '[message] &r'
+      - '[message] &#FFE408[!] &fYou successfully bought &#FFE4081x Economy &fKey!'
+      - '[message] &r'
+      - '[close]'
+
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%bmc_coins%'
+          output: '1990'
+          deny_commands:
+            - '[message] &r'
+            - '[message] &#FFE408[!] &fYou don''t have enough Coins!'
+            - '[message] &r'
+            - '[close]'
+
+#Epic 3x
+  'epic_3':
+    material: YELLOW_CANDLE
+    slot: 22
+    amount: 1
+
+
+
+    display_name: "&#FFE408&l3X ECONOMY KEY"
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#FFE408Information"
+      - "&fPurchase this key to open"
+      - "&fthe Economy Crate"
+      - ""
+      - "&#FFE408Purchase"
+      - "&#FFE408₹ &fPrice: &#FFE4085,970"
+      - "&#FFE408ℹ &fBalance: &#FFE408%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] crate key give %player_name% economy 3'
+      - '[console] bmc take %player_name% 5970'
+      - '[message] &r'
+      - '[message] &#FFE408[!] &fYou successfully bought &#FFE4083x ECONOMY &fKey!'
+      - '[message] &r'
+      - '[close]'
+
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%bmc_coins%'
+          output: '5970'
+          deny_commands:
+            - '[message] &r'
+            - '[message] &#FFE408[!] &fYou don''t have enough Coins!'
+            - '[message] &r'
+            - '[close]'
+
+
+#Epic 5x
+  'epic_5':
+    material: YELLOW_CANDLE
+    slot: 31
+    amount: 1
+
+
+
+    display_name: "&#FFE408&l5X ECONOMY KEY"
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#FFE408Information"
+      - "&fPurchase this key to open"
+      - "&fthe Economy Crate"
+      - ""
+      - "&#FFE408Purchase"
+      - "&#FFE408₹ &fPrice: &#FFE4089,950"
+      - "&#FFE408ℹ &fBalance: &#FFE408%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] crate key give %player_name% economy 5'
+      - '[console] bmc take %player_name% 9950'
+      - '[message] &r'
+      - '[message] &#FFE408[!] &fYou successfully bought &#FFE4085x Economy &fKey!'
+      - '[message] &r'
+      - '[close]'
+
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%bmc_coins%'
+          output: '9950'
+          deny_commands:
+            - '[message] &r'
+            - '[message] &#FFE408[!] &fYou don''t have enough Coins!'
+            - '[message] &r'
+            - '[close]'
+
+
+
+##################	 RARE CRATE KEYS	##################
+#Rare 1x
+  'rare_1':
+    material: PURPLE_CANDLE
+    slot: 15
+    amount: 1
+
+
+
+    display_name: "&#B349FF&l1X SPAWNER KEY"
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#B349FFInformation"
+      - "&fPurchase this key to open"
+      - "&fthe Spawner Crate"
+      - ""
+      - "&#B349FFPurchase"
+      - "&#B349FF₹ &fPrice: &#B349FF1,990"
+      - "&#B349FFℹ &fBalance: &#B349FF%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] crate key give %player_name% spawner 1'
+      - '[console] bmc take %player_name% 1990'
+      - '[message] &r'
+      - '[message] &#B349FF[!] &fYou successfully bought &#B349FF1x Spawner &fKey!'
+      - '[message] &r'
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%bmc_coins%'
+          output: '1990'
+          deny_commands:
+            - '[message] &r'
+            - '[message] &#B349FF[!] &fYou don''t have enough Coins!'
+            - '[message] &r'
+            - '[close]'
+
+#Rare 3x
+  'rare_3':
+    material: PURPLE_CANDLE
+    slot: 24
+    amount: 1
+
+
+
+    display_name: "&#B349FF&l3X SPAWNER KEY"
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#B349FFInformation"
+      - "&fPurchase this key to open"
+      - "&fthe Spawner Crate"
+      - ""
+      - "&#B349FFPurchase"
+      - "&#B349FF₹ &fPrice: &#B349FF5,970"
+      - "&#B349FFℹ &fBalance: &#B349FF%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] crate key give %player_name% spawner 3'
+      - '[console] bmc take %player_name% 5970'
+      - '[message] &r'
+      - '[message] &#B349FF[!] &fYou successfully bought &#B349FF3x Spawner &fKey!'
+      - '[message] &r'
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%bmc_coins%'
+          output: '5970'
+          deny_commands:
+            - '[message] &r'
+            - '[message] &#B349FF[!] &fYou don''t have enough Coins!'
+            - '[message] &r'
+            - '[close]'
+
+#Rare 5x
+  'rare_5':
+    material: PURPLE_CANDLE
+    slot: 33
+    amount: 1
+
+
+
+    display_name: "&#B349FF&l5X SPAWNER KEY"
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#B349FFInformation"
+      - "&fPurchase this key to open"
+      - "&fthe Spawner Crate"
+      - ""
+      - "&#B349FFPurchase"
+      - "&#B349FF₹ &fPrice: &#B349FF9,950"
+      - "&#B349FFℹ &fBalance: &#B349FF%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+    click_commands:
+      - '[console] crate key give %player_name% spawner 5'
+      - '[console] bmc take %player_name% 9950'
+      - '[message] &r'
+      - '[message] &#B349FF[!] &fYou successfully bought &#B349FF5x Spawner &fKey!'
+      - '[message] &r'
+      - '[close]'
+    click_requirement:
+      requirements:
+        check_balance:
+          type: '>='
+          input: '%bmc_coins%'
+          output: '9950'
+          deny_commands:
+            - '[message] &r'
+            - '[message] &#B349FF[!] &fYou don''t have enough Coins!'
+            - '[message] &r'
+            - '[close]'

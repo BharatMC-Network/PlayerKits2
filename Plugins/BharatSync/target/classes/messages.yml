@@ -1,0 +1,895 @@
+# ================================================
+# BharatMC Store - Messages Configuration
+# ================================================
+# This file contains all customizable messages for the store system
+# Supports multi-line messages, color codes, and placeholders
+#
+# ================================================
+# COLOR CODE REFERENCE GUIDE
+# ================================================
+# This plugin supports THREE types of color codes:
+#
+# 1. LEGACY COLOR CODES (& codes):
+#    &0 = Black          &8 = Dark Gray     &r = Reset
+#    &1 = Dark Blue      &9 = Blue          &k = Obfuscated (scrambled)
+#    &2 = Dark Green     &a = Green         &l = Bold
+#    &3 = Dark Aqua      &b = Aqua          &m = Strikethrough
+#    &4 = Dark Red       &c = Red           &n = Underline
+#    &5 = Dark Purple    &d = Light Purple  &o = Italic
+#    &6 = Gold           &e = Yellow
+#    &7 = Gray           &f = White
+#
+#    Examples:
+#    "&a&lWelcome!" = Green Bold "Welcome!"
+#    "&c&nError!" = Red Underline "Error!"
+#    "&6&oPremium" = Gold Italic "Premium"
+#
+# 2. HEX COLOR CODES (&#rrggbb format):
+#    Use &# followed by 6 hex digits for RGB colors
+#    Examples:
+#    "&#FF9100Orange Text" = Orange color (#FF9100)
+#    "&#FF0000Red &#00FF00Green &#0000FFBlue" = Red, Green, Blue
+#    "&#FF9100&lBold Orange" = Bold Orange (combines with formatting)
+#
+# 3. MINIMESSAGE FORMAT (<tags>):
+#    <black> <dark_blue> <dark_green> <dark_aqua> <dark_red>
+#    <dark_purple> <gold> <gray> <dark_gray> <blue> <green>
+#    <aqua> <red> <light_purple> <yellow> <white>
+#    <bold> <italic> <underlined> <strikethrough> <obfuscated>
+#    <reset>
+#
+#    RGB Hex: <#rrggbb>
+#    Example: "<#FF9100>Orange Text"
+#
+#    Gradients: <gradient:color1:color2>Text</gradient>
+#    Example: "<gradient:#FF9100:#FFB400>Gradient Text</gradient>"
+#    Example: "<gradient:red:blue>Red to Blue</gradient>"
+#
+#    Rainbow: <rainbow>Text</rainbow>
+#    Example: "<rainbow>Rainbow Text</rainbow>"
+#
+#    Combinations:
+#    "<bold><#FF9100>Bold Orange</bold>" = Bold Orange text
+#    "<gradient:red:blue><bold>Gradient Bold</bold></gradient>"
+#
+# NOTE: All formats are automatically detected and converted by Adventure API
+# You can mix formats, but MiniMessage format takes precedence when used
+
+# ================================================
+# UNIFIED PREFIX CONFIGURATION
+# ================================================
+# Single prefix used throughout the entire plugin
+# This prefix is applied automatically to all messages
+# You can use any color format: legacy, hex, or MiniMessage
+prefix: "&#FF9100&lB&#FF9700&lH&#FF9D00&lA&#FFA300&lR&#FFA800&lA&#FFAE00&lT&#FFB400&lM&#FFBA00&lC &r➥ "
+
+store:
+  separator: "&7----------------------------------------"
+  
+# ================================================
+# PURCHASE MESSAGES
+# ================================================
+purchase:
+  success:
+    - "&a&l✅ PURCHASE SUCCESSFUL!"
+    - "&7Thank you for your purchase, &e%player%&7!"
+    - "&7Package: &b%bmc_package%"
+    - "&7Amount: &a₹%amount%"
+    - "&7Server: &d%server%"
+    - "&7Time: &f%time%"
+    - "&7Your items have been delivered. Enjoy your purchase!"
+    
+  processing:
+    - "&e&l⏳ PROCESSING PURCHASE..."
+    - "&7Your purchase is being processed."
+    - "&7Package: &b%bmc_package%"
+    - "&7Please wait a moment..."
+  
+  failed:
+    - "&c&l❌ PURCHASE FAILED!"
+    - "&7Sorry, your purchase could not be completed."
+    - "&7Reason: &c%bmc_reason%"
+    - "&7Please try again or contact support."
+  
+  expired:
+    - "&c&l⚠️ PURCHASE EXPIRED!"
+    - "&7Your purchase has expired."
+    - "&7Package: &b%bmc_package%"
+    - "&7Please make a new purchase."
+
+  inventory_full:
+    - "&c&l⚠️ INVENTORY FULL!"
+    - "&7We couldn't deliver your items because your inventory is full."
+    - "&7Please clear some space! We will retry automatically in a few seconds."
+
+# ================================================
+# BROADCAST MESSAGES
+# ================================================
+broadcast:
+  donor_announcement:
+    - "&6&l🎉 NEW DONATION!"
+    - "&7%donor_latest_name% &7just purchased &b%donor_latest_package%&7!"
+    - "&7Amount: &a%donor_latest_amount% %donor_latest_currency%"
+    - "&7Thank you for supporting the server!"
+    - "&7&oJoin our Discord: &bdiscord.gg/bharatmc"
+    - "&7&oVisit our store: &bhttps://bharatmc.net/store"
+  
+  motivational_messages:
+    - "&6&l💎 Support the server and get amazing rewards!"
+    - "&7&oEvery purchase helps us improve the server!"
+    - "&6&l⭐ Become a VIP and unlock exclusive features!"
+    - "&7&oCheck out our store for the latest deals!"
+    - "&6&l🎁 Special packages available for limited time!"
+  
+  server_wide:
+    - "&6&l📢 SERVER ANNOUNCEMENT"
+    - "&7%bmc_message%"
+    - "&7&oFrom: &b%bmc_server_name%"
+
+# ================================================
+# WELCOME MESSAGES
+# ================================================
+welcome:
+  new_player:
+    - "&a&l👋 WELCOME TO BHARATMC!"
+    - "&7Welcome, &e%player%&7!"
+    - "&7Server: &d%server%"
+    - "&7Time: &f%time%"
+    - "&7This is your first time here."
+    - "&7Check out our store at &bhttps://bharatmc.net/store"
+    - "&7Have fun and enjoy your stay!"
+  
+  returning_player:
+    - "&a&l👋 WELCOME BACK!"
+    - "&7Welcome back, &e%player%&7!"
+    - "&7Server: &d%server%"
+    - "&7You have &b%bmc_pending_packages% &7packages waiting."
+    - "&7Enjoy your time on the server!"
+
+# ================================================
+# SERVER SWITCH MESSAGES
+# ================================================
+server_switch:
+  wrong_server:
+    - "&c&l⚠️ WRONG SERVER!"
+    - "&7Your package is for &b%bmc_target_server%&7."
+    - "&7You are currently on &d%bmc_current_server%&7."
+    - "&7Please switch to the correct server to receive your items."
+    - "&7Use: &e/server %bmc_target_server%"
+  
+  correct_server:
+    - "&a&l✅ CORRECT SERVER!"
+    - "&7You are on the right server for your package."
+    - "&7Package: &b%bmc_package%"
+    - "&7Your items will be delivered shortly."
+  
+  transfer_initiated:
+    - "&e&l🔄 TRANSFERRING..."
+    - "&7Transferring you to &b%bmc_target_server%&7."
+    - "&7Please wait..."
+  
+  transfer_failed:
+    - "&c&l❌ TRANSFER FAILED!"
+    - "&7Could not transfer you to &b%bmc_target_server%&7."
+    - "&7Please try again or contact support."
+
+# ================================================
+# PACKAGE MESSAGES
+# ================================================
+package:
+  waiting:
+    - "&e&l📦 PACKAGE WAITING!"
+    - "&7You have a package waiting: &b%bmc_package%"
+    - "&7Server: &d%bmc_server%"
+    - "&7Switch to the correct server to receive it."
+  
+  ready:
+    - "&a&l📦 PACKAGE READY!"
+    - "&7Your package is ready for delivery."
+    - "&7Package: &b%bmc_package%"
+    - "&7Items will be given to you shortly."
+  
+  delivered:
+    - "&a&l✅ PACKAGE DELIVERED!"
+    - "&7Your package has been delivered."
+    - "&7Package: &b%bmc_package%"
+    - "&7Enjoy your new items!"
+  
+  expired:
+    - "&c&l⚠️ PACKAGE EXPIRED!"
+    - "&7Your package has expired."
+    - "&7Package: &b%bmc_package%"
+    - "&7Please contact support if this is an error."
+
+# ================================================
+# ERROR MESSAGES
+# ================================================
+error:
+  connection_failed:
+    - "&c&l❌ CONNECTION ERROR!"
+    - "&7Could not connect to the store system."
+    - "&7Please try again later."
+    - "&7If the problem persists, contact support."
+  
+  api_error:
+    - "&c&l❌ API ERROR!"
+    - "&7There was an error with the store API."
+    - "&7Error: &c%bmc_error%"
+    - "&7Please try again later."
+  
+  validation_error:
+    - "&c&l❌ VALIDATION ERROR!"
+    - "&7Invalid data received."
+    - "&7Error: &c%bmc_error%"
+    - "&7Please contact support."
+  
+  player_not_found:
+    - "&c&l❌ PLAYER NOT FOUND!"
+    - "&7Player &e%bmc_player% &7not found."
+    - "&7Please check the spelling and try again."
+  
+  server_not_found:
+    - "&c&l❌ SERVER NOT FOUND!"
+    - "&7Server &e%bmc_server% &7not found."
+    - "&7Available servers: &b%bmc_available_servers%"
+
+# ================================================
+# ADMIN MESSAGES
+# ================================================
+admin:
+  command_success:
+    - "&a&l✅ COMMAND EXECUTED!"
+    - "&7Command: &b%bmc_command%"
+    - "&7Player: &e%bmc_player%"
+    - "&7Server: &d%bmc_server%"
+  
+  command_failed:
+    - "&c&l❌ COMMAND FAILED!"
+    - "&7Command: &b%bmc_command%"
+    - "&7Player: &e%bmc_player%"
+    - "&7Error: &c%bmc_error%"
+  
+  status_update:
+    - "&e&l📊 STATUS UPDATE"
+    - "&7Server: &b%bmc_server%"
+    - "&7Status: &a%bmc_status%"
+    - "&7Players: &e%bmc_player_count%"
+    - "&7Uptime: &d%bmc_uptime%"
+
+# ================================================
+# SYSTEM MESSAGES
+# ================================================
+system:
+  maintenance:
+    - "&c&l🔧 MAINTENANCE MODE"
+    - "&7The store system is under maintenance."
+    - "&7Please try again later."
+    - "&7Estimated time: &e%bmc_estimated_time%"
+  
+  update:
+    - "&e&l🔄 SYSTEM UPDATE"
+    - "&7The store system has been updated."
+    - "&7New features and improvements are available!"
+    - "&7Version: &b%bmc_version%"
+  
+  info:
+    - "&b&lℹ️ STORE INFORMATION"
+    - "&7Store URL: &bhttps://bharatmc.net/store"
+    - "&7Discord: &bdiscord.gg/bharatmc"
+    - "&7Support: &bsupport@bharatmc.net"
+
+# ================================================
+# PLUGIN MESSAGES
+# ================================================
+plugin:
+  enabled:
+    - "&a&l✅ PLUGIN ENABLED!"
+    - "&7BharatMC Store plugin is now active."
+    - "&7Server: &b%bmc_server%"
+    - "&7API URL: &e%bmc_api_url%"
+  
+  disabled:
+    - "&c&l❌ PLUGIN DISABLED!"
+    - "&7BharatMC Store plugin has been disabled."
+    - "&7Server: &b%bmc_server%"
+  
+  reloaded:
+    - "&e&l🔄 PLUGIN RELOADED!"
+    - "&7BharatMC Store plugin has been reloaded."
+    - "&7Configuration updated."
+
+# ================================================
+# BMC COMMAND MESSAGES
+# ================================================
+bmc:
+  no_permission: "&cYou don't have permission to use this command!"
+  player_only: "&cThis command can only be used by players!"
+  invalid_amount: "&cInvalid amount! Please enter a valid number."
+  amount_positive: "&cAmount must be positive!"
+  amount_not_negative: "&cAmount cannot be negative!"
+  
+  # Balance messages
+  balance_title: "&6=== Your BMC Coin Balance ==="
+  balance_display: "&eBalance: &a%bmc_balance% BMC Coins"
+  
+  # Payment messages
+  payment_processing: "&eProcessing payment of %bmc_amount% BMC coins to %bmc_player%..."
+  payment_balance_check_failed: "&cFailed to check your balance!"
+  payment_insufficient: "&cYou don't have enough BMC coins! Your balance: %bmc_balance%"
+  payment_target_not_found: "&cTarget player '%bmc_player%' not found or not registered!"
+  payment_success: "&aSuccessfully paid %bmc_amount% BMC coins to %bmc_player%!"
+  payment_new_balance: "&eYour new balance: %bmc_balance%"
+  payment_failed: "&cPayment failed! Please try again later."
+  payment_error: "&cError processing payment: %bmc_error%"
+  payment_received: "&aYou received %bmc_amount% BMC coins from %bmc_player%!"
+  
+  # Payment messages (multi-line, grouped - used by /bmc pay command)
+  pay:
+    success:
+      - "&6&l✅ PAYMENT SENT!"
+      - "&aYou sent &e%bmc_amount% BMC coins &ato &e%bmc_player%"
+      - "&7New balance: &a%bmc_balance% coins"
+    received:
+      - "&6&l💰 PAYMENT RECEIVED!"
+      - "&aYou received &e%bmc_amount% BMC coins &afrom &e%bmc_player%"
+      - "&7New balance: &a%bmc_balance% coins"
+  
+  # Vote messages
+  vote_title: "&6=== BMC Voting ==="
+  vote_info: "&eVisit our voting page to earn BMC coins!"
+  vote_url: "&bhttps://bharatmc.net/vote"
+  vote_reminder: "&7Vote every 24 hours to earn rewards!"
+  
+  # Account Linking messages
+  verify_checking: "&eChecking account link status..."
+  verify_processing: "&eLinking your account..."
+  verify_already_verified:
+    - "&a&lAccount Already Linked!"
+    - "&eYou can now use all BMC store features."
+  verify_success: "&aAccount linked successfully!"
+  verify_success_info: "&eYou can now use all BMC store features."
+  verify_linked: "&7Your account has been linked successfully."
+  verify_failed: "&cAccount linking failed! Please try again later."
+  verify_contact_admin: "&7If the problem persists, contact an administrator."
+  verify_error: "&cError during account linking: %bmc_error%"
+  verify_code_generated:
+    - "&6&l=== LINKING CODE ==="
+    - "&eYour linking code: &a&l%bmc_verify_code%"
+    - "&7"
+    - "&7&lIMPORTANT: &r&7Enter this code on the web store:"
+    - "&b%bmc_webstore_url%"
+    - "&7"
+    - "&7Code expires in &c10 minutes"
+    - "&7You cannot link in-game - use the website!"
+  
+  # Admin commands
+  give_usage: "&cUsage: /bmc give <player> <amount>"
+  # OLD KEYS - DEPRECATED (replaced by bmc.give.* and bmc.take.*)
+  # These are kept for backward compatibility but should not be used
+  # Use bmc.give.* and bmc.take.* instead
+  give_processing: "&eGiving %bmc_amount% BMC coins to %bmc_player%..."
+  give_success: "&aSuccessfully gave %bmc_amount% BMC coins to %bmc_player%!"
+  give_failed: "&cFailed to give coins! Player may not be registered."
+  give_error: "&cError giving coins: %bmc_error%"
+  
+  take_usage: "&cUsage: /bmc take <player> <amount>"
+  take_processing: "&eTaking %bmc_amount% BMC coins from %bmc_player%..."
+  take_success: "&aSuccessfully took %bmc_amount% BMC coins from %bmc_player%!"
+  take_failed: "&cFailed to take coins! Player may not have enough balance."
+  take_error: "&cError taking coins: %bmc_error%"
+  
+  set_usage: "&cUsage: /bmc set <player> <amount>"
+  set_processing: "&eSetting %bmc_player%'s BMC coins to %bmc_amount%..."
+  set_success: "&aSuccessfully set %bmc_player%'s BMC coins to %bmc_amount%!"
+  set_failed: "&cFailed to set coins! Player may not be registered."
+  set_error: "&cError setting coins: %bmc_error%"
+  
+  # /store root message (multi-line)
+  store:
+    - ""
+    - "<#ffaa00><bold>🛒 Visit Our Store"
+    - ""
+    - "<white>Purchase <#ffd580>ranks<white>, coins, keys, and crate bundles."
+    - "<white>Support the server and unlock <#ffd580>premium rewards<white>."
+    - ""
+    - "<click:open_url:\"https://store.bharatmc.net\"><hover:show_text:\"<gray>Click to visit our store!\"><#ffaa00>♦ <white>store.bharatmc.com</hover></click>"
+    - ""
+
+  check_usage: "&cUsage: /bmc check <player>"
+  check_processing: "&eChecking %bmc_player%'s balance..."
+  check_success:
+    - "&6=== Player Balance Check ==="
+    - "&ePlayer: &f%bmc_player%"
+    - "&eBalance: &a%bmc_balance% BMC Coins"
+  check_player_not_found: "&cPlayer '%bmc_player%' not found or not registered!"
+  check_error: "&cError checking balance: %bmc_error%"
+  
+  # Give/Take/Set additional messages
+  give_positive_amount: "&cAmount must be positive!"
+  give_invalid_amount: "&cInvalid amount! Please enter a valid number."
+  take_positive_amount: "&cAmount must be positive!"
+  take_invalid_amount: "&cInvalid amount! Please enter a valid number."
+  set_negative_amount: "&cAmount cannot be negative!"
+  set_invalid_amount: "&cInvalid amount! Please enter a valid number."
+  
+  # Reload messages
+  reload_success: "&aPlugin configuration reloaded successfully!"
+  reload_error: "&cError reloading plugin: %bmc_error%"
+  
+  # Broadcast messages
+  broadcast_usage: "&cUsage: /bmc broadcast <reload|send|stats|stop|start> [message]"
+  broadcast_reload_success: "&aBroadcast configuration reloaded!"
+  broadcast_send_usage: "&cUsage: /bmc broadcast send <message>"
+  broadcast_send_success: "&aCustom broadcast sent!"
+  broadcast_stats_title: "&6=== Broadcast Statistics ==="
+  broadcast_stats_enabled: "&eEnabled: %bmc_enabled%"
+  broadcast_stats_interval: "&eInterval: %bmc_interval%s"
+  broadcast_stats_messages: "&eMessages: %bmc_messages_count%"
+  broadcast_stats_sent: "&eBroadcasts Sent: %bmc_broadcasts_sent%"
+  broadcast_stats_players: "&eOnline Players: %bmc_online_players%"
+  broadcast_stop_success: "&aBroadcast system stopped!"
+  broadcast_start_success: "&aBroadcast system started!"
+  broadcast_unknown_subcommand: "&cUnknown subcommand: %bmc_subcommand%"
+  
+  # ActionBar messages
+  actionbar_usage: "&cUsage: /bmc actionbar <reload|send|stats|stop|start> [message]"
+  actionbar_reload_success: "&aActionBar configuration reloaded!"
+  actionbar_send_usage: "&cUsage: /bmc actionbar send <message>"
+  actionbar_send_success: "&aCustom actionbar sent!"
+  actionbar_stats_title: "&6=== ActionBar Statistics ==="
+  actionbar_stats_enabled: "&eEnabled: %bmc_enabled%"
+  actionbar_stats_interval: "&eInterval: %bmc_interval%s"
+  actionbar_stats_messages: "&eMessages: %bmc_messages_count%"
+  actionbar_stats_sent: "&eActionBars Sent: %bmc_actionbars_sent%"
+  actionbar_stats_players: "&eOnline Players: %bmc_online_players%"
+  actionbar_stop_success: "&aActionBar system stopped!"
+  actionbar_start_success: "&aActionBar system started!"
+  actionbar_unknown_subcommand: "&cUnknown subcommand: %bmc_subcommand%"
+  
+  # Test messages
+  testbroadcast_usage: "&cUsage: /bmc testbroadcast <message>"
+  testbroadcast_success: "&aTest broadcast sent: %bmc_message%"
+  testcolors_usage: "&cUsage: /bmc testcolors <actionbar|chat>"
+  testcolors_actionbar: "&aTesting ActionBar colors..."
+  testcolors_chat: "&aTesting chat colors..."
+  testcolors_basic: "&eBasic colors test!"
+  testcolors_rgb: "&eRGB hex colors test!"
+  testcolors_invalid_type: "&cInvalid type. Use 'actionbar' or 'chat'"
+  
+  # Broadcast group messages
+  broadcast_group_usage: "&cUsage: /bmc broadcast group <group_name>"
+  broadcast_group_success: "&aGroup broadcast '%bmc_group_name%' sent!"
+  
+  # Main help message
+  help:
+    - "&6=== BMC Store Commands ==="
+    - "&e/bmc link &7- Link your account (REQUIRED FIRST!)"
+    - "&e/bmc balance &7- Check your coin balance"
+    - "&e/bmc pay <player> <amount> &7- Pay coins to another player"
+    - "&e/bmc vote &7- Access voting page"
+    - "&c=== Admin Commands ==="
+    - "&e/bmc give <player> <amount> &7- Give coins to player"
+    - "&e/bmc take <player> <amount> &7- Take coins from player"
+    - "&e/bmc set <player> <amount> &7- Set player's coins"
+    - "&e/bmc check <player> &7- Check player's balance"
+    - "&e/bmc reload &7- Reload plugin configuration"
+  
+  # Balance command
+  balance:
+    checking: "&eChecking your BMC coin balance..."
+    success:
+      - "&6=== Your BMC Coin Balance ==="
+      - "&eBalance: &a%bmc_balance% BMC Coins"
+    failed: "&cFailed to fetch your balance. Please try again later."
+    error: "&cError fetching balance: %bmc_error%"
+  
+  # Link command (verify is alias)
+  verify:
+    checking: "&eLinking your account..."
+    success:
+      - "&aAccount linked successfully!"
+      - "&eYou can now use all BMC store features."
+      - "&7Your account has been linked to the store system."
+    already_verified:
+      - "&aYour account is already linked!"
+      - "&eYou can now use all BMC store features."
+    failed: "&cAccount linking failed! Please try again later."
+    error: "&cError during account linking: %bmc_error%"
+  
+  # Pay command
+  pay:
+    processing: "&eProcessing payment of %bmc_amount% BMC coins to %bmc_player%..."
+    success:
+      - "&6&l✅ PAYMENT SENT!"
+      - "&aYou sent &e%bmc_amount% BMC coins &ato &e%bmc_player%"
+      - "&7New balance: &a%bmc_balance% coins"
+    received:
+      - "&6&l💰 PAYMENT RECEIVED!"
+      - "&aYou received &e%bmc_amount% BMC coins &afrom &e%bmc_player%"
+      - "&7New balance: &a%bmc_balance% coins"
+    insufficient_funds: "&cYou don't have enough BMC coins! Your balance: %bmc_balance%"
+    player_not_found: "&cTarget player '%bmc_player%' not found or not registered!"
+    cannot_pay_self: "&cYou cannot pay yourself!"
+    invalid_amount: "&cInvalid amount! Please enter a valid number."
+    minimum_amount: "&cMinimum payment is 1 BMC coin!"
+    positive_amount: "&cAmount must be positive!"
+    failed: "&cPayment failed! Please try again later."
+    error: "&cError processing payment: %bmc_error%"
+    console_only: "&cThis command can only be used by players!"
+    usage: "&cUsage: /bmc pay <player> <amount>"
+  
+  # Coins received/taken messages (for give/take commands)
+  coins:
+    received:
+      - "&6&l💰 COINS RECEIVED!"
+      - "&aYou received &e%bmc_amount% BMC coins"
+      - "&7New balance: &a%bmc_balance% coins"
+    taken:
+      - "&c&l⚠️ COINS REMOVED"
+      - "&c%bmc_amount% BMC coins were taken from you"
+      - "&7New balance: &a%bmc_balance% coins"
+  
+  # Admin commands
+  give:
+    processing: "&eGiving %bmc_amount% BMC coins to %bmc_player%..."
+    success: "&aSuccessfully gave %bmc_amount% BMC coins to %bmc_player%!"
+    failed: "&cFailed to give coins! Player may not be registered."
+    error: "&cError giving coins: %bmc_error%"
+    invalid_amount: "&cInvalid amount!"
+    positive_amount: "&cAmount must be positive!"
+    usage: "&cUsage: /bmc give <player> <amount>"
+    no_permission: "&cYou don't have permission to use this command!"
+  
+  take:
+    processing: "&eTaking %bmc_amount% BMC coins from %bmc_player%..."
+    success: "&aSuccessfully took %bmc_amount% BMC coins from %bmc_player%!"
+    failed: "&cFailed to take coins! Player may not have enough balance."
+    error: "&cError taking coins: %bmc_error%"
+    invalid_amount: "&cInvalid amount!"
+    positive_amount: "&cAmount must be positive!"
+    usage: "&cUsage: /bmc take <player> <amount>"
+    no_permission: "&cYou don't have permission to use this command!"
+  
+  set:
+    processing: "&eSetting %bmc_player%'s BMC coins to %bmc_amount%..."
+    success: "&aSuccessfully set %bmc_player%'s BMC coins to %bmc_amount%!"
+    failed: "&cFailed to set coins! Player may not be registered."
+    error: "&cError setting coins: %bmc_error%"
+    invalid_amount: "&cInvalid amount!"
+    negative_amount: "&cAmount cannot be negative!"
+    usage: "&cUsage: /bmc set <player> <amount>"
+    no_permission: "&cYou don't have permission to use this command!"
+  
+  check:
+    processing: "&eChecking %bmc_player%'s balance..."
+    success:
+      - "&6=== Player Balance Check ==="
+      - "&ePlayer: &f%bmc_player%"
+      - "&eBalance: &a%bmc_balance% BMC Coins"
+    player_not_found: "&cPlayer '%bmc_player%' not found or not registered!"
+    error: "&cError checking balance: %bmc_error%"
+    usage: "&cUsage: /bmc check <player>"
+    no_permission: "&cYou don't have permission to use this command!"
+  
+  reload:
+    success: "&aPlugin configuration reloaded successfully!"
+    error: "&cError reloading plugin: %bmc_error%"
+    no_permission: "&cYou don't have permission to use this command!"
+  
+  join:
+    reminder:
+      - "&6&l🎮 ACCOUNT LINKING REQUIRED"
+      - "&7Welcome back, &f%bmc_player%&7!"
+      - "&c⚠️ &7Your account is &cNOT LINKED&7!"
+      - "&7You must link your account to:"
+      - "&a• Access BMC coins and wallet"
+      - "&a• Make secure purchases"
+      - "&a• Prevent account hijacking"
+      - "&e/bmc link &f- Generate linking code"
+      - "&e/bmc status &f- Check link status"
+      - "&7&oThis reminder will show every time you join until linked!"
+  
+  status:
+    checking: "&eChecking your account link status..."
+    success:
+      - "&6=== Account Link Status ==="
+      - "&ePlayer: &f%bmc_player%"
+      - "&eStatus: %bmc_status_color%%bmc_status_text%"
+    unverified_help: "&eUse &a/bmc link &eto generate a linking code!"
+    failed: "&cFailed to check status. Player may not be registered."
+    error: "&cError checking status: %bmc_error%"
+  
+  announcements:
+    fetching: "&eFetching latest announcements..."
+    success:
+      - "&6=== Latest Announcements ==="
+    no_announcements: "&eNo announcements available at the moment."
+    error: "&cError fetching announcements: %bmc_error%"
+  
+  changelogs:
+    fetching: "&eFetching latest changelogs..."
+    success:
+      - "&6=== Latest Changelogs ==="
+    no_changelogs: "&eNo changelogs available at the moment."
+    error: "&cError fetching changelogs: %bmc_error%"
+  
+  vote:
+    link:
+      - ''
+      - '&#0EFF4F&lVOTE REWARDS'
+      - ''
+      - '&#0EFF4F⬇ &lVOTE TODAY &r&#0EFF4F⬇'
+      - '&#FFF914https://bharatmc.net/vote'
+      - ''
+  
+    # Vote reward messages
+    rewards:
+      success:
+        - "&a&l✅ VOTE REWARDS DELIVERED!"
+        - "&7Thank you for voting on &e%site%&7!"
+        - "&7Your rewards have been delivered successfully."
+        - "&7Server: &d%server%"
+        - "&7Time: &f%time%"
+        - "&7Vote daily to earn more rewards!"
+      
+      # Title displayed to player (uses Minecraft title command)
+      title: "&b&lVOTE REWARDS"
+      
+      # Subtitle displayed to player
+      subtitle: "&aThank you for voting on {site}!"
+      
+      # Chat message sent to player
+      chat_message: "&a&l[VOTE] &r&aThank you for voting on {site}! &6Your rewards have been delivered."
+      
+      # Message shown when rewards are pending (player offline)
+      pending_message: "&a&l[VOTE] &r&aYour vote has been recorded. &6You'll receive rewards when you join the server."
+      
+      # Broadcast message sent to all online players when someone votes
+      broadcast: "&6&l[VOTE] &r&e{player} &7claimed their vote reward! &7Vote daily using &6/vote &7and earn rewards."
+
+  # Vote Party specific messages
+  voteparty:
+    reached:
+      broadcast:
+        - "&6&l🎉 VOTE PARTY GOAL REACHED! 🎉"
+        - "&eThe community has reached &b%voteparty_target% &evotes!"
+        - "&7Rewards are being distributed to all online players."
+        - "&7Use &a/vote &7to help start the next party!"
+      title: "&6&lVOTE PARTY!"
+      subtitle: "&aGoal Reached! Rewards Distributed 🎁"
+      actionbar: "&e&l🎉 VOTE PARTY GOAL REACHED! &7Check your inventory for rewards!"
+    
+    reminder:
+      - "&6&l🎈 VOTE PARTY PROGRESS"
+      - "&7Current Votes: &e%voteparty_votes%&7/&b%voteparty_target%"
+      - "&7Votes Needed: &a%voteparty_needed%"
+      - "&7Vote now at &bhttps://bharatmc.net/vote &7to help!"
+  
+  leaderboard:
+    fetching: "&eFetching leaderboard data..."
+    success: "&aLeaderboard loaded successfully!"
+    failed: "&cFailed to fetch leaderboard data."
+    error: "&cError fetching leaderboard: %bmc_error%"
+  
+  wallet:
+    fetching: "&eFetching wallet information..."
+    success: "&aWallet information loaded!"
+    failed: "&cFailed to fetch wallet information."
+    error: "&cError fetching wallet: %bmc_error%"
+  
+  notifications:
+    fetching: "&eFetching latest notifications..."
+    success: "&aNotifications loaded successfully!"
+    no_notifications: "&eNo notifications available at the moment."
+    error: "&cError fetching notifications: %bmc_error%"
+  
+  transfer:
+    processing: "&eProcessing coin transfer..."
+    success: "&aSuccessfully transferred %bmc_amount% coins to %bmc_player%!"
+    failed: "&cFailed to transfer coins. Check balance and player name."
+    error: "&cError transferring coins: %bmc_error%"
+    insufficient_funds: "&cInsufficient funds for transfer."
+    invalid_amount: "&cInvalid transfer amount."
+  
+  stats:
+    fetching: "&eFetching player statistics..."
+    success: "&aPlayer statistics loaded!"
+    failed: "&cFailed to fetch player statistics."
+    error: "&cError fetching statistics: %bmc_error%"
+  
+  serverstats:
+    fetching: "&eFetching server statistics..."
+    success: "&aServer statistics loaded!"
+    failed: "&cFailed to fetch server statistics."
+    error: "&cError fetching server statistics: %bmc_error%"
+  
+  # BMCCoinCommands specific messages
+  # Note: Uses main prefix from top of file, no separate prefix needed
+  bmccoins:
+    
+    balance:
+      checking: "&eFetching your BMC coin balance..."
+      success: "&6Balance: &a%bmc_balance% coins"
+      gui_update: "&7[GUI] Balance updated: %bmc_balance%"
+      unverified:
+        - "&6=== BMC Coin Balance ==="
+        - "&ePlayer: &f%bmc_player%"
+        - "&cBalance: &70 BMC Coins"
+        - ""
+        - "&c⚠ You are not linked!"
+        - "&7Your balance shows 0 because you haven't linked your account."
+        - "&7To access your BMC coins, please link your account:"
+        - "&e1. Visit: &bhttps://bharatmc.net/profile"
+        - "&e2. Use command: &a/bmc link"
+        - "&e3. Follow the linking process"
+        - ""
+        - "&7Once linked, your balance will be visible here!"
+      invalid_format: "&cInvalid balance response format."
+      parse_error: "&cError parsing balance response."
+      failed: "&cFailed to fetch balance for %bmc_player%"
+      error: "&cError fetching balance: %bmc_error%"
+    
+    pay:
+      player_only: "&cThis command can only be used by players!"
+      usage: "&cUsage: /bmccoins pay <player> <amount>"
+      invalid_amount: "&cAmount must be greater than 0!"
+      processing: "&eProcessing transfer..."
+      success: "&aSuccessfully transferred %bmc_amount% BMC coins to %bmc_player%!"
+      recipient_notify: "&aYou received %bmc_amount% BMC coins from %bmc_from_player%!"
+      failed: "&cFailed to transfer coins. Please check your balance and try again."
+      error: "&cError transferring coins: %bmc_error%"
+      invalid_number: "&cInvalid amount! Please enter a valid number."
+    
+    buy:
+      player_only: "&cThis command can only be used by players!"
+      usage: "&cUsage: /bmccoins buy <itemId> [quantity]"
+      processing: "&eProcessing purchase..."
+      success: "&aSuccessfully purchased %bmc_quantity%x %bmc_item% with BMC coins!"
+      failed: "&cFailed to purchase item. Please check your balance and try again."
+      error: "&cError purchasing item: %bmc_error%"
+    
+    history:
+      player_required: "&cPlease specify a player name or use this command as a player."
+      fetching: "&eFetching transaction history..."
+      success:
+        - "&6=== BMC Coin History ==="
+        - "&ePlayer: &f%bmc_player%"
+        - "&eShowing last %bmc_limit% transactions:"
+        - "&7Use the webstore for detailed history."
+      failed: "&cFailed to fetch transaction history."
+      error: "&cError fetching history: %bmc_error%"
+    
+    give:
+      no_permission: "&cYou don't have permission to use this command!"
+      usage: "&cUsage: /bmccoins give <player> <amount>"
+      invalid_amount: "&cAmount must be greater than 0!"
+      processing: "&eAdding coins..."
+      success: "&aSuccessfully added %bmc_amount% BMC coins to %bmc_player%!"
+      target_notify: "&aYou received %bmc_amount% BMC coins from an admin!"
+      failed: "&cFailed to add coins to %bmc_player%"
+      error: "&cError adding coins: %bmc_error%"
+      invalid_number: "&cInvalid amount! Please enter a valid number."
+    
+    take:
+      no_permission: "&cYou don't have permission to use this command!"
+      usage: "&cUsage: /bmccoins take <player> <amount>"
+      invalid_amount: "&cAmount must be greater than 0!"
+      processing: "&eRemoving coins..."
+      success: "&aSuccessfully removed %bmc_amount% BMC coins from %bmc_player%!"
+      target_notify: "&c%bmc_amount% BMC coins were removed by an admin!"
+      failed: "&cFailed to remove coins from %bmc_player%"
+      error: "&cError removing coins: %bmc_error%"
+      invalid_number: "&cInvalid amount! Please enter a valid number."
+    
+    set:
+      no_permission: "&cYou don't have permission to use this command!"
+      usage: "&cUsage: /bmccoins set <player> <amount>"
+      negative_amount: "&cAmount cannot be negative!"
+      processing: "&eSetting coins..."
+      success: "&aSuccessfully set %bmc_player%'s BMC coins to %bmc_amount%!"
+      target_notify: "&aYour BMC coins have been set to %bmc_amount% by an admin!"
+      failed: "&cFailed to set coins for %bmc_player%"
+      error: "&cError setting coins: %bmc_error%"
+      invalid_number: "&cInvalid amount! Please enter a valid number."
+    
+    reset:
+      no_permission: "&cYou don't have permission to use this command!"
+      usage: "&cUsage: /bmccoins reset <player>"
+      processing: "&eResetting coins..."
+      success: "&aSuccessfully reset %bmc_player%'s BMC coins to 0!"
+      target_notify: "&cYour BMC coins have been reset by an admin!"
+      failed: "&cFailed to reset coins for %bmc_player%"
+      error: "&cError resetting coins: %bmc_error%"
+    
+    check:
+      usage: "&cUsage: /bmccoins check <player>"
+      processing: "&eChecking player info..."
+      success:
+        - "&6=== Player Info ==="
+        - "&ePlayer: &f%bmc_player%"
+        - "&eBalance: &a%bmc_balance% BMC coins"
+        - "&eStatus: &f%bmc_status%"
+      parse_error: "&cError parsing player info."
+      not_found: "&cPlayer %bmc_player% not found or not registered."
+      error: "&cError checking player: %bmc_error%"
+    
+    help:
+      - "&6=== BMC Coin Commands ==="
+      - "&e/bmccoins balance [player] &f- Check balance"
+      - "&e/bmccoins pay <player> <amount> &f- Transfer coins"
+      - "&e/bmccoins buy <itemId> [quantity] &f- Buy item"
+      - "&e/bmccoins history [player] [limit] &f- View history"
+      - "&e/bmccoins give <player> <amount> &f- Give coins (Admin)"
+      - "&e/bmccoins take <player> <amount> &f- Take coins (Admin)"
+      - "&e/bmccoins set <player> <amount> &f- Set coins (Admin)"
+      - "&e/bmccoins reset <player> &f- Reset coins (Admin)"
+      - "&e/bmccoins check <player> &f- Check player info"
+      - "&e/bmccoins info &f- Show this help"
+    
+    help_admin:
+      - "&6=== BMC Coin Commands ==="
+      - "&e/bmccoins balance [player] &f- Check balance"
+      - "&e/bmccoins pay <player> <amount> &f- Transfer coins"
+      - "&e/bmccoins buy <itemId> [quantity] &f- Buy item"
+      - "&e/bmccoins history [player] [limit] &f- View history"
+      - "&cAdmin Commands:"
+      - "&e/bmccoins give <player> <amount> &f- Give coins"
+      - "&e/bmccoins take <player> <amount> &f- Take coins"
+      - "&e/bmccoins set <player> <amount> &f- Set coins"
+      - "&e/bmccoins reset <player> &f- Reset coins"
+      - "&e/bmccoins check <player> &f- Check player info"
+      - "&e/bmccoins info &f- Show detailed help"
+    
+    item_give:
+      placeholder: "&7[Item] %bmc_quantity%x %bmc_item% should be given to you."
+  
+  help:
+    - "&6=== BMC Commands ==="
+    - "&e/bmc balance &f- Check your BMC coin balance"
+    - "&e/bmc link &f- Generate linking code"
+    - "&e/bmc status &f- Check account link status"
+    - "&e/bmc announcements &f- View latest announcements"
+    - "&e/bmc changelogs &f- View latest changelogs"
+    - "&e/bmc vote &f- Get voting page link"
+    - "&e/bmc leaderboard &f- View leaderboards"
+    - "&e/bmc stats &f- View player statistics"
+    - "&e/bmc transfer &f- Transfer coins to other players"
+    - "&e/bmc notifications &f- View latest notifications"
+  
+  errors:
+    player_only: "&cThis command can only be used by players!"
+    invalid_amount: "&cAmount must be greater than 0!"
+    invalid_format: "&cInvalid amount format!"
+    permission_denied: "&cYou don't have permission to use this command!"
+
+# ================================================
+# ADMIN COMMAND MESSAGES
+# ================================================
+# Note: Uses main prefix from top of file, no separate prefix needed
+# ================================================
+# PLACEHOLDERS
+# ================================================
+# Available placeholders:
+# %bmc_player% - Player name
+# %bmc_package% - Package name
+# %bmc_server% - Server name
+# %bmc_target_server% - Target server name
+# %bmc_current_server% - Current server name
+# %bmc_pending_packages% - Number of pending packages
+# %bmc_error% - Error message
+# %bmc_reason% - Failure reason
+# %bmc_command% - Command executed
+# %bmc_player_count% - Number of players online
+# %bmc_uptime% - Server uptime
+# %bmc_api_url% - API URL
+# %bmc_version% - Plugin version
+# %bmc_estimated_time% - Estimated maintenance time
+# %bmc_message% - Custom message
+# %bmc_available_servers% - List of available servers
+# %bmc_balance% - Player balance
+# %bmc_amount% - Amount of coins
+# %bmc_code% - Linking code (also called verification code in backend)
+# %bmc_status_color% - Status color code
+# %bmc_status_text% - Status text
+# %bmc_api_calls% - Number of API calls
+# %bmc_errors% - Number of errors

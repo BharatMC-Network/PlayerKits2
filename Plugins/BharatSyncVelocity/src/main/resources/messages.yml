@@ -1,0 +1,152 @@
+# ================================================
+# BharatMC Store Velocity - Messages Configuration
+# ================================================
+# This file contains all customizable messages for the Velocity plugin
+# Supports multi-line messages, color codes, and placeholders
+
+# ================================================
+# VELOCITY PLUGIN MESSAGES
+# ================================================
+# Simple customizable prefix - change this to whatever you want
+prefix: "&6&lBhARAT&b&lMC &8[&6Velocity&8] &r"
+
+velocity:
+  prefix: "&6&lBhARAT&b&lMC &8[&6Velocity&8] &r"
+  
+  # Command messages
+  commands:
+    reload:
+      success: "&a[Store] Configuration reloaded successfully!"
+      failed: "&c[Store] Failed to reload configuration: %bmc_error%"
+    
+    status:
+      - "&6=== BharatMC Store Velocity Status ==="
+      - "&eServer: &f%bmc_server%"
+      - "&eAPI URL: &f%bmc_api_url%"
+      - "&ePoll Interval: &f%bmc_poll_interval% seconds"
+      - "&eDebug Mode: &f%bmc_debug_mode%"
+    
+    test:
+      processing: "&e[Store] Testing API connection..."
+      success: "&a[Store] API connection test successful!"
+      failed: "&c[Store] API connection test failed!"
+    
+    fetch:
+      processing: "&e[Store] Manually fetching pending commands..."
+      success: "&a[Store] Command fetch completed!"
+    
+    cleanup:
+      success: "&a[Store] Memory cleanup completed!"
+      failed: "&c[Store] Job manager not available"
+    
+    stats:
+      memory:
+        - "&6=== Memory Statistics ==="
+        - "&e%bmc_stats%"
+      failed: "&c[Store] Job manager not available"
+    
+    errors:
+      - "&6=== Error Statistics ==="
+      - "&e%bmc_error_stats%"
+    
+    security:
+      - "&6=== Security Statistics ==="
+      - "&e%bmc_security_stats%"
+    
+    services:
+      - "&6=== Service Statistics ==="
+      - "&e%bmc_service_stats%"
+    
+    help:
+      - "&6=== BharatMC Store Velocity Commands ==="
+      - "&e/bmcv reload &f- Reload configuration"
+      - "&e/bmcv status &f- Show plugin status"
+      - "&e/bmcv test &f- Test API connection"
+      - "&e/bmcv fetch &f- Manually fetch pending commands"
+      - "&e/bmcv cleanup &f- Force memory cleanup"
+      - "&e/bmcv stats &f- Show memory statistics"
+      - "&e/bmcv errors &f- Show error statistics"
+      - "&e/bmcv security &f- Show security statistics"
+      - "&e/bmcv services &f- Show service statistics"
+
+# ================================================
+# COMMAND EXECUTION MESSAGES
+# ================================================
+command:
+  wrong_server:
+    - "&c&l⚠️ WRONG SERVER!"
+    - "&7Your package is for &b%bmc_target_server%&7."
+    - "&7You are currently on &d%bmc_current_server%&7."
+    - "&7Please switch to the correct server to receive your items."
+    - "&7Use: &e/server %bmc_target_server%"
+
+# ================================================
+# PURCHASE MESSAGES
+# ================================================
+purchase:
+  success:
+    - "&a&l✅ PURCHASE SUCCESSFUL!"
+    - "&7Thank you for your purchase, &e%bmc_player%&7!"
+    - "&7Package: &b%bmc_package%"
+    - "&7Server: &d%bmc_server%"
+    - "&7Time: &f%bmc_time%"
+    - "&7Your items will be delivered shortly."
+    - "&7If you don't receive them, contact support."
+  
+  failed:
+    - "&c&l❌ PURCHASE FAILED!"
+    - "&7Sorry, your purchase could not be completed."
+    - "&7Reason: &c%bmc_reason%"
+    - "&7Please try again or contact support."
+
+# ================================================
+# PLAYER MESSAGES
+# ================================================
+player:
+  welcome_back:
+    - "&a&l👋 WELCOME BACK!"
+    - "&7Welcome back, &e%bmc_player%&7!"
+    - "&7Server: &d%bmc_server%"
+    - "&7You have &b%bmc_pending_packages% &7packages waiting."
+    - "&7Enjoy your time on the server!"
+
+# ================================================
+# VOTE REWARD MESSAGES
+# ================================================
+vote:
+  success:
+    - "§b[§d✓§b] §d%bmc_player% received rewards for voting on %site%! §7(from voting)"
+    - "§7Thank you for supporting the server!"
+
+# ================================================
+# BROADCAST MESSAGES
+# ================================================
+broadcast:
+  donor_announcement:
+    - "&6&l🎉 NEW DONATION!"
+    - "&7%donor_latest_name% &7just purchased &b%donor_latest_package%&7!"
+    - "&7Amount: &a%donor_latest_amount% %donor_latest_currency%"
+    - "&7Thank you for supporting the server!"
+    - "&7&oJoin our Discord: &bdiscord.gg/bharatmc"
+    - "&7&oVisit our store: &bhttps://bharatmc.net/store"
+
+# ================================================
+# PLACEHOLDERS
+# ================================================
+# Available placeholders:
+# %bmc_player% - Player name
+# %bmc_package% - Package name
+# %bmc_server% - Server name
+# %bmc_target_server% - Target server name
+# %bmc_current_server% - Current server name
+# %bmc_pending_packages% - Number of pending packages
+# %bmc_error% - Error message
+# %bmc_reason% - Failure reason
+# %bmc_time% - Current time
+# %bmc_api_url% - API URL
+# %bmc_poll_interval% - Poll interval in seconds
+# %bmc_debug_mode% - Debug mode status
+# %bmc_stats% - Memory statistics
+# %bmc_error_stats% - Error statistics
+# %bmc_security_stats% - Security statistics
+# %bmc_service_stats% - Service statistics

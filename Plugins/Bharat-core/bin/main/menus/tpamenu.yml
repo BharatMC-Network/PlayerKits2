@@ -1,0 +1,124 @@
+# ==========================================
+# TPA Menus Configuration (Ultra-Premium)
+# ==========================================
+
+# -----------------
+# Select Player Menu (/tpa)
+# -----------------
+player-menu:
+  title: "&#22deff&lᴛᴇʟᴇᴘᴏʀᴛ - sᴇʟᴇᴄᴛ ᴘʟᴀʏᴇʀ"
+  size: 36
+  filler:
+    material: AIR
+    name: " "
+    slots: []
+  close-button:
+    slot: 31
+    material: BARRIER
+    name: "&#FF4B4B&lᴄʟᴏsᴇ"
+    lore:
+      - "&8Return to game"
+  previous-page:
+    slot: 27
+    material: ARROW
+    name: "&#7AFB00&lᴘʀᴇᴠɪᴏᴜs"
+    lore:
+      - "&8Go to page {page}"
+  next-page:
+    slot: 35
+    material: ARROW
+    name: "&#7AFB00&lɴᴇxᴛ"
+    lore:
+      - "&8Go to page {page}"
+  player-head:
+    name: "&#7AFB00&l{player}"
+    lore:
+      - ""
+      - "&f» &lᴄʟɪᴄᴋ &fto request teleport"
+      - ""
+  # Spaced layout for players (2nd & 3rd rows)
+  player-slots: [10, 12, 14, 16, 19, 21, 23, 25]
+
+# -----------------
+# Chat Messages (When a request is received)
+# -----------------
+request-message:
+  - ""
+  - "  &#00fbff&l{player} <gray>ʜᴀs ʀᴇǫᴜᴇsᴛᴇᴅ ᴛᴏ ᴛᴇʟᴇᴘᴏʀᴛ ᴛᴏ ʏᴏᴜ."
+  - "  <dark_gray>ᴇxᴘɪʀᴇs ɪɴ <white>{expiry}s <dark_gray>| <#FF4B4B>⚠ ʙᴇᴡᴀʀᴇ ᴏғ ᴛʀᴀᴘs!"
+  - ""
+  - "      <click:run_command:/tpaccept><hover:show_text:'<green>ᴄʟɪᴄᴋ ᴛᴏ ᴀᴄᴄᴇᴘᴛ'><#7AFB00>&lᴀᴄᴄᴇᴘᴛ</#7AFB00></hover></click>    <click:run_command:/tpdeny><hover:show_text:'<red>ᴄʟɪᴄᴋ ᴛᴏ ᴅᴇᴄʟɪɴᴇ'><#FF4B4B>&lᴅᴇᴄʟɪɴᴇ</#FF4B4B></hover></click>    <click:run_command:/tpaignore {player}><hover:show_text:'<gold>ᴄʟɪᴄᴋ ᴛᴏ ɪɢɴᴏʀᴇ'><#FFE474>&lɪɢɴᴏʀᴇ</#FFE474></hover></click>"
+  - ""
+
+request-here-message:
+  - ""
+  - "  &#00fbff&l{player} <gray>ʜᴀs ʀᴇǫᴜᴇsᴛᴇᴅ ʏᴏᴜ ᴛᴏ ᴛᴇʟᴇᴘᴏʀᴛ ᴛᴏ ᴛʜᴇᴍ."
+  - "  <dark_gray>ᴇxᴘɪʀᴇs ɪɴ <white>{expiry}s <dark_gray>| <#FF4B4B>⚠ ʙᴇᴡᴀʀᴇ ᴏғ ᴛʀᴀᴘs!"
+  - ""
+  - "      <click:run_command:/tpaccept><hover:show_text:'<green>ᴄʟɪᴄᴋ ᴛᴏ ᴀᴄᴄᴇᴘᴛ'><#7AFB00>&lᴀᴄᴄᴇᴘᴛ</#7AFB00></hover></click>    <click:run_command:/tpdeny><hover:show_text:'<red>ᴄʟɪᴄᴋ ᴛᴏ ᴅᴇᴄʟɪɴᴇ'><#FF4B4B>&lᴅᴇᴄʟɪɴᴇ</#FF4B4B></hover></click>    <click:run_command:/tpaignore {player}><hover:show_text:'<gold>ᴄʟɪᴄᴋ ᴛᴏ ɪɢɴᴏʀᴇ'><#FFE474>&lɪɢɴᴏʀᴇ</#FFE474></hover></click>"
+  - ""
+
+# -----------------
+# Confirm Send Menu (When clicking a player)
+# -----------------
+confirm-menu:
+  title: "&#22deff&lᴄᴏɴғɪʀᴍ ʀᴇǫᴜᴇsᴛ"
+  size: 36
+  filler:
+    material: AIR
+    name: " "
+    slots: []
+  target-skull:
+    slot: 13
+    name: "&#7AFB00&l{player}"
+    lore:
+      - "&8Teleporting to this player"
+      - ""
+      - "&7Status: {flying}"
+  confirm:
+    slot: 30
+    material: LIME_STAINED_GLASS_PANE
+    name: "&#7AFB00&lᴀᴄᴄᴇᴘᴛ"
+    lore:
+      - "&8Send the request"
+  cancel:
+    slot: 32
+    material: RED_STAINED_GLASS_PANE
+    name: "&#FF4B4B&lᴄᴀɴᴄᴇʟ"
+    lore:
+      - "&8Back to selection"
+
+# -----------------
+# Accept Request Menu (/tpaccept)
+# -----------------
+accept-menu:
+  title: "&#22deff&lᴛᴇʟᴇᴘᴏʀᴛ ʀᴇǫᴜᴇsᴛ"
+  size: 36
+  filler:
+    material: AIR
+    name: " "
+    slots: []
+  requester-skull:
+    slot: 13
+    name: "&#7AFB00&l{player}"
+    lore:
+      - "&7{message}"
+      - ""
+      - "&7Flying: {flying}"
+  accept:
+    slot: 29
+    material: LIME_STAINED_GLASS_PANE
+    name: "&#7AFB00&lᴀᴄᴄᴇᴘᴛ"
+    lore:
+      - "&8Allow teleportation"
+  deny:
+    slot: 33
+    material: RED_STAINED_GLASS_PANE
+    name: "&#FF4B4B&lᴅᴇɴʏ"
+    lore:
+      - "&8Reject request"
+  # Centered close button
+  close:
+    slot: 31
+    material: BARRIER
+    name: "&#FF4B4B&lᴄʟᴏsᴇ"

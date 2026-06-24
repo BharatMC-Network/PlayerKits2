@@ -1,0 +1,932 @@
+menu_title: '&8Coinshop | Name Gradients'
+open_command: namegradients
+register_command: true
+size: 45
+
+items:
+  return:
+    material: BARRIER
+    slot: 40
+    display_name: "&#FF2424&lRETURN TO MENU"
+
+    lore:
+      - "&8Coinshop Category"
+      - ""
+      - "&#FF2424Information"
+      - "&fClick here to return to the"
+      - "&fmain Coinshop menu!"
+      - ""
+      - "&e‣ Click to Return"
+    click_commands:
+      - '[openmenu] coinshop'
+
+# ================= Gamers | Name Colour =================
+  Gamers:
+    material: NAME_TAG
+    slot: 10
+    priority: 2
+
+
+    display_name: "&#F2709CG&#F37498a&#F37794m&#F47B91e&#F57E8Dr&#F58289s&#F68585 &#F78981|&#F78D7E &#F8907AN&#F99476a&#FA9772m&#FA9B6Fe&#FB9F6B &#FCA267C&#FCA663o&#FDA95Fl&#FEAD5Co&#FEB058u&#FFB454r"
+
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#F2709CInformation"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#F2709C● &fUsage &#F2709C/gradients"
+        - ""
+        - "&#F2709CPurchase"
+        - "&#F2709C₹ &fPrice: &#F2709C1000"
+        - "&#F2709Cℹ &fBalance: &#F2709C%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "1000"
+        deny_commands:
+            - "[message] "
+            - "[message] &#F2709C[✘] &fNot enough Coins!"
+            - "[message] &#F2709CCoins: &f%bmc_coins%/1000"
+            - "[message] "
+            - "[close]"
+    click_commands:
+        - "[givepermission] namegradients.gamers"
+        - "[console] coins remove %player_name% 1000"
+        - "[message] "
+        - "[message] &#F2709C[✔] &fGamers Name Gradient unlocked!"
+        - "[message] "
+        - "[close]"
+  Gamers-claimed:
+    material: NAME_TAG
+    slot: 10
+    priority: 1
+    display_name: "&#F2709CG&#F37498a&#F37794m&#F47B91e&#F57E8Dr&#F58289s&#F68585 &#F78981|&#F78D7E &#F8907AN&#F99476a&#FA9772m&#FA9B6Fe&#FB9F6B &#FCA267C&#FCA663o&#FDA95Fl&#FEAD5Co&#FEB058u&#FFB454r [UNLOCKED]"
+
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "namegradients.gamers"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#F2709CInformation"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#F2709C● &fUsage &#F2709C/gradients"
+        - ""
+        - "&#F2709CPurchase"
+        - "&#F2709C₹ &fPrice: &#F2709C1000"
+        - "&#F2709Cℹ &fBalance: &#F2709C%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#F2709C[✔] &fYou already own this name gradient."
+        - "[message] "
+        - "[close]"
+
+
+# ================= Beyond | Name Colour =================
+  Beyond:
+    material: NAME_TAG
+    slot: 11
+    priority: 2
+
+
+    display_name: "&#59EAA4B&#55E6A6e&#50E2A8y&#4CDEAAo&#48DAACn&#44D5AFd&#3FD1B1 &#3BCDB3|&#37C9B5 &#33C5B7N&#2EC1B9a&#2ABDBBm&#26B9BDe&#22B5BF &#1DB1C1C&#19ACC4o&#15A8C6l&#11A4C8o&#0CA0CAu&#089CCCr"
+
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#59EAA4Information"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#59EAA4● &fUsage &#59EAA4/gradients"
+        - ""
+        - "&#59EAA4Purchase"
+        - "&#59EAA4₹ &fPrice: &#59EAA41000"
+        - "&#59EAA4ℹ &fBalance: &#59EAA4%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "1000"
+        deny_commands:
+            - "[message] "
+            - "[message] &#59EAA4[✘] &fNot enough Coins!"
+            - "[message] &#59EAA4Coins: &f%bmc_coins%/1000"
+            - "[message] "
+            - "[close]"
+    click_commands:
+        - "[givepermission] namegradients.beyond"
+        - "[console] coins remove %player_name% 1000"
+        - "[message] "
+        - "[message] &#59EAA4[✔] &fBeyond Name Gradient unlocked!"
+        - "[message] "
+        - "[close]"
+  Beyond-claimed:
+    material: NAME_TAG
+    slot: 11
+    priority: 1
+    display_name: "&#59EAA4B&#55E6A6e&#50E2A8y&#4CDEAAo&#48DAACn&#44D5AFd&#3FD1B1 &#3BCDB3|&#37C9B5 &#33C5B7N&#2EC1B9a&#2ABDBBm&#26B9BDe&#22B5BF &#1DB1C1C&#19ACC4o&#15A8C6l&#11A4C8o&#0CA0CAu&#089CCCr [UNLOCKED]"
+
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "namegradients.beyond"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#59EAA4Information"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#59EAA4● &fUsage &#59EAA4/gradients"
+        - ""
+        - "&#59EAA4Purchase"
+        - "&#59EAA4₹ &fPrice: &#59EAA41000"
+        - "&#59EAA4ℹ &fBalance: &#59EAA4%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#59EAA4[✔] &fYou already own this name gradient."
+        - "[message] "
+        - "[close]"
+
+# ================= Beyond Blue | Name Colour =================
+  BeyondBlue:
+    material: NAME_TAG
+    slot: 12
+    priority: 2
+
+
+    display_name: "&#59EAA4B&#5EE0A8e&#63D7ACy&#68CDAFo&#6CC4B3n&#71BAB7d&#76B0BB &#7BA7BFB&#809DC2l&#8593C6u&#898ACAe&#8E80CE &#9377D2|&#986DD5 &#9D63D9N&#A25ADDa&#A650E1m&#AB46E4e&#B03DE8 &#B533ECC&#BA2AF0o&#BF20F4l&#C316F7o&#C80DFBu&#CD03FFr"
+
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#59EAA4Information"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#59EAA4● &fUsage &#59EAA4/gradients"
+        - ""
+        - "&#59EAA4Purchase"
+        - "&#59EAA4₹ &fPrice: &#59EAA41000"
+        - "&#59EAA4ℹ &fBalance: &#59EAA4%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "1000"
+        deny_commands:
+            - "[message] "
+            - "[message] &#59EAA4[✘] &fNot enough Coins!"
+            - "[message] &#59EAA4Coins: &f%bmc_coins%/1000"
+            - "[message] "
+            - "[close]"
+    click_commands:
+        - "[givepermission] namegradients.beyondblue"
+        - "[console] coins remove %player_name% 1000"
+        - "[message] "
+        - "[message] &#59EAA4[✔] &fBeyondBlue Name Gradient unlocked!"
+        - "[message] "
+        - "[close]"
+  BeyondBlue-claimed:
+    material: NAME_TAG
+    slot: 12
+    priority: 1
+    display_name: "&#59EAA4B&#5EE0A8e&#63D7ACy&#68CDAFo&#6CC4B3n&#71BAB7d&#76B0BB &#7BA7BFB&#809DC2l&#8593C6u&#898ACAe&#8E80CE &#9377D2|&#986DD5 &#9D63D9N&#A25ADDa&#A650E1m&#AB46E4e&#B03DE8 &#B533ECC&#BA2AF0o&#BF20F4l&#C316F7o&#C80DFBu&#CD03FFr [UNLOCKED]"
+
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "namegradients.beyondblue"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#59EAA4Information"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#59EAA4● &fUsage &#59EAA4/gradients"
+        - ""
+        - "&#59EAA4Purchase"
+        - "&#59EAA4₹ &fPrice: &#59EAA41000"
+        - "&#59EAA4ℹ &fBalance: &#59EAA4%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#59EAA4[✔] &fYou already own this name gradient."
+        - "[message] "
+        - "[close]"
+
+        
+# ================= Wisher | Name Colour =================
+  Wisher:
+    material: NAME_TAG
+    slot: 13
+    priority: 2
+
+
+    display_name: "&#F74FDBW&#F24CDBi&#ED48DCs&#E745DCh&#E241DCe&#DD3EDDr&#D83ADD &#D337DE|&#CD34DE &#C830DEN&#C32DDFa&#BE29DFm&#B826DFe&#B323E0 &#AE1FE0C&#A91CE1o&#A418E1l&#9E15E1o&#9911E2u&#940EE2r"
+
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#f74fdbInformation"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#f74fdb● &fUsage &#f74fdb/gradients"
+        - ""
+        - "&#f74fdbPurchase"
+        - "&#f74fdb₹ &fPrice: &#f74fdb1000"
+        - "&#f74fdbℹ &fBalance: &#f74fdb%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "1000"
+        deny_commands:
+            - "[message] "
+            - "[message] &#f74fdb[✘] &fNot enough Coins!"
+            - "[message] &#f74fdbCoins: &f%bmc_coins%/1000"
+            - "[message] "
+            - "[close]"
+    click_commands:
+        - "[givepermission] namegradients.wisher"
+        - "[console] coins remove %player_name% 1000"
+        - "[message] "
+        - "[message] &#f74fdb[✔] &fWisher Name Gradient unlocked!"
+        - "[message] "
+        - "[close]"
+  Wisher-claimed:
+    material: NAME_TAG
+    slot: 13
+    priority: 1
+    display_name: "&#F74FDBW&#F24CDBi&#ED48DCs&#E745DCh&#E241DCe&#DD3EDDr&#D83ADD &#D337DE|&#CD34DE &#C830DEN&#C32DDFa&#BE29DFm&#B826DFe&#B323E0 &#AE1FE0C&#A91CE1o&#A418E1l&#9E15E1o&#9911E2u&#940EE2r [UNLOCKED]"
+
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "namegradients.wisher"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#f74fdbInformation"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#f74fdb● &fUsage &#f74fdb/gradients"
+        - ""
+        - "&#f74fdbPurchase"
+        - "&#f74fdb₹ &fPrice: &#f74fdb1000"
+        - "&#f74fdbℹ &fBalance: &#f74fdb%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#f74fdb[✔] &fYou already own this name gradient."
+        - "[message] "
+        - "[close]"
+
+        
+# ================= Mystical | Name Colour =================
+  Mystical:
+    material: NAME_TAG
+    slot: 14
+    priority: 2
+
+
+    display_name: "&#FFD728M&#FFD228y&#FFCD28s&#FFC928t&#FFC428i&#FFBF28c&#FFBA28a&#FFB628l&#FFB128 &#FFAC28|&#FFA728 &#FFA328N&#FF9E28a&#FF9928m&#FF9428e&#FF9028 &#FF8B28C&#FF8628o&#FF8128l&#FF7D28o&#FF7828u&#FF7328r"
+
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#ffd728Information"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#ffd728● &fUsage &#ffd728/gradients"
+        - ""
+        - "&#ffd728Purchase"
+        - "&#ffd728₹ &fPrice: &#ffd7281000"
+        - "&#ffd728ℹ &fBalance: &#ffd728%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "1000"
+        deny_commands:
+            - "[message] "
+            - "[message] &#ffd728[✘] &fNot enough Coins!"
+            - "[message] &#ffd728Coins: &f%bmc_coins%/1000"
+            - "[message] "
+            - "[close]"
+    click_commands:
+        - "[givepermission] namegradients.mystical"
+        - "[console] coins remove %player_name% 1000"
+        - "[message] "
+        - "[message] &#ffd728[✔] &fMystical Name Gradient unlocked!"
+        - "[message] "
+        - "[close]"
+  Mystical-claimed:
+    material: NAME_TAG
+    slot: 14
+    priority: 1
+    display_name: "&#FFD728M&#FFD228y&#FFCD28s&#FFC928t&#FFC428i&#FFBF28c&#FFBA28a&#FFB628l&#FFB128 &#FFAC28|&#FFA728 &#FFA328N&#FF9E28a&#FF9928m&#FF9428e&#FF9028 &#FF8B28C&#FF8628o&#FF8128l&#FF7D28o&#FF7828u&#FF7328r [UNLOCKED]"
+
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "namegradients.mystical"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#ffd728Information"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#ffd728● &fUsage &#ffd728/gradients"
+        - ""
+        - "&#ffd728Purchase"
+        - "&#ffd728₹ &fPrice: &#ffd7281000"
+        - "&#ffd728ℹ &fBalance: &#ffd728%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#ffd728[✔] &fYou already own this name gradient."
+        - "[message] "
+        - "[close]"
+
+
+# ================= Water | Name Colour =================
+  Water:
+    material: NAME_TAG
+    slot: 15
+    priority: 2
+
+
+    display_name: "&#5DE9FFW&#5DE3FFa&#5DDEFFt&#5DD8FFe&#5DD3FFr&#5DCDFF &#5DC8FF|&#5DC2FF &#5DBDFFN&#5DB7FFa&#5DB1FFm&#5DACFFe&#5DA6FF &#5DA1FFC&#5D9BFFo&#5D96FFl&#5D90FFo&#5D8BFFu&#5D85FFr"
+
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#33E7FFInformation"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#33E7FF● &fUsage &#33E7FF/gradients"
+        - ""
+        - "&#33E7FFPurchase"
+        - "&#33E7FF₹ &fPrice: &#33E7FF1000"
+        - "&#33E7FFℹ &fBalance: &#33E7FF%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "1000"
+        deny_commands:
+            - "[message] "
+            - "[message] &#33E7FF[✘] &fNot enough Coins!"
+            - "[message] &#33E7FFCoins: &f%bmc_coins%/1000"
+            - "[message] "
+            - "[close]"
+    click_commands:
+        - "[givepermission] namegradients.water"
+        - "[console] coins remove %player_name% 1000"
+        - "[message] "
+        - "[message] &#33E7FF[✔] &fWater Name Gradient unlocked!"
+        - "[message] "
+        - "[close]"
+  Water-claimed:
+    material: NAME_TAG
+    slot: 15
+    priority: 1
+    display_name: "&#5DE9FFW&#5DE3FFa&#5DDEFFt&#5DD8FFe&#5DD3FFr&#5DCDFF &#5DC8FF|&#5DC2FF &#5DBDFFN&#5DB7FFa&#5DB1FFm&#5DACFFe&#5DA6FF &#5DA1FFC&#5D9BFFo&#5D96FFl&#5D90FFo&#5D8BFFu&#5D85FFr [UNLOCKED]"
+
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "namegradients.water"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#33E7FFInformation"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#33E7FF● &fUsage &#33E7FF/gradients"
+        - ""
+        - "&#33E7FFPurchase"
+        - "&#33E7FF₹ &fPrice: &#33E7FF1000"
+        - "&#33E7FFℹ &fBalance: &#33E7FF%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#33E7FF[✔] &fYou already own this name gradient."
+        - "[message] "
+        - "[close]"
+
+
+# ================= Blood | Name Colour =================
+  Blood:
+    material: NAME_TAG
+    slot: 16
+    priority: 2
+
+
+    display_name: "&#FF3333B&#FF3030l&#FF2D2Do&#FF2B2Bo&#FF2828d&#FF2525 &#FF2222|&#FF1F1F &#FF1C1CN&#FF1A1Aa&#FF1717m&#FF1414e&#FF1111 &#FF0E0EC&#FF0B0Bo&#FF0909l&#FF0606o&#FF0303u&#FF0000r"
+
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FF3333Information"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#FF3333● &fUsage &#FF3333/gradients"
+        - ""
+        - "&#FF3333Purchase"
+        - "&#FF3333₹ &fPrice: &#FF33331000"
+        - "&#FF3333ℹ &fBalance: &#FF3333%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "1000"
+        deny_commands:
+            - "[message] "
+            - "[message] &#FF3333[✘] &fNot enough Coins!"
+            - "[message] &#FF3333Coins: &f%bmc_coins%/1000"
+            - "[message] "
+            - "[close]"
+    click_commands:
+        - "[givepermission] namegradients.blood"
+        - "[console] coins remove %player_name% 1000"
+        - "[message] "
+        - "[message] &#FF3333[✔] &fBlood Name Gradient unlocked!"
+        - "[message] "
+        - "[close]"
+  Blood-claimed:
+    material: NAME_TAG
+    slot: 16
+    priority: 1
+    display_name: "&#FF3333B&#FF3030l&#FF2D2Do&#FF2B2Bo&#FF2828d&#FF2525 &#FF2222|&#FF1F1F &#FF1C1CN&#FF1A1Aa&#FF1717m&#FF1414e&#FF1111 &#FF0E0EC&#FF0B0Bo&#FF0909l&#FF0606o&#FF0303u&#FF0000r [UNLOCKED]"
+
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "namegradients.blood"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FF3333Information"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#FF3333● &fUsage &#FF3333/gradients"
+        - ""
+        - "&#FF3333Purchase"
+        - "&#FF3333₹ &fPrice: &#FF33331000"
+        - "&#FF3333ℹ &fBalance: &#FF3333%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#FF3333[✔] &fYou already own name gradient color."
+        - "[message] "
+        - "[close]"
+
+
+# ================= Summer | Name Colour =================
+  Summer:
+    material: NAME_TAG
+    slot: 20
+    priority: 2
+
+
+    display_name: "&#D0FF33S&#C5FF31u&#BAFF2Fm&#AFFF2Dm&#A4FF2Be&#99FF29r&#8EFF27 &#83FF25|&#78FF23 &#6DFF21N&#63FF1Fa&#58FF1Dm&#4DFF1Be&#42FF19 &#37FF17C&#2CFF15o&#21FF13l&#16FF11o&#0BFF0Fu&#00FF0Dr"
+
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#D0FF33Information"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#D0FF33● &fUsage &#D0FF33/gradients"
+        - ""
+        - "&#D0FF33Purchase"
+        - "&#D0FF33₹ &fPrice: &#D0FF331000"
+        - "&#D0FF33ℹ &fBalance: &#D0FF33%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "1000"
+        deny_commands:
+            - "[message] "
+            - "[message] &#D0FF33[✘] &fNot enough Coins!"
+            - "[message] &#D0FF33Coins: &f%bmc_coins%/1000"
+            - "[message] "
+            - "[close]"
+    click_commands:
+        - "[givepermission] namegradients.summer"
+        - "[console] coins remove %player_name% 1000"
+        - "[message] "
+        - "[message] &#D0FF33[✔] &fSummer Name Gradient unlocked!"
+        - "[message] "
+        - "[close]"
+  Summer-claimed:
+    material: NAME_TAG
+    slot: 20
+    priority: 1
+    display_name: "&#D0FF33S&#C5FF31u&#BAFF2Fm&#AFFF2Dm&#A4FF2Be&#99FF29r&#8EFF27 &#83FF25|&#78FF23 &#6DFF21N&#63FF1Fa&#58FF1Dm&#4DFF1Be&#42FF19 &#37FF17C&#2CFF15o&#21FF13l&#16FF11o&#0BFF0Fu&#00FF0Dr [UNLOCKED]"
+
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "namegradients.summer"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#D0FF33Information"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#D0FF33● &fUsage &#D0FF33/gradients"
+        - ""
+        - "&#D0FF33Purchase"
+        - "&#D0FF33₹ &fPrice: &#D0FF331000"
+        - "&#D0FF33ℹ &fBalance: &#D0FF33%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#D0FF33[✔] &fYou already own this name gradient."
+        - "[message] "
+        - "[close]"
+
+
+# ================= Crystal | Name Colour =================
+  Crystal:
+    material: NAME_TAG
+    slot: 21
+    priority: 2
+
+
+    display_name: "&#FF3DEFC&#F244F0r&#E64CF1y&#D953F1s&#CC5AF2t&#BF62F3a&#B369F4l&#A670F5 &#9977F5|&#8C7FF6 &#8086F7N&#738DF8a&#6695F9m&#599CF9e&#4DA3FA &#40ABFBC&#33B2FCo&#26B9FDl&#1AC0FDo&#0DC8FEu&#00CFFFr"
+
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FF3DEFInformation"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#FF3DEF● &fUsage &#FF3DEF/gradients"
+        - ""
+        - "&#FF3DEFPurchase"
+        - "&#FF3DEF₹ &fPrice: &#FF3DEF1000"
+        - "&#FF3DEFℹ &fBalance: &#FF3DEF%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "1000"
+        deny_commands:
+            - "[message] "
+            - "[message] &#FF3DEF[✘] &fNot enough Coins!"
+            - "[message] &#FF3DEFCoins: &f%bmc_coins%/1000"
+            - "[message] "
+            - "[close]"
+    click_commands:
+        - "[givepermission] namegradients.crystal"
+        - "[console] coins remove %player_name% 1000"
+        - "[message] "
+        - "[message] &#FF3DEF[✔] &fCrystal Name Gradient unlocked!"
+        - "[message] "
+        - "[close]"
+  Crystal-claimed:
+    material: NAME_TAG
+    slot: 21
+    priority: 1
+    display_name: "&#FF3DEFC&#F244F0r&#E64CF1y&#D953F1s&#CC5AF2t&#BF62F3a&#B369F4l&#A670F5 &#9977F5|&#8C7FF6 &#8086F7N&#738DF8a&#6695F9m&#599CF9e&#4DA3FA &#40ABFBC&#33B2FCo&#26B9FDl&#1AC0FDo&#0DC8FEu&#00CFFFr [UNLOCKED]"
+
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "namegradients.crystal"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FF3DEFInformation"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#FF3DEF● &fUsage &#FF3DEF/gradients"
+        - ""
+        - "&#FF3DEFPurchase"
+        - "&#FF3DEF₹ &fPrice: &#FF3DEF1000"
+        - "&#FF3DEFℹ &fBalance: &#FF3DEF%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#FF3DEF[✔] &fYou already own this name gradient."
+        - "[message] "
+        - "[close]"
+
+
+# ================= Ender | Name Colour =================
+  Ender:
+    material: NAME_TAG
+    slot: 22
+    priority: 2
+
+
+    display_name: "&#FF00ACE&#F900B1n&#F300B5d&#ED00BAe&#E600BEr&#E000C3 &#DA00C8|&#D400CC &#CE00D1N&#C800D6a&#C100DAm&#BB00DFe&#B500E3 &#AF00E8C&#A900EDo&#A300F1l&#9C00F6o&#9600FAu&#9000FFr"
+
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FF00ACInformation"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#FF00AC● &fUsage &#FF00AC/gradients"
+        - ""
+        - "&#FF00ACPurchase"
+        - "&#FF00AC₹ &fPrice: &#FF00AC1000"
+        - "&#FF00ACℹ &fBalance: &#FF00AC%bmc_coins%"
+        - ""
+        - "&e‣ Click to Purchase"
+
+    click_requirement:
+        requirements:
+            balance:
+                type: ">="
+                input: "%bmc_coins%"
+                output: "1000"
+        deny_commands:
+            - "[message] "
+            - "[message] &#FF00AC[✘] &fNot enough Coins!"
+            - "[message] &#FF00ACCoins: &f%bmc_coins%/1000"
+            - "[message] "
+            - "[close]"
+    click_commands:
+        - "[givepermission] namegradients.ender"
+        - "[console] coins remove %player_name% 1000"
+        - "[message] "
+        - "[message] &#FF00AC[✔] &fEnder Name Gradient unlocked!"
+        - "[message] "
+        - "[close]"
+  Ender-claimed:
+    material: NAME_TAG
+    slot: 22
+    priority: 1
+    display_name: "&#FF00ACE&#F900B1n&#F300B5d&#ED00BAe&#E600BEr&#E000C3 &#DA00C8|&#D400CC &#CE00D1N&#C800D6a&#C100DAm&#BB00DFe&#B500E3 &#AF00E8C&#A900EDo&#A300F1l&#9C00F6o&#9600FAu&#9000FFr [UNLOCKED]"
+
+    view_requirement:
+        requirements:
+            owned:
+                type: has permission
+                permission: "namegradients.ender"
+    lore:
+        - "&8Coinshop Item"
+        - ""
+        - "&#FF00ACInformation"
+        - "&fPurchase this to unlock a"
+        - "&fnew gradient for your name!"
+        - ""
+        - "&#FF00AC● &fUsage &#FF00AC/gradients"
+        - ""
+        - "&#FF00ACPurchase"
+        - "&#FF00AC₹ &fPrice: &#FF00AC1000"
+        - "&#FF00ACℹ &fBalance: &#FF00AC%bmc_coins%"
+        - ""
+        - "&e‣ You already own this"
+
+    click_commands:
+        - "[message] "
+        - "[message] &#FF00AC[✔] &fYou already own this name gradient."
+        - "[message] "
+        - "[close]"
+
+# ================= Lime | Name Colour =================
+  Lime:
+    material: NAME_TAG
+    slot: 23
+    priority: 2
+
+
+    display_name: "&#A9FF70L&#A5FF69i&#A1FF63m&#9DFF5Ce&#99FF56 &#95FF4F|&#91FF48 &#8DFF42N&#89FF3Ba&#86FF35m&#82FF2Ee&#7EFF28 &#7AFF21C&#76FF1Ao&#72FF14l&#6EFF0Do&#6AFF07u&#66FF00r"
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#A9FF70Information"
+      - "&fPurchase this to unlock a"
+      - "&fnew gradient for your name!"
+      - ""
+      - "&#A9FF70● &fUsage &#A9FF70/gradients"
+      - ""
+      - "&#A9FF70Purchase"
+      - "&#A9FF70₹ &fPrice: &#A9FF701000"
+      - "&#A9FF70ℹ &fBalance: &#A9FF70%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+
+    click_requirement:
+      requirements:
+        balance:
+          type: ">="
+          input: "%bmc_coins%"
+          output: "1000"
+      deny_commands:
+        - "[message] "
+        - "[message] &#A9FF70[✘] &fNot enough Coins!"
+        - "[message] &#A9FF70Coins: &f%bmc_coins%/1000"
+        - "[message] "
+        - "[close]"
+    click_commands:
+      - "[givepermission] namegradients.lime"
+      - "[console] coins remove %player_name% 1000"
+      - "[message] "
+      - "[message] &#A9FF70[✔] &fLime Name Gradient unlocked!"
+      - "[message] "
+      - "[close]"
+  Lime-claimed:
+    material: NAME_TAG
+    slot: 23
+    priority: 1
+    display_name: "&#A9FF70L&#A5FF69i&#A1FF63m&#9DFF5Ce&#99FF56 &#95FF4F|&#91FF48 &#8DFF42N&#89FF3Ba&#86FF35m&#82FF2Ee&#7EFF28 &#7AFF21C&#76FF1Ao&#72FF14l&#6EFF0Do&#6AFF07u&#66FF00r [UNLOCKED]"
+
+    view_requirement:
+      requirements:
+        owned:
+          type: has permission
+          permission: "namegradients.lime"
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#A9FF70Information"
+      - "&fPurchase this to unlock a"
+      - "&fnew gradient for your name!"
+      - ""
+      - "&#A9FF70● &fUsage &#A9FF70/gradients"
+      - ""
+      - "&#A9FF70Purchase"
+      - "&#A9FF70₹ &fPrice: &#A9FF701000"
+      - "&#A9FF70ℹ &fBalance: &#A9FF70%bmc_coins%"
+      - ""
+      - "&e‣ You already own this"
+
+    click_commands:
+      - "[message] "
+      - "[message] &#A9FF70[✔] &fYou already own this name gradient."
+      - "[message] "
+      - "[close]"
+
+# ================= Night | Name Colour =================
+  Night:
+    material: NAME_TAG
+    slot: 24
+    priority: 2
+
+
+    display_name: "&#5DE9FFN&#5DE3FFi&#5DDDFFg&#5DD7FFh&#5DD1FFt&#5DCCFF|&#5DC6FF &#5DC0FFN&#5DBAFFa&#5DB4FFm&#5DAEFFe&#5DA8FF &#5DA2FFC&#5D9DFFo&#5D97FFl&#5D91FFo&#5D8BFFu&#5D85FFr"
+
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#5DE9FFInformation"
+      - "&fPurchase this to unlock a"
+      - "&fnew gradient for your name!"
+      - ""
+      - "&#5DE9FF● &fUsage &#5DE9FF/gradients"
+      - ""
+      - "&#5DE9FFPurchase"
+      - "&#5DE9FF₹ &fPrice: &#5DE9FF1000"
+      - "&#5DE9FFℹ &fBalance: &#5DE9FF%bmc_coins%"
+      - ""
+      - "&e‣ Click to Purchase"
+
+    click_requirement:
+      requirements:
+        balance:
+          type: ">="
+          input: "%bmc_coins%"
+          output: "1000"
+      deny_commands:
+        - "[message] "
+        - "[message] &#5DE9FF[✘] &fNot enough Coins!"
+        - "[message] &#5DE9FFCoins: &f%bmc_coins%/1000"
+        - "[message] "
+        - "[close]"
+    click_commands:
+      - "[givepermission] namegradients.night"
+      - "[console] coins remove %player_name% 1000"
+      - "[message] "
+      - "[message] &#5DE9FF[✔] &fNight Name Gradient unlocked!"
+      - "[message] "
+      - "[close]"
+  Night-claimed:
+    material: NAME_TAG
+    slot: 24
+    priority: 1
+    display_name: "&#5DE9FFN&#5DE3FFi&#5DDDFFg&#5DD7FFh&#5DD1FFt&#5DCCFF|&#5DC6FF &#5DC0FFN&#5DBAFFa&#5DB4FFm&#5DAEFFe&#5DA8FF &#5DA2FFC&#5D9DFFo&#5D97FFl&#5D91FFo&#5D8BFFu&#5D85FFr [UNLOCKED]"
+
+    view_requirement:
+      requirements:
+        owned:
+          type: has permission
+          permission: "namegradients.night"
+    lore:
+      - "&8Coinshop Item"
+      - ""
+      - "&#5DE9FFInformation"
+      - "&fPurchase this to unlock a"
+      - "&fnew gradient for your name!"
+      - ""
+      - "&#5DE9FF● &fUsage &#5DE9FF/gradients"
+      - ""
+      - "&#5DE9FFPurchase"
+      - "&#5DE9FF₹ &fPrice: &#5DE9FF1000"
+      - "&#5DE9FFℹ &fBalance: &#5DE9FF%bmc_coins%"
+      - ""
+      - "&e‣ You already own this"
+
+    click_commands:
+      - "[message] "
+      - "[message] &#5DE9FF[✔] &fYou already own this name gradient."
+      - "[message] "
+      - "[close]"
+
+
+

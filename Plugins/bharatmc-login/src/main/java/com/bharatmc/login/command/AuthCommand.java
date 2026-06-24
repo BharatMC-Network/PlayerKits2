@@ -1,0 +1,580 @@
+package com.bharatmc.login.command;
+
+import com.bharatmc.login.BharatLogin;
+import com.bharatmc.login.util.AuthUtils;
+import com.velocitypowered.api.command.SimpleCommand;
+import com.velocitypowered.api.proxy.Player;
+import com.velocitypowered.api.proxy.server.RegisteredServer;
+import net.kyori.adventure.text.Component;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public class AuthCommand implements SimpleCommand {
+
+    private final BharatLogin plugin;
+
+    public AuthCommand(BharatLogin plugin) {
+        this.plugin = plugin;
+    }
+
+    @Override
+    public boolean hasPermission(Invocation invocation) {
+        return invocation.source().hasPermission("bharatmc.admin.auth");
+    }
+
+    @Override
+    public java.util.List<String> suggest(Invocation invocation) {
+        String cmd = invocation.alias().toLowerCase();
+        String[] args = invocation.arguments();
+
+        if (cmd.equals("bharatlogin") || cmd.equals("bl")) {
+            if (args.length <= 1) {
+                java.util.List<String> subs = java.util.Collections.singletonList("reload");
+                String current = args.length == 1 ? args[0].toLowerCase() : "";
+                java.util.List<String> suggestions = new java.util.ArrayList<>();
+                for (String sub : subs) {
+                    if (sub.startsWith(current)) {
+                        suggestions.add(sub);
+                    }
+                }
+                return suggestions;
+            }
+        }
+        
+        if (cmd.startsWith("force") && args.length <= 1) {
+            String current = args.length == 1 ? args[0].toLowerCase() : "";
+            java.util.List<String> suggestions = new java.util.ArrayList<>();
+            for (com.velocitypowered.api.proxy.Player p : plugin.getServer().getAllPlayers()) {
+                if (p.getUsername().toLowerCase().startsWith(current)) {
+                    suggestions.add(p.getUsername());
+                }
+            }
+            return suggestions;
+        }
+
+        return java.util.Collections.emptyList();
+    }
+
+    @Override
+    public void execute(Invocation invocation) {
+        if (!invocation.source().hasPermission("bharatmc.admin.auth")) {
+            invocation.source().sendMessage(AuthUtils.color("§cNo permission."));
+            return;
+        }
+
+        if (invocation.source() instanceof Player) {
+            Player player = (Player) invocation.source();
+            if (plugin.getLimboHandler().isInLimbo(player.getUniqueId())) {
+                player.sendMessage(AuthUtils.color("§cYou must authenticate before using admin commands!"));
+                return;
+            }
+        }
+
+        String[] args = invocation.arguments();
+        String alias = invocation.alias().toLowerCase();
+
+        if (alias.equals("forceauthhelp")) {
+            invocation.source().sendMessage(AuthUtils.color("§b§lBharatMC Admin Auth Help"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forceinfo <player> §7- View player details"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forcelogin <player> §7- Bypass login/2FA"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forceregister <player> <pass> §7- Register player"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forceunregister <player> §7- Delete account"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forcechangepassword <player> <pass> §7- Change password"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forcepremium <player> §7- Force Premium status"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forcecracked <player> §7- Force Cracked status"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forceemail <player> <email> §7- Set player email"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forcestartsession <player> §7- Force Start Session"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forcedestroysession <player> §7- Force Destroy Session"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forceviewip <ip> §7- See accounts on IP"));
+            invocation.source().sendMessage(AuthUtils.color("§e/force2faoff <player> §7- Disable 2FA"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forcealts <player> §7- View alternate accounts"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forcepurge <player> §7- Hard delete an account"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forcehistory <player> §7- View player lifecycle history"));
+            invocation.source().sendMessage(AuthUtils.color("§e/forcekick <player> [reason] §7- Instantly kick player out of proxy"));
+            return;
+        }
+
+        // Handle IP search separately as it doesn't need a target player name
+        if (alias.equals("forceviewip")) {
+            if (args.length < 1) {
+                invocation.source().sendMessage(AuthUtils.color("§cUsage: /forceviewip <ip>"));
+                return;
+            }
+            handleViewIP(invocation, args[0]);
+            return;
+        }
+
+        if (args.length < 1) {
+            invocation.source().sendMessage(AuthUtils.color("§cUsage: /" + alias + " <player> [args]"));
+            return;
+        }
+
+        String targetName = args[0];
+
+        switch (alias) {
+            case "forceinfo":
+                handleInfo(invocation, targetName);
+                break;
+            case "force2faoff":
+                handle2FAOff(invocation, targetName);
+                break;
+            case "forcelogin":
+                handleForceLogin(invocation, targetName);
+                break;
+            case "forceunregister":
+                handleUnregister(invocation, targetName);
+                break;
+            case "forcechangepassword":
+                handleForceChangePassword(invocation, targetName, args);
+                break;
+            case "fp":
+            case "forcepremium":
+                handleForceAccountType(invocation, targetName, "premium");
+                break;
+            case "fc":
+            case "forcecracked":
+                handleForceAccountType(invocation, targetName, "cracked");
+                break;
+            case "forceregister":
+                handleForceRegister(invocation, targetName, args);
+                break;
+            case "fcm":
+            case "forceemail":
+            case "forcechangemail":
+                handleForceChangeEmail(invocation, targetName, args);
+                break;
+            case "fs":
+            case "forcestartsession":
+                handleForceStartSession(invocation, targetName);
+                break;
+            case "ds":
+            case "forcedestroysession":
+                handleForceDestroySession(invocation, targetName);
+                break;
+            case "forcepurge":
+                handleForcePurge(invocation, targetName);
+                break;
+            case "forcealts":
+                handleAlts(invocation, targetName);
+                break;
+            case "forcehistory":
+                handleForceHistory(invocation, targetName);
+                break;
+            case "forcekick":
+                handleForceKick(invocation, targetName, args);
+                break;
+            default:
+                invocation.source().sendMessage(AuthUtils.color("§cUnknown subcommand."));
+                break;
+        }
+    }
+
+    private void handleInfo(Invocation invocation, String targetName) {
+        java.util.Optional<Player> onlineTarget = plugin.getServer().getPlayer(targetName);
+        UUID uuid;
+        if (onlineTarget.isPresent()) {
+            uuid = onlineTarget.get().getUniqueId();
+        } else {
+            uuid = plugin.getDatabaseManager().getUUIDByUsername(targetName);
+            if (uuid == null) {
+                invocation.source().sendMessage(AuthUtils.color("§cPlayer not found in database."));
+                return;
+            }
+        }
+
+        java.util.Map<String, Object> profile = plugin.getDatabaseManager().getProfile(uuid);
+        if (profile != null) {
+            String username   = (String) profile.get("username");
+            String sessionIp  = plugin.getRedisManager().getSessionIp(username);
+            String lastGroup  = plugin.getRedisManager().withCommands(cmd -> cmd.get("player:last_group:" + uuid));
+            Long sessionTtl   = plugin.getRedisManager().withCommands(cmd -> cmd.ttl("auth:session:" + username.toLowerCase()));
+            String lastIp     = (String) profile.get("ip_address"); // last recorded IP
+            String accountType = (String) profile.get("account_type");
+            String premiumUuidStr = (String) profile.get("premium_uuid");
+            String premiumIdDisplay = premiumUuidStr != null ? "§f" + premiumUuidStr : "§c[null]";
+            String typeColor = "premium".equalsIgnoreCase(accountType) ? "§6" : ("bedrock".equalsIgnoreCase(accountType) ? "§a" : "§c");
+
+            invocation.source().sendMessage(AuthUtils.color("§f"));
+            invocation.source().sendMessage(AuthUtils.color("§8[§a§l»§8] §m══════════════════════════════ §8[§a§l«§8]"));
+            invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Nickname §a§l» §f" + username + " §8[" + typeColor + accountType.toUpperCase() + "§8]"));
+            invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Unique ID §a§l» §7" + uuid));
+            invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Premium ID §a§l» " + premiumIdDisplay));
+            invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Email §a§l» §f" + (profile.get("email") != null ? profile.get("email") : "§c[not set]")));
+            invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Discord §a§l» §f" + (profile.get("discord_id") != null ? "§a" + profile.get("discord_id") : "§c[not linked]")));
+            invocation.source().sendMessage(AuthUtils.color("§f  §8§m---------------------------------"));
+            invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Session §a§l» " + (sessionIp != null ? "§aActive §7(" + (sessionTtl / 3600) + "h remaining)" : "§cInactive")));
+            invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Last Server §a§l» §e" + (lastGroup != null ? lastGroup : "§c[unknown]")));
+            invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Last IP §a§l» §7" + (lastIp != null ? lastIp : "§c[unknown]")));
+            invocation.source().sendMessage(AuthUtils.color("§f  §8§m---------------------------------"));
+            invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Registered §a§l» §7" + profile.get("registration_date")));
+            invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Last Login §a§l» §7" + profile.get("last_login")));
+            invocation.source().sendMessage(AuthUtils.color("§8[§a§l»§8] §m══════════════════════════════ §8[§a§l«§8]"));
+            invocation.source().sendMessage(AuthUtils.color("§f"));
+        } else {
+            invocation.source().sendMessage(AuthUtils.color("§cPlayer not found in database."));
+        }
+    }
+
+    private void handleForceLogin(Invocation invocation, String targetName) {
+        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        if (target.isPresent()) {
+            Player player = target.get();
+            plugin.getRedisManager().setSession(player.getUsername(), player.getRemoteAddress().getAddress().getHostAddress());
+            plugin.getRedisManager().execute(cmd -> cmd.del("auth:2fa_pending:" + player.getUniqueId()));
+            
+            releaseAndRedirect(player);
+            invocation.source().sendMessage(AuthUtils.color("§aForce-logged in " + targetName));
+            player.sendMessage(AuthUtils.color("§aAn administrator has manually authenticated your session."));
+        } else {
+            invocation.source().sendMessage(AuthUtils.color("§cPlayer must be online to force-login."));
+        }
+    }
+
+    private void handleUnregister(Invocation invocation, String targetName) {
+        UUID targetUUID = resolveUUID(targetName);
+        if (targetUUID == null || !plugin.getDatabaseManager().isRegistered(targetName)) {
+            invocation.source().sendMessage(AuthUtils.color("§cPlayer not found in database."));
+            return;
+        }
+        
+        // Soft delete the auth account
+        plugin.getDatabaseManager().unregisterByUsername(targetName);
+        plugin.getRedisManager().deleteSession(targetName);
+        plugin.getRedisManager().execute(cmd -> {
+            cmd.del("auth:premium:" + targetName.toLowerCase());
+            cmd.del("auth:uuid:" + targetName.toLowerCase());
+        });
+        
+        // But hard wipe their social data
+        plugin.getDatabaseManager().wipeSocialData(targetUUID);
+        
+        // Wipe LuckPerms permissions
+        try {
+            net.luckperms.api.LuckPerms luckPerms = net.luckperms.api.LuckPermsProvider.get();
+            luckPerms.getUserManager().loadUser(targetUUID).thenAcceptAsync(user -> {
+                if (user != null) {
+                    user.data().clear();
+                    luckPerms.getUserManager().saveUser(user);
+                }
+            });
+        } catch (Exception e) {
+            plugin.getLogger().error("Failed to wipe LuckPerms data for " + targetName, e);
+        }
+
+        invocation.source().sendMessage(AuthUtils.color("§aUnregistered " + targetName + " and wiped social/permissions."));
+        // Kick if online
+        plugin.getServer().getPlayer(targetName).ifPresent(p ->
+            p.disconnect(AuthUtils.color("§cYour account has been unregistered by an administrator.")));
+    }
+
+    private void handleForceRegister(Invocation invocation, String targetName, String[] args) {
+        if (args.length < 2) {
+            invocation.source().sendMessage(AuthUtils.color("§cUsage: /forceregister <player> <password>"));
+            return;
+        }
+        if (args[1].contains(" ")) {
+            invocation.source().sendMessage(AuthUtils.color("§cPassword must not contain spaces!"));
+            return;
+        }
+        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        if (target.isPresent()) {
+            Player player = target.get();
+            String ip = player.getRemoteAddress().getAddress().getHostAddress();
+            String hash = AuthUtils.hashPassword(args[1]);
+            
+            plugin.getDatabaseManager().register(player.getUniqueId(), player.getUsername(), hash, ip, "cracked");
+            plugin.getDatabaseManager().setAccountType(player.getUniqueId(), "cracked");
+            plugin.getRedisManager().setSession(player.getUsername(), ip);
+            plugin.getRedisManager().execute(cmd -> {
+                cmd.del("auth:premium:" + player.getUsername().toLowerCase());
+                cmd.del("auth:uuid:" + player.getUsername().toLowerCase());
+            });
+            
+            invocation.source().sendMessage(AuthUtils.color("§aForce-registered " + targetName));
+            releaseAndRedirect(player);
+        } else {
+            invocation.source().sendMessage(AuthUtils.color("§cPlayer must be online."));
+        }
+    }
+
+    private void handle2FAOff(Invocation invocation, String targetName) {
+        UUID targetUUID = resolveUUID(targetName);
+        if (targetUUID == null) {
+            invocation.source().sendMessage(AuthUtils.color("§cPlayer not found in database."));
+            return;
+        }
+        plugin.getDatabaseManager().set2FASecret(targetUUID, null);
+        plugin.getRedisManager().execute(cmd -> cmd.del("auth:2fa_pending:" + targetUUID));
+        invocation.source().sendMessage(AuthUtils.color("§a[2FA] Forcefully disabled for " + targetName));
+        plugin.getServer().getPlayer(targetName).ifPresent(p ->
+            p.sendMessage(AuthUtils.color("§6[2FA] §eAn admin has disabled your 2FA.")));
+    }
+
+    private void handleForceChangePassword(Invocation invocation, String targetName, String[] args) {
+        if (args.length < 2) {
+            invocation.source().sendMessage(AuthUtils.color("§cUsage: /forcechangepassword <player> <new_password>"));
+            return;
+        }
+        if (args[1].contains(" ")) {
+            invocation.source().sendMessage(AuthUtils.color("§cNew password must not contain spaces!"));
+            return;
+        }
+        UUID targetUUID = resolveUUID(targetName);
+        if (targetUUID == null) {
+            invocation.source().sendMessage(AuthUtils.color("§cPlayer not found in database."));
+            return;
+        }
+        String hash = AuthUtils.hashPassword(args[1]);
+        plugin.getDatabaseManager().setPassword(targetUUID, hash);
+        invocation.source().sendMessage(AuthUtils.color("§aSuccessfully changed password for " + targetName));
+        plugin.getServer().getPlayer(targetName).ifPresent(p ->
+            p.sendMessage(AuthUtils.color("§6[Auth] §eYour password has been changed by an administrator.")));
+    }
+
+    private void handleForceAccountType(Invocation invocation, String targetName, String type) {
+        UUID targetUUID = resolveUUID(targetName);
+        boolean inDb = false;
+        
+        if (targetUUID != null) {
+            java.util.Map<String, Object> profile = plugin.getDatabaseManager().getProfile(targetUUID);
+            if (profile != null) {
+                inDb = true;
+            }
+        }
+        
+        if (!inDb) {
+            UUID offlineUuid = java.util.UUID.nameUUIDFromBytes(("OfflinePlayer:" + targetName).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            plugin.getDatabaseManager().register(offlineUuid, targetName, null, "127.0.0.1", type);
+            targetUUID = offlineUuid;
+        }
+        
+        plugin.getDatabaseManager().setAccountType(targetUUID, type);
+        plugin.getRedisManager().execute(cmd -> {
+            cmd.del("auth:premium:" + targetName.toLowerCase());
+            cmd.del("auth:uuid:" + targetName.toLowerCase());
+        });
+        invocation.source().sendMessage(AuthUtils.color("§aForcefully set " + targetName + " to " + type + " mode."));
+        
+        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        if (target.isPresent()) {
+            invocation.source().sendMessage(AuthUtils.color("§7Note: This takes effect on the next join."));
+            target.get().disconnect(AuthUtils.color("§6[Auth] §eYour account security mode has been updated.\n§fPlease join again to apply changes."));
+        }
+    }
+
+    private void handleForceChangeEmail(Invocation invocation, String targetName, String[] args) {
+        if (args.length < 2) {
+            invocation.source().sendMessage(AuthUtils.color("§cUsage: /forceemail <player> <email>"));
+            return;
+        }
+        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        if (target.isPresent()) {
+            plugin.getDatabaseManager().setEmail(target.get().getUniqueId(), args[1]);
+            invocation.source().sendMessage(AuthUtils.color("§aSet email for " + targetName + " to " + args[1]));
+        } else {
+            invocation.source().sendMessage(AuthUtils.color("§cPlayer must be online."));
+        }
+    }
+
+    private void handleViewIP(Invocation invocation, String ip) {
+        java.util.List<String> players = plugin.getDatabaseManager().getAllPlayersByIP(ip);
+        if (players.isEmpty()) {
+            invocation.source().sendMessage(AuthUtils.color("§cNo accounts found on IP: " + ip));
+        } else {
+            invocation.source().sendMessage(AuthUtils.color("§6Accounts on " + ip + ": §f" + String.join(", ", players)));
+        }
+    }
+
+    private void handleAlts(Invocation invocation, String targetName) {
+        UUID uuid = resolveUUID(targetName);
+        if (uuid == null) {
+            invocation.source().sendMessage(AuthUtils.color("§cPlayer not found in database."));
+            return;
+        }
+
+        java.util.Map<String, java.util.List<String>> network = plugin.getDatabaseManager().getAltNetworkBreakdown(uuid);
+        
+        java.util.Set<String> allNames = new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        for (java.util.List<String> list : network.values()) {
+            allNames.addAll(list);
+        }
+        allNames.remove(targetName);
+        
+        if (allNames.isEmpty()) {
+            invocation.source().sendMessage(AuthUtils.color("§a" + targetName + " has no known alternate accounts."));
+        } else {
+            invocation.source().sendMessage(AuthUtils.color("§8[§c!§8] §c§lHistorical Alternate Accounts for §f" + targetName));
+            invocation.source().sendMessage(AuthUtils.color("§7Matches: §e" + String.join(", ", allNames)));
+            invocation.source().sendMessage(AuthUtils.color("§7Network breakdown by shared IPs:"));
+            
+            for (java.util.Map.Entry<String, java.util.List<String>> entry : network.entrySet()) {
+                String ip = entry.getKey();
+                java.util.List<String> accounts = entry.getValue();
+                
+                // Only show IPs that actually link multiple accounts
+                if (accounts.size() > 1) {
+                    invocation.source().sendMessage(AuthUtils.color("  §8└─ §b" + ip));
+                    for (int i = 0; i < accounts.size(); i++) {
+                        String prefix = (i == accounts.size() - 1) ? "      §8└─ §f" : "      §8├─ §f";
+                        invocation.source().sendMessage(AuthUtils.color(prefix + accounts.get(i)));
+                    }
+                }
+            }
+        }
+    }
+
+    private void handleForcePurge(Invocation invocation, String targetName) {
+        UUID targetUUID = resolveUUID(targetName);
+        if (targetUUID == null) {
+            invocation.source().sendMessage(AuthUtils.color("§cPlayer not found in database."));
+            return;
+        }
+
+        // Wipe Database records (Login + Social data)
+        plugin.getDatabaseManager().purge(targetUUID);
+        plugin.getRedisManager().deleteSession(targetName);
+        plugin.getRedisManager().execute(cmd -> {
+            cmd.del("auth:premium:" + targetName.toLowerCase());
+            cmd.del("auth:uuid:" + targetName.toLowerCase());
+        });
+        
+        // Wipe LuckPerms permissions
+        try {
+            net.luckperms.api.LuckPerms luckPerms = net.luckperms.api.LuckPermsProvider.get();
+            luckPerms.getUserManager().loadUser(targetUUID).thenAcceptAsync(user -> {
+                if (user != null) {
+                    user.data().clear();
+                    luckPerms.getUserManager().saveUser(user);
+                }
+            });
+        } catch (Exception e) {
+            plugin.getLogger().error("Failed to wipe LuckPerms data for " + targetName, e);
+        }
+        
+        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        if (target.isPresent()) {
+            target.get().disconnect(AuthUtils.color("§cYour profile has been completely purged from the server by an administrator."));
+        }
+        
+        invocation.source().sendMessage(AuthUtils.color("§aCompletely purged all data for " + targetName + " from the database and LuckPerms."));
+    }
+
+    private void handleForceStartSession(Invocation invocation, String targetName) {
+        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        if (target.isPresent()) {
+            plugin.getRedisManager().setSession(targetName, target.get().getRemoteAddress().getAddress().getHostAddress());
+            invocation.source().sendMessage(AuthUtils.color("§aForcefully started session for " + targetName));
+        } else {
+            invocation.source().sendMessage(AuthUtils.color("§cPlayer must be online to start an IP session."));
+        }
+    }
+
+    private void handleForceDestroySession(Invocation invocation, String targetName) {
+        plugin.getRedisManager().deleteSession(targetName);
+        invocation.source().sendMessage(AuthUtils.color("§aForcefully destroyed session for " + targetName));
+        
+        plugin.getServer().getPlayer(targetName).ifPresent(p -> {
+            p.sendMessage(AuthUtils.color("§6[Auth] §eYour session has been terminated by an administrator."));
+            // Force capture back into limbo if not already there
+            if (!plugin.getLimboHandler().isInLimbo(p.getUniqueId())) {
+                plugin.getLimboHandler().capture(p);
+            }
+        });
+    }
+
+    private void handleForceHistory(Invocation invocation, String targetName) {
+        java.util.List<java.util.Map<String, Object>> accountHistory = plugin.getDatabaseManager().getAccountHistory(targetName);
+        if (accountHistory.isEmpty()) {
+            invocation.source().sendMessage(AuthUtils.color("§cNo history found for player: " + targetName));
+            return;
+        }
+
+        java.util.List<java.util.Map<String, Object>> ipHistory = plugin.getDatabaseManager().getIpHistory(targetName);
+
+        invocation.source().sendMessage(AuthUtils.color("§8[§c!§8] §c§lAccount History for §f" + targetName));
+        
+        for (java.util.Map<String, Object> acc : accountHistory) {
+            int id = (int) acc.get("id");
+            String status = (String) acc.get("status");
+            String registered = acc.get("created_at") != null ? acc.get("created_at").toString() : "Unknown";
+            String unregistered = acc.get("updated_at") != null ? acc.get("updated_at").toString() : "N/A";
+            
+            String color = "deleted".equalsIgnoreCase(status) ? "§c" : "§a";
+            invocation.source().sendMessage(AuthUtils.color("§8[§e#" + id + "§8] " + color + "Status: " + status + " §7| Reg: §f" + registered + " §7| Unreg: §f" + unregistered));
+            
+            boolean hasIps = false;
+            for (java.util.Map<String, Object> ipRec : ipHistory) {
+                if ((int) ipRec.get("user_id") == id) {
+                    hasIps = true;
+                    String ip = (String) ipRec.get("ip_address");
+                    String firstSeen = ipRec.get("first_seen") != null ? ipRec.get("first_seen").toString() : "Unknown";
+                    String lastSeen = ipRec.get("last_seen") != null ? ipRec.get("last_seen").toString() : "Unknown";
+                    invocation.source().sendMessage(AuthUtils.color("  §8└─ §b" + ip + " §7(First: " + firstSeen + " | Last: " + lastSeen + ")"));
+                }
+            }
+            if (!hasIps) {
+                invocation.source().sendMessage(AuthUtils.color("  §8└─ §cNo IPs recorded."));
+            }
+        }
+    }
+
+    private void handleForceKick(Invocation invocation, String targetName, String[] args) {
+        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        if (target.isPresent()) {
+            StringBuilder reason = new StringBuilder("§cYou were kicked by an administrator.");
+            if (args.length > 1) {
+                reason = new StringBuilder();
+                for (int i = 1; i < args.length; i++) {
+                    reason.append(args[i]).append(" ");
+                }
+            }
+            target.get().disconnect(AuthUtils.color(reason.toString().trim()));
+            invocation.source().sendMessage(AuthUtils.color("§aForcefully kicked " + targetName + " from the network."));
+        } else {
+            invocation.source().sendMessage(AuthUtils.color("§cPlayer " + targetName + " is not currently online."));
+        }
+    }
+
+    private void releaseAndRedirect(Player player) {
+        String group       = plugin.getRedisManager().withCommands(cmd -> cmd.get("player:last_group:" + player.getUniqueId()));
+        String targetGroup = (group == null) ? "lobby" : group;
+
+        RegisteredServer target = findServer(targetGroup);
+        if (target == null && !targetGroup.equals("lobby")) target = findServer("lobby");
+        if (target == null) target = plugin.getServer().getAllServers().stream().findFirst().orElse(null);
+
+        if (target != null) {
+            plugin.getLimboHandler().releaseAndRedirect(player, target);
+        } else {
+            player.sendMessage(AuthUtils.color("§c[BharatMC] No servers are online right now. Please wait..."));
+        }
+    }
+
+    private RegisteredServer findServer(String groupName) {
+        // 1. Try Velocity-CTD's ServerGroupManager for dynamic routing and load balancing
+        try {
+            Object velocityServer = plugin.getServer();
+            Object groupManager = velocityServer.getClass().getMethod("getServerGroupManager").invoke(velocityServer);
+            if (groupManager != null) {
+                java.util.Optional<?> opt = (java.util.Optional<?>) groupManager.getClass()
+                        .getMethod("selectBestServer", String.class).invoke(groupManager, groupName);
+                if (opt.isPresent()) {
+                    return (com.velocitypowered.api.proxy.server.RegisteredServer) opt.get();
+                }
+            }
+        } catch (Exception ignored) {}
+
+        // 2. Fall back: name-prefix match (for static servers in velocity.toml)
+        return plugin.getServer().getAllServers().stream()
+                .filter(s -> s.getServerInfo().getName().startsWith(groupName))
+                .findFirst().orElse(null);
+    }
+
+    /** Resolves UUID from online player first, then database lookup by username. */
+    private UUID resolveUUID(String username) {
+        java.util.Optional<Player> online = plugin.getServer().getPlayer(username);
+        if (online.isPresent()) return online.get().getUniqueId();
+        return plugin.getDatabaseManager().getUUIDByUsername(username);
+    }
+}

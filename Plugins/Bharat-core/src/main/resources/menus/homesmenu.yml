@@ -1,0 +1,54 @@
+title: "<dark_gray>HOMES"
+size: 36
+
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+  slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26, 28, 29, 30, 31, 32, 33, 34, 35]
+
+close-button:
+  slot: 27
+  material: OAK_DOOR
+  name: "<red><bold>CLOSE"
+
+team-home:
+  bed-slot: 10
+  set-slot: 19
+  bed-material: RED_BANNER
+  bed-name: "<red>TEAM HOME"
+  bed-lore:
+    - "<white>Click to teleport to your team's home"
+  set-material: RED_DYE
+  set-name: "<red>CLICK TO SET TEAM HOME"
+  set-lore:
+    - "<white>Click to set your team's home"
+
+homes:
+  set-home:
+    material: BLUE_BED
+    name: "<color:#0C62E9>HOME {num}"
+    lore:
+      - "<white>Click to teleport to home {num}"
+  unset-home:
+    material: LIGHT_GRAY_BED
+    name: "<color:#0C62E9>HOME {num}"
+    lore:
+      - "<white>Click to teleport to home {num}"
+  delete-dye:
+    material: BLUE_DYE
+    name: "<color:#0C62E9>CLICK TO SET HOME {num}"
+    lore:
+      - "<white>Click to delete home {num}"
+  set-dye:
+    material: LIGHT_GRAY_DYE
+    name: "<color:#0C62E9>CLICK TO SET HOME {num}"
+    lore:
+      - "<white>Click to set home {num}"
+  no-perm-bed:
+    material: RED_BED
+    name: "<red>NO PERMISSION"
+    lore: []
+  no-perm-dye:
+    material: RED_DYE
+    name: "<red>NO PERMISSION"
+    lore: []

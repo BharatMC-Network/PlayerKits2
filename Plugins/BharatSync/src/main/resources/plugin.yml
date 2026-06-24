@@ -1,0 +1,74 @@
+name: BharatSync
+version: 1.0.1
+main: net.bharatmc.sync.BharatSync
+api-version: 1.16
+author: BharatMC
+description: Backend plugin for BharatMC Store command execution
+website: https://bharatmc.net
+depend: [PlaceholderAPI]
+
+commands:
+  # Main command - simplified
+  bmc:
+    description: BMC Store and Coin Management System
+    usage: /bmc <link|balance|pay|vote|give|take|set|check|reload|broadcast> [args...]
+    aliases: [coins, wallet, store]
+    tab-completer: net.bharatmc.sync.commands.BMCCommand
+    permission: bmc.use
+    permission-message: "&cYou don't have permission to use this command!"
+
+  # Quick vote command
+  vote:
+    description: Quick access to voting page
+    usage: /vote
+
+permissions:
+  bmc.*:
+    description: All BMC permissions
+    default: false
+    children:
+      bmc.use: true
+      bmc.pay: true
+      bmc.balance: true
+      bmc.verify: true
+      bmc.admin.*: true
+  bmc.use:
+    description: Basic BMC command access
+    default: true 
+  bmc.pay:
+    description: Permission to use /bmc pay command
+    default: false
+  bmc.balance:
+    description: Permission to check balance
+    default: true
+  bmc.verify:
+    description: Permission to verify account
+    default: true
+  bmc.admin.*:
+    description: All admin permissions
+    default: op
+    children:
+      bmc.admin.give: true
+      bmc.admin.take: true
+      bmc.admin.set: true
+      bmc.admin.check: true
+      bmc.admin.reload: true
+      bmc.admin.broadcast: true
+  bmc.admin.give:
+    description: Permission to give coins
+    default: op
+  bmc.admin.take:
+    description: Permission to take coins
+    default: op
+  bmc.admin.set:
+    description: Permission to set coins
+    default: op
+  bmc.admin.check:
+    description: Permission to check other players' balance
+    default: op
+  bmc.admin.reload:
+    description: Permission to reload plugin
+    default: op
+  bmc.admin.broadcast:
+    description: Permission to send broadcasts
+    default: op

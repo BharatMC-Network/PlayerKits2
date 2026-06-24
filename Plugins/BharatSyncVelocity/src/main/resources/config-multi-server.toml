@@ -1,0 +1,284 @@
+# BharatMC Store Velocity Plugin - Multi-Server Configuration
+# This configuration supports running multiple Velocity servers simultaneously
+
+# ================================================
+# SERVER CONFIGURATION
+# ================================================
+[server]
+# Unique server identifier (change this for each server)
+name = "production-velocity-1"  # Options: test-velocity-1, test-velocity-2, etc.
+
+# Server type
+type = "velocity"
+
+# Server display name
+display_name = "Proxy Server"
+
+# Server description
+description = "Multi-server environment - Proxy Server"
+
+# Server port (for status reporting)
+port = 25577
+
+# ================================================
+# API CONFIGURATION
+# ================================================
+[api]
+# Backend API URL (same for all servers)
+url = "https://api.bharatmc.net"
+
+# API Key (same for all servers)
+key = "jd5ghyhshj6t56yh5rqkctgat3vi5l"
+
+# API Secret (same for all servers)
+secret = "your-api-secret-here"
+
+# Connection timeout in seconds
+timeout = 30
+
+# Retry attempts
+retries = 3
+
+# Retry delay in seconds
+retry_delay = 5
+
+# ================================================
+# COMMAND EXECUTION CONFIGURATION
+# ================================================
+[commands]
+# Poll interval for fetching commands (seconds)
+poll_interval = 10
+
+# Maximum commands to fetch per poll
+max_commands_per_poll = 50
+
+# Command execution timeout (seconds)
+timeout = 30
+
+# Maximum retry attempts for failed commands
+max_retries = 3
+
+# Delay between retries (seconds)
+retry_delay = 5
+
+# Enable command logging
+enable_logging = true
+
+# Log level (DEBUG, INFO, WARN, ERROR)
+log_level = "INFO"
+
+# ================================================
+# BMC COIN SYSTEM CONFIGURATION
+# ================================================
+[bmc_coins]
+# Enable BMC coin system
+enabled = true
+
+# Default starting balance for new players
+default_balance = 100.0
+
+# Currency symbol
+currency_symbol = "BMC"
+
+# Enable balance caching
+enable_cache = true
+
+# Cache duration in seconds
+cache_duration = 30
+
+# Enable transaction logging
+enable_transaction_logging = true
+
+# ================================================
+# PLAYER VERIFICATION CONFIGURATION
+# ================================================
+[verification]
+# Enable player verification system
+enabled = true
+
+# Verification deadline in hours
+verification_deadline_hours = 24
+
+# Enable automatic cleanup of expired verifications
+enable_cleanup = true
+
+# Cleanup interval in minutes
+cleanup_interval = 60
+
+# ================================================
+# DONOR ANNOUNCEMENTS CONFIGURATION
+# ================================================
+[announcements]
+# Enable donor announcements
+enabled = true
+
+# Announcement format
+[announcements.format]
+title = "§6§l🎉 NEW DONATION!"
+player = "§7{player} §7just purchased §b{package}§7!"
+amount = "§7Amount: §a{amount} {currency}"
+message = "§7Thank you for supporting the server!"
+discord = "§7§oJoin our Discord: §bdiscord.gg/bharatmc"
+
+# Enable Discord announcements
+discord_enabled = true
+
+# Enable in-game announcements
+in_game_enabled = true
+
+# ================================================
+# WEBSOCKET CONFIGURATION
+# ================================================
+[websocket]
+# Enable WebSocket connection
+enabled = true
+
+# WebSocket URL
+url = "ws://localhost:8888/ws"
+
+# Heartbeat interval in seconds
+heartbeat_interval = 30
+
+# Connection timeout in seconds
+connection_timeout = 10
+
+# Reconnection attempts
+max_reconnect_attempts = 5
+
+# Reconnection delay in seconds
+reconnect_delay = 5
+
+# ================================================
+# DEBUGGING CONFIGURATION
+# ================================================
+[debug]
+# Enable debug mode
+enabled = false
+
+# Debug log level
+log_level = "DEBUG"
+
+# Enable API request/response logging
+log_api_calls = false
+
+# Enable command execution logging
+log_command_execution = true
+
+# Enable player action logging
+log_player_actions = false
+
+# ================================================
+# MULTI-SERVER SPECIFIC CONFIGURATION
+# ================================================
+[multi_server]
+# Enable multi-server mode
+enabled = true
+
+# Server group identifier (servers in same group can share data)
+group_id = "test-group"
+
+# Server priority (higher number = higher priority)
+priority = 1
+
+# Enable cross-server communication
+cross_server_communication = true
+
+# Enable shared player data
+shared_player_data = true
+
+# Enable shared BMC coin balances
+shared_bmc_balances = true
+
+# Enable cross-server announcements
+cross_server_announcements = true
+
+# ================================================
+# PERFORMANCE CONFIGURATION
+# ================================================
+[performance]
+# Enable async operations
+async_enabled = true
+
+# Thread pool size
+thread_pool_size = 4
+
+# Enable connection pooling
+connection_pooling = true
+
+# Pool size
+pool_size = 10
+
+# Enable caching
+caching_enabled = true
+
+# Cache size limit
+cache_size_limit = 1000
+
+# ================================================
+# SECURITY CONFIGURATION
+# ================================================
+[security]
+# Enable API key validation
+api_key_validation = true
+
+# Enable request rate limiting
+rate_limiting = true
+
+# Rate limit (requests per minute)
+rate_limit = 100
+
+# Enable IP whitelist
+ip_whitelist = false
+
+# Allowed IPs (if whitelist enabled)
+allowed_ips = []
+
+# Enable request signing
+request_signing = false
+
+# Enable SSL/TLS
+ssl_enabled = false
+
+# ================================================
+# VELOCITY SPECIFIC CONFIGURATION
+# ================================================
+[velocity]
+# Enable Velocity-specific features
+enabled = true
+
+# Enable server switching support
+server_switching_enabled = true
+
+# Enable cross-server player tracking
+cross_server_player_tracking = true
+
+# Enable proxy-wide announcements
+proxy_wide_announcements = true
+
+# Enable server-specific commands
+server_specific_commands = true
+
+# Enable load balancing support
+load_balancing_enabled = false
+
+# ================================================
+# PLUGIN MESSAGING CONFIGURATION
+# ================================================
+[messaging]
+# Enable plugin messaging
+enabled = true
+
+# Plugin messaging channel
+channel = "bharatmc:store"
+
+# Enable message encryption
+encryption_enabled = false
+
+# Message timeout in seconds
+message_timeout = 30
+
+# Enable message queuing
+message_queuing = true
+
+# Queue size limit
+queue_size_limit = 1000

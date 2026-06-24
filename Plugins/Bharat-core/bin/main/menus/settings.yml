@@ -1,0 +1,231 @@
+# ==========================================
+# Settings Menu Configuration (Premium Edition)
+# ==========================================
+
+menu-title: "&#22deff&lPLAYER SETTINGS"
+rows: 4
+
+filler:
+  material: "BLACK_STAINED_GLASS_PANE"
+  name: " "
+  slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+
+close-button:
+  material: "BARRIER"
+  name: "&#FF4B4B&lCLOSE MENU"
+  slot: 31
+
+settings:
+  # --- Row 1 ---
+  payments:
+    slot: 10
+    material: "GOLD_INGOT"
+    name: "&#7AFB00&lIncoming Payments"
+    lore:
+      - "&8Toggle /pay requests"
+      - ""
+      - "&7Status: {status}"
+      - ""
+      - "&f» &lCLICK &fto toggle!"
+    status-enabled: "<green>ENABLED"
+    status-disabled: "<red>DISABLED"
+
+  tpa:
+    slot: 11
+    material: "ENDER_PEARL"
+    name: "&#0C7FEC&lTeleport Requests"
+    lore:
+      - "&8Toggle /tpa requests"
+      - ""
+      - "&7Status: {status}"
+      - ""
+      - "&f» &lCLICK &fto toggle!"
+    status-enabled: "<green>ENABLED"
+    status-disabled: "<red>DISABLED"
+
+  dms:
+    slot: 12
+    material: "WRITABLE_BOOK"
+    name: "&#FFE474&lPrivate Messages"
+    lore:
+      - "&8Toggle direct messages"
+      - ""
+      - "&7Status: {status}"
+      - ""
+      - "&f» &lCLICK &fto toggle!"
+    status-enabled: "<green>ENABLED"
+    status-disabled: "<red>DISABLED"
+
+  death-messages:
+    slot: 14
+    material: "SKELETON_SKULL"
+    name: "&#FF4B4B&lDeath Messages"
+    lore:
+      - "&8Toggle global death feed"
+      - ""
+      - "&7Status: {status}"
+      - ""
+      - "&f» &lCLICK &fto toggle!"
+    status-enabled: "<green>ENABLED"
+    status-disabled: "<red>DISABLED"
+
+  chat:
+    slot: 15
+    material: "PAPER"
+    name: "&#7AFB00&lPublic Chat"
+    lore:
+      - "&8Toggle public chat visibility"
+      - ""
+      - "&7Status: {status}"
+      - ""
+      - "&f» &lCLICK &fto toggle!"
+    status-enabled: "<green>VISIBLE"
+    status-disabled: "<red>HIDDEN"
+
+  mentions:
+    slot: 16
+    material: "BELL"
+    name: "&#BAA7FF&lChat Mentions"
+    lore:
+      - "&8Toggle mention sound/alert"
+      - ""
+      - "&7Status: {status}"
+      - ""
+      - "&f» &lCLICK &fto toggle!"
+    status-enabled: "<green>ENABLED"
+    status-disabled: "<red>DISABLED"
+
+  # --- Row 2 ---
+  nightvision:
+    slot: 19
+    material: "GOLDEN_CARROT"
+    name: "&#FFE474&lNight Vision"
+    lore:
+      - "&8Permanent vision in dark"
+      - ""
+      - "&7Status: {status}"
+      - ""
+      - "&f» &lCLICK &fto toggle!"
+    status-enabled: "<green>ENABLED"
+    status-disabled: "<red>DISABLED"
+
+  auction_fast_buy:
+    slot: 20
+    material: "GOLD_NUGGET"
+    name: "&#FFE474&lAuction Fast Buy"
+    condition:
+      plugin: "BMCAuction"
+    lore:
+      - "&8Skip confirmation menu when buying"
+      - ""
+      - "&7Status: {status}"
+      - ""
+      - "&f» &lCLICK &fto toggle!"
+    status-enabled: "<green>ENABLED"
+    status-disabled: "<red>DISABLED"
+
+  auction_fast_sell:
+    slot: 24
+    material: "GOLD_INGOT"
+    name: "&#FFE474&lAuction Fast Sell"
+    condition:
+      plugin: "BMCAuction"
+    lore:
+      - "&8Skip confirmation menu when selling"
+      - ""
+      - "&7Status: {status}"
+      - ""
+      - "&f» &lCLICK &fto toggle!"
+    status-enabled: "<green>ENABLED"
+    status-disabled: "<red>DISABLED"
+
+  fastmechanics:
+    slot: 26
+    material: "END_CRYSTAL"
+    name: "&#BAA7FF&lFAST MECHANICS"
+    lore:
+      - "&8Toggle fast crystal/anchor mechanics"
+      - ""
+      - "&7Status: {status}"
+      - ""
+      - "&f» &lCLICK &fto toggle!"
+    status-enabled: "<green>ENABLED"
+    status-disabled: "<red>DISABLED"
+
+
+  ignore-list:
+    slot: 25
+    material: "HOPPER"
+    name: "&#FF4B4B&lIgnore List"
+    lore:
+      - "&8Manage blocked players"
+      - ""
+      - "&f» &lCLICK &fto manage!"
+
+  # --- Cosmetic Shortcuts (New) ---
+  tags_shortcut:
+    slot: 21
+    material: "NAME_TAG"
+    name: "&#BAA7FF&lMY TAGS"
+    lore:
+      - "&8Open your tags menu"
+      - ""
+      - "&f» &lCLICK &fto open!"
+    click_commands:
+      - "[player] tags"
+
+  chatcolor_shortcut:
+    slot: 22
+    material: "CYAN_DYE"
+    name: "&#00D4FF&lCHAT COLORS"
+    lore:
+      - "&8Open chat color menu"
+      - ""
+      - "&f» &lCLICK &fto open!"
+    click_commands:
+      - "[player] chatcolor"
+
+  namecolor_shortcut:
+    slot: 23
+    material: "PINK_DYE"
+    name: "&#FF6B9B&lNAME COLORS"
+    lore:
+      - "&8Open name color menu"
+      - ""
+      - "&f» &lCLICK &fto open!"
+    click_commands:
+      - "[player] namecolor"
+
+custom-items:
+  'scoreboard_enabled':
+    material: OAK_HANGING_SIGN
+    priority: 1
+    slot: 13
+    display_name: "&#6AD8FF&lSCOREBOARD TOGGLE"
+    lore:
+      - "&8Toggle sidebar display"
+      - ""
+      - "&7Status: &#6AD8FFEnabled"
+      - ""
+      - "&#FF6B9B✘ &lCLICK &7to Disable!"
+    click_commands:
+      - "[player] scoreboardtoggle"
+      - "[meta] set sb STRING no"
+      - "[refresh]"
+
+  'scoreboard_disabled':
+    material: SPRUCE_HANGING_SIGN
+    priority: 2
+    slot: 13
+    view-requirement: "%bharatcore_has_meta_sb_no%"
+    display_name: "&#6AD8FF&lSCOREBOARD TOGGLE"
+    lore:
+      - "&8Toggle sidebar display"
+      - ""
+      - "&7Status: &#FF6B9BDisabled"
+      - ""
+      - "&#6AD8FF✔ &lCLICK &7to Enable!"
+    click_commands:
+      - "[meta] set sb STRING yes"
+      - "[player] scoreboardtoggle"
+      - "[refresh]"

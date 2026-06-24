@@ -1,0 +1,979 @@
+  apple:
+    name: "<white><bold>Apple Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.apple"
+    price: 468
+    lore:
+      - "<gray>Apple icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.apple"
+  
+  banana:
+    name: "<white><bold>Banana Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.banana"
+    price: 468
+    lore:
+      - "<gray>Banana icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.banana"
+  
+  batman:
+    name: "<white><bold>Batman Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.batman"
+    price: 468
+    lore:
+      - "<gray>Batman icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.batman"
+  
+  bowser:
+    name: "<white><bold>Bowser Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.bowser"
+    price: 468
+    lore:
+      - "<gray>Bowser icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.bowser"
+  
+  broccli:
+    name: "<white><bold>Broccli Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.broccli"
+    price: 468
+    lore:
+      - "<gray>Broccli icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.broccli"
+  
+  bulldog:
+    name: "<white><bold>Bull Dog Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.bulldog"
+    price: 468
+    lore:
+      - "<gray>Bull Dog icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.bulldog"
+  
+  cactus:
+    name: "<white><bold>Cactus Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.cactus"
+    price: 468
+    lore:
+      - "<gray>Cactus icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.cactus"
+  
+  camera:
+    name: "<white><bold>Camera Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.camera"
+    price: 468
+    lore:
+      - "<gray>Camera icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.camera"
+  
+  captainamerica:
+    name: "<white><bold>Captain America Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.captainamerica"
+    price: 468
+    lore:
+      - "<gray>Captain America icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.captainamerica"
+  
+  carrot:
+    name: "<white><bold>Carrot Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.carrot"
+    price: 468
+    lore:
+      - "<gray>Carrot icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.carrot"
+  
+  catblack:
+    name: "<white><bold>Cat Black Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.catblack"
+    price: 468
+    lore:
+      - "<gray>Cat Black icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.catblack"
+  
+  catorange:
+    name: "<white><bold>Cat Orange Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.catorange"
+    price: 468
+    lore:
+      - "<gray>Cat Orange icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.catorange"
+  
+  catwhite:
+    name: "<white><bold>Cat White Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.catwhite"
+    price: 468
+    lore:
+      - "<gray>Cat White icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.catwhite"
+  
+  chessblack:
+    name: "<white><bold>Chess Black Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.chessblack"
+    price: 468
+    lore:
+      - "<gray>Chess Black icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.chessblack"
+  
+  chesswhite:
+    name: "<white><bold>Chess White Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.chesswhite"
+    price: 468
+    lore:
+      - "<gray>Chess White icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.chesswhite"
+  
+  chip:
+    name: "<white><bold>Chip Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.chip"
+    price: 468
+    lore:
+      - "<gray>Chip icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.chip"
+  
+  clock:
+    name: "<white><bold>Clock Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.clock"
+    price: 468
+    lore:
+      - "<gray>Clock icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.clock"
+  
+  coins:
+    name: "<white><bold>Coins Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.coins"
+    price: 468
+    lore:
+      - "<gray>Coins icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.coins"
+  
+  corgi:
+    name: "<white><bold>Corgi Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.corgi"
+    price: 468
+    lore:
+      - "<gray>Corgi icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.corgi"
+  
+  crown:
+    name: "<white><bold>Crown Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.crown"
+    price: 468
+    lore:
+      - "<gray>Crown icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.crown"
+  
+  deadpool:
+    name: "<white><bold>Deadpool Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.deadpool"
+    price: 468
+    lore:
+      - "<gray>Deadpool icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.deadpool"
+  
+  death:
+    name: "<white><bold>Death Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.death"
+    price: 468
+    lore:
+      - "<gray>Death icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.death"
+  
+  divinghelmet:
+    name: "<white><bold>Diving Helmet Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.divinghelmet"
+    price: 468
+    lore:
+      - "<gray>Diving Helmet icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.divinghelmet"
+  
+  donaldduck:
+    name: "<white><bold>Donald Duck Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.donaldduck"
+    price: 468
+    lore:
+      - "<gray>Donald Duck icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.donaldduck"
+  
+  dragon:
+    name: "<white><bold>Dragon Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.dragon"
+    price: 468
+    lore:
+      - "<gray>Dragon icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.dragon"
+  
+  earth:
+    name: "<white><bold>Earth Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.earth"
+    price: 468
+    lore:
+      - "<gray>Earth icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.earth"
+  
+  elephant:
+    name: "<white><bold>Elephant Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.elephant"
+    price: 468
+    lore:
+      - "<gray>Elephant icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.elephant"
+  
+  fire:
+    name: "<white><bold>Fire Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.fire"
+    price: 468
+    lore:
+      - "<gray>Fire icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.fire"
+  
+  fireflower:
+    name: "<white><bold>Fire Flower Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.fireflower"
+    price: 468
+    lore:
+      - "<gray>Fire Flower icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.fireflower"
+  
+  flower:
+    name: "<white><bold>Flower Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.flower"
+    price: 468
+    lore:
+      - "<gray>Flower icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.flower"
+  
+  flyingrocket:
+    name: "<white><bold>Flying Rocket Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.flyingrocket"
+    price: 468
+    lore:
+      - "<gray>Flying Rocket icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.flyingrocket"
+  
+  football:
+    name: "<white><bold>Football Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.football"
+    price: 468
+    lore:
+      - "<gray>Football icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.football"
+  
+  frog:
+    name: "<white><bold>Frog Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.frog"
+    price: 468
+    lore:
+      - "<gray>Frog icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.frog"
+  
+  fruitbasket:
+    name: "<white><bold>Fruit Basket Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.fruitbasket"
+    price: 468
+    lore:
+      - "<gray>Fruit Basket icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.fruitbasket"
+  
+  ghost:
+    name: "<white><bold>Ghost Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.ghost"
+    price: 468
+    lore:
+      - "<gray>Ghost icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.ghost"
+  
+  giraffe:
+    name: "<white><bold>Giraffe Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.giraffe"
+    price: 468
+    lore:
+      - "<gray>Giraffe icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.giraffe"
+  
+  goofy:
+    name: "<white><bold>Goofy Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.goofy"
+    price: 468
+    lore:
+      - "<gray>Goofy icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.goofy"
+  
+  goomba:
+    name: "<white><bold>Goomba Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.goomba"
+    price: 468
+    lore:
+      - "<gray>Goomba icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.goomba"
+  
+  gru:
+    name: "<white><bold>Gru Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.gru"
+    price: 468
+    lore:
+      - "<gray>Gru icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.gru"
+  
+  heart:
+    name: "<white><bold>Heart Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.heart"
+    price: 468
+    lore:
+      - "<gray>Heart icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.heart"
+  
+  hippo:
+    name: "<white><bold>Hippo Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.hippo"
+    price: 468
+    lore:
+      - "<gray>Hippo icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.hippo"
+  
+  hulk:
+    name: "<white><bold>Hulk Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.hulk"
+    price: 468
+    lore:
+      - "<gray>Hulk icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.hulk"
+  
+  ironman:
+    name: "<white><bold>Iron Man Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.ironman"
+    price: 468
+    lore:
+      - "<gray>Iron Man icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.ironman"
+  
+  kingjulien:
+    name: "<white><bold>King Julien Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.kingjulien"
+    price: 468
+    lore:
+      - "<gray>King Julien icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.kingjulien"
+  
+  kungfupanda:
+    name: "<white><bold>Kung Fu Panda Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.kungfupanda"
+    price: 468
+    lore:
+      - "<gray>Kung Fu Panda icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.kungfupanda"
+  
+  labrador:
+    name: "<white><bold>Labrador Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.labrador"
+    price: 468
+    lore:
+      - "<gray>Labrador icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.labrador"
+  
+  lemon:
+    name: "<white><bold>Lemon Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.lemon"
+    price: 468
+    lore:
+      - "<gray>Lemon icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.lemon"
+  
+  lime:
+    name: "<white><bold>Lime Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.lime"
+    price: 468
+    lore:
+      - "<gray>Lime icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.lime"
+  
+  luckyblock:
+    name: "<white><bold>Lucky Block Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.luckyblock"
+    price: 468
+    lore:
+      - "<gray>Lucky Block icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.luckyblock"
+  
+  luigi:
+    name: "<white><bold>Luigi Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.luigi"
+    price: 468
+    lore:
+      - "<gray>Luigi icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.luigi"
+  
+  mario:
+    name: "<white><bold>Mario Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.mario"
+    price: 468
+    lore:
+      - "<gray>Mario icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.mario"
+  
+  marty:
+    name: "<white><bold>Marty Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.marty"
+    price: 468
+    lore:
+      - "<gray>Marty icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.marty"
+  
+  mcqueen:
+    name: "<white><bold>Mc Queen Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.mcqueen"
+    price: 468
+    lore:
+      - "<gray>Mc Queen icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.mcqueen"
+  
+  megamind:
+    name: "<white><bold>Mega Mind Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.megamind"
+    price: 468
+    lore:
+      - "<gray>Mega Mind icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.megamind"
+  
+  melon:
+    name: "<white><bold>Melon Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.melon"
+    price: 468
+    lore:
+      - "<gray>Melon icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.melon"
+  
+  mexicanhat:
+    name: "<white><bold>Mexican Hat Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.mexicanhat"
+    price: 468
+    lore:
+      - "<gray>Mexican Hat icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.mexicanhat"
+  
+  mickeymouse:
+    name: "<white><bold>Mickey Mouse Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.mickeymouse"
+    price: 468
+    lore:
+      - "<gray>Mickey Mouse icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.mickeymouse"
+  
+  mikewazowski:
+    name: "<white><bold>Mike Wazowski Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.mikewazowski"
+    price: 468
+    lore:
+      - "<gray>Mike Wazowski icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.mikewazowski"
+  
+  minions:
+    name: "<white><bold>Minions Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.minions"
+    price: 468
+    lore:
+      - "<gray>Minions icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.minions"
+  
+  mrspotts:
+    name: "<white><bold>Mrs Potts Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.mrspotts"
+    price: 468
+    lore:
+      - "<gray>Mrs Potts icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.mrspotts"
+  
+  mushroomblue:
+    name: "<white><bold>Mushroom Blue Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.mushroomblue"
+    price: 468
+    lore:
+      - "<gray>Mushroom Blue icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.mushroomblue"
+  
+  mushroomgreen:
+    name: "<white><bold>Mushroom Green Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.mushroomgreen"
+    price: 468
+    lore:
+      - "<gray>Mushroom Green icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.mushroomgreen"
+  
+  mushroomred:
+    name: "<white><bold>Mushroom Red Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.mushroomred"
+    price: 468
+    lore:
+      - "<gray>Mushroom Red icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.mushroomred"
+  
+  orange:
+    name: "<white><bold>Orange Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.orange"
+    price: 468
+    lore:
+      - "<gray>Orange icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.orange"
+  
+  panda:
+    name: "<white><bold>Panda Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.panda"
+    price: 468
+    lore:
+      - "<gray>Panda icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.panda"
+  
+  pear:
+    name: "<white><bold>Pear Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.pear"
+    price: 468
+    lore:
+      - "<gray>Pear icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.pear"
+  
+  penguin:
+    name: "<white><bold>Penguin Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.penguin"
+    price: 468
+    lore:
+      - "<gray>Penguin icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.penguin"
+  
+  pizza:
+    name: "<white><bold>Pizza Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.pizza"
+    price: 468
+    lore:
+      - "<gray>Pizza icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.pizza"
+  
+  pussinboots:
+    name: "<white><bold>Puss In Boots Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.pussinboots"
+    price: 468
+    lore:
+      - "<gray>Puss In Boots icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.pussinboots"
+  
+  redpanda:
+    name: "<white><bold>Red Panda Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.redpanda"
+    price: 468
+    lore:
+      - "<gray>Red Panda icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.redpanda"
+  
+  rocket:
+    name: "<white><bold>Rocket Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.rocket"
+    price: 468
+    lore:
+      - "<gray>Rocket icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.rocket"
+  
+  safetyring:
+    name: "<white><bold>Safety Ring Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.safetyring"
+    price: 468
+    lore:
+      - "<gray>Safety Ring icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.safetyring"
+  
+  santa:
+    name: "<white><bold>Santa Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.santa"
+    price: 468
+    lore:
+      - "<gray>Santa icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.santa"
+  
+  shark:
+    name: "<white><bold>Shark Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.shark"
+    price: 468
+    lore:
+      - "<gray>Shark icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.shark"
+  
+  shrek:
+    name: "<white><bold>Shrek Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.shrek"
+    price: 468
+    lore:
+      - "<gray>Shrek icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.shrek"
+  
+  simba:
+    name: "<white><bold>Simba Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.simba"
+    price: 468
+    lore:
+      - "<gray>Simba icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.simba"
+  
+  snow:
+    name: "<white><bold>Snow Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.snow"
+    price: 468
+    lore:
+      - "<gray>Snow icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.snow"
+  
+  snowman:
+    name: "<white><bold>Snowman Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.snowman"
+    price: 468
+    lore:
+      - "<gray>Snowman icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.snowman"
+  
+  spiderman:
+    name: "<white><bold>Spiderman Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.spiderman"
+    price: 468
+    lore:
+      - "<gray>Spiderman icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.spiderman"
+  
+  star:
+    name: "<white><bold>Star Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.star"
+    price: 468
+    lore:
+      - "<gray>Star icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.star"
+  
+  starwars:
+    name: "<white><bold>Starwars Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.starwars"
+    price: 468
+    lore:
+      - "<gray>Starwars icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.starwars"
+  
+  storm:
+    name: "<white><bold>Storm Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.storm"
+    price: 468
+    lore:
+      - "<gray>Storm icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.storm"
+  
+  strawberry:
+    name: "<white><bold>Strawberry Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.strawberry"
+    price: 468
+    lore:
+      - "<gray>Strawberry icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.strawberry"
+  
+  sullivan:
+    name: "<white><bold>Sullivan Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.sullivan"
+    price: 468
+    lore:
+      - "<gray>Sullivan icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.sullivan"
+  
+  superman:
+    name: "<white><bold>Superman Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.superman"
+    price: 468
+    lore:
+      - "<gray>Superman icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.superman"
+  
+  tennisball:
+    name: "<white><bold>Tennis Ball Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.tennisball"
+    price: 468
+    lore:
+      - "<gray>Tennis Ball icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.tennisball"
+  
+  theflash:
+    name: "<white><bold>The Flash Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.theflash"
+    price: 468
+    lore:
+      - "<gray>The Flash icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.theflash"
+  
+  thor:
+    name: "<white><bold>Thor Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.thor"
+    price: 468
+    lore:
+      - "<gray>Thor icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.thor"
+  
+  tiger:
+    name: "<white><bold>Tiger Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.tiger"
+    price: 468
+    lore:
+      - "<gray>Tiger icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.tiger"
+  
+  timeglass:
+    name: "<white><bold>Timeglass Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.timeglass"
+    price: 468
+    lore:
+      - "<gray>Timeglass icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.timeglass"
+  
+  toat:
+    name: "<white><bold>Toat Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.toat"
+    price: 468
+    lore:
+      - "<gray>Toat icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.toat"
+  
+  trophy:
+    name: "<white><bold>Trophy Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.trophy"
+    price: 468
+    lore:
+      - "<gray>Trophy icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.trophy"
+  
+  turtle:
+    name: "<white><bold>Turtle Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.turtle"
+    price: 468
+    lore:
+      - "<gray>Turtle icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.turtle"
+  
+  water:
+    name: "<white><bold>Water Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.water"
+    price: 468
+    lore:
+      - "<gray>Water icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.water"
+  
+  winniethepooh:
+    name: "<white><bold>Winnie The Pooh Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.winniethepooh"
+    price: 468
+    lore:
+      - "<gray>Winnie The Pooh icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.winniethepooh"
+  
+  wonderwoman:
+    name: "<white><bold>Wonder Woman Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.wonderwoman"
+    price: 468
+    lore:
+      - "<gray>Wonder Woman icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.wonderwoman"
+  
+  yoda:
+    name: "<white><bold>Yoda Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.yoda"
+    price: 468
+    lore:
+      - "<gray>Yoda icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.yoda"
+  
+  yoshi:
+    name: "<white><bold>Yoshi Tag"
+    tag-string: "&f"
+    permission: "bharatcore.tag.yoshi"
+    price: 468
+    lore:
+      - "<gray>Yoshi icon tag."
+    commands:
+      - "[givepermission] bharatcore.tag.yoshi"

@@ -1,0 +1,267 @@
+# ··························································································
+# : ____       _                _   _       _     ____      _                 _          _ :
+# :|  _ \  ___| |_   ___  _____| | | |_   _| |__ |  _ \ ___| | ___   __ _  __| | ___  __| |:
+# :| | | |/ _ \ | | | \ \/ / _ \ |_| | | | | '_ \| |_) / _ \ |/ _ \ / _` |/ _` |/ _ \/ _` |:
+# :| |_| |  __/ | |_| |>  <  __/  _  | |_| | |_) |  _ <  __/ | (_) | (_| | (_| |  __/ (_| |:
+# :|____/ \___|_|\__,_/_/\_\___|_| |_|\__,_|_.__/|_| \_\___|_|\___/ \__,_|\__,_|\___|\__,_|:
+# ··························································································
+# AUTHOR: BharatMC
+# WIKI: https://strafbefehl.github.io/BharatHubDocs/welcome
+# Copyright (c) Lewis D 2017-2022. All rights reserved.
+# Support: https://discord.gg/uQkg8ZeHzK
+#--------
+# CUSTOM MENUS
+#   You can add more menus to the "BharatHub/menus" directory,
+#   copy and paste the default, server selector, menu and edit the file.
+#   Use the name of the file as the action ID.
+#--------
+# BUILT IN PLUGIN PLACEHOLDERS:
+#
+#   %player% - Returns player name
+#   %location% - Returns player location
+#   %online% - Returns number of players online
+#   %online_max% - Returns number of max player slots
+# 
+#        *** USE PLACEHOLDERAPI TO GET MORE ***
+#  (https://www.spigotmc.org/resources/placeholderapi.6245/)
+#--------
+# ACTIONS:
+#
+# [MESSAGE] - Send a message to the player
+# [BROADCAST] - Broadcast a message to everyone
+# [TITLE] e.g. MainTitle;Subtitle;FadeIn;Stay:FadeOut - Send the player a title message
+# [ACTIONBAR] Send an actionbar message
+# [SOUND] - Send the player a sound
+# [COMMAND] - Execute a command as the player
+# [CONSOLE] - Execute a command as console
+# [GAMEMODE] - Change a players' gamemode
+# [PROXY] - Send a player to a server
+# [EFFECT] e.g. EFFECT;LEVEL - Give a potion effect
+# [MENU] - Open a menu from (plugins/DeluxeHub/menus)
+# [CLOSE] - Close an open inventory gui
+#--------
+# MESSAGE FORMATTING:
+# HEX colors formatting: {#FFFFFF} and for Gradients {#12C2E9} Your Message {/#C471ED}
+# <center> Centered message! </center> - Centers a message in chat
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# | GENERAL SETTINGS                         |
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+
+# Check for latest GitHub updates (recommended).
+check-updates: true
+version: 3.7.0
+
+# If you use multiple worlds set this to true
+multiple_worlds: false
+
+# Disable specific worlds
+disabled-worlds:
+  # Should we invert the list making it a whitelist rather than a blacklist?
+  invert: false
+  # List your disabled worlds HERE or "worlds: []" to disable
+  worlds:
+    - world_nether
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# | BUILD MODE                               |
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+
+build_mode:
+  # Should privileged players see an actionbar message when build mode is turned on?
+  use_actionbar_message: true
+
+# Removed redundant Scoreboard and Tablist sections
+
+# Removed redundant Announcements section
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# | LAUNCHPAD                                |
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+
+launchpad:
+  # Should the launchpad feature be enabled ?
+  enabled: true
+  # Launch power for launchpad (max 4.0)
+  launch_power: 3.0
+  launch_power_y: 1.0
+  # Top and bottom block required to make a launchpad
+  top_block: STONE_PRESSURE_PLATE
+  bottom_block: REDSTONE_BLOCK
+  # Actions executed upon use of a launchpad
+  actions:
+    - '[SOUND] entity.bat.takeoff'
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# | PARKOUR                                  |
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+
+parkour:
+  # Should the parkour feature be enabled?
+  enabled: true
+  # Blocks used for parkour logic
+  start_block: GOLD_BLOCK
+  end_block: DIAMOND_BLOCK
+  checkpoint_block: IRON_BLOCK
+  # The Y-coordinate below which the player fails and teleports back
+  fail_y_level: 0.0
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# | PLAYER HIDER                             |
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+
+player_hider:
+  # Should the player hider feature be enabled?
+  enabled: true
+  # Slot the item should be given to?
+  slot: 8
+  # Cooldown for toggling visibility (in seconds)
+  cooldown: 3
+  show_item:
+    material: LIME_DYE
+    amount: 1
+    display_name: '&a&lVisibility &8&l> &aVisible'
+    lore:
+      - '&7Right-click to &chide&7 players!'
+  hide_item:
+    material: GRAY_DYE
+    amount: 1
+    display_name: '&a&lVisibility &8&l> &cHidden'
+    lore:
+      - '&7Right-click to &ashow&7 players!'
+
+# Chat Management (Swear filter and command block removed)
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# | WORLD EVENT SETTINGS                     |
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+
+world_settings:
+  # Player
+  disable_hunger_loss: true
+  disable_fall_damage: true
+  disable_player_pvp: true
+  disable_void_death: true
+  disable_fire_damage: true
+  disable_drowning: true
+  disable_off_hand_swap: true # Requires 1.9+
+  # Misc
+  disable_weather_change: true
+  disable_death_message: true
+  disable_mob_spawning: true
+  # Item entities
+  disable_item_drop: true
+  disable_item_pickup: true
+  # Blocks
+  disable_block_break: true
+  disable_block_place: true
+  disable_block_interact: true # Chest, furnace, crop tample, etc
+  disable_block_burn: true
+  disable_block_fire_spread: true
+  disable_block_leaf_decay: true
+
+
+join_settings:
+  # Should we teleport the player to the spawn point (if set) on join?
+  spawn_join: true
+  # Which slot should the player be holding when they join? (0-8)
+  join_hotbar_slot: 4
+  # Should we heal the player?
+  heal: true
+  # Should we extinguish the player?
+  extinguish: true
+  # Should we clear their inventory?
+  clear_inventory: false
+  # Spawn a firework on join
+  firework:
+    # Should we send a firework on join?
+    enabled: true
+    # Should we only send the firework on their first join?
+    first_join_only: true
+
+  # Join Burst (Speed boost + sound)
+  burst:
+    # Should we give a small burst on join?
+    enabled: true
+
+    type: BALL_LARGE
+    power: 1
+    flicker: true
+    trail: true
+    colors:
+      - AQUA
+      - RED
+      - TEAL
+      - WHITE
+
+
+custom_join_items:
+  # Should custom join items be enabled?
+  enabled: true
+  # Should we prevent them from moving/dropping the items?
+  disable_inventory_movement: true
+
+  items:
+    server_selector:
+      material: NETHER_STAR
+      amount: 1
+      slot: 4
+      display_name: "{#9863E7}Server Selector{/#545eb6}"
+      lore:
+        - "&7Right-click to open the server selector!"
+      actions:
+        - "[MENU] serverselector"
+
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+# | PVP MODE                                 |
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+pvp_mode:
+  enabled: true
+  # Slot the item should be given to?
+  slot: 7
+  # Time to enable PvP (in seconds)
+  time_to_enable: 2
+  # Time to disable PvP (in seconds)
+  time_to_disable: 5
+  switcher:
+    material: DIAMOND_SWORD
+    amount: 1
+    pvp_on:
+      display_name: '&cPvP Mode &8&l> &aEnabled'
+      lore:
+        - '&7Hold for 5 seconds to &cdisable&7 PvP mode!'
+    pvp_off:
+      display_name: '&cPvP Mode &8&l> &cDisabled'
+      lore:
+        - '&7Hold for 5 seconds to &aenable&7 PvP mode!'
+  items:
+    sword:
+      material: NETHERITE_SWORD
+      amount: 1
+      enchantments:
+        - SHARPNESS: 1
+        - UNBREAKING: 3
+        - FIRE_ASPECT: 1
+    helmet:
+      material: NETHERITE_HELMET
+      amount: 1
+    chestplate:
+      material: NETHERITE_CHESTPLATE
+      amount: 1
+    leggings:
+      material: NETHERITE_LEGGINGS
+      amount: 1
+    boots:
+      material: NETHERITE_BOOTS
+      amount: 1
+    other:
+      - material: GOLDEN_APPLE
+        amount: 16
+      - material: BOW
+        amount: 1
+        enchantments:
+          - INFINITY: 1
+          - UNBREAKING: 3
+      - material: ARROW
+        amount: 1
+

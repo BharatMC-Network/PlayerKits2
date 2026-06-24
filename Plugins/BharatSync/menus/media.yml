@@ -1,0 +1,157 @@
+menu_title: Media Rank | Menu
+open_command: media
+size: 27
+items:
+  item_0:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 0
+    display_name: '&7'
+    hide_attributes: true
+  item_1:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 1
+    display_name: '&7'
+    hide_attributes: true
+  item_2:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 2
+    display_name: '&7'
+    hide_attributes: true
+  item_3:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 3
+    display_name: '&7'
+    hide_attributes: true
+  item_4:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 4
+    display_name: '&7'
+    hide_attributes: true
+  item_5:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 5
+    display_name: '&7'
+    hide_attributes: true
+  item_6:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 6
+    display_name: '&7'
+    hide_attributes: true
+  item_7:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 7
+    display_name: '&7'
+    hide_attributes: true
+  item_8:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 8
+    display_name: '&7'
+    hide_attributes: true
+  item_9:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 9
+    display_name: '&7'
+    hide_attributes: true
+  item_10:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 10
+    display_name: '&7'
+    hide_attributes: true
+  item_11:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 11
+    display_name: '&7'
+    hide_attributes: true
+  item_12:
+    material: AXOLOTL_SPAWN_EGG
+    slot: 13
+    display_name: '&f %player_name%'
+    lore:
+    - '&7Requirements'
+    - ''
+    - '&#FD6DEE● &f100 Subscribers'
+    - ''
+    - '&#FD6DEE● &f100 Average views per'
+    - '&#FD6DEE● &fVideo or 500 views per short'
+    - ''
+    - '&#FD6DEE● &fNo IndiaMC videos?'
+    - '&#FD6DEE● &fRequirements are tripled'
+    - ''
+    - '&e▶ &l&nCLICK&e to Apply'
+    hide_attributes: true
+    click_commands:
+      - '[sound] UI_BUTTON_CLICK'
+      - '[message] &r'
+      - '[message] &fApply &#FF14C9Media &f@ &f&nhttps://discord.gg/mrUfr4zg3U'
+      - '[message] &r'
+      - '[close]'
+  item_13:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 12
+    display_name: '&7'
+    hide_attributes: true
+  item_14:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 14
+    display_name: '&7'
+    hide_attributes: true
+  item_15:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 15
+    display_name: '&7'
+    hide_attributes: true
+  item_16:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 16
+    display_name: '&7'
+    hide_attributes: true
+  item_17:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 17
+    display_name: '&7'
+    hide_attributes: true
+  item_18:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 18
+    display_name: '&7'
+    hide_attributes: true
+  item_19:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 19
+    display_name: '&7'
+    hide_attributes: true
+  item_20:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 20
+    display_name: '&7'
+    hide_attributes: true
+  item_21:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 21
+    display_name: '&7'
+    hide_attributes: true
+  item_22:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 22
+    display_name: '&7'
+    hide_attributes: true
+  item_23:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 23
+    display_name: '&7'
+    hide_attributes: true
+  item_24:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 24
+    display_name: '&7'
+    hide_attributes: true
+  item_25:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 25
+    display_name: '&7'
+    hide_attributes: true
+  item_26:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: 26
+    display_name: '&7'
+    hide_attributes: true

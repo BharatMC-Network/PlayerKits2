@@ -1,0 +1,67 @@
+# BMC-Orders Configuration
+
+# Default limit of active orders per player (-1 = unlimited)
+# Override per-player via permission: order.limit.X
+default-max-orders: 5
+
+# Price limits per item (-1 = no limit)
+minimum-price-per-item: 1
+maximum-price-per-item: -1
+
+# Amount limits per order (-1 = no limit)
+minimum-items-per-order: 1
+maximum-items-per-order: -1
+
+# Broadcast to all online players when a new order is created
+announce-orders: true
+announce-message: '&#00fc88[Orders] &7» &a{owner} &7posted an order for &6{amount}x {item} &7at &#00fc88${price} &7each!'
+
+# When delivering, ignore display name & lore — match only material type
+delivering-ignore-lore: true
+
+# Expiry: seconds after creation until the order can no longer be fulfilled
+expire-time-seconds: 604800  # 7 days
+
+# Deletion: seconds after expiry until the order is permanently purged
+deletion-time-seconds: 604800  # 7 days
+
+economy:
+  currency-format: "#,##0.##"
+  abbreviations:
+    enabled: true
+    formats:
+      - 'K'
+      - 'M'
+      - 'B'
+      - 'T'
+
+database:
+  # Centralized Database Pool (Highly Recommended)
+  # If true, the plugin will share the connection pool from Bharat-core.
+  # This automatically inherits the correct production database (PostgreSQL/MySQL/H2)
+  # and prevents maintaining duplicate configuration.
+  use-core-database: true
+
+  # Table Prefix
+  table-prefix: bmc_orders_
+
+  # Local MySQL/MariaDB Configuration (Only used if use-core-database is false)
+  host: localhost
+  port: 3306
+  database: bharatmc
+  username: root
+  password: password
+
+sounds:
+  gui-click:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+  success:
+    enabled: true
+    sound: ENTITY_PLAYER_LEVELUP
+  error:
+    enabled: true
+    sound: ENTITY_VILLAGER_NO
+  delivery:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP

@@ -1,0 +1,279 @@
+title: "<dark_gray>Name Color Selector - Page {page}/{max_page}"
+size: 54
+
+color-slots:
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+
+filler:
+  material: BLACK_STAINED_GLASS_PANE
+  name: " "
+  slots: [0,1,2,3,4,5,6,7,8,9, 17,18, 26,27, 35,36,37,38,39,40,41,42,43,44, 45,46,47,48,49,50,51,52,53]
+
+next-page:
+  slot: 50
+  material: ARROW
+  name: "<green>Next Page"
+
+prev-page:
+  slot: 48
+  material: ARROW
+  name: "<red>Previous Page"
+
+close-button:
+  slot: 49
+  material: BARRIER
+  name: "<red><bold>CLOSE"
+
+reset-button:
+  slot: 45
+  material: CAULDRON
+  name: "<red><bold>CLEAR NAME COLOR"
+  lore:
+    - "<gray>Click to reset to default name color."
+
+status-lores:
+  equipped:
+    - ""
+    - "<green>■ <bold>CURRENTLY EQUIPPED"
+  unlocked:
+    - ""
+    - "<green>■ Status: Unlocked"
+    - "<yellow>► Click to equip!"
+  locked:
+    - ""
+    - "<red>■ Status: Locked"
+    - "<#FFD300>₹ <white>Price: <#FFD300>{price} Coins"
+    - "<gray>Click to purchase this name color!"
+
+# ---------------------------------------------
+# price:    (integer) — BMC Coin cost in the coinshop.
+#           Remove this field to hide the item from shop.
+# commands: (list)    — DeluxeMenus-style actions on purchase.
+#           Leave empty to auto-grant the permission node: bharatcore.namecolor.<id>
+# ---------------------------------------------
+name-colors:
+  # ================= LOW TIER SOLIDS: 29 Rs = 348 Coins =================
+  white:
+    name: "<white>White Name Color"
+    tag-string: "<white>"
+    display-material: WHITE_DYE
+    price: 0
+    lore:
+      - "<gray>A clean, classic white name."
+  gray:
+    name: "<gray>Gray Name Color"
+    tag-string: "<gray>"
+    display-material: LIGHT_GRAY_DYE
+    price: 0
+    lore:
+      - "<gray>A subtle gray name."
+  dark_gray:
+    name: "<dark_gray>Dark Gray Name Color"
+    tag-string: "<dark_gray>"
+    display-material: GRAY_DYE
+    price: 348
+    lore:
+      - "<gray>A dark charcoal name."
+  black:
+    name: "<black>Black Name Color"
+    tag-string: "<black>"
+    display-material: BLACK_DYE
+    price: 348
+    lore:
+      - "<gray>A deep, mysterious black name."
+
+  # ================= MEDIUM TIER SOLIDS: 49 Rs = 588 Coins =================
+  red:
+    name: "<red>Red Name Color"
+    tag-string: "<red>"
+    display-material: RED_DYE
+    price: 588
+    lore:
+      - "<gray>A vibrant ruby red name."
+  dark_red:
+    name: "<dark_red>Dark Red Name Color"
+    tag-string: "<dark_red>"
+    display-material: RED_DYE
+    price: 588
+    lore:
+      - "<gray>A dark crimson name."
+  gold:
+    name: "<gold>Gold Name Color"
+    tag-string: "<gold>"
+    display-material: ORANGE_DYE
+    price: 588
+    lore:
+      - "<gray>A rich golden orange name."
+  yellow:
+    name: "<yellow>Yellow Name Color"
+    tag-string: "<yellow>"
+    display-material: YELLOW_DYE
+    price: 0
+    lore:
+      - "<gray>A bright sunny yellow name."
+  green:
+    name: "<green>Green Name Color"
+    tag-string: "<green>"
+    display-material: LIME_DYE
+    price: 588
+    lore:
+      - "<gray>A vibrant lime green name."
+  dark_green:
+    name: "<dark_green>Dark Green Name Color"
+    tag-string: "<dark_green>"
+    display-material: GREEN_DYE
+    price: 588
+    lore:
+      - "<gray>A deep forest green name."
+  aqua:
+    name: "<aqua>Aqua Name Color"
+    tag-string: "<aqua>"
+    display-material: CYAN_DYE
+    price: 588
+    lore:
+      - "<gray>A refreshing cyan name."
+  dark_aqua:
+    name: "<dark_aqua>Dark Aqua Name Color"
+    tag-string: "<dark_aqua>"
+    display-material: CYAN_DYE
+    price: 588
+    lore:
+      - "<gray>A deep teal name."
+  blue:
+    name: "<blue>Blue Name Color"
+    tag-string: "<blue>"
+    display-material: LIGHT_BLUE_DYE
+    price: 588
+    lore:
+      - "<gray>A light sky blue name."
+  dark_blue:
+    name: "<dark_blue>Dark Blue Name Color"
+    tag-string: "<dark_blue>"
+    display-material: BLUE_DYE
+    price: 588
+    lore:
+      - "<gray>A deep royal blue name."
+  light_purple:
+    name: "<light_purple>Light Purple Name Color"
+    tag-string: "<light_purple>"
+    display-material: PINK_DYE
+    price: 588
+    lore:
+      - "<gray>A soft lavender pink name."
+  dark_purple:
+    name: "<dark_purple>Dark Purple Name Color"
+    tag-string: "<dark_purple>"
+    display-material: PURPLE_DYE
+    price: 588
+    lore:
+      - "<gray>A rich royal purple name."
+
+  # ================= STANDARD GRADIENTS: 99 Rs = 1188 Coins =================
+  fire:
+    name: "<gradient:#ff0000:#ffff00><bold>Inferno Fire"
+    tag-string: "<gradient:#ff0000:#ffff00>"
+    price: 1188
+    lore:
+      - "<gray>A blazing fire gradient for your name."
+  ocean:
+    name: "<gradient:#0000ff:#00ffff><bold>Deep Ocean"
+    tag-string: "<gradient:#0000ff:#00ffff>"
+    price: 1188
+    lore:
+      - "<gray>A deep blue gradient for your name."
+  sunset:
+    name: "<gradient:#ff4500:#ff8c00><bold>Sunset"
+    tag-string: "<gradient:#ff4500:#ff8c00>"
+    price: 1188
+    lore:
+      - "<gray>A warm sunset horizon gradient."
+  amethyst:
+    name: "<gradient:#9b59b6:#8e44ad><bold>Amethyst"
+    tag-string: "<gradient:#9b59b6:#8e44ad>"
+    price: 1188
+    lore:
+      - "<gray>A majestic purple crystal gradient."
+  toxic:
+    name: "<gradient:#00ff00:#2ecc71><bold>Toxic"
+    tag-string: "<gradient:#00ff00:#2ecc71>"
+    price: 1188
+    lore:
+      - "<gray>A radioactive neon green gradient."
+
+  # ================= DELUXE GRADIENTS: 199 Rs = 2388 Coins =================
+  galaxy:
+    name: "<gradient:#1904E5:#BC04E5><bold>Galaxy"
+    tag-string: "<gradient:#1904E5:#BC04E5>"
+    price: 2388
+    lore:
+      - "<gray>A deep space cosmic pink-purple galaxy."
+  pastel_dreams:
+    name: "<gradient:#ffb6c1:#add8e6><bold>Pastel Dreams"
+    tag-string: "<gradient:#ffb6c1:#add8e6>"
+    price: 2388
+    lore:
+      - "<gray>A soft, beautiful cotton candy pastel pink and blue."
+  gold:
+    name: "<gradient:#ffd700:#ffb300><bold>Solid Gold"
+    tag-string: "<gradient:#ffd700:#ffb300>"
+    price: 2388
+    lore:
+      - "<gray>An extremely premium pure gold glowing effect."
+  crimson_nights:
+    name: "<gradient:#800000:#dc143c><bold>Crimson Nights"
+    tag-string: "<gradient:#800000:#dc143c>"
+    price: 2388
+    lore:
+      - "<gray>A deep, blood-red velvet aesthetic."
+
+  # ================= PREMIUM / CHARITY GRADIENTS: 299 Rs = 3588 Coins =================
+  beyond_blue_25:
+    name: "<gradient:#59EAA4:#089CCC><bold>Beyond Blue $25"
+    tag-string: "<gradient:#59EAA4:#089CCC>"
+    price: 3588
+    lore:
+      - "<gray>A beautiful teal to ocean blue gradient."
+  beyond_blue_300:
+    name: "<gradient:#59EAA4:#CD03FF><bold>Beyond Blue $300"
+    tag-string: "<gradient:#59EAA4:#CD03FF>"
+    price: 3588
+    lore:
+      - "<gray>A teal to cosmic purple premium gradient."
+  make_a_wish:
+    name: "<gradient:#f74fdb:#940ee2><bold>Make-A-Wish"
+    tag-string: "<gradient:#f74fdb:#940ee2>"
+    price: 3588
+    lore:
+      - "<gray>A bright pink to royal purple charity gradient."
+  special_effect:
+    name: "<gradient:#ffd728:#ff7328><bold>SpecialEffect"
+    tag-string: "<gradient:#ffd728:#ff7328>"
+    price: 3588
+    lore:
+      - "<gray>A vibrant gold and orange charity gradient."
+  water_org:
+    name: "<gradient:#33E7FF:#0368FF><bold>Water.org"
+    tag-string: "<gradient:#33E7FF:#0368FF>"
+    price: 3588
+    lore:
+      - "<gray>A refreshing sky blue to deep blue gradient."

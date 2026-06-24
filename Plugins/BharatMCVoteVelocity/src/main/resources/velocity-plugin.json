@@ -1,0 +1,14 @@
+{
+  "id": "bharatmcvotevelocity",
+  "name": "BharatMC Vote Velocity",
+  "version": "1.0.0",
+  "description": "Velocity plugin to forward NuVotifier votes to BharatMC backend",
+  "authors": ["BharatMC"],
+  "main": "net.bharatmc.vote.velocity.BharatMCVoteVelocity",
+  "dependencies": [
+    {
+      "id": "nuvotifier",
+      "optional": false
+    }
+  ]
+}

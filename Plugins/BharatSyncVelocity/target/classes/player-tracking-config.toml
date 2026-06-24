@@ -1,0 +1,52 @@
+# Player Tracking Configuration
+# This file configures the player tracking system for the Velocity plugin
+
+[tracking]
+# Enable or disable player tracking
+enabled = true
+
+# How often to collect and send player data (in seconds)
+interval = 60
+
+# Maximum number of servers to track
+max_servers = 50
+
+# Batch size for data processing
+batch_size = 100
+
+[api]
+# Backend API configuration
+base_url = "https://api.bharatmc.net"
+endpoint = "/status/player-tracking/record"
+
+# Generated API key for authentication
+api_key = "bharatmc_e8ff94bfc000e611c1ad63435686842a83b0a573db631c235e2d1a807c22b47c"
+
+# API timeout in milliseconds
+timeout = 10000
+
+# Number of retry attempts for failed requests
+retry_attempts = 3
+
+# Delay between retries in milliseconds
+retry_delay = 1000
+
+[logging]
+# Enable detailed logging
+enabled = true
+
+# Log level: DEBUG, INFO, WARN, ERROR
+level = "INFO"
+
+# Log API requests and responses
+log_requests = true
+
+[security]
+# Require API key for requests
+require_api_key = true
+
+# Data source identifier
+data_source = "velocity_plugin"
+
+# Plugin version
+plugin_version = "1.0.0"

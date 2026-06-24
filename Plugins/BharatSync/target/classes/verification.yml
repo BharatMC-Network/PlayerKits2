@@ -1,0 +1,128 @@
+# ================================================
+# ACCOUNT LINKING CONFIGURATION
+# ================================================
+# This file controls the account linking system behavior
+# Account linking connects in-game accounts with web store accounts
+# (Config keys kept as 'verification' for backward compatibility)
+
+# ================================================
+# ACCOUNT LINKING REQUIREMENTS
+# ================================================
+# Control which operations require account linking
+
+# Require account linking for in-game coin operations
+# - false: Players can use coins immediately after joining (no linking needed)
+# - true: Players must link their account before using any coins
+require-for-ingame-operations: false
+
+# Require account linking for web store BMC coin purchases
+# - true: Players must link account before using coins on web store (recommended for security)
+# - false: Allow unlinked players to purchase on web store (NOT recommended)
+# DISABLED: Account linking not required for purchases
+require-for-webstore-purchases: false
+
+# ================================================
+# ACCOUNT MANAGEMENT
+# ================================================
+
+# Auto-create User accounts for in-game players
+# When true: Creates web store account automatically when player uses coins
+# When false: Players must register on web store first
+auto-create-accounts: true
+
+# ================================================
+# LINKING CODE SETTINGS
+# ================================================
+
+# Linking code length (6-10 recommended)
+code-length: 6
+
+# Linking code expiration time (in minutes)
+# Codes expire after this duration for security
+code-expiration-minutes: 10
+
+# Allow code reuse (not recommended for security)
+allow-code-reuse: false
+
+# Maximum linking attempts per code
+max-attempts: 3
+
+# ================================================
+# IN-GAME ACCOUNT LINKING
+# ================================================
+
+# Enable in-game account linking reminders
+# When false: No reminders sent (useful if linking not required for in-game)
+# When true: Reminds players to link their account
+enable-ingame-reminders: false
+
+# Reminder interval (in minutes)
+# How often to remind unlinked players
+reminder-interval: 60
+
+# Reminder message (supports color codes)
+reminder-message: "&7[&eBMC&7] &7Please link your account: &b%bmc_webstore_url%/profile"
+
+# ================================================
+# LINKING COMMANDS
+# ================================================
+
+# Enable /bmc link command (alias: /bmc verify)
+enable-verify-command: true
+
+# Enable /bmc check command (check account link status)
+enable-check-command: true
+
+# ================================================
+# SECURITY SETTINGS
+# ================================================
+
+# Rate limit linking code generation (per player, per hour)
+rate-limit-codes: 5
+
+# Rate limit linking attempts (per code)
+rate-limit-attempts: 3
+
+# Enable IP-based rate limiting
+enable-ip-rate-limiting: true
+
+# ================================================
+# NOTIFICATIONS
+# ================================================
+
+# Notify player when linking code is generated
+notify-code-generated: true
+
+# Notify player when account linking succeeds
+notify-verification-success: true
+
+# Notify player when account linking fails
+notify-verification-failure: true
+
+# Send notification to web store (email/webhook)
+notify-webstore: false
+
+# ================================================
+# WEB STORE INTEGRATION
+# ================================================
+
+# Web store URL for account linking
+# This is used in linking messages
+webstore-url: "https://bharatmc.net/profile"
+
+# Web store account linking page path
+verification-page-path: "/profile?verify=true"
+
+# ================================================
+# DEBUG & LOGGING
+# ================================================
+
+# Log account linking attempts (security logging)
+log-verification-attempts: true
+
+# Log failed linking attempts
+log-failed-attempts: true
+
+# Log successful account linking
+log-successful-verifications: true
+
