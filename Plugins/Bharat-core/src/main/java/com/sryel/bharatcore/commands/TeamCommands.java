@@ -36,7 +36,7 @@ public class TeamCommands {
     public void team(Player p) {
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            TeamGUI.openTeamList(p, plugin, 1);
+            TeamGUI.openNoTeamGUI(p, plugin);
         } else {
             TeamGUI.openTeamInfo(p, team);
         }

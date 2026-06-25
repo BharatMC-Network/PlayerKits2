@@ -23,8 +23,6 @@ public class MenuListener implements Listener {
             menu.onClick(event);
         } else if (event.getInventory().getHolder() instanceof com.sryel.bharatcore.utils.TeamGUI.TeamMenuHolder) {
             event.setCancelled(true);
-        } else if (event.getInventory().getHolder() instanceof com.sryel.bharatcore.gui.SkillsClaimMenu menu) {
-            menu.handleClick(event);
         }
     }
 
@@ -39,8 +37,6 @@ public class MenuListener implements Listener {
                 if (!event.getWhoClicked().hasPermission("bharatcore.endersee.edit")) event.setCancelled(true);
             }
         } else if (event.getInventory().getHolder() instanceof com.sryel.bharatcore.utils.TeamGUI.TeamMenuHolder) {
-            event.setCancelled(true);
-        } else if (event.getInventory().getHolder() instanceof com.sryel.bharatcore.gui.SkillsClaimMenu) {
             event.setCancelled(true);
         }
     }

@@ -9,6 +9,7 @@ import org.bukkit.entity.Player;
 
 import java.util.Map;
 import java.util.UUID;
+import java.util.LinkedList;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class TeleportManager {
@@ -16,7 +17,7 @@ public class TeleportManager {
     private final BharatCore plugin;
     private final Map<UUID, BCTask> activeWarmups = new ConcurrentHashMap<>();
     private final Map<UUID, Long> teleportInvulnerability = new ConcurrentHashMap<>();
-    private final Map<UUID, Location> lastLocations = new ConcurrentHashMap<>();
+    private final Map<UUID, LinkedList<Location>> lastLocations = new ConcurrentHashMap<>();
 
     public TeleportManager(BharatCore plugin) {
         this.plugin = plugin;
@@ -29,11 +30,22 @@ public class TeleportManager {
     }
 
     public void setLastLocation(UUID uuid, Location loc) {
-        lastLocations.put(uuid, loc);
+        LinkedList<Location> list = lastLocations.computeIfAbsent(uuid, k -> new LinkedList<>());
+        list.addFirst(loc);
+        if (list.size() > 5) {
+            list.removeLast();
+        }
     }
 
     public Location getLastLocation(UUID uuid) {
-        return lastLocations.get(uuid);
+        return getLastLocation(uuid, 1);
+    }
+
+    public Location getLastLocation(UUID uuid, int index) {
+        LinkedList<Location> list = lastLocations.get(uuid);
+        if (list == null || list.isEmpty()) return null;
+        if (index < 1 || index > list.size()) return null;
+        return list.get(index - 1);
     }
 
     public void teleportWithWarmup(Player player, Location target, int seconds) {

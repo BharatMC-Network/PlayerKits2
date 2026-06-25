@@ -135,6 +135,8 @@ permissions:
     description: Access to /god (invincibility toggle) perk.
   bharatcore.perks.back:
     description: Access to /back (last death location) perk.
+  bharatcore.perks.back.advanced:
+    description: Access to /back <1-5> (advanced history) perk.
   bharatcore.perks.ci:
     description: Access to /ci (clear inventory) perk.
   bharatcore.perks.enchant:

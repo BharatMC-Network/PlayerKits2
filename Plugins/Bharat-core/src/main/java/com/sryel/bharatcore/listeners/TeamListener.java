@@ -241,6 +241,14 @@ public class TeamListener implements Listener {
                 Team team = manager.getTeamByName(data);
                 if (team != null) TeamGUI.openTeamInfo(p, team);
             }
+            case "create_warp" -> {
+                p.closeInventory();
+                CC.send(p, "\n<#00fbff><bold>CREATE WARP</bold>\n<gray>Type <white>/team setwarp <name> <gray>in chat to set a warp here!\n");
+            }
+            case "create_home" -> {
+                p.closeInventory();
+                CC.send(p, "\n<#00fbff><bold>CREATE HOME</bold>\n<gray>Type <white>/team sethome <name> <gray>in chat to set a home here!\n");
+            }
             case "manage_member" -> {
                 Team team = manager.getTeam(p.getUniqueId());
                 if (team != null && team.isModerator(p.getUniqueId()) && data != null) {

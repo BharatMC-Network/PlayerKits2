@@ -43,6 +43,54 @@ public class TeamGUI {
     //   [45] Glass  [46] Upgrades  [47] FriendlyFire  [48] Access  [49] EC  [50-52] Glass  [53] Disband/Leave
     // ─────────────────────────────────────────────────────────────────────────
 
+    public static void openNoTeamGUI(Player viewer, BharatCore plugin) {
+        if (viewer.getName().startsWith("*")) { // Or however Floodgate is checked
+            openBedrockNoTeamGUI(viewer, plugin);
+            return;
+        }
+
+        Inventory inv = Bukkit.createInventory(null, 27, CC.translate("&8&lBharatMC Teams"));
+
+        // [11] Create Team
+        inv.setItem(11, createItem(Material.EMERALD, "&a&lCreate Team", "close", "gui",
+                "&7Use &b/team create <name> &7to start your own team!"));
+
+        // [13] View Teams List
+        inv.setItem(13, createItem(Material.PAPER, "&e&lView Teams", "open_list", "1",
+                "&7Browse all the teams on the server."));
+
+        // [15] Top Teams
+        inv.setItem(15, createItem(Material.GOLD_BLOCK, "&6&lTop Teams", "open_top", "1",
+                "&7See the most powerful teams on the server."));
+
+        viewer.openInventory(inv);
+    }
+
+    private static void openBedrockNoTeamGUI(Player viewer, BharatCore plugin) {
+        org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
+            .title("BharatMC Teams")
+            .content("You are not currently in a team.");
+
+        List<Runnable> actions = new ArrayList<>();
+
+        form.button("§aCreate Team\n§8(Use /team create <name>)");
+        actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, viewer::closeInventory));
+
+        form.button("§eView Teams\n§8Browse all teams");
+        actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamList(viewer, plugin, 1)));
+
+        form.button("§6Top Teams\n§8View Leaderboard");
+        actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamTop(viewer, plugin)));
+
+        form.validResultHandler((f, response) -> {
+            int index = response.clickedButtonId();
+            if (index >= 0 && index < actions.size()) {
+                actions.get(index).run();
+            }
+        });
+        com.sryel.bharatcore.utils.FloodgateUtil.sendForm(viewer, form.build());
+    }
+
     public static void openTeamInfo(Player viewer, Team team) {
         if (com.sryel.bharatcore.utils.FloodgateUtil.isBedrockPlayer(viewer.getUniqueId())) {
             openBedrockTeamInfo(viewer, team);
@@ -764,8 +812,14 @@ public class TeamGUI {
         int slot = 9;
         
         if (team.getWarps().isEmpty()) {
-            inv.setItem(13, createItem(Material.BARRIER, "&cNo Warps Set", "none", null,
-                    "&7Your team has no warps set."));
+            if (isMod) {
+                inv.setItem(13, createItem(Material.EMERALD, "&a&lCreate Warp", "create_warp", team.getName(),
+                        "&7Click to create a new team warp",
+                        "&7at your current location."));
+            } else {
+                inv.setItem(13, createItem(Material.BARRIER, "&cNo Warps Set", "none", null,
+                        "&7Your team has no warps set."));
+            }
         } else {
             for (Map.Entry<String, org.bukkit.Location> entry : team.getWarps().entrySet()) {
                 if (slot >= 27) break;
@@ -799,8 +853,14 @@ public class TeamGUI {
         int slot = 9;
         
         if (team.getHomes().isEmpty()) {
-            inv.setItem(13, createItem(Material.BARRIER, "&cNo Homes Set", "none", null,
-                    "&7Your team has no homes set."));
+            if (isMod) {
+                inv.setItem(13, createItem(Material.EMERALD, "&a&lCreate Home", "create_home", team.getName(),
+                        "&7Click to set a new team home",
+                        "&7at your current location."));
+            } else {
+                inv.setItem(13, createItem(Material.BARRIER, "&cNo Homes Set", "none", null,
+                        "&7Your team has no homes set."));
+            }
         } else {
             for (Map.Entry<String, org.bukkit.Location> entry : team.getHomes().entrySet()) {
                 if (slot >= 27) break;

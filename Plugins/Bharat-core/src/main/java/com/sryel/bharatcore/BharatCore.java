@@ -57,7 +57,6 @@ public class BharatCore extends JavaPlugin {
     private com.sryel.bharatcore.manager.PerkCooldownManager perkCooldownManager;
     private com.sryel.bharatcore.manager.CombatManager combatManager;
     private com.sryel.bharatcore.hooks.WorldGuardHook worldGuardHook;
-    private com.sryel.bharatcore.managers.skills.SkillRewardManager skillRewardManager;
 
     public static BharatCore getInstance() {
         return instance;
@@ -166,11 +165,6 @@ public class BharatCore extends JavaPlugin {
         
         warpsManager = new com.sryel.bharatcore.manager.WarpsManager(this);
         
-        if (getServer().getPluginManager().getPlugin("AuraSkills") != null) {
-            this.skillRewardManager = new com.sryel.bharatcore.managers.skills.SkillRewardManager(this);
-            getServer().getPluginManager().registerEvents(new com.sryel.bharatcore.listeners.AuraSkillsListener(this), this);
-            getLogger().info("Registered AuraSkills Claim GUI Integration.");
-        }
         
         // Load Public Homes
         homesManager.loadPublicHomes();
@@ -514,7 +508,6 @@ public class BharatCore extends JavaPlugin {
     public com.sryel.bharatcore.commands.PerkCommands getPerkCommands() { return perkCommands; }
     public com.sryel.bharatcore.coinshop.CoinShopManager getCoinShopManager() { return coinShopManager; }
     public com.sryel.bharatcore.coinshop.CoinShopMessageListener getCoinShopMessageListener() { return coinShopMessageListener; }
-    public com.sryel.bharatcore.managers.skills.SkillRewardManager getSkillRewardManager() { return skillRewardManager; }
 
     public boolean isModuleEnabled(String module) {
         return getConfig().getBoolean("modules." + module, true);
@@ -654,9 +647,6 @@ public class BharatCore extends JavaPlugin {
             getServer().getPluginManager().registerEvents(perkCommands, this);
         }
 
-        if (getServer().getPluginManager().getPlugin("AuraSkills") != null) {
-            lamp.register(new com.sryel.bharatcore.commands.SkillsClaimCommand(this));
-        }
 
         if (isModuleEnabled("coinshop")) {
             coinShopManager = new com.sryel.bharatcore.coinshop.CoinShopManager(this);
