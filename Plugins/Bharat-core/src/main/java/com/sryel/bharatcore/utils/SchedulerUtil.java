@@ -182,11 +182,5 @@ public class SchedulerUtil {
             m.invoke(player);
         } catch (Exception ignored) {}
     }
-
-    /**
-     * Binary-compatibility shim for plugins compiled against older BharatCore builds
-     * where BCTask was a nested class (SchedulerUtil$BCTask) rather than a standalone type.
-     * Both this and {@link com.sryel.bharatcore.utils.BCTask} share the same cancel() contract.
-     */
-    public interface BCTask extends com.sryel.bharatcore.utils.BCTask {}
 }
+
