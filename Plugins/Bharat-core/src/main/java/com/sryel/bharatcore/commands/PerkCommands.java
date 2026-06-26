@@ -7,6 +7,7 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.WeatherType;
 import org.bukkit.block.Block;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -22,6 +23,7 @@ import revxrsal.commands.annotation.Command;
 import revxrsal.commands.annotation.Default;
 import revxrsal.commands.annotation.Description;
 import revxrsal.commands.annotation.Optional;
+import revxrsal.commands.annotation.Suggest;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
 
 import java.util.HashMap;
@@ -74,11 +76,15 @@ public class PerkCommands implements Listener {
     @Command("heal")
     @Description("Heal yourself or another player")
     @CommandPermission("bharatcore.perks.heal")
-    public void heal(Player sender, @Optional Player target) {
-        if (onCooldown(sender, "heal")) return;
+    public void heal(CommandSender sender, @Optional @Suggest("@players") Player target) {
+        if (!(sender instanceof Player) && target == null) {
+            CC.send(sender, "<red>Console usage: /heal <player>");
+            return;
+        }
+        if (sender instanceof Player sp && onCooldown(sp, "heal")) return;
 
-        Player p = (target != null) ? target : sender;
-        if (target != null && !sender.hasPermission("bharatcore.perks.heal.others")) {
+        Player p = (target != null) ? target : (Player) sender;
+        if (sender instanceof Player sp && target != null && !sp.hasPermission("bharatcore.perks.heal.others")) {
             CC.send(sender, "<red>You don't have permission to heal others!");
             return;
         }
@@ -89,7 +95,7 @@ public class PerkCommands implements Listener {
         p.getActivePotionEffects().forEach(effect -> p.removePotionEffect(effect.getType()));
 
         CC.send(p, "<green>You have been healed!");
-        if (target != null && target != sender) {
+        if (target != null) {
             CC.send(sender, "<green>You healed <white>" + target.getName() + "<green>!");
         }
     }
@@ -97,11 +103,15 @@ public class PerkCommands implements Listener {
     @Command("feed")
     @Description("Restore your hunger")
     @CommandPermission("bharatcore.perks.feed")
-    public void feed(Player sender, @Optional Player target) {
-        if (onCooldown(sender, "feed")) return;
+    public void feed(CommandSender sender, @Optional @Suggest("@players") Player target) {
+        if (!(sender instanceof Player) && target == null) {
+            CC.send(sender, "<red>Console usage: /feed <player>");
+            return;
+        }
+        if (sender instanceof Player sp && onCooldown(sp, "feed")) return;
 
-        Player p = (target != null) ? target : sender;
-        if (target != null && !sender.hasPermission("bharatcore.perks.feed.others")) {
+        Player p = (target != null) ? target : (Player) sender;
+        if (sender instanceof Player sp && target != null && !sp.hasPermission("bharatcore.perks.feed.others")) {
             CC.send(sender, "<red>You don't have permission to feed others!");
             return;
         }
@@ -109,7 +119,7 @@ public class PerkCommands implements Listener {
         p.setFoodLevel(20);
         p.setSaturation(20);
         CC.send(p, "<green>Your hunger has been restored!");
-        if (target != null && target != sender) {
+        if (target != null) {
             CC.send(sender, "<green>You fed <white>" + target.getName() + "<green>!");
         }
     }
@@ -429,23 +439,27 @@ public class PerkCommands implements Listener {
     @Command({"ext", "extinguish"})
     @Description("Extinguish fire on yourself or another player")
     @CommandPermission("bharatcore.perks.ext")
-    public void ext(Player sender, @Optional Player target) {
-        if (onCooldown(sender, "ext")) return;
+    public void ext(CommandSender sender, @Optional @Suggest("@players") Player target) {
+        if (!(sender instanceof Player) && target == null) {
+            CC.send(sender, "<red>Console usage: /ext <player>");
+            return;
+        }
+        if (sender instanceof Player sp && onCooldown(sp, "ext")) return;
 
-        Player p = (target != null) ? target : sender;
-        if (target != null && !sender.hasPermission("bharatcore.perks.ext.others")) {
+        Player p = (target != null) ? target : (Player) sender;
+        if (sender instanceof Player sp && target != null && !sp.hasPermission("bharatcore.perks.ext.others")) {
             CC.send(sender, "<red>You don't have permission to extinguish others!");
             return;
         }
 
         if (p.getFireTicks() <= 0) {
-            CC.send(sender, "<yellow>" + (p == sender ? "You are" : p.getName() + " is") + " not on fire!");
+            CC.send(sender, "<yellow>" + p.getName() + " is not on fire!");
             return;
         }
 
         p.setFireTicks(0);
         CC.send(p, "<green>You have been extinguished!");
-        if (target != null && target != sender) {
+        if (target != null) {
             CC.send(sender, "<green>You extinguished <white>" + target.getName() + "<green>!");
         }
     }
@@ -453,46 +467,49 @@ public class PerkCommands implements Listener {
     @Command("god")
     @Description("Toggle invincibility for yourself or another player")
     @CommandPermission("bharatcore.perks.god")
-    public void god(Player sender, @Optional Player target) {
-        if (onCooldown(sender, "god")) return;
+    public void god(CommandSender sender, @Optional @Suggest("@players") Player target) {
+        if (!(sender instanceof Player) && target == null) {
+            CC.send(sender, "<red>Console usage: /god <player>");
+            return;
+        }
+        if (sender instanceof Player sp && onCooldown(sp, "god")) return;
 
-        Player p = (target != null) ? target : sender;
-        if (target != null && !sender.hasPermission("bharatcore.perks.god.others")) {
+        Player p = (target != null) ? target : (Player) sender;
+        if (sender instanceof Player sp && target != null && !sp.hasPermission("bharatcore.perks.god.others")) {
             CC.send(sender, "<red>You don't have permission to toggle god mode for others!");
             return;
         }
 
         boolean nowGod = godPlayers.add(p.getUniqueId());
         if (!nowGod) {
-            // Was already in set → toggle off
             godPlayers.remove(p.getUniqueId());
             CC.send(p, "<red><bold>✗</bold> <gray>God mode <red>disabled<gray>.");
-            if (target != null && target != sender) {
-                CC.send(sender, "<gray>Disabled god mode for <white>" + p.getName() + "<gray>.");
-            }
+            CC.send(sender, "<gray>Disabled god mode for <white>" + p.getName() + "<gray>.");
         } else {
             CC.send(p, "<green><bold>✔</bold> <gray>God mode <green>enabled<gray>.");
-            if (target != null && target != sender) {
-                CC.send(sender, "<gray>Enabled god mode for <white>" + p.getName() + "<gray>.");
-            }
+            CC.send(sender, "<gray>Enabled god mode for <white>" + p.getName() + "<gray>.");
         }
     }
 
     @Command({"ci", "clearinventory", "clearinv"})
-    @Description("Clear your own inventory")
+    @Description("Clear your own or another player's inventory")
     @CommandPermission("bharatcore.perks.ci")
-    public void clearInventory(Player sender, @Optional Player target) {
-        if (onCooldown(sender, "ci")) return;
+    public void clearInventory(CommandSender sender, @Optional @Suggest("@players") Player target) {
+        if (!(sender instanceof Player) && target == null) {
+            CC.send(sender, "<red>Console usage: /ci <player>");
+            return;
+        }
+        if (sender instanceof Player sp && onCooldown(sp, "ci")) return;
 
-        Player p = (target != null) ? target : sender;
-        if (target != null && !sender.hasPermission("bharatcore.perks.ci.others")) {
+        Player p = (target != null) ? target : (Player) sender;
+        if (sender instanceof Player sp && target != null && !sp.hasPermission("bharatcore.perks.ci.others")) {
             CC.send(sender, "<red>You don't have permission to clear others' inventory!");
             return;
         }
 
         p.getInventory().clear();
         CC.send(p, "<green>Your inventory has been cleared!");
-        if (target != null && target != sender) {
+        if (target != null) {
             CC.send(sender, "<green>Cleared <white>" + p.getName() + "'s<green> inventory!");
         }
     }
