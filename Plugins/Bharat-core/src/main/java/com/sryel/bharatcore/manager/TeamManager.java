@@ -750,10 +750,11 @@ public class TeamManager {
 
     public int getBaseLimit(UUID uuid) {
         org.bukkit.OfflinePlayer op = Bukkit.getOfflinePlayer(uuid);
-        if (!op.isOnline()) return plugin.getConfig().getInt("team-settings.max-members", 5);
+        int configDefault = plugin.getConfig().getInt("team-settings.default-max-members", 8);
+        if (!op.isOnline()) return configDefault;
         org.bukkit.entity.Player p = op.getPlayer();
-        if (p == null) return plugin.getConfig().getInt("team-settings.max-members", 5);
-        
+        if (p == null) return configDefault;
+
         if (p.isOp() || p.hasPermission("bharatcore.admin") || p.hasPermission("bharatcore.team.max.*")) return 100;
 
         int highest = 0;
@@ -767,7 +768,7 @@ public class TeamManager {
             }
         }
 
-        return highest > 0 ? highest : plugin.getConfig().getInt("team-settings.max-members", 5);
+        return highest > 0 ? highest : configDefault;
     }
 
     public int getTotalLimit(Team team) {
