@@ -231,10 +231,12 @@ public class CommandJobManager {
 
             // Validate player with Bedrock name variations (dot prefix, case insensitive)
             Player player = findPlayerWithVariations(job.getPlayer());
-            if (player == null) {
+            if (player == null && !job.isForceExecute()) {
                 // Enhanced offline player handling
                 handleOfflinePlayer(job);
                 return false;
+            } else if (player == null && job.isForceExecute()) {
+                logger.info("⚡ Force execute: Bypassing offline player check for " + job.getPlayer());
             }
 
             // Validate server - handle global/all/lobby as universal servers
@@ -258,19 +260,25 @@ public class CommandJobManager {
                     jobServer.equalsIgnoreCase("any"));
 
             // Execute if server matches OR if it's a global server (execute on any server
-            // where player is online)
+            // where player is online) OR if force execute is enabled
             if (!isGlobalServer && !jobServer.equalsIgnoreCase(currentServer)) {
-                logger.info("🔄 Player " + job.getPlayer() + " is on wrong server (" + currentServer
-                        + "), queuing for correct server (" + jobServer + ")");
+                if (job.isForceExecute()) {
+                    logger.info("⚡ Force execute: Bypassing server check for " + job.getPlayer() + " (Job Server: " + jobServer + ", Current: " + currentServer + ")");
+                } else {
+                    logger.info("🔄 Player " + job.getPlayer() + " is on wrong server (" + currentServer
+                            + "), queuing for correct server (" + jobServer + ")");
 
-                // Store job for when player switches to correct server
-                offlinePlayerJobs.put(job.getId(), new OfflinePlayerJob(job, System.currentTimeMillis()));
-                apiClient.updateCommandStatus(job.getId(), "Pending",
-                            "Player on wrong server - waiting for server switch");
+                    // Store job for when player switches to correct server
+                    offlinePlayerJobs.put(job.getId(), new OfflinePlayerJob(job, System.currentTimeMillis()));
+                    apiClient.updateCommandStatus(job.getId(), "Pending",
+                                "Player on wrong server - waiting for server switch");
 
-                // Send helpful message to player using new message system
-                plugin.getMessageSender().sendMessage(player.getName(), "command.wrong_server");
-                return false;
+                    // Send helpful message to player using new message system
+                    if (player != null) {
+                        plugin.getMessageSender().sendMessage(player.getName(), "command.wrong_server");
+                    }
+                    return false;
+                }
             }
 
             if (isGlobalServer) {
@@ -467,12 +475,16 @@ public class CommandJobManager {
                                     // FIX #6: If crate API returned FAIL for other reasons, fall through to dispatchCommand
                                 } else {
                                     // FIX #6: Player offline - queue instead of falling through to dispatchCommand
-                                    logger.info("👤 Player " + targetPlayer + " offline for crate give - queuing locally");
-                                    offlinePlayerJobs.put(job.getId(), new OfflinePlayerJob(job, System.currentTimeMillis()));
-                                    if (job.getId() != null && !job.getId().startsWith("local_")) {
-                                        apiClient.updateCommandStatus(job.getId(), "Pending", "Player offline - waiting for join");
+                                    if (job.isForceExecute()) {
+                                        logger.info("⚡ Force execute: Bypassing crate offline queue for " + targetPlayer);
+                                    } else {
+                                        logger.info("👤 Player " + targetPlayer + " offline for crate give - queuing locally");
+                                        offlinePlayerJobs.put(job.getId(), new OfflinePlayerJob(job, System.currentTimeMillis()));
+                                        if (job.getId() != null && !job.getId().startsWith("local_")) {
+                                            apiClient.updateCommandStatus(job.getId(), "Pending", "Player offline - waiting for join");
+                                        }
+                                        return;
                                     }
-                                    return;
                                 }
                             }
                         }
@@ -565,7 +577,9 @@ public class CommandJobManager {
                         // Hard errors
                         if (lower.contains("error") || lower.contains("fail") || lower.contains("not found") || 
                             lower.contains("invalid") || lower.contains("usage") || lower.contains("denied") || 
-                            lower.contains("does not exist") || lower.contains("not online")) {
+                            lower.contains("does not exist") || lower.contains("not online") ||
+                            lower.contains("must be a player") || lower.contains("player only") ||
+                            lower.contains("only players can") || lower.contains("console cannot")) {
                             
                             // False positive protection
                             if (!lower.contains("successfully") && !lower.contains("given")) {

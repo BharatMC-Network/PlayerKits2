@@ -33,6 +33,7 @@ public class PinataManager implements Listener {
     private final BharatSync plugin;
     private final PinataConfigManager configManager;
     private Llama activePinata = null;
+    private org.bukkit.scheduler.BukkitTask locationBroadcastTask = null;
     
     // FSM State
     private int hitCounter = 0;
@@ -141,19 +142,53 @@ public class PinataManager implements Listener {
         
         Location spawnLoc = findSafeSpawn(pos1, pos2);
         
-        activePinata = (Llama) spawnLoc.getWorld().spawnEntity(spawnLoc, EntityType.LLAMA);
-        activePinata.setCustomName(configManager.getPinataName());
-        activePinata.setCustomNameVisible(true);
-        activePinata.setRemoveWhenFarAway(false);
-        activePinata.setHealth(activePinata.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH).getBaseValue());
+        activePinata = spawnLoc.getWorld().spawn(spawnLoc, Llama.class, org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.COMMAND, true, llama -> {
+            llama.setCustomName(configManager.getPinataName());
+            llama.setCustomNameVisible(true);
+            llama.setRemoveWhenFarAway(false);
+            llama.setGlowing(true); // Make it glow so it's easier to find
+            llama.setPersistent(true); // Prevent ClearLag from removing it
+        });
         
-        String broadcast = configManager.getBroadcastMessage();
+        if (activePinata != null) {
+            activePinata.setHealth(activePinata.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH).getBaseValue());
+        }
+        
+        plugin.getLogger().info("Piñata spawned at: " + spawnLoc.getBlockX() + ", " + spawnLoc.getBlockY() + ", " + spawnLoc.getBlockZ() + " in world " + spawnLoc.getWorld().getName());
+
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (activePinata == null || !activePinata.isValid() || activePinata.isDead()) {
+                plugin.getLogger().severe("Piñata was instantly removed or died after spawning! Check WorldGuard mob-spawning deny flags or ClearLag!");
+            }
+        }, 1L);
+
+        
+        String broadcast = configManager.getSpawnBroadcastMessage();
         if (broadcast != null && !broadcast.isEmpty()) {
             Bukkit.broadcastMessage(broadcast);
         }
+        
+        if (locationBroadcastTask != null) {
+            locationBroadcastTask.cancel();
+        }
+        locationBroadcastTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (activePinata == null || activePinata.isDead()) {
+                if (locationBroadcastTask != null) {
+                    locationBroadcastTask.cancel();
+                    locationBroadcastTask = null;
+                }
+                return;
+            }
+            Location loc = activePinata.getLocation();
+            Bukkit.broadcastMessage("§d[Piñata] §fThe Party Piñata is currently at §e" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ() + " §fin " + loc.getWorld().getName() + "!");
+        }, 600L, 600L);
     }
 
     public void despawnPinata() {
+        if (locationBroadcastTask != null) {
+            locationBroadcastTask.cancel();
+            locationBroadcastTask = null;
+        }
         if (activePinata != null && !activePinata.isDead()) {
             activePinata.remove();
             activePinata = null;
@@ -299,28 +334,68 @@ public class PinataManager implements Listener {
     private void processHit(Player attacker) {
         hitCounter++;
         
-        // 7-Hit Cycle FSM
-        int state = hitCounter % 7;
-        if (state == 0) state = 7; // Hit 7 is state 7
-        
-        String tier = "tier" + state;
-        
-        ItemStack reward = null;
-        List<String> quests = configManager.getQuests(tier);
-
-        if (quests != null && !quests.isEmpty()) {
-            String qId = quests.get(ThreadLocalRandom.current().nextInt(quests.size()));
-            ItemStack cached = cachedScrolls.get(qId);
-            if (cached != null) {
-                reward = cached.clone();
-            } else {
-                String name = configManager.getScrollName(tier);
-                reward = createQuestScroll(name, qId, ChatColor.RESET);
+        if (hitCounter >= configManager.getMaxHits()) {
+            // Death logic
+            String deathMsg = configManager.getDeathBroadcastMessage(attacker.getName());
+            if (deathMsg != null && !deathMsg.isEmpty()) {
+                Bukkit.broadcastMessage(deathMsg);
             }
+            despawnPinata();
+            
+            attacker.getWorld().spawnParticle(org.bukkit.Particle.EXPLOSION_EMITTER, attacker.getLocation(), 1);
+            attacker.getWorld().playSound(attacker.getLocation(), Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
+            return;
         }
 
-        if (reward != null) {
-            injectReward(attacker, reward);
+        // Loot logic
+        int roll = ThreadLocalRandom.current().nextInt(100);
+        int emptyChance = configManager.getLootChance("empty");
+        int cashChance = configManager.getLootChance("cash");
+        int shardsChance = configManager.getLootChance("shards");
+        int coinsChance = configManager.getLootChance("coins");
+
+        if (roll < emptyChance) {
+            // Empty
+        } else if (roll < emptyChance + cashChance) {
+            int min = configManager.getLootCashMin();
+            int max = configManager.getLootCashMax();
+            int cash = ThreadLocalRandom.current().nextInt(min, max + 1);
+            giveCash(attacker, cash);
+            attacker.sendMessage(ChatColor.GREEN + "+ $" + cash);
+        } else if (roll < emptyChance + cashChance + shardsChance) {
+            List<Integer> amounts = configManager.getLootShardsAmounts();
+            if (amounts != null && !amounts.isEmpty()) {
+                int shards = amounts.get(ThreadLocalRandom.current().nextInt(amounts.size()));
+                giveShards(attacker, shards);
+                attacker.sendMessage(ChatColor.AQUA + "+ " + shards + " Shards");
+            }
+        } else if (roll < emptyChance + cashChance + shardsChance + coinsChance) {
+            List<Integer> amounts = configManager.getLootCoinsAmounts();
+            if (amounts != null && !amounts.isEmpty()) {
+                int coins = amounts.get(ThreadLocalRandom.current().nextInt(amounts.size()));
+                giveCoins(attacker, coins);
+                attacker.sendMessage(ChatColor.GOLD + "+ " + coins + " BMC Coins");
+            }
+        } else {
+            // Quest Scroll
+            int state = ThreadLocalRandom.current().nextInt(1, 8); // 1 to 7
+            String tier = "tier" + state;
+            ItemStack reward = null;
+            List<String> quests = configManager.getQuests(tier);
+            if (quests != null && !quests.isEmpty()) {
+                String qId = quests.get(ThreadLocalRandom.current().nextInt(quests.size()));
+                ItemStack cached = cachedScrolls.get(qId);
+                if (cached != null) {
+                    reward = cached.clone();
+                } else {
+                    String name = configManager.getScrollName(tier);
+                    reward = createQuestScroll(name, qId, ChatColor.RESET);
+                }
+            }
+            if (reward != null) {
+                injectReward(attacker, reward);
+                attacker.sendMessage(ChatColor.LIGHT_PURPLE + "You found a Quest Scroll!");
+            }
         }
 
         // Visual Throttling
@@ -333,9 +408,40 @@ public class PinataManager implements Listener {
                 // Fallback
                 attacker.getWorld().playSound(activePinata.getLocation(), Sound.ENTITY_LLAMA_SPIT, 1.0f, 1.5f);
             }
-            // Note: Add particle spawning here if needed
             lastVisualThrottle = now;
         }
+    }
+
+    private void giveCash(Player player, double amount) {
+        try {
+            org.bukkit.plugin.Plugin core = Bukkit.getPluginManager().getPlugin("Bharat-core");
+            if (core != null) {
+                Object ecoManager = core.getClass().getMethod("getEconomyManager").invoke(core);
+                ecoManager.getClass().getMethod("deposit", java.util.UUID.class, double.class).invoke(ecoManager, player.getUniqueId(), amount);
+            } else {
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "eco give " + player.getName() + " " + amount);
+            }
+        } catch (Exception e) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "eco give " + player.getName() + " " + amount);
+        }
+    }
+
+    private void giveShards(Player player, double amount) {
+        try {
+            org.bukkit.plugin.Plugin core = Bukkit.getPluginManager().getPlugin("Bharat-core");
+            if (core != null) {
+                Object shardsManager = core.getClass().getMethod("getShardsManager").invoke(core);
+                shardsManager.getClass().getMethod("addShards", java.util.UUID.class, double.class).invoke(shardsManager, player.getUniqueId(), amount);
+            } else {
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "shards give " + player.getName() + " " + amount);
+            }
+        } catch (Exception e) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "shards give " + player.getName() + " " + amount);
+        }
+    }
+
+    private void giveCoins(Player player, int amount) {
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "points give " + player.getName() + " " + amount);
     }
 
     private void injectReward(Player player, ItemStack reward) {
@@ -381,10 +487,20 @@ public class PinataManager implements Listener {
         if (questId != null) {
             Player p = event.getPlayer();
             item.setAmount(item.getAmount() - 1);
-            // Run quests command based on the quest id
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "quests start " + p.getName() + " " + questId);
+            // Run quests command as the player
+            p.performCommand("quests start " + questId);
             p.sendMessage(ChatColor.GREEN + "You have started the " + questId + " quest!");
             event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPinataForceSpawn(org.bukkit.event.entity.CreatureSpawnEvent event) {
+        if (event.getEntity() instanceof Llama && event.isCancelled()) {
+            String name = event.getEntity().getCustomName();
+            if (name != null && name.equals(configManager.getPinataName())) {
+                event.setCancelled(false); // Force allow it to spawn even if WorldGuard blocked it
+            }
         }
     }
 }

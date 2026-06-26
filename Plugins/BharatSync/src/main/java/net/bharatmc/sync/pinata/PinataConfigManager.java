@@ -113,8 +113,17 @@ public class PinataConfigManager {
         }
     }
 
-    public String getBroadcastMessage() {
-        return ChatColor.translateAlternateColorCodes('&', getConfig().getString("pinata.broadcast", "&d[Piñata] &fThe Party Piñata has spawned at the Arena!"));
+    public String getSpawnBroadcastMessage() {
+        return ChatColor.translateAlternateColorCodes('&', getConfig().getString("pinata.broadcasts.spawn", "&d[Piñata] &fThe Party Piñata has spawned at the Arena!"));
+    }
+
+    public String getDeathBroadcastMessage(String killerName) {
+        String msg = getConfig().getString("pinata.broadcasts.death", "&d[Piñata] &fThe Party Piñata was defeated by &e%killer%&f!");
+        return ChatColor.translateAlternateColorCodes('&', msg.replace("%killer%", killerName));
+    }
+
+    public int getMaxHits() {
+        return getConfig().getInt("pinata.max_hits", 500);
     }
 
     public String getHitSound() {
@@ -143,5 +152,27 @@ public class PinataConfigManager {
 
     public List<String> getQuests(String tier) {
         return getConfig().getStringList("pinata.quests." + tier);
+    }
+
+    public int getLootChance(String type) {
+        if (type.equals("empty")) return getConfig().getInt("pinata.loot.empty_chance", 40);
+        if (type.equals("quest_scroll")) return getConfig().getInt("pinata.loot.quest_scroll_chance", 20);
+        return getConfig().getInt("pinata.loot." + type + ".chance", 0);
+    }
+
+    public int getLootCashMin() {
+        return getConfig().getInt("pinata.loot.cash.min", 5000);
+    }
+
+    public int getLootCashMax() {
+        return getConfig().getInt("pinata.loot.cash.max", 10000);
+    }
+
+    public List<Integer> getLootShardsAmounts() {
+        return getConfig().getIntegerList("pinata.loot.shards.amounts");
+    }
+
+    public List<Integer> getLootCoinsAmounts() {
+        return getConfig().getIntegerList("pinata.loot.coins.amounts");
     }
 }

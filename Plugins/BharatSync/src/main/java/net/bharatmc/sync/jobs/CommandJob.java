@@ -16,6 +16,7 @@ public class CommandJob {
     private String metadata;
     private String orderId; // Track which order this command belongs to
     private String source; // Source of the command (e.g., "vote", "store", etc.)
+    private boolean forceExecute; // Bypasses all checks (offline, wrong server, etc.)
     
     public CommandJob(JsonObject jobJson) {
         this.id = (!jobJson.has("id") || jobJson.get("id").isJsonNull()) ? null : jobJson.get("id").getAsString();
@@ -81,6 +82,12 @@ public class CommandJob {
         if (jobJson.has("order_id") && !jobJson.get("order_id").isJsonNull()) {
             this.orderId = jobJson.get("order_id").getAsString();
         }
+        
+        if (jobJson.has("force_execute") && !jobJson.get("force_execute").isJsonNull()) {
+            this.forceExecute = jobJson.get("force_execute").getAsBoolean();
+        } else {
+            this.forceExecute = false;
+        }
     }
     
     public CommandJob(String id, String minecraftUsername, String server, String command, String status) {
@@ -92,6 +99,7 @@ public class CommandJob {
         this.packageName = null; // Will be set from order data
         this.metadata = null;
         this.orderId = null;
+        this.forceExecute = false;
     }
     
     public CommandJob(String id, String minecraftUsername, String server, String command, String status, String packageName) {
@@ -103,6 +111,7 @@ public class CommandJob {
         this.packageName = packageName;
         this.metadata = null;
         this.orderId = null;
+        this.forceExecute = false;
     }
     
     public CommandJob(String id, String minecraftUsername, String server, String command, String status, String packageName, String metadata) {
@@ -114,6 +123,7 @@ public class CommandJob {
         this.packageName = packageName;
         this.metadata = metadata;
         this.orderId = null;
+        this.forceExecute = false;
     }
     
     public CommandJob(String id, String minecraftUsername, String server, String command, String status, String packageName, String metadata, String orderId) {
@@ -125,6 +135,7 @@ public class CommandJob {
         this.packageName = packageName;
         this.metadata = metadata;
         this.orderId = orderId;
+        this.forceExecute = false;
     }
     
     // Getters
@@ -139,6 +150,7 @@ public class CommandJob {
     public String getMetadata() { return metadata; }
     public String getOrderId() { return orderId; }
     public String getSource() { return source; }
+    public boolean isForceExecute() { return forceExecute; }
     
     // Setters
     public void setPackageName(String packageName) { this.packageName = packageName; }

@@ -1,5 +1,6 @@
 quests:
   vote_quest_1:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #1"
       lore:
@@ -13,6 +14,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_2:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #2"
       lore:
@@ -27,6 +29,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_3:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #3"
       lore:
@@ -40,6 +43,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_4:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #4"
       lore:
@@ -54,6 +58,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_5:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #5"
       lore:
@@ -68,6 +73,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_6:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #6"
       lore:
@@ -82,6 +88,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_7:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #7"
       lore:
@@ -95,6 +102,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_8:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #8"
       lore:
@@ -108,6 +116,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_9:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #9"
       lore:
@@ -120,6 +129,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_10:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #10"
       lore:
@@ -132,6 +142,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_11:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #11"
       lore:
@@ -144,6 +155,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_12:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #12"
       lore:
@@ -156,6 +168,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_13:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #13"
       lore:
@@ -168,6 +181,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_14:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #14"
       lore:
@@ -180,6 +194,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   vote_quest_15:
+    category: "pinata"
     display:
       name: "&aVote Key Quest #15"
       lore:
@@ -192,6 +207,7 @@ quests:
       - "console: crates key give {player} vote 1"
 
   common_quest_1:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #1"
       lore:
@@ -206,6 +222,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_2:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #2"
       lore:
@@ -219,6 +236,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_3:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #3"
       lore:
@@ -233,6 +251,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_4:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #4"
       lore:
@@ -247,6 +266,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_5:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #5"
       lore:
@@ -261,6 +281,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_6:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #6"
       lore:
@@ -274,6 +295,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_7:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #7"
       lore:
@@ -287,6 +309,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_8:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #8"
       lore:
@@ -299,6 +322,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_9:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #9"
       lore:
@@ -311,6 +335,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_10:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #10"
       lore:
@@ -323,6 +348,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_11:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #11"
       lore:
@@ -335,6 +361,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_12:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #12"
       lore:
@@ -347,6 +374,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_13:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #13"
       lore:
@@ -359,6 +387,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_14:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #14"
       lore:
@@ -371,6 +400,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   common_quest_15:
+    category: "pinata"
     display:
       name: "&7Common Key Quest #15"
       lore:
@@ -384,6 +414,7 @@ quests:
       - "console: crates key give {player} common 1"
 
   rare_quest_1:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #1"
       lore:
@@ -402,6 +433,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_2:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #2"
       lore:
@@ -421,6 +453,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_3:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #3"
       lore:
@@ -439,6 +472,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_4:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #4"
       lore:
@@ -456,6 +490,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_5:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #5"
       lore:
@@ -472,6 +507,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_6:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #6"
       lore:
@@ -488,6 +524,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_7:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #7"
       lore:
@@ -504,6 +541,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_8:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #8"
       lore:
@@ -520,6 +558,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_9:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #9"
       lore:
@@ -537,6 +576,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_10:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #10"
       lore:
@@ -553,6 +593,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_11:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #11"
       lore:
@@ -568,6 +609,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_12:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #12"
       lore:
@@ -583,6 +625,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_13:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #13"
       lore:
@@ -598,6 +641,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_14:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #14"
       lore:
@@ -614,6 +658,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   rare_quest_15:
+    category: "pinata"
     display:
       name: "&bRare Key Quest #15"
       lore:
@@ -633,6 +678,7 @@ quests:
       - "console: crates key give {player} rare 1"
 
   epic_quest_1:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #1"
       lore:
@@ -652,6 +698,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_2:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #2"
       lore:
@@ -670,6 +717,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_3:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #3"
       lore:
@@ -687,6 +735,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_4:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #4"
       lore:
@@ -703,6 +752,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_5:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #5"
       lore:
@@ -719,6 +769,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_6:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #6"
       lore:
@@ -734,6 +785,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_7:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #7"
       lore:
@@ -751,6 +803,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_8:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #8"
       lore:
@@ -768,6 +821,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_9:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #9"
       lore:
@@ -785,6 +839,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_10:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #10"
       lore:
@@ -801,6 +856,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_11:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #11"
       lore:
@@ -816,6 +872,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_12:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #12"
       lore:
@@ -831,6 +888,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_13:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #13"
       lore:
@@ -847,6 +905,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_14:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #14"
       lore:
@@ -865,6 +924,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   epic_quest_15:
+    category: "pinata"
     display:
       name: "&dEpic Key Quest #15"
       lore:
@@ -882,6 +942,7 @@ quests:
       - "console: crates key give {player} epic 1"
 
   legendary_quest_1:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #1"
       lore:
@@ -905,6 +966,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_2:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #2"
       lore:
@@ -926,6 +988,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_3:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #3"
       lore:
@@ -945,6 +1008,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_4:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #4"
       lore:
@@ -965,6 +1029,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_5:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #5"
       lore:
@@ -985,6 +1050,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_6:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #6"
       lore:
@@ -1005,6 +1071,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_7:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #7"
       lore:
@@ -1024,6 +1091,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_8:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #8"
       lore:
@@ -1044,6 +1112,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_9:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #9"
       lore:
@@ -1064,6 +1133,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_10:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #10"
       lore:
@@ -1084,6 +1154,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_11:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #11"
       lore:
@@ -1103,6 +1174,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_12:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #12"
       lore:
@@ -1122,6 +1194,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_13:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #13"
       lore:
@@ -1142,6 +1215,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_14:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #14"
       lore:
@@ -1164,6 +1238,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   legendary_quest_15:
+    category: "pinata"
     display:
       name: "&eLegendary Key Quest #15"
       lore:
@@ -1188,6 +1263,7 @@ quests:
       - "console: crates key give {player} legendary 1"
 
   ultimate_quest_1:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #1"
       lore:
@@ -1210,6 +1286,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_2:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #2"
       lore:
@@ -1229,6 +1306,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_3:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #3"
       lore:
@@ -1248,6 +1326,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_4:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #4"
       lore:
@@ -1268,6 +1347,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_5:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #5"
       lore:
@@ -1288,6 +1368,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_6:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #6"
       lore:
@@ -1309,6 +1390,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_7:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #7"
       lore:
@@ -1329,6 +1411,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_8:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #8"
       lore:
@@ -1349,6 +1432,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_9:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #9"
       lore:
@@ -1370,6 +1454,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_10:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #10"
       lore:
@@ -1390,6 +1475,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_11:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #11"
       lore:
@@ -1410,6 +1496,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_12:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #12"
       lore:
@@ -1430,6 +1517,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_13:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #13"
       lore:
@@ -1450,6 +1538,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_14:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #14"
       lore:
@@ -1473,6 +1562,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   ultimate_quest_15:
+    category: "pinata"
     display:
       name: "&6Ultimate Key Quest #15"
       lore:
@@ -1497,6 +1587,7 @@ quests:
       - "console: crates key give {player} ultimate 1"
 
   emperor_quest_1:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #1"
       lore:
@@ -1520,6 +1611,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_2:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #2"
       lore:
@@ -1542,6 +1634,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_3:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #3"
       lore:
@@ -1564,6 +1657,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_4:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #4"
       lore:
@@ -1587,6 +1681,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_5:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #5"
       lore:
@@ -1611,6 +1706,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_6:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #6"
       lore:
@@ -1633,6 +1729,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_7:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #7"
       lore:
@@ -1658,6 +1755,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_8:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #8"
       lore:
@@ -1681,6 +1779,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_9:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #9"
       lore:
@@ -1703,6 +1802,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_10:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #10"
       lore:
@@ -1728,6 +1828,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_11:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #11"
       lore:
@@ -1753,6 +1854,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_12:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #12"
       lore:
@@ -1775,6 +1877,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_13:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #13"
       lore:
@@ -1800,6 +1903,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_14:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #14"
       lore:
@@ -1828,6 +1932,7 @@ quests:
       - "console: crates key give {player} emperor 1"
 
   emperor_quest_15:
+    category: "pinata"
     display:
       name: "&4Emperor Key Quest #15"
       lore:

@@ -1,11 +1,34 @@
 pinata:
   enabled: true
   name: "&d&lPARTY PIÑATA"
-  broadcast: "&d[Piñata] &fThe Party Piñata has spawned at the Arena!"
+  max_hits: 500
+  broadcasts:
+    spawn: "&d[Piñata] &fThe Party Piñata has spawned at the Arena!"
+    death: "&d[Piñata] &fThe Party Piñata was defeated by &e%killer%&f!"
   sounds:
     hit: "ENTITY_LLAMA_SPIT"
     volume: 1.0
     pitch: 1.5
+  loot:
+    empty_chance: 40
+    cash:
+      chance: 20
+      min: 5000
+      max: 10000
+    shards:
+      chance: 15
+      amounts:
+        - 2
+        - 5
+        - 10
+        - 15
+    coins:
+      chance: 5
+      amounts:
+        - 1
+        - 2
+        - 3
+    quest_scroll_chance: 20
 
   scrolls:
     tier1:
