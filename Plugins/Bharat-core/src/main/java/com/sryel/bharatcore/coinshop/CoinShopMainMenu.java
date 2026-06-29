@@ -161,7 +161,7 @@ public class CoinShopMainMenu implements BaseMenu {
             }
         }
         
-        form.content("Balance: §e" + balStr + " Coins§r\n\nSelect a category to browse items:");
+        form.content("Balance: " + balStr + " Coins\n\nSelect a category to browse items:");
         
         form.button("§l§6✦ TOP-UP COINS ✦");
 

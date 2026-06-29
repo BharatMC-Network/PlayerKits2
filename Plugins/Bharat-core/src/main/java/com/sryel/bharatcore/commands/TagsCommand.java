@@ -18,7 +18,6 @@ public class TagsCommand {
     }
 
     @Command({"tags", "tag", "titles", "title"})
-    @CommandPermission("bharatcore.tags")
     @Description("Open the tags selection menu")
     public void tags(Player player) {
         if (!plugin.isModuleEnabled("tags")) {

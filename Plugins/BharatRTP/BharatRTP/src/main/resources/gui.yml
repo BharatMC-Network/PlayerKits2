@@ -1,0 +1,173 @@
+# ==========================================================
+# BharatRTP - GUI Configuration
+# ==========================================================
+
+# ----------------------------------------------------------
+# GLOBAL STATUS FORMATS
+# Replace %status% in item lore with these strings.
+# ----------------------------------------------------------
+status-formats:
+  enabled: "&a&l✔ &aClick to Teleport"
+  disabled: "&c&l✕ &cLocked (Requires VIP)"
+
+# ----------------------------------------------------------
+# 1. INSTANT RTP MENU (/rtp)
+# ----------------------------------------------------------
+rtp-gui:
+  title: "&8RTP World Selection"
+  size: 27
+  filler:
+    enabled: true
+    material: "BLACK_STAINED_GLASS_PANE"
+    name: " "
+    lore: []
+  items:
+    overworld:
+      zone: "overworld"
+      slot: 11
+      material: "GRASS_BLOCK"
+      name: "&b&lᴏᴠᴇʀᴡᴏʀʟᴅ"
+      lore:
+        - "&8Description"
+        - ""
+        - "&7Click to instantly teleport"
+        - "&7to the Overworld wild."
+        - ""
+        - "&6 Information:"
+        - "&b⭐ &fDifficulty: &aEasy"
+        - "&#FF0000⚓ &fPvP: &#FF0000Enabled"
+        - "&a🔥 &fKeep Inventory: &aFalse"
+        - "&e🪓 &fBorder: &e5k - 5k"
+        - ""
+        - "%status%"
+    nether:
+      zone: "nether"
+      slot: 13
+      material: "NETHERRACK"
+      name: "&#F12961&lNETHER"
+      lore:
+        - "&8Description"
+        - ""
+        - "&7Click to instantly teleport"
+        - "&7to the Nether wild."
+        - ""
+        - "&6 Information:"
+        - "&b⭐ &fDifficulty: &cHard"
+        - "&#FF0000⚓ &fPvP: &#FF0000Enabled"
+        - "&a🔥 &fKeep Inventory: &aFalse"
+        - "&e🪓 &fBorder: &e2k - 2k"
+        - ""
+        - "%status%"
+    end:
+      zone: "end"
+      slot: 15
+      material: "END_STONE"
+      name: "&#9B59B6&lTHE END"
+      lore:
+        - "&8Description"
+        - ""
+        - "&7Click to instantly teleport"
+        - "&7to The End wild."
+        - ""
+        - "&6 Information:"
+        - "&b⭐ &fDifficulty: &4Dangerous"
+        - "&#FF0000⚓ &fPvP: &#FF0000Enabled"
+        - "&a🔥 &fKeep Inventory: &aFalse"
+        - "&e🪓 &fBorder: &e3k - 3k"
+        - ""
+        - "%status%"
+
+# ----------------------------------------------------------
+# 2. QUEUE RTP MENU (/rtpqueue)
+# ----------------------------------------------------------
+queue-gui:
+  title: "&8RTP Queue Selection"
+  size: 27
+  filler:
+    enabled: true
+    material: "GRAY_STAINED_GLASS_PANE"
+    name: "&r"
+    lore: []
+  items:
+    overworld:
+      zone: "overworld"
+      slot: 11
+      material: "GRASS_BLOCK"
+      name: "&b&lᴏᴠᴇʀᴡᴏʀʟᴅ"
+      lore:
+        - "&8Description"
+        - ""
+        - "&6Information:"
+        - "&fClick here to queue for"
+        - "&fthe overworld!"
+        - ""
+        - "&e♦ &fPlayers in queue: &e%queue_count%/2"
+        - ""
+        - "%status%"
+    nether:
+      zone: "nether"
+      slot: 13
+      material: "NETHERRACK"
+      name: "&#F12961&lNETHER"
+      lore:
+        - "&8Description"
+        - ""
+        - "&6Information:"
+        - "&fClick here to queue for"
+        - "&fthe nether world!"
+        - ""
+        - "&e♦ &fPlayers in queue: &e%queue_count%/2"
+        - ""
+        - "%status%"
+    end:
+      zone: "end"
+      slot: 15
+      material: "END_STONE"
+      name: "&#9B59B6&lTHE END"
+      lore:
+        - "&8Description"
+        - ""
+        - "&6Information:"
+        - "&fClick here to queue for"
+        - "&fthe end world!"
+        - ""
+        - "&e♦ &fPlayers in queue: &e%queue_count%/2"
+        - ""
+        - "%status%"
+  close-button:
+    enabled: true
+    material: "SPECTRAL_ARROW"
+    slot: 26
+    name: "&#ff0000&lCLOSE"
+    lore:
+      - "&8Description"
+      - ""
+      - "&6Information:"
+      - "&fClick here to close"
+      - "&fthe rtpqueue menu!"
+      - ""
+      - "&e➡ &l&nCLICK&e to Leave"
+
+# ----------------------------------------------------------
+# 3. CONFIRMATION MENU (Opens when clicking a queue zone)
+# ----------------------------------------------------------
+confirmation-gui:
+  title: "&8RTP Queue - Confirmation"
+  size: 27
+  filler:
+    enabled: true
+    material: "BLACK_STAINED_GLASS_PANE"
+    name: " "
+    lore: []
+  confirm:
+    material: "LIME_WOOL"
+    slot: 11
+    name: "&a&lCONFIRM"
+    lore:
+      - "&fClick to join the queue for %zone%"
+  cancel:
+    material: "RED_WOOL"
+    slot: 15
+    name: "&c&lCANCEL"
+    lore:
+      - "&fClick to cancel"

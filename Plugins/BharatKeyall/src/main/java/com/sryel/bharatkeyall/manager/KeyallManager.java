@@ -21,8 +21,17 @@ public class KeyallManager {
     private final Map<Integer, Long> lastApproachBroadcastTime = new HashMap<>();
     private org.bukkit.scheduler.BukkitTask periodicTask = null;
     private org.bukkit.scheduler.BukkitTask monitorTask = null;
+    private org.bukkit.scheduler.BukkitTask timedTask = null;
     private int lastOnlineCount = 0;
     private int periodicMessageIndex = 0;
+
+    private KeyallMode currentMode = KeyallMode.MILESTONE;
+    private long nextTimedKeyallTime = -1;
+    private boolean timedCountdownActive = false;
+
+    public enum KeyallMode {
+        MILESTONE, TIMED
+    }
 
     // Helper method to get players, ignoring vanished (and optionally AFK)
     public List<Player> getValidPlayers(boolean ignoreAfkCheck) {
@@ -63,6 +72,13 @@ public class KeyallManager {
         plugin.reloadConfig();
         milestones.clear();
 
+        try {
+            currentMode = KeyallMode.valueOf(plugin.getConfig().getString("keyall-mode", "MILESTONE").toUpperCase());
+        } catch (IllegalArgumentException e) {
+            plugin.getLogger().warning("Invalid keyall-mode in config.yml! Defaulting to MILESTONE.");
+            currentMode = KeyallMode.MILESTONE;
+        }
+
         ConfigurationSection section = plugin.getConfig().getConfigurationSection("milestones");
         if (section != null) {
             for (String key : section.getKeys(false)) {
@@ -91,9 +107,17 @@ public class KeyallManager {
                     Sound approachSound = parseSound(approachSoundStr);
                     Sound countdownSound = parseSound(countdownSoundStr);
 
+                    String stabilizeStarted = tier.getString("stabilize-started", "&aTarget reached! Hold the player count for {time} minutes to unlock the Keyall!");
+                    String recoveryStarted = tier.getString("recovery-started", "&cA player left! You have {time} minutes to get back to {target} players or the Keyall is cancelled!");
+                    String recoveryFailed = tier.getString("recovery-failed", "&cKeyall cancelled. You failed to reach {target} players in time.");
+                    String recoveryRecovered = tier.getString("recovery-recovered", "&aPlayer count restored! Keyall stabilization resumed!");
+                    List<String> nextTierAnnounce = tier.getStringList("next-tier-announcement");
+                    List<Map<?, ?>> periodicMessages = tier.getMapList("periodic-messages");
+
                     milestones.put(target, new MilestoneTier(target, rewards, broadcasts, sound, getVolume(soundStr), getPitch(soundStr), title, subtitle,
                             announceWhenRemaining, approachBroadcast, approachTitle, approachSubtitle, approachSound, getVolume(approachSoundStr), getPitch(approachSoundStr),
-                            countdownSeconds, countdownBroadcast, countdownTitle, countdownSubtitle, countdownSound, getVolume(countdownSoundStr), getPitch(countdownSoundStr)));
+                            countdownSeconds, countdownBroadcast, countdownTitle, countdownSubtitle, countdownSound, getVolume(countdownSoundStr), getPitch(countdownSoundStr),
+                            stabilizeStarted, recoveryStarted, recoveryFailed, recoveryRecovered, nextTierAnnounce, periodicMessages));
                 }
             }
         }
@@ -110,11 +134,19 @@ public class KeyallManager {
             monitorTask.cancel();
             monitorTask = null;
         }
+        if (timedTask != null) {
+            timedTask.cancel();
+            timedTask = null;
+        }
 
-        // 5 second continuous monitor
-        monitorTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
-            checkMilestones(getValidPlayerCount());
-        }, 100L, 100L);
+        if (currentMode == KeyallMode.MILESTONE) {
+            // 5 second continuous monitor
+            monitorTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+                checkMilestones(getValidPlayerCount());
+            }, 100L, 100L);
+        } else if (currentMode == KeyallMode.TIMED) {
+            startTimedKeyallLogic();
+        }
 
         if (!plugin.getConfig().getBoolean("periodic-announcement.enabled", false)) return;
 
@@ -128,8 +160,11 @@ public class KeyallManager {
             int remaining = nextTarget - online;
             if (remaining <= 0) return;
 
-            List<Map<?, ?>> messages = plugin.getConfig().getMapList("periodic-announcement.messages");
-            if (messages.isEmpty()) return;
+            MilestoneTier tier = milestones.get(nextTarget);
+            if (tier == null) return;
+
+            List<Map<?, ?>> messages = tier.getPeriodicMessages();
+            if (messages == null || messages.isEmpty()) return;
 
             Map<?, ?> msgMap = messages.get(periodicMessageIndex % messages.size());
             periodicMessageIndex++;
@@ -163,6 +198,118 @@ public class KeyallManager {
                 }
             }
         }, intervalTicks, intervalTicks);
+    }
+
+    private void startTimedKeyallLogic() {
+        long intervalSeconds = plugin.getConfig().getLong("timed-keyall.interval-seconds", 7200);
+        nextTimedKeyallTime = System.currentTimeMillis() + (intervalSeconds * 1000L);
+        timedCountdownActive = false;
+
+        timedTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (timedCountdownActive) return;
+
+            long remaining = nextTimedKeyallTime - System.currentTimeMillis();
+            if (remaining <= 0) {
+                timedCountdownActive = true;
+                int countdownSeconds = plugin.getConfig().getInt("timed-keyall.countdown-seconds", 10);
+                if (countdownSeconds > 0) {
+                    runTimedCountdown(countdownSeconds);
+                } else {
+                    triggerTimedKeyall();
+                }
+            }
+        }, 20L, 20L); // Check every second
+    }
+
+    private void runTimedCountdown(int secondsLeft) {
+        if (secondsLeft <= 0) {
+            triggerTimedKeyall();
+            return;
+        }
+
+        String timeStr = String.valueOf(secondsLeft);
+        String tTitle = plugin.getConfig().getString("timed-keyall.countdown-title");
+        String tSub = plugin.getConfig().getString("timed-keyall.countdown-subtitle");
+        String tSoundStr = plugin.getConfig().getString("timed-keyall.countdown-sound");
+        String tBroadcast = plugin.getConfig().getString("timed-keyall.countdown-broadcast");
+
+        Sound sound = parseSound(tSoundStr);
+        float volume = getVolume(tSoundStr);
+        float pitch = getPitch(tSoundStr);
+
+        for (Player player : getValidPlayers(false)) {
+            if (tTitle != null || tSub != null) {
+                String t = tTitle != null ? format(tTitle.replace("{time}", timeStr), player) : "";
+                String s = tSub != null ? format(tSub.replace("{time}", timeStr), player) : "";
+                player.sendTitle(t, s, 5, 20, 5);
+            }
+            if (sound != null) {
+                player.playSound(player.getLocation(), sound, volume, pitch);
+            }
+        }
+        
+        if (tBroadcast != null && !tBroadcast.isEmpty()) {
+            if (secondsLeft % 10 == 0 || secondsLeft <= 5) {
+                Bukkit.broadcastMessage(format(tBroadcast.replace("{time}", timeStr), null));
+            }
+        }
+
+        Bukkit.getScheduler().runTaskLater(plugin, () -> runTimedCountdown(secondsLeft - 1), 20L);
+    }
+
+    private void triggerTimedKeyall() {
+        boolean ignoreAfk = plugin.getConfig().getBoolean("ignore-afk-players", true);
+        List<Player> validPlayers = getValidPlayers(ignoreAfk);
+
+        String title = plugin.getConfig().getString("timed-keyall.title");
+        String subtitle = plugin.getConfig().getString("timed-keyall.subtitle");
+        String soundStr = plugin.getConfig().getString("timed-keyall.sound");
+        Sound sound = parseSound(soundStr);
+        float volume = getVolume(soundStr);
+        float pitch = getPitch(soundStr);
+
+        for (Player player : validPlayers) {
+            if (title != null || subtitle != null) {
+                String t = title != null ? format(title, player) : "";
+                String s = subtitle != null ? format(subtitle, player) : "";
+                player.sendTitle(t, s, 10, 70, 20);
+            }
+            if (sound != null) {
+                player.playSound(player.getLocation(), sound, volume, pitch);
+            }
+        }
+
+        List<String> broadcasts = plugin.getConfig().getStringList("timed-keyall.broadcasts");
+        for (String msg : broadcasts) {
+            Bukkit.broadcastMessage(format(msg, null));
+        }
+
+        List<String> rewards = plugin.getConfig().getStringList("timed-keyall.rewards");
+        List<String> consoleCommands = new ArrayList<>();
+        List<String> playerCommands = new ArrayList<>();
+
+        for (String cmd : rewards) {
+            if (cmd.toUpperCase().startsWith("[CONSOLE]")) {
+                consoleCommands.add(cmd.substring(9).trim());
+            } else if (cmd.toUpperCase().startsWith("[PLAYER]")) {
+                playerCommands.add(cmd.substring(8).trim());
+            } else {
+                playerCommands.add(cmd);
+            }
+        }
+
+        for (String cmd : consoleCommands) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd);
+        }
+
+        int staggerDelay = plugin.getConfig().getInt("stagger-delay-ticks", 2);
+        int batchSize = plugin.getConfig().getInt("players-per-batch", 10);
+        executeCommandsStaggered(validPlayers, playerCommands, batchSize, staggerDelay);
+
+        // Reset the timer for the next cycle
+        long intervalSeconds = plugin.getConfig().getLong("timed-keyall.interval-seconds", 7200);
+        nextTimedKeyallTime = System.currentTimeMillis() + (intervalSeconds * 1000L);
+        timedCountdownActive = false;
     }
 
     private Sound parseSound(String soundStr) {
@@ -223,8 +370,8 @@ public class KeyallManager {
                     if (onlinePlayers >= target) {
                         long stabilizeSecs = plugin.getConfig().getInt("stabilize-seconds", 120);
                         progress.setState(TierState.STABILIZING, stabilizeSecs);
-                        String msg = plugin.getConfig().getString("messages.stabilize-started", "");
-                        if (!msg.isEmpty()) {
+                        String msg = tier.getStabilizeStarted();
+                        if (msg != null && !msg.isEmpty()) {
                             String prefix = plugin.getConfig().getString("messages.prefix", "");
                             Bukkit.broadcastMessage(format(prefix + msg.replace("{time}", String.valueOf(stabilizeSecs / 60)).replace("{target}", String.valueOf(target)), null));
                         }
@@ -241,8 +388,8 @@ public class KeyallManager {
                         progress.setState(TierState.RECOVERING, recoverySecs);
                         long stateCooldown = plugin.getConfig().getInt("state-broadcast-cooldown-seconds", 30) * 1000L;
                         if (System.currentTimeMillis() - progress.lastStateBroadcastTime > stateCooldown) {
-                            String msg = plugin.getConfig().getString("messages.recovery-started", "");
-                            if (!msg.isEmpty()) {
+                            String msg = tier.getRecoveryStarted();
+                            if (msg != null && !msg.isEmpty()) {
                                 String prefix = plugin.getConfig().getString("messages.prefix", "");
                                 Bukkit.broadcastMessage(format(prefix + msg.replace("{time}", String.valueOf(recoverySecs / 60)).replace("{target}", String.valueOf(target)), null));
                             }
@@ -269,8 +416,8 @@ public class KeyallManager {
                         progress.setState(TierState.STABILIZING, stabilizeSecs);
                         long stateCooldown = plugin.getConfig().getInt("state-broadcast-cooldown-seconds", 30) * 1000L;
                         if (System.currentTimeMillis() - progress.lastStateBroadcastTime > stateCooldown) {
-                            String msg = plugin.getConfig().getString("messages.recovery-recovered", "");
-                            if (!msg.isEmpty()) {
+                            String msg = tier.getRecoveryRecovered();
+                            if (msg != null && !msg.isEmpty()) {
                                 String prefix = plugin.getConfig().getString("messages.prefix", "");
                                 Bukkit.broadcastMessage(format(prefix + msg.replace("{time}", String.valueOf(stabilizeSecs / 60)).replace("{target}", String.valueOf(target)), null));
                             }
@@ -281,8 +428,8 @@ public class KeyallManager {
                         }
                     } else if (progress.isTimerExpired()) {
                         progress.setState(TierState.IDLE, 0);
-                        String msg = plugin.getConfig().getString("messages.recovery-failed", "");
-                        if (!msg.isEmpty()) {
+                        String msg = tier.getRecoveryFailed();
+                        if (msg != null && !msg.isEmpty()) {
                             String prefix = plugin.getConfig().getString("messages.prefix", "");
                             Bukkit.broadcastMessage(format(prefix + msg.replace("{target}", String.valueOf(target)), null));
                         }
@@ -393,7 +540,7 @@ public class KeyallManager {
             Bukkit.getScheduler().runTaskLater(plugin, () -> {
                 int nextTarget = getNextAvailableTarget();
                 if (nextTarget != -1) {
-                    List<String> nextAnnounce = plugin.getConfig().getStringList("messages.next-tier-announcement");
+                    List<String> nextAnnounce = tier.getNextTierAnnouncement();
                     for (String msg : nextAnnounce) {
                         Bukkit.broadcastMessage(format(msg.replace("{target}", String.valueOf(nextTarget)), null));
                     }
@@ -435,6 +582,14 @@ public class KeyallManager {
 
     public boolean isTierOnCooldown(int target) {
         return tierCooldowns.containsKey(target) && System.currentTimeMillis() < tierCooldowns.get(target);
+    }
+
+    public KeyallMode getCurrentMode() {
+        return currentMode;
+    }
+
+    public long getNextTimedKeyallTime() {
+        return nextTimedKeyallTime;
     }
 
     public boolean isTierCountingDown(int target) {
@@ -531,9 +686,17 @@ public class KeyallManager {
         private final float countdownVolume;
         private final float countdownPitch;
 
+        private final String stabilizeStarted;
+        private final String recoveryStarted;
+        private final String recoveryFailed;
+        private final String recoveryRecovered;
+        private final List<String> nextTierAnnouncement;
+        private final List<Map<?, ?>> periodicMessages;
+
         public MilestoneTier(int targetPlayers, List<String> rewards, List<String> broadcasts, Sound sound, float volume, float pitch, String title, String subtitle,
                              List<Integer> announceWhenRemaining, List<String> approachBroadcast, String approachTitle, String approachSubtitle, Sound approachSound, float approachVolume, float approachPitch,
-                             int countdownSeconds, String countdownBroadcast, String countdownTitle, String countdownSubtitle, Sound countdownSound, float countdownVolume, float countdownPitch) {
+                             int countdownSeconds, String countdownBroadcast, String countdownTitle, String countdownSubtitle, Sound countdownSound, float countdownVolume, float countdownPitch,
+                             String stabilizeStarted, String recoveryStarted, String recoveryFailed, String recoveryRecovered, List<String> nextTierAnnouncement, List<Map<?, ?>> periodicMessages) {
             this.targetPlayers = targetPlayers;
             this.rewards = rewards;
             this.broadcasts = broadcasts;
@@ -556,6 +719,12 @@ public class KeyallManager {
             this.countdownSound = countdownSound;
             this.countdownVolume = countdownVolume;
             this.countdownPitch = countdownPitch;
+            this.stabilizeStarted = stabilizeStarted;
+            this.recoveryStarted = recoveryStarted;
+            this.recoveryFailed = recoveryFailed;
+            this.recoveryRecovered = recoveryRecovered;
+            this.nextTierAnnouncement = nextTierAnnouncement;
+            this.periodicMessages = periodicMessages;
         }
 
         public int getTargetPlayers() { return targetPlayers; }
@@ -582,6 +751,13 @@ public class KeyallManager {
         public Sound getCountdownSound() { return countdownSound; }
         public float getCountdownVolume() { return countdownVolume; }
         public float getCountdownPitch() { return countdownPitch; }
+
+        public String getStabilizeStarted() { return stabilizeStarted; }
+        public String getRecoveryStarted() { return recoveryStarted; }
+        public String getRecoveryFailed() { return recoveryFailed; }
+        public String getRecoveryRecovered() { return recoveryRecovered; }
+        public List<String> getNextTierAnnouncement() { return nextTierAnnouncement != null ? nextTierAnnouncement : new ArrayList<>(); }
+        public List<Map<?, ?>> getPeriodicMessages() { return periodicMessages != null ? periodicMessages : new ArrayList<>(); }
     }
 
     public static class TierProgress {

@@ -18,7 +18,6 @@ public class NameColorCommand {
     }
 
     @Command({"namecolor", "namecolors", "nc", "gradients"})
-    @CommandPermission("bharatcore.namecolor")
     @Description("Open the name color selection menu")
     public void nameColor(Player player) {
         if (!plugin.isModuleEnabled("namecolor")) {

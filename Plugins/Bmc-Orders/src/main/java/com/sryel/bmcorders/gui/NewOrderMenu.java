@@ -40,8 +40,55 @@ public class NewOrderMenu extends BaseMenu {
     public void setSelectedItem(ItemStack item)  { this.selectedItem = item; }
 
     public void open(Player player) {
+        if (com.sryel.bharatcore.utils.FloodgateUtil.isBedrockPlayer(player.getUniqueId())) {
+            openBedrockForm(player);
+            return;
+        }
         rebuild(player);
         player.openInventory(inventory);
+    }
+
+    private void openBedrockForm(Player player) {
+        ItemStack hand = player.getInventory().getItemInMainHand();
+        if (hand == null || hand.getType().isAir()) {
+            player.sendMessage(ColorUtil.color(plugin.getLangManager().get("prefix") +
+                    "&cYou must hold an item in your hand first to create an order!"));
+            return;
+        }
+
+        selectedItem = hand.clone();
+        selectedItem.setAmount(1);
+
+        org.geysermc.cumulus.form.CustomForm.Builder form = org.geysermc.cumulus.form.CustomForm.builder()
+                .title("Create New Order")
+                .label("Item: §a" + hand.getType().name() + "\n§eEnter the amount and price below.")
+                .input("Amount", "e.g. 64", "")
+                .input("Price per item (BMC)", "e.g. 10.5", "");
+
+        form.validResultHandler((f, response) -> {
+            String amtStr = response.asInput(1);
+            String prcStr = response.asInput(2);
+
+            try {
+                int amt = Integer.parseInt(amtStr);
+                double prc = Double.parseDouble(prcStr);
+
+                if (amt <= 0 || prc <= 0) {
+                    player.sendMessage(ColorUtil.color("&cAmount and Price must be greater than 0."));
+                    return;
+                }
+
+                boolean success = plugin.getOrderManager().createOrder(player, selectedItem, amt, prc);
+                if (success) {
+                    plugin.getGuiManager().removeNewOrderMenu(player.getUniqueId());
+                    plugin.getGuiManager().openOrders(player);
+                }
+            } catch (NumberFormatException e) {
+                player.sendMessage(ColorUtil.color("&cInvalid number format entered."));
+            }
+        });
+
+        com.sryel.bharatcore.utils.FloodgateUtil.sendForm(player, form.build());
     }
 
     public void rebuild(Player player) {

@@ -41,6 +41,26 @@ public class CombatListener implements Listener {
 
         if (attacker == null || attacker.equals(victim)) return;
 
+        // Two-hit rule for God Mode players
+        if (plugin.getGodManager() != null && plugin.getGodManager().isGod(attacker.getUniqueId())) {
+            long lastHit = plugin.getGodManager().getLastHitTime(attacker.getUniqueId());
+            long now = System.currentTimeMillis();
+            
+            if (now - lastHit <= 10000) {
+                // Second hit! Disable God mode and allow combat.
+                plugin.getGodManager().disableGodMode(attacker);
+                CC.send(attacker, "<red>You entered combat! God mode disabled.");
+                plugin.getGodManager().clearHitTime(attacker.getUniqueId());
+                // Fallthrough to combat tagging
+            } else {
+                // First hit! Cancel damage and warn.
+                event.setCancelled(true);
+                plugin.getGodManager().recordHitTime(attacker.getUniqueId());
+                CC.send(attacker, "<red>You are in God Mode! Hit again within 10s to disable God Mode and enter PvP.");
+                return; // Do not tag
+            }
+        }
+
         // Tag both players
         plugin.getCombatManager().tag(attacker, victim);
     }

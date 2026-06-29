@@ -57,6 +57,8 @@ public class BharatCore extends JavaPlugin {
     private com.sryel.bharatcore.manager.PerkCooldownManager perkCooldownManager;
     private com.sryel.bharatcore.manager.CombatManager combatManager;
     private com.sryel.bharatcore.hooks.WorldGuardHook worldGuardHook;
+    private com.sryel.bharatcore.manager.GodManager godManager;
+    private com.sryel.bharatcore.manager.FlyManager flyManager;
 
     public static BharatCore getInstance() {
         return instance;
@@ -64,6 +66,14 @@ public class BharatCore extends JavaPlugin {
 
     public com.sryel.bharatcore.manager.CombatManager getCombatManager() {
         return combatManager;
+    }
+
+    public com.sryel.bharatcore.manager.GodManager getGodManager() {
+        return godManager;
+    }
+
+    public com.sryel.bharatcore.manager.FlyManager getFlyManager() {
+        return flyManager;
     }
 
     public com.sryel.bharatcore.hooks.WorldGuardHook getWorldGuardHook() {
@@ -135,6 +145,8 @@ public class BharatCore extends JavaPlugin {
         nightVisionManager = new com.sryel.bharatcore.manager.NightVisionManager(this);
         spectateManager = new com.sryel.bharatcore.manager.SpectateManager(this);
         perkCooldownManager = new com.sryel.bharatcore.manager.PerkCooldownManager(this);
+        godManager = new com.sryel.bharatcore.manager.GodManager(this);
+        flyManager = new com.sryel.bharatcore.manager.FlyManager(this);
 
         if (isModuleEnabled("combat")) {
             worldGuardHook = new com.sryel.bharatcore.hooks.WorldGuardHook();
@@ -284,6 +296,7 @@ public class BharatCore extends JavaPlugin {
         }
 
         getServer().getPluginManager().registerEvents(new com.sryel.bharatcore.listeners.MenuListener(), this);
+        new com.sryel.bharatcore.utils.DialogManager(this);
         getServer().getPluginManager().registerEvents(new com.sryel.bharatcore.listeners.VoidListener(this), this);
         getServer().getPluginManager().registerEvents(new com.sryel.bharatcore.listeners.ChunkFreezeListener(this), this);
         com.sryel.bharatcore.listeners.AntiExploitListener antiExploitListener = new com.sryel.bharatcore.listeners.AntiExploitListener(this);
@@ -393,6 +406,8 @@ public class BharatCore extends JavaPlugin {
         
         // 4. Shutdown Storage last
         if (databaseManager != null) databaseManager.shutdown();
+        
+        if (flyManager != null) flyManager.shutdown();
         
         getLogger().info("BharatCore has been disabled and all resources cleared.");
     }
@@ -630,6 +645,7 @@ public class BharatCore extends JavaPlugin {
                 lamp.register(new com.sryel.bharatcore.commands.StaffCommands(this));
                 lamp.register(new com.sryel.bharatcore.commands.NickCommand(this));
                 lamp.register(new com.sryel.bharatcore.commands.EntityCommands(this));
+                lamp.register(new com.sryel.bharatcore.commands.FlyCommand(this));
             });
         }
 
@@ -643,7 +659,10 @@ public class BharatCore extends JavaPlugin {
 
         if (isModuleEnabled("perks")) {
             perkCommands = new com.sryel.bharatcore.commands.PerkCommands(this);
-            registerModule("Perks", () -> lamp.register(perkCommands));
+            registerModule("Perks", () -> {
+                lamp.register(perkCommands);
+                lamp.register(new com.sryel.bharatcore.commands.GodAdminCommand(this));
+            });
             getServer().getPluginManager().registerEvents(perkCommands, this);
         }
 

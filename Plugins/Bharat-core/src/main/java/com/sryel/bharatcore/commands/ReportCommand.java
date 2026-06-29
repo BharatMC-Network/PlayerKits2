@@ -21,14 +21,26 @@ public class ReportCommand {
     @Command("report")
     @Description("Report a player for breaking rules")
     @Usage("/report <player> <reason>")
-    public void report(Player player, @Suggest("@players") Player target, String reason) {
+    public void report(Player player, @Suggest("@players") Player target, @Optional String reason) {
+        if (reason == null || reason.isEmpty()) {
+            com.sryel.bharatcore.utils.DialogManager.showTextInput(player, "REPORT: " + target.getName(), "Reason for report:", "", (input) -> {
+                player.performCommand("report " + target.getName() + " " + input);
+            }, null);
+            return;
+        }
         plugin.getReportManager().handleReport(player, target.getName(), reason);
     }
 
     @Command("helpop")
     @Description("Request help from online staff")
     @Usage("/helpop <message>")
-    public void helpOp(Player player, String message) {
+    public void helpOp(Player player, @Optional String message) {
+        if (message == null || message.isEmpty()) {
+            com.sryel.bharatcore.utils.DialogManager.showTextInput(player, "REQUEST HELP", "How can we help you?", "", (input) -> {
+                player.performCommand("helpop " + input);
+            }, null);
+            return;
+        }
         plugin.getReportManager().handleHelpOp(player, message);
     }
 

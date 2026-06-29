@@ -174,7 +174,17 @@ public class TeamCommands {
 
     @Subcommand("create")
     @Description("Create a new team")
-    public void create(Player p, String name) {
+    public void create(Player p, @revxrsal.commands.annotation.Optional String name) {
+        if (name == null || name.isEmpty()) {
+            com.sryel.bharatcore.utils.DialogManager.showTextInput(p, "CREATE TEAM", "Enter your team name:", "", (input) -> {
+                if (input == null || input.isEmpty()) {
+                    CC.send(p, plugin.getConfig().getString("team-settings.prefix", "&8» ") + "&cTeam name cannot be empty.");
+                    return;
+                }
+                p.performCommand("team create " + input);
+            }, null);
+            return;
+        }
         String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
         String regex = plugin.getConfig().getString("team-settings.name-regex", "^[a-zA-Z]+$");
         int maxLength = plugin.getConfig().getInt("team-settings.max-name-length", 12);

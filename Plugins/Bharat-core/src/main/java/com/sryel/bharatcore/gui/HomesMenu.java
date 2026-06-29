@@ -198,9 +198,21 @@ public class HomesMenu implements BaseMenu {
 
             if (event.isRightClick()) {
                 owner.closeInventory();
-                BharatCore.getInstance().getHomesManager().deleteHome(owner.getUniqueId(), name);
-                CC.send(owner, "<#FF4B4B>✔ Home '<white>" + name + "<#FF4B4B>' deleted successfully.");
-                owner.playSound(owner.getLocation(), Sound.ENTITY_ITEM_BREAK, 1f, 1f);
+                
+                String confirmTitle = "DELETE HOME: " + name;
+                String confirmText = "Are you sure you want to delete this home?";
+                com.sryel.bharatcore.utils.DialogManager.showConfirmationDialog(owner, confirmTitle, confirmText, () -> {
+                    BharatCore.getInstance().getHomesManager().deleteHome(owner.getUniqueId(), name);
+                    CC.send(owner, "<#FF4B4B>✔ Home '<white>" + name + "<#FF4B4B>' deleted successfully.");
+                    owner.playSound(owner.getLocation(), Sound.ENTITY_ITEM_BREAK, 1f, 1f);
+                    com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
+                        owner.openInventory(new HomesMenu(owner, page).getInventory());
+                    });
+                }, () -> {
+                    com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
+                        owner.openInventory(new HomesMenu(owner, page).getInventory());
+                    });
+                });
                 return;
             }
 

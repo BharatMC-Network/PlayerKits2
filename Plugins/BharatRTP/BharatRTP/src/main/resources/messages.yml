@@ -1,0 +1,82 @@
+prefix: "&b&lRTP &8» &f"
+
+no-permission: "&#EF4444✕ &fYou don't have permission to use this."
+no-permission-zone: "&#EF4444✕ &fYou cannot access this zone."
+zone-disabled: "&#EF4444✕ &fThis zone is currently disabled."
+
+reloaded: "&a✔ &fConfiguration reloaded successfully."
+
+queue-joined: "&a✔ &fJoined queue &8| &6#%queue_position%"
+queue-already: "&#F59E0B⚠ &fYou are already in the queue."
+
+teleporting: "&b🔍 &fSearching for a safe location in &a%zone%&f..."
+teleport-delayed: "&b🔍 &fTeleporting to &a%zone% &fin &e%time%s&f..."
+teleported: "&a✔ &fTeleported to &a%zone%&f successfully."
+teleport-failed: "&#EF4444✕ &fNo safe location found in &a%zone%&f."
+
+cooldown: "&#F59E0B⏱ &fPlease wait &6%cooldown%s &fbefore using RTP again."
+
+invalid-zone: "&#EF4444✕ &fThe specified RTP zone does not exist."
+player-only: "&#EF4444✕ &fOnly players can use this command."
+teleport-cancelled-move: "&#EF4444✕ &fTeleportation cancelled because you moved."
+
+# -------------------------------------------------------------------------
+# 🎯 PHYSICAL RTP ZONE TITLES
+# -------------------------------------------------------------------------
+rtpzone-title:
+  enabled: true
+  title: "&b&lRTP"
+  subtitle: "&fTeleporting in &a%seconds%s&f..."
+  fadeIn: 0
+  stay: 25
+  fadeOut: 0
+
+# -------------------------------------------------------------------------
+# 🎯 RTP CLICK / REQUEST TITLES
+# -------------------------------------------------------------------------
+rtp-click-title:
+  enabled: true
+  title: "&b&lTELEPORTING"
+  subtitle: " &fSearching for a safe location..."
+  fadeIn: 0
+  stay: 30
+  fadeOut: 5
+
+rtp-delay-title:
+  enabled: true
+  title: "&b&lTELEPORTING"
+  subtitle: " &fPlease wait &e%seconds%s&f..."
+  fadeIn: 0
+  stay: 30
+  fadeOut: 5
+
+# -------------------------------------------------------------------------
+# 🎯 RTP SUCCESS TITLES
+# -------------------------------------------------------------------------
+rtp-success-title:
+  enabled: true
+  title: "&a✔ &a&lTELEPORTED"
+  subtitle: "&fArrived safely in the wild!"
+  fadeIn: 5
+  stay: 40
+  fadeOut: 5
+
+# -------------------------------------------------------------------------
+# 🎯 RTP MATCHMAKING TITLES
+# -------------------------------------------------------------------------
+rtp-match-found-title:
+  enabled: true
+  title: "&e★ &e&lMATCH FOUND &e★"
+  subtitle: "&fPreparing group teleportation..."
+  fadeIn: 10
+  stay: 40
+  fadeOut: 10
+
+# Configure the title sent when solo queue timeout is reached.
+rtp-solo-title:
+  enabled: true
+  title: "&e&lSOLO RTP"
+  subtitle: "&fQueue timeout. Searching location..."
+  fadeIn: 10
+  stay: 40
+  fadeOut: 10

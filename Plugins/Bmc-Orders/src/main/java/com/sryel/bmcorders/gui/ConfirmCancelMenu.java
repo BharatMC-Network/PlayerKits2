@@ -27,7 +27,38 @@ public class ConfirmCancelMenu extends BaseMenu {
     }
 
     public void open(Player player) {
+        if (com.sryel.bharatcore.utils.FloodgateUtil.isBedrockPlayer(player.getUniqueId())) {
+            openBedrockForm(player);
+            return;
+        }
         player.openInventory(inventory);
+    }
+
+    private void openBedrockForm(Player player) {
+        double refund = order.getRemainingAmount() * order.getPricePerItem();
+        org.geysermc.cumulus.form.ModalForm.Builder form = org.geysermc.cumulus.form.ModalForm.builder()
+                .title("Cancel Order")
+                .content("Are you sure you want to cancel this order?\n\n" +
+                         "Item: " + OrderManager.formatItemName(order.getRequestedItem()) + "\n" +
+                         "Remaining: " + order.getRemainingAmount() + "\n" +
+                         "Refund: $" + String.format("%,.2f", refund))
+                .button1("§aYes, Cancel")
+                .button2("§cNo, Keep Order");
+
+        form.validResultHandler((f, response) -> {
+            if (response.clickedFirst()) {
+                Order fresh = plugin.getOrderManager().getOrder(order.getId());
+                if (fresh == null) {
+                    player.sendMessage(plugin.getLangManager().get("order-not-found"));
+                    plugin.getGuiManager().openMyOrders(player);
+                    return;
+                }
+                plugin.getOrderManager().cancelOrder(player, fresh);
+            }
+            plugin.getGuiManager().openMyOrders(player);
+        });
+
+        com.sryel.bharatcore.utils.FloodgateUtil.sendForm(player, form.build());
     }
 
     private void buildGui() {

@@ -72,7 +72,14 @@ public class PerkCooldownManager {
             }
         }
 
-        return (lowest == Integer.MAX_VALUE) ? 0 : lowest;
+        if (lowest == Integer.MAX_VALUE) {
+            // Apply default hardcoded cooldowns if needed
+            if (perkName.equalsIgnoreCase("skull")) {
+                return 1800; // 30 minutes default cooldown for /skull to prevent abuse
+            }
+            return 0;
+        }
+        return lowest;
     }
 
     /**

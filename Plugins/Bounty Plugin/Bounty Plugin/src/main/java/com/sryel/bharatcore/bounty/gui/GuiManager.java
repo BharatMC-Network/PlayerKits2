@@ -12,6 +12,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.Sound;
+import com.sryel.bharatcore.utils.FloodgateUtil;
+import org.geysermc.cumulus.form.SimpleForm;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -33,6 +35,10 @@ public class GuiManager {
     }
 
     public void openMain(Player player) {
+        if (FloodgateUtil.isBedrockPlayer(player.getUniqueId())) {
+            openBedrockMain(player);
+            return;
+        }
         BountyMenuHolder holder = new BountyMenuHolder(MenuType.MAIN, 0);
         Inventory inventory = Bukkit.createInventory(holder, 54, Text.color(plugin.getConfig().getString("gui.title", "&8BMC-Bounty")));
         holder.setInventory(inventory);
@@ -57,6 +63,10 @@ public class GuiManager {
     }
 
     private void openBounties(Player player, int page, MenuType type) {
+        if (FloodgateUtil.isBedrockPlayer(player.getUniqueId())) {
+            openBedrockBounties(player, page, type);
+            return;
+        }
         var future = type == MenuType.BOUNTIES_NEWEST ? bountyService.newestBounties(500) : bountyService.topBounties(500);
         future.thenAccept(bounties -> Scheduler.runTaskForEntity(plugin, player, () -> {
             BountyMenuHolder holder = new BountyMenuHolder(type, page);
@@ -91,6 +101,10 @@ public class GuiManager {
     }
 
     public void openSearch(Player player, OfflinePlayer target) {
+        if (FloodgateUtil.isBedrockPlayer(player.getUniqueId())) {
+            openBedrockSearch(player, target);
+            return;
+        }
         bountyService.bounty(target.getUniqueId()).thenAccept(optional -> Scheduler.runTaskForEntity(plugin, player, () -> {
             BountyMenuHolder holder = new BountyMenuHolder(MenuType.BOUNTIES_HIGHEST, 0);
             Inventory inventory = Bukkit.createInventory(holder, 27, Text.color("&8Bounty Search"));
@@ -116,6 +130,10 @@ public class GuiManager {
     }
 
     public void openHunters(Player player, int page) {
+        if (FloodgateUtil.isBedrockPlayer(player.getUniqueId())) {
+            openBedrockHunters(player, page);
+            return;
+        }
         bountyService.topHunters("earned", 500).thenAccept(stats -> Scheduler.runTaskForEntity(plugin, player, () -> {
             BountyMenuHolder holder = new BountyMenuHolder(MenuType.HUNTERS, page);
             Inventory inventory = Bukkit.createInventory(holder, 54, Text.color("&8Top Hunters &7| &6Page " + (page + 1)));
@@ -143,6 +161,10 @@ public class GuiManager {
     }
 
     public void openHistory(Player player, int page) {
+        if (FloodgateUtil.isBedrockPlayer(player.getUniqueId())) {
+            openBedrockHistory(player, page);
+            return;
+        }
         bountyService.recentClaims(500).thenAccept(claims -> Scheduler.runTaskForEntity(plugin, player, () -> {
             BountyMenuHolder holder = new BountyMenuHolder(MenuType.HISTORY, page);
             Inventory inventory = Bukkit.createInventory(holder, 54, Text.color("&8Claim History &7| &f" + (page + 1)));
@@ -169,6 +191,10 @@ public class GuiManager {
     }
 
     public void openStats(Player player) {
+        if (FloodgateUtil.isBedrockPlayer(player.getUniqueId())) {
+            openBedrockStats(player);
+            return;
+        }
         bountyService.stats(player).thenAccept(stats -> Scheduler.runTaskForEntity(plugin, player, () -> {
             BountyMenuHolder holder = new BountyMenuHolder(MenuType.MAIN, 0);
             Inventory inventory = Bukkit.createInventory(holder, 27, Text.color("&8Your Bounty Stats"));
@@ -305,5 +331,165 @@ public class GuiManager {
         if (plugin.getConfig().getBoolean("gui.sounds", true)) {
             player.playSound(player.getLocation(), sound, 0.6f, 1.1f);
         }
+    }
+
+    private void openBedrockMain(Player player) {
+        SimpleForm.Builder form = SimpleForm.builder()
+            .title("BMC-Bounty")
+            .content("Select an option:")
+            .button("Active Bounties\nPublic hunt board")
+            .button("Newest Contracts\nFresh targets")
+            .button("Top Hunters\nLeaderboard")
+            .button("Your Profile\nStats")
+            .button("Search Player\nFast lookup")
+            .button("Personal Contracts\nHitman missions")
+            .button("Claim History\nAudit trail");
+
+        form.validResultHandler((f, response) -> {
+            switch (response.clickedButtonId()) {
+                case 0 -> openBounties(player, 0, MenuType.BOUNTIES_HIGHEST);
+                case 1 -> openBounties(player, 0, MenuType.BOUNTIES_NEWEST);
+                case 2 -> openHunters(player, 0);
+                case 3 -> openStats(player);
+                case 4 -> player.performCommand("bounty search");
+                case 5 -> player.sendMessage(Text.color("&6&lBMC-Bounty &8» &eContracts are assigned automatically when targets are available."));
+                case 6 -> openHistory(player, 0);
+            }
+        });
+
+        FloodgateUtil.sendForm(player, form.build());
+    }
+
+    private void openBedrockBounties(Player player, int page, MenuType type) {
+        var future = type == MenuType.BOUNTIES_NEWEST ? bountyService.newestBounties(500) : bountyService.topBounties(500);
+        future.thenAccept(bounties -> Scheduler.runTaskForEntity(plugin, player, () -> {
+            SimpleForm.Builder form = SimpleForm.builder()
+                .title("Bounties | " + (type == MenuType.BOUNTIES_NEWEST ? "Newest" : "Highest"))
+                .content("Page " + (page + 1) + " | Select a bounty to track:");
+
+            int start = page * 28;
+            List<Bounty> thisPage = new ArrayList<>();
+            for (int i = 0; i < 28 && (start + i) < bounties.size(); i++) {
+                Bounty b = bounties.get(start + i);
+                thisPage.add(b);
+                form.button(b.getTargetName() + "\nReward: " + Text.money(b.getAmount()));
+            }
+
+            if (page > 0) form.button("<< Previous Page");
+            if (start + 28 < bounties.size()) form.button("Next Page >>");
+            form.button("Close");
+
+            form.validResultHandler((f, response) -> {
+                int index = response.clickedButtonId();
+                if (index < thisPage.size()) {
+                    player.performCommand("bounty track " + thisPage.get(index).getTargetName());
+                } else if (response.clickedButton().text().contains("Previous Page")) {
+                    openBounties(player, page - 1, type);
+                } else if (response.clickedButton().text().contains("Next Page")) {
+                    openBounties(player, page + 1, type);
+                }
+            });
+
+            FloodgateUtil.sendForm(player, form.build());
+        }));
+    }
+
+    private void openBedrockSearch(Player player, OfflinePlayer target) {
+        bountyService.bounty(target.getUniqueId()).thenAccept(optional -> Scheduler.runTaskForEntity(plugin, player, () -> {
+            org.geysermc.cumulus.form.ModalForm.Builder form = org.geysermc.cumulus.form.ModalForm.builder()
+                .title("Bounty Search");
+
+            if (optional.isEmpty()) {
+                form.content("Player: " + BountyService.safeName(target) + "\n\nStatus: No Active Bounty\nThis player is not currently listed.");
+                form.button1("Close").button2("Close");
+            } else {
+                Bounty bounty = optional.get();
+                form.content("Player: " + bounty.getTargetName() + "\n\nReward: " + Text.money(bounty.getAmount()) + "\nCreator: " + value(bounty.getCreatorName()) + "\nWanted: " + wantedLabel(bountyService.wantedLevel(bounty.getAmount())));
+                form.button1("Track").button2("Close");
+                form.validResultHandler((f, response) -> {
+                    if (response.clickedFirst()) {
+                        player.performCommand("bounty track " + bounty.getTargetName());
+                    }
+                });
+            }
+            if (optional.isEmpty()) {
+                form.validResultHandler((f, response) -> {});
+            }
+
+            FloodgateUtil.sendForm(player, form.build());
+        }));
+    }
+
+    private void openBedrockHunters(Player player, int page) {
+        bountyService.topHunters("earned", 500).thenAccept(stats -> Scheduler.runTaskForEntity(plugin, player, () -> {
+            SimpleForm.Builder form = SimpleForm.builder()
+                .title("Top Hunters | Page " + (page + 1))
+                .content("Most profitable hunters:");
+
+            int start = page * 28;
+            List<HunterStats> thisPage = new ArrayList<>();
+            for (int i = 0; i < 28 && (start + i) < stats.size(); i++) {
+                HunterStats s = stats.get(start + i);
+                thisPage.add(s);
+                form.button("#" + (start + i + 1) + " " + s.getPlayerName() + "\nEarned: " + Text.money(s.getEarned()));
+            }
+
+            if (page > 0) form.button("<< Previous Page");
+            if (start + 28 < stats.size()) form.button("Next Page >>");
+            form.button("Close");
+
+            form.validResultHandler((f, response) -> {
+                if (response.clickedButton().text().contains("Previous Page")) {
+                    openHunters(player, page - 1);
+                } else if (response.clickedButton().text().contains("Next Page")) {
+                    openHunters(player, page + 1);
+                }
+            });
+
+            FloodgateUtil.sendForm(player, form.build());
+        }));
+    }
+
+    private void openBedrockHistory(Player player, int page) {
+        bountyService.recentClaims(500).thenAccept(claims -> Scheduler.runTaskForEntity(plugin, player, () -> {
+            SimpleForm.Builder form = SimpleForm.builder()
+                .title("Claim History | Page " + (page + 1))
+                .content("Recent bounty claims:");
+
+            int start = page * 28;
+            List<ClaimRecord> thisPage = new ArrayList<>();
+            for (int i = 0; i < 28 && (start + i) < claims.size(); i++) {
+                ClaimRecord c = claims.get(start + i);
+                thisPage.add(c);
+                form.button(c.targetName() + "\nClaimed by " + c.killerName() + " (" + Text.money(c.amount()) + ")");
+            }
+
+            if (page > 0) form.button("<< Previous Page");
+            if (start + 28 < claims.size()) form.button("Next Page >>");
+            form.button("Close");
+
+            form.validResultHandler((f, response) -> {
+                if (response.clickedButton().text().contains("Previous Page")) {
+                    openHistory(player, page - 1);
+                } else if (response.clickedButton().text().contains("Next Page")) {
+                    openHistory(player, page + 1);
+                }
+            });
+
+            FloodgateUtil.sendForm(player, form.build());
+        }));
+    }
+
+    private void openBedrockStats(Player player) {
+        bountyService.stats(player).thenAccept(stats -> Scheduler.runTaskForEntity(plugin, player, () -> {
+            org.geysermc.cumulus.form.ModalForm.Builder form = org.geysermc.cumulus.form.ModalForm.builder()
+                .title("Your Bounty Stats")
+                .content("Kills: " + stats.getKills() + "\nStreak: " + stats.getStreak() + "\nBest Streak: " + stats.getBestStreak() + "\nEarned: " + Text.money(stats.getEarned()) + "\nBiggest Claim: " + Text.money(stats.getBiggestClaim()))
+                .button1("Close").button2("Close");
+
+            form.validResultHandler((f, response) -> {});
+
+            FloodgateUtil.sendForm(player, form.build());
+        }));
     }
 }

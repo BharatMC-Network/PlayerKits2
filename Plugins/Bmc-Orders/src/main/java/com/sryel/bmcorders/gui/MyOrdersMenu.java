@@ -26,8 +26,62 @@ public class MyOrdersMenu extends BaseMenu {
     }
 
     public void open(Player player) {
+        if (com.sryel.bharatcore.utils.FloodgateUtil.isBedrockPlayer(player.getUniqueId())) {
+            openBedrockForm(player);
+            return;
+        }
         rebuild(player);
         player.openInventory(inventory);
+    }
+
+    private void openBedrockForm(Player player) {
+        List<Order> orders = plugin.getOrderManager().getOrdersByOwner(player.getUniqueId());
+        orders.sort(Comparator.comparing((Order o) ->
+                o.getStatus() == Order.Status.ACTIVE || o.getStatus() == Order.Status.PARTIALLY_FULFILLED ? 0 : 1)
+                .thenComparing(Comparator.comparingLong(Order::getCreatedTime).reversed()));
+
+        org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
+                .title("My Orders")
+                .content("Manage your orders here.");
+
+        form.button("Create New Order");
+        form.button("Back to All Orders");
+        form.button("Refresh My Orders");
+
+        for (Order order : orders) {
+            int unclaimed = order.getDeliveredAmount() - order.getClaimedAmount();
+            String btnText = com.sryel.bmcorders.manager.OrderManager.formatItemName(order.getRequestedItem()) +
+                             "\nStatus: " + order.getStatus().name() + " | Unclaimed: " + unclaimed;
+            form.button(btnText);
+        }
+
+        form.validResultHandler((f, response) -> {
+            int buttonId = response.clickedButtonId();
+            if (buttonId == 0) {
+                plugin.getGuiManager().openNewOrder(player);
+            } else if (buttonId == 1) {
+                plugin.getGuiManager().openOrders(player);
+            } else if (buttonId == 2) {
+                openBedrockForm(player);
+            } else {
+                int orderIndex = buttonId - 3;
+                if (orderIndex >= 0 && orderIndex < orders.size()) {
+                    Order order = orders.get(orderIndex);
+                    int unclaimed = order.getDeliveredAmount() - order.getClaimedAmount();
+                    boolean active = order.getStatus() == Order.Status.ACTIVE
+                            || order.getStatus() == Order.Status.PARTIALLY_FULFILLED;
+
+                    if (unclaimed > 0) {
+                        plugin.getOrderManager().claimItems(player, order);
+                        openBedrockForm(player);
+                    } else if (active) {
+                        plugin.getGuiManager().openConfirmCancel(player, order);
+                    }
+                }
+            }
+        });
+
+        com.sryel.bharatcore.utils.FloodgateUtil.sendForm(player, form.build());
     }
 
     private void rebuild(Player player) {

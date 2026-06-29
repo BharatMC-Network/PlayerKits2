@@ -79,6 +79,8 @@ public class CoinShopMenu implements BaseMenu {
             case "namecolor" -> loadNameColors();
             case "glow"      -> loadGlowColors();
             case "perks"     -> loadPerks();
+            case "flyshop"   -> loadFlyPerks();
+            case "godshop"   -> loadGodPerks();
             default          -> loadCustomItems(cat);
         };
     }
@@ -100,6 +102,52 @@ public class CoinShopMenu implements BaseMenu {
             int    price = node.getInt("price");
             List<String> desc = node.getStringList("lore");
             List<String> cmds = node.getStringList("commands"); // optional
+
+            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds));
+        }
+        return out;
+    }
+
+    /** Reads fly perks from coinshop/flyperks.yml → items.* */
+    private List<CoinShopItem> loadFlyPerks() {
+        List<CoinShopItem> out = new ArrayList<>();
+        YamlConfiguration cfg = BharatCore.getInstance().getConfigManager().flyPerksMenuConfig;
+        ConfigurationSection sec = cfg.getConfigurationSection("items");
+        if (sec == null) return out;
+
+        for (String id : sec.getKeys(false)) {
+            ConfigurationSection node = sec.getConfigurationSection(id);
+            if (node == null || !node.contains("price")) continue;
+
+            String name  = node.getString("name", id);
+            String mat   = node.getString("material", "FEATHER");
+            String perm  = node.getString("permission", "tempfly.use");
+            int    price = node.getInt("price");
+            List<String> desc = node.getStringList("lore");
+            List<String> cmds = node.getStringList("commands");
+
+            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds));
+        }
+        return out;
+    }
+
+    /** Reads god perks from coinshop/godperks.yml → items.* */
+    private List<CoinShopItem> loadGodPerks() {
+        List<CoinShopItem> out = new ArrayList<>();
+        YamlConfiguration cfg = BharatCore.getInstance().getConfigManager().godPerksMenuConfig;
+        ConfigurationSection sec = cfg.getConfigurationSection("items");
+        if (sec == null) return out;
+
+        for (String id : sec.getKeys(false)) {
+            ConfigurationSection node = sec.getConfigurationSection(id);
+            if (node == null || !node.contains("price")) continue;
+
+            String name  = node.getString("name", id);
+            String mat   = node.getString("material", "ENCHANTED_GOLDEN_APPLE");
+            String perm  = node.getString("permission", "bharatcore.perks.god");
+            int    price = node.getInt("price");
+            List<String> desc = node.getStringList("lore");
+            List<String> cmds = node.getStringList("commands");
 
             out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds));
         }
@@ -402,8 +450,13 @@ public class CoinShopMenu implements BaseMenu {
     }
 
     private void openBedrockForm() {
+        String formTitle = category.title()
+            .replace(" ({page}/{max_page})", "")
+            .replace(" {page}/{max_page}", "")
+            .replace("{page}/{max_page}", "");
+            
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title(CC.stripAll(category.title()));
+            .title(CC.stripAll(formTitle).trim());
 
         String balStr = Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null
             ? PlaceholderAPI.setPlaceholders(player, "%bmc_coins%") : "?";
@@ -414,11 +467,12 @@ public class CoinShopMenu implements BaseMenu {
 
         for (CoinShopItem ci : items) {
             boolean owned = isOwned(ci);
-            String name = CC.stripAll(ci.name());
+            String coloredName = CC.toLegacy(CC.parseMixed(ci.name()));
+            
             if (owned) {
-                form.button("§a[✔] " + name + "\n§8Owned");
+                form.button(coloredName + " §a[✔]\n§8Owned");
             } else {
-                form.button(name + "\n§6Price: " + ci.price() + " Coins");
+                form.button(coloredName + "\n§6Price: " + ci.price() + " Coins");
             }
         }
 

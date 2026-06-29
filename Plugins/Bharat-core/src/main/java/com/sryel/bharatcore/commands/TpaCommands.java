@@ -33,8 +33,7 @@ public class TpaCommands {
             return;
         }
         if (target == null) {
-            com.sryel.bharatcore.gui.TpaMenu menu = new com.sryel.bharatcore.gui.TpaMenu(sender, 1);
-            sender.openInventory(menu.getInventory());
+            new com.sryel.bharatcore.gui.TpaMenu(sender, 1).open();
             return;
         }
         handleRequest(sender, target, TpaManager.Type.NORMAL);

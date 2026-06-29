@@ -153,7 +153,10 @@ public class DatabaseManager {
             executeAlter(stmt, "bharat_stats", "ADD COLUMN unlocked_chat_colors TEXT");
             executeAlter(stmt, "bharat_stats", "ADD COLUMN claimed_playtime_levels TEXT");
             executeAlter(stmt, "bharat_stats", "ADD COLUMN last_claimed_date VARCHAR(10)");
-            executeAlter(stmt, "bharat_stats", "ADD COLUMN web_role VARCHAR(32) DEFAULT 'user'");
+            executeAlter(stmt, "bharat_stats", "ADD COLUMN web_role VARCHAR(255) DEFAULT 'user'");
+            executeAlter(stmt, "bharat_stats", "ADD COLUMN god_time_seconds BIGINT DEFAULT 0");
+            executeAlter(stmt, "bharat_stats", "ADD COLUMN fly_time_limit BIGINT DEFAULT -1");
+            executeAlter(stmt, "bharat_stats", "ADD COLUMN fly_time_elapsed BIGINT DEFAULT 0");
             executeAlter(stmt, "bharat_stats", "ADD COLUMN team_cooldown_expiry BIGINT DEFAULT 0");
 
             // Shard Shop Table

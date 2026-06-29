@@ -102,7 +102,7 @@ public class EconomyCommands {
 
     @Command("pay")
     @Description("Pay money to another player")
-    public void pay(Player sender, @Suggest("@players") Player target, String amountStr) {
+    public void pay(Player sender, @Suggest("@players") Player target, @revxrsal.commands.annotation.Optional String amountStr) {
         if (!plugin.isModuleEnabled("economy")) {
             CC.send(sender, "<red>The economy module is disabled.");
             return;
@@ -110,6 +110,13 @@ public class EconomyCommands {
 
         if (sender.equals(target)) {
             CC.send(sender, "<red>You cannot pay yourself!");
+            return;
+        }
+
+        if (amountStr == null || amountStr.isEmpty()) {
+            com.sryel.bharatcore.utils.DialogManager.showTextInput(sender, "PAY: " + target.getName(), "Amount to pay:", "", (input) -> {
+                sender.performCommand("pay " + target.getName() + " " + input);
+            }, null);
             return;
         }
 

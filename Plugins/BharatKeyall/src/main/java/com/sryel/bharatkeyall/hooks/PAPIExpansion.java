@@ -61,6 +61,24 @@ public class PAPIExpansion extends PlaceholderExpansion {
         }
 
         if (params.equalsIgnoreCase("status")) {
+            if (plugin.getKeyallManager().getCurrentMode() == com.sryel.bharatkeyall.manager.KeyallManager.KeyallMode.TIMED) {
+                long nextTime = plugin.getKeyallManager().getNextTimedKeyallTime();
+                if (nextTime <= 0) return "Starting...";
+                
+                long remainingMillis = nextTime - System.currentTimeMillis();
+                if (remainingMillis <= 0) return "Dropping Now!";
+                
+                long totalSecs = remainingMillis / 1000;
+                long hours = totalSecs / 3600;
+                long minutes = (totalSecs % 3600) / 60;
+                long seconds = totalSecs % 60;
+
+                String format = plugin.getConfig().getString("messages.cooldown-format", "%H%h %M%m %S%s");
+                return format.replace("%H%", String.format("%02d", hours))
+                             .replace("%M%", String.format("%02d", minutes))
+                             .replace("%S%", String.format("%02d", seconds));
+            }
+
             int online = org.bukkit.Bukkit.getOnlinePlayers().size();
             Integer chasingTarget = plugin.getKeyallManager().getChasingTarget();
             long highestCooldown = plugin.getKeyallManager().getHighestCooldownMillis();

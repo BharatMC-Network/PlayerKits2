@@ -31,6 +31,8 @@ public class ConfigManager {
     public YamlConfiguration shardShopMenuConfig;
     public YamlConfiguration coinShopMenuConfig;
     public YamlConfiguration perksMenuConfig;
+    public YamlConfiguration flyPerksMenuConfig;
+    public YamlConfiguration godPerksMenuConfig;
     public YamlConfiguration playtimeRewardsConfig;
     public YamlConfiguration antiExploitConfig;
     public YamlConfiguration teamLevelsConfig;
@@ -52,6 +54,8 @@ public class ConfigManager {
         loadShardShopMenuConfig();
         loadCoinShopMenuConfig();
         loadPerksMenuConfig();
+        loadFlyPerksMenuConfig();
+        loadGodPerksMenuConfig();
         loadPlaytimeConfig();
         loadAntiExploitConfig();
         loadTeamLevelsConfig();
@@ -252,6 +256,18 @@ public class ConfigManager {
         perksMenuConfig = YamlConfiguration.loadConfiguration(file);
     }
 
+    private void loadFlyPerksMenuConfig() {
+        File file = new File(plugin.getDataFolder(), "coinshop/flyperks.yml");
+        autoMerge("coinshop/flyperks.yml", file);
+        flyPerksMenuConfig = YamlConfiguration.loadConfiguration(file);
+    }
+
+    private void loadGodPerksMenuConfig() {
+        File file = new File(plugin.getDataFolder(), "coinshop/godperks.yml");
+        autoMerge("coinshop/godperks.yml", file);
+        godPerksMenuConfig = YamlConfiguration.loadConfiguration(file);
+    }
+
     private void loadTeamLevelsConfig() {
         File file = new File(plugin.getDataFolder(), "team-levels.yml");
         autoMerge("team-levels.yml", file);
@@ -389,6 +405,8 @@ public class ConfigManager {
         loadShardShopMenuConfig();
         loadCoinShopMenuConfig();
         loadPerksMenuConfig();
+        loadFlyPerksMenuConfig();
+        loadGodPerksMenuConfig();
         loadPlaytimeConfig();
         loadAntiExploitConfig();
         loadTeamLevelsConfig();

@@ -27,7 +27,7 @@ public class ConfirmPurchaseMenu implements BaseMenu {
         this.itemId = itemId;
         this.displayItem = displayItem.clone();
         
-        this.inventory = Bukkit.createInventory(this, 27, CC.translate("ᴄᴏɴꜰɪʀᴍ ᴘᴜʀᴄʜᴀѕᴇ"));
+        this.inventory = Bukkit.createInventory(this, 27, CC.parseMixed("ᴄᴏɴꜰɪʀᴍ ᴘᴜʀᴄʜᴀѕᴇ"));
         populate();
     }
 

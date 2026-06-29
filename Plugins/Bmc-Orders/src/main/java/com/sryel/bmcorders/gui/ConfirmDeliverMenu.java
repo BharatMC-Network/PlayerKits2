@@ -32,7 +32,63 @@ public class ConfirmDeliverMenu extends BaseMenu {
     }
 
     public void open(Player player) {
+        if (com.sryel.bharatcore.utils.FloodgateUtil.isBedrockPlayer(player.getUniqueId())) {
+            openBedrockForm(player);
+            return;
+        }
         player.openInventory(inventory);
+    }
+
+    private void openBedrockForm(Player player) {
+        int canDeliver = Math.min(
+                plugin.getOrderManager().countMatchingItems(player, order.getRequestedItem(),
+                        plugin.getConfig().getBoolean("delivering-ignore-lore", true)),
+                order.getRemainingAmount());
+
+        double reward = Math.min(canDeliver, order.getRemainingAmount()) * order.getPricePerItem();
+
+        org.geysermc.cumulus.form.ModalForm.Builder form = org.geysermc.cumulus.form.ModalForm.builder()
+                .title("Confirm Delivery")
+                .content("Are you sure you want to deliver items to this order?\n\n" +
+                         "Item: " + OrderManager.formatItemName(order.getRequestedItem()) + "\n" +
+                         "You can deliver: " + canDeliver + "x\n" +
+                         "Reward: $" + String.format("%,.2f", reward))
+                .button1("§aYes, Deliver")
+                .button2("§cCancel");
+
+        form.validResultHandler((f, response) -> {
+            if (response.clickedFirst()) {
+                Order fresh = plugin.getOrderManager().getOrder(order.getId());
+                if (fresh == null) {
+                    player.sendMessage(plugin.getLangManager().get("order-not-found"));
+                    plugin.getGuiManager().openOrders(player);
+                    return;
+                }
+
+                OrderManager.DeliveryResult result = plugin.getOrderManager().deliver(player, fresh);
+                if (result.isError()) {
+                    switch (result.errorCode) {
+                        case "EXPIRED"           -> player.sendMessage(plugin.getLangManager().get("order-expired"));
+                        case "ALREADY_FULFILLED" -> player.sendMessage(plugin.getLangManager().get("order-already-full"));
+                        case "OWN_ORDER"         -> player.sendMessage(plugin.getLangManager().get("cannot-deliver-own"));
+                        case "NO_ITEMS"          -> player.sendMessage(plugin.getLangManager().get("no-items")
+                                .replace("{item}", OrderManager.formatItemName(order.getRequestedItem())));
+                    }
+                    plugin.getGuiManager().openOrders(player);
+                    return;
+                }
+
+                player.sendMessage(ColorUtil.color(
+                        plugin.getLangManager().get("prefix") +
+                        plugin.getLangManager().getRaw("delivery-success")
+                                .replace("{amount}", String.valueOf(result.amountDelivered))
+                                .replace("{item}", OrderManager.formatItemName(order.getRequestedItem()))
+                                .replace("{reward}", String.format("%,.2f", result.reward))));
+            }
+            plugin.getGuiManager().openOrders(player);
+        });
+
+        com.sryel.bharatcore.utils.FloodgateUtil.sendForm(player, form.build());
     }
 
     private void buildGui() {

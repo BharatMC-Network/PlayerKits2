@@ -44,12 +44,12 @@ public class TeamGUI {
     // ─────────────────────────────────────────────────────────────────────────
 
     public static void openNoTeamGUI(Player viewer, BharatCore plugin) {
-        if (viewer.getName().startsWith("*")) { // Or however Floodgate is checked
+        if (com.sryel.bharatcore.utils.FloodgateUtil.isBedrockPlayer(viewer.getUniqueId())) {
             openBedrockNoTeamGUI(viewer, plugin);
             return;
         }
 
-        Inventory inv = Bukkit.createInventory(null, 27, CC.translate("&8&lBharatMC Teams"));
+        Inventory inv = Bukkit.createInventory(null, 27, CC.parseMixed("&8&lBharatMC Teams"));
 
         // [11] Create Team
         inv.setItem(11, createItem(Material.EMERALD, "&a&lCreate Team", "close", "gui",
@@ -73,10 +73,24 @@ public class TeamGUI {
 
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("§aCreate Team\n§8(Use /team create <name>)");
-        actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, viewer::closeInventory));
+        form.button("§2Create Team\n§8Enter a team name");
+        actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
+            // Open a Cumulus CustomForm with text input for team name
+            org.geysermc.cumulus.form.CustomForm.Builder nameForm = org.geysermc.cumulus.form.CustomForm.builder()
+                .title("Create Team")
+                .input("Team Name", "Enter your team name...", "");
+            nameForm.validResultHandler((nf, nResponse) -> {
+                String name = nResponse.asInput();
+                if (name != null && !name.isEmpty()) {
+                    com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
+                        viewer.performCommand("team create " + name.trim())
+                    );
+                }
+            });
+            com.sryel.bharatcore.utils.FloodgateUtil.sendForm(viewer, nameForm.build());
+        }));
 
-        form.button("§eView Teams\n§8Browse all teams");
+        form.button("§0View Teams\n§8Browse all teams");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamList(viewer, plugin, 1)));
 
         form.button("§6Top Teams\n§8View Leaderboard");
@@ -135,8 +149,7 @@ public class TeamGUI {
         // [2] Invite Player (mod+ only)
         if (isViewerMod) {
             inv.setItem(2, createItem(Material.WRITABLE_BOOK, "&eInvite Player", "invite_player", team.getName(),
-                    "&7Click to invite someone",
-                    "&7You will type their name in chat"));
+                    "&7Click to invite someone"));
         } else {
             inv.setItem(2, borderGlass);
         }
@@ -144,8 +157,7 @@ public class TeamGUI {
         // [3] Rename Team (leader only)
         if (isViewerLeader) {
             inv.setItem(3, createItem(Material.NAME_TAG, "&eRename Team", "rename_team", team.getName(),
-                    "&7Click to rename your team",
-                    "&7You will type the new name in chat"));
+                    "&7Click to rename your team"));
         } else {
             inv.setItem(3, borderGlass);
         }
@@ -307,30 +319,30 @@ public class TeamGUI {
         List<Runnable> actions = new ArrayList<>();
 
         // Team List (always)
-        form.button("§b☰ Team List");
+        form.button("§1☰ Team List");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamList(viewer, BharatCore.getInstance(), 1)));
 
         if (isViewerMember) {
             // Homes
-            form.button("§b🏠 Team Homes  §7(" + team.getHomes().size() + "/" + team.getMaxHomes() + ")");
+            form.button("§1🏠 Team Homes  §8(" + team.getHomes().size() + "/" + team.getMaxHomes() + ")");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamHomes(viewer, team)));
 
             // Warps
-            form.button("§b⚡ Team Warps  §7(" + team.getWarps().size() + "/" + team.getMaxWarps() + ")");
+            form.button("§1⚡ Team Warps  §8(" + team.getWarps().size() + "/" + team.getMaxWarps() + ")");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamWarps(viewer, team)));
 
             // Members list (mod+)
             if (isViewerMod) {
-                form.button("§e👥 Members §8(tap to manage)");
+                form.button("§0👥 Members §8(tap to manage)");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockMemberList(viewer, team)));
             }
 
             // Alliances
-            form.button("§a⚔ Alliances  §7(" + team.getAllies().size() + ")");
+            form.button("§2⚔ Alliances  §8(" + team.getAllies().size() + ")");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamAllies(viewer, team)));
 
             // Progression
-            form.button("§b💎 Team Progression");
+            form.button("§1💎 Team Progression");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamProgression(viewer, team)));
 
             // Enderchest
@@ -343,31 +355,33 @@ public class TeamGUI {
 
             // Logs (mod+)
             if (isViewerMod) {
-                form.button("§7📜 Team Logs");
+                form.button("§8📜 Team Logs");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamLogs(viewer, team)));
             }
 
             // Invite (mod+)
             if (isViewerMod) {
-                form.button("§e📩 Invite Player");
+                form.button("§0📩 Invite Player");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
-                    com.sryel.bharatcore.listeners.TeamListener.startTeamInviteInput(viewer);
-                    CC.send(viewer, "\n<#00fbff><bold>INVITE PLAYER</bold>\n<gray>Type the player's exact name in chat.\n<gray>Type <white>cancel <gray>to abort.\n");
+                    com.sryel.bharatcore.utils.DialogManager.showTextInput(viewer, "Invite Player", "Player Name:", "", (input) -> {
+                        viewer.performCommand("team invite " + input);
+                    }, () -> openTeamInfo(viewer, team));
                 }));
             }
 
             // Rename (leader)
             if (isViewerLeader) {
-                form.button("§e✏ Rename Team");
+                form.button("§0✏ Rename Team");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
-                    com.sryel.bharatcore.listeners.TeamListener.startTeamRenameInput(viewer);
-                    CC.send(viewer, "\n<#00fbff><bold>RENAME TEAM</bold>\n<gray>Type your new team name in chat. <#666666>(Letters only, max 12)\n<gray>Type <white>cancel <gray>to abort.\n");
+                    com.sryel.bharatcore.utils.DialogManager.showTextInput(viewer, "Rename Team", "New Team Name:", "", (input) -> {
+                        viewer.performCommand("team rename " + input);
+                    }, () -> openTeamInfo(viewer, team));
                 }));
             }
 
             // Friendly Fire toggle (mod+ only)
             if (isViewerMod) {
-                form.button((team.isFriendlyFire() ? "§aFriendly Fire: ON" : "§cFriendly Fire: OFF") + "  §8[Toggle]");
+                form.button((team.isFriendlyFire() ? "§2Friendly Fire: ON" : "§4Friendly Fire: OFF") + "  §8[Toggle]");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                     team.setFriendlyFire(!team.isFriendlyFire());
                     team.setDirty(true);
@@ -378,7 +392,7 @@ public class TeamGUI {
 
             // Team Access toggle (leader only)
             if (isViewerLeader) {
-                form.button((team.isOpen() ? "§aAccess: OPEN" : "§cAccess: INVITE ONLY") + "  §8[Toggle]");
+                form.button((team.isOpen() ? "§2Access: OPEN" : "§4Access: INVITE ONLY") + "  §8[Toggle]");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                     team.setOpen(!team.isOpen());
                     team.setDirty(true);
@@ -389,21 +403,21 @@ public class TeamGUI {
 
             // Team Color (leader)
             if (isViewerLeader) {
-                form.button("§d🎨 Team Color");
+                form.button("§5🎨 Team Color");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamColor(viewer, team)));
             }
 
             // Disband / Leave
             if (isViewerLeader) {
-                form.button("§c💣 Disband Team");
+                form.button("§4💣 Disband Team");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openDisbandConfirmation(viewer, team)));
             } else {
-                form.button("§c🚪 Leave Team");
+                form.button("§4🚪 Leave Team");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openDisbandConfirmation(viewer, team)));
             }
         } else {
             // Non-member: alliances viewer only
-            form.button("§a⚔ Alliances");
+            form.button("§2⚔ Alliances");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamAllies(viewer, team)));
         }
 
@@ -465,11 +479,11 @@ public class TeamGUI {
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         if (isLeader) {
-            form.button("§a§lSend Ally Request\n§r§8Type in chat");
+            form.button("§a§lSend Ally Request\n§r§8Click to open input");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
-                viewer.closeInventory();
-                CC.send(viewer, "\n<#00fbff><bold>SEND ALLY REQUEST</bold>\n<gray>Type the target team's name in chat.\n<gray>Type <white>cancel <gray>to abort.\n");
-                com.sryel.bharatcore.listeners.TeamListener.startAllyRequestInput(viewer, team);
+                com.sryel.bharatcore.utils.DialogManager.showTextInput(viewer, "Send Ally Request", "Target Team Name:", "", (input) -> {
+                    viewer.performCommand("team ally add " + input);
+                }, () -> openTeamInfo(viewer, team));
             }));
         }
 
@@ -570,12 +584,12 @@ public class TeamGUI {
         // Back button — slot 49 (centre of bottom border)
         inv.setItem(49, createItem(Material.ARROW, "&7Back to Team", "view_team", team.getName()));
 
-        // Leader-only: send ally request via chat — slot 45
+        // Leader-only: send ally request — slot 45
         if (isLeader) {
             inv.setItem(45, createItem(Material.GOLDEN_SWORD, "&a&lSend Ally Request",
                     "start_ally_request", team.getName(),
-                    "&7Click, then type the target",
-                    "&7team name in chat."));
+                    "&7Click to open",
+                    "&7ally request menu."));
         }
 
         viewer.openInventory(inv);
@@ -653,8 +667,7 @@ public class TeamGUI {
         Team playerTeam = plugin.getTeamManager().getTeam(viewer.getUniqueId());
         if (playerTeam == null) {
             inv.setItem(30, createItem(Material.EMERALD, "&a&lCreate Team", "create_team", null,
-                    "&7Click to create a new team!",
-                    "&7You will be asked to type your team name in chat."));
+                    "&7Click to create a new team!"));
         }
         inv.setItem(31, createItem(Material.BARRIER, "&cClose", "close", null));
         viewer.openInventory(inv);
@@ -696,106 +709,123 @@ public class TeamGUI {
         }
 
         Inventory inv = Bukkit.createInventory(new TeamMenuHolder("progression"), 27, CC.parseMixed("<#00fbff>&lTeam Progression"));
-        ItemStack glass = createItem(Material.CYAN_STAINED_GLASS_PANE, " ", "none", null);
+        ItemStack glass     = createItem(Material.CYAN_STAINED_GLASS_PANE,  " ", "none", null);
+        ItemStack darkGlass = createItem(Material.GRAY_STAINED_GLASS_PANE,  " ", "none", null);
+
+        // Fill all with cyan glass first
         for (int i = 0; i < 27; i++) inv.setItem(i, glass);
 
-        com.sryel.bharatcore.model.TeamLevel nextLevel = com.sryel.bharatcore.BharatCore.getInstance().getConfigManager().teamLevels.get(team.getLevel() + 1);
+        // Dark glass row divider (row 1: slots 9-17)
+        for (int i = 9; i < 18; i++) inv.setItem(i, darkGlass);
 
+        com.sryel.bharatcore.model.TeamLevel nextLevel =
+            com.sryel.bharatcore.BharatCore.getInstance().getConfigManager().teamLevels.get(team.getLevel() + 1);
+
+        // ── ROW 0: Level-up progress ─────────────────────────────────────────
         if (nextLevel == null) {
-            inv.setItem(13, createItem(Material.NETHER_STAR, "&b&lMax Level Reached!", "none", null,
+            // Max level - star in center
+            inv.setItem(4, createItem(Material.NETHER_STAR, "&b&lMax Level Reached!", "none", null,
                     "&7Your team is at the maximum level."));
         } else {
-            boolean reqKills = team.getTotalMobsKilled() >= nextLevel.getReqMobsKilled();
-            boolean reqBlocks = team.getTotalBlocksBroken() >= nextLevel.getReqBlocksBroken();
-            boolean reqPKills = team.getKills() >= nextLevel.getReqPlayerKills();
-            boolean reqBank = team.getBalance() >= nextLevel.getCostEco() && team.getBalance() >= nextLevel.getCostShards(); // Simple check, bank stores shards? Wait, balance is team shards?
-            
-            // Let's assume balance = Eco. Shards are personal? No, earlier I changed Team Bank to be used for Shards. Wait, the implementation plan says cost_shards and cost_eco. 
-            // In Team.java, `balance` is double. Did I add an eco balance and shard balance to the team?
-            // Actually, `balance` in Team.java is the Team Bank (Shards). Eco balance for the team isn't a thing unless it's just Eco.
-            // Let me check what `balance` is used for. It was used for Shards.
+            boolean reqKills  = team.getTotalMobsKilled()   >= nextLevel.getReqMobsKilled();
+            boolean reqBlocks = team.getTotalBlocksBroken()  >= nextLevel.getReqBlocksBroken();
+            boolean reqPKills = team.getKills()              >= nextLevel.getReqPlayerKills();
 
-            inv.setItem(13, createItem(Material.NETHER_STAR, "&b&lLevel Up to " + nextLevel.getLevel(), "rank_up", team.getName(),
+            // Slot 1: Player Kills
+            inv.setItem(1, createItem(Material.DIAMOND_SWORD, "&cPlayer Kills", "none", null,
+                    "&7Progress: &f" + team.getKills() + " / " + nextLevel.getReqPlayerKills(),
+                    reqPKills ? "&a&l✔ COMPLETE" : "&c&l✘ INCOMPLETE"));
+
+            // Slot 2: Mob Kills
+            inv.setItem(2, createItem(Material.ZOMBIE_HEAD, "&2Mob Kills", "none", null,
+                    "&7Progress: &f" + team.getTotalMobsKilled() + " / " + nextLevel.getReqMobsKilled(),
+                    reqKills ? "&a&l✔ COMPLETE" : "&c&l✘ INCOMPLETE"));
+
+            // Slot 4: Level Up button (CENTER)
+            inv.setItem(4, createItem(Material.NETHER_STAR, "&b&lLevel Up → " + nextLevel.getLevel(), "rank_up", team.getName(),
                     "&7Rank up your team to unlock",
                     "&7new perks and higher limits!",
                     "",
-                    "&eCost: &f" + nextLevel.getCostShards() + " Shards & &a$" + nextLevel.getCostEco(),
+                    "&eCost: &f" + nextLevel.getCostShards() + " Shards &a& $" + nextLevel.getCostEco(),
                     "&eClick to Rank Up!"));
 
-            inv.setItem(10, createItem(Material.DIAMOND_SWORD, "&cPlayer Kills", "none", null,
-                    "&7Progress: &f" + team.getKills() + " / " + nextLevel.getReqPlayerKills(),
-                    reqPKills ? "&a&lCOMPLETE" : "&c&lINCOMPLETE"));
-
-            inv.setItem(11, createItem(Material.ZOMBIE_HEAD, "&2Mob Kills", "none", null,
-                    "&7Progress: &f" + team.getTotalMobsKilled() + " / " + nextLevel.getReqMobsKilled(),
-                    reqKills ? "&a&lCOMPLETE" : "&c&lINCOMPLETE"));
-
-            inv.setItem(15, createItem(Material.DIAMOND_PICKAXE, "&bBlocks Broken", "none", null,
+            // Slot 6: Blocks Broken
+            inv.setItem(6, createItem(Material.DIAMOND_PICKAXE, "&bBlocks Broken", "none", null,
                     "&7Progress: &f" + team.getTotalBlocksBroken() + " / " + nextLevel.getReqBlocksBroken(),
-                    reqBlocks ? "&a&lCOMPLETE" : "&c&lINCOMPLETE"));
+                    reqBlocks ? "&a&l✔ COMPLETE" : "&c&l✘ INCOMPLETE"));
 
-            inv.setItem(16, createItem(Material.BOOK, "&6Level " + nextLevel.getLevel() + " Rewards", "none", null,
-                    "&7- Max Allies Bonus: +" + nextLevel.getMaxAlliesBonus(),
-                    "&7- Max Members Bonus: +" + nextLevel.getMaxMembersBonus(),
-                    "&7- Max Warps Bonus: +" + nextLevel.getMaxWarpsBonus(),
-                    "&7- Max Homes Bonus: +" + nextLevel.getMaxHomesBonus(),
+            // Slot 7: Rewards
+            inv.setItem(7, createItem(Material.BOOK, "&6Level " + nextLevel.getLevel() + " Rewards", "none", null,
+                    "&7- Max Allies Bonus: +&f" + nextLevel.getMaxAlliesBonus(),
+                    "&7- Max Members Bonus: +&f" + nextLevel.getMaxMembersBonus(),
+                    "&7- Max Warps Bonus: +&f" + nextLevel.getMaxWarpsBonus(),
+                    "&7- Max Homes Bonus: +&f" + nextLevel.getMaxHomesBonus(),
                     "&7- Unlock Colors: " + (nextLevel.isUnlockColors() ? "&aYes" : "&cNo"),
-                    "&7- Eco Boost: " + (nextLevel.getEcoBoostMultiplier() * 100) + "%"));
+                    "&7- Eco Boost: &f" + (nextLevel.getEcoBoostMultiplier() * 100) + "%"));
         }
 
-        // Always show extra limits shop
+        // ── ROW 2: 4 purchasable upgrades ────────────────────────────────────
+        // Layout: [18=Back][19=glass][20=Member][21=Ally][22=glass][23=Warp][24=Home][25=glass][26=glass]
+
+        // Slot 18: Back
+        inv.setItem(18, createItem(Material.ARROW, "&7← Back", "view_team", team.getName()));
+
+        // Slot 20: +1 Member Slot
         int maxExtraMembers = com.sryel.bharatcore.BharatCore.getInstance().getConfig().getInt("team-settings.upgrade-max-members", 5);
         if (team.getExtraSlots() >= maxExtraMembers) {
             inv.setItem(20, createItem(Material.PLAYER_HEAD, "&c&lMax Upgrades Reached", "none", null,
                     "&7You've purchased the max extra slots.",
                     "&7Current Limit: &f" + team.getMaxMembers() + " members."));
         } else {
-            inv.setItem(20, createItem(Material.PLAYER_HEAD, "&a&l+1 Member Limit", "buy_slot", team.getName(),
-                    "&7Increase your team's maximum member",
-                    "&7capacity by 1.",
+            inv.setItem(20, createItem(Material.PLAYER_HEAD, "&a&l+1 Member Slot", "buy_slot", team.getName(),
+                    "&7Increase your team's maximum",
+                    "&7member capacity by &f1&7.",
                     "",
                     "&eCost: &f" + ((team.getExtraSlots() + 1) * 100) + " Shards",
-                    "&eClick to purchase from Team Bank"));
+                    "&eClick to purchase"));
         }
 
-        inv.setItem(21, createItem(Material.SHIELD, "&a&l+1 Ally Limit", "buy_ally_slot", team.getName(),
-                "&7Increase your team's maximum ally",
-                "&7limit by 1.",
+        // Slot 21: +1 Ally Slot
+        inv.setItem(21, createItem(Material.SHIELD, "&a&l+1 Ally Slot", "buy_ally_slot", team.getName(),
+                "&7Increase your team's maximum",
+                "&7ally limit by &f1&7.",
                 "",
                 "&eCost: &f" + ((team.getExtraAllies() + 1) * 250) + " Shards",
-                "&eClick to purchase from Team Bank"));
+                "&eClick to purchase"));
 
+        // Slot 23: +1 Team Warp
         int maxExtraWarps = com.sryel.bharatcore.BharatCore.getInstance().getConfig().getInt("team-settings.upgrade-max-warps", 4);
         if (team.getExtraWarps() >= maxExtraWarps) {
-            inv.setItem(22, createItem(Material.ENDER_PEARL, "&c&lMax Upgrades Reached", "none", null,
+            inv.setItem(23, createItem(Material.ENDER_PEARL, "&c&lMax Upgrades Reached", "none", null,
                     "&7You've purchased the max extra warps.",
                     "&7Current Limit: &f" + team.getMaxWarps() + " warps."));
         } else {
-            inv.setItem(22, createItem(Material.ENDER_PEARL, "&a&l+1 Team Warp", "buy_warp_slot", team.getName(),
-                    "&7Unlock an additional warp location",
-                    "&7for your team to use.",
+            inv.setItem(23, createItem(Material.ENDER_PEARL, "&a&l+1 Team Warp", "buy_warp_slot", team.getName(),
+                    "&7Unlock an additional warp",
+                    "&7location for your team.",
                     "",
                     "&eCost: &f" + ((team.getExtraWarps() + 1) * 200) + " Shards",
-                    "&eClick to purchase from Team Bank"));
+                    "&eClick to purchase"));
         }
-        
+
+        // Slot 24: +1 Team Home
         int maxExtraHomes = com.sryel.bharatcore.BharatCore.getInstance().getConfig().getInt("team-settings.upgrade-max-homes", 2);
         if (team.getExtraHomes() >= maxExtraHomes) {
-            inv.setItem(23, createItem(Material.RED_BED, "&c&lMax Upgrades Reached", "none", null,
+            inv.setItem(24, createItem(Material.RED_BED, "&c&lMax Upgrades Reached", "none", null,
                     "&7You've purchased the max extra homes.",
                     "&7Current Limit: &f" + team.getMaxHomes() + " homes."));
         } else {
-            inv.setItem(23, createItem(Material.RED_BED, "&a&l+1 Team Home", "buy_home_slot", team.getName(),
-                    "&7Unlock an additional home location",
-                    "&7for your team to use.",
+            inv.setItem(24, createItem(Material.RED_BED, "&a&l+1 Team Home", "buy_home_slot", team.getName(),
+                    "&7Unlock an additional home",
+                    "&7location for your team.",
                     "",
                     "&eCost: &f" + ((team.getExtraHomes() + 1) * 150) + " Shards",
-                    "&eClick to purchase from Team Bank"));
+                    "&eClick to purchase"));
         }
 
-        inv.setItem(18, createItem(Material.ARROW, "&7Back", "view_team", team.getName()));
-        viewer.openInventory(inv);
     }
+
+
 
     public static void openTeamWarps(Player viewer, Team team) {
         if (com.sryel.bharatcore.utils.FloodgateUtil.isBedrockPlayer(viewer.getUniqueId())) {

@@ -244,7 +244,7 @@ perks:
       - "[givepermission] bharatcore.perks.skull"
       - "[givepermission] essentials.skull"
     click-commands:
-      - "[player] skull"
+      - "[message] <yellow>Use <gold>/skull <player> <yellow>to get a player's head!"
   craft_table:
     name: "<#9E623B><bold>Craft Perk"
     material: CRAFTING_TABLE
@@ -313,13 +313,15 @@ perks:
   flight:
     name: "<#00C8FF><bold>Flight Perk"
     material: FEATHER
-    permission: "bharatcore.fly"
+    permission: "tempfly.use"
     price: 3588
     lore:
       - "<gray>Toggle flight ability"
       - "<gray>using /fly."
     commands:
-      - "[givepermission] bharatcore.fly"
-      - "[givepermission] essentials.fly"
+      - "[givepermission] tempfly.use"
+      - "[givepermission] tempfly.own"
+      - "[givepermission] tempfly.others"
+      - "[givepermission] tempfly.wilderness"
     click-commands:
       - "[player] fly"

@@ -16,7 +16,7 @@ public class NickCommand {
     }
 
     @Command({"nick", "nickname"})
-    @Description("Nick yourself (leave name empty for random)")
+    @Description("Nick yourself")
     @CommandPermission("bharatcore.nick")
     public void nick(Player sender, @revxrsal.commands.annotation.Optional String customName) {
         if (!plugin.isModuleEnabled("staff")) {
@@ -24,7 +24,18 @@ public class NickCommand {
             return;
         }
 
-        if (customName != null && !customName.isEmpty()) {
+        if (customName == null) {
+            com.sryel.bharatcore.utils.DialogManager.showTextInput(sender, "SET NICKNAME", "Enter new nick (Leave empty for random):", "", (input) -> {
+                if (input.isEmpty()) {
+                    plugin.getNickManager().nick(sender, true);
+                } else {
+                    sender.performCommand("nick " + input);
+                }
+            }, null);
+            return;
+        }
+
+        if (!customName.isEmpty()) {
             // Strip ALL colors/hex/formatting to keep it plain text
             String plainName = CC.stripAll(customName);
             

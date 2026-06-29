@@ -35,6 +35,61 @@ public class TpaMenu implements BaseMenu {
         populate(cfg);
     }
 
+    public void open() {
+        if (com.sryel.bharatcore.utils.FloodgateUtil.isBedrockPlayer(requestor.getUniqueId())) {
+            openBedrockForm();
+            return;
+        }
+        requestor.openInventory(inventory);
+    }
+
+    private void openBedrockForm() {
+        org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
+            .title("Select Player")
+            .content("Choose a player to send a teleport request to:");
+
+        targetablePlayers.clear();
+        boolean canSeeVanished = requestor.hasPermission("bharatcore.staff.seevanish");
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (p.equals(requestor)) continue;
+            if (p.hasMetadata("NPC")) continue;
+            if (!canSeeVanished && BharatCore.getInstance().getStaffManager().isVanished(p.getUniqueId())) continue;
+            targetablePlayers.add(p);
+        }
+
+        if (targetablePlayers.isEmpty()) {
+            form.content("There are no other players online.");
+            form.button("Close");
+            form.validResultHandler((f, response) -> {});
+            com.sryel.bharatcore.utils.FloodgateUtil.sendForm(requestor, form.build());
+            return;
+        }
+
+        for (Player target : targetablePlayers) {
+            form.button(target.getName());
+        }
+
+        form.validResultHandler((f, response) -> {
+            int index = response.clickedButtonId();
+            if (index >= 0 && index < targetablePlayers.size()) {
+                Player target = targetablePlayers.get(index);
+                if (target != null && target.isOnline()) {
+                    com.sryel.bharatcore.utils.SchedulerUtil.runSync(() -> {
+                        String title = "SEND TPA REQUEST";
+                        String text = "Send a teleport request to " + target.getName() + "?";
+                        com.sryel.bharatcore.utils.DialogManager.showConfirmationDialog(requestor, title, text, () -> {
+                            requestor.performCommand("tpa " + target.getName());
+                        }, () -> {
+                            new TpaMenu(requestor, 1).open();
+                        });
+                    });
+                }
+            }
+        });
+
+        com.sryel.bharatcore.utils.FloodgateUtil.sendForm(requestor, form.build());
+    }
+
     private void populate(YamlConfiguration cfg) {
         inventory.clear();
         
@@ -133,7 +188,7 @@ public class TpaMenu implements BaseMenu {
         }
 
         if (slot == cfg.getInt("player-menu.previous-page.slot", 27) && page > 1) {
-            requestor.openInventory(new TpaMenu(requestor, page - 1).getInventory());
+            new TpaMenu(requestor, page - 1).open();
             return;
         }
 
@@ -142,7 +197,7 @@ public class TpaMenu implements BaseMenu {
         int totalPages = (int) Math.ceil((double) targetablePlayers.size() / perPage);
 
         if (slot == cfg.getInt("player-menu.next-page.slot", 35) && page < totalPages) {
-            requestor.openInventory(new TpaMenu(requestor, page + 1).getInventory());
+            new TpaMenu(requestor, page + 1).open();
             return;
         }
         
@@ -152,8 +207,16 @@ public class TpaMenu implements BaseMenu {
                 Player target = thisPagePlayers.get(index);
                 if (target != null && target.isOnline()) {
                     requestor.closeInventory();
-                    com.sryel.bharatcore.utils.SchedulerUtil.runSync(() -> {
-                        requestor.openInventory(new TpaConfirmMenu(requestor, target).getInventory());
+                    
+                    String title = "SEND TPA REQUEST";
+                    String text = "Send a teleport request to " + target.getName() + "?";
+                    
+                    com.sryel.bharatcore.utils.DialogManager.showConfirmationDialog(requestor, title, text, () -> {
+                        // Confirm action
+                        requestor.performCommand("tpa " + target.getName());
+                    }, () -> {
+                        // Cancel action
+                        new TpaMenu(requestor, page).open();
                     });
                 }
             }

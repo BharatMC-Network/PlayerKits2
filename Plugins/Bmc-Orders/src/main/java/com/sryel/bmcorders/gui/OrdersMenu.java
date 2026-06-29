@@ -34,8 +34,52 @@ public class OrdersMenu extends BaseMenu {
     }
 
     public void open(Player player) {
+        if (com.sryel.bharatcore.utils.FloodgateUtil.isBedrockPlayer(player.getUniqueId())) {
+            openBedrockForm(player);
+            return;
+        }
         rebuild(player);
         player.openInventory(inventory);
+    }
+
+    private void openBedrockForm(Player player) {
+        List<Order> orders = getFiltered();
+        org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
+                .title("Active Orders")
+                .content("Select an order to view or fulfill it. Active orders: " + orders.size());
+
+        form.button("Create New Order\nClick to create");
+        form.button("My Orders\nClick to view");
+        form.button("Refresh Orders\nClick to reload");
+
+        for (Order order : orders) {
+            String btnText = "Order: " + OrderManager.formatItemName(order.getRequestedItem()) + 
+                             "\nRemaining: " + order.getRemainingAmount() + "x";
+            form.button(btnText);
+        }
+
+        form.validResultHandler((f, response) -> {
+            int buttonId = response.clickedButtonId();
+            if (buttonId == 0) {
+                plugin.getGuiManager().openNewOrder(player);
+            } else if (buttonId == 1) {
+                plugin.getGuiManager().openMyOrders(player);
+            } else if (buttonId == 2) {
+                openBedrockForm(player);
+            } else {
+                int orderIndex = buttonId - 3;
+                if (orderIndex >= 0 && orderIndex < orders.size()) {
+                    Order clickedOrder = orders.get(orderIndex);
+                    if (clickedOrder.getOwnerUuid().equals(player.getUniqueId())) {
+                        plugin.getGuiManager().openConfirmCancel(player, clickedOrder);
+                    } else {
+                        plugin.getGuiManager().openConfirmDeliver(player, clickedOrder);
+                    }
+                }
+            }
+        });
+
+        com.sryel.bharatcore.utils.FloodgateUtil.sendForm(player, form.build());
     }
 
     private void rebuild(Player player) {

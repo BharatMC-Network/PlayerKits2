@@ -18,7 +18,7 @@
 # ================================================
 # Server name - set to: survival, skyblock, lobby, etc.
 # Can be overridden with SERVER_NAME environment variable
-server-name: "survival"
+server-name: ""
 
 # ================================================
 # POLLING & PERFORMANCE CONFIGURATION

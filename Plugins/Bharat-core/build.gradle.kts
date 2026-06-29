@@ -8,15 +8,16 @@ buildscript {
 }
 
 plugins {
-    id("java")
-    id("io.papermc.paperweight.userdev") version "1.7.3"
+    id("java-library")
+    id("maven-publish")
+    id("io.papermc.paperweight.userdev") version "2.0.0-beta.21"
     id("com.gradleup.shadow") version "9.4.1"
 }
 
 import proguard.gradle.ProGuardTask
 
 group = "com.sryel"
-version = "1.0.0"
+version = "5.0"
 description = "A dedicated, heavily optimized core plugin for BharatMC."
 
 java {
@@ -27,6 +28,7 @@ repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://repo.extendedclip.com/content/repositories/placeholderapi/")
+    maven("https://repo.incredibleplugins.com/releases")
     maven("https://repo.codemc.io/repository/maven-releases/")
     maven("https://jitpack.io")
     maven("https://repo.luckperms.net/repository/everything/")
@@ -34,14 +36,18 @@ repositories {
     maven("https://repo.opencollab.dev/maven-snapshots/")
     maven("https://repo.opencollab.dev/maven-releases/")
     maven("https://repo.aurelium.dev/repository/maven-public/")
+    maven("https://repo.viaversion.com")
 }
 
 dependencies {
-    paperweight.paperDevBundle("1.21.1-R0.1-SNAPSHOT")
+    paperweight.paperDevBundle("1.21.11-R0.1-SNAPSHOT")
     compileOnly("me.clip:placeholderapi:2.11.6")
-    compileOnly("com.github.MilkBowl:VaultAPI:1.7")
+    compileOnly("com.github.MilkBowl:VaultAPI:1.7") {
+        exclude(group = "org.bukkit", module = "bukkit")
+    }
     compileOnly("com.github.NEZNAMY:TAB-API:5.0.3")
     compileOnly("net.luckperms:api:5.4")
+    compileOnly("com.incredibleplugins:lands-api:7.25.14")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.9")
     compileOnly("dev.aurelium:auraskills-api:2.3.12")
     compileOnly("dev.aurelium:auraskills-api-bukkit:2.3.12")
@@ -66,11 +72,19 @@ dependencies {
     // Floodgate & Cumulus (Bedrock UI)
     compileOnly("org.geysermc.floodgate:api:2.2.3-SNAPSHOT")
     compileOnly("org.geysermc.cumulus:cumulus:1.1.2")
+    compileOnly("com.viaversion:viaversion-api:5.0.0")
 }
 
 tasks {
+
+    
+    jar {
+        archiveFileName.set("BharatCore-Plain.jar")
+    }
+
     shadowJar {
-        archiveClassifier.set("")
+        archiveClassifier.set("shadow")
+        archiveFileName.set("BharatCore-Production.jar")
         
         // Size Optimization
         minimize {
@@ -151,5 +165,16 @@ tasks {
 
     assemble {
         dependsOn(productionJar)
+    }
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("mavenJava") {
+            from(components["java"])
+            groupId = "com.sryel"
+            artifactId = "bharatcore"
+            version = "5.0"
+        }
     }
 }

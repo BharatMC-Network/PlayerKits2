@@ -177,7 +177,7 @@ public class CoinShopManager {
     public void grantPermission(Player player, String permission) {
         try {
             Class<?> lpClass = Class.forName("net.luckperms.api.LuckPerms");
-            RegisteredServiceProvider<?> provider =
+            org.bukkit.plugin.RegisteredServiceProvider<?> provider =
                 Bukkit.getServicesManager().getRegistration(lpClass);
 
             if (provider != null) {
@@ -190,17 +190,21 @@ public class CoinShopManager {
                 node = node.getClass().getMethod("build").invoke(node);
                 final Object builtNode = node;
 
-                // getUserManager().modifyUser(uuid, user -> user.data().add(node))
-                Object userManager = lp.getClass().getMethod("getUserManager").invoke(lp);
+                Class<?> userManagerClass = Class.forName("net.luckperms.api.model.user.UserManager");
+                Class<?> userClass = Class.forName("net.luckperms.api.model.user.User");
+                Class<?> nodeMapClass = Class.forName("net.luckperms.api.model.data.NodeMap");
+
+                Object userManager = lpClass.getMethod("getUserManager").invoke(lp);
                 java.util.concurrent.CompletableFuture<?> future =
-                    (java.util.concurrent.CompletableFuture<?>) userManager.getClass()
+                    (java.util.concurrent.CompletableFuture<?>) userManagerClass
                         .getMethod("modifyUser", java.util.UUID.class, java.util.function.Consumer.class)
                         .invoke(userManager, player.getUniqueId(), (java.util.function.Consumer<Object>) user -> {
                             try {
-                                Object data = user.getClass().getMethod("data").invoke(user);
-                                data.getClass().getMethod("add", nodeClass).invoke(data, builtNode);
+                                Object data = userClass.getMethod("data").invoke(user);
+                                nodeMapClass.getMethod("add", nodeClass).invoke(data, builtNode);
                             } catch (Exception ex) {
                                 plugin.getLogger().warning("[CoinShop] LP modifyUser lambda failed: " + ex.getMessage());
+                                dispatchLpCli(player.getName(), permission);
                             }
                         });
 

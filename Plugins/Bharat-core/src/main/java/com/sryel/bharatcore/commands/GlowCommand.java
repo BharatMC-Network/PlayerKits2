@@ -20,7 +20,6 @@ public class GlowCommand {
 
     @Command("glow")
     @Description("Open the glow color selector or set a color")
-    @CommandPermission("bharatcore.glow")
     // @Autocomplete("off|disable|toggle|red|blue|green|yellow|white|gold|purple|aqua|gray")
     public void glow(Player player, @Optional String color) {
         if (!plugin.isModuleEnabled("glow")) {

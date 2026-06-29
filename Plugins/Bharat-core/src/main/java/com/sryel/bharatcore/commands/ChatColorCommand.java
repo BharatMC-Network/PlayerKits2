@@ -16,9 +16,8 @@ public class ChatColorCommand {
         this.plugin = plugin;
     }
 
-    @Command({"chatcolor", "cc"})
-    @CommandPermission("bharatcore.chatcolor")
-    @Description("Open the chat color menu")
+    @Command({"chatcolor", "chatcolors", "ccolor"})
+    @Description("Open the chat color selection menu")
     public void chatColor(Player sender, @Optional @Default("colors") String type) {
         if (!plugin.isModuleEnabled("chatcolor")) {
             CC.send(sender, "<red>The chatcolor module is disabled.");

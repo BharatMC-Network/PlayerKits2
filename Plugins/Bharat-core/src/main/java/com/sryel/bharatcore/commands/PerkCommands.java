@@ -38,8 +38,6 @@ public class PerkCommands implements Listener {
     private final BharatCore plugin;
 
     /** Players currently in god mode — cleared on quit. */
-    private final Set<UUID> godPlayers = ConcurrentHashMap.newKeySet();
-
     public PerkCommands(BharatCore plugin) {
         this.plugin = plugin;
     }
@@ -54,7 +52,7 @@ public class PerkCommands implements Listener {
 
     /** Called from JoinLeaveListener on player quit to free memory. */
     public void handleQuit(UUID uuid) {
-        godPlayers.remove(uuid);
+        plugin.getGodManager().handleQuit(uuid);
     }
 
     // ──────────────────────────────────────────────────────────────────────────
@@ -64,7 +62,7 @@ public class PerkCommands implements Listener {
     /** Cancel all damage for players in god mode. */
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onEntityDamage(EntityDamageEvent event) {
-        if (event.getEntity() instanceof Player p && godPlayers.contains(p.getUniqueId())) {
+        if (event.getEntity() instanceof Player p && plugin.getGodManager().isGod(p.getUniqueId())) {
             event.setCancelled(true);
         }
     }
@@ -480,13 +478,13 @@ public class PerkCommands implements Listener {
             return;
         }
 
-        boolean nowGod = godPlayers.add(p.getUniqueId());
-        if (!nowGod) {
-            godPlayers.remove(p.getUniqueId());
-            CC.send(p, "<red><bold>✗</bold> <gray>God mode <red>disabled<gray>.");
+        boolean wasGod = plugin.getGodManager().isGod(p.getUniqueId());
+        
+        if (wasGod) {
+            plugin.getGodManager().disableGodMode(p);
             CC.send(sender, "<gray>Disabled god mode for <white>" + p.getName() + "<gray>.");
         } else {
-            CC.send(p, "<green><bold>✔</bold> <gray>God mode <green>enabled<gray>.");
+            plugin.getGodManager().enableGodMode(p);
             CC.send(sender, "<gray>Enabled god mode for <white>" + p.getName() + "<gray>.");
         }
     }
@@ -521,11 +519,14 @@ public class PerkCommands implements Listener {
         if (onCooldown(p, "suicide")) return;
 
         // Temporarily remove god mode so suicide works
-        boolean wasGod = godPlayers.remove(p.getUniqueId());
+        boolean wasGod = plugin.getGodManager().isGod(p.getUniqueId());
+        if (wasGod) {
+            plugin.getGodManager().disableGodMode(p);
+        }
         p.setHealth(0);
         if (wasGod) {
             // Re-add god mode so it persists after respawn if they still have perm
-            // (Death removes the player from godPlayers — they re-toggle manually)
+            plugin.getGodManager().enableGodMode(p);
         }
     }
 
@@ -539,6 +540,16 @@ public class PerkCommands implements Listener {
         if (target != null && !sender.hasPermission("bharatcore.perks.skull.others")) {
             CC.send(sender, "<red>You don't have permission to get other players' skulls!");
             return;
+        }
+
+        double cost = plugin.getConfig().getDouble("perks.skull-cost", 5000.0);
+        if (cost > 0 && !sender.hasPermission("bharatcore.perks.skull.bypasscost")) {
+            if (!plugin.getEconomyManager().has(sender.getUniqueId(), cost)) {
+                CC.send(sender, "<red>You need <white>" + plugin.getEconomyManager().format(cost) + " <red>to get a player skull!");
+                return;
+            }
+            plugin.getEconomyManager().withdraw(sender.getUniqueId(), cost);
+            CC.send(sender, "<red>-" + plugin.getEconomyManager().format(cost) + " <gray>(Player Skull Fee)");
         }
 
         ItemStack skull = new ItemStack(Material.PLAYER_HEAD);

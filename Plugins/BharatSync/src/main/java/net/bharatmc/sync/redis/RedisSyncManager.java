@@ -18,16 +18,19 @@ public class RedisSyncManager {
 
     private final BharatSync plugin;
     private JedisPool jedisPool;
-    private boolean enabled = false;
+    private volatile boolean enabled = false;
     private final String commandChannel;
     private final String broadcastChannel;
+    private final String personalChannel;
     private Thread subscriberThread;
+    private JedisPubSub currentPubSub;
 
     public RedisSyncManager(BharatSync plugin) {
         this.plugin = plugin;
         // Use exact server name from config (no lowercase) to match backend
         this.commandChannel = "bharatsync:commands:" + plugin.getConfigManager().getServerName();
         this.broadcastChannel = "bharatmc:global:broadcast";
+        this.personalChannel = "bharatmc:global:personal";
         initialize();
     }
 
@@ -66,9 +69,9 @@ public class RedisSyncManager {
             this.enabled = true;
             startListener();
             if (connected) {
-                plugin.getLogger().info("✅ Redis Engine online. Listening to: " + commandChannel + " & " + broadcastChannel);
+                plugin.getLogger().info("✅ Redis Engine online. Listening to: " + commandChannel + ", " + broadcastChannel + ", " + personalChannel);
             } else {
-                plugin.getLogger().info("⚡ Redis Engine initialized in reconnect-loop mode. Listening to: " + commandChannel + " & " + broadcastChannel);
+                plugin.getLogger().info("⚡ Redis Engine initialized in reconnect-loop mode. Listening to: " + commandChannel + ", " + broadcastChannel + ", " + personalChannel);
             }
         } catch (Exception e) {
             plugin.getLogger().severe("❌ Critical error during Redis initialization: " + e.getMessage());
@@ -92,12 +95,13 @@ public class RedisSyncManager {
                         plugin.getLogger().info("📡 Redis Subscriber started...");
                     }
                     
-                    jedis.subscribe(new JedisPubSub() {
+                    currentPubSub = new JedisPubSub() {
                         @Override
                         public void onMessage(String channel, String message) {
                             handleMessage(channel, message);
                         }
-                    }, commandChannel, broadcastChannel);
+                    };
+                    jedis.subscribe(currentPubSub, commandChannel, broadcastChannel, personalChannel);
                 } catch (Exception e) {
                     if (enabled) {
                         String msg = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
@@ -142,14 +146,6 @@ public class RedisSyncManager {
                             }
                             // Also log to console
                             if (coloredMsg != null) plugin.getServer().getConsoleSender().sendMessage(coloredMsg);
-                        } else if ("personal_message".equalsIgnoreCase(subType)) {
-                            if (data.has("targetPlayer") && coloredMsg != null) {
-                                String targetName = data.get("targetPlayer").getAsString();
-                                org.bukkit.entity.Player p = plugin.getServer().getPlayerExact(targetName);
-                                if (p != null && p.isOnline()) {
-                                    p.sendMessage(coloredMsg);
-                                }
-                            }
                         } else if ("VOTE_PARTY_REWARDS".equalsIgnoreCase(typeStr)) {
                             // Check if this server is in the target list
                             boolean shouldExecute = false;
@@ -183,6 +179,15 @@ public class RedisSyncManager {
                                     }
                                 }
                             }
+                        } else if ("personal_message".equalsIgnoreCase(subType)) {
+                            // Backward compatibility: If an older node sends a personal message on the global broadcast channel
+                            if (data.has("targetPlayer") && coloredMsg != null) {
+                                String targetName = data.get("targetPlayer").getAsString();
+                                org.bukkit.entity.Player p = plugin.getServer().getPlayerExact(targetName);
+                                if (p != null && p.isOnline()) {
+                                    p.sendMessage(coloredMsg);
+                                }
+                            }
                         } else {
                             // Standard global broadcast for everything else
                             if (chatMsg != null) {
@@ -192,6 +197,21 @@ public class RedisSyncManager {
                     });
                 }
             } 
+            
+            // 1.5 Handle Personal Messages
+            else if (channel.equals(personalChannel)) {
+                String chatMsg = data.has("message") && !data.get("message").isJsonNull() ? data.get("message").getAsString() : null;
+                if (data.has("targetPlayer") && chatMsg != null) {
+                    String targetName = data.get("targetPlayer").getAsString();
+                    String coloredMsg = org.bukkit.ChatColor.translateAlternateColorCodes('&', chatMsg);
+                    plugin.getServer().getScheduler().runTask(plugin, () -> {
+                        org.bukkit.entity.Player p = plugin.getServer().getPlayerExact(targetName);
+                        if (p != null && p.isOnline()) {
+                            p.sendMessage(coloredMsg);
+                        }
+                    });
+                }
+            }
             
             // 2. Handle Instant Commands
             else if (channel.equals(commandChannel)) {
@@ -255,7 +275,7 @@ public class RedisSyncManager {
                 response.addProperty("subType", "personal_message");
                 response.addProperty("targetPlayer", playerName);
                 
-                jedis.publish(broadcastChannel, response.toString());
+                jedis.publish(personalChannel, response.toString());
             } catch (Exception e) {
                 plugin.getLogger().warning("❌ Redis personal message failed: " + e.getMessage());
             }
@@ -264,6 +284,11 @@ public class RedisSyncManager {
 
     public void shutdown() {
         this.enabled = false;
+        if (currentPubSub != null && currentPubSub.isSubscribed()) {
+            try {
+                currentPubSub.unsubscribe();
+            } catch (Exception ignored) {}
+        }
         if (subscriberThread != null) subscriberThread.interrupt();
         if (jedisPool != null) jedisPool.close();
         plugin.getLogger().info("🔴 Redis Engine shut down.");

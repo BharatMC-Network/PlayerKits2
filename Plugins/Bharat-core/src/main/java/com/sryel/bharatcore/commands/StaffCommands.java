@@ -66,43 +66,7 @@ public class StaffCommands {
         CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Vanish " + status + " <gray>for <#22deff>" + p.getName());
     }
 
-    @Command("fly")
-    @Description("Toggle flight for yourself or others")
-    public void fly(CommandSender sender, @Optional @Suggest("@players") Player target) {
-        // Console must specify a target
-        if (!(sender instanceof Player) && target == null) {
-            CC.send(sender, "<red>Console usage: /fly <player>");
-            return;
-        }
-        Player p = (target == null) ? (Player) sender : target;
-        if (sender instanceof Player sp) {
-            if (target == null && !sp.hasPermission("bharatcore.fly") && !sp.hasPermission("bharatcore.perks.fly")) {
-                CC.send(sender, "<red>You don't have permission for flight!");
-                return;
-            }
-            if (target != null && !sp.hasPermission("bharatcore.fly.others")) {
-                CC.send(sender, "<red>No permission to toggle fly for others.");
-                return;
-            }
-        }
 
-        boolean fly = !p.getAllowFlight();
-        if (fly) {
-            p.setAllowFlight(true);
-            p.setFlying(true);
-        } else {
-            p.setFlying(false);
-            p.setAllowFlight(false);
-        }
-        plugin.getAuditManager().log(sender, "FLY", (fly ? "Enabled" : "Disabled") + " for " + p.getName());
-
-        String status = fly ? "<green>Enabled" : "<red>Disabled";
-        String senderName = (sender instanceof Player sp) ? sp.getName() : "Console";
-        CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Flight " + status + " <gray>for <#22deff>" + p.getName());
-        if (target != null || !(sender instanceof Player)) {
-            CC.send(p, "<#22deff>STAFF <color:#666666>• <gray>Your flight was " + status + " <gray>by <#22deff>" + senderName);
-        }
-    }
 
     @Command("flyspeed")
     @CommandPermission("bharatcore.speed")
@@ -416,7 +380,7 @@ public class StaffCommands {
     }
 
     @Command({"ss", "screenshare"})
-    @CommandPermission("bharatcore.staff.freeze")
+    @CommandPermission("bharatcore.staff.ss")
     @Description("Force a player into a Screen-Share GUI")
     public void screenShare(Player sender, @Suggest("@players") Player target) {
         if (target.hasPermission("bharatcore.freeze.exempt")) {
@@ -661,7 +625,13 @@ public class StaffCommands {
     @Command({"give", "i"})
     @CommandPermission("bharatcore.staff.give")
     @Description("Give an item to a player")
-    public void give(CommandSender sender, @Suggest("@players") Player target, String material, @Optional Integer amount) {
+    public void give(CommandSender sender, @Suggest("@players") String targetName, String material, @Optional Integer amount) {
+        Player target = Bukkit.getPlayer(targetName);
+        if (target == null) {
+            CC.send(sender, "<red>Player " + targetName + " not found or is offline.");
+            return;
+        }
+
         org.bukkit.Material mat = org.bukkit.Material.matchMaterial(material);
         if (mat == null) {
             CC.send(sender, "<red>Invalid item material.");

@@ -34,18 +34,11 @@ public class TeamListener implements Listener {
     private final NamespacedKey ACTION_KEY;
     private final NamespacedKey DATA_KEY;
 
-    private static final Map<UUID, Long> pendingTeamCreation = new ConcurrentHashMap<>();
-    private static final Map<UUID, Long> pendingTeamInvite = new ConcurrentHashMap<>();
-    private static final Map<UUID, Long> pendingTeamRename = new ConcurrentHashMap<>();
-    private static final Map<UUID, Long> pendingAllyRequest = new ConcurrentHashMap<>();
+
 
     @EventHandler
     public void onPlayerQuit(org.bukkit.event.player.PlayerQuitEvent event) {
         UUID uuid = event.getPlayer().getUniqueId();
-        pendingTeamCreation.remove(uuid);
-        pendingTeamInvite.remove(uuid);
-        pendingTeamRename.remove(uuid);
-        pendingAllyRequest.remove(uuid);
         manager.clearAllInvites(uuid); // Clear memory leak
     }
 
@@ -57,28 +50,7 @@ public class TeamListener implements Listener {
         this.DATA_KEY = new NamespacedKey(plugin, "team_data");
     }
 
-    public static void startTeamNameInput(Player player) {
-        pendingTeamCreation.put(player.getUniqueId(), System.currentTimeMillis() + 30_000);
-    }
-    public static void startTeamInviteInput(Player player) {
-        pendingTeamInvite.put(player.getUniqueId(), System.currentTimeMillis() + 30_000);
-    }
-    public static void startTeamRenameInput(Player player) {
-        pendingTeamRename.put(player.getUniqueId(), System.currentTimeMillis() + 30_000);
-    }
-    public static void startAllyRequestInput(Player player, Team team) {
-        pendingAllyRequest.put(player.getUniqueId(), System.currentTimeMillis() + 30_000);
-    }
 
-    private static boolean isPending(UUID uuid, Map<UUID, Long> map) {
-        Long expiry = map.get(uuid);
-        if (expiry == null) return false;
-        if (System.currentTimeMillis() > expiry) {
-            map.remove(uuid);
-            return false;
-        }
-        return true;
-    }
 
     @EventHandler
     public void onPvp(EntityDamageByEntityEvent event) {
@@ -112,85 +84,7 @@ public class TeamListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onChatInput(AsyncChatEvent event) {
-        Player player = event.getPlayer();
-        UUID uuid = player.getUniqueId();
-        
-        boolean creating = isPending(uuid, pendingTeamCreation);
-        boolean inviting = isPending(uuid, pendingTeamInvite);
-        boolean renaming = isPending(uuid, pendingTeamRename);
-        boolean requestingAlly = isPending(uuid, pendingAllyRequest);
 
-        if (!creating && !inviting && !renaming && !requestingAlly) return;
-        
-        event.setCancelled(true);
-        String input = PlainTextComponentSerializer.plainText().serialize(event.message()).trim();
-        
-        if (input.equalsIgnoreCase("cancel")) {
-            pendingTeamCreation.remove(uuid);
-            pendingTeamInvite.remove(uuid);
-            pendingTeamRename.remove(uuid);
-            pendingAllyRequest.remove(uuid);
-            CC.send(player, "&cAction cancelled.");
-            return;
-        }
-
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
-
-        Team team = manager.getTeam(uuid);
-
-        if (creating) {
-            pendingTeamCreation.remove(uuid);
-            if (validateName(player, input, prefix)) {
-                SchedulerUtil.runAsync(() -> {
-                    manager.createTeam(player.getUniqueId(), input);
-                    SchedulerUtil.runSync(() -> {
-                        CC.send(player, prefix + "&aTeam '&f" + input + "&a' created! You are the leader.");
-                        CC.send(player, prefix + "&7Use &f/team &7to view your team.");
-                    });
-                });
-            }
-        } else if (inviting) {
-            pendingTeamInvite.remove(uuid);
-            if (team != null && team.isModerator(uuid)) {
-                Player target = org.bukkit.Bukkit.getPlayer(input);
-                if (target == null) {
-                    CC.send(player, prefix + "&cPlayer not found.");
-                } else {
-                    manager.invitePlayer(team.getLeader(), target.getUniqueId());
-                    CC.send(player, prefix + "&aInvited &f" + target.getName() + " &ato the team.");
-                    CC.send(target, prefix + "&aYou have been invited to team &f" + team.getName() + "&a!");
-                    CC.send(target, prefix + "&7Use &f/team accept " + team.getName() + " &7to join.");
-                }
-            }
-        } else if (renaming) {
-            pendingTeamRename.remove(uuid);
-            if (team != null && team.getLeader().equals(uuid)) {
-                if (validateName(player, input, prefix)) {
-                    team.setName(input);
-                    CC.send(player, prefix + "&aTeam renamed to &f" + input + "&a.");
-                }
-            }
-        } else if (requestingAlly) {
-            pendingAllyRequest.remove(uuid);
-            if (team != null && team.getLeader().equals(uuid)) {
-                Team targetTeam = manager.getTeamByName(input);
-                if (targetTeam == null) {
-                    CC.send(player, prefix + "&cTeam '&f" + input + "&c' not found.");
-                } else if (targetTeam.getName().equalsIgnoreCase(team.getName())) {
-                    CC.send(player, prefix + "&cYou cannot ally with your own team.");
-                } else if (team.isAlly(targetTeam.getLeader())) {
-                    CC.send(player, prefix + "&cYou are already allied with &f" + targetTeam.getName() + "&c.");
-                } else {
-                    manager.requestAlly(team.getLeader(), targetTeam.getLeader());
-                    CC.send(player, prefix + "&aSent an ally request to &f" + targetTeam.getName() + "&a!");
-                    targetTeam.broadcast(prefix + "&e&lALLY REQUEST! &f" + team.getName() + " &ewants to form an alliance!");
-                    targetTeam.broadcast(prefix + "&7Use &a/team ally accept " + team.getName() + " &7or &cdeny&7.");
-                }
-            }
-        }
-    }
 
     private boolean validateName(Player player, String name, String prefix) {
         String regex = plugin.getConfig().getString("team-settings.name-regex", "^[a-zA-Z]+$");
@@ -242,12 +136,14 @@ public class TeamListener implements Listener {
                 if (team != null) TeamGUI.openTeamInfo(p, team);
             }
             case "create_warp" -> {
-                p.closeInventory();
-                CC.send(p, "\n<#00fbff><bold>CREATE WARP</bold>\n<gray>Type <white>/team setwarp <name> <gray>in chat to set a warp here!\n");
+                com.sryel.bharatcore.utils.DialogManager.showTextInput(p, "Create Warp", "Warp Name:", "", (input) -> {
+                    p.performCommand("team setwarp " + input);
+                }, null);
             }
             case "create_home" -> {
-                p.closeInventory();
-                CC.send(p, "\n<#00fbff><bold>CREATE HOME</bold>\n<gray>Type <white>/team sethome <name> <gray>in chat to set a home here!\n");
+                com.sryel.bharatcore.utils.DialogManager.showTextInput(p, "Create Home", "Home Name:", "", (input) -> {
+                    p.performCommand("team sethome " + input);
+                }, null);
             }
             case "manage_member" -> {
                 Team team = manager.getTeam(p.getUniqueId());
@@ -436,19 +332,21 @@ public class TeamListener implements Listener {
                 }
             }
             case "create_team" -> {
-                p.closeInventory();
-                startTeamNameInput(p);
-                CC.send(p, "\n<#00fbff><bold>CREATE TEAM</bold>\n<gray>Type your team name in chat. <#666666>(Letters only, max 12)\n<gray>Type <white>cancel <gray>to abort.\n");
+                com.sryel.bharatcore.utils.DialogManager.showTextInput(p, "Create Team", "Team Name:", "", (input) -> {
+                    p.performCommand("team create " + input);
+                }, () -> {
+                    TeamGUI.openTeamList(p, plugin, 1);
+                });
             }
             case "invite_player" -> {
-                p.closeInventory();
-                startTeamInviteInput(p);
-                CC.send(p, "\n<#00fbff><bold>INVITE PLAYER</bold>\n<gray>Type the player's exact name in chat.\n<gray>Type <white>cancel <gray>to abort.\n");
+                com.sryel.bharatcore.utils.DialogManager.showTextInput(p, "Invite Player", "Player Name:", "", (input) -> {
+                    p.performCommand("team invite " + input);
+                }, null);
             }
             case "rename_team" -> {
-                p.closeInventory();
-                startTeamRenameInput(p);
-                CC.send(p, "\n<#00fbff><bold>RENAME TEAM</bold>\n<gray>Type your new team name in chat. <#666666>(Letters only, max 12)\n<gray>Type <white>cancel <gray>to abort.\n");
+                com.sryel.bharatcore.utils.DialogManager.showTextInput(p, "Rename Team", "New Name:", "", (input) -> {
+                    p.performCommand("team rename " + input);
+                }, null);
             }
             case "toggle_pvp" -> {
                 Team team = manager.getTeamByName(data);
@@ -602,9 +500,11 @@ public class TeamListener implements Listener {
                 // Leader starts an ally request by typing in chat
                 Team myTeam = manager.getTeamByName(data);
                 if (myTeam == null || !myTeam.getLeader().equals(p.getUniqueId())) return;
-                p.closeInventory();
-                startAllyRequestInput(p, myTeam);
-                CC.send(p, "\n<#00fbff><bold>SEND ALLY REQUEST</bold>\n<gray>Type the target team's name in chat.\n<gray>Type <white>cancel <gray>to abort.\n");
+                com.sryel.bharatcore.utils.DialogManager.showTextInput(p, "Send Ally Request", "Target Team Name:", "", (input) -> {
+                    p.performCommand("team ally add " + input);
+                }, () -> {
+                    TeamGUI.openTeamAllies(p, myTeam);
+                });
             }
             case "buy_slot" -> {
                 Team team = manager.getTeamByName(data);

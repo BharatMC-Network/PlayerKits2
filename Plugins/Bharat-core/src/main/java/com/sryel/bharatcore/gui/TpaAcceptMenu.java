@@ -28,6 +28,40 @@ public class TpaAcceptMenu implements BaseMenu {
         populate(cfg);
     }
 
+    public void open() {
+        if (com.sryel.bharatcore.utils.FloodgateUtil.isBedrockPlayer(requestee.getUniqueId())) {
+            openBedrockForm();
+            return;
+        }
+        requestee.openInventory(inventory);
+    }
+
+    private void openBedrockForm() {
+        if (requester == null || !requester.isOnline()) {
+            CC.send(requestee, "<red>Player is offline!");
+            return;
+        }
+
+        TpaManager.TpaRequest req = BharatCore.getInstance().getTpaManager().getRequest(requestee);
+        String msg = (req != null && req.type == TpaManager.Type.HERE) ? "wants YOU to teleport to THEM" : "wants to teleport to YOU";
+
+        org.geysermc.cumulus.form.ModalForm.Builder form = org.geysermc.cumulus.form.ModalForm.builder()
+            .title("Teleport Request")
+            .content("§e" + requester.getName() + " §r" + msg + "\n\nThey are currently " + (requester.isFlying() ? "Flying" : "Walking") + ".")
+            .button1("§aACCEPT")
+            .button2("§cDENY");
+
+        form.validResultHandler((f, response) -> {
+            if (response.clickedFirst()) {
+                Bukkit.dispatchCommand(requestee, "tpaccept");
+            } else {
+                Bukkit.dispatchCommand(requestee, "tpdeny");
+            }
+        });
+
+        com.sryel.bharatcore.utils.FloodgateUtil.sendForm(requestee, form.build());
+    }
+
     private void populate(YamlConfiguration cfg) {
         inventory.clear();
         

@@ -28,6 +28,9 @@ public class PlayerProfile {
     private String lastClaimedDate; // Daily reward streak tracker
     private final java.util.List<String> unlockedChatColors = new java.util.concurrent.CopyOnWriteArrayList<>();
     private final java.util.List<Integer> claimedPlaytimeLevels = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private long godTimeSeconds; // Temp-God
+    private long flyTimeLimit; // Temp-Fly limit (-1 for unlimited)
+    private long flyTimeElapsed; // Temp-Fly elapsed
     private boolean teamChatEnabled; // New field (In-memory toggle)
     private double balance;
     private double shards;
@@ -39,7 +42,7 @@ public class PlayerProfile {
     private boolean dirty;
     private boolean failedLoad = false;
 
-    public PlayerProfile(UUID uuid, String name, int kills, int deaths, int spearKills, long playtimeSeconds, boolean mentionsEnabled, boolean tpaEnabled, boolean publicChatVisible, boolean dmsEnabled, boolean deathMessagesEnabled, boolean paymentsEnabled, boolean night_vision_enabled, boolean social_spy_enabled, String glow_color, String equipped_tag, String equipped_name_color, String equipped_chat_color, String last_claimed_date, List<String> unlocked_chat_colors, List<Integer> claimed_playtime_levels, double balance, double shards, String web_role) {
+    public PlayerProfile(UUID uuid, String name, int kills, int deaths, int spearKills, long playtimeSeconds, boolean mentionsEnabled, boolean tpaEnabled, boolean publicChatVisible, boolean dmsEnabled, boolean deathMessagesEnabled, boolean paymentsEnabled, boolean night_vision_enabled, boolean social_spy_enabled, String glow_color, String equipped_tag, String equipped_name_color, String equipped_chat_color, String last_claimed_date, List<String> unlocked_chat_colors, List<Integer> claimed_playtime_levels, double balance, double shards, String web_role, long god_time_seconds, long fly_time_limit, long fly_time_elapsed) {
         this.uuid = uuid;
         this.name = name;
         this.kills = kills;
@@ -64,6 +67,9 @@ public class PlayerProfile {
         this.balance = balance;
         this.shards = shards;
         this.webRole = web_role != null ? web_role : "user";
+        this.godTimeSeconds = god_time_seconds;
+        this.flyTimeLimit = fly_time_limit;
+        this.flyTimeElapsed = fly_time_elapsed;
         this.isNicked = false;
         this.inventoryData = "";
         this.enderchestData = "";
@@ -94,6 +100,33 @@ public class PlayerProfile {
     public long getPlaytimeSeconds() { return playtimeSeconds; }
     public synchronized void addPlaytime(long seconds) {
         this.playtimeSeconds += seconds;
+        this.dirty = true;
+    }
+
+    public long getGodTimeSeconds() { return godTimeSeconds; }
+    public synchronized void setGodTimeSeconds(long seconds) {
+        this.godTimeSeconds = seconds;
+        this.dirty = true;
+    }
+
+    public long getFlyTimeLimit() { return flyTimeLimit; }
+    public synchronized void setFlyTimeLimit(long seconds) {
+        this.flyTimeLimit = seconds;
+        this.dirty = true;
+    }
+    public synchronized void addFlyTimeLimit(long seconds) {
+        if (this.flyTimeLimit == -1) return;
+        this.flyTimeLimit += seconds;
+        this.dirty = true;
+    }
+
+    public long getFlyTimeElapsed() { return flyTimeElapsed; }
+    public synchronized void setFlyTimeElapsed(long seconds) {
+        this.flyTimeElapsed = seconds;
+        this.dirty = true;
+    }
+    public synchronized void addFlyTimeElapsed(long seconds) {
+        this.flyTimeElapsed += seconds;
         this.dirty = true;
     }
 

@@ -579,7 +579,9 @@ public class CommandJobManager {
                             lower.contains("invalid") || lower.contains("usage") || lower.contains("denied") || 
                             lower.contains("does not exist") || lower.contains("not online") ||
                             lower.contains("must be a player") || lower.contains("player only") ||
-                            lower.contains("only players can") || lower.contains("console cannot")) {
+                            lower.contains("only players can") || lower.contains("console cannot") ||
+                            lower.contains("requires.player") || lower.contains("player.not_found") ||
+                            lower.contains("no entities") || lower.contains("no entity")) {
                             
                             // False positive protection
                             if (!lower.contains("successfully") && !lower.contains("given")) {
