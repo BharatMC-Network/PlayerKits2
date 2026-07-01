@@ -123,9 +123,6 @@ public class AuthCommands implements SimpleCommand {
         
         // Capture them back into Limbo
         plugin.getLimboHandler().capture(player);
-        if (plugin.getLimboHandler().getLimboServer() != null) {
-            player.createConnectionRequest(plugin.getLimboHandler().getLimboServer()).fireAndForget();
-        }
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -762,6 +759,11 @@ public class AuthCommands implements SimpleCommand {
         // Fallback 1: if last group isn't "lobby", try lobby anyway
         if (target == null && !targetGroup.equals("lobby")) {
             target = findServer("lobby");
+        }
+
+        // Fallback 1.5: if lobby isn't available, try pvp-lobby
+        if (target == null && !targetGroup.equals("pvp-lobby")) {
+            target = findServer("pvp-lobby");
         }
 
         // Fallback 2: any available server

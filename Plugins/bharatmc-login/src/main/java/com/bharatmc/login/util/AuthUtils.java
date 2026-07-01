@@ -22,6 +22,16 @@ public class AuthUtils {
 
     public static boolean verifyPassword(String hash, String password) {
         if (hash == null || password == null) return false;
+        
+        // BCrypt hashes typically start with $2a$, $2b$, $2x$, or $2y$
+        if (hash.startsWith("$2a$") || hash.startsWith("$2b$") || hash.startsWith("$2y$")) {
+            try {
+                return org.mindrot.jbcrypt.BCrypt.checkpw(password, hash);
+            } catch (Exception e) {
+                return false;
+            }
+        }
+        
         if (hash.startsWith("SHA256$")) {
             return verifyJPremiumSHA256(hash, password);
         }
@@ -39,8 +49,10 @@ public class AuthUtils {
         }
         String salt = parts[1];
         String expected = parts[2];
-        String computed = sha256(sha256(passwordInput) + salt);
-        return computed.equalsIgnoreCase(expected);
+        String computed1 = sha256(sha256(passwordInput) + salt);
+        String computed2 = sha256(passwordInput + salt);
+        String computed3 = sha256(salt + passwordInput);
+        return computed1.equalsIgnoreCase(expected) || computed2.equalsIgnoreCase(expected) || computed3.equalsIgnoreCase(expected);
     }
 
     private static String sha256(String data) {

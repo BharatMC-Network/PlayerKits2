@@ -51,7 +51,10 @@ import java.util.concurrent.ConcurrentHashMap;
         name = "BharatMC-Login",
         version = "5.0.0",
         description = "Custom High-Performance Auth system for BharatMC",
-        authors = {"brdshado"}
+        authors = {"brdshado"},
+        dependencies = {
+                @Dependency(id = "limboapi", optional = true)
+        }
 )
 public class BharatLogin {
 
@@ -538,13 +541,15 @@ public class BharatLogin {
         if (databaseManager == null || redisManager == null) return;
 
         Player player = event.getPlayer();
-        if (player.isOnlineMode() || com.bharatmc.login.util.AuthUtils.isBedrockPlayer(server, player)) {
+        boolean isPremium = player.isOnlineMode();
+        boolean isBedrock = com.bharatmc.login.util.AuthUtils.isBedrockPlayer(server, player);
+        
+        if (isPremium || isBedrock) {
             // Premium and Bedrock players are already authenticated by Mojang/Xbox.
             server.getScheduler().buildTask(this, () -> {
                 try {
                     String ip = player.getRemoteAddress().getAddress().getHostAddress();
-                    boolean isBedrock = com.bharatmc.login.util.AuthUtils.isBedrockPlayer(server, player);
-                    String accType = isBedrock ? "bedrock" : (player.isOnlineMode() ? "premium" : "cracked");
+                    String accType = isBedrock ? "bedrock" : "premium";
 
                     if (!databaseManager.isRegistered(player.getUsername())) {
                         databaseManager.register(player.getUniqueId(), player.getUsername(), null, ip, accType);
@@ -559,7 +564,9 @@ public class BharatLogin {
                     logger.error("Error during automatic seamless login registration for " + player.getUsername(), e);
                 }
             }).schedule();
+            return;
         }
+
     }
 
     @Subscribe
@@ -616,12 +623,34 @@ public class BharatLogin {
 
     @Subscribe(order = com.velocitypowered.api.event.PostOrder.FIRST)
     public void onPlayerChooseInitialServer(com.velocitypowered.api.event.player.PlayerChooseInitialServerEvent event) {
-        if (limboHandler != null && limboHandler.getLimboServer() != null) {
-            boolean useLimbo = (boolean) config.getOrDefault("use-limbo", true);
-            if (useLimbo && event.getInitialServer().isEmpty()) {
-                // Route unauthenticated players to the proxy's built-in fallback-limbo.
-                // Velocity-CTD's FallbackLimboServer owns this server's lifecycle.
-                event.setInitialServer(limboHandler.getLimboServer());
+        if (databaseManager == null || redisManager == null || limboHandler == null) return;
+        Player player = event.getPlayer();
+
+        if (player.isOnlineMode() || AuthUtils.isBedrockPlayer(server, player)) {
+            return;
+        }
+
+        String sessionIp = redisManager.getSessionIp(player.getUsername());
+        String currentIp = player.getRemoteAddress().getAddress().getHostAddress();
+        if (currentIp.equals(sessionIp)) {
+            return;
+        }
+
+        boolean useLimbo = (boolean) config.getOrDefault("use-limbo", true);
+        if (useLimbo) {
+            if (!limboHandler.isInLimbo(player.getUniqueId())) {
+                limboHandler.capture(player);
+            }
+
+            if (event.getInitialServer().isEmpty()) {
+                if (!server.getAllServers().isEmpty()) {
+                    event.setInitialServer(server.getAllServers().iterator().next());
+                } else {
+                    logger.warn("No backend nodes available. Providing dummy server to prevent Velocity from kicking the player before LimboAPI intercepts.");
+                    event.setInitialServer(server.createRawRegisteredServer(
+                            new com.velocitypowered.api.proxy.server.ServerInfo("dummy-limbo-preventer", new java.net.InetSocketAddress("127.0.0.1", 25565))
+                    ));
+                }
             }
         }
     }
@@ -675,13 +704,9 @@ public class BharatLogin {
                     "§b[Security] §eA login request has been sent to your Discord DM. §fPlease approve it to join."));
         }
 
-        // 5. Capture in Limbo until they /login or /register
-        boolean useLimbo = (boolean) config.getOrDefault("use-limbo", true);
-        if (useLimbo && limboHandler.getLimboServer() != null) {
-            if (!limboHandler.isInLimbo(player.getUniqueId())) {
-                limboHandler.capture(player);
-            }
-            event.setResult(com.velocitypowered.api.event.player.ServerPreConnectEvent.ServerResult.allowed(limboHandler.getLimboServer()));
+        // If the player is in Limbo, DENY the connection so Velocity doesn't try to connect to dummy-limbo-preventer!
+        if (limboHandler != null && limboHandler.isInLimbo(player.getUniqueId())) {
+            event.setResult(ServerPreConnectEvent.ServerResult.denied());
         }
     }
 

@@ -171,7 +171,7 @@ public class AuthCommand implements SimpleCommand {
     }
 
     private void handleInfo(Invocation invocation, String targetName) {
-        java.util.Optional<Player> onlineTarget = plugin.getServer().getPlayer(targetName);
+        java.util.Optional<Player> onlineTarget = (Optional<Player>) (Object) plugin.getServer().getPlayer(targetName);
         UUID uuid;
         if (onlineTarget.isPresent()) {
             uuid = onlineTarget.get().getUniqueId();
@@ -217,7 +217,7 @@ public class AuthCommand implements SimpleCommand {
     }
 
     private void handleForceLogin(Invocation invocation, String targetName) {
-        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        Optional<Player> target = (Optional<Player>) (Object) plugin.getServer().getPlayer(targetName);
         if (target.isPresent()) {
             Player player = target.get();
             plugin.getRedisManager().setSession(player.getUsername(), player.getRemoteAddress().getAddress().getHostAddress());
@@ -277,7 +277,7 @@ public class AuthCommand implements SimpleCommand {
             invocation.source().sendMessage(AuthUtils.color("§cPassword must not contain spaces!"));
             return;
         }
-        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        Optional<Player> target = (Optional<Player>) (Object) plugin.getServer().getPlayer(targetName);
         if (target.isPresent()) {
             Player player = target.get();
             String ip = player.getRemoteAddress().getAddress().getHostAddress();
@@ -356,7 +356,7 @@ public class AuthCommand implements SimpleCommand {
         });
         invocation.source().sendMessage(AuthUtils.color("§aForcefully set " + targetName + " to " + type + " mode."));
         
-        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        Optional<Player> target = (Optional<Player>) (Object) plugin.getServer().getPlayer(targetName);
         if (target.isPresent()) {
             invocation.source().sendMessage(AuthUtils.color("§7Note: This takes effect on the next join."));
             target.get().disconnect(AuthUtils.color("§6[Auth] §eYour account security mode has been updated.\n§fPlease join again to apply changes."));
@@ -368,7 +368,7 @@ public class AuthCommand implements SimpleCommand {
             invocation.source().sendMessage(AuthUtils.color("§cUsage: /forceemail <player> <email>"));
             return;
         }
-        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        Optional<Player> target = (Optional<Player>) (Object) plugin.getServer().getPlayer(targetName);
         if (target.isPresent()) {
             plugin.getDatabaseManager().setEmail(target.get().getUniqueId(), args[1]);
             invocation.source().sendMessage(AuthUtils.color("§aSet email for " + targetName + " to " + args[1]));
@@ -452,7 +452,7 @@ public class AuthCommand implements SimpleCommand {
             plugin.getLogger().error("Failed to wipe LuckPerms data for " + targetName, e);
         }
         
-        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        Optional<Player> target = (Optional<Player>) (Object) plugin.getServer().getPlayer(targetName);
         if (target.isPresent()) {
             target.get().disconnect(AuthUtils.color("§cYour profile has been completely purged from the server by an administrator."));
         }
@@ -461,7 +461,7 @@ public class AuthCommand implements SimpleCommand {
     }
 
     private void handleForceStartSession(Invocation invocation, String targetName) {
-        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        Optional<Player> target = (Optional<Player>) (Object) plugin.getServer().getPlayer(targetName);
         if (target.isPresent()) {
             plugin.getRedisManager().setSession(targetName, target.get().getRemoteAddress().getAddress().getHostAddress());
             invocation.source().sendMessage(AuthUtils.color("§aForcefully started session for " + targetName));
@@ -520,7 +520,7 @@ public class AuthCommand implements SimpleCommand {
     }
 
     private void handleForceKick(Invocation invocation, String targetName, String[] args) {
-        Optional<Player> target = plugin.getServer().getPlayer(targetName);
+        Optional<Player> target = (Optional<Player>) (Object) plugin.getServer().getPlayer(targetName);
         if (target.isPresent()) {
             StringBuilder reason = new StringBuilder("§cYou were kicked by an administrator.");
             if (args.length > 1) {
@@ -542,6 +542,8 @@ public class AuthCommand implements SimpleCommand {
 
         RegisteredServer target = findServer(targetGroup);
         if (target == null && !targetGroup.equals("lobby")) target = findServer("lobby");
+        if (target == null && !targetGroup.equals("pvp-lobby")) target = findServer("pvp-lobby");
+
         if (target == null) target = plugin.getServer().getAllServers().stream().findFirst().orElse(null);
 
         if (target != null) {
@@ -573,7 +575,7 @@ public class AuthCommand implements SimpleCommand {
 
     /** Resolves UUID from online player first, then database lookup by username. */
     private UUID resolveUUID(String username) {
-        java.util.Optional<Player> online = plugin.getServer().getPlayer(username);
+        java.util.Optional<Player> online = (Optional<Player>) (Object) plugin.getServer().getPlayer(username);
         if (online.isPresent()) return online.get().getUniqueId();
         return plugin.getDatabaseManager().getUUIDByUsername(username);
     }

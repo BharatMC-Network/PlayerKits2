@@ -92,8 +92,11 @@ public class DatabaseManager {
         };
 
         String[] migrations = {
+            // Remove duplicate UUIDs (keep the one with the most recent last_login)
+            "DELETE FROM users WHERE id NOT IN (SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY uuid ORDER BY COALESCE(last_login, created_at) DESC) as row_num FROM users WHERE uuid IS NOT NULL) t WHERE t.row_num = 1) AND uuid IS NOT NULL;",
             // Core table
             "CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, uuid VARCHAR(36) UNIQUE);",
+            "ALTER TABLE users ADD CONSTRAINT users_uuid_key UNIQUE (uuid);",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS minecraft_username VARCHAR(255);",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS original_case_username VARCHAR(255);",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS password VARCHAR(255);",
@@ -154,7 +157,10 @@ public class DatabaseManager {
                  Statement stmt = conn.createStatement()) {
                 stmt.execute(sql);
             } catch (SQLException e) {
-                if (log != null) log.warn("[BharatLogin] Migration note: {} — {}", sql.substring(0, Math.min(60, sql.length())), e.getMessage());
+                String msg = e.getMessage();
+                if (log != null && msg != null && !msg.contains("already exists") && !msg.contains("multiple primary keys")) {
+                    log.warn("[BharatLogin] Migration note: {} — {}", sql.substring(0, Math.min(60, sql.length())), msg);
+                }
             }
         }
     }

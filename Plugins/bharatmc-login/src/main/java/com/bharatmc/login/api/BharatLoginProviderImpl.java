@@ -23,7 +23,7 @@ public class BharatLoginProviderImpl implements BharatLoginProvider {
         if (limbo != null && limbo.isInLimbo(playerUuid)) {
             return false;
         }
-        Optional<Player> player = plugin.getServer().getPlayer(playerUuid);
+        Optional<Player> player = (Optional<Player>) (Object) plugin.getServer().getPlayer(playerUuid);
         return player.isPresent() && hasActiveSession(player.get().getUsername());
     }
 
@@ -39,7 +39,7 @@ public class BharatLoginProviderImpl implements BharatLoginProvider {
 
     @Override
     public void forceStartSession(UUID playerUuid, String ipAddress) {
-        Optional<Player> playerOpt = plugin.getServer().getPlayer(playerUuid);
+        Optional<Player> playerOpt = (Optional<Player>) (Object) plugin.getServer().getPlayer(playerUuid);
         if (playerOpt.isPresent()) {
             Player player = playerOpt.get();
             if (plugin.getRedisManager() != null) {
@@ -56,7 +56,7 @@ public class BharatLoginProviderImpl implements BharatLoginProvider {
         if (plugin.getRedisManager() != null) {
             plugin.getRedisManager().deleteSession(playerName);
         }
-        Optional<Player> player = plugin.getServer().getPlayer(playerName);
+        Optional<Player> player = (Optional<Player>) (Object) plugin.getServer().getPlayer(playerName);
         if (player.isPresent() && plugin.getLimboHandler() != null) {
             plugin.getLimboHandler().capture(player.get());
         }
@@ -102,7 +102,7 @@ public class BharatLoginProviderImpl implements BharatLoginProvider {
     public UUID getOfflineUUID(String playerName) {
         // Since velocity API usually doesn't store offline UUIDs without querying Mojang/DB,
         // we can fetch the UUID from the proxy's active players or use offline mode UUID standard.
-        Optional<Player> online = plugin.getServer().getPlayer(playerName);
+        Optional<Player> online = (Optional<Player>) (Object) plugin.getServer().getPlayer(playerName);
         if (online.isPresent()) {
             return online.get().getUniqueId();
         }
