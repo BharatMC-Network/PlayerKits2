@@ -130,7 +130,7 @@ public abstract class HotbarItem implements Listener {
 		}
 
 		// Block "Number Key" swapping
-		if (event.getClick().isKeyboardClick()) {
+		if (event.getClick().isKeyboardClick() && event.getHotbarButton() >= 0 && event.getHotbarButton() <= 8) {
 			ItemStack hotbarItem = player.getInventory().getItem(event.getHotbarButton());
 			if (isHotbarItem(hotbarItem)) {
 				event.setCancelled(true);

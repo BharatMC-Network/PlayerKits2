@@ -33,7 +33,7 @@ public class PinataManager implements Listener {
     private final BharatSync plugin;
     private final PinataConfigManager configManager;
     private Llama activePinata = null;
-    private org.bukkit.scheduler.BukkitTask locationBroadcastTask = null;
+    private com.tcoded.folialib.wrapper.task.WrappedTask locationBroadcastTask = null;
     
     // FSM State
     private int hitCounter = 0;
@@ -56,7 +56,7 @@ public class PinataManager implements Listener {
     }
     
     private void startBoundaryCheck() {
-        Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+        plugin.getFoliaLib().getImpl().runTimer(() -> {
             if (activePinata == null || activePinata.isDead() || !configManager.isEnabled()) return;
             
             Location pos1 = configManager.getPos1();
@@ -156,7 +156,7 @@ public class PinataManager implements Listener {
         
         plugin.getLogger().info("Piñata spawned at: " + spawnLoc.getBlockX() + ", " + spawnLoc.getBlockY() + ", " + spawnLoc.getBlockZ() + " in world " + spawnLoc.getWorld().getName());
 
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+        plugin.getFoliaLib().getImpl().runLater(() -> {
             if (activePinata == null || !activePinata.isValid() || activePinata.isDead()) {
                 plugin.getLogger().severe("Piñata was instantly removed or died after spawning! Check WorldGuard mob-spawning deny flags or ClearLag!");
             }
@@ -171,7 +171,7 @@ public class PinataManager implements Listener {
         if (locationBroadcastTask != null) {
             locationBroadcastTask.cancel();
         }
-        locationBroadcastTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+        locationBroadcastTask = plugin.getFoliaLib().getImpl().runTimer(() -> {
             if (activePinata == null || activePinata.isDead()) {
                 if (locationBroadcastTask != null) {
                     locationBroadcastTask.cancel();
@@ -504,3 +504,4 @@ public class PinataManager implements Listener {
         }
     }
 }
+

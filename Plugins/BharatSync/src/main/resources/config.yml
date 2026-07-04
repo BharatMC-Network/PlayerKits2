@@ -227,3 +227,20 @@ npc-sync:
 #   vote-rewards:
 #     commands:
 #       - "eco give {player} 100"
+
+  # ================================================
+  # VOTE REMINDER CONFIGURATION
+  # ================================================
+  vote-reminder:
+    enabled: true
+    delay-seconds: 15
+    # The message supports MiniMessage formatting and native placeholders.
+    # Available placeholders: {total_sites}, {voted_today}, {sites_left}, {bonus_claimed}, {coins}
+    message:
+      - " "
+      - "<#00d2ff><bold>VOTE REMINDER</bold>"
+      - "<white>You have voted <#00d2ff>{voted_today}/{total_sites}<white> times today!"
+      - "<white>Sites left: <#00d2ff>{sites_left}"
+      - "<white>Bonus Claimed: <#00d2ff>{bonus_claimed}"
+      - "<white>Type <#00d2ff>/vote <white>to vote and get rewards!"
+      - " "

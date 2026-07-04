@@ -37,6 +37,10 @@ public class BharatCore extends JavaPlugin {
     private com.sryel.bharatcore.manager.NameColorManager nameColorManager;
     private com.sryel.bharatcore.manager.GlowManager glowManager;
     private com.sryel.bharatcore.manager.DatabaseManager databaseManager;
+    private com.sryel.bharatcore.manager.RedisManager redisManager;
+    private com.sryel.bharatcore.manager.ChatManager chatManager;
+    private com.sryel.bharatcore.manager.JailManager jailManager;
+    private com.sryel.bharatcore.listeners.BungeeChannelListener bungeeChannelListener;
     private com.sryel.bharatcore.manager.CacheManager cacheManager;
     private com.sryel.bharatcore.manager.ProfileManager profileManager;
     private com.sryel.bharatcore.manager.AuditManager auditManager;
@@ -124,12 +128,15 @@ public class BharatCore extends JavaPlugin {
         // --- Load Configs ---
         configManager = new com.sryel.bharatcore.manager.ConfigManager(this);
         databaseManager = new com.sryel.bharatcore.manager.DatabaseManager(this);
+        redisManager = new com.sryel.bharatcore.manager.RedisManager(this);
+        chatManager = new com.sryel.bharatcore.manager.ChatManager(this);
         moderationManager = new com.sryel.bharatcore.manager.ModerationManager(this);
 
         // Initialize High-Performance Libraries
         cacheManager = new com.sryel.bharatcore.manager.CacheManager(this);
         profileManager = new com.sryel.bharatcore.manager.ProfileManager(this);
         auditManager = new com.sryel.bharatcore.manager.AuditManager(this);
+        jailManager = new com.sryel.bharatcore.manager.JailManager(this);
         commandGuardManager = new com.sryel.bharatcore.manager.CommandGuardManager(this);
         staffManager = new com.sryel.bharatcore.manager.StaffManager(this);
         glowManager = new com.sryel.bharatcore.manager.GlowManager(this);
@@ -269,6 +276,8 @@ public class BharatCore extends JavaPlugin {
         
         getServer().getPluginManager().registerEvents(new com.sryel.bharatcore.listeners.JoinLeaveListener(this), this);
         getServer().getPluginManager().registerEvents(new com.sryel.bharatcore.listeners.TeleportListener(this), this);
+        this.bungeeChannelListener = new com.sryel.bharatcore.listeners.BungeeChannelListener(this);
+        getServer().getPluginManager().registerEvents(bungeeChannelListener, this);
         
         if (isModuleEnabled("command-guard")) {
             getServer().getPluginManager().registerEvents(new com.sryel.bharatcore.listeners.CommandListener(this), this);
@@ -406,6 +415,7 @@ public class BharatCore extends JavaPlugin {
         
         // 4. Shutdown Storage last
         if (databaseManager != null) databaseManager.shutdown();
+        if (redisManager != null) redisManager.shutdown();
         
         if (flyManager != null) flyManager.shutdown();
         
@@ -502,6 +512,8 @@ public class BharatCore extends JavaPlugin {
     public com.sryel.bharatcore.manager.NameColorManager getNameColorManager() { return nameColorManager; }
     public com.sryel.bharatcore.manager.GlowManager getGlowManager() { return glowManager; }
     public com.sryel.bharatcore.manager.DatabaseManager getDatabaseManager() { return databaseManager; }
+    public com.sryel.bharatcore.manager.RedisManager getRedisManager() { return redisManager; }
+    public com.sryel.bharatcore.manager.ChatManager getChatManager() { return chatManager; }
     public com.sryel.bharatcore.manager.CacheManager getCacheManager() { return cacheManager; }
     public com.sryel.bharatcore.manager.ProfileManager getProfileManager() { return profileManager; }
     public com.sryel.bharatcore.manager.ModerationManager getModerationManager() { return moderationManager; }
@@ -512,6 +524,7 @@ public class BharatCore extends JavaPlugin {
     public com.sryel.bharatcore.manager.AFKManager getAfkManager() { return afkManager; }
     public com.sryel.bharatcore.manager.SocialManager getSocialManager() { return socialManager; }
     public com.sryel.bharatcore.manager.FreezeManager getFreezeManager() { return freezeManager; }
+    public com.sryel.bharatcore.listeners.BungeeChannelListener getBungeeChannelListener() { return bungeeChannelListener; }
     public com.sryel.bharatcore.manager.ShardsManager getShardsManager() { return shardsManager; }
     public com.sryel.bharatcore.manager.AFKZoneManager getAfkZoneManager() { return afkZoneManager; }
     public com.sryel.bharatcore.manager.NickManager getNickManager() { return nickManager; }
@@ -523,6 +536,7 @@ public class BharatCore extends JavaPlugin {
     public com.sryel.bharatcore.commands.PerkCommands getPerkCommands() { return perkCommands; }
     public com.sryel.bharatcore.coinshop.CoinShopManager getCoinShopManager() { return coinShopManager; }
     public com.sryel.bharatcore.coinshop.CoinShopMessageListener getCoinShopMessageListener() { return coinShopMessageListener; }
+    public com.sryel.bharatcore.manager.JailManager getJailManager() { return jailManager; }
 
     public boolean isModuleEnabled(String module) {
         return getConfig().getBoolean("modules." + module, true);
@@ -557,6 +571,7 @@ public class BharatCore extends JavaPlugin {
                 registerCommand("broadcast", bc, bc, "alert");
                 lamp.register(new com.sryel.bharatcore.commands.EmojiCommands(this));
                 lamp.register(new com.sryel.bharatcore.commands.ChatManagementCommands(this));
+                lamp.register(new com.sryel.bharatcore.commands.ChatCommands(this));
             });
         }
 
@@ -875,4 +890,14 @@ public class BharatCore extends JavaPlugin {
         }
     }
 
+    public void giveItem(org.bukkit.entity.Player player, org.bukkit.inventory.ItemStack item, String source) {
+        if (player == null || item == null) return;
+        java.util.HashMap<Integer, org.bukkit.inventory.ItemStack> leftover = player.getInventory().addItem(item);
+        if (!leftover.isEmpty()) {
+            for (org.bukkit.inventory.ItemStack drop : leftover.values()) {
+                player.getWorld().dropItem(player.getLocation(), drop);
+            }
+            player.sendMessage(com.sryel.bharatcore.utils.CC.translate("&cYour inventory was full! &fItem dropped on the ground."));
+        }
+    }
 }

@@ -22,6 +22,25 @@ public class SchedulerUtil {
     }
 
     /**
+     * Executes a task asynchronously as a timer.
+     */
+    public static BCTask runAsyncTimer(Runnable runnable, long delayTicks, long periodTicks) {
+        if (BharatCore.isFolia()) {
+            io.papermc.paper.threadedregions.scheduler.ScheduledTask task = Bukkit.getAsyncScheduler().runAtFixedRate(
+                BharatCore.getInstance(),
+                t -> runnable.run(),
+                Math.max(1, delayTicks) * 50L,
+                periodTicks * 50L,
+                java.util.concurrent.TimeUnit.MILLISECONDS
+            );
+            return task::cancel;
+        } else {
+            org.bukkit.scheduler.BukkitTask task = Bukkit.getScheduler().runTaskTimerAsynchronously(BharatCore.getInstance(), runnable, delayTicks, periodTicks);
+            return task::cancel;
+        }
+    }
+
+    /**
      * Executes a task on the main thread (Global Region on Folia).
      */
     public static void runSync(Runnable runnable) {

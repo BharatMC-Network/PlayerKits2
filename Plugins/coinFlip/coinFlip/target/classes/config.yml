@@ -5,6 +5,7 @@ settings:
   broadcast-winner: true
   refund-active-on-startup: true
   refund-active-on-disable: true
+  max-flips-per-player: 3
 
 gui:
   main:
@@ -35,6 +36,7 @@ items:
       - "&7Amount: &a$%amount%"
       - ""
       - "&eClick to challenge this player."
+      - "&7(Click your own to cancel it)"
   accept:
     material: "LIME_CONCRETE"
     name: "&a&lACCEPT"
@@ -93,3 +95,6 @@ messages:
   title-lose: "&c&lYOU LOST"
   subtitle-win: "&7You earned &a$%pot%&7."
   subtitle-lose: "&7Better luck next time."
+  too-many-flips: "&cYou have reached the maximum number of active CoinFlips."
+  coinflip-cancelled: "&aYou cancelled your CoinFlip and were refunded."
+  coinflips-cancelled: "&aAll your active CoinFlips were cancelled."

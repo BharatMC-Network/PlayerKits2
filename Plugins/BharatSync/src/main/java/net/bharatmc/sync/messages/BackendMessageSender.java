@@ -18,16 +18,16 @@ import java.util.function.Consumer;
  */
 public class BackendMessageSender implements MessageSender {
 
-    private final Plugin plugin;
+    private final net.bharatmc.sync.BharatSync plugin;
     private final String serverName;
     private final Consumer<String> logger;
     private final MessageManager messageManager;
 
-    public BackendMessageSender(Plugin plugin, String serverName, Consumer<String> logger) {
+    public BackendMessageSender(net.bharatmc.sync.BharatSync plugin, String serverName, Consumer<String> logger) {
         this.plugin = plugin;
         this.serverName = serverName;
         this.logger = logger;
-        this.messageManager = new MessageManager((net.bharatmc.sync.BharatSync) plugin);
+        this.messageManager = new MessageManager(plugin);
     }
 
     @Override
@@ -92,24 +92,14 @@ public class BackendMessageSender implements MessageSender {
 
     @Override
     public void sendDelayedMessage(String playerName, String message, long delayMs) {
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                sendMessage(playerName, message);
-            }
-        }.runTaskLater(plugin, delayMs / 50); // Convert ms to ticks (20 ticks = 1 second)
+        plugin.getFoliaLib().getImpl().runLater(() -> { sendMessage(playerName, message); }, delayMs / 50); // Convert ms to ticks (20 ticks = 1 second)
     }
 
     @Override
     public void sendDelayedMessages(String playerName, List<String> messages, long delayMs) {
         for (int i = 0; i < messages.size(); i++) {
             final int index = i;
-            new BukkitRunnable() {
-                @Override
-                public void run() {
-                    sendMessage(playerName, messages.get(index));
-                }
-            }.runTaskLater(plugin, (delayMs * (index + 1)) / 50);
+            plugin.getFoliaLib().getImpl().runLater(() -> { sendMessage(playerName, messages.get(index)); }, (delayMs * (index + 1)) / 50);
         }
     }
 
@@ -150,12 +140,7 @@ public class BackendMessageSender implements MessageSender {
      * Send a message to a player with a specific delay
      */
     public void sendMessageWithDelay(String playerName, String message, long delayTicks) {
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                sendMessage(playerName, message);
-            }
-        }.runTaskLater(plugin, delayTicks);
+        plugin.getFoliaLib().getImpl().runLater(() -> { sendMessage(playerName, message); }, delayTicks);
     }
 
     /**
@@ -164,12 +149,7 @@ public class BackendMessageSender implements MessageSender {
     public void sendMessagesWithDelay(String playerName, List<String> messages, long delayTicks) {
         for (int i = 0; i < messages.size(); i++) {
             final int index = i;
-            new BukkitRunnable() {
-                @Override
-                public void run() {
-                    sendMessage(playerName, messages.get(index));
-                }
-            }.runTaskLater(plugin, delayTicks * (index + 1));
+            plugin.getFoliaLib().getImpl().runLater(() -> { sendMessage(playerName, messages.get(index)); }, delayTicks * (index + 1));
         }
     }
 
@@ -196,12 +176,7 @@ public class BackendMessageSender implements MessageSender {
      * Send a message to all online players with delay
      */
     public void sendMessageToAllOnlinePlayersDelayed(String message, long delayTicks) {
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                sendMessageToAllOnlinePlayers(message);
-            }
-        }.runTaskLater(plugin, delayTicks);
+        plugin.getFoliaLib().getImpl().runLater(() -> { sendMessageToAllOnlinePlayers(message); }, delayTicks);
     }
 
     /**
@@ -210,12 +185,7 @@ public class BackendMessageSender implements MessageSender {
     public void sendMessagesToAllOnlinePlayersDelayed(List<String> messages, long delayTicks) {
         for (int i = 0; i < messages.size(); i++) {
             final int index = i;
-            new BukkitRunnable() {
-                @Override
-                public void run() {
-                    sendMessageToAllOnlinePlayers(messages.get(index));
-                }
-            }.runTaskLater(plugin, delayTicks * (index + 1));
+            plugin.getFoliaLib().getImpl().runLater(() -> { sendMessageToAllOnlinePlayers(messages.get(index)); }, delayTicks * (index + 1));
         }
     }
 
@@ -223,12 +193,7 @@ public class BackendMessageSender implements MessageSender {
      * Send a message to a player's action bar with delay
      */
     public void sendActionBarDelayed(String playerName, String message, long delayTicks) {
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                sendActionBar(playerName, message);
-            }
-        }.runTaskLater(plugin, delayTicks);
+        plugin.getFoliaLib().getImpl().runLater(() -> { sendActionBar(playerName, message); }, delayTicks);
     }
 
     /**
@@ -236,12 +201,7 @@ public class BackendMessageSender implements MessageSender {
      */
     public void sendTitleDelayed(String playerName, String title, String subtitle, int fadeIn, int stay, int fadeOut,
             long delayTicks) {
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                sendTitle(playerName, title, subtitle, fadeIn, stay, fadeOut);
-            }
-        }.runTaskLater(plugin, delayTicks);
+        plugin.getFoliaLib().getImpl().runLater(() -> { sendTitle(playerName, title, subtitle, fadeIn, stay, fadeOut); }, delayTicks);
     }
 
     /**
@@ -260,3 +220,4 @@ public class BackendMessageSender implements MessageSender {
                 .collect(java.util.stream.Collectors.toList());
     }
 }
+

@@ -26,10 +26,17 @@ public class FreezeListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onMove(PlayerMoveEvent event) {
         if (plugin.getFreezeManager().isFrozen(event.getPlayer().getUniqueId())) {
-            // Cancel movement if it's more than a tiny look change
-            if (event.getFrom().getX() != event.getTo().getX() || event.getFrom().getZ() != event.getTo().getZ()) {
-                event.setTo(event.getFrom());
-                CC.send(event.getPlayer(), "<red>You cannot move while frozen!");
+            org.bukkit.Location from = event.getFrom();
+            org.bukkit.Location to = event.getTo();
+            
+            // Cancel movement if it's more than a tiny look change, including Y axis (jumping/falling)
+            if (from.getX() != to.getX() || from.getY() != to.getY() || from.getZ() != to.getZ()) {
+                org.bukkit.Location reset = from.clone();
+                reset.setYaw(to.getYaw());
+                reset.setPitch(to.getPitch());
+                event.setTo(reset);
+                // Use action bar to prevent chat spam when falling/glitching
+                CC.sendActionBar(event.getPlayer(), "<red>You cannot move while frozen!");
             }
         }
     }

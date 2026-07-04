@@ -59,8 +59,32 @@ public final class CoinFlipCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
+        if (args[0].equalsIgnoreCase("cancel")) {
+            handleCancel(sender, args);
+            return true;
+        }
+
         sender.sendMessage(config.message("usage"));
         return true;
+    }
+
+    private void handleCancel(CommandSender sender, String[] args) {
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(config.message("players-only"));
+            return;
+        }
+        if (!player.hasPermission("coinflip.use")) {
+            player.sendMessage(config.message("no-permission"));
+            return;
+        }
+        int cancelled = coinFlipManager.cancelAllFor(player);
+        if (cancelled > 0) {
+            player.sendMessage(config.message("coinflips-cancelled"));
+            coinFlipManager.play(player, "sounds.open");
+        } else {
+            player.sendMessage(config.message("no-active-flips"));
+            coinFlipManager.play(player, "sounds.error");
+        }
     }
 
     @Override
@@ -69,6 +93,9 @@ public final class CoinFlipCommand implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             if (sender.hasPermission("coinflip.create")) {
                 suggestions.add("create");
+            }
+            if (sender.hasPermission("coinflip.use")) {
+                suggestions.add("cancel");
             }
             if (sender.hasPermission("coinflip.reload") || sender.hasPermission("coinflip.admin")) {
                 suggestions.add("reload");
@@ -125,6 +152,10 @@ public final class CoinFlipCommand implements CommandExecutor, TabCompleter {
             }
             case FAILED -> {
                 player.sendMessage(config.message("create-failed"));
+                coinFlipManager.play(player, "sounds.error");
+            }
+            case TOO_MANY -> {
+                player.sendMessage(config.message("too-many-flips"));
                 coinFlipManager.play(player, "sounds.error");
             }
         }

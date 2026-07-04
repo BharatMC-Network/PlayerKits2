@@ -102,20 +102,20 @@ public class EconomyCommands {
 
     @Command("pay")
     @Description("Pay money to another player")
-    public void pay(Player sender, @Suggest("@players") Player target, @revxrsal.commands.annotation.Optional String amountStr) {
+    public void pay(Player sender, @Suggest("@players") String targetName, @revxrsal.commands.annotation.Optional String amountStr) {
         if (!plugin.isModuleEnabled("economy")) {
             CC.send(sender, "<red>The economy module is disabled.");
             return;
         }
 
-        if (sender.equals(target)) {
+        if (sender.getName().equalsIgnoreCase(targetName)) {
             CC.send(sender, "<red>You cannot pay yourself!");
             return;
         }
 
         if (amountStr == null || amountStr.isEmpty()) {
-            com.sryel.bharatcore.utils.DialogManager.showTextInput(sender, "PAY: " + target.getName(), "Amount to pay:", "", (input) -> {
-                sender.performCommand("pay " + target.getName() + " " + input);
+            com.sryel.bharatcore.utils.DialogManager.showTextInput(sender, "PAY: " + targetName, "Amount to pay:", "", (input) -> {
+                sender.performCommand("pay " + targetName + " " + input);
             }, null);
             return;
         }
@@ -133,22 +133,74 @@ public class EconomyCommands {
             return;
         }
 
-        var targetProfile = plugin.getProfileManager().getProfile(target.getUniqueId());
-        if (targetProfile != null && !targetProfile.isPaymentsEnabled()) {
-            CC.send(sender, "<red>That player has their payments disabled.");
-            sender.sendActionBar(CC.parseMixed("<red>That player has their payments disabled."));
-            sender.playSound(sender.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
-            return;
+        // Check if player is online locally
+        Player target = Bukkit.getPlayerExact(targetName);
+        if (target != null) {
+            var targetProfile = plugin.getProfileManager().getProfile(target.getUniqueId());
+            if (targetProfile != null && !targetProfile.isPaymentsEnabled()) {
+                CC.send(sender, "<red>That player has their payments disabled.");
+                sender.sendActionBar(CC.parseMixed("<red>That player has their payments disabled."));
+                sender.playSound(sender.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
+                return;
+            }
+
+            plugin.getEconomyManager().withdraw(sender.getUniqueId(), amount, "PAY", target.getUniqueId());
+            plugin.getEconomyManager().deposit(target.getUniqueId(), amount, "PAY", sender.getUniqueId());
+
+            String formatted = plugin.getEconomyManager().format(amount);
+            CC.send(sender, "<green>You paid <white>" + formatted + " <green>to <white>" + target.getName() + "<green>.");
+            CC.send(target, "<green>You received <white>" + formatted + " <green>from <white>" + sender.getName() + "<green>.");
+            
+            target.playSound(target.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
+        } else {
+            // Check Database for cross-server
+            plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
+                java.util.UUID targetUuid = plugin.getDatabaseManager().getUUIDFromName(targetName);
+                if (targetUuid == null) {
+                    plugin.getServer().getScheduler().runTask(plugin, () -> {
+                        CC.send(sender, "<red>Player not found.");
+                        sender.playSound(sender.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
+                    });
+                    return;
+                }
+
+                // Check payments_enabled flag in DB
+                java.util.concurrent.atomic.AtomicBoolean paymentsEnabled = new java.util.concurrent.atomic.AtomicBoolean(true);
+                plugin.getDatabaseManager().runQuery("SELECT payments_enabled FROM bharat_stats WHERE uuid = ?", rs -> {
+                    try {
+                        if (rs.next()) {
+                            paymentsEnabled.set(rs.getBoolean("payments_enabled"));
+                        }
+                    } catch (java.sql.SQLException ignored) {}
+                }, targetUuid.toString());
+
+                if (!paymentsEnabled.get()) {
+                    plugin.getServer().getScheduler().runTask(plugin, () -> {
+                        CC.send(sender, "<red>That player has their payments disabled.");
+                        sender.sendActionBar(CC.parseMixed("<red>That player has their payments disabled."));
+                        sender.playSound(sender.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
+                    });
+                    return;
+                }
+
+                plugin.getServer().getScheduler().runTask(plugin, () -> {
+                    // Double check funds again since it's now back on main thread
+                    if (!plugin.getEconomyManager().has(sender.getUniqueId(), amount)) {
+                        CC.send(sender, "<red>Insufficient funds!");
+                        return;
+                    }
+                    plugin.getEconomyManager().withdraw(sender.getUniqueId(), amount, "PAY", targetUuid);
+                    plugin.getEconomyManager().deposit(targetUuid, amount, "PAY", sender.getUniqueId());
+
+                    String formatted = plugin.getEconomyManager().format(amount);
+                    CC.send(sender, "<green>You paid <white>" + formatted + " <green>to <white>" + targetName + "<green>.");
+                    
+                    // Alert target across the network
+                    plugin.getRedisManager().publishMessage("ECO_PAY", sender.getName() + ":" + targetUuid.toString() + ":" + amount);
+                    plugin.getRedisManager().publishMessage("PROFILE_UPDATE", targetUuid.toString());
+                });
+            });
         }
-
-        plugin.getEconomyManager().withdraw(sender.getUniqueId(), amount, "PAY", target.getUniqueId());
-        plugin.getEconomyManager().deposit(target.getUniqueId(), amount, "PAY", sender.getUniqueId());
-
-        String formatted = plugin.getEconomyManager().format(amount);
-        CC.send(sender, "<green>You paid <white>" + formatted + " <green>to <white>" + target.getName() + "<green>.");
-        CC.send(target, "<green>You received <white>" + formatted + " <green>from <white>" + sender.getName() + "<green>.");
-        
-        target.playSound(target.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
     }
 
     @Command("paytoggle")

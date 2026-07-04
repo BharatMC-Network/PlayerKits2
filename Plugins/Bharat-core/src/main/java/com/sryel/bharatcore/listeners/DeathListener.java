@@ -25,7 +25,7 @@ public class DeathListener implements Listener {
         Component deathMsg = event.deathMessage();
 
         // Track location for /back
-        plugin.getTeleportManager().setLastLocation(victim.getUniqueId(), victim.getLocation());
+        plugin.getTeleportManager().setLastLocation(victim.getUniqueId(), victim.getLocation(), "Death");
 
         // --- Handle Death Message Visibility ---
         if (deathMsg != null) {
@@ -80,3 +80,4 @@ public class DeathListener implements Listener {
         }
     }
 }
+

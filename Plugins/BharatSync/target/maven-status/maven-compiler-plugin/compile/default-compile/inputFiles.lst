@@ -2,6 +2,7 @@ D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\api
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\api\BharatMCAPIImpl.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\api\TransactionResult.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\BharatSync.java
+D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\broadcast\BroadcastManager.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\commands\BMCCommand.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\commands\VoteCommand.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\config\ConfigKeys.java
@@ -10,6 +11,7 @@ D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\con
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\donation\DonationManager.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\exceptions\ApiException.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\exceptions\InsufficientBalanceException.java
+D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\hooks\BharatCoreHook.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\hooks\ExcellentCratesHook.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\hooks\PlayerKits2Hook.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\http\ApiClient.java
@@ -23,6 +25,7 @@ D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\job
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\listeners\DonationWebhookListener.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\listeners\PlayerJoinListener.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\listeners\StorePluginMessageListener.java
+D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\listeners\VoteReminderManager.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\managers\RedisManager.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\messages\BackendMessageSender.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatSync\src\main\java\net\bharatmc\sync\messages\MessageManager.java

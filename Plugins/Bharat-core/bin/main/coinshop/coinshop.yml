@@ -20,7 +20,9 @@ main-menu:
   # Slot to show live coin balance (set -1 to hide)
   balance-slot: 4
   # Slot 22 is removed from filler-slots to allow the Perks category button
-  filler-slots: [0, 1, 2, 3, 5, 6, 7, 8, 18, 19, 20, 21, 23, 24, 25, 26]
+  # Slot 24 is removed from filler-slots to allow the Fly Time category button
+  # Slot 26 is removed from filler-slots to allow the God Mode category button
+  filler-slots: [0, 1, 2, 3, 5, 6, 7, 8, 18, 19, 20, 21, 23, 25]
 
 # ============================================================
 # CATEGORIES
@@ -105,6 +107,34 @@ categories:
     title: '<dark_gray>✦ <#FFD300>Coinshop <dark_gray>| <white>Perks <gray>({page}/{max_page})'
     lore:
       - '<gray>Purchase permanent commands'
-      - '<gray>and special survival features!'
+      - '<yellow>‣ Click to Browse'
+
+  # ────────────────────────────────────────────────────────────
+  # FLY TIME
+  # ────────────────────────────────────────────────────────────
+  flyshop:
+    enabled: true
+    slot: 24
+    material: FEATHER
+    name: '<white><bold>Fly Time'
+    title: '<dark_gray>✦ <#FFD300>Coinshop <dark_gray>| <white>Fly Time <gray>({page}/{max_page})'
+    lore:
+      - '<gray>Purchase temporary fly time'
+      - '<gray>to use on your land.'
+      - ''
+      - '<yellow>‣ Click to Browse'
+
+  # ────────────────────────────────────────────────────────────
+  # GOD MODE
+  # ────────────────────────────────────────────────────────────
+  godshop:
+    enabled: true
+    slot: 26
+    material: ENCHANTED_GOLDEN_APPLE
+    name: '<white><bold>God Mode Time'
+    title: '<dark_gray>✦ <#FFD300>Coinshop <dark_gray>| <white>God Mode Time <gray>({page}/{max_page})'
+    lore:
+      - '<gray>Purchase temporary God Mode'
+      - '<gray>to use in-game.'
       - ''
       - '<yellow>‣ Click to Browse'

@@ -28,7 +28,12 @@ public class MessageCommands {
     @Command({"message", "msg", "tell", "whisper", "w"})
     @Description("Send a private message to a player")
     @Usage("/msg <player> <message>")
-    public void message(Player sender, @Suggest("@players") Player target, String message) {
+    public void message(Player sender, @revxrsal.commands.annotation.Optional @Suggest("@players") Player target, @revxrsal.commands.annotation.Optional String[] messageArgs) {
+        if (target == null || messageArgs == null || messageArgs.length == 0) {
+            CC.send(sender, "<red>Usage: /msg <player> <message>");
+            return;
+        }
+        String message = String.join(" ", messageArgs);
         if (!plugin.isModuleEnabled("social")) {
             CC.send(sender, "<red>The social module is disabled.");
             return;
@@ -70,7 +75,12 @@ public class MessageCommands {
     @Command({"reply", "r"})
     @Description("Reply to your last private message")
     @Usage("/reply <message>")
-    public void reply(Player sender, String message) {
+    public void reply(Player sender, @revxrsal.commands.annotation.Optional String[] messageArgs) {
+        if (messageArgs == null || messageArgs.length == 0) {
+            CC.send(sender, "<red>Usage: /reply <message>");
+            return;
+        }
+        String message = String.join(" ", messageArgs);
         if (!plugin.isModuleEnabled("social")) {
             CC.send(sender, "<red>The social module is disabled.");
             return;
@@ -177,8 +187,8 @@ public class MessageCommands {
         String sName = senderNick != null ? senderNick : sender.getName();
         String tName = targetNick != null ? targetNick : target.getName();
 
-        String senderFormat = "<gray>(To <white>" + tName + "<gray>) <#FFE474>" + message;
-        String receiverFormat = "<gray>(From <white>" + sName + "<gray>) <#FFE474>" + message;
+        String senderFormat = "<dark_gray>[<#FFAA00>You <dark_gray>-> <#FFAA00>" + tName + "<dark_gray>] <#FFAA00>" + message;
+        String receiverFormat = "<dark_gray>[<#55FFFF>" + sName + " <dark_gray>-> <#55FFFF>You<dark_gray>] <#55FFFF>" + message;
 
         CC.send(sender, senderFormat);
         CC.send(target, receiverFormat);

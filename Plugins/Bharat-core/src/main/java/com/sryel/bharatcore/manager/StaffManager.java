@@ -88,26 +88,36 @@ public class StaffManager {
         }
     }
 
-    public void setVanish(Player player, boolean vanish) {
+    public void setVanishState(UUID uuid, boolean vanish) {
         if (vanish) {
-            vanishedPlayers.add(player.getUniqueId());
-            // Standard inter-plugin vanish metadata — checked by PAPI %server_online%,
-            // CMI, Essentials, SuperVanish, VanishNoPacket and most other plugins
-            player.setMetadata("vanished", new org.bukkit.metadata.FixedMetadataValue(plugin, true));
-            for (Player online : Bukkit.getOnlinePlayers()) {
-                if (!online.hasPermission(seeVanishPerm) && !online.equals(player)) {
-                    online.hidePlayer(plugin, player);
+            vanishedPlayers.add(uuid);
+            Player player = Bukkit.getPlayer(uuid);
+            if (player != null && player.isOnline()) {
+                player.setMetadata("vanished", new org.bukkit.metadata.FixedMetadataValue(plugin, true));
+                for (Player online : Bukkit.getOnlinePlayers()) {
+                    if (!online.hasPermission(seeVanishPerm) && !online.equals(player)) {
+                        online.hidePlayer(plugin, player);
+                    }
                 }
             }
         } else {
-            vanishedPlayers.remove(player.getUniqueId());
-            // Remove vanish metadata so all external plugins see them as visible again
-            player.removeMetadata("vanished", plugin);
-            for (Player online : Bukkit.getOnlinePlayers()) {
-                online.showPlayer(plugin, player);
+            vanishedPlayers.remove(uuid);
+            Player player = Bukkit.getPlayer(uuid);
+            if (player != null && player.isOnline()) {
+                player.removeMetadata("vanished", plugin);
+                for (Player online : Bukkit.getOnlinePlayers()) {
+                    online.showPlayer(plugin, player);
+                }
             }
         }
         saveData();
+    }
+
+    public void setVanish(Player player, boolean vanish) {
+        setVanishState(player.getUniqueId(), vanish);
+        if (plugin.getConfig().getBoolean("redis.enabled", false)) {
+            plugin.getRedisManager().publishMessage("VANISH_SYNC", player.getUniqueId().toString() + ":" + vanish);
+        }
     }
 
     public void handleJoin(Player joiner) {

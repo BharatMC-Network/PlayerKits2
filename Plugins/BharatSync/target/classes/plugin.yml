@@ -2,6 +2,7 @@ name: BharatSync
 version: 1.0.1
 main: net.bharatmc.sync.BharatSync
 api-version: 1.16
+folia-supported: true
 author: BharatMC
 description: Backend plugin for BharatMC Store command execution
 website: https://bharatmc.net
@@ -21,6 +22,10 @@ commands:
   vote:
     description: Quick access to voting page
     usage: /vote
+
+  events:
+    description: Quick access to active events
+    usage: /events
 
 permissions:
   bmc.*:
@@ -72,3 +77,5 @@ permissions:
   bmc.admin.broadcast:
     description: Permission to send broadcasts
     default: op
+
+

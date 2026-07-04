@@ -32,6 +32,14 @@ public class JoinLeaveListener implements Listener {
         this.plugin = plugin;
     }
 
+    @org.bukkit.event.EventHandler(priority = org.bukkit.event.EventPriority.HIGHEST)
+    public void onAsyncPreLogin(org.bukkit.event.player.AsyncPlayerPreLoginEvent event) {
+        com.sryel.bharatcore.model.PlayerProfile profile = plugin.getProfileManager().loadProfile(event.getUniqueId(), event.getName()).join();
+        if (profile != null && profile.isFailedLoad()) {
+            event.disallow(org.bukkit.event.player.AsyncPlayerPreLoginEvent.Result.KICK_OTHER, CC.parseMixed("&c[BharatCore]\n\n&cFailed to load your player profile from the database.\n&7To prevent data loss, please try reconnecting."));
+        }
+    }
+
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         Player p = event.getPlayer();
@@ -62,58 +70,57 @@ public class JoinLeaveListener implements Listener {
             }
         }
 
-        // --- ASYNC PROFILE LOADING ---
+        // --- PROFILE LOADING (Cached by AsyncPlayerPreLoginEvent) ---
         boolean isFirstJoin = !p.hasPlayedBefore();
-        plugin.getProfileManager().loadProfile(p.getUniqueId(), p.getName()).thenAccept(profile -> {
-            if (profile != null && profile.isFailedLoad()) {
+        com.sryel.bharatcore.model.PlayerProfile pProfile = plugin.getProfileManager().getProfile(p.getUniqueId());
+        
+        if (pProfile == null || pProfile.isFailedLoad()) {
+            p.kick(CC.parseMixed("&c[BharatCore]\n\n&cFailed to load your player profile from the database.\n&7To prevent data loss, please try reconnecting."));
+            return;
+        }
+
+        if (isFirstJoin && !plugin.getStaffManager().isVanished(p.getUniqueId()) && plugin.isModuleEnabled("announcements")) {
+            plugin.getDatabaseManager().getUniqueJoinCount().thenAccept(totalJoins -> {
+                // Return to main thread for broadcasting
                 SchedulerUtil.runSync(() -> {
-                    p.kick(CC.parseMixed("&c[BharatCore]\n\n&cFailed to load your player profile from the database.\n&7To prevent data loss, please try reconnecting."));
-                });
-                return;
-            }
-
-            if (isFirstJoin && !plugin.getStaffManager().isVanished(p.getUniqueId()) && plugin.isModuleEnabled("announcements")) {
-                plugin.getDatabaseManager().getUniqueJoinCount().thenAccept(totalJoins -> {
-                    // Return to main thread for broadcasting
-                    SchedulerUtil.runSync(() -> {
-                        java.util.List<String> lines = plugin.getConfig().getStringList("announcement-settings.unique-join-message");
-                        for (String line : lines) {
-                            line = line.replace("{player_name}", p.getName()).replace("{player}", p.getName()).replace("{joins}", String.valueOf(totalJoins));
-                            if (org.bukkit.Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
-                                line = me.clip.placeholderapi.PlaceholderAPI.setPlaceholders(p, line);
-                            }
-                            org.bukkit.Bukkit.broadcast(CC.parseMixed(line));
+                    java.util.List<String> lines = plugin.getConfig().getStringList("announcement-settings.unique-join-message");
+                    for (String line : lines) {
+                        line = line.replace("{player_name}", p.getName()).replace("{player}", p.getName()).replace("{joins}", String.valueOf(totalJoins));
+                        if (org.bukkit.Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
+                            line = me.clip.placeholderapi.PlaceholderAPI.setPlaceholders(p, line);
                         }
-                    });
+                        org.bukkit.Bukkit.broadcast(CC.parseMixed(line));
+                    }
                 });
-            }
+            });
+        }
 
-            // Sync cosmetic restoration on the main thread after load
-            SchedulerUtil.runSync(() -> {
-                if (p.isOnline()) {
-                    com.sryel.bharatcore.model.PlayerProfile pProfile = plugin.getProfileManager().getProfile(p.getUniqueId());
-                    if (pProfile != null) {
-                        // Validate ChatColor
-                        String chatColorId = pProfile.getEquippedChatColor();
-                        if (chatColorId != null && plugin.getConfigManager().chatColorMenuConfig != null) {
-                            org.bukkit.configuration.file.YamlConfiguration ccCfg = plugin.getConfigManager().chatColorMenuConfig;
-                            org.bukkit.configuration.ConfigurationSection colorNode = ccCfg.getConfigurationSection("solid-colors." + chatColorId);
-                            String realType = "colors";
-                            if (colorNode == null) {
-                                colorNode = ccCfg.getConfigurationSection("gradients." + chatColorId);
-                                realType = "gradients";
-                            }
-                            if (colorNode != null) {
-                                boolean isFree = colorNode.getInt("price", -1) == 0;
-                                boolean unlocked = pProfile.getUnlockedChatColors().contains(chatColorId);
-                                boolean hasPerm = p.hasPermission("bharatcore.chatcolor." + (realType.equals("colors") ? "solid." : "gradient.") + chatColorId);
-                                if (!isFree && !unlocked && !hasPerm) pProfile.setEquippedChatColor(null);
-                            } else {
-                                pProfile.setEquippedChatColor(null);
-                            }
-                        }
+        // Restore Teleport History
+        if (plugin.isModuleEnabled("teleportation")) {
+            plugin.getTeleportManager().loadHistory(p.getUniqueId());
+        }
 
-                        // Validate Tag
+        // Sync cosmetic restoration on the main thread after load
+        if (p.isOnline() && pProfile != null) {
+            // Validate ChatColor
+            String chatColorId = pProfile.getEquippedChatColor();
+            if (chatColorId != null && plugin.getConfigManager().chatColorMenuConfig != null) {
+                org.bukkit.configuration.file.YamlConfiguration ccCfg = plugin.getConfigManager().chatColorMenuConfig;
+                org.bukkit.configuration.ConfigurationSection colorNode = ccCfg.getConfigurationSection("solid-colors." + chatColorId);
+                String realType = "colors";
+                if (colorNode == null) {
+                    colorNode = ccCfg.getConfigurationSection("gradients." + chatColorId);
+                    realType = "gradients";
+                }
+                if (colorNode != null) {
+                    boolean isFree = colorNode.getInt("price", -1) == 0;
+                    boolean unlocked = pProfile.getUnlockedChatColors().contains(chatColorId);
+                    boolean hasPerm = p.hasPermission("bharatcore.chatcolor." + (realType.equals("colors") ? "solid." : "gradient.") + chatColorId);
+                    if (!isFree && !unlocked && !hasPerm) pProfile.setEquippedChatColor(null);
+                } else {
+                    pProfile.setEquippedChatColor(null);
+                }
+            }                        // Validate Tag
                         String tagId = pProfile.getEquippedTag();
                         if (tagId != null && plugin.getConfigManager().tagsMenuConfig != null) {
                             org.bukkit.configuration.file.YamlConfiguration tagCfg = plugin.getConfigManager().tagsMenuConfig;
@@ -157,7 +164,6 @@ public class JoinLeaveListener implements Listener {
                                 pProfile.setGlowColor(null);
                             }
                         }
-                    }
 
                     // --- RESTORE GLOW ---
                     if (plugin.isModuleEnabled("glow") && plugin.getGlowManager() != null) {
@@ -166,8 +172,6 @@ public class JoinLeaveListener implements Listener {
                     // --- RESTORE TAG & NAME COLOR ---
                     JoinLeaveListener.updateTabName(p);
                 }
-            });
-        });
 
         // Load Social Data (Ignores & Mail Notifications)
         if (plugin.isModuleEnabled("social")) {
@@ -182,6 +186,20 @@ public class JoinLeaveListener implements Listener {
                 }
             });
         }
+
+        // Check Daily Rewards
+        if (plugin.isModuleEnabled("shards") && plugin.getDailyRewardManager() != null) {
+            SchedulerUtil.runGlobalDelayed(() -> {
+                if (p.isOnline() && plugin.getDailyRewardManager().canClaim(p)) {
+                    CC.send(p, "\n<#7AFB00><bold>✔ DAILY REWARD</bold>");
+                    CC.send(p, "<white>Your daily reward is ready to be claimed!");
+                    CC.send(p, "<white>Type <#7AFB00>/dailyreward <white>to claim your Shards!\n");
+                    p.playSound(p.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1f);
+                }
+            }, 60L); // 3 seconds after join
+        }
+
+
 
         // Load Home Data cache (Async) - Manager handles its own executor
         if (plugin.isModuleEnabled("homes")) {
@@ -483,25 +501,8 @@ public class JoinLeaveListener implements Listener {
     private boolean checkPlayerPermissionOrGroup(Player player, String groupKey, String permission) {
         // 1. If LuckPerms is enabled, do a deep check of group membership and explicit permissions
         if (org.bukkit.Bukkit.getPluginManager().isPluginEnabled("LuckPerms")) {
-            try {
-                net.luckperms.api.LuckPerms api = net.luckperms.api.LuckPermsProvider.get();
-                net.luckperms.api.model.user.User user = api.getUserManager().getUser(player.getUniqueId());
-                if (user != null) {
-                    // Check group inheritance directly (matches groupKey case-insensitively)
-                    boolean inGroup = user.getInheritedGroups(user.getQueryOptions()).stream()
-                            .anyMatch(g -> g.getName().equalsIgnoreCase(groupKey));
-                    if (inGroup) {
-                        return true;
-                    }
-
-                    // Check explicit permission in LuckPerms (bypasses OP/admin wildcard bloat)
-                    net.luckperms.api.util.Tristate tristate = user.getCachedData().getPermissionData().checkPermission(permission);
-                    if (tristate == net.luckperms.api.util.Tristate.TRUE) {
-                        return true;
-                    }
-                }
-            } catch (Exception e) {
-                // Fallback to standard check on error
+            if (com.sryel.bharatcore.hooks.LuckPermsSecurityHook.checkGroupOrPermission(player, groupKey, permission)) {
+                return true;
             }
         }
 
@@ -509,3 +510,6 @@ public class JoinLeaveListener implements Listener {
         return player.hasPermission(permission);
     }
 }
+
+
+

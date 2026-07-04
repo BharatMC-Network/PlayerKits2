@@ -65,6 +65,52 @@ public class MiniMessageUtil {
      * Convert legacy message to MiniMessage format string
      * Uses Adventure API's legacy serializer, then serializes to MiniMessage
      */
+    
+    /**
+     * Broadcast a MiniMessage/legacy string to ALL online players + console.
+     * Does NOT require any players to be online — uses Bukkit's broadcast API.
+     * Works with MiniMessage tags (<gradient:...>, <#rrggbb>, etc.) and & legacy codes.
+     */
+    public static void broadcast(String message) {
+        if (message == null || message.isEmpty()) return;
+
+        try {
+            // Build a Component from the message string
+            String normalized = message.replace("§", "&");
+
+            // Convert legacy hex &# codes to MiniMessage <#rrggbb>
+            if (normalized.contains("&#") && normalized.matches(".*&#[0-9A-Fa-f]{6}.*")) {
+                normalized = normalized.replaceAll("&#([0-9A-Fa-f]{6})", "<#$1>");
+            }
+
+            boolean hasMiniMessage = normalized.contains("<") && normalized.contains(">");
+            boolean hasLegacy     = normalized.matches(".*&(?!#)[0-9a-fA-Fk-oK-OrR].*");
+
+            Component component;
+            if (hasMiniMessage) {
+                component = miniMessage.deserialize(normalized);
+            } else if (hasLegacy) {
+                component = LegacyComponentSerializer.legacyAmpersand().deserialize(normalized);
+            } else {
+                component = Component.text(normalized);
+            }
+
+            // Broadcast to players with native interactive component support
+            for (org.bukkit.entity.Player p : org.bukkit.Bukkit.getOnlinePlayers()) {
+                sendComponentToPlayer(p, component);
+            }
+            // Send to console as well (using legacy format since console can't hover/click)
+            String _legacyMsg = LegacyComponentSerializer.legacySection().serialize(component);
+            org.bukkit.Bukkit.getConsoleSender().sendMessage(_legacyMsg);
+
+        } catch (Exception e) {
+            // Fallback: strip to legacy and use broadcastMessage
+            String legacy = message.replace("§", "&").replace("&", "§")
+                                   .replaceAll("<[^>]+>", "");
+            org.bukkit.Bukkit.broadcastMessage(legacy);
+        }
+    }
+
     public static String legacyToMiniMessage(String message) {
         if (message == null || message.isEmpty()) {
             return "";
@@ -1044,3 +1090,5 @@ public class MiniMessageUtil {
                 .newInstance(chatComponent, gameInfo, null);
     }
 }
+
+

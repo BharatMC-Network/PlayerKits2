@@ -15,6 +15,16 @@ import java.util.List;
 
 public class PAPIExpansion extends PlaceholderExpansion {
 
+    private String formatShortTime(long sec) {
+        long m = sec / 60;
+        long h = m / 60;
+        long d = h / 24;
+        if (d > 0) return d + "d";
+        if (h > 0) return h + "h";
+        if (m > 0) return m + "m";
+        return sec + "s";
+    }
+
     private final BharatCore plugin;
 
     public PAPIExpansion(BharatCore plugin) {
@@ -315,6 +325,45 @@ public class PAPIExpansion extends PlaceholderExpansion {
                 return String.format("%.2f", kd);
             }
 
+                        // --- JAIL ---
+            if (identifier.startsWith("jail_recent_") && plugin.isModuleEnabled("jail")) {
+                try {
+                    int num = Integer.parseInt(identifier.replace("jail_recent_", ""));
+                    java.util.List<com.sryel.bharatcore.manager.JailManager.JailedPlayer> recent = new java.util.ArrayList<>(plugin.getJailManager().getJailedPlayers());
+                    recent.sort((a, b) -> Long.compare(b.jailedAt, a.jailedAt));
+                    
+                    if (num > 0 && num <= recent.size()) {
+                        com.sryel.bharatcore.manager.JailManager.JailedPlayer jp = recent.get(num - 1);
+                        String name = Bukkit.getOfflinePlayer(jp.uuid).getName();
+                        if (name == null) name = "Unknown";
+                        
+                        int count = plugin.getJailManager().getJailCount(jp.uuid);
+                        long secLeft = jp.timeLeft / 1000;
+                        long totalSec = jp.initialTime / 1000;
+                        
+                        String timeLeft = formatShortTime(secLeft);
+                        String totalTime = formatShortTime(totalSec);
+                        
+                        String reason = jp.reason != null ? jp.reason : "Unknown";
+                        if (reason.length() > 10) reason = reason.substring(0, 10);
+                        
+                        return count + "x " + name + " - " + timeLeft + "/" + totalTime + " - " + reason;
+                    } else {
+                        return "None";
+                    }
+                } catch (Exception e) {
+                    return "Invalid Number";
+                }
+            }
+            if (identifier.equalsIgnoreCase("jail_title") && plugin.isModuleEnabled("jail")) {
+                int count = plugin.getJailManager().getJailCount(uuid);
+                if (count >= 10) return "&4[Most Wanted]";
+                if (count >= 6) return "&c[Mob Boss]";
+                if (count >= 3) return "&6[Thief]";
+                if (count >= 1) return "&e[Pickpocket]";
+                return "";
+            }
+
             // --- HOMES ---
             // %bharatcore_homes_count%
             if (identifier.equalsIgnoreCase("homes_count")) {
@@ -402,3 +451,5 @@ public class PAPIExpansion extends PlaceholderExpansion {
         return null;
     }
 }
+
+

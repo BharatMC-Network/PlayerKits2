@@ -29,11 +29,11 @@ public class OrderDatabase {
         
         com.sryel.bharatcore.manager.DatabaseManager db = null;
         if (useCore) {
-            org.bukkit.plugin.Plugin corePlugin = Bukkit.getPluginManager().getPlugin("Bharat-core");
+            org.bukkit.plugin.Plugin corePlugin = Bukkit.getPluginManager().getPlugin("Bharatcore");
             if (corePlugin instanceof com.sryel.bharatcore.BharatCore && corePlugin.isEnabled()) {
                 db = ((com.sryel.bharatcore.BharatCore) corePlugin).getDatabaseManager();
             } else {
-                plugin.getLogger().warning("Bharat-core not found or not enabled. Falling back to local H2 database.");
+                plugin.getLogger().warning("Bharatcore not found or not enabled. Falling back to local H2 database.");
             }
         }
         this.coreDb = db;

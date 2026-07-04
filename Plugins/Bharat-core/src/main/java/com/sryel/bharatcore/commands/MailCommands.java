@@ -25,7 +25,7 @@ public class MailCommands {
     @Subcommand("send")
     @Description("Send an offline message to a player")
     @Usage("/mail send <player> <message>")
-    public void sendMail(Player sender, @Suggest("@players") OfflinePlayer target, String message) {
+    public void sendMail(Player sender, @Suggest("@players") OfflinePlayer target, String[] messageArgs) {
         if (!plugin.isModuleEnabled("social")) {
             CC.send(sender, "<red>The social module is disabled.");
             return;
@@ -36,6 +36,7 @@ public class MailCommands {
             return;
         }
 
+        String message = String.join(" ", messageArgs);
         plugin.getSocialManager().sendMail(target.getUniqueId(), sender.getName(), message);
         CC.send(sender, "<green>Mail sent to <yellow>" + target.getName() + "<green>.");
     }

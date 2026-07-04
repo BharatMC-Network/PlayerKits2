@@ -55,8 +55,12 @@ modules:
   announcements: true
 
   # Enables moderation and admin utilities.
-  # Commands: /vanish, /fly, /flyspeed, /walkspeed, /gm (and gamemode aliases)
+  # Commands: /vanish, /flyspeed, /walkspeed, /gm (and gamemode aliases)
   staff: true
+
+  # Enables the unified flight module (time-based temp-fly and unlimited staff fly)
+  # Commands: /fly, /fly addtime, /fly settime
+  flight: true
 
   # Enables "pinging" players in chat when typing their name, playing a sound.
   # Commands: /togglementions

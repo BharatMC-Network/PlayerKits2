@@ -514,6 +514,31 @@ public class CommandJobManager {
                     }
                     // --- DEEP INTEGRATION END ---
 
+                    // 3. BharatCore Native Item Delivery Integration
+                    if (plugin.getBharatCoreHook().isEnabled()) {
+                        // Intercept generic give commands (e.g., give {player} diamond_sword 1)
+                        if (lowerCommand.startsWith("give ") || lowerCommand.startsWith("minecraft:give ") || lowerCommand.startsWith("bcgive ") || lowerCommand.startsWith("essentials:give ")) {
+                            String[] parts = command.split("\\s+");
+                            // format: give <player> <item> [amount]
+                            if (parts.length >= 3) {
+                                String targetPlayer = parts[1];
+                                String material = parts[2];
+                                int amount = parts.length > 3 ? safeParseInt(parts[3], 1) : 1;
+
+                                if (player != null && player.getName().equalsIgnoreCase(targetPlayer)) {
+                                    boolean success = plugin.getBharatCoreHook().giveItem(player, material, amount);
+                                    if (success) {
+                                        logger.info("✅ DEEP INTEGRATION (Item): Delivered " + amount + "x " + material + " to " + targetPlayer + " natively via BharatCore");
+                                        handleExecutionSuccess(job, command);
+                                        return;
+                                    } else {
+                                        logger.warning("⚠️ DEEP INTEGRATION FAILED (Item): Failed to give " + material + " to " + targetPlayer + " via BharatCore, falling back to command.");
+                                    }
+                                }
+                            }
+                        }
+                    }
+
                     if (plugin.getConfigManager().isDebugMode()) {
                         logger.info("⚡ Executing command: " + command);
                     }

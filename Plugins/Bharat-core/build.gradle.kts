@@ -62,6 +62,9 @@ dependencies {
     implementation("org.postgresql:postgresql:42.7.2")
     implementation("com.h2database:h2:2.2.224")
 
+    // Redis Integration for cross-server sync
+    implementation("redis.clients:jedis:5.1.0")
+
     // Lamp command library
     val lampVersion = "4.0.0-rc.1"
     implementation("io.github.revxrsal:lamp.common:$lampVersion")
@@ -92,6 +95,8 @@ tasks {
             exclude(dependency("com.zaxxer:HikariCP:.*"))
             exclude(dependency("org.postgresql:postgresql:.*"))
             exclude(dependency("com.h2database:h2:.*"))
+            exclude(dependency("io.github.revxrsal:lamp.common:.*"))
+            exclude(dependency("io.github.revxrsal:lamp.bukkit:.*"))
         }
 
         // Relocate all dependencies to prevent conflicts with other plugins
@@ -100,6 +105,7 @@ tasks {
         relocate("com.zaxxer.hikari", "com.sryel.bharatcore.lib.hikari")
         relocate("revxrsal.commands", "com.sryel.bharatcore.lib.lamp")
         relocate("org.h2", "com.sryel.bharatcore.lib.h2")
+        relocate("redis.clients.jedis", "com.sryel.bharatcore.lib.jedis")
 
     }
 
@@ -154,17 +160,8 @@ tasks {
         options.compilerArgs.add("-parameters")
     }
 
-    // Custom task to produce the production-named jar
-    val productionJar by registering(Copy::class) {
-        val shadowJarTask = named<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar>("shadowJar").get()
-        from(shadowJarTask.archiveFile)
-        into("build/libs")
-        rename { "BharatCore-Production.jar" }
-        dependsOn(shadowJarTask)
-    }
-
     assemble {
-        dependsOn(productionJar)
+        dependsOn(shadowJar)
     }
 }
 

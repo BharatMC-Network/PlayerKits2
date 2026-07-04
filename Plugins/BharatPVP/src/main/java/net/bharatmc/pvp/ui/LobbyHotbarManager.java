@@ -63,12 +63,12 @@ public class LobbyHotbarManager implements Listener {
                 boolean hasCustomItems = false;
                 while (rs.next()) {
                     int slot = rs.getInt("slot");
-                    String data = rs.getString("data");
-                    com.google.gson.JsonObject json = com.google.gson.Gson.class.getDeclaredConstructor().newInstance().fromJson(data, com.google.gson.JsonObject.class);
+                    String matStr = rs.getString("material");
+                    String name = rs.getString("name");
+                    String lore = rs.getString("lore");
                     
-                    Material mat = Material.valueOf(json.get("material").getAsString());
-                    String name = json.get("name").getAsString();
-                    String lore = json.has("lore") ? json.get("lore").getAsString() : "";
+                    Material mat = Material.valueOf(matStr);
+                    if (lore == null) lore = "";
                     
                     ItemStack item = new ItemStack(mat);
                     ItemMeta meta = item.getItemMeta();

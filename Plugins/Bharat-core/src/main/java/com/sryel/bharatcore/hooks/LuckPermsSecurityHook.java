@@ -1,6 +1,7 @@
 package com.sryel.bharatcore.hooks;
 
 import com.sryel.bharatcore.BharatCore;
+import com.sryel.bharatcore.utils.SchedulerUtil;
 import com.sryel.bharatcore.utils.CC;
 import net.luckperms.api.LuckPerms;
 import net.luckperms.api.LuckPermsProvider;
@@ -61,7 +62,7 @@ public class LuckPermsSecurityHook {
                 plugin.getLogger().severe("[SECURITY ALERT] Unauthorized assignment of dangerous permission '" + nodeKey + "' to user " + targetName + "!");
                 
                 // Immediately strip the node asynchronously to avoid deadlocks with LuckPerms storage
-                Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+                SchedulerUtil.runAsync(() -> {
                     try {
                         LuckPerms api = LuckPermsProvider.get();
                         User u = api.getUserManager().getUser(targetUser.getUniqueId());
@@ -89,5 +90,25 @@ public class LuckPermsSecurityHook {
     private boolean isDangerousNode(String key) {
         // Add any nodes that are considered "owner" level
         return key.equals("group.owner") || key.equals("group.admin") || key.equals("*");
+    }
+
+    public static boolean checkGroupOrPermission(Player player, String groupKey, String permission) {
+        try {
+            LuckPerms api = LuckPermsProvider.get();
+            User user = api.getUserManager().getUser(player.getUniqueId());
+            if (user != null) {
+                boolean inGroup = user.getInheritedGroups(user.getQueryOptions()).stream()
+                        .anyMatch(g -> g.getName().equalsIgnoreCase(groupKey));
+                if (inGroup) return true;
+
+                net.luckperms.api.util.Tristate tristate = user.getCachedData().getPermissionData().checkPermission(permission);
+                if (tristate == net.luckperms.api.util.Tristate.TRUE) {
+                    return true;
+                }
+            }
+        } catch (Exception e) {
+            // Ignore
+        }
+        return false;
     }
 }

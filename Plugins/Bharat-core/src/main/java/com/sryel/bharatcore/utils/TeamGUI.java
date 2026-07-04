@@ -482,7 +482,7 @@ public class TeamGUI {
             form.button("§a§lSend Ally Request\n§r§8Click to open input");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                 com.sryel.bharatcore.utils.DialogManager.showTextInput(viewer, "Send Ally Request", "Target Team Name:", "", (input) -> {
-                    viewer.performCommand("team ally add " + input);
+                    viewer.performCommand("team ally " + input);
                 }, () -> openTeamInfo(viewer, team));
             }));
         }

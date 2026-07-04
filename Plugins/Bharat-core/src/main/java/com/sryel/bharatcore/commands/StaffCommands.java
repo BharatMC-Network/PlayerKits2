@@ -625,20 +625,15 @@ public class StaffCommands {
     @Command({"give", "i"})
     @CommandPermission("bharatcore.staff.give")
     @Description("Give an item to a player")
-    public void give(CommandSender sender, @Suggest("@players") String targetName, String material, @Optional Integer amount) {
+    public void give(CommandSender sender, @Suggest("@players") String targetName, org.bukkit.Material material, @Optional Integer amount) {
         Player target = Bukkit.getPlayer(targetName);
         if (target == null) {
             CC.send(sender, "<red>Player " + targetName + " not found or is offline.");
             return;
         }
 
-        org.bukkit.Material mat = org.bukkit.Material.matchMaterial(material);
-        if (mat == null) {
-            CC.send(sender, "<red>Invalid item material.");
-            return;
-        }
         int amt = amount != null ? amount : 1;
-        org.bukkit.inventory.ItemStack item = new org.bukkit.inventory.ItemStack(mat, amt);
+        org.bukkit.inventory.ItemStack item = new org.bukkit.inventory.ItemStack(material, amt);
 
         java.util.HashMap<Integer, org.bukkit.inventory.ItemStack> leftOver = target.getInventory().addItem(item);
         if (!leftOver.isEmpty()) {
@@ -647,13 +642,13 @@ public class StaffCommands {
             }
             CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Inventory full, dropped items for <#22deff>" + target.getName());
         } else {
-            CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Gave <white>" + amt + "x " + mat.name() + " <gray>to <#22deff>" + target.getName());
+            CC.send(sender, "<#22deff>STAFF <color:#666666>• <gray>Gave <white>" + amt + "x " + material.name() + " <gray>to <#22deff>" + target.getName());
         }
-        CC.send(target, "<#22deff>ITEM <color:#666666>• <gray>You received <white>" + amt + "x " + mat.name());
+        CC.send(target, "<#22deff>ITEM <color:#666666>• <gray>You received <white>" + amt + "x " + material.name());
         if (sender instanceof Player p) {
-            plugin.getAuditManager().log(p, "GIVE", "Gave " + amt + "x " + mat.name() + " to " + target.getName());
+            plugin.getAuditManager().log(p, "GIVE", "Gave " + amt + "x " + material.name() + " to " + target.getName());
         } else {
-            plugin.getAuditManager().log(sender, "GIVE", "[Console] Gave " + amt + "x " + mat.name() + " to " + target.getName());
+            plugin.getAuditManager().log(sender, "GIVE", "[Console] Gave " + amt + "x " + material.name() + " to " + target.getName());
         }
     }
 }

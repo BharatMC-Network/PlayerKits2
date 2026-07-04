@@ -5,7 +5,7 @@ api-version: '1.21'
 author: Sryel
 description: BharatMC Player Order System
 folia-supported: true
-softdepend: [Vault, Bharat-core]
+softdepend: [Vault, Bharatcore]
 
 commands:
   order:

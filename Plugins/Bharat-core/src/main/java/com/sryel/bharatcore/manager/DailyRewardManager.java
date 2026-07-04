@@ -6,6 +6,7 @@ import com.sryel.bharatcore.utils.CC;
 import org.bukkit.entity.Player;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 
 public class DailyRewardManager {
 
@@ -15,13 +16,30 @@ public class DailyRewardManager {
         this.plugin = plugin;
     }
 
+    private String getTodayString() {
+        String tz = plugin.getConfig().getString("timezone", "Asia/Kolkata");
+        try {
+            return LocalDate.now(ZoneId.of(tz)).toString();
+        } catch (Exception e) {
+            return LocalDate.now(ZoneId.of("Asia/Kolkata")).toString();
+        }
+    }
+
+    public boolean canClaim(Player player) {
+        PlayerProfile profile = plugin.getProfileManager().getProfile(player.getUniqueId());
+        if (profile == null) return false;
+        
+        String today = getTodayString();
+        return !today.equals(profile.getLastClaimedDate());
+    }
+
     public void checkAndGiveReward(Player player) {
         PlayerProfile profile = plugin.getProfileManager().getProfile(player.getUniqueId());
         if (profile == null) return;
 
-        String today = LocalDate.now().toString();
+        String today = getTodayString();
         if (today.equals(profile.getLastClaimedDate())) {
-            CC.send(player, "<red>✗ You already claimed your daily reward today!");
+            CC.send(player, "<red>✗ You already claimed your daily reward today! Next reward at 12 AM.");
             return;
         }
 

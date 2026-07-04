@@ -20,10 +20,10 @@ public class LandsHelper {
 
     public boolean canFly(Player p) {
         Area area = integration.getArea(p.getLocation());
-        if (area == null) return p.hasPermission("tempfly.wilderness");
+        if (area == null) return p.hasPermission("bharatcore.fly.wilderness");
         boolean own = area.getOwnerUID().equals(p.getUniqueId());
         return own
-            ? (p.hasPermission("tempfly.own") || p.hasPermission("tempfly.use"))
-            : (p.hasPermission("tempfly.others") || p.hasPermission("tempfly.use"));
+            ? p.hasPermission("bharatcore.fly.own")
+            : p.hasPermission("bharatcore.fly.others.land");
     }
 }

@@ -60,6 +60,18 @@ public final class CoinFlipManager {
             return CreateResult.FAILED;
         }
 
+        int limit = config.getInt("settings.max-flips-per-player", 3);
+        int current = 0;
+        for (CoinFlip cf : activeFlips.values()) {
+            if (cf.isCreator(player.getUniqueId())) {
+                current++;
+            }
+        }
+        if (current >= limit) {
+            refund(player, amount, false);
+            return CreateResult.TOO_MANY;
+        }
+
         CoinFlip coinFlip = new CoinFlip(UUID.randomUUID(), player.getUniqueId(), player.getName(), amount, System.currentTimeMillis(), CoinFlipStatus.WAITING);
         activeFlips.put(coinFlip.getId(), coinFlip);
         saveActiveFlips();
@@ -139,6 +151,41 @@ public final class CoinFlipManager {
         saveActiveFlips();
     }
 
+    public synchronized boolean cancel(UUID coinFlipId, Player player) {
+        CoinFlip coinFlip = activeFlips.get(coinFlipId);
+        if (coinFlip == null || coinFlip.getStatus() != CoinFlipStatus.WAITING) {
+            return false;
+        }
+        if (!coinFlip.isCreator(player.getUniqueId())) {
+            return false;
+        }
+        activeFlips.remove(coinFlipId);
+        saveActiveFlips();
+        refund(coinFlip, false);
+        return true;
+    }
+
+    public synchronized int cancelAllFor(Player player) {
+        int count = 0;
+        List<CoinFlip> toRefund = new ArrayList<>();
+        java.util.Iterator<Map.Entry<UUID, CoinFlip>> it = activeFlips.entrySet().iterator();
+        while (it.hasNext()) {
+            CoinFlip coinFlip = it.next().getValue();
+            if (coinFlip.isCreator(player.getUniqueId()) && coinFlip.getStatus() == CoinFlipStatus.WAITING) {
+                toRefund.add(coinFlip);
+                it.remove();
+                count++;
+            }
+        }
+        if (count > 0) {
+            saveActiveFlips();
+            for (CoinFlip cf : toRefund) {
+                refund(cf, false);
+            }
+        }
+        return count;
+    }
+
     public synchronized Optional<CoinFlip> getCoinFlip(UUID id) {
         return Optional.ofNullable(activeFlips.get(id));
     }
@@ -192,6 +239,17 @@ public final class CoinFlipManager {
             plugin.getScheduler().runTaskForEntity(player, () -> {
                 if (player.isOnline()) {
                     player.playSound(player.getLocation(), sound, 0.8F, 1.0F);
+                }
+            });
+        }
+    }
+
+    private void refund(Player player, double amount, boolean notify) {
+        economy.deposit(player, amount);
+        if (notify && player.isOnline()) {
+            plugin.getScheduler().runTaskForEntity(player, () -> {
+                if (player.isOnline()) {
+                    player.sendMessage(config.applyPlaceholders(config.message("refunded"), placeholder("amount", config.money(amount))));
                 }
             });
         }
@@ -316,7 +374,8 @@ public final class CoinFlipManager {
         TOO_LOW,
         TOO_HIGH,
         INSUFFICIENT_FUNDS,
-        FAILED
+        FAILED,
+        TOO_MANY
     }
 
     public static final class JoinResult {

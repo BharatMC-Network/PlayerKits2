@@ -262,6 +262,9 @@ public class LimboHandler {
   public void releaseAndRedirect(Player player, RegisteredServer targetServer) {
     cleanupTimer(player);
     cleanupBossBar(player);
+    
+    player.clearTitle();
+    sendTitle(player, "§a§lWelcome!", "§e" + player.getUsername() + ", redirecting you...", 5000);
 
     activeSessions.remove(player.getUniqueId());
     if (targetServer != null) {

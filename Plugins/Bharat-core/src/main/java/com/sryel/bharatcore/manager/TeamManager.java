@@ -29,6 +29,9 @@ public class TeamManager {
         this.joinCooldowns = new ConcurrentHashMap<>();
         this.pendingAllyRequests = new ConcurrentHashMap<>();
         
+        // Pre-load TeamSnapshot to prevent NoClassDefFoundError during onDisable if it hasn't been loaded yet
+        try { Class.forName(TeamSnapshot.class.getName()); } catch (Exception ignored) {}
+        
         loadAllTeams();
         loadAllAllies(); // Load ally relationships
         loadAllLogs(); // Optimized: Load all logs in one batch

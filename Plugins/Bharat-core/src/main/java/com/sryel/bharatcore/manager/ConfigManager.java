@@ -410,6 +410,11 @@ public class ConfigManager {
         loadPlaytimeConfig();
         loadAntiExploitConfig();
         loadTeamLevelsConfig();
+        
+        if (plugin.getCommandGuardManager() != null) {
+            plugin.getCommandGuardManager().reload();
+        }
+        
         plugin.getLogger().info("All configs reloaded.");
         return null;
     }

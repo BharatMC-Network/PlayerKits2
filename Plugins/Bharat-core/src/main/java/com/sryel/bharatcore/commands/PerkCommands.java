@@ -64,6 +64,24 @@ public class PerkCommands implements Listener {
     public void onEntityDamage(EntityDamageEvent event) {
         if (event.getEntity() instanceof Player p && plugin.getGodManager().isGod(p.getUniqueId())) {
             event.setCancelled(true);
+            p.setFireTicks(0);
+        }
+    }
+
+    /** Cancel hunger loss for players in god mode. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onFoodLevelChange(org.bukkit.event.entity.FoodLevelChangeEvent event) {
+        if (event.getEntity() instanceof Player p && plugin.getGodManager().isGod(p.getUniqueId())) {
+            event.setCancelled(true);
+            p.setFoodLevel(20);
+        }
+    }
+
+    /** Prevent players in god mode from catching on fire. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onEntityCombust(org.bukkit.event.entity.EntityCombustEvent event) {
+        if (event.getEntity() instanceof Player p && plugin.getGodManager().isGod(p.getUniqueId())) {
+            event.setCancelled(true);
         }
     }
 

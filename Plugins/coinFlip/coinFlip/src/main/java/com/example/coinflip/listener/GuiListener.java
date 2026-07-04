@@ -85,8 +85,14 @@ public final class GuiListener implements Listener {
         }
         CoinFlip coinFlip = optionalCoinFlip.get();
         if (coinFlip.isCreator(player.getUniqueId())) {
-            player.sendMessage(config.message("own-coinflip"));
-            coinFlipManager.play(player, "sounds.error");
+            if (coinFlipManager.cancel(coinFlip.getId(), player)) {
+                player.sendMessage(config.message("coinflip-cancelled"));
+                coinFlipManager.play(player, "sounds.open");
+            } else {
+                player.sendMessage(config.message("coinflip-unavailable"));
+                coinFlipManager.play(player, "sounds.error");
+            }
+            guiManager.openMain(player, holder.getPage());
             return;
         }
         Player creator = org.bukkit.Bukkit.getPlayer(coinFlip.getCreatorUuid());

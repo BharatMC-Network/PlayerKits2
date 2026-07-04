@@ -21,6 +21,8 @@ public class QueueManager {
     private final ConcurrentHashMap<String, List<QueuedPlayer>> queues;
     private final java.util.Set<UUID> localQueuedPlayers = ConcurrentHashMap.newKeySet();
     private final ConcurrentHashMap<UUID, QueueEntry> localQueueEntries = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<UUID, String> rawJsonCache = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<UUID, QueuedPlayer> playerCache = new ConcurrentHashMap<>();
     private volatile int globalQueueCount = 0;
 
 
@@ -124,8 +126,11 @@ public class QueueManager {
                 java.util.Map<String, String> rawQueue = sync.hgetall("pvp:global_queue");
                 
                 // Sync local cache for scoreboard
-                localQueuedPlayers.clear();
-                localQueueEntries.clear();
+                localQueuedPlayers.removeIf(uuid -> !rawQueue.containsKey(uuid.toString()));
+                localQueueEntries.keySet().removeIf(uuid -> !rawQueue.containsKey(uuid.toString()));
+                rawJsonCache.keySet().removeIf(uuid -> !rawQueue.containsKey(uuid.toString()));
+                playerCache.keySet().removeIf(uuid -> !rawQueue.containsKey(uuid.toString()));
+                
                 com.google.gson.Gson gson = new com.google.gson.Gson();
                 
                 for (java.util.Map.Entry<String, String> entry : rawQueue.entrySet()) {
@@ -133,12 +138,29 @@ public class QueueManager {
                         UUID uuid = UUID.fromString(entry.getKey());
                         localQueuedPlayers.add(uuid);
                         
-                        com.google.gson.JsonObject json = gson.fromJson(entry.getValue(), com.google.gson.JsonObject.class);
-                        localQueueEntries.put(uuid, new QueueEntry(
+                        String jsonString = entry.getValue();
+                        
+                        // Only parse if it's new or changed
+                        if (!rawJsonCache.containsKey(uuid) || !rawJsonCache.get(uuid).equals(jsonString)) {
+                            rawJsonCache.put(uuid, jsonString);
+                            com.google.gson.JsonObject json = gson.fromJson(jsonString, com.google.gson.JsonObject.class);
+                            
+                            localQueueEntries.put(uuid, new QueueEntry(
+                                    json.get("mode").getAsString(),
+                                    json.has("joinTime") ? json.get("joinTime").getAsLong() : System.currentTimeMillis(),
+                                    100
+                            ));
+                            
+                            QueuedPlayer qp = new QueuedPlayer(
+                                uuid,
                                 json.get("mode").getAsString(),
-                                json.has("joinTime") ? json.get("joinTime").getAsLong() : System.currentTimeMillis(),
-                                100
-                        ));
+                                json.get("ranked").getAsBoolean(),
+                                json.get("elo").getAsInt(),
+                                json.get("tier").getAsInt(),
+                                json.has("joinTime") ? json.get("joinTime").getAsLong() : System.currentTimeMillis()
+                            );
+                            playerCache.put(uuid, qp);
+                        }
                     } catch (Exception ignored) {}
                 }
                 globalQueueCount = rawQueue.size();
@@ -147,19 +169,8 @@ public class QueueManager {
 
                 // Group by mode
                 java.util.Map<String, java.util.List<QueuedPlayer>> globalQueues = new java.util.HashMap<>();
-                for (String data : rawQueue.values()) {
-                    try {
-                        com.google.gson.JsonObject json = gson.fromJson(data, com.google.gson.JsonObject.class);
-                        QueuedPlayer qp = new QueuedPlayer(
-                            java.util.UUID.fromString(json.get("uuid").getAsString()),
-                            json.get("mode").getAsString(),
-                            json.get("ranked").getAsBoolean(),
-                            json.get("elo").getAsInt(),
-                            json.get("tier").getAsInt(),
-                            json.has("joinTime") ? json.get("joinTime").getAsLong() : System.currentTimeMillis()
-                        );
-                        globalQueues.computeIfAbsent(qp.getMode(), k -> new java.util.ArrayList<>()).add(qp);
-                    } catch (Exception ignored) {}
+                for (QueuedPlayer qp : playerCache.values()) {
+                    globalQueues.computeIfAbsent(qp.getMode(), k -> new java.util.ArrayList<>()).add(qp);
                 }
 
                 // 3. Matchmaking Logic (Cross-Server)
@@ -174,15 +185,19 @@ public class QueueManager {
                 for (String mode : globalQueues.keySet()) {
                     java.util.List<QueuedPlayer> queued = globalQueues.get(mode);
                     if (queued.size() < 2) continue;
+                    
+                    // O(N log N) Sorting by Elo
+                    queued.sort(java.util.Comparator.comparingInt(QueuedPlayer::getStartingElo));
 
-                    for (int i = 0; i < queued.size(); i++) {
+                    for (int i = 0; i < queued.size() - 1; i++) {
                         QueuedPlayer p1 = queued.get(i);
                         long waitSecs1 = p1.getSecondsInQueue();
                         int tolerance1 = p1.isRanked()
                                 ? (int) Math.min(500, 100 + (waitSecs1 / 30) * 100)
                                 : Integer.MAX_VALUE;
 
-                        for (int j = i + 1; j < queued.size(); j++) {
+                        // Check the next few players in the sorted list (Sliding window of 5 to account for tolerance overlap)
+                        for (int j = i + 1; j < Math.min(i + 6, queued.size()); j++) {
                             QueuedPlayer p2 = queued.get(j);
                             long waitSecs2 = p2.getSecondsInQueue();
                             int tolerance2 = p2.isRanked()

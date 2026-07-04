@@ -56,18 +56,24 @@ public class BharatSync extends JavaPlugin {
     private net.bharatmc.sync.pinata.PinataManager pinataManager;
     private RedisSyncManager redisSyncManager;
 
-    private org.bukkit.scheduler.BukkitTask commandTask;
+    private com.tcoded.folialib.FoliaLib foliaLib;
+
+    private com.tcoded.folialib.wrapper.task.WrappedTask commandTask;
     private AsyncSaver asyncSaver;
     
     // Rate-limit guard: when the API returns 429, suppress further requests for a cooldown period
     private volatile long rateLimitedUntil = 0L;
     private static final long RATE_LIMIT_COOLDOWN_MS = 60_000L; // 60 seconds backoff
     private PlayerKits2Hook playerKitsHook;
+    private net.bharatmc.sync.broadcast.BroadcastManager broadcastManager;
+    private net.bharatmc.sync.hooks.BharatCoreHook bharatCoreHook;
     private net.bharatmc.sync.hooks.ExcellentCratesHook excellentCratesHook;
     private java.net.http.HttpClient httpClient;
 
     @Override
     public void onEnable() {
+        instance = this;
+        foliaLib = new com.tcoded.folialib.FoliaLib(this);
         // Display BharatMC banner
         BharatMCBanner banner = BharatMCBanner.forBackend("1.0.0", "1.21.1");
         banner.displayFullStartupSequence();
@@ -112,6 +118,8 @@ public class BharatSync extends JavaPlugin {
             // Initialize Hooks
             playerKitsHook = new PlayerKits2Hook(this);
             excellentCratesHook = new net.bharatmc.sync.hooks.ExcellentCratesHook(this);
+            bharatCoreHook = new net.bharatmc.sync.hooks.BharatCoreHook(this);
+            
 
             // Initialize modern threading first (Java 21 Virtual Threads)
             threadManager = new ThreadManager(this);
@@ -138,6 +146,7 @@ public class BharatSync extends JavaPlugin {
 
             // Initialize Redis Real-time Sync (Push-based)
             redisSyncManager = new RedisSyncManager(this);
+            redisSyncManager.requestEventSync();
 
             // Register commands
             BMCCommand bmcCommand = new BMCCommand(this);
@@ -166,6 +175,7 @@ public class BharatSync extends JavaPlugin {
 
             // Register donation webhook listener for automatic donation processing
             getServer().getPluginManager().registerEvents(new DonationWebhookListener(this), this);
+            getServer().getPluginManager().registerEvents(new net.bharatmc.sync.listeners.VoteReminderManager(this), this);
             logger.info("💰 Registered donation webhook listener for automatic donation processing");
 
             // Create the plugin message listener instance
@@ -208,6 +218,10 @@ public class BharatSync extends JavaPlugin {
             donationManager = new DonationManager(this);
             logger.info("✨ Donation manager initialized");
 
+            broadcastManager = new net.bharatmc.sync.broadcast.BroadcastManager(this);
+
+            logger.info("o Broadcast manager initialized");
+
             pinataManager = new net.bharatmc.sync.pinata.PinataManager(this);
             logger.info("✨ Pinata manager initialized");
 
@@ -237,6 +251,9 @@ public class BharatSync extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (broadcastManager != null) {
+            broadcastManager.shutdown();
+        }
         if (redisSyncManager != null) {
             redisSyncManager.shutdown();
         }
@@ -260,7 +277,7 @@ public class BharatSync extends JavaPlugin {
      * Register server with backend API
      */
     private void registerServer() {
-        getServer().getScheduler().runTaskAsynchronously(this, () -> {
+        foliaLib.getImpl().runAsync((task) -> {
             try {
                 String serverName = configManager.getServerName();
                 String apiUrl = configManager.getApiUrl();
@@ -307,12 +324,7 @@ public class BharatSync extends JavaPlugin {
             commandTask.cancel();
         }
 
-        commandTask = getServer().getScheduler().runTaskTimerAsynchronously(
-            this,
-            () -> { if (jobManager != null) jobManager.fetchAndProcessJobs(); },
-            20L,
-            18000L // 15 minutes fallback sweep
-        );
+        commandTask = foliaLib.getImpl().runTimerAsync(() -> { if (jobManager != null) jobManager.fetchAndProcessJobs(); }, 20L, 18000L);
 
         logger.info("⏰ Scheduled fallback task started (every 15 minutes)");
     }
@@ -376,6 +388,8 @@ public class BharatSync extends JavaPlugin {
         return configManager;
     }
 
+    public com.tcoded.folialib.FoliaLib getFoliaLib() { return foliaLib; }
+
     public ApiClient getApiClient() {
         return apiClient;
     }
@@ -387,6 +401,8 @@ public class BharatSync extends JavaPlugin {
     /**
      * Get the message sender instance
      */
+    public net.bharatmc.sync.broadcast.BroadcastManager getBroadcastManager() { return broadcastManager; }
+    public net.bharatmc.sync.hooks.BharatCoreHook getBharatCoreHook() { return bharatCoreHook; }
     public BackendMessageSender getMessageSender() {
         return messageSender;
     }
@@ -525,3 +541,9 @@ public class BharatSync extends JavaPlugin {
         }
     }
 }
+
+
+
+
+
+

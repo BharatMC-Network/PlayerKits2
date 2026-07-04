@@ -18,9 +18,9 @@ public class BharatKeyall extends JavaPlugin {
         instance = this;
         saveDefaultConfig();
 
-        if (getServer().getPluginManager().getPlugin("Bharat-core") != null) {
+        if (getServer().getPluginManager().getPlugin("Bharatcore") != null) {
             bharatCoreEnabled = true;
-            getLogger().info("Successfully hooked into Bharat-core!");
+            getLogger().info("Successfully hooked into Bharatcore!");
         } else {
             getLogger().warning("BharatCore not found! Falling back to standard color codes and ignoring AFK checks.");
         }

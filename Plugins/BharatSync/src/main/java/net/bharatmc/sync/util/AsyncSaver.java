@@ -48,7 +48,7 @@ public class AsyncSaver {
         private final FileConfiguration config;
         private final File file;
         private final AtomicBoolean isScheduled = new AtomicBoolean(false);
-        private int taskId = -1;
+        private com.tcoded.folialib.wrapper.task.WrappedTask foliaTask = null;
 
         public SaveTask(String identifier, FileConfiguration config, File file) {
             this.identifier = identifier;
@@ -59,16 +59,16 @@ public class AsyncSaver {
         public void schedule() {
             if (isScheduled.getAndSet(true)) {
                 // Already scheduled, cancel the old one if it's still pending
-                if (taskId != -1) {
-                    Bukkit.getScheduler().cancelTask(taskId);
+                if (foliaTask != null && !foliaTask.isCancelled()) {
+                    foliaTask.cancel();
                 }
             }
 
-            taskId = Bukkit.getScheduler().runTaskLaterAsynchronously(plugin, () -> {
+            foliaTask = plugin.getFoliaLib().getImpl().runLaterAsync(() -> {
                 saveNow();
                 isScheduled.set(false);
                 pendingSaves.remove(identifier);
-            }, DEBOUNCE_DELAY_TICKS).getTaskId();
+            }, DEBOUNCE_DELAY_TICKS);
         }
 
         public void saveNow() {
@@ -85,3 +85,4 @@ public class AsyncSaver {
         }
     }
 }
+

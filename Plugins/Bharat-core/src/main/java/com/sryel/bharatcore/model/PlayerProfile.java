@@ -29,8 +29,8 @@ public class PlayerProfile {
     private final java.util.List<String> unlockedChatColors = new java.util.concurrent.CopyOnWriteArrayList<>();
     private final java.util.List<Integer> claimedPlaytimeLevels = new java.util.concurrent.CopyOnWriteArrayList<>();
     private long godTimeSeconds; // Temp-God
-    private long flyTimeLimit; // Temp-Fly limit (-1 for unlimited)
-    private long flyTimeElapsed; // Temp-Fly elapsed
+    private long flyTimeBank;    // Purchased/admin-granted seconds (persistent, never resets)
+    private long flyTimeElapsed; // Seconds flown today (resets at 4am IST daily)
     private boolean teamChatEnabled; // New field (In-memory toggle)
     private double balance;
     private double shards;
@@ -41,8 +41,10 @@ public class PlayerProfile {
     private String webRole; // Sync from website
     private boolean dirty;
     private boolean failedLoad = false;
+    private int jailCount;
+    private long lastJailedAt;
 
-    public PlayerProfile(UUID uuid, String name, int kills, int deaths, int spearKills, long playtimeSeconds, boolean mentionsEnabled, boolean tpaEnabled, boolean publicChatVisible, boolean dmsEnabled, boolean deathMessagesEnabled, boolean paymentsEnabled, boolean night_vision_enabled, boolean social_spy_enabled, String glow_color, String equipped_tag, String equipped_name_color, String equipped_chat_color, String last_claimed_date, List<String> unlocked_chat_colors, List<Integer> claimed_playtime_levels, double balance, double shards, String web_role, long god_time_seconds, long fly_time_limit, long fly_time_elapsed) {
+    public PlayerProfile(UUID uuid, String name, int kills, int deaths, int spearKills, long playtimeSeconds, boolean mentionsEnabled, boolean tpaEnabled, boolean publicChatVisible, boolean dmsEnabled, boolean deathMessagesEnabled, boolean paymentsEnabled, boolean night_vision_enabled, boolean social_spy_enabled, String glow_color, String equipped_tag, String equipped_name_color, String equipped_chat_color, String last_claimed_date, List<String> unlocked_chat_colors, List<Integer> claimed_playtime_levels, double balance, double shards, String web_role, long god_time_seconds, long fly_time_bank, long fly_time_elapsed, int jailCount, long lastJailedAt) {
         this.uuid = uuid;
         this.name = name;
         this.kills = kills;
@@ -68,8 +70,10 @@ public class PlayerProfile {
         this.shards = shards;
         this.webRole = web_role != null ? web_role : "user";
         this.godTimeSeconds = god_time_seconds;
-        this.flyTimeLimit = fly_time_limit;
+        this.flyTimeBank = fly_time_bank;
         this.flyTimeElapsed = fly_time_elapsed;
+        this.jailCount = jailCount;
+        this.lastJailedAt = lastJailedAt;
         this.isNicked = false;
         this.inventoryData = "";
         this.enderchestData = "";
@@ -78,6 +82,11 @@ public class PlayerProfile {
 
     public UUID getUuid() { return uuid; }
     public String getName() { return name; }
+
+    public int getJailCount() { return jailCount; }
+    public synchronized void setJailCount(int jailCount) { this.jailCount = jailCount; }
+    public long getLastJailedAt() { return lastJailedAt; }
+    public synchronized void setLastJailedAt(long lastJailedAt) { this.lastJailedAt = lastJailedAt; }
     
     public int getKills() { return kills; }
     public synchronized void addKill() { 
@@ -109,17 +118,27 @@ public class PlayerProfile {
         this.dirty = true;
     }
 
-    public long getFlyTimeLimit() { return flyTimeLimit; }
-    public synchronized void setFlyTimeLimit(long seconds) {
-        this.flyTimeLimit = seconds;
+    // --- Fly Time Bank (purchased/admin-granted seconds, persistent) ---
+    public long getFlyTimeBank() { return flyTimeBank; }
+    public synchronized void setFlyTimeBank(long seconds) {
+        this.flyTimeBank = Math.max(0, seconds);
         this.dirty = true;
     }
-    public synchronized void addFlyTimeLimit(long seconds) {
-        if (this.flyTimeLimit == -1) return;
-        this.flyTimeLimit += seconds;
+    public synchronized void addFlyTimeBank(long seconds) {
+        this.flyTimeBank = Math.max(0, this.flyTimeBank + seconds);
         this.dirty = true;
     }
+    /** @deprecated Use getFlyTimeBank() — kept only for ProfileManager migration read */
+    @Deprecated
+    public long getFlyTimeLimit() { return flyTimeBank; }
+    /** @deprecated Use setFlyTimeBank() */
+    @Deprecated
+    public synchronized void setFlyTimeLimit(long seconds) { setFlyTimeBank(seconds); }
+    /** @deprecated Use addFlyTimeBank() */
+    @Deprecated
+    public synchronized void addFlyTimeLimit(long seconds) { addFlyTimeBank(seconds); }
 
+    // --- Fly Time Elapsed (daily counter — resets at 4am IST) ---
     public long getFlyTimeElapsed() { return flyTimeElapsed; }
     public synchronized void setFlyTimeElapsed(long seconds) {
         this.flyTimeElapsed = seconds;

@@ -4,7 +4,7 @@ main: com.sryel.bharatkeyall.BharatKeyall
 api-version: 1.13
 author: brdshado
 description: A target-based Keyall plugin for BharatMC.
-softdepend: [Bharat-core, PlaceholderAPI]
+softdepend: [Bharatcore, PlaceholderAPI]
 
 commands:
   keyall:

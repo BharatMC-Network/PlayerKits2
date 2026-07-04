@@ -86,6 +86,13 @@ public class GodManager {
         }
         
         activeGods.add(p.getUniqueId());
+        
+        // Fully heal and extinguish the player
+        p.setHealth(p.getMaxHealth());
+        p.setFoodLevel(20);
+        p.setFireTicks(0);
+        p.getActivePotionEffects().forEach(effect -> p.removePotionEffect(effect.getType()));
+        
         CC.send(p, "<green>God Mode <yellow>enabled<green>! Timer started.");
     }
 

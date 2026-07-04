@@ -29,11 +29,13 @@ public class HomesMenu implements BaseMenu {
         String name;
         boolean isSet;
         Location loc;
+        boolean isLocked;
         
-        HomeSlot(String name, boolean isSet, Location loc) {
+        HomeSlot(String name, boolean isSet, Location loc, boolean isLocked) {
             this.name = name;
             this.isSet = isSet;
             this.loc = loc;
+            this.isLocked = isLocked;
         }
     }
 
@@ -51,13 +53,19 @@ public class HomesMenu implements BaseMenu {
         List<String> sortedNames = new ArrayList<>(currentHomes.keySet());
         Collections.sort(sortedNames);
         for (String name : sortedNames) {
-            allSlots.add(new HomeSlot(name, true, currentHomes.get(name)));
+            allSlots.add(new HomeSlot(name, true, currentHomes.get(name), false));
         }
 
         // 2. Add empty slots up to limit (Capped for GUI stability)
-        int emptyNeeded = Math.min(60, maxHomes - currentHomes.size());
+        int emptyNeeded = Math.max(0, maxHomes - currentHomes.size());
         for (int i = 0; i < emptyNeeded; i++) {
-            allSlots.add(new HomeSlot("None", false, null));
+            allSlots.add(new HomeSlot("None", false, null, false));
+        }
+
+        // 3. Add locked slots up to max absolute limit (100)
+        int lockedNeeded = Math.max(0, 100 - allSlots.size());
+        for (int i = 0; i < lockedNeeded; i++) {
+            allSlots.add(new HomeSlot("Locked", false, null, true));
         }
 
         this.inventory = Bukkit.createInventory(this, 54, CC.parseMixed("<dark_gray>HOMES - PAGE " + page));
@@ -67,24 +75,23 @@ public class HomesMenu implements BaseMenu {
     private void populate() {
         inventory.clear();
         
-        // Filler (Background)
+        // Filler (Background) for navigation row
         ItemStack filler = new ItemBuilder(Material.GRAY_STAINED_GLASS_PANE).name(" ").build();
-        for (int i = 0; i < 54; i++) inventory.setItem(i, filler);
+        for (int i = 45; i < 54; i++) inventory.setItem(i, filler);
 
-        // Define valid home slots (Exact 18 slots from markers)
-        int[] slots = {
-            12, 13, 14, 15, 16, 17,
-            21, 22, 23, 24, 25, 26,
-            30, 31, 32, 33, 34, 35
-        };
+        // Define valid home slots (Exact 45 slots for full grid)
+        int[] slots = new int[45];
+        for (int i = 0; i < 45; i++) {
+            slots[i] = i;
+        }
 
         // Navigation Row (Row 6)
         HomesManager manager = BharatCore.getInstance().getHomesManager();
         int current = manager.getHomes(owner.getUniqueId()).size();
         int max = manager.getMaxHomes(owner);
 
-        // --- SPAWN BUTTON (Slot 19) ---
-        inventory.setItem(19, new ItemBuilder(Material.BEACON)
+        // --- SPAWN BUTTON (Slot 45) ---
+        inventory.setItem(45, new ItemBuilder(Material.BEACON)
             .name("<#FBFF00><bold>SPAWN")
             .lore(
                 "<gray>Teleport to the server spawn.",
@@ -92,7 +99,7 @@ public class HomesMenu implements BaseMenu {
                 "<#FBFF00>Click to teleport!"
             ).build());
 
-        inventory.setItem(45, new ItemBuilder(Material.BOOK)
+        inventory.setItem(53, new ItemBuilder(Material.BOOK)
             .name("<#00FBFF><bold>HOME STATISTICS")
             .lore(
                 "<gray>Total Set: <white>" + current + " / " + max,
@@ -124,7 +131,15 @@ public class HomesMenu implements BaseMenu {
             HomeSlot slot = allSlots.get(slotIdx);
             ItemStack item;
 
-            if (slot.isSet) {
+            if (slot.isLocked) {
+                item = new ItemBuilder(Material.GRAY_BED)
+                    .name("<#FF4B4B>Locked Slot")
+                    .lore(
+                        "<gray>You have reached your home limit.",
+                        "",
+                        "<#FF4B4B>Upgrade your rank to unlock!"
+                    ).build();
+            } else if (slot.isSet) {
                 item = new ItemBuilder(Material.RED_BED)
                     .name("<#FF4B4B><bold>" + slot.name.toUpperCase())
                     .lore(
@@ -166,24 +181,25 @@ public class HomesMenu implements BaseMenu {
             return;
         }
 
-        if (slot == 19) {
+        if (slot == 45) {
             owner.closeInventory();
             owner.performCommand("spawn");
-            owner.playSound(owner.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
             return;
         }
-        
+
         if (slot == 48 && page > 1) {
             new HomesMenu(owner, page - 1).open();
             owner.playSound(owner.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
             return;
         }
-        
-        int itemsPerPage = 15;
-        int maxPages = (int) Math.ceil((double) allSlots.size() / itemsPerPage);
-        if (slot == 50 && page < maxPages) {
-            new HomesMenu(owner, page + 1).open();
-            owner.playSound(owner.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
+
+        if (slot == 50) {
+            HomesManager manager = BharatCore.getInstance().getHomesManager();
+            int maxPages = (int) Math.ceil((double) allSlots.size() / 45.0);
+            if (page < maxPages) {
+                new HomesMenu(owner, page + 1).open();
+                owner.playSound(owner.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
+            }
             return;
         }
 
@@ -224,17 +240,29 @@ public class HomesMenu implements BaseMenu {
             return;
         }
 
+        // --- Handle Locked Slots ---
+        if (clicked.getType() == Material.GRAY_BED) {
+            CC.send(owner, "<red>You need to upgrade your rank to unlock this home slot!");
+            owner.playSound(owner.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+        }
+
         // --- Handle Empty Slots ---
         if (clicked.getType() == Material.LIGHT_GRAY_BED) {
             if (event.isLeftClick()) {
-                // Auto-set a home name (home1, home2, etc.)
                 HomesManager manager = BharatCore.getInstance().getHomesManager();
                 int nextNum = manager.getHomes(owner.getUniqueId()).size() + 1;
-                String name = "home" + nextNum;
+                String defaultName = "home" + nextNum;
                 
                 owner.closeInventory();
-                owner.performCommand("sethome " + name);
-                owner.playSound(owner.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f);
+                
+                com.sryel.bharatcore.utils.DialogManager.showTextInput(owner, "Set Home", "Enter home name:", defaultName, (input) -> {
+                    owner.performCommand("sethome " + input);
+                    owner.playSound(owner.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f);
+                }, () -> {
+                    com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
+                        owner.openInventory(new HomesMenu(owner, page).getInventory());
+                    });
+                });
             }
         }
     }
@@ -244,7 +272,86 @@ public class HomesMenu implements BaseMenu {
             openBedrockForm();
             return;
         }
+        if (com.sryel.bharatcore.utils.DialogManager.isNativeSupported(owner)) {
+            openNativeDialog();
+            return;
+        }
         owner.openInventory(inventory);
+    }
+
+    private void openNativeDialog() {
+        HomesManager manager = BharatCore.getInstance().getHomesManager();
+        int current = manager.getHomes(owner.getUniqueId()).size();
+        int max = manager.getMaxHomes(owner);
+
+        String title = "Homes";
+        String body = "Manage your homes.\nTotal Set: " + current + " / " + max + "\nRank: " + (owner.hasPermission("group.mvp") ? "MVP" : "Member");
+
+        List<com.sryel.bharatcore.utils.DialogManager.ButtonData> buttons = new ArrayList<>();
+        Map<String, Runnable> actions = new HashMap<>();
+
+        buttons.add(new com.sryel.bharatcore.utils.DialogManager.ButtonData("spawn", "  ✨ Teleport to Spawn  ", net.kyori.adventure.text.format.NamedTextColor.YELLOW));
+        actions.put("spawn", () -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
+            owner.performCommand("spawn");
+            owner.playSound(owner.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
+        }));
+
+        for (HomeSlot slot : allSlots) {
+            if (slot.isLocked) {
+                buttons.add(new com.sryel.bharatcore.utils.DialogManager.ButtonData("lock_" + slot.hashCode(), "  🔒 Locked Slot  ", net.kyori.adventure.text.format.NamedTextColor.DARK_RED));
+                actions.put("lock_" + slot.hashCode(), () -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
+                    CC.send(owner, "<red>You need to upgrade your rank to unlock this home slot!");
+                    owner.playSound(owner.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                }));
+            } else if (slot.isSet) {
+                String btnId = "home_" + slot.name;
+                buttons.add(new com.sryel.bharatcore.utils.DialogManager.ButtonData(btnId, "  🏡 " + slot.name.toUpperCase() + "  ", net.kyori.adventure.text.format.NamedTextColor.GREEN));
+                actions.put(btnId, () -> {
+                    // Open sub-menu for this home
+                    List<com.sryel.bharatcore.utils.DialogManager.ButtonData> subButtons = new ArrayList<>();
+                    Map<String, Runnable> subActions = new HashMap<>();
+                    
+                    subButtons.add(new com.sryel.bharatcore.utils.DialogManager.ButtonData("tp", "  ⚡ Teleport  ", net.kyori.adventure.text.format.NamedTextColor.GREEN));
+                    subActions.put("tp", () -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
+                        Location loc = manager.getHome(owner.getUniqueId(), slot.name);
+                        if (loc != null) manager.teleportWithDelay(owner, loc);
+                    }));
+
+                    subButtons.add(new com.sryel.bharatcore.utils.DialogManager.ButtonData("del", "  🗑 Delete  ", net.kyori.adventure.text.format.NamedTextColor.RED));
+                    subActions.put("del", () -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
+                        owner.performCommand("delhome " + slot.name);
+                        owner.playSound(owner.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1f, 0.5f);
+                    }));
+
+                    subButtons.add(new com.sryel.bharatcore.utils.DialogManager.ButtonData("back", "  ◀ Back  ", net.kyori.adventure.text.format.NamedTextColor.GRAY));
+                    subActions.put("back", () -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> openNativeDialog()));
+
+                    com.sryel.bharatcore.utils.DialogManager.showButtonList(owner, "Home: " + slot.name, "What would you like to do with this home?", subButtons, (subClickedId) -> {
+                        Runnable action = subActions.get(subClickedId);
+                        if (action != null) action.run();
+                    }, () -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, this::openNativeDialog));
+                });
+            } else {
+                String btnId = "new_" + slot.hashCode();
+                buttons.add(new com.sryel.bharatcore.utils.DialogManager.ButtonData(btnId, "  ➕ Empty Slot  ", net.kyori.adventure.text.format.NamedTextColor.GRAY));
+                actions.put(btnId, () -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
+                    int nextNum = manager.getHomes(owner.getUniqueId()).size() + 1;
+                    String defaultName = "home" + nextNum;
+                    
+                    com.sryel.bharatcore.utils.DialogManager.showTextInput(owner, "Set Home", "Enter home name:", defaultName, (input) -> {
+                        owner.performCommand("sethome " + input);
+                        owner.playSound(owner.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f);
+                    }, () -> {
+                        com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, this::openNativeDialog);
+                    });
+                }));
+            }
+        }
+
+        com.sryel.bharatcore.utils.DialogManager.showButtonList(owner, title, body, buttons, (clickedId) -> {
+            Runnable action = actions.get(clickedId);
+            if (action != null) action.run();
+        }, () -> {});
     }
 
     private void openBedrockForm() {
@@ -265,7 +372,13 @@ public class HomesMenu implements BaseMenu {
         }));
 
         for (HomeSlot slot : allSlots) {
-            if (slot.isSet) {
+            if (slot.isLocked) {
+                form.button("§4Locked Slot\n§8Upgrade rank to unlock");
+                actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
+                    CC.send(owner, "<red>You need to upgrade your rank to unlock this home slot!");
+                    owner.playSound(owner.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                }));
+            } else if (slot.isSet) {
                 form.button("§c" + slot.name.toUpperCase() + "\n§8" + slot.loc.getWorld().getName() + " (" + slot.loc.getBlockX() + ", " + slot.loc.getBlockY() + ", " + slot.loc.getBlockZ() + ")");
                 actions.add(() -> {
                     // Open a sub-menu for this home
@@ -304,9 +417,14 @@ public class HomesMenu implements BaseMenu {
                 form.button("§8Empty Home Slot\n§7Click to set home");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                     int nextNum = manager.getHomes(owner.getUniqueId()).size() + 1;
-                    String name = "home" + nextNum;
-                    owner.performCommand("sethome " + name);
-                    owner.playSound(owner.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f);
+                    String defaultName = "home" + nextNum;
+                    
+                    com.sryel.bharatcore.utils.DialogManager.showTextInput(owner, "Set Home", "Enter home name:", defaultName, (input) -> {
+                        owner.performCommand("sethome " + input);
+                        owner.playSound(owner.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f);
+                    }, () -> {
+                        com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, this::openBedrockForm);
+                    });
                 }));
             }
         }

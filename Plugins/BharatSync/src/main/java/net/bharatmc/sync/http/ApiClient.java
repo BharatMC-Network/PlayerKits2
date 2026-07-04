@@ -424,6 +424,38 @@ public class ApiClient {
     /**
      * Fetch vote count for a specific player
      */
+        /**
+     * Fetch player daily vote status
+     */
+    public CompletableFuture<JsonObject> fetchPlayerDailyStatus(String username) {
+        return CompletableFuture.supplyAsync(() -> {
+            try {
+                String url = baseUrl + "/vote-rewards/plugin/player/" + username + "/daily-status";
+                String apiKey = configManager.getApiKey();
+                
+                HttpRequest request = HttpRequest.newBuilder()
+                        .uri(URI.create(url))
+                        .header("x-api-key", apiKey)
+                        .header("Content-Type", "application/json")
+                        .GET()
+                        .timeout(Duration.ofSeconds(10))
+                        .build();
+                
+                HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+                
+                if (response.statusCode() == 200) {
+                    JsonObject jsonObject = gson.fromJson(response.body(), JsonObject.class);
+                    if (jsonObject.has("success") && jsonObject.get("success").getAsBoolean()) {
+                        return jsonObject.getAsJsonObject("data");
+                    }
+                }
+            } catch (Exception e) {
+                logger.warning("s,? Error fetching player daily status: " + e.getMessage());
+            }
+            return null;
+        });
+    }
+
     public CompletableFuture<Integer> fetchPlayerVotes(String username) {
         return CompletableFuture.supplyAsync(() -> {
             try {
@@ -459,3 +491,5 @@ public class ApiClient {
           });
     }
 }
+
+

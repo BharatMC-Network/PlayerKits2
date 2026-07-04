@@ -1,4 +1,4 @@
-name: Bharat-core
+name: Bharatcore
 version: 1.0-SNAPSHOT
 main: com.sryel.bharatcore.BharatCore
 api-version: '1.21'
@@ -8,25 +8,22 @@ website: sryel.com
 folia-supported: true
 softdepend: [PlaceholderAPI, TAB, Vault, LuckPerms, Multiverse-Core, floodgate]
 
-commands:
-  bharatcore:
-    description: BharatCore admin command.
-    aliases: [bc, bcore]
-  enchant:
-    description: Apply enchantments to items (including unsafe levels).
-    permission: bharatcore.perks.enchant
-  tp:
-    description: Teleport to players or coordinates.
-    aliases: [teleport]
-  gamemode:
-    description: Change player gamemode.
-    aliases: [gm]
-  coinshop:
-    description: Browse and purchase cosmetics with BMC Coins.
-    permission: bharatcore.coinshop
-
-
 permissions:
+  bharatcore.module.tpa:
+    description: Access to TPA commands if module is enabled.
+    default: false
+  bharatcore.module.homes:
+    description: Access to Home commands if module is enabled.
+    default: false
+  bharatcore.module.spawn:
+    description: Access to Spawn commands if module is enabled.
+    default: false
+  bharatcore.module.warps:
+    description: Access to Warp commands if module is enabled.
+    default: false
+  bharatcore.module.shards:
+    description: Access to Shard commands if module is enabled.
+    default: false
   # Permissions remain here as they don't cause the "unknown command" clutter if unused
   bharatcore.admin:
     description: Full administrative access to all features.
@@ -91,8 +88,7 @@ permissions:
     description: Access to all name colors.
   bharatcore.perks.*:
     description: Access to all player perk commands.
-  bharatcore.perks.fly:
-    description: Access to /fly perk.
+
   bharatcore.perks.heal:
     description: Access to /heal perk.
   bharatcore.perks.feed:
@@ -237,6 +233,19 @@ permissions:
   bharatcore.coinshop:
     description: Access to the /coinshop command.
     default: true
-  bharatcore.coinshop.admin:
-    description: Administrative access to coinshop (bypass module toggle, reload).
+  bharatcore.fly.use:
+    description: Allows using time-based flight features.
+  bharatcore.fly.own:
+    description: Allows flying in own land chunks.
+  bharatcore.fly.others.land:
+    description: Allows flying in other players' land chunks.
+  bharatcore.fly.wilderness:
+    description: Allows flying in wilderness.
+  bharatcore.fly.admin:
+    description: Admin access to manage flight time limits.
     default: op
+
+
+
+
+

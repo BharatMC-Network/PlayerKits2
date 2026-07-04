@@ -646,10 +646,7 @@ public class BharatLogin {
                 if (!server.getAllServers().isEmpty()) {
                     event.setInitialServer(server.getAllServers().iterator().next());
                 } else {
-                    logger.warn("No backend nodes available. Providing dummy server to prevent Velocity from kicking the player before LimboAPI intercepts.");
-                    event.setInitialServer(server.createRawRegisteredServer(
-                            new com.velocitypowered.api.proxy.server.ServerInfo("dummy-limbo-preventer", new java.net.InetSocketAddress("127.0.0.1", 25565))
-                    ));
+                    logger.warn("No backend nodes available for initial connection.");
                 }
             }
         }
@@ -664,15 +661,13 @@ public class BharatLogin {
         // 1. Premium players bypass — already authenticated by Mojang
         if (player.isOnlineMode()) {
             // Still check grace period for premium players
-            boolean applied = applyGracePeriodIfEligible(event, player);
-            if (!applied) enforceLobbyOnInitialLogin(event);
+            applyGracePeriodIfEligible(event, player);
             return;
         }
 
         // 2. Bedrock players bypass — verified via Floodgate API
         if (AuthUtils.isBedrockPlayer(server, player)) {
-            boolean applied = applyGracePeriodIfEligible(event, player);
-            if (!applied) enforceLobbyOnInitialLogin(event);
+            applyGracePeriodIfEligible(event, player);
             return;
         }
 
@@ -681,8 +676,7 @@ public class BharatLogin {
         String currentIp = player.getRemoteAddress().getAddress().getHostAddress();
         if (currentIp.equals(sessionIp)) {
             // Authenticated — check grace period before routing normally
-            boolean applied = applyGracePeriodIfEligible(event, player);
-            if (!applied) enforceLobbyOnInitialLogin(event);
+            applyGracePeriodIfEligible(event, player);
             return;
         }
 
@@ -779,19 +773,7 @@ public class BharatLogin {
         return true;
     }
 
-    private void enforceLobbyOnInitialLogin(ServerPreConnectEvent event) {
-        if (event.getPreviousServer() != null) return; // Not an initial login
 
-        String fallback = (String) getMap(config, "routing").getOrDefault("fallback-server", "lobby");
-        server.getAllServers().stream()
-                .filter(s -> s.getServerInfo().getName().equalsIgnoreCase(fallback))
-                .findFirst()
-                .ifPresent(target -> {
-                    if (event.getResult().getServer().isEmpty() || !event.getResult().getServer().get().getServerInfo().getName().equalsIgnoreCase(target.getServerInfo().getName())) {
-                        event.setResult(ServerPreConnectEvent.ServerResult.allowed(target));
-                    }
-                });
-    }
 
     @Subscribe
     public void onServerConnected(ServerConnectedEvent event) {

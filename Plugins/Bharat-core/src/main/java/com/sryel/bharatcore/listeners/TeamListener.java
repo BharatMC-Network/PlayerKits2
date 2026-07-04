@@ -501,7 +501,7 @@ public class TeamListener implements Listener {
                 Team myTeam = manager.getTeamByName(data);
                 if (myTeam == null || !myTeam.getLeader().equals(p.getUniqueId())) return;
                 com.sryel.bharatcore.utils.DialogManager.showTextInput(p, "Send Ally Request", "Target Team Name:", "", (input) -> {
-                    p.performCommand("team ally add " + input);
+                    p.performCommand("team ally " + input);
                 }, () -> {
                     TeamGUI.openTeamAllies(p, myTeam);
                 });

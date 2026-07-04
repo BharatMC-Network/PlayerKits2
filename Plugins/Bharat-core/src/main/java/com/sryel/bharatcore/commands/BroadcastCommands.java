@@ -56,29 +56,11 @@ public class BroadcastCommands implements CommandExecutor, TabCompleter {
             return;
         }
 
-        if (plugin.getConfig().getBoolean(path + "enable-sounds", true)) {
-            playBroadcastSounds();
-        }
-
-        switch (type.toUpperCase()) {
-            case "TITLE":
-                sendGlobalTitle(msg, path);
-                break;
-            case "ACTIONBAR":
-                String abFormat = plugin.getConfig().getString(path + "actionbar-format", "{message}");
-                Component abComp = CC.parseMixed(abFormat.replace("{message}", msg));
-                Bukkit.getOnlinePlayers().forEach(p -> p.sendActionBar(abComp));
-                break;
-            default: // CHAT
-                String chatFormat = plugin.getConfig().getString(path + "chat-format", "{message}");
-                boolean emptyLines = plugin.getConfig().getBoolean(path + "empty-lines-chat", true);
-                Component broadcastComp = CC.parseMixed(chatFormat.replace("{message}", msg));
-                
-                if (emptyLines) Bukkit.broadcast(Component.empty());
-                Bukkit.broadcast(broadcastComp);
-                if (emptyLines) Bukkit.broadcast(Component.empty());
-                break;
-        }
+        String serverName = plugin.getConfig().getString("server-name", "unknown");
+        plugin.getRedisManager().publishMessage("BROADCAST", type.toUpperCase() + ":" + serverName + ":" + msg);
+        
+        // Broadcast locally right now
+        plugin.getRedisManager().handleBroadcastLocally(type.toUpperCase(), msg);
     }
 
     private void handleTargeted(CommandSender sender, Player target, String[] args) {

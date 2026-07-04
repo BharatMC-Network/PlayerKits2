@@ -1283,7 +1283,7 @@ public class ComprehensivePlaceholderExpansion extends PlaceholderExpansion {
         org.bukkit.configuration.ConfigurationSection section = plugin.getConfig().getConfigurationSection("npc-sync.leaderboards");
         if (section == null) return;
         
-        Bukkit.getScheduler().runTask(plugin, () -> {
+        plugin.getFoliaLib().getImpl().runNextTick((task) -> {
             for (String key : section.getKeys(false)) {
                 if (key.startsWith(prefix + "_")) {
                     try {
@@ -1322,3 +1322,4 @@ public class ComprehensivePlaceholderExpansion extends PlaceholderExpansion {
         }
     }
 }
+

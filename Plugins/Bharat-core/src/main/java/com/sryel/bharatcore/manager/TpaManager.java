@@ -85,6 +85,14 @@ public class TpaManager {
         requests.put(target.getUniqueId(), new TpaRequest(sender.getUniqueId(), System.currentTimeMillis(), type));
     }
 
+    public void addRequest(UUID sender, Player target, Type type) {
+        requests.put(target.getUniqueId(), new TpaRequest(sender, System.currentTimeMillis(), type, null));
+    }
+
+    public void addRequest(UUID sender, Player target, Type type, String senderServerName) {
+        requests.put(target.getUniqueId(), new TpaRequest(sender, System.currentTimeMillis(), type, senderServerName));
+    }
+
     public TpaRequest getRequest(Player target) {
         return requests.get(target.getUniqueId());
     }
@@ -97,11 +105,17 @@ public class TpaManager {
         public UUID sender;
         public long timestamp;
         public Type type;
+        public String senderServerName;
 
         public TpaRequest(UUID sender, long timestamp, Type type) {
+            this(sender, timestamp, type, null);
+        }
+
+        public TpaRequest(UUID sender, long timestamp, Type type, String senderServerName) {
             this.sender = sender;
             this.timestamp = timestamp;
             this.type = type;
+            this.senderServerName = senderServerName;
         }
 
         public boolean isExpired() {

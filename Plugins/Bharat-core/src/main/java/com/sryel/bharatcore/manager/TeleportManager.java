@@ -17,7 +17,7 @@ public class TeleportManager {
     private final BharatCore plugin;
     private final Map<UUID, BCTask> activeWarmups = new ConcurrentHashMap<>();
     private final Map<UUID, Long> teleportInvulnerability = new ConcurrentHashMap<>();
-    private final Map<UUID, LinkedList<Location>> lastLocations = new ConcurrentHashMap<>();
+    private final Map<UUID, LinkedList<com.sryel.bharatcore.model.SavedLocation>> lastLocations = new ConcurrentHashMap<>();
 
     public TeleportManager(BharatCore plugin) {
         this.plugin = plugin;
@@ -30,19 +30,68 @@ public class TeleportManager {
     }
 
     public void setLastLocation(UUID uuid, Location loc) {
-        LinkedList<Location> list = lastLocations.computeIfAbsent(uuid, k -> new LinkedList<>());
-        list.addFirst(loc);
-        if (list.size() > 5) {
+        setLastLocation(uuid, loc, "Teleport");
+    }
+
+    public void setLastLocation(UUID uuid, Location loc, String context) {
+        LinkedList<com.sryel.bharatcore.model.SavedLocation> list = lastLocations.computeIfAbsent(uuid, k -> new LinkedList<>());
+        list.removeIf(l -> l.getLocation().getWorld().equals(loc.getWorld()) && l.getLocation().distanceSquared(loc) < 1.0);
+        list.addFirst(new com.sryel.bharatcore.model.SavedLocation(loc, System.currentTimeMillis(), context));
+        while (list.size() > 15) {
             list.removeLast();
+        }
+        
+        // Save to Profile Metadata for persistence
+        com.sryel.bharatcore.model.PlayerProfile profile = plugin.getProfileManager().getProfile(uuid);
+        if (profile != null) {
+            StringBuilder sb = new StringBuilder();
+            for (com.sryel.bharatcore.model.SavedLocation l : list) {
+                if (sb.length() > 0) sb.append(";");
+                sb.append(l.serialize());
+            }
+            profile.setMetadata("teleport_history", sb.toString());
         }
     }
 
-    public Location getLastLocation(UUID uuid) {
+    public void loadHistory(UUID uuid) {
+        com.sryel.bharatcore.model.PlayerProfile profile = plugin.getProfileManager().getProfile(uuid);
+        if (profile == null) return;
+        
+        String history = profile.getMetadata("teleport_history");
+        if (history != null && !history.isEmpty()) {
+            LinkedList<com.sryel.bharatcore.model.SavedLocation> list = new LinkedList<>();
+            for (String locStr : history.split(";")) {
+                String[] parts = locStr.split(",");
+                if (parts.length == 6) {
+                    try {
+                        org.bukkit.World world = org.bukkit.Bukkit.getWorld(parts[0]);
+                        if (world != null) {
+                            double x = Double.parseDouble(parts[1]);
+                            double y = Double.parseDouble(parts[2]);
+                            double z = Double.parseDouble(parts[3]);
+                            float yaw = Float.parseFloat(parts[4]);
+                            float pitch = Float.parseFloat(parts[5]);
+                            list.add(new com.sryel.bharatcore.model.SavedLocation(new Location(world, x, y, z, yaw, pitch), System.currentTimeMillis(), "Legacy History"));
+                        }
+                    } catch (Exception ignored) {}
+                }
+            }
+            if (!list.isEmpty()) {
+                lastLocations.put(uuid, list);
+            }
+        }
+    }
+
+    public LinkedList<com.sryel.bharatcore.model.SavedLocation> getHistory(UUID uuid) {
+        return lastLocations.get(uuid);
+    }
+
+    public com.sryel.bharatcore.model.SavedLocation getLastLocation(UUID uuid) {
         return getLastLocation(uuid, 1);
     }
 
-    public Location getLastLocation(UUID uuid, int index) {
-        LinkedList<Location> list = lastLocations.get(uuid);
+    public com.sryel.bharatcore.model.SavedLocation getLastLocation(UUID uuid, int index) {
+        LinkedList<com.sryel.bharatcore.model.SavedLocation> list = lastLocations.get(uuid);
         if (list == null || list.isEmpty()) return null;
         if (index < 1 || index > list.size()) return null;
         return list.get(index - 1);
@@ -94,14 +143,14 @@ public class TeleportManager {
             applyProtection(p);
         }
 
-        p.sendActionBar(CC.parseMixed("<#7AFB00>✔ Teleportation Successful"));
+        p.sendActionBar(CC.parseMixed("<#7AFB00>âœ” Teleportation Successful"));
     }
 
     private void applyProtection(Player p) {
         int duration = plugin.getConfig().getInt("teleport-settings.protection-seconds", 3);
         if (duration > 0) {
             teleportInvulnerability.put(p.getUniqueId(), System.currentTimeMillis() + (duration * 1000L));
-            p.sendActionBar(CC.parseMixed("<#fdd835>🛡 Teleport Protection Active (" + duration + "s)"));
+            p.sendActionBar(CC.parseMixed("<#fdd835>ðŸ›¡ Teleport Protection Active (" + duration + "s)"));
 
             // Cleanup task
             SchedulerUtil.runEntityDelayed(p, () -> teleportInvulnerability.remove(p.getUniqueId()), duration * 20L);
@@ -173,7 +222,7 @@ public class TeleportManager {
                 // Strict Move Check after grace period
                 if (!player.getWorld().equals(startLoc.getWorld())
                         || player.getLocation().distanceSquared(startLoc) > 0.1) {
-                    player.sendActionBar(CC.parseMixed("<red>✖ Teleportation Cancelled (Movement)"));
+                    player.sendActionBar(CC.parseMixed("<red>âœ– Teleportation Cancelled (Movement)"));
                     cancelWarmup(player.getUniqueId());
                     return;
                 }
@@ -185,7 +234,7 @@ public class TeleportManager {
                     : target;
                 
                 if (destination == null) {
-                    player.sendActionBar(CC.parseMixed("<red>✖ Teleportation Failed (Target Offline)"));
+                    player.sendActionBar(CC.parseMixed("<red>âœ– Teleportation Failed (Target Offline)"));
                 } else {
                     performTeleport(player, destination);
                 }
@@ -200,3 +249,12 @@ public class TeleportManager {
         }
     }
 }
+
+
+
+
+
+
+
+
+

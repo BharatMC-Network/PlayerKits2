@@ -157,9 +157,56 @@ public class ModerationManager {
         return true;
     }
 
+    private final Map<String, Pattern> swearPatterns = new ConcurrentHashMap<>();
+
+    private Pattern getOrCreateSwearPattern(String word) {
+        return swearPatterns.computeIfAbsent(word, this::generateSwearPattern);
+    }
+
+    private Pattern generateSwearPattern(String word) {
+        StringBuilder regex = new StringBuilder();
+        
+        // If the word doesn't start with *, add word boundary
+        if (!word.startsWith("*")) {
+            regex.append("\\b");
+        }
+        
+        String cleanWord = word.replace("*", "").toLowerCase();
+        for (int i = 0; i < cleanWord.length(); i++) {
+            char c = cleanWord.charAt(i);
+            
+            // Handle leetspeak mapping
+            String charClass;
+            switch(c) {
+                case 'a': charClass = "[a@4]+"; break;
+                case 'e': charClass = "[e3]+"; break;
+                case 'i': charClass = "[i1!|]+"; break;
+                case 'o': charClass = "[o0]+"; break;
+                case 's': charClass = "[s5\\$]+"; break;
+                case 't': charClass = "[t7]+"; break;
+                default: charClass = "[" + Pattern.quote(String.valueOf(c)) + "]+"; break;
+            }
+            
+            regex.append(charClass);
+            
+            // Allow symbols/spaces between letters
+            if (i < cleanWord.length() - 1) {
+                regex.append("[\\W_]*");
+            }
+        }
+        
+        // If the word doesn't end with *, add word boundary
+        if (!word.endsWith("*")) {
+            regex.append("\\b");
+        }
+        
+        return Pattern.compile(regex.toString(), Pattern.CASE_INSENSITIVE);
+    }
+
     /**
      * Checks for blocked words and either cancels or replaces them.
-     * Includes advanced bypass detection (normalization, space-removal, duplicate-collapsing).
+     * Uses a smart regex engine to catch bypasses (spaces, repeated chars, leetspeak) 
+     * while respecting word boundaries to prevent false positives.
      */
     public String handleSwear(Player sender, String message) {
         if (sender.hasPermission("bharatcore.bypass.swear")) return message;
@@ -172,47 +219,30 @@ public class ModerationManager {
         boolean cancel = config.getBoolean("cancel-message", false);
         String replacement = config.getString("replacement", "***");
         
-        // 1. Exact match / Contains check (Fast Path)
-        String lowerMsg = message.toLowerCase();
         boolean found = false;
         String detectedWord = "";
+        String originalMessage = message;
 
         for (String word : blockedWords) {
-            if (lowerMsg.contains(word.toLowerCase())) {
-                // Check if this match is actually part of a whitelisted word
-                if (isWhitelisted(lowerMsg, word.toLowerCase())) {
+            Pattern pattern = getOrCreateSwearPattern(word);
+            Matcher matcher = pattern.matcher(message);
+            
+            if (matcher.find()) {
+                // Check if this match is actually part of a whitelisted word (for wildcard matches)
+                if (isWhitelisted(message.toLowerCase(), word.toLowerCase())) {
                     continue;
                 }
 
                 found = true;
                 detectedWord = word;
                 if (!cancel) {
-                    message = message.replaceAll("(?i)" + Pattern.quote(word), replacement);
-                }
-            }
-        }
-
-        // 2. Advanced Bypass Check (Normalization)
-        if (!found) {
-            String normalized = normalize(message);
-            for (String word : blockedWords) {
-                String normalizedWord = word.toLowerCase();
-                if (normalized.contains(normalizedWord)) {
-                    if (isWhitelisted(normalized, normalizedWord)) continue;
-
-                    found = true;
-                    detectedWord = word;
-                    // If detected via normalization but not exact match, ALWAYS block it
-                    // because we can't cleanly replace a fragmented/bypassed word.
-                    CC.send(sender, "<red>Your message was blocked for containing swearing (Bypass Attempt).");
-                    notifyStaffSimple(config, sender, detectedWord + " (Bypass)");
-                    return null;
+                    message = matcher.replaceAll(replacement);
                 }
             }
         }
 
         if (found) {
-            notifyStaffSimple(config, sender, detectedWord);
+            notifyStaffSimple(config, sender, detectedWord, originalMessage);
             if (cancel) {
                 CC.send(sender, "<red>Your message was blocked for containing swearing.");
                 return null;
@@ -222,18 +252,15 @@ public class ModerationManager {
         return message;
     }
 
-    private boolean isWhitelisted(String normalizedMsg, String blockedWord) {
+    private boolean isWhitelisted(String msgLower, String blockedWord) {
         Set<String> whitelist = plugin.getConfigManager().whitelistedWords;
         if (whitelist == null || whitelist.isEmpty()) return false;
 
+        String cleanBlocked = blockedWord.replace("*", "");
         for (String white : whitelist) {
-            String normalizedWhite = white.toLowerCase();
-            // If the whitelisted word contains the blocked word (e.g. "glass" contains "ass")
-            if (normalizedWhite.contains(blockedWord)) {
-                // And the message contains the whitelisted word at the same position or similar
-                if (normalizedMsg.contains(normalizedWhite)) {
-                    return true;
-                }
+            String cleanWhite = white.replace("*", "").toLowerCase();
+            if (cleanWhite.contains(cleanBlocked) && msgLower.contains(cleanWhite)) {
+                return true;
             }
         }
         return false;
@@ -241,44 +268,6 @@ public class ModerationManager {
 
     public void handleQuit(UUID uuid) {
         messageHistory.remove(uuid);
-    }
-
-    private String normalize(String input) {
-        if (input == null) return "";
-        
-        // 1. Lowercase and remove all symbols/spaces (High Performance loop)
-        StringBuilder sb = new StringBuilder();
-        for (char c : input.toLowerCase().toCharArray()) {
-            if (Character.isLetterOrDigit(c)) {
-                sb.append(c);
-            }
-        }
-        String normalized = sb.toString();
-        
-        // 2. Leetspeak mapping
-        normalized = normalized.replace("0", "o")
-                               .replace("1", "i")
-                               .replace("3", "e")
-                               .replace("4", "a")
-                               .replace("5", "s")
-                               .replace("7", "t")
-                               .replace("8", "b");
-        
-        // 3. Collapse repeated characters (e.g., fffuuuuck -> fuck)
-        StringBuilder collapsed = new StringBuilder();
-        if (!normalized.isEmpty()) {
-            char last = normalized.charAt(0);
-            collapsed.append(last);
-            for (int i = 1; i < normalized.length(); i++) {
-                char current = normalized.charAt(i);
-                if (current != last) {
-                    collapsed.append(current);
-                    last = current;
-                }
-            }
-        }
-        
-        return collapsed.toString();
     }
 
     /**
@@ -312,7 +301,7 @@ public class ModerationManager {
         }
 
         if (foundAd) {
-            notifyStaffSimple(config, sender, detectedAd);
+            notifyStaffSimple(config, sender, detectedAd, message);
             CC.send(sender, "<red>Advertisements are not allowed in chat!");
             return null;
         }
@@ -333,12 +322,17 @@ public class ModerationManager {
         }
     }
 
-    private void notifyStaffSimple(ConfigurationSection config, Player violator, String word) {
+    private void notifyStaffSimple(ConfigurationSection config, Player violator, String word, String fullMessage) {
         String notifyFormat = config.getString("notification", "");
         String perm = config.getString("permission-notify", "bharatcore.notify");
         
         if (!notifyFormat.isEmpty()) {
-            String staffMsg = notifyFormat.replace("{player}", violator.getName()).replace("{word}", word);
+            if (!notifyFormat.contains("{message}")) {
+                notifyFormat += " <dark_gray>» <gray>\"{message}\"";
+            }
+            String staffMsg = notifyFormat.replace("{player}", violator.getName())
+                                          .replace("{word}", word)
+                                          .replace("{message}", fullMessage);
             final String finalMsg = staffMsg;
             Bukkit.getOnlinePlayers().stream()
                     .filter(p -> p.hasPermission(perm))
@@ -380,5 +374,13 @@ public class ModerationManager {
             if (i > 0) costs[s2.length()] = lastValue;
         }
         return costs[s2.length()];
+    }
+
+    private String normalize(String input) {
+        if (input == null) return "";
+        return java.text.Normalizer.normalize(input, java.text.Normalizer.Form.NFD)
+                .replaceAll("\\p{InCombiningDiacriticalMarks}+", "")
+                .toLowerCase()
+                .replaceAll("[^a-z0-9 ]", "");
     }
 }

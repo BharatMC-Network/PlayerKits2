@@ -161,6 +161,12 @@ public class BharatNode extends JavaPlugin {
         }
 
         redis.clients.jedis.JedisPoolConfig poolConfig = new redis.clients.jedis.JedisPoolConfig();
+        poolConfig.setTestOnBorrow(true);
+        poolConfig.setTestWhileIdle(true);
+        poolConfig.setMinEvictableIdleTimeMillis(60000);
+        poolConfig.setTimeBetweenEvictionRunsMillis(30000);
+        poolConfig.setNumTestsPerEvictionRun(3);
+
         if (password == null || password.isEmpty()) {
             this.jedisPool = new JedisPool(poolConfig, host, port, 2000);
         } else {

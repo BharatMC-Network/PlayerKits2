@@ -120,7 +120,10 @@ public class PlayerKits2Hook {
                 }
             }
 
-            if (kit == null) return Collections.emptyList();
+            if (kit == null) {
+                logger.warning("⚠️ Kit not found: '" + kitName + "'. Available kits: " + getKitNames());
+                return Collections.emptyList();
+            }
 
             Method getItems = kit.getClass().getMethod("getItems");
             List<?> kitItems = (List<?>) getItems.invoke(kit);
@@ -129,26 +132,44 @@ public class PlayerKits2Hook {
             List<ItemStack> items = new ArrayList<>();
             
             for (Object kitItem : kitItems) {
-                ItemStack is = (ItemStack) createItemMethod.invoke(kitItemManager, kitItem, null, kit);
+                ItemStack is = null;
+                
+                // Try getOriginalItem() first — safe, no player needed
+                try {
+                    Method getOriginalItem = kitItem.getClass().getMethod("getOriginalItem");
+                    Object originalItem = getOriginalItem.invoke(kitItem);
+                    if (originalItem instanceof ItemStack) {
+                        is = ((ItemStack) originalItem).clone();
+                    }
+                } catch (Exception ignored) {}
+                
+                // Fallback to createItemFromKitItem if no original item
+                if (is == null) {
+                    try {
+                        is = (ItemStack) createItemMethod.invoke(kitItemManager, kitItem, null, kit);
+                    } catch (Exception e) {
+                        // Last resort: try with kit as null to avoid placeholder NPE
+                        try {
+                            is = (ItemStack) createItemMethod.invoke(kitItemManager, kitItem, null, null);
+                        } catch (Exception ignored) {}
+                    }
+                }
+                
                 if (is != null) items.add(is);
             }
+
+            if (items.isEmpty()) {
+                logger.warning("⚠️ Kit '" + kitName + "' exists but yielded 0 items. KitItems count: " + kitItems.size());
+            }
+
             return items;
         } catch (Exception e) {
             logger.severe("Exception in getKitItems for " + kitName + ": " + e.getMessage());
-            try {
-                Object kitsManager = getKitsManagerMethod.invoke(pluginInstance);
-                Object kitObj = getKitByNameMethod.invoke(kitsManager, kitName);
-                if (kitObj != null) {
-                    logger.severe("Available methods in Kit class:");
-                    for (Method m : kitObj.getClass().getMethods()) {
-                        logger.severe("- " + m.getName() + " returns " + m.getReturnType().getSimpleName());
-                    }
-                }
-            } catch (Exception ignored) {}
             e.printStackTrace();
             return Collections.emptyList();
         }
     }
+
 
     public boolean giveKit(Player player, String kitName) {
         if (!enabled) return false;

@@ -1,6 +1,8 @@
 package com.sryel.bharatcore.commands;
 
 import com.sryel.bharatcore.BharatCore;
+import com.sryel.bharatcore.manager.FlyManager;
+import com.sryel.bharatcore.model.PlayerProfile;
 import com.sryel.bharatcore.utils.CC;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -20,7 +22,6 @@ public class FlyCommand {
     @Command("fly")
     @Description("Toggle flight for yourself or others")
     public void fly(CommandSender sender, @Optional @Suggest("@players") Player target) {
-        // Console must specify a target
         if (!(sender instanceof Player) && target == null) {
             CC.send(sender, "<red>Console usage: /fly <player>");
             return;
@@ -28,17 +29,29 @@ public class FlyCommand {
 
         Player p = (target == null) ? (Player) sender : target;
         if (sender instanceof Player sp) {
-            if (target == null && !sp.hasPermission("tempfly.use") && !sp.hasPermission("bharatcore.fly") && !sp.hasPermission("bharatcore.perks.fly")) {
+            // Command access check
+            if (!sp.hasPermission("bharatcore.fly")) {
                 CC.send(sender, "<red>You don't have permission for flight!");
                 return;
             }
+            // Toggling someone else requires .others
             if (target != null && !sp.hasPermission("bharatcore.fly.others")) {
                 CC.send(sender, "<red>No permission to toggle fly for others.");
                 return;
             }
+            // Self-fly: must have a fly access perm (use, own, wilderness, time.unlimited, or staff.fly)
+            if (target == null
+                    && !sp.hasPermission("bharatcore.fly.use")
+                    && !sp.hasPermission("bharatcore.fly.own")
+                    && !sp.hasPermission("bharatcore.fly.wilderness")
+                    && !sp.hasPermission("bharatcore.fly.time.unlimited")
+                    && !sp.hasPermission("bharatcore.staff.fly")
+                    && !sp.hasPermission("bharatcore.admin")) {
+                CC.send(sender, "<red>You don't have permission to fly!");
+                return;
+            }
         }
 
-        // Toggle via FlyManager instead of simple setAllowFlight
         plugin.getFlyManager().toggleFly(p);
 
         plugin.getAuditManager().log(sender, "FLY", (p.getAllowFlight() ? "Enabled" : "Disabled") + " for " + p.getName());
@@ -50,36 +63,95 @@ public class FlyCommand {
     }
 
     @Command("fly addtime")
-    @Description("Add flight time to a player")
+    @Description("Add flight time to a player's bank")
     public void addTime(CommandSender sender, @Suggest("@players") Player target, int seconds) {
-        if (!sender.hasPermission("bharatcore.admin")) {
+        if (!sender.hasPermission("bharatcore.fly.admin")) {
             CC.send(sender, "<red>You don't have permission to do this!");
             return;
         }
-        
-        com.sryel.bharatcore.model.PlayerProfile profile = plugin.getProfileManager().getProfile(target.getUniqueId());
+
+        PlayerProfile profile = plugin.getProfileManager().getProfile(target.getUniqueId());
         if (profile != null) {
-            if (profile.getFlyTimeLimit() == -1) profile.setFlyTimeLimit(0); // If unlimited, set to 0 before adding
-            profile.addFlyTimeLimit(seconds);
-            CC.send(sender, "<green>Added " + seconds + " seconds of flight time to " + target.getName() + ".");
-            CC.send(target, "<green>You have received " + seconds + " seconds of flight time.");
+            profile.addFlyTimeBank(seconds);
+            CC.send(sender, "<green>Added <white>" + FlyManager.formatTime(seconds) + " <green>of flight bank time to <white>" + target.getName() + "<green>.");
+            CC.send(target, "<green>You received <white>" + FlyManager.formatTime(seconds) + " <green>of flight time added to your bank!");
+            // Re-check fly in case they were grounded due to empty time
+            plugin.getFlyManager().checkFly(target);
         }
     }
 
     @Command("fly settime")
-    @Description("Set flight time to a player")
+    @Description("Set a player's flight bank to an exact amount")
     public void setTime(CommandSender sender, @Suggest("@players") Player target, int seconds) {
-        if (!sender.hasPermission("bharatcore.admin")) {
+        if (!sender.hasPermission("bharatcore.fly.admin")) {
             CC.send(sender, "<red>You don't have permission to do this!");
             return;
         }
 
-        com.sryel.bharatcore.model.PlayerProfile profile = plugin.getProfileManager().getProfile(target.getUniqueId());
+        PlayerProfile profile = plugin.getProfileManager().getProfile(target.getUniqueId());
         if (profile != null) {
-            profile.setFlyTimeLimit(seconds);
-            String timeStr = seconds == -1 ? "Unlimited" : seconds + " seconds";
-            CC.send(sender, "<green>Set flight time of " + target.getName() + " to " + timeStr + ".");
-            CC.send(target, "<green>Your flight time has been set to " + timeStr + ".");
+            profile.setFlyTimeBank(seconds);
+            String timeStr = FlyManager.formatTime(seconds);
+            CC.send(sender, "<green>Set <white>" + target.getName() + "<green>'s flight bank to <white>" + timeStr + "<green>.");
+            CC.send(target, "<green>Your flight bank has been set to <white>" + timeStr + "<green>.");
+            plugin.getFlyManager().checkFly(target);
         }
+    }
+
+    @Command("fly info")
+    @Description("Show your (or another player's) flight time breakdown")
+    public void info(CommandSender sender, @Optional @Suggest("@players") Player target) {
+        Player viewer = (sender instanceof Player sp) ? sp : null;
+
+        // Target selection
+        Player inspecting;
+        if (target != null) {
+            if (!sender.hasPermission("bharatcore.fly.admin")) {
+                CC.send(sender, "<red>You don't have permission to inspect other players.");
+                return;
+            }
+            inspecting = target;
+        } else {
+            if (viewer == null) {
+                CC.send(sender, "<red>Console usage: /fly info <player>");
+                return;
+            }
+            inspecting = viewer;
+        }
+
+        PlayerProfile profile = plugin.getProfileManager().getProfile(inspecting.getUniqueId());
+        if (profile == null) {
+            CC.send(sender, "<red>Profile not loaded for " + inspecting.getName() + ".");
+            return;
+        }
+
+        long daily = plugin.getFlyManager().getPermissionDailyLimit(inspecting);
+        long elapsed = profile.getFlyTimeElapsed();
+        long bank = profile.getFlyTimeBank();
+        long dailyRemaining = daily == FlyManager.UNLIMITED ? FlyManager.UNLIMITED : Math.max(0L, daily - elapsed);
+        long total = daily == FlyManager.UNLIMITED ? FlyManager.UNLIMITED : dailyRemaining + bank;
+
+        CC.send(sender, "<dark_gray>✦ <#FFD300><bold>Flight Info</bold> <dark_gray>— <white>" + inspecting.getName());
+        CC.send(sender, "  <gray>Daily Limit  <white>» <#22deff>" + (daily == FlyManager.UNLIMITED ? "Unlimited" : FlyManager.formatTime(daily)));
+        CC.send(sender, "  <gray>Used Today   <white>» <yellow>" + FlyManager.formatTime(elapsed));
+        CC.send(sender, "  <gray>Daily Left   <white>» <#7AFB00>" + (dailyRemaining == FlyManager.UNLIMITED ? "Unlimited" : FlyManager.formatTime(dailyRemaining)));
+        CC.send(sender, "  <gray>Bank         <white>» <#A303F9>" + FlyManager.formatTime(bank));
+        CC.send(sender, "  <gray>Total Left   <white>» <green>" + (total == FlyManager.UNLIMITED ? "Unlimited" : FlyManager.formatTime(total)));
+        CC.send(sender, "  <gray>Resets at    <white>» <gray>4:00 AM IST daily");
+    }
+
+    @Command("fly resetdaily")
+    @Description("Manually trigger the 4am daily flight reset for all players")
+    public void resetDaily(CommandSender sender) {
+        if (!sender.hasPermission("bharatcore.fly.admin")) {
+            CC.send(sender, "<red>You don't have permission to do this!");
+            return;
+        }
+        CC.send(sender, "<yellow>Triggering daily flight reset...");
+        plugin.getDatabaseManager().getExecutor().execute(() -> {
+            plugin.getFlyManager().performDailyReset();
+            CC.send(sender, "<green>Daily flight reset complete. All elapsed counters cleared.");
+        });
+        plugin.getAuditManager().log(sender, "FLY_RESET", "Manual daily reset triggered");
     }
 }

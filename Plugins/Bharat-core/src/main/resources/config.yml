@@ -4,6 +4,9 @@
 # Disabling a module entirely halts its logic and commands.
 # ==========================================
 modules:
+  # Staff Jail System
+  jail: true
+
   # Combat Logger: Prevents players from running away from PvP.
   combat: true
 
@@ -55,8 +58,12 @@ modules:
   announcements: true
 
   # Enables moderation and admin utilities.
-  # Commands: /vanish, /fly, /flyspeed, /walkspeed, /gm (and gamemode aliases)
+  # Commands: /vanish, /flyspeed, /walkspeed, /gm (and gamemode aliases)
   staff: true
+
+  # Enables the unified flight module (time-based temp-fly and unlimited staff fly)
+  # Commands: /fly, /fly addtime, /fly settime
+  flight: true
 
   # Enables "pinging" players in chat when typing their name, playing a sound.
   # Commands: /togglementions
@@ -148,6 +155,15 @@ storage:
   # Delays loading player data slightly on join to allow previous server quit-saves to complete.
   join-load-delay-ms: 300
 
+# ==========================================
+# Redis Configuration (For cross-server sync)
+# ==========================================
+redis:
+  enabled: false
+  host: "localhost"
+  port: 6379
+  password: ""
+
 server-name: "BharatMC"
 
 # ==========================================
@@ -170,12 +186,12 @@ chat-settings:
       - "<#7AFB00><bold>{player_name}'s Statistics"
       - "<gray>STATISTICS"
       - ""
-      - "<red>❤ <white>Hearts: <red>%player_health_rounded%"
+      - "<red>� � <white>Hearts: <red>%player_health_rounded%"
       - "<#fdd835>⌛ <white>Playtime: <#fdd835>%bharatcore_playtime_formatted%"
       - "<#7AFB00>★ <white>Rank: %luckperms_prefix%"
       - "<#42a5f5>🔎 <white>First Join: <gray>%player_first_join_date%"
       - "<#66bb6a>💰 <white>Balance: <#66bb6a>%vault_eco_balance_formatted%"
-      - "<#9e9e9e>☠ <white>Deaths: <#9e9e9e>%bharatcore_deaths%"
+      - "<#9e9e9e>�  <white>Deaths: <#9e9e9e>%bharatcore_deaths%"
       - "<#DC143C>⚔ <white>Kills: <#DC143C>%bharatcore_kills%"
       - "<#A303F9>✧ <white>Shards: <#A303F9>%bharatcore_shards%"
       - ""
@@ -216,38 +232,38 @@ chat-settings:
     # Required Permission: bharatcore.emoji.<key without colons>
     # Alternatively: bharatcore.emoji.* to use all
     # ------------------
-    "<3": "❤"
+    "<3": "� �"
     ":)": "😊"
     ":(": "☹"
     ":D": "😄"
     ":>": "😉"
-    ":star:": "⭐"
-    ":skull:": "☠"
+    ":star:": "� "
+    ":skull:": "� "
     ":smile:": "😊"
     ":fire:": "🔥"
     ":check:": "✔"
     ":cross:": "✖"
-    ":warning:": "⚠"
+    ":warning:": "� "
     ":peace:": "✌"
     ":music:": "♫"
     ":sun:": "☀"
     ":moon:": "☾"
-    ":cloud:": "☁"
+    ":cloud:": "� "
     ":umbrella:": "☂"
     ":snowman:": "☃"
     ":coffee:": "☕"
     ":sword:": "⚔"
     ":shield:": "🛡"
-    ":pickaxe:": "⛏"
-    ":bow:": "🏹"
+    ":pickaxe:": "� "
+    ":bow:": "� �"
     ":crown:": "♚"
     ":gem:": "💎"
     ":money:": "💲"
     ":clock:": "⌚"
-    ":heart_eyes:": "😍"
+    ":heart_eyes:": "� "
     ":laughing:": "😆"
     ":sad:": "☹"
-    ":angry:": "😠"
+    ":angry:": "� "
     ":poop:": "💩"
     ":ghost:": "👻"
     ":alien:": "👽"
@@ -258,13 +274,13 @@ chat-settings:
     ":thinking:": "🤔"
     ":cool:": "😎"
     ":ok:": "👌"
-    ":clap:": "👏"
+    ":clap:": "� "
     ":eyes:": "👀"
     ":100:": "💯"
     ":party:": "🎉"
     ":shrug:": "¯\\_(ツ)_/¯"
-    ":tableflip:": "(╯°□°）╯︵ ┻━┻"
-    ":heart:": "❤"
+    ":tableflip:": "(╯°□°）╯︵ ┻� ┻"
+    ":heart:": "� �"
     ":broken_heart:": "💔"
     ":crying:": "😢"
     ":joy:": "😂"
@@ -334,11 +350,11 @@ chat-settings:
     permission-targeted: "broadcast.targeted" # For /alert <player>
 
     # Formats (MiniMessage support)
-    chat-format: "<#5C8CFB>&lʙʀᴏᴀᴅᴄᴀsᴛ &7• &f{message}"
-    actionbar-format: "<#5C8CFB>&lʙʀᴏᴀᴅᴄᴀsᴛ &7• &f{message}"
+    chat-format: "<#5C8CFB>&lB R O A D C A S T &7? &f{message}"
+    actionbar-format: "<#5C8CFB>&lB R O A D C A S T &7? &f{message}"
     
     # Use | for Title/Subtitle split
-    title-format: "<#5C8CFB>&lʙʀᴏᴀᴅᴄᴀsᴛ|<white>{message}"
+    title-format: "<#5C8CFB>&lB R O A D C A S T | <white>{message}"
     
     # Targeted Alert Formats (e.g., /alert <player> warn <msg>)
     # These are only seen by the TARGETED player
@@ -406,7 +422,7 @@ announcement-settings:
       - ""
       - " <white>This is Economy Survival, <#66bb6a>Player Economy"
       - " <#fdd835>Balanced System<gray>, Everything like Vanilla."
-      - " <#DC143C>Enjoy <#DC143C>❤"
+      - " <#DC143C>Enjoy <#DC143C>� �"
       - ""
       - " <white>bharatmc.net"
 
@@ -608,10 +624,10 @@ void-spawn-settings:
   sound: "entity.enderman.teleport"
   
   # Show a message? (Leave empty to disable)
-  message: "<red>⚠ <gray>You fell into the void and were teleported back to spawn!"
+  message: "<red>�  <gray>You fell into the void and were teleported back to spawn!"
   
   # Message shown when teleported to a safe location in a non-whitelisted world
-  safe-location-message: "<yellow>⚠ <gray>You fell into the void and were teleported to a safe location!"
+  safe-location-message: "<yellow>�  <gray>You fell into the void and were teleported to a safe location!"
 
 # ==========================================
 # Combat Logger Module
@@ -641,3 +657,20 @@ security:
   allowed-owners:
     - "brdshado"
     - "roizplayz"
+
+
+  # -----------------
+  # Vote Reminder Settings
+  # -----------------
+  vote-reminder:
+    enabled: true
+    delay-seconds: 15
+    # The message supports MiniMessage formatting and PlaceholderAPI placeholders.
+    message:
+      - ""
+      - "<#00d2ff><bold>? VOTE REMINDER</bold>"
+      - "<white>You have voted <#00d2ff>%VotingPlugin_Daily_Total%<white> times today!"
+      - "<white>Bonus Claimed: <#00d2ff>%VotingPlugin_Daily_Bonus%"
+      - "<white>Type <#00d2ff>/vote <white>to vote and get rewards!"
+      - ""
+

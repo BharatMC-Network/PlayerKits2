@@ -14,26 +14,40 @@ public class ItemSerializer {
 
     public static String inventoryToBase64(Inventory inventory) {
         try {
-            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-            BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream);
-            
-            dataOutput.writeInt(inventory.getSize());
-            
-            for (int i = 0; i < inventory.getSize(); i++) {
-                dataOutput.writeObject(inventory.getItem(i));
+            byte[] bytes = ItemStack.serializeItemsAsBytes(inventory.getContents());
+            return "V2:" + java.util.Base64.getEncoder().encodeToString(bytes);
+        } catch (Throwable t) { // Catch NoSuchMethodError just in case
+            // Fallback to legacy if method doesn't exist
+            try {
+                ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+                BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream);
+                
+                dataOutput.writeInt(inventory.getSize());
+                
+                for (int i = 0; i < inventory.getSize(); i++) {
+                    dataOutput.writeObject(inventory.getItem(i));
+                }
+                
+                dataOutput.close();
+                return Base64Coder.encodeLines(outputStream.toByteArray());
+            } catch (Exception e) {
+                e.printStackTrace();
+                return "";
             }
-            
-            dataOutput.close();
-            return Base64Coder.encodeLines(outputStream.toByteArray());
-        } catch (Exception e) {
-            e.printStackTrace();
-            return "";
         }
     }
 
     public static void base64ToInventory(String data, Inventory inventory) {
         if (data == null || data.isEmpty()) return;
         try {
+            if (data.startsWith("V2:")) {
+                byte[] decoded = java.util.Base64.getDecoder().decode(data.substring(3));
+                ItemStack[] items = ItemStack.deserializeItemsFromBytes(decoded);
+                inventory.setContents(items);
+                return;
+            }
+
+            // Legacy decode
             ByteArrayInputStream inputStream = new ByteArrayInputStream(Base64Coder.decodeLines(data));
             BukkitObjectInputStream dataInput = new BukkitObjectInputStream(inputStream);
             

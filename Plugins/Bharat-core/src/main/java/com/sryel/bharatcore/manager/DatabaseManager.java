@@ -6,9 +6,11 @@ import com.sryel.bharatcore.BharatCore;
 
 import java.io.File;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.UUID;
 
 public class DatabaseManager {
 
@@ -129,6 +131,24 @@ public class DatabaseManager {
                     "is_nicked BOOLEAN DEFAULT FALSE, " +
                     "last_join TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
 
+            stmt.execute("CREATE TABLE IF NOT EXISTS bharat_profiles (" +
+                    "uuid VARCHAR(36) PRIMARY KEY, " +
+                    "name VARCHAR(16) NOT NULL, " +
+                    "first_login BIGINT NOT NULL, " +
+                    "last_login BIGINT NOT NULL, " +
+                    "playtime BIGINT DEFAULT 0, " +
+                    "tokens BIGINT DEFAULT 0, " +
+                    "jail_count INT DEFAULT 0" +
+                    ")");
+            
+            // Add jail_count and last_jailed_at if missing
+            try {
+                stmt.execute("ALTER TABLE bharat_profiles ADD COLUMN jail_count INT DEFAULT 0");
+            } catch (SQLException ignored) {}
+            try {
+                stmt.execute("ALTER TABLE bharat_profiles ADD COLUMN last_jailed_at BIGINT DEFAULT 0");
+            } catch (SQLException ignored) {}
+
             // Table Updates & Migrations
             executeAlter(stmt, "bharat_stats", "ADD COLUMN spear_kills INT DEFAULT 0");
             executeAlter(stmt, "bharat_stats", "ADD COLUMN mentions_enabled BOOLEAN DEFAULT TRUE");
@@ -157,6 +177,7 @@ public class DatabaseManager {
             executeAlter(stmt, "bharat_stats", "ADD COLUMN god_time_seconds BIGINT DEFAULT 0");
             executeAlter(stmt, "bharat_stats", "ADD COLUMN fly_time_limit BIGINT DEFAULT -1");
             executeAlter(stmt, "bharat_stats", "ADD COLUMN fly_time_elapsed BIGINT DEFAULT 0");
+            executeAlter(stmt, "bharat_stats", "ADD COLUMN fly_time_bank BIGINT DEFAULT 0");
             executeAlter(stmt, "bharat_stats", "ADD COLUMN team_cooldown_expiry BIGINT DEFAULT 0");
 
             // Shard Shop Table
@@ -265,13 +286,38 @@ public class DatabaseManager {
                         "sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
             } else {
                 stmt.execute("CREATE TABLE IF NOT EXISTS bharat_team_mailbox (" +
-                        "id INT AUTO_INCREMENT PRIMARY KEY, " +
-                        "team_id VARCHAR(36), " +
-                        "sender_name VARCHAR(16), " +
-                        "item_data TEXT, " +
-                        "sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
+                    "id INT AUTO_INCREMENT PRIMARY KEY, " +
+                    "team_id VARCHAR(36) NOT NULL, " +
+                    "sender_name VARCHAR(16) NOT NULL, " +
+                    "item_data TEXT NOT NULL, " +
+                    "sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, " +
+                    "FOREIGN KEY (team_id) REFERENCES bharat_teams(leader_uuid) ON DELETE CASCADE" +
+                    ")");
             }
             stmt.execute("CREATE INDEX IF NOT EXISTS idx_team_mailbox_team ON bharat_team_mailbox (team_id)");
+
+            // Jail Module
+            stmt.execute("CREATE TABLE IF NOT EXISTS bharat_jails (" +
+                    "name VARCHAR(32) PRIMARY KEY, " +
+                    "world VARCHAR(64), " +
+                    "min_x DOUBLE PRECISION, min_y DOUBLE PRECISION, min_z DOUBLE PRECISION, " +
+                    "max_x DOUBLE PRECISION, max_y DOUBLE PRECISION, max_z DOUBLE PRECISION, " +
+                    "spawn_x DOUBLE PRECISION, spawn_y DOUBLE PRECISION, spawn_z DOUBLE PRECISION, " +
+                    "spawn_yaw FLOAT, spawn_pitch FLOAT" +
+                    ")");
+
+            stmt.execute("CREATE TABLE IF NOT EXISTS bharat_jail_data (" +
+                    "uuid VARCHAR(36) PRIMARY KEY, " +
+                    "jail_name VARCHAR(32) NOT NULL, " +
+                    "time_left BIGINT NOT NULL, " +
+                    "initial_time BIGINT NOT NULL, " +
+                    "blocks_left INT DEFAULT 0, " +
+                    "reason VARCHAR(255), " +
+                    "jailed_by VARCHAR(36), " +
+                    "jailed_at BIGINT NOT NULL, " +
+                    "previous_inventory TEXT, " +
+                    "FOREIGN KEY (uuid) REFERENCES bharat_profiles(uuid) ON DELETE CASCADE" +
+                    ")");
 
             // Team Ally Table
             stmt.execute("CREATE TABLE IF NOT EXISTS bharat_team_allies (" +
@@ -432,5 +478,48 @@ public class DatabaseManager {
         plugin.getLogger().info("Closing database connection pool...");
         if (dataSource != null) dataSource.close();
         plugin.getLogger().info("Storage system shutdown complete.");
+    }
+    public void runQuery(String sql, java.util.function.Consumer<ResultSet> action, Object... params) {
+        try (Connection con = getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            for (int i = 0; i < params.length; i++) {
+                ps.setObject(i + 1, params[i]);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                action.accept(rs);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public UUID getUUIDFromName(String name) {
+        try (Connection con = getConnection();
+             PreparedStatement ps = con.prepareStatement("SELECT uuid FROM bharat_stats WHERE player_name = ? COLLATE NOCASE")) {
+            ps.setString(1, name);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return UUID.fromString(rs.getString("uuid"));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public String getNameFromUUID(UUID uuid) {
+        try (Connection con = getConnection();
+             PreparedStatement ps = con.prepareStatement("SELECT player_name FROM bharat_stats WHERE uuid = ?")) {
+            ps.setString(1, uuid.toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("player_name");
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 }

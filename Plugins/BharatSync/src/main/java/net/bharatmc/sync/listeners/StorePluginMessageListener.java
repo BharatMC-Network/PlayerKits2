@@ -381,9 +381,11 @@ public class StorePluginMessageListener implements PluginMessageListener {
             
             // CRITICAL: Log the purchase broadcast details
             plugin.getLogger().info("📢 PURCHASE BROADCAST RECEIVED: " + playerName + " purchased " + itemName + " on " + server);
-            // Broadcast system removed
-            
-        } catch (Exception e) {
+                        // Public broadcast -- no players needed online
+            String purchaseMsg = "<gold><bold>\u2B50 NEW PURCHASE!</bold></gold> <yellow>" + playerName + "</yellow> <gray>just bought</gray> <green>" + itemName + "</green><gray>!</gray> <dark_gray>[" + server + "]</dark_gray>";
+            net.bharatmc.sync.util.MiniMessageUtil.broadcast(purchaseMsg);
+        }
+        catch (Exception e) {
             plugin.getLogger().severe("❌ Error processing purchase broadcast: " + e.getMessage());
             if (plugin.getConfigManager().isDebugMode()) {
                 plugin.getLogger().severe("Stacktrace: " + e.toString());
@@ -411,7 +413,15 @@ public class StorePluginMessageListener implements PluginMessageListener {
             
             // Extract placeholders if provided
             Map<String, String> placeholders = extractPlaceholders(data);
-            // Broadcast system removed
+
+            String _grpMsg = data.has("message") && !data.get("message").isJsonNull()
+                ? data.get("message").getAsString() : null;
+            if (_grpMsg != null && !_grpMsg.trim().isEmpty()) {
+                for (Map.Entry<String, String> _ph : placeholders.entrySet()) {
+                    _grpMsg = _grpMsg.replace("{" + _ph.getKey() + "}", _ph.getValue());
+                }
+                net.bharatmc.sync.util.MiniMessageUtil.broadcast(_grpMsg);
+            }
             
         } catch (Exception e) {
             plugin.getLogger().severe("❌ Error processing group broadcast: " + e.getMessage());
@@ -468,7 +478,15 @@ public class StorePluginMessageListener implements PluginMessageListener {
                 plugin.getLogger().warning("⚠️ Server event missing event name");
                 return;
             }
-            // Broadcast system removed
+
+            String _evTitle = data.has("title") && !data.get("title").isJsonNull() ? data.get("title").getAsString() : eventName;
+            String _evDesc  = data.has("description") && !data.get("description").isJsonNull() ? data.get("description").getAsString() : "";
+            String _evLink  = data.has("link") && !data.get("link").isJsonNull() ? data.get("link").getAsString() : "https://bharatmc.net/events";
+            String _evStat  = data.has("status") && !data.get("status").isJsonNull() ? data.get("status").getAsString() : "live";
+            plugin.getLogger().info("🎉 EVENT BROADCAST: " + _evTitle + " (" + _evStat + ")");
+            if (plugin.getBroadcastManager() != null) {
+                plugin.getBroadcastManager().broadcastEvent(_evTitle, _evDesc, _evLink, _evStat);
+            }
             
         } catch (Exception e) {
             plugin.getLogger().severe("❌ Error processing server event: " + e.getMessage());
