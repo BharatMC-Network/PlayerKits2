@@ -56,6 +56,11 @@ public class BMCCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String alias, String[] args) {
+        if (command.getName().equalsIgnoreCase("events")) {
+            handleEventsCommand(sender);
+            return true;
+        }
+
         if (args.length == 0) {
             // If invoked as /store with no args, show store link instead of help
             if (alias.equalsIgnoreCase("store")) {
@@ -134,11 +139,32 @@ public class BMCCommand implements CommandExecutor, TabCompleter {
                 }
                 break;
 
+
+            case "events":
+            case "event":
+                handleEventsCommand(sender);
+                break;
+
             case "broadcast":
                 if (sender.hasPermission("bmc.admin.broadcast")) {
                     handleBroadcastCommand(sender, args);
                 } else {
                     plugin.getMessageManager().sendMessage(sender, "bmc.no_permission");
+                }
+                break;
+
+            case "test-reminder":
+                if (sender instanceof org.bukkit.entity.Player) {
+                    if (sender.hasPermission("bmc.admin.broadcast")) {
+                        org.bukkit.entity.Player p = (org.bukkit.entity.Player) sender;
+                        p.sendMessage("Testing Vote Reminder manually...");
+                        // Trigger join logic
+                        new net.bharatmc.sync.listeners.VoteReminderManager(plugin).onPlayerJoin(
+                            new org.bukkit.event.player.PlayerJoinEvent(p, null)
+                        );
+                    } else {
+                        plugin.getMessageManager().sendMessage(sender, "bmc.no_permission");
+                    }
                 }
                 break;
 
@@ -1312,14 +1338,52 @@ public class BMCCommand implements CommandExecutor, TabCompleter {
         });
     }
 
+
+    private void handleEventsCommand(CommandSender sender) {
+        if (plugin.getBroadcastManager() == null) {
+            net.bharatmc.sync.util.MiniMessageUtil.sendMessage(
+                sender instanceof Player ? (Player)sender : null,
+                "<red>Event system is currently offline.</red>"
+            );
+            return;
+        }
+
+        java.util.Collection<net.bharatmc.sync.broadcast.BroadcastManager.CachedEvent> active = plugin.getBroadcastManager().getActiveEvents();
+        if (active.isEmpty()) {
+            String msg = "<gray>There are currently no active events.</gray><br><gray>Keep updated at </gray><aqua><click:open_url:'https://bharatmc.net/events'><u>bharatmc.net/events</u></click></aqua>";
+            if (sender instanceof Player) {
+                net.bharatmc.sync.util.MiniMessageUtil.sendMessage((Player)sender, msg);
+            } else {
+                sender.sendMessage("There are currently no active events. Keep updated at https://bharatmc.net/events");
+            }
+            return;
+        }
+
+        if (sender instanceof Player) {
+            Player p = (Player)sender;
+            for (net.bharatmc.sync.broadcast.BroadcastManager.CachedEvent ev : active) {
+                plugin.getBroadcastManager().sendEventToPlayer(p, ev);
+            }
+        } else {
+            sender.sendMessage("Active Events:");
+            for (net.bharatmc.sync.broadcast.BroadcastManager.CachedEvent ev : active) {
+                sender.sendMessage("- " + ev.title + " (" + ev.status + ")");
+            }
+        }
+    }
+
     /**
      * Handle reload command (admin only)
+
      */
     private void handleReloadCommand(CommandSender sender) {
         try {
             plugin.getConfigManager().loadConfig();
             plugin.getConfigManager().reloadVerificationConfig();
+
             plugin.getConfigManager().reloadCoinsConfig();
+            if (plugin.getBroadcastManager() != null) plugin.getBroadcastManager().reload();
+            if (plugin.getRedisSyncManager() != null) plugin.getRedisSyncManager().requestEventSync();
             plugin.getMessageManager().reload(); // FIX: Added to reload messages.yml
             plugin.getMessageManager().sendMessage(sender, "bmc.reload_success");
         } catch (Exception e) {

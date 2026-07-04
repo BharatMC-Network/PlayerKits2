@@ -123,6 +123,39 @@ public class RedisSyncManager {
         subscriberThread.start();
     }
 
+    public void requestEventSync() {
+        if (!enabled || jedisPool == null) return;
+        plugin.getFoliaLib().getImpl().runAsync((task) -> {
+            try (Jedis jedis = jedisPool.getResource()) {
+                JsonObject obj = new JsonObject();
+                obj.addProperty("type", "EVENT_SYNC_REQUEST");
+                obj.addProperty("server", plugin.getConfigManager().getServerName());
+                jedis.publish("bharatmc:global:commands", obj.toString());
+                plugin.getLogger().info("Sent EVENT_SYNC_REQUEST to backend.");
+            } catch (Exception e) {
+                plugin.getLogger().warning("Failed to request event sync from Redis: " + e.getMessage());
+            }
+        });
+    }
+
+    public void requestVoteStatus(String playerName) {
+        if (!enabled || jedisPool == null) return;
+        plugin.getFoliaLib().getImpl().runAsync((task) -> {
+            try (Jedis jedis = jedisPool.getResource()) {
+                JsonObject obj = new JsonObject();
+                obj.addProperty("type", "VOTE_STATUS_REQUEST");
+                obj.addProperty("player", playerName);
+                obj.addProperty("server", plugin.getConfigManager().getServerName());
+                jedis.publish("bharatmc:global:commands", obj.toString());
+                if (plugin.getConfigManager().isDebugMode()) {
+                    plugin.getLogger().info("Sent VOTE_STATUS_REQUEST to backend for " + playerName);
+                }
+            } catch (Exception e) {
+                plugin.getLogger().warning("Failed to request vote status from Redis: " + e.getMessage());
+            }
+        });
+    }
+
     private void handleMessage(String channel, String message) {
         try {
             JsonObject data = new JsonParser().parse(message).getAsJsonObject();
@@ -282,6 +315,7 @@ public class RedisSyncManager {
         });
     }
 
+
     public void shutdown() {
         this.enabled = false;
         if (currentPubSub != null && currentPubSub.isSubscribed()) {
@@ -294,4 +328,8 @@ public class RedisSyncManager {
         plugin.getLogger().info("🔴 Redis Engine shut down.");
     }
 }
+
+
+
+
 
