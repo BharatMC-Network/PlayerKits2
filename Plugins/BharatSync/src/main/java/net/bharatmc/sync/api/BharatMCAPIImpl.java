@@ -33,17 +33,49 @@ public class BharatMCAPIImpl implements BharatMCAPI {
         }
     }
 
+    /**
+     * Fallback mapping from class package prefix → plugin name.
+     * Used when JavaPlugin.getProvidingPlugin() cannot resolve the class
+     * (e.g. plugins using custom classloaders like AxAPI).
+     */
+    private static final java.util.Map<String, String> CLASS_PREFIX_TO_PLUGIN = new java.util.LinkedHashMap<>();
+    static {
+        CLASS_PREFIX_TO_PLUGIN.put("com.artillexstudios.axvaults.", "AxVaults");
+        CLASS_PREFIX_TO_PLUGIN.put("net.bharatmc.sync.",             "BharatSync");
+        CLASS_PREFIX_TO_PLUGIN.put("net.bharatmc.vote.",             "BharatMCVoteVelocity");
+    }
+
     private void checkAccess() {
         StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
 
         for (StackTraceElement element : stackTrace) {
             String className = element.getClassName();
-            // Skip internals
+            // Skip JVM/Bukkit internals and our own API package
             if (className.startsWith("net.bharatmc.sync.api") ||
                     className.startsWith("java.") ||
+                    className.startsWith("jdk.") ||
                     className.startsWith("sun.") ||
-                    className.startsWith("org.bukkit.")) {
+                    className.startsWith("org.bukkit.") ||
+                    className.startsWith("com.google.common.") ||
+                    className.contains("$$Lambda") ||
+                    className.contains("$anon")) {
                 continue;
+            }
+
+            // Fast-path: check class prefix → plugin name mapping first.
+            // This handles plugins with custom classloaders (e.g. AxVaults via AxAPI)
+            // where getProvidingPlugin() throws IllegalArgumentException.
+            for (java.util.Map.Entry<String, String> entry : CLASS_PREFIX_TO_PLUGIN.entrySet()) {
+                if (className.startsWith(entry.getKey())) {
+                    String mappedPlugin = entry.getValue();
+                    if (allowedPlugins.contains(mappedPlugin)) {
+                        return; // Authorized via prefix mapping
+                    }
+                    plugin.getLogger().warning(
+                            "⛔ Blocked API access from unauthorized plugin (prefix): " + mappedPlugin + " (Class: " + className + ")");
+                    throw new SecurityException(
+                            "Unauthorized API access from plugin: " + mappedPlugin + ". This API is internal.");
+                }
             }
 
             try {
@@ -56,15 +88,10 @@ public class BharatMCAPIImpl implements BharatMCAPI {
 
                 // Allow only specific plugin names
                 // Since Bukkit enforces unique plugin names, a malicious plugin cannot use
-                // these names
-                // as long as the legitimate plugins are installed.
-                // Allow only specific plugin names
+                // these names as long as the legitimate plugins are installed.
                 if (allowedPlugins.contains(pluginName)) {
                     return; // Authorized - explicitly whitelisted
                 }
-
-                // Remove the "BharatMC" prefix auto-allowance entirely.
-                // Strict whitelist only.
 
                 plugin.getLogger().warning(
                         "⛔ Blocked API access from unauthorized plugin: " + pluginName + " (Class: " + className + ")");
@@ -75,17 +102,12 @@ public class BharatMCAPIImpl implements BharatMCAPI {
                 // If we can't find the class, we can't verify the plugin. Fail safe.
                 continue;
             } catch (IllegalArgumentException e) {
-                // Not a plugin class? Continue searching up stack.
+                // Not a standard plugin class (e.g. library classloader).
+                // Already handled by prefix mapping above; skip.
                 continue;
             }
         }
         // If we reach here, we couldn't verify a widely trusted source.
-        // However, we might have just skipped everything.
-        // Generous fallback: if we are here, we probably didn't find a caller plugin.
-        // But for security, we should probably default to allow ONLY if we matched
-        // nothing suspicious?
-        // No, fail safe: strictly require a match.
-        // But wait, what if run from main thread/console command wrapper?
         // Let's rely on the loop finding the match.
     }
 
