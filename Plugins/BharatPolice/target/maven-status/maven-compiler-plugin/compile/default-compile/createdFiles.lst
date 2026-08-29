@@ -1,0 +1,12 @@
+com\sryel\bharatpolice\manager\ConfigManager.class
+com\sryel\bharatpolice\commands\WarrantCommand.class
+com\sryel\bharatpolice\gui\BlackMarketGUI.class
+com\sryel\bharatpolice\manager\FirManager.class
+com\sryel\bharatpolice\commands\PoliceCommand.class
+com\sryel\bharatpolice\commands\BlackMarketCommand.class
+com\sryel\bharatpolice\manager\WarrantManager.class
+com\sryel\bharatpolice\model\BlackMarketItem.class
+com\sryel\bharatpolice\manager\BlackMarketManager.class
+com\sryel\bharatpolice\commands\FirCommand.class
+com\sryel\bharatpolice\BharatPolice.class
+com\sryel\bharatpolice\manager\PoliceManager.class

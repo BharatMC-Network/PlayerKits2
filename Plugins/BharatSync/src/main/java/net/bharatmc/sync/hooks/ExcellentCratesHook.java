@@ -142,7 +142,7 @@ public class ExcellentCratesHook {
         if (!enabled) return FAIL;
         
         // If player is online, use online method
-        Player player = Bukkit.getPlayer(playerName);
+        Player player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(playerName);
         if (player != null) return giveKey(player, keyId, amount);
         
         // If offline and we have the user method

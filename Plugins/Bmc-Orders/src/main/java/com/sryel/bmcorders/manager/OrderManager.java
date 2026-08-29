@@ -57,17 +57,26 @@ public class OrderManager {
     }
 
     /**
-     * Returns the max orders allowed for this player (checks order.limit.X permissions).
+     * Returns the max orders allowed for this player.
+     * Dynamically scans effective permissions for order.limit.<number>,
+     * taking the highest value found (same approach as BMCAuction).
      */
     public int getMaxOrders(Player player) {
         if (player.hasPermission("order.admin")) return Integer.MAX_VALUE;
-        for (int limit : new int[]{44,43,42,41,40,30,20,15,10,5,3,2,1}) {
-            if (player.hasPermission("order.limit." + limit)) return limit;
+        int limit = plugin.getConfig().getInt("default-max-orders", 5);
+        for (org.bukkit.permissions.PermissionAttachmentInfo perm : player.getEffectivePermissions()) {
+            String node = perm.getPermission().toLowerCase();
+            if (node.startsWith("order.limit.")) {
+                try {
+                    int val = Integer.parseInt(node.replace("order.limit.", ""));
+                    if (val > limit) limit = val;
+                } catch (NumberFormatException ignored) {}
+            }
         }
-        return plugin.getConfig().getInt("default-max-orders", 5);
+        return limit;
     }
 
-    /** Create a new order — deducts money, persists, caches, announces. */
+    /** Create a new order â€” deducts money, persists, caches, announces. */
     public boolean createOrder(Player player, ItemStack item, int amount, double pricePerItem) {
         double totalCost = amount * pricePerItem;
 

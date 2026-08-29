@@ -216,7 +216,7 @@ public class RedisSyncManager {
                             // Backward compatibility: If an older node sends a personal message on the global broadcast channel
                             if (data.has("targetPlayer") && coloredMsg != null) {
                                 String targetName = data.get("targetPlayer").getAsString();
-                                org.bukkit.entity.Player p = plugin.getServer().getPlayerExact(targetName);
+                                org.bukkit.entity.Player p = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(targetName);
                                 if (p != null && p.isOnline()) {
                                     p.sendMessage(coloredMsg);
                                 }
@@ -238,7 +238,7 @@ public class RedisSyncManager {
                     String targetName = data.get("targetPlayer").getAsString();
                     String coloredMsg = org.bukkit.ChatColor.translateAlternateColorCodes('&', chatMsg);
                     plugin.getServer().getScheduler().runTask(plugin, () -> {
-                        org.bukkit.entity.Player p = plugin.getServer().getPlayerExact(targetName);
+                        org.bukkit.entity.Player p = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(targetName);
                         if (p != null && p.isOnline()) {
                             p.sendMessage(coloredMsg);
                         }
@@ -246,15 +246,28 @@ public class RedisSyncManager {
                 }
             }
             
-            // 2. Handle Instant Commands
+            // 2. Handle Instant Commands and Responses
             else if (channel.equals(commandChannel)) {
+                if (data.has("type") && data.get("type").getAsString().equals("VOTE_STATUS_RESPONSE")) {
+                    String player = data.has("player") ? data.get("player").getAsString() : null;
+                    if (player != null && data.has("data")) {
+                        JsonObject statusData = data.getAsJsonObject("data");
+                        org.bukkit.entity.Player p = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(player);
+                        if (p != null) {
+                            plugin.getVoteReminderManager().triggerReminder(p, statusData);
+                        }
+                    }
+                    return;
+                }
+
                 CommandJob job = new CommandJob(data);
                 plugin.getLogger().info("⚡ [Redis] Incoming reward for: " + job.getPlayer());
                 
                 plugin.getServer().getScheduler().runTask(plugin, () -> {
                     boolean success = plugin.getJobManager().processCommandJob(job);
                     if (success) {
-                        sendDeliveryConfirmation(job.getId(), job.getPlayer());
+                        // Already covered by handleExecutionSuccess, but keeping it here for instant delivery commands just in case
+                        sendDeliveryConfirmation(job.getId(), job.getPlayer(), "SUCCESS");
                     }
                 });
             }
@@ -263,7 +276,7 @@ public class RedisSyncManager {
         }
     }
 
-    public void sendDeliveryConfirmation(String jobId, String playerName) {
+    public void sendDeliveryConfirmation(String jobId, String playerName, String status) {
         if (!enabled || jedisPool == null) return;
         
         plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
@@ -273,7 +286,7 @@ public class RedisSyncManager {
                 response.addProperty("player", playerName);
                 response.addProperty("server", plugin.getConfigManager().getServerName());
                 response.addProperty("timestamp", System.currentTimeMillis());
-                response.addProperty("status", "SUCCESS");
+                response.addProperty("status", status);
                 
                 jedis.publish("bharatsync:delivery_updates", response.toString());
             } catch (Exception e) {

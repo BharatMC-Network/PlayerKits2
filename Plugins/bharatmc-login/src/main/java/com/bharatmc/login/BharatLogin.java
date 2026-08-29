@@ -1,7 +1,6 @@
 package com.bharatmc.login;
 
 import com.bharatmc.login.command.AuthCommand;
-import com.bharatmc.login.command.AuthCommands;
 import com.bharatmc.login.database.DatabaseManager;
 import com.bharatmc.login.database.RedisManager;
 import com.bharatmc.login.limbo.LimboHandler;
@@ -66,7 +65,7 @@ public class BharatLogin {
     @Getter private RedisManager redisManager;
     @Getter private LimboHandler limboHandler;
     @Getter private Map<String, Object> config;
-    @Getter private AuthCommands authCommands;
+    @Getter private com.bharatmc.login.command.UserCommandRouter authCommands;
     @Getter private AuthCommand adminCommands;
 
     @Getter private static BharatLogin instance;
@@ -127,29 +126,9 @@ public class BharatLogin {
             // Load Forbidden Passwords Dictionary into memory for O(1) checks
             com.bharatmc.login.util.ForbiddenPasswords.load(this);
 
-            // DISCORD BRIDGE: Listen for "Approved" messages from the Bot
-            this.redisManager.subscribeToDiscordResponses(payload -> {
-                try {
-                    // Payload format: "uuid:ip"
-                    String[] parts = payload.split(":");
-                    if (parts.length < 2) return;
-                    UUID uuid = UUID.fromString(parts[0]);
-                    String ip = parts[1];
 
-                    // Dispatch to Velocity Scheduler to be thread-safe (fixes H1 & L3)
-                    server.getScheduler().buildTask(this, () -> {
-                        Player player = server.getPlayer(uuid).orElse(null);
-                        if (player != null && player.getRemoteAddress().getAddress().getHostAddress().equals(ip)) {
-                            logger.info("Discord 2FA: Player {} approved via Discord.", player.getUsername());
-                            redisManager.setSession(player.getUsername(), ip);
-                        }
-                    }).schedule();
-                } catch (IllegalArgumentException e) {
-                    logger.warn("Malformed Discord 2FA payload received: {}", payload);
-                } catch (Exception e) {
-                    logger.error("Error processing Discord 2FA response", e);
-                }
-            });
+
+
 
             // Admin Commands (/force...)
             this.adminCommands = new AuthCommand(this);
@@ -165,7 +144,7 @@ public class BharatLogin {
             }
 
             // User Commands
-            this.authCommands = new AuthCommands(this);
+            this.authCommands = new com.bharatmc.login.command.UserCommandRouter(this);
             com.velocitypowered.api.command.CommandMeta[] userMetas = new com.velocitypowered.api.command.CommandMeta[] {
                 server.getCommandManager().metaBuilder("login").aliases("l").plugin(this).build(),
                 server.getCommandManager().metaBuilder("register").aliases("reg").plugin(this).build(),
@@ -638,17 +617,19 @@ public class BharatLogin {
 
         boolean useLimbo = (boolean) config.getOrDefault("use-limbo", true);
         if (useLimbo) {
+            // Register a dummy server if it doesn't exist to allow safe background failure
+            if (server.getServer("auth-limbo-dummy").isEmpty()) {
+                server.registerServer(new com.velocitypowered.api.proxy.server.ServerInfo(
+                    "auth-limbo-dummy", new java.net.InetSocketAddress("127.0.0.1", 1)
+                ));
+            }
+
             if (!limboHandler.isInLimbo(player.getUniqueId())) {
                 limboHandler.capture(player);
             }
 
-            if (event.getInitialServer().isEmpty()) {
-                if (!server.getAllServers().isEmpty()) {
-                    event.setInitialServer(server.getAllServers().iterator().next());
-                } else {
-                    logger.warn("No backend nodes available for initial connection.");
-                }
-            }
+            // Set initial server to the dummy server to force a background TCP failure
+            server.getServer("auth-limbo-dummy").ifPresent(event::setInitialServer);
         }
     }
 
@@ -680,37 +661,39 @@ public class BharatLogin {
             return;
         }
 
-        // 4. Discord 2FA bridge — notify linked players (cached in Redis to avoid repeated DB hits)
-        String cacheKey  = "cache:discord_id:" + player.getUniqueId();
-        String cached    = redisManager.withCommands(cmd -> cmd.get(cacheKey));
-        String discordId;
-        if (cached != null) {
-            discordId = cached.equals("none") ? null : cached;
-        } else {
-            discordId = databaseManager.getDiscordId(player.getUniqueId());
-            // Cache result for 1 hour; "none" means no discord linked
-            final String discordIdFinal = discordId;
-            redisManager.execute(cmd -> cmd.setex(cacheKey, 3600, discordIdFinal != null ? discordIdFinal : "none"));
-        }
-        if (discordId != null) {
-            redisManager.sendDiscordAuthRequest(player.getUniqueId().toString(), player.getUsername(), currentIp, discordId);
-            player.sendMessage(AuthUtils.color(
-                    "§b[Security] §eA login request has been sent to your Discord DM. §fPlease approve it to join."));
-        }
 
-        // If the player is in Limbo, DENY the connection so Velocity doesn't try to connect to dummy-limbo-preventer!
+
+        // If the player is in Limbo and heading to the dummy server, ALLOW the event!
+        // We explicitly DO NOT return denied() here. If we return denied(), Velocity will think
+        // the initial connection was rejected and drop the player entirely!
+        // By allowing the event, we let the dummy TCP connection fail in the background, 
+        // which safely triggers FallbackPlayerEvent where they remain securely in Limbo.
         if (limboHandler != null && limboHandler.isInLimbo(player.getUniqueId())) {
-            event.setResult(ServerPreConnectEvent.ServerResult.denied());
+            // Let it fall through normally (allowed)
+            // The connection to 127.0.0.1:1 will fail naturally.
+        }
+    }
+
+    @Subscribe(order = com.velocitypowered.api.event.PostOrder.FIRST)
+    public void onFallback(com.velocitypowered.api.event.player.FallbackPlayerEvent event) {
+        // If the dummy server fails (which it always will), we catch it here.
+        // We return allowed() to tell Velocity that the fallback is handled natively.
+        // Since LimboAPI already spawned them in the virtual Limbo, they stay connected safely!
+        if (limboHandler != null && limboHandler.isInLimbo(event.getPlayer().getUniqueId())) {
+            event.setResult(com.velocitypowered.api.event.ResultedEvent.GenericResult.allowed());
         }
     }
 
     @Subscribe(order = com.velocitypowered.api.event.PostOrder.LAST)
     public void onPlayerKicked(KickedFromServerEvent event) {
         if (limboHandler != null && limboHandler.isInLimbo(event.getPlayer().getUniqueId())) {
-            // If the player is in the Limbo login state and gets kicked (e.g., NanoLimbo rejects their client version),
-            // we MUST force-disconnect them. Otherwise, Velocity's dynamic fallback system will catch the kick, 
-            // send them to a fallback lobby, trigger ServerPreConnectEvent, which redirects them BACK to Limbo,
-            // creating an infinite fallback loop that crashes the proxy.
+            // Only disconnect if the server is NOT the dummy server (e.g. they got kicked from a real server somehow)
+            if (event.getServer() != null && event.getServer().getServerInfo().getName().equals("auth-limbo-dummy")) {
+                // Return Notify so Velocity natively fires FallbackPlayerEvent for us, 
+                // which we then catch in onFallback to keep the player safely connected.
+                event.setResult(KickedFromServerEvent.Notify.create(Component.empty()));
+                return;
+            }
             event.setResult(KickedFromServerEvent.DisconnectPlayer.create(
                 event.getServerKickReason().orElse(AuthUtils.color("§cDisconnected during authentication."))
             ));
@@ -881,14 +864,17 @@ public class BharatLogin {
 
         // If it's a non-auth command, block it entirely for Limbo players
         if (inLimbo) {
+            if (alias.equals("recovery")) {
+                return; // Allow third-party recovery command to pass through natively
+            }
             event.setResult(CommandExecuteEvent.CommandResult.denied());
             player.sendMessage(AuthUtils.color("§cYou must authenticate before using commands!"));
         }
     }
 
-    @Subscribe
+    @Subscribe(order = com.velocitypowered.api.event.PostOrder.LAST)
     public void onGameProfileRequest(GameProfileRequestEvent event) {
-        String username = event.getUsername();
+        String username = event.getGameProfile().getName();
         if (username.startsWith(".") || username.startsWith("_")) {
             return; // Skip Bedrock players
         }
@@ -970,5 +956,17 @@ public class BharatLogin {
                 .filter(s -> s.getServerInfo().getName().startsWith(groupName))
                 .findFirst()
                 .orElse(null);
+    }
+    public void debug(String message, Object... args) {
+        Map<String, Object> debugCfg = getMap(config, "debug");
+        boolean isDebug = debugCfg != null && (boolean) debugCfg.getOrDefault("enabled", false);
+        if (isDebug) {
+            logger.info(message, args);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public java.util.Optional<Player> getPlayer(String username) {
+        return (java.util.Optional<Player>) (Object) server.getPlayer(username);
     }
 }

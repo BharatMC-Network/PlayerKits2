@@ -65,4 +65,42 @@ public class ItemSerializer {
             e.printStackTrace();
         }
     }
+
+    public static String itemToBase64(ItemStack item) {
+        if (item == null || item.getType() == org.bukkit.Material.AIR) return "";
+        try {
+            byte[] bytes = ItemStack.serializeItemsAsBytes(new ItemStack[]{item});
+            return "V2:" + java.util.Base64.getEncoder().encodeToString(bytes);
+        } catch (Throwable t) {
+            try {
+                ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+                BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream);
+                dataOutput.writeObject(item);
+                dataOutput.close();
+                return Base64Coder.encodeLines(outputStream.toByteArray());
+            } catch (Exception e) {
+                e.printStackTrace();
+                return "";
+            }
+        }
+    }
+
+    public static ItemStack base64ToItem(String data) {
+        if (data == null || data.isEmpty()) return new ItemStack(org.bukkit.Material.AIR);
+        try {
+            if (data.startsWith("V2:")) {
+                byte[] decoded = java.util.Base64.getDecoder().decode(data.substring(3));
+                ItemStack[] items = ItemStack.deserializeItemsFromBytes(decoded);
+                return items.length > 0 ? items[0] : new ItemStack(org.bukkit.Material.AIR);
+            }
+            ByteArrayInputStream inputStream = new ByteArrayInputStream(Base64Coder.decodeLines(data));
+            BukkitObjectInputStream dataInput = new BukkitObjectInputStream(inputStream);
+            ItemStack item = (ItemStack) dataInput.readObject();
+            dataInput.close();
+            return item != null ? item : new ItemStack(org.bukkit.Material.AIR);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ItemStack(org.bukkit.Material.AIR);
+        }
+    }
 }

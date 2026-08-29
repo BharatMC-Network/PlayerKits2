@@ -1,5 +1,8 @@
 package com.sryel.bharatcore.manager;
 
+import com.comphenix.protocol.PacketType;
+import com.comphenix.protocol.ProtocolLibrary;
+import com.comphenix.protocol.events.PacketContainer;
 import com.sryel.bharatcore.BharatCore;
 import com.sryel.bharatcore.utils.CC;
 import org.bukkit.GameMode;
@@ -158,10 +161,20 @@ public class SpectateManager implements Listener {
         com.sryel.bharatcore.utils.SchedulerUtil.runEntityDelayed(player, () -> {
             if (player.isOnline() && target.isOnline()) {
                 player.setSpectatorTarget(target);
+                
+                // Hide F3 Coordinates using ProtocolLib
+                try {
+                    PacketContainer packet = ProtocolLibrary.getProtocolManager().createPacket(PacketType.Play.Server.ENTITY_STATUS);
+                    packet.getIntegers().write(0, player.getEntityId());
+                    packet.getBytes().write(0, (byte) 22); // 22 = Enable reduced debug info
+                    ProtocolLibrary.getProtocolManager().sendServerPacket(player, packet);
+                } catch (Exception e) {
+                    plugin.getLogger().warning("Could not send reduced debug info packet to " + player.getName());
+                }
             }
         }, 1L);
 
-        CC.send(player, "<#22deff>STAFF <color:#666666>• <gray>Started spectating <#22deff>" + target.getName());
+        CC.send(player, "<#22deff>STAFF <color:#666666>  <gray>Started spectating <#22deff>" + target.getName());
         CC.send(player, "<#22deff>STAFF <color:#666666>• <gray>Use <white>/spectate <gray>again to return.");
     }
 
@@ -174,6 +187,16 @@ public class SpectateManager implements Listener {
         // Reset state
         if (player.getGameMode() == GameMode.SPECTATOR) {
             player.setSpectatorTarget(null);
+            
+            // Restore F3 Coordinates
+            try {
+                PacketContainer packet = ProtocolLibrary.getProtocolManager().createPacket(PacketType.Play.Server.ENTITY_STATUS);
+                packet.getIntegers().write(0, player.getEntityId());
+                packet.getBytes().write(0, (byte) 23); // 23 = Disable reduced debug info
+                ProtocolLibrary.getProtocolManager().sendServerPacket(player, packet);
+            } catch (Exception e) {
+                plugin.getLogger().warning("Could not send normal debug info packet to " + player.getName());
+            }
         }
         player.setGameMode(data.getOldGameMode());
         player.setAllowFlight(data.isAllowFlight());

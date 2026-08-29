@@ -25,34 +25,56 @@ public class PlayerConnectionListener implements Listener {
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         
+        plugin.getServer().getAsyncScheduler().runNow(plugin, task -> {
+            String session = null;
+            try {
+                session = plugin.getRedisManager().syncConnection().sync().get("auth:session:" + player.getName().toLowerCase());
+            } catch (Exception ignored) {}
+            
+            if (session != null) {
+                plugin.getServer().getGlobalRegionScheduler().run(plugin, t -> {
+                    if (player.isOnline()) {
+                        handleAuthenticatedJoin(player);
+                    }
+                });
+            }
+        });
+    }
+
+    @EventHandler
+    public void onPlayerAuthenticated(net.bharatmc.pvp.events.PlayerAuthenticatedEvent event) {
+        handleAuthenticatedJoin(event.getPlayer());
+    }
+
+    public void handleAuthenticatedJoin(Player player) {
         // 1. Reset all state (Inventory, Health, Metadata, etc.)
         resetPlayerState(player);
         
         // Profile is already pre-loaded in AsyncPlayerPreLoginEvent
         
         // Global Presence Registration
-        plugin.getRedisManager().registerPlayer(event.getPlayer());
+        plugin.getRedisManager().registerPlayer(player);
         
         // Ensure profile is ready and prompt placement if needed
-        plugin.getRankingManager().checkPlacement(event.getPlayer());
+        plugin.getRankingManager().checkPlacement(player);
 
         if (plugin.getQueueManager() != null) {
-            plugin.getQueueManager().remove(event.getPlayer());
+            plugin.getQueueManager().remove(player);
         }
 
         // Handle Cross-server Spectate Hint
         plugin.getServer().getAsyncScheduler().runNow(plugin, task -> {
-            String hint = plugin.getRedisManager().syncConnection().sync().get("spectate_hint:" + event.getPlayer().getUniqueId());
+            String hint = plugin.getRedisManager().syncConnection().sync().get("spectate_hint:" + player.getUniqueId());
             if (hint != null) {
-                plugin.getRedisManager().syncConnection().async().del("spectate_hint:" + event.getPlayer().getUniqueId());
+                plugin.getRedisManager().syncConnection().async().del("spectate_hint:" + player.getUniqueId());
                 
                 plugin.getServer().getGlobalRegionScheduler().runDelayed(plugin, t -> {
                     org.bukkit.entity.Player target = org.bukkit.Bukkit.getPlayer(hint);
                     if (target != null) {
-                        plugin.getSpectateManager().startSpectating(event.getPlayer(), target);
+                        plugin.getSpectateManager().startSpectating(player, target);
                     } else {
-                        event.getPlayer().sendMessage("§cThe player you wanted to spectate is no longer on this server.");
-                        plugin.getProxyManager().sendToServer(event.getPlayer(), "lobby-1");
+                        player.sendMessage("§cThe player you wanted to spectate is no longer on this server.");
+                        plugin.getProxyManager().sendToServer(player, "lobby-1");
                     }
                 }, 20); // Wait 1 second for world loading
             }
@@ -63,7 +85,7 @@ public class PlayerConnectionListener implements Listener {
         if ("ARENA".equalsIgnoreCase(plugin.getServerType()) || "FFA".equalsIgnoreCase(plugin.getServerType())) {
             // Async check for FFA redirection
             plugin.getServer().getAsyncScheduler().runNow(plugin, task -> {
-                String uuid = event.getPlayer().getUniqueId().toString();
+                String uuid = player.getUniqueId().toString();
                 String targetArena = plugin.getRedisManager().syncConnection().sync().get("player_ffa_target:" + uuid);
                 
                 if (targetArena != null) {
@@ -80,12 +102,12 @@ public class PlayerConnectionListener implements Listener {
 
             // Check for pending Duels/Matches
             plugin.getServer().getGlobalRegionScheduler().runDelayed(plugin, t -> {
-                plugin.getCombatManager().handleJoin(event.getPlayer());
+                plugin.getCombatManager().handleJoin(player);
             }, 10L);
         }
 
         // Reset any stray health tint from previous sessions
-        net.bharatmc.pvp.utils.AnimationUtils.showLowHealthTint(event.getPlayer(), false);
+        net.bharatmc.pvp.utils.AnimationUtils.showLowHealthTint(player, false);
     }
 
     @EventHandler

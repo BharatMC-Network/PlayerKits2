@@ -8,6 +8,7 @@ import org.bukkit.entity.Player;
 import revxrsal.commands.annotation.Command;
 import revxrsal.commands.annotation.Description;
 import revxrsal.commands.annotation.Optional;
+import revxrsal.commands.annotation.Subcommand;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
 
 public class GlowCommand {
@@ -19,6 +20,7 @@ public class GlowCommand {
     }
 
     @Command("glow")
+    @CommandPermission("bharatcore.glow")
     @Description("Open the glow color selector or set a color")
     // @Autocomplete("off|disable|toggle|red|blue|green|yellow|white|gold|purple|aqua|gray")
     public void glow(Player player, @Optional String color) {
@@ -52,7 +54,7 @@ public class GlowCommand {
         CC.send(player, "<dark_gray>» <gray>Your glow color has been set to <white>" + color.toLowerCase() + "<gray>.");
     }
 
-    @Command({"glow set"})
+    @Command("glow set")
     @CommandPermission("bharatcore.admin")
     @Description("Forcefully set a player's glow color")
     public void setGlow(CommandSender sender, Player target, String colorId) {

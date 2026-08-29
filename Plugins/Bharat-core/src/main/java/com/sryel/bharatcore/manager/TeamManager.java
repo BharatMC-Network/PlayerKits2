@@ -202,72 +202,89 @@ public class TeamManager {
             plugin.getLogger().warning("saveAllTeamsSync called from async thread! This may cause issues.");
         }
         
-        teams.values().stream()
-                .filter(Team::isDirty)
-                .forEach(team -> {
-                    team.setDirty(false);
-                    saveSnapshotSync(new TeamSnapshot(team));
-                });
+        java.util.List<TeamSnapshot> snapshots = teams.values().stream()
+            .filter(Team::isDirty)
+            .map(team -> {
+                team.setDirty(false);
+                return new TeamSnapshot(team);
+            })
+            .collect(java.util.stream.Collectors.toList());
+
+        if (snapshots.isEmpty()) return;
+
+        try (Connection con = plugin.getDatabaseManager().getConnection()) {
+            con.setAutoCommit(false);
+            for (TeamSnapshot snapshot : snapshots) {
+                saveSnapshotInternal(con, snapshot);
+            }
+            con.commit();
+        } catch (SQLException e) {
+            plugin.getLogger().severe("Failed to batch save teams: " + e.getMessage());
+        }
     }
 
     private void saveSnapshotSync(TeamSnapshot snapshot) {
         try (Connection con = plugin.getDatabaseManager().getConnection()) {
             con.setAutoCommit(false);
-            
-            // Save Base Team Info
-            String sql;
-            String type = plugin.getConfig().getString("storage.type", "H2").toUpperCase();
-            boolean isPostgres = type.equals("POSTGRES");
-            if (isPostgres) {
-                sql = "INSERT INTO bharat_teams (leader_uuid, name, home_world, home_x, home_y, home_z, is_open, friendly_fire, ec_data, kills, deaths, team_level, experience, balance, description, extra_slots, kick_timestamp, team_color, extra_allies, extra_warps, extra_homes) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
-                      "ON CONFLICT(leader_uuid) DO UPDATE SET name = excluded.name, home_world = excluded.home_world, home_x = excluded.home_x, home_y = excluded.home_y, home_z = excluded.home_z, is_open = excluded.is_open, friendly_fire = excluded.friendly_fire, ec_data = excluded.ec_data, kills = excluded.kills, deaths = excluded.deaths, team_level = excluded.team_level, experience = excluded.experience, balance = excluded.balance, description = excluded.description, extra_slots = excluded.extra_slots, kick_timestamp = excluded.kick_timestamp, team_color = excluded.team_color, extra_allies = excluded.extra_allies, extra_warps = excluded.extra_warps, extra_homes = excluded.extra_homes";
-            } else {
-                sql = "MERGE INTO bharat_teams (leader_uuid, name, home_world, home_x, home_y, home_z, is_open, friendly_fire, ec_data, kills, deaths, team_level, experience, balance, description, extra_slots, kick_timestamp, team_color, extra_allies, extra_warps, extra_homes) KEY(leader_uuid) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-            }
-
-            try (PreparedStatement ps = con.prepareStatement(sql)) {
-                ps.setString(1, snapshot.leader.toString());
-                ps.setString(2, snapshot.name);
-                if (snapshot.world != null) {
-                    ps.setString(3, snapshot.world);
-                    ps.setDouble(4, snapshot.x);
-                    ps.setDouble(5, snapshot.y);
-                    ps.setDouble(6, snapshot.z);
-                } else {
-                    ps.setNull(3, java.sql.Types.VARCHAR);
-                    ps.setNull(4, java.sql.Types.DOUBLE);
-                    ps.setNull(5, java.sql.Types.DOUBLE);
-                    ps.setNull(6, java.sql.Types.DOUBLE);
-                }
-                ps.setBoolean(7, snapshot.open);
-                ps.setBoolean(8, snapshot.friendlyFire);
-                ps.setString(9, snapshot.ecData);
-                ps.setInt(10, snapshot.kills);
-                ps.setInt(11, snapshot.deaths);
-                ps.setInt(12, snapshot.level);
-                ps.setDouble(13, 0.0); // experience column kept for legacy
-                ps.setDouble(14, snapshot.balance);
-                ps.setString(15, snapshot.description);
-                ps.setInt(16, snapshot.extraSlots);
-                ps.setLong(17, snapshot.kickTimestamp);
-                ps.setString(18, snapshot.teamColor);
-                ps.setInt(19, snapshot.extraAllies);
-                ps.setInt(20, snapshot.extraWarps);
-                ps.setInt(21, snapshot.extraHomes);
-                ps.executeUpdate();
-            }
-
-            // Save Members & Logs & Warps using snapshot
-            saveMembers(con, snapshot);
-            saveLogs(con, snapshot);
-            saveWarps(con, snapshot);
-            saveHomes(con, snapshot);
-
+            saveSnapshotInternal(con, snapshot);
             con.commit();
-
         } catch (SQLException e) {
             plugin.getLogger().severe("Failed to save team snapshot for " + snapshot.name + ": " + e.getMessage());
         }
+    }
+
+    private void saveSnapshotInternal(Connection con, TeamSnapshot snapshot) throws SQLException {
+        String sql;
+        String type = plugin.getConfig().getString("storage.type", "H2").toUpperCase();
+        boolean isPostgres = type.equals("POSTGRES");
+        if (isPostgres) {
+            sql = "INSERT INTO bharat_teams (leader_uuid, name, home_world, home_x, home_y, home_z, is_open, friendly_fire, ec_data, kills, deaths, team_level, experience, balance, description, extra_slots, kick_timestamp, team_color, extra_allies, extra_warps, extra_homes) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
+                  "ON CONFLICT(leader_uuid) DO UPDATE SET name = excluded.name, home_world = excluded.home_world, home_x = excluded.home_x, home_y = excluded.home_y, home_z = excluded.home_z, is_open = excluded.is_open, friendly_fire = excluded.friendly_fire, ec_data = excluded.ec_data, kills = excluded.kills, deaths = excluded.deaths, team_level = excluded.team_level, experience = excluded.experience, balance = excluded.balance, description = excluded.description, extra_slots = excluded.extra_slots, kick_timestamp = excluded.kick_timestamp, team_color = excluded.team_color, extra_allies = excluded.extra_allies, extra_warps = excluded.extra_warps, extra_homes = excluded.extra_homes";
+        } else if (type.equals("MYSQL")) {
+            sql = "INSERT INTO bharat_teams (leader_uuid, name, home_world, home_x, home_y, home_z, is_open, friendly_fire, ec_data, kills, deaths, team_level, experience, balance, description, extra_slots, kick_timestamp, team_color, extra_allies, extra_warps, extra_homes) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
+                  "ON DUPLICATE KEY UPDATE name = VALUES(name), home_world = VALUES(home_world), home_x = VALUES(home_x), home_y = VALUES(home_y), home_z = VALUES(home_z), is_open = VALUES(is_open), friendly_fire = VALUES(friendly_fire), ec_data = VALUES(ec_data), kills = VALUES(kills), deaths = VALUES(deaths), team_level = VALUES(team_level), experience = VALUES(experience), balance = VALUES(balance), description = VALUES(description), extra_slots = VALUES(extra_slots), kick_timestamp = VALUES(kick_timestamp), team_color = VALUES(team_color), extra_allies = VALUES(extra_allies), extra_warps = VALUES(extra_warps), extra_homes = VALUES(extra_homes)";
+        } else if (type.equals("SQLITE")) {
+            sql = "REPLACE INTO bharat_teams (leader_uuid, name, home_world, home_x, home_y, home_z, is_open, friendly_fire, ec_data, kills, deaths, team_level, experience, balance, description, extra_slots, kick_timestamp, team_color, extra_allies, extra_warps, extra_homes) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        } else {
+            sql = "MERGE INTO bharat_teams (leader_uuid, name, home_world, home_x, home_y, home_z, is_open, friendly_fire, ec_data, kills, deaths, team_level, experience, balance, description, extra_slots, kick_timestamp, team_color, extra_allies, extra_warps, extra_homes) KEY(leader_uuid) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        }
+
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, snapshot.leader.toString());
+            ps.setString(2, snapshot.name);
+            if (snapshot.world != null) {
+                ps.setString(3, snapshot.world);
+                ps.setDouble(4, snapshot.x);
+                ps.setDouble(5, snapshot.y);
+                ps.setDouble(6, snapshot.z);
+            } else {
+                ps.setNull(3, java.sql.Types.VARCHAR);
+                ps.setNull(4, java.sql.Types.DOUBLE);
+                ps.setNull(5, java.sql.Types.DOUBLE);
+                ps.setNull(6, java.sql.Types.DOUBLE);
+            }
+            ps.setBoolean(7, snapshot.open);
+            ps.setBoolean(8, snapshot.friendlyFire);
+            ps.setString(9, snapshot.ecData);
+            ps.setInt(10, snapshot.kills);
+            ps.setInt(11, snapshot.deaths);
+            ps.setInt(12, snapshot.level);
+            ps.setDouble(13, 0.0); // experience column kept for legacy
+            ps.setDouble(14, snapshot.balance);
+            ps.setString(15, snapshot.description);
+            ps.setInt(16, snapshot.extraSlots);
+            ps.setLong(17, snapshot.kickTimestamp);
+            ps.setString(18, snapshot.teamColor);
+            ps.setInt(19, snapshot.extraAllies);
+            ps.setInt(20, snapshot.extraWarps);
+            ps.setInt(21, snapshot.extraHomes);
+            ps.executeUpdate();
+        }
+
+        saveMembers(con, snapshot);
+        saveLogs(con, snapshot);
+        saveWarps(con, snapshot);
+        saveHomes(con, snapshot);
     }
 
     public void saveTeamSync(Team team) {
@@ -611,6 +628,10 @@ public class TeamManager {
         String type = plugin.getConfig().getString("storage.type", "H2").toUpperCase();
         if (type.equals("POSTGRES")) {
             sql = "INSERT INTO bharat_team_allies (leader_a, leader_b) VALUES (?, ?) ON CONFLICT DO NOTHING";
+        } else if (type.equals("MYSQL")) {
+            sql = "INSERT IGNORE INTO bharat_team_allies (leader_a, leader_b) VALUES (?, ?)";
+        } else if (type.equals("SQLITE")) {
+            sql = "REPLACE INTO bharat_team_allies (leader_a, leader_b) VALUES (?, ?)";
         } else {
             sql = "MERGE INTO bharat_team_allies (leader_a, leader_b) KEY(leader_a, leader_b) VALUES (?, ?)";
         }

@@ -88,6 +88,11 @@ public class HomesManager {
                 if (storageType.equals("POSTGRES")) {
                     sql = "INSERT INTO bharat_homes (uuid, name, world, x, y, z, yaw, pitch) VALUES (?, ?, ?, ?, ?, ?, ?, ?) " +
                           "ON CONFLICT(uuid, name) DO UPDATE SET world = excluded.world, x = excluded.x, y = excluded.y, z = excluded.z, yaw = excluded.yaw, pitch = excluded.pitch";
+                } else if (storageType.equals("MYSQL")) {
+                    sql = "INSERT INTO bharat_homes (uuid, name, world, x, y, z, yaw, pitch) VALUES (?, ?, ?, ?, ?, ?, ?, ?) " +
+                          "ON DUPLICATE KEY UPDATE world = VALUES(world), x = VALUES(x), y = VALUES(y), z = VALUES(z), yaw = VALUES(yaw), pitch = VALUES(pitch)";
+                } else if (storageType.equals("SQLITE")) {
+                    sql = "REPLACE INTO bharat_homes (uuid, name, world, x, y, z, yaw, pitch) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
                 } else {
                     sql = "MERGE INTO bharat_homes (uuid, name, world, x, y, z, yaw, pitch) KEY(uuid, name) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
                 }

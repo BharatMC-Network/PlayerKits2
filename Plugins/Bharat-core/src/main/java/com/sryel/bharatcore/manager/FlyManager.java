@@ -53,7 +53,7 @@ public class FlyManager implements Listener {
 
     private BCTask flightTrackingTask;
     private BCTask actionBarTask;
-    private BCTask particleTask;
+
     private BCTask dailyResetTask;
 
     // Settings
@@ -87,7 +87,7 @@ public class FlyManager implements Listener {
     public void shutdown() {
         if (flightTrackingTask != null) flightTrackingTask.cancel();
         if (actionBarTask != null) actionBarTask.cancel();
-        if (particleTask != null) particleTask.cancel();
+
         if (dailyResetTask != null) dailyResetTask.cancel();
 
         countdowns.values().forEach(BCTask::cancel);
@@ -163,6 +163,7 @@ public class FlyManager implements Listener {
                 if (p == null || !p.isOnline()) continue;
 
                 if (p.isFlying()) {
+                    if (p.getGameMode() == org.bukkit.GameMode.CREATIVE || p.getGameMode() == org.bukkit.GameMode.SPECTATOR) continue;
                     long daily = getPermissionDailyLimit(p);
                     if (daily == UNLIMITED) continue; // Staff / unlimited player — skip
 
@@ -219,15 +220,7 @@ public class FlyManager implements Listener {
             }
         }, 20L, 20L);
 
-        // Particle trail — every 2 ticks
-        particleTask = SchedulerUtil.runAsyncTimer(() -> {
-            for (UUID uuid : new HashSet<>(flyingPlayers)) {
-                Player p = Bukkit.getPlayer(uuid);
-                if (p != null && p.isOnline() && p.isFlying()) {
-                    p.getWorld().spawnParticle(Particle.CLOUD, p.getLocation().add(0, -0.2, 0), 2, 0.1, 0.1, 0.1, 0.02);
-                }
-            }
-        }, 0L, 2L);
+
     }
 
     /**
@@ -364,6 +357,10 @@ public class FlyManager implements Listener {
     }
 
     public void checkFly(Player p) {
+        if (p.getGameMode() == org.bukkit.GameMode.CREATIVE || p.getGameMode() == org.bukkit.GameMode.SPECTATOR) {
+            return;
+        }
+
         if (isInCombat(p) || flightDisabledPreference.contains(p.getUniqueId())) {
             cancelCountdown(p, true);
             disableFly(p);
@@ -382,7 +379,7 @@ public class FlyManager implements Listener {
         if (canFlyAt(p)) {
             cancelCountdown(p, false);
             enableFly(p);
-        } else if (flyingPlayers.contains(p.getUniqueId()) && !countdowns.containsKey(p.getUniqueId())) {
+        } else if (p.getAllowFlight() && !countdowns.containsKey(p.getUniqueId())) {
             startGracePeriod(p);
         }
     }
@@ -443,15 +440,15 @@ public class FlyManager implements Listener {
     }
 
     private void disableFly(Player p) {
-        if (p.getAllowFlight()) {
-            p.setAllowFlight(false);
-            p.setFlying(false);
-            flyingPlayers.remove(p.getUniqueId());
-            p.playSound(p.getLocation(), Sound.ENTITY_BAT_DEATH, 0.8f, 0.8f);
-        }
+        p.setAllowFlight(false);
+        p.setFlying(false);
+        flyingPlayers.remove(p.getUniqueId());
+        p.playSound(p.getLocation(), Sound.ENTITY_BAT_DEATH, 0.8f, 0.8f);
     }
 
     private boolean canFlyAt(Player p) {
+        if (p.getGameMode() == org.bukkit.GameMode.CREATIVE || p.getGameMode() == org.bukkit.GameMode.SPECTATOR) return true;
+
         // Staff bypass — skip all zone/time checks
         if (p.hasPermission("bharatcore.staff.fly") || p.hasPermission("bharatcore.admin")) return true;
 
@@ -518,7 +515,9 @@ public class FlyManager implements Listener {
         }
 
         Player p = event.getPlayer();
-        if (flyingPlayers.contains(p.getUniqueId())) {
+        if (p.getGameMode() == org.bukkit.GameMode.CREATIVE || p.getGameMode() == org.bukkit.GameMode.SPECTATOR) return;
+
+        if (p.getAllowFlight() || flyingPlayers.contains(p.getUniqueId())) {
             if (!canFlyAt(p)) {
                 checkFly(p);
             }
@@ -546,6 +545,7 @@ public class FlyManager implements Listener {
         fallProtection.remove(uuid);
         combatLog.remove(uuid);
         quotaCutoff.remove(uuid);
+        flightDisabledPreference.remove(uuid);
         cancelCountdown(p, true);
     }
 

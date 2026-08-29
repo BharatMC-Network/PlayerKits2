@@ -92,15 +92,38 @@ public class PerkCommands implements Listener {
     @Command("heal")
     @Description("Heal yourself or another player")
     @CommandPermission("bharatcore.perks.heal")
-    public void heal(CommandSender sender, @Optional @Suggest("@players") Player target) {
-        if (!(sender instanceof Player) && target == null) {
-            CC.send(sender, "<red>Console usage: /heal <player>");
+    public void heal(CommandSender sender, @Optional @Suggest("@players") String targetName) {
+        if (!(sender instanceof Player) && targetName == null) {
+            CC.send(sender, "<red>Console usage: /heal <player>|*");
             return;
         }
+
         if (sender instanceof Player sp && onCooldown(sp, "heal")) return;
 
-        Player p = (target != null) ? target : (Player) sender;
-        if (sender instanceof Player sp && target != null && !sp.hasPermission("bharatcore.perks.heal.others")) {
+        if (targetName != null && (targetName.equals("*") || targetName.equals("@a") || targetName.equals("**"))) {
+            if (sender instanceof Player sp && !sp.hasPermission("bharatcore.perks.heal.others")) {
+                CC.send(sender, "<red>You don't have permission to heal others!");
+                return;
+            }
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                p.setHealth(p.getMaxHealth());
+                p.setFoodLevel(20);
+                p.setFireTicks(0);
+                p.getActivePotionEffects().forEach(effect -> p.removePotionEffect(effect.getType()));
+                CC.send(p, "<green>You have been healed!");
+            }
+            CC.send(sender, "<green>You healed <white>everyone<green>!");
+            return;
+        }
+
+        Player p = (targetName != null) ? Bukkit.getPlayer(targetName) : (Player) sender;
+        
+        if (p == null) {
+            CC.send(sender, "<red>Player not found.");
+            return;
+        }
+
+        if (sender instanceof Player sp && targetName != null && !sp.getName().equalsIgnoreCase(p.getName()) && !sp.hasPermission("bharatcore.perks.heal.others")) {
             CC.send(sender, "<red>You don't have permission to heal others!");
             return;
         }
@@ -111,23 +134,44 @@ public class PerkCommands implements Listener {
         p.getActivePotionEffects().forEach(effect -> p.removePotionEffect(effect.getType()));
 
         CC.send(p, "<green>You have been healed!");
-        if (target != null) {
-            CC.send(sender, "<green>You healed <white>" + target.getName() + "<green>!");
+        if (targetName != null && (!sender.getName().equalsIgnoreCase(p.getName()))) {
+            CC.send(sender, "<green>You healed <white>" + p.getName() + "<green>!");
         }
     }
 
     @Command("feed")
     @Description("Restore your hunger")
     @CommandPermission("bharatcore.perks.feed")
-    public void feed(CommandSender sender, @Optional @Suggest("@players") Player target) {
-        if (!(sender instanceof Player) && target == null) {
-            CC.send(sender, "<red>Console usage: /feed <player>");
+    public void feed(CommandSender sender, @Optional @Suggest("@players") String targetName) {
+        if (!(sender instanceof Player) && targetName == null) {
+            CC.send(sender, "<red>Console usage: /feed <player>|*");
             return;
         }
+
         if (sender instanceof Player sp && onCooldown(sp, "feed")) return;
 
-        Player p = (target != null) ? target : (Player) sender;
-        if (sender instanceof Player sp && target != null && !sp.hasPermission("bharatcore.perks.feed.others")) {
+        if (targetName != null && (targetName.equals("*") || targetName.equals("@a") || targetName.equals("**"))) {
+            if (sender instanceof Player sp && !sp.hasPermission("bharatcore.perks.feed.others")) {
+                CC.send(sender, "<red>You don't have permission to feed others!");
+                return;
+            }
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                p.setFoodLevel(20);
+                p.setSaturation(20);
+                CC.send(p, "<green>Your hunger has been restored!");
+            }
+            CC.send(sender, "<green>You fed <white>everyone<green>!");
+            return;
+        }
+
+        Player p = (targetName != null) ? Bukkit.getPlayer(targetName) : (Player) sender;
+        
+        if (p == null) {
+            CC.send(sender, "<red>Player not found.");
+            return;
+        }
+
+        if (sender instanceof Player sp && targetName != null && !sp.getName().equalsIgnoreCase(p.getName()) && !sp.hasPermission("bharatcore.perks.feed.others")) {
             CC.send(sender, "<red>You don't have permission to feed others!");
             return;
         }
@@ -135,8 +179,8 @@ public class PerkCommands implements Listener {
         p.setFoodLevel(20);
         p.setSaturation(20);
         CC.send(p, "<green>Your hunger has been restored!");
-        if (target != null) {
-            CC.send(sender, "<green>You fed <white>" + target.getName() + "<green>!");
+        if (targetName != null && (!sender.getName().equalsIgnoreCase(p.getName()))) {
+            CC.send(sender, "<green>You fed <white>" + p.getName() + "<green>!");
         }
     }
 

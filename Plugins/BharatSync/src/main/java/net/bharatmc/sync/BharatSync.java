@@ -55,6 +55,7 @@ public class BharatSync extends JavaPlugin {
     private ThreadManager threadManager;
     private net.bharatmc.sync.pinata.PinataManager pinataManager;
     private RedisSyncManager redisSyncManager;
+    private net.bharatmc.sync.listeners.VoteReminderManager voteReminderManager;
 
     private com.tcoded.folialib.FoliaLib foliaLib;
 
@@ -175,7 +176,8 @@ public class BharatSync extends JavaPlugin {
 
             // Register donation webhook listener for automatic donation processing
             getServer().getPluginManager().registerEvents(new DonationWebhookListener(this), this);
-            getServer().getPluginManager().registerEvents(new net.bharatmc.sync.listeners.VoteReminderManager(this), this);
+            this.voteReminderManager = new net.bharatmc.sync.listeners.VoteReminderManager(this);
+            getServer().getPluginManager().registerEvents(this.voteReminderManager, this);
             logger.info("💰 Registered donation webhook listener for automatic donation processing");
 
             // Create the plugin message listener instance
@@ -473,6 +475,10 @@ public class BharatSync extends JavaPlugin {
 
     public RedisSyncManager getRedisSyncManager() {
         return redisSyncManager;
+    }
+
+    public net.bharatmc.sync.listeners.VoteReminderManager getVoteReminderManager() {
+        return voteReminderManager;
     }
 
     public PlayerKits2Hook getPlayerKitsHook() {

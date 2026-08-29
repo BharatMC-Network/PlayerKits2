@@ -20,6 +20,11 @@ public class ItemBuilder {
         this.meta = item.getItemMeta();
     }
 
+    public ItemBuilder(ItemStack item) {
+        this.item = item.clone();
+        this.meta = this.item.getItemMeta();
+    }
+
     public ItemBuilder name(String name) {
         if (meta != null) {
             meta.displayName(CC.parseMixed(name).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false));

@@ -25,7 +25,29 @@ public class LobbyHotbarManager implements Listener {
         if (!"LOBBY".equalsIgnoreCase(plugin.getServerType())) return;
         
         Player player = e.getPlayer();
-        
+        plugin.getServer().getAsyncScheduler().runNow(plugin, task -> {
+            String session = null;
+            try {
+                session = plugin.getRedisManager().syncConnection().sync().get("auth:session:" + player.getName().toLowerCase());
+            } catch (Exception ignored) {}
+            
+            if (session != null) {
+                plugin.getServer().getGlobalRegionScheduler().run(plugin, t -> {
+                    if (player.isOnline()) {
+                        handleAuthenticatedJoin(player);
+                    }
+                });
+            }
+        });
+    }
+
+    @EventHandler
+    public void onPlayerAuthenticated(net.bharatmc.pvp.events.PlayerAuthenticatedEvent event) {
+        if (!"LOBBY".equalsIgnoreCase(plugin.getServerType())) return;
+        handleAuthenticatedJoin(event.getPlayer());
+    }
+
+    public void handleAuthenticatedJoin(Player player) {
         // 1. Force Disable Build Mode (RAM-only, non-persistent)
         player.removeMetadata("build_mode", plugin);
         player.removeMetadata("EDITING_KIT", plugin);

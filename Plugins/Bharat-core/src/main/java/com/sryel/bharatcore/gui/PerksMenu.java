@@ -293,7 +293,8 @@ public class PerksMenu implements BaseMenu {
                     permission,
                     price,
                     new java.util.ArrayList<>(),
-                    commands
+                    commands,
+                    null
                 );
                 
                 player.closeInventory();
@@ -374,7 +375,8 @@ public class PerksMenu implements BaseMenu {
                             permission,
                             price,
                             new java.util.ArrayList<>(),
-                            commands
+                            commands,
+                            null
                         );
                         
                         com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {

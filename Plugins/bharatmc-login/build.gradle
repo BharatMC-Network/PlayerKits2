@@ -34,6 +34,7 @@ dependencies {
     implementation "de.mkammerer:argon2-jvm:2.11"
     implementation "org.mindrot:jbcrypt:0.4"
     implementation "com.warrenstrange:googleauth:1.5.0"
+    implementation "com.github.ben-manes.caffeine:caffeine:3.1.8"
     runtimeOnly "org.postgresql:postgresql:42.7.5"
     
     compileOnly 'org.projectlombok:lombok:1.18.30'

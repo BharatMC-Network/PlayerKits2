@@ -21,8 +21,9 @@ import com.bharatmc.login.api.events.PlayerRegisterEvent;
  *  - Dead methods removed
  */
 public class DatabaseManager {
-
     private final HikariDataSource dataSource;
+    private final java.util.concurrent.atomic.AtomicBoolean databaseOffline = new java.util.concurrent.atomic.AtomicBoolean(false);
+    private long lastOfflineCheck = 0;
     // SLF4J via the plugin logger — injected from BharatLogin
     private static org.slf4j.Logger log;
 
@@ -33,6 +34,7 @@ public class DatabaseManager {
     private static void err(String context, Throwable e) {
         if (log != null) log.error("[BharatLogin] DB error in {}: {}", context, e.getMessage(), e);
         else e.printStackTrace();
+        throw new RuntimeException("Database error in " + context, e);
     }
 
     public DatabaseManager(String host, int port, String database, String username, String password) {
@@ -74,8 +76,39 @@ public class DatabaseManager {
         initializeTables();
     }
 
+    public boolean isDatabaseOffline() {
+        if (databaseOffline.get()) {
+            if (System.currentTimeMillis() - lastOfflineCheck > 10000) {
+                // Try to check every 10 seconds without hanging all threads
+                lastOfflineCheck = System.currentTimeMillis();
+                try (Connection c = dataSource.getConnection()) {
+                    databaseOffline.set(false);
+                    return false;
+                } catch (SQLException e) {
+                    return true;
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
     public Connection getConnection() throws SQLException {
-        return dataSource.getConnection();
+        if (databaseOffline.get() && isDatabaseOffline()) {
+            throw new SQLException("Database is marked offline (fast-fail mode)");
+        }
+        try {
+            Connection conn = dataSource.getConnection();
+            databaseOffline.set(false);
+            return conn;
+        } catch (SQLException e) {
+            if (e instanceof java.sql.SQLTransientConnectionException) {
+                databaseOffline.set(true);
+                lastOfflineCheck = System.currentTimeMillis();
+                if (log != null) log.error("[BharatLogin] Database connection pool exhausted or database offline! Entering fast-fail mode.");
+            }
+            throw e;
+        }
     }
 
     // ──────────────────────────────────────────────────────────────────────────
@@ -87,8 +120,8 @@ public class DatabaseManager {
         // subsequent migrations (fixes: all-in-one Statement reuse bug).
         String[] renames = {
             "ALTER TABLE users RENAME COLUMN username TO minecraft_username;",
-            "ALTER TABLE users RENAME COLUMN password_hash TO password;",
-            "ALTER TABLE users RENAME COLUMN hashed_password TO password;"
+            "ALTER TABLE users RENAME COLUMN password_hash TO web_password;",
+            "ALTER TABLE users RENAME COLUMN hashed_password TO web_password;"
         };
 
         String[] migrations = {
@@ -99,10 +132,10 @@ public class DatabaseManager {
             "ALTER TABLE users ADD CONSTRAINT users_uuid_key UNIQUE (uuid);",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS minecraft_username VARCHAR(255);",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS original_case_username VARCHAR(255);",
-            "ALTER TABLE users ADD COLUMN IF NOT EXISTS password VARCHAR(255);",
+            "ALTER TABLE users ADD COLUMN IF NOT EXISTS web_password VARCHAR(255);",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS ingame_password VARCHAR(255);",
-            // Backfill: older rows may only have 'password' set
-            "UPDATE users SET ingame_password = password WHERE ingame_password IS NULL AND password IS NOT NULL;",
+            // Backfill: older rows may only have 'web_password' set
+            "UPDATE users SET ingame_password = web_password WHERE ingame_password IS NULL AND web_password IS NOT NULL;",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_secret VARCHAR(255);",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS discord_id VARCHAR(255);",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS email VARCHAR(255);",
@@ -124,20 +157,29 @@ public class DatabaseManager {
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS first_address VARCHAR(45);",
             // IP history table (must exist before the backfill below)
             "CREATE TABLE IF NOT EXISTS user_ips (id SERIAL PRIMARY KEY, user_id INT REFERENCES users(id) ON DELETE CASCADE, ip_address VARCHAR(45), first_seen TIMESTAMP DEFAULT CURRENT_TIMESTAMP, last_seen TIMESTAMP DEFAULT CURRENT_TIMESTAMP, UNIQUE(user_id, ip_address));",
-            "CREATE INDEX IF NOT EXISTS idx_user_ips_ip ON user_ips (ip_address);",
+            "CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_user_ips_ip ON user_ips (ip_address);",
             // Backfill historical IPs from users table
             "INSERT INTO user_ips (user_id, ip_address) SELECT id, ip_address FROM users WHERE ip_address IS NOT NULL ON CONFLICT DO NOTHING;",
             // Backfill first_address from user_ips (oldest recorded IP per user)
             "UPDATE users u SET first_address = (SELECT ui.ip_address FROM user_ips ui WHERE ui.user_id = u.id ORDER BY ui.first_seen ASC LIMIT 1) WHERE u.first_address IS NULL;",
             // Indexes
-            "CREATE INDEX IF NOT EXISTS idx_users_minecraft_username ON users (LOWER(minecraft_username));",
-            "CREATE INDEX IF NOT EXISTS idx_users_status ON users (status);",
+            "CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_users_minecraft_username ON users (LOWER(minecraft_username));",
+            "CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_users_status ON users (status);",
+            "CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_users_ip_last_login ON users (ip_address, last_login DESC);",
             // Social purge tracker
             "CREATE TABLE IF NOT EXISTS social_purged_users (uuid VARCHAR(36) PRIMARY KEY, purged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);",
             // LibreLogin Migration: Convert sentinels and 'java' default into explicit player_types
             "UPDATE users SET player_type = 'premium', ingame_password = NULL WHERE ingame_password = 'PREMIUM_NO_HASH';",
             "UPDATE users SET player_type = 'bedrock', ingame_password = NULL WHERE ingame_password = 'BEDROCK_NO_HASH';",
-            "UPDATE users SET player_type = 'cracked' WHERE player_type = 'java';"
+            "UPDATE users SET player_type = 'cracked' WHERE player_type = 'java';",
+            // Persistent Blacklists
+            "CREATE TABLE IF NOT EXISTS blacklists (target VARCHAR(255) PRIMARY KEY, target_type VARCHAR(64), reason VARCHAR(255), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);",
+            // Passive Intelligence
+            "ALTER TABLE user_ips ADD COLUMN IF NOT EXISTS masked_ip VARCHAR(45);",
+            "UPDATE user_ips SET masked_ip = ip_address WHERE masked_ip IS NULL;",
+            "CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_user_ips_masked ON user_ips (masked_ip);",
+            // Unregistered Connection Logs
+            "CREATE TABLE IF NOT EXISTS connection_logs (id SERIAL PRIMARY KEY, username VARCHAR(64), ip_address VARCHAR(45), masked_ip VARCHAR(45), connected_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);"
         };
 
         // Renames: run silently (will fail on fresh installs, that's OK)
@@ -288,7 +330,7 @@ public class DatabaseManager {
                      "VALUES (?, ?, ?, ?, ?, ?, ?::varchar, 'active', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP) " +
                      "ON CONFLICT (uuid) DO UPDATE SET " +
                      "  original_case_username = EXCLUDED.original_case_username, " +
-                     "  ingame_password        = EXCLUDED.ingame_password, " +
+                     "  ingame_password        = COALESCE(EXCLUDED.ingame_password, users.ingame_password), " +
                      "  player_type            = EXCLUDED.player_type, " +
                      "  ip_address             = EXCLUDED.ip_address, " +
                      "  status                 = 'active', " +
@@ -345,20 +387,54 @@ public class DatabaseManager {
         }
     }
 
-    /** Legacy overload used by updateLogin where we already have the username. */
-    private void logHistoricalIp(String username, String ip) {
+    public void logHistoricalIp(String username, String ip) {
         if (ip == null) return;
-        String sql = "INSERT INTO user_ips (user_id, ip_address) " +
-                     "VALUES ((SELECT id FROM users WHERE LOWER(minecraft_username) = LOWER(?) AND status != 'deleted' LIMIT 1), ?) " +
-                     "ON CONFLICT (user_id, ip_address) DO UPDATE SET last_seen = CURRENT_TIMESTAMP";
+        String maskedIp = com.bharatmc.login.util.AuthUtils.getMaskedIP(ip);
+        String sql = "INSERT INTO user_ips (user_id, ip_address, masked_ip) " +
+                     "VALUES ((SELECT id FROM users WHERE LOWER(minecraft_username) = LOWER(?) AND status != 'deleted' LIMIT 1), ?, ?) " +
+                     "ON CONFLICT (user_id, ip_address) DO UPDATE SET last_seen = CURRENT_TIMESTAMP, masked_ip = EXCLUDED.masked_ip";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, username);
             pstmt.setString(2, ip);
+            pstmt.setString(3, maskedIp);
             pstmt.executeUpdate();
         } catch (SQLException e) {
             err("logHistoricalIp(name)", e);
         }
+    }
+
+    public void logConnection(String username, String ip) {
+        if (ip == null) return;
+        String maskedIp = com.bharatmc.login.util.AuthUtils.getMaskedIP(ip);
+        String sql = "INSERT INTO connection_logs (username, ip_address, masked_ip) VALUES (?, ?, ?)";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            pstmt.setString(2, ip);
+            pstmt.setString(3, maskedIp);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            err("logConnection", e);
+        }
+    }
+
+    public List<String> getRecentConnectionsByIP(String ip, int hours) {
+        List<String> players = new ArrayList<>();
+        String maskedIp = com.bharatmc.login.util.AuthUtils.getMaskedIP(ip);
+        String sql = "SELECT DISTINCT username FROM connection_logs WHERE masked_ip = ? AND connected_at >= NOW() - INTERVAL '" + hours + " hours'";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, maskedIp);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    players.add(rs.getString("username"));
+                }
+            }
+        } catch (SQLException e) {
+            err("getRecentConnectionsByIP", e);
+        }
+        return players;
     }
 
     public void updateLogin(String username, UUID uuid, String ip) {
@@ -497,11 +573,24 @@ public class DatabaseManager {
     // ──────────────────────────────────────────────────────────────────────────
 
     public void setPassword(UUID uuid, String newHash) {
-        String sql = "UPDATE users SET ingame_password = ?, updated_at = CURRENT_TIMESTAMP WHERE uuid = ? AND status != 'deleted'";
+        String sql;
+        if (newHash == null) {
+            // When switching to premium, clear BOTH passwords. Premium players use Mojang auth in-game 
+            // and Login with Microsoft/Xbox on the website.
+            sql = "UPDATE users SET ingame_password = NULL, web_password = NULL, updated_at = CURRENT_TIMESTAMP WHERE uuid = ? AND status != 'deleted'";
+        } else {
+            // When setting or changing a password, ONLY sync it to in-game. Web password should be managed separately.
+            sql = "UPDATE users SET ingame_password = ?, updated_at = CURRENT_TIMESTAMP WHERE uuid = ? AND status != 'deleted'";
+        }
+
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, newHash);
-            pstmt.setString(2, uuid.toString());
+            if (newHash == null) {
+                pstmt.setString(1, uuid.toString());
+            } else {
+                pstmt.setString(1, newHash);
+                pstmt.setString(2, uuid.toString());
+            }
             pstmt.executeUpdate();
         } catch (SQLException e) {
             err("setPassword", e);
@@ -520,28 +609,34 @@ public class DatabaseManager {
         }
     }
 
-    public void setDiscordId(UUID uuid, String discordId) {
-        String sql = "UPDATE users SET discord_id = ?, updated_at = CURRENT_TIMESTAMP WHERE uuid = ? AND status != 'deleted'";
-        try (Connection conn = getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, discordId);
-            pstmt.setString(2, uuid.toString());
-            pstmt.executeUpdate();
-        } catch (SQLException e) {
-            err("setDiscordId", e);
-        }
-    }
 
-    public void updateFingerprint(UUID uuid, String fingerprintJson) {
-        String sql = "UPDATE users SET profile_data = ?::jsonb, updated_at = CURRENT_TIMESTAMP WHERE uuid = ? AND status != 'deleted'";
+
+    public void updateProfileData(UUID uuid, String fingerprintJson) {
+        String sql = "UPDATE users SET profile_data = COALESCE(profile_data, '{}'::jsonb) || ?::jsonb, updated_at = CURRENT_TIMESTAMP WHERE uuid = ? AND status != 'deleted'";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setObject(1, fingerprintJson);
             pstmt.setString(2, uuid.toString());
             pstmt.executeUpdate();
         } catch (SQLException e) {
-            err("updateFingerprint", e);
+            err("updateProfileData", e);
         }
+    }
+
+    public String getProfileData(UUID uuid) {
+        String sql = "SELECT profile_data FROM users WHERE uuid = ? AND status != 'deleted'";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, uuid.toString());
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("profile_data");
+                }
+            }
+        } catch (SQLException e) {
+            err("getProfileData", e);
+        }
+        return null;
     }
 
     // ──────────────────────────────────────────────────────────────────────────
@@ -616,19 +711,7 @@ public class DatabaseManager {
         return null;
     }
 
-    public String getDiscordId(UUID uuid) {
-        String sql = "SELECT discord_id FROM users WHERE uuid = ? AND status != 'deleted'";
-        try (Connection conn = getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, uuid.toString());
-            try (ResultSet rs = pstmt.executeQuery()) {
-                if (rs.next()) return rs.getString("discord_id");
-            }
-        } catch (SQLException e) {
-            err("getDiscordId", e);
-        }
-        return null;
-    }
+
 
     // ──────────────────────────────────────────────────────────────────────────
     //  IP / Alt lookups
@@ -636,12 +719,13 @@ public class DatabaseManager {
 
     public List<String> getActivePlayersByIP(String ip) {
         List<String> players = new ArrayList<>();
+        String maskedIp = com.bharatmc.login.util.AuthUtils.getMaskedIP(ip);
         String sql = "SELECT DISTINCT COALESCE(u.original_case_username, u.minecraft_username) AS display_name " +
                      "FROM users u JOIN user_ips ui ON u.id = ui.user_id " +
-                     "WHERE ui.ip_address = ? AND u.status != 'deleted'";
+                     "WHERE ui.masked_ip = ? AND u.status != 'deleted'";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, ip);
+            pstmt.setString(1, maskedIp);
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) players.add(rs.getString("display_name"));
             }
@@ -653,13 +737,14 @@ public class DatabaseManager {
 
     public List<String> getActiveCrackedPlayersByIP(String ip) {
         List<String> players = new ArrayList<>();
+        String maskedIp = com.bharatmc.login.util.AuthUtils.getMaskedIP(ip);
         String sql = "SELECT DISTINCT COALESCE(u.original_case_username, u.minecraft_username) AS display_name " +
                      "FROM users u JOIN user_ips ui ON u.id = ui.user_id " +
-                     "WHERE ui.ip_address = ? AND u.status != 'deleted' " +
+                     "WHERE ui.masked_ip = ? AND u.status != 'deleted' " +
                      "AND u.player_type = 'cracked'";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, ip);
+            pstmt.setString(1, maskedIp);
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) players.add(rs.getString("display_name"));
             }
@@ -671,11 +756,12 @@ public class DatabaseManager {
 
     public List<String> getAllPlayersByIP(String ip) {
         List<String> players = new ArrayList<>();
+        String maskedIp = com.bharatmc.login.util.AuthUtils.getMaskedIP(ip);
         String sql = "SELECT DISTINCT COALESCE(u.original_case_username, u.minecraft_username) AS display_name " +
-                     "FROM users u JOIN user_ips ui ON u.id = ui.user_id WHERE ui.ip_address = ?";
+                     "FROM users u JOIN user_ips ui ON u.id = ui.user_id WHERE ui.masked_ip = ?";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, ip);
+            pstmt.setString(1, maskedIp);
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) players.add(rs.getString("display_name"));
             }
@@ -694,7 +780,7 @@ public class DatabaseManager {
                      "    SELECT u.id " +
                      "    FROM users u " +
                      "    JOIN user_ips ui1 ON u.id = ui1.user_id " +
-                     "    JOIN user_ips ui2 ON ui1.ip_address = ui2.ip_address " +
+                     "    JOIN user_ips ui2 ON ui1.masked_ip = ui2.masked_ip " +
                      "    JOIN AltNetwork an ON ui2.user_id = an.id" +
                      ") " +
                      "SELECT ui.ip_address, COALESCE(u.original_case_username, u.minecraft_username) AS display_name " +
@@ -805,13 +891,15 @@ public class DatabaseManager {
         return "default";
     }
 
+
+
     public String getWebPasswordHash(String username) {
-        String sql = "SELECT password FROM users WHERE LOWER(minecraft_username) = LOWER(?) AND status != 'deleted'";
+        String sql = "SELECT web_password FROM users WHERE LOWER(minecraft_username) = LOWER(?) AND status != 'deleted'";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, username);
             try (ResultSet rs = pstmt.executeQuery()) {
-                if (rs.next()) return rs.getString("password");
+                if (rs.next()) return rs.getString("web_password");
             }
         } catch (SQLException e) {
             err("getWebPasswordHash", e);
@@ -822,4 +910,49 @@ public class DatabaseManager {
     public boolean hasWebAccount(String username) {
         return getWebPasswordHash(username) != null;
     }
+
+    // ──────────────────────────────────────────────────────────────────────────
+    //  Blacklists
+    // ──────────────────────────────────────────────────────────────────────────
+
+    public void addBlacklist(String target, String targetType, String reason) {
+        String sql = "INSERT INTO blacklists (target, target_type, reason) VALUES (?, ?, ?) ON CONFLICT (target) DO UPDATE SET reason = EXCLUDED.reason, created_at = CURRENT_TIMESTAMP";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, target.toLowerCase());
+            pstmt.setString(2, targetType);
+            pstmt.setString(3, reason);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            err("addBlacklist", e);
+        }
+    }
+
+    public void removeBlacklist(String target) {
+        String sql = "DELETE FROM blacklists WHERE target = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, target.toLowerCase());
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            err("removeBlacklist", e);
+        }
+    }
+
+    public String isBlacklisted(String target) {
+        String sql = "SELECT reason FROM blacklists WHERE target = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, target.toLowerCase());
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("reason");
+                }
+            }
+        } catch (SQLException e) {
+            err("isBlacklisted", e);
+        }
+        return null;
+    }
+
 }

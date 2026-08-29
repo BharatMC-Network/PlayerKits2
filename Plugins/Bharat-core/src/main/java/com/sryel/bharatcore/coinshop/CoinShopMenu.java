@@ -73,7 +73,7 @@ public class CoinShopMenu implements BaseMenu {
     // ── Item loading ──────────────────────────────────────────────────────────
 
     private List<CoinShopItem> loadItemsForCategory(CoinShopCategory cat) {
-        return switch (cat.id()) {
+        List<CoinShopItem> out = switch (cat.id()) {
             case "tags"      -> loadTags();
             case "chatcolor" -> loadChatColors();
             case "namecolor" -> loadNameColors();
@@ -81,8 +81,12 @@ public class CoinShopMenu implements BaseMenu {
             case "perks"     -> loadPerks();
             case "flyshop"   -> loadFlyPerks();
             case "godshop"   -> loadGodPerks();
-            default          -> loadCustomItems(cat);
+            default          -> new ArrayList<>();
         };
+
+        // Always append items added dynamically to coinshop.yml for this category
+        out.addAll(loadCustomItems(cat));
+        return out;
     }
 
     /** Reads perks from coinshop/perks.yml → perks.* */
@@ -103,7 +107,7 @@ public class CoinShopMenu implements BaseMenu {
             List<String> desc = node.getStringList("lore");
             List<String> cmds = node.getStringList("commands"); // optional
 
-            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds));
+            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds, null));
         }
         return out;
     }
@@ -126,7 +130,7 @@ public class CoinShopMenu implements BaseMenu {
             List<String> desc = node.getStringList("lore");
             List<String> cmds = node.getStringList("commands");
 
-            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds));
+            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds, null));
         }
         return out;
     }
@@ -149,7 +153,7 @@ public class CoinShopMenu implements BaseMenu {
             List<String> desc = node.getStringList("lore");
             List<String> cmds = node.getStringList("commands");
 
-            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds));
+            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds, null));
         }
         return out;
     }
@@ -173,7 +177,7 @@ public class CoinShopMenu implements BaseMenu {
             List<String> desc = node.getStringList("lore");
             List<String> cmds = node.getStringList("commands"); // optional
 
-            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds));
+            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds, null));
         }
         return out;
     }
@@ -203,7 +207,7 @@ public class CoinShopMenu implements BaseMenu {
             List<String> desc = node.getStringList("lore");
             List<String> cmds = node.getStringList("commands");
 
-            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds));
+            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds, null));
         }
     }
 
@@ -225,7 +229,7 @@ public class CoinShopMenu implements BaseMenu {
             List<String> desc = node.getStringList("lore");
             List<String> cmds = node.getStringList("commands");
 
-            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds));
+            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds, null));
         }
         return out;
     }
@@ -248,7 +252,7 @@ public class CoinShopMenu implements BaseMenu {
             List<String> desc = node.getStringList("lore");
             List<String> cmds = node.getStringList("commands");
 
-            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds));
+            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds, null));
         }
         return out;
     }
@@ -273,8 +277,22 @@ public class CoinShopMenu implements BaseMenu {
             int    price = node.getInt("price", 1000);
             List<String> desc = node.getStringList("lore");
             List<String> cmds = node.getStringList("commands");
+            ItemStack itemStack = null;
+            if (node.contains("item-data-base64")) {
+                itemStack = com.sryel.bharatcore.utils.ItemSerializer.base64ToItem(node.getString("item-data-base64"));
+                if (itemStack != null && itemStack.getType() != org.bukkit.Material.AIR) {
+                    org.bukkit.inventory.meta.ItemMeta im = itemStack.getItemMeta();
+                    if (im != null) {
+                        im.displayName(com.sryel.bharatcore.utils.CC.parseMixed(name).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false));
+                        im.lore(desc.stream().map(line -> com.sryel.bharatcore.utils.CC.parseMixed(line).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false)).toList());
+                        itemStack.setItemMeta(im);
+                    }
+                }
+            } else if (node.contains("itemStack")) {
+                itemStack = node.getItemStack("itemStack");
+            }
 
-            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds));
+            out.add(new CoinShopItem(id, name, mat, perm, price, desc, cmds, itemStack));
         }
         return out;
     }
@@ -369,6 +387,15 @@ public class CoinShopMenu implements BaseMenu {
             ? PlaceholderAPI.setPlaceholders(player, "%bmc_coins%") : "?";
 
         List<String> lore = new ArrayList<>();
+
+        if (ci.itemStack() != null && ci.itemStack().hasItemMeta() && ci.itemStack().getItemMeta().hasLore()) {
+            List<String> originalLore = ci.itemStack().getItemMeta().getLore();
+            if (originalLore != null) {
+                lore.addAll(originalLore);
+                lore.add(""); // Empty line separator
+            }
+        }
+
         for (String line : ci.description()) {
             lore.add(line.replace("{price}", String.valueOf(ci.price())));
         }
@@ -384,8 +411,16 @@ public class CoinShopMenu implements BaseMenu {
             lore.add("<yellow>‣ Click to Purchase");
         }
 
-        return new ItemBuilder(mat)
-            .name(ci.name() + (owned ? " <green>[✔]" : " <red>[🔒]"))
+        ItemBuilder builder;
+        if (ci.itemStack() != null) {
+            builder = new ItemBuilder(ci.itemStack());
+            builder.name(ci.name() + (owned ? " <green>[✔]" : " <red>[🔒]"));
+        } else {
+            builder = new ItemBuilder(mat)
+                .name(ci.name() + (owned ? " <green>[✔]" : " <red>[🔒]"));
+        }
+        
+        return builder
             .lore(lore)
             .persistentData("cs_item_index", PersistentDataType.INTEGER, dataIndex)
             .persistentData("cs_is_owned",   PersistentDataType.INTEGER, owned ? 1 : 0)

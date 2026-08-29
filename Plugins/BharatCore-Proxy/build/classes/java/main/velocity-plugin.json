@@ -1,0 +1,1 @@
+{"id":"bharatcore-proxy","name":"BharatCore-Proxy","version":"1.0","description":"Proxy-side companion for BharatCore to hide commands from tab-complete.","authors":["Sryel"],"dependencies":[],"main":"com.sryel.bharatproxy.BharatProxy"}

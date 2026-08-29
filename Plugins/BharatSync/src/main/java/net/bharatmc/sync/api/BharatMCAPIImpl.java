@@ -204,7 +204,12 @@ public class BharatMCAPIImpl implements BharatMCAPI {
             if (response != null) {
                 JsonObject resJson = new JsonParser().parse(response).getAsJsonObject();
                 boolean success = resJson.has("success") && resJson.get("success").getAsBoolean();
-                String message = resJson.has("message") ? resJson.get("message").getAsString() : "Unknown error";
+                String message = "Unknown error";
+                if (resJson.has("message") && !resJson.get("message").isJsonNull()) {
+                    message = resJson.get("message").getAsString();
+                } else if (success) {
+                    message = "Transaction successful";
+                }
 
                 double newBalance = 0.0;
                 String txId = null;
@@ -225,8 +230,9 @@ public class BharatMCAPIImpl implements BharatMCAPI {
             return new TransactionResult(false, "No response from API", 0, amount, null);
 
         } catch (Exception e) {
-            plugin.getLogger().warning("API Transaction Error (" + type + ") for " + username + ": " + e.getMessage());
-            return new TransactionResult(false, e.getMessage(), 0, amount, null);
+            String errorMsg = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
+            plugin.getLogger().warning("API Transaction Error (" + type + ") for " + username + ": " + errorMsg);
+            return new TransactionResult(false, errorMsg, 0, amount, null);
         }
     }
 }

@@ -21,12 +21,22 @@ public class HomesCommands {
 
     @Command("homes")
     @Description("View all your homes")
-    public void homes(Player sender) {
+    public void homes(Player sender, @Optional String targetName) {
         if (!plugin.isModuleEnabled("homes")) {
             CC.send(sender, "<red>The homes module is disabled.");
             return;
         }
-        new HomesMenu(sender, 1).open();
+        if (targetName != null && sender.hasPermission("bharatcore.staff")) {
+            Player target = org.bukkit.Bukkit.getPlayer(targetName);
+            if (target != null) {
+                new HomesMenu(sender, target, 1).open();
+                return;
+            } else {
+                CC.send(sender, "<red>Player not found or offline.");
+                return;
+            }
+        }
+        new HomesMenu(sender, sender, 1).open();
     }
 
     @Command("home")
@@ -38,13 +48,20 @@ public class HomesCommands {
         }
 
         if (name == null) {
-            homes(sender);
+            homes(sender, null);
             return;
         }
 
         HomesManager manager = plugin.getHomesManager();
         Location loc = manager.getHome(sender.getUniqueId(), name.toLowerCase());
         if (loc == null) {
+            if (sender.hasPermission("bharatcore.staff")) {
+                Player target = org.bukkit.Bukkit.getPlayer(name);
+                if (target != null) {
+                    new HomesMenu(sender, target, 1).open();
+                    return;
+                }
+            }
             CC.send(sender, "<red>Home '" + name + "' does not exist.");
             return;
         }

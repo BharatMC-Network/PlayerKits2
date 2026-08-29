@@ -414,7 +414,7 @@ public class PinataManager implements Listener {
 
     private void giveCash(Player player, double amount) {
         try {
-            org.bukkit.plugin.Plugin core = Bukkit.getPluginManager().getPlugin("Bharat-core");
+            org.bukkit.plugin.Plugin core = Bukkit.getPluginManager().getPlugin("Bharatcore");
             if (core != null) {
                 Object ecoManager = core.getClass().getMethod("getEconomyManager").invoke(core);
                 ecoManager.getClass().getMethod("deposit", java.util.UUID.class, double.class).invoke(ecoManager, player.getUniqueId(), amount);
@@ -428,7 +428,7 @@ public class PinataManager implements Listener {
 
     private void giveShards(Player player, double amount) {
         try {
-            org.bukkit.plugin.Plugin core = Bukkit.getPluginManager().getPlugin("Bharat-core");
+            org.bukkit.plugin.Plugin core = Bukkit.getPluginManager().getPlugin("Bharatcore");
             if (core != null) {
                 Object shardsManager = core.getClass().getMethod("getShardsManager").invoke(core);
                 shardsManager.getClass().getMethod("addShards", java.util.UUID.class, double.class).invoke(shardsManager, player.getUniqueId(), amount);
@@ -502,6 +502,11 @@ public class PinataManager implements Listener {
                 event.setCancelled(false); // Force allow it to spawn even if WorldGuard blocked it
             }
         }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onPlayerQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+        lastHitTimes.remove(event.getPlayer().getUniqueId());
     }
 }
 

@@ -64,7 +64,7 @@ public class RedisManager {
                 this.syncConnection = redisClient.connect();
                 
                 this.pubSubConnection.addListener(new RedisMessageListener());
-                this.pubSubConnection.async().subscribe(CH_MATCHMAKING, CH_ARENA_STATUS, CH_GLOBAL_ALERTS, SYNC_CHANNEL, "bharatpvp:meta_sync", CH_PROFILE_SYNC);
+                this.pubSubConnection.async().subscribe(CH_MATCHMAKING, CH_ARENA_STATUS, CH_GLOBAL_ALERTS, SYNC_CHANNEL, "bharatpvp:meta_sync", CH_PROFILE_SYNC, "bharatmc:login:events");
                 
                 announcePresence();
                 startHeartbeat();
@@ -239,12 +239,30 @@ public class RedisManager {
                             }
                         }
                         break;
+                    case "bharatmc:login:events":
+                        handleLoginEvent(json);
+                        break;
                 }
             } catch (Exception e) {
                 plugin.getLogger().warning("Failed to parse Redis Payload on channel: " + channel);
             }
         }
     }
+
+    private void handleLoginEvent(JsonObject json) {
+        if (!json.has("action")) return;
+        String action = json.get("action").getAsString();
+        if ("auth_join".equals(action)) {
+            UUID uuid = UUID.fromString(json.get("uuid").getAsString());
+            plugin.getServer().getGlobalRegionScheduler().run(plugin, t -> {
+                Player player = plugin.getServer().getPlayer(uuid);
+                if (player != null && player.isOnline()) {
+                    plugin.getServer().getPluginManager().callEvent(new net.bharatmc.pvp.events.PlayerAuthenticatedEvent(player));
+                }
+            });
+        }
+    }
+
 
     private void handleProfileSync(JsonObject json) {
         if (!json.has("uuid")) return;

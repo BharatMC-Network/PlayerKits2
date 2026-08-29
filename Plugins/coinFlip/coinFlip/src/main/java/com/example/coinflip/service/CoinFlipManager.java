@@ -25,6 +25,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static com.example.coinflip.config.PluginConfig.placeholder;
 
@@ -37,6 +38,10 @@ public final class CoinFlipManager {
     private final Map<UUID, CoinFlip> runningFlips = new ConcurrentHashMap<>();
     private final File storageFile;
 
+    // Anti-abuse: track consecutive wins and cooldown expiry timestamps
+    private final Map<UUID, AtomicInteger> winStreaks = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> cooldowns = new ConcurrentHashMap<>();
+
     public CoinFlipManager(CoinFlipPlugin plugin, PluginConfig config, EconomyHook economy) {
         this.plugin = plugin;
         this.config = config;
@@ -44,7 +49,37 @@ public final class CoinFlipManager {
         this.storageFile = new File(plugin.getDataFolder(), "active-coinflips.yml");
     }
 
+    // ── Anti-abuse helpers ──────────────────────────────────────────────────
+
+    /** Returns true if the player is currently on a win-streak cooldown. */
+    private boolean isOnCooldown(UUID uuid) {
+        Long expiry = cooldowns.get(uuid);
+        if (expiry == null) return false;
+        if (System.currentTimeMillis() < expiry) return true;
+        cooldowns.remove(uuid);
+        return false;
+    }
+
+    /** Returns remaining cooldown seconds, or 0 if not on cooldown. */
+    public long getCooldownSeconds(UUID uuid) {
+        Long expiry = cooldowns.get(uuid);
+        if (expiry == null) return 0;
+        long remaining = (expiry - System.currentTimeMillis()) / 1000;
+        return Math.max(0, remaining);
+    }
+
+    /** Admin: clears the cooldown and streak for a player. */
+    public void clearCooldown(UUID uuid) {
+        cooldowns.remove(uuid);
+        winStreaks.remove(uuid);
+    }
+
     public synchronized CreateResult create(Player player, double amount) {
+        // Anti-abuse: check cooldown (bypass with permission)
+        if (!player.hasPermission("coinflip.admin") && isOnCooldown(player.getUniqueId())) {
+            return CreateResult.ON_COOLDOWN;
+        }
+
         double min = config.getDouble("settings.min-amount", 100);
         double max = config.getDouble("settings.max-amount", 1_000_000_000);
         if (amount < min) {
@@ -87,6 +122,17 @@ public final class CoinFlipManager {
         if (coinFlip.isCreator(joiner.getUniqueId())) {
             return JoinResult.ownCoinFlip();
         }
+        // Anti-abuse: block joining if on cooldown (bypass with permission)
+        if (!joiner.hasPermission("coinflip.admin") && isOnCooldown(joiner.getUniqueId())) {
+            return JoinResult.onCooldown();
+        }
+        // Anti-abuse: block if joiner already has a running flip (prevents alt abuse)
+        boolean alreadyRunning = runningFlips.values().stream().anyMatch(
+                cf -> joiner.getUniqueId().equals(cf.getCreatorUuid()) || joiner.getUniqueId().equals(cf.getJoinerUuid())
+        );
+        if (alreadyRunning) {
+            return JoinResult.unavailable();
+        }
         Player creator = Bukkit.getPlayer(coinFlip.getCreatorUuid());
         if (creator == null || !creator.isOnline()) {
             return JoinResult.unavailable();
@@ -111,6 +157,38 @@ public final class CoinFlipManager {
         String winnerName = winnerUuid.equals(coinFlip.getCreatorUuid()) ? coinFlip.getCreatorName() : coinFlip.getJoinerName();
         UUID loserUuid = winnerUuid.equals(coinFlip.getCreatorUuid()) ? coinFlip.getJoinerUuid() : coinFlip.getCreatorUuid();
         double pot = coinFlip.getAmount() * 2;
+
+        // Anti-abuse: update win streak for winner, reset for loser
+        int maxStreak = config.getInt("settings.max-win-streak", 5);
+        long cooldownSeconds = config.getInt("settings.win-streak-cooldown-seconds", 120);
+        AtomicInteger streak = winStreaks.computeIfAbsent(winnerUuid, k -> new AtomicInteger(0));
+        int newStreak = streak.incrementAndGet();
+        winStreaks.put(loserUuid, new AtomicInteger(0)); // reset loser streak
+        if (newStreak >= maxStreak) {
+            // Apply cooldown and reset streak
+            cooldowns.put(winnerUuid, System.currentTimeMillis() + (cooldownSeconds * 1000L));
+            winStreaks.put(winnerUuid, new AtomicInteger(0));
+            Player onlineWinnerForWarn = Bukkit.getPlayer(winnerUuid);
+            if (onlineWinnerForWarn != null && onlineWinnerForWarn.isOnline()) {
+                final Player wp = onlineWinnerForWarn;
+                plugin.getScheduler().runTaskForEntity(wp, () -> {
+                    if (wp.isOnline()) {
+                        wp.sendMessage(config.applyPlaceholders(
+                                config.message("win-streak-cooldown"),
+                                placeholder("seconds", String.valueOf(cooldownSeconds))
+                        ));
+                    }
+                });
+            }
+            // Notify staff
+            for (Player staff : Bukkit.getOnlinePlayers()) {
+                if (staff.hasPermission("coinflip.admin")) {
+                    staff.sendMessage(org.bukkit.ChatColor.RED + "[CoinFlip] " + org.bukkit.ChatColor.YELLOW
+                            + winnerName + org.bukkit.ChatColor.RED + " hit a " + maxStreak + "-win streak and has been put on cooldown for "
+                            + cooldownSeconds + "s.");
+                }
+            }
+        }
 
         OfflinePlayer winner = Bukkit.getOfflinePlayer(winnerUuid);
         economy.deposit(winner, pot);
@@ -375,7 +453,8 @@ public final class CoinFlipManager {
         TOO_HIGH,
         INSUFFICIENT_FUNDS,
         FAILED,
-        TOO_MANY
+        TOO_MANY,
+        ON_COOLDOWN
     }
 
     public static final class JoinResult {
@@ -407,6 +486,10 @@ public final class CoinFlipManager {
             return new JoinResult(JoinState.FAILED, null);
         }
 
+        public static JoinResult onCooldown() {
+            return new JoinResult(JoinState.ON_COOLDOWN, null);
+        }
+
         public JoinState state() {
             return state;
         }
@@ -421,6 +504,7 @@ public final class CoinFlipManager {
         UNAVAILABLE,
         OWN_COINFLIP,
         INSUFFICIENT_FUNDS,
-        FAILED
+        FAILED,
+        ON_COOLDOWN
     }
 }

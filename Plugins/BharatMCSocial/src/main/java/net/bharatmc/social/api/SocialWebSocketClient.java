@@ -56,9 +56,9 @@ public class SocialWebSocketClient implements WebSocket.Listener {
         try {
             String wsUrl = config.getWsUrl();
             if (wsUrl.contains("?apiKey=")) {
-                wsUrl = wsUrl + "&type=social&version=1.0.0";
+                wsUrl = wsUrl + "&type=social&version=1.0.0&server=Velocity";
             } else {
-                wsUrl = wsUrl + "?apiKey=" + config.getApiKey() + "&type=social&version=1.0.0";
+                wsUrl = wsUrl + "?apiKey=" + config.getApiKey() + "&type=social&version=1.0.0&server=Velocity";
             }
 
             logger.info("🔌 Connecting Social WebSocket: " + wsUrl.replace(config.getApiKey(), "***"));

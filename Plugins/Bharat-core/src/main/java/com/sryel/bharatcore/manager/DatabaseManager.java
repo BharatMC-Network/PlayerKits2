@@ -3,6 +3,7 @@ package com.sryel.bharatcore.manager;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import com.sryel.bharatcore.BharatCore;
+import org.sqlite.SQLiteConfig;
 
 import java.io.File;
 import java.sql.Connection;
@@ -45,6 +46,7 @@ public class DatabaseManager {
             Class.forName("org.h2.message.DbException");
             Class.forName("org.h2.mvstore.MVStore");
             Class.forName("org.h2.mvstore.db.NullValueDataType");
+            Class.forName("org.sqlite.JDBC");
             
             // Relocated Hikari
             String hikariBase = "com.sryel.bharatcore.lib.hikari.";
@@ -60,7 +62,7 @@ public class DatabaseManager {
     }
 
     private void initializeStorage() {
-        if (storageType.equals("H2") || storageType.equals("MYSQL") || storageType.equals("POSTGRES")) {
+        if (storageType.equals("H2") || storageType.equals("MYSQL") || storageType.equals("POSTGRES") || storageType.equals("SQLITE")) {
             setupSql();
             createTables();
         } else {
@@ -84,6 +86,16 @@ public class DatabaseManager {
             if (!dbFile.getParentFile().exists()) dbFile.getParentFile().mkdirs();
             config.setJdbcUrl("jdbc:h2:" + dbFile.getAbsolutePath() + ";AUTO_SERVER=TRUE;DB_CLOSE_DELAY=-1");
             config.setDriverClassName("org.h2.Driver");
+        } else if (storageType.equals("SQLITE")) {
+            File dbFile = new File(plugin.getDataFolder(), "storage/data.db");
+            if (!dbFile.getParentFile().exists()) dbFile.getParentFile().mkdirs();
+            SQLiteConfig sqliteConfig = new SQLiteConfig();
+            sqliteConfig.setJournalMode(SQLiteConfig.JournalMode.WAL);
+            sqliteConfig.setSynchronous(SQLiteConfig.SynchronousMode.NORMAL);
+            sqliteConfig.setBusyTimeout(30000);
+            config.setJdbcUrl("jdbc:sqlite:" + dbFile.getAbsolutePath());
+            config.setDataSourceProperties(sqliteConfig.toProperties());
+            config.setDriverClassName("org.sqlite.JDBC");
         } else if (storageType.equals("POSTGRES")) {
             config.setJdbcUrl("jdbc:postgresql://" + host + ":" + port + "/" + database);
             config.setDriverClassName("org.postgresql.Driver");
@@ -102,7 +114,15 @@ public class DatabaseManager {
         
         int poolSize = plugin.getConfig().getInt("storage.pool-size", 15);
         int connTimeout = plugin.getConfig().getInt("storage.connection-timeout-ms", 15000);
-        config.setMaximumPoolSize(poolSize);
+        if (storageType.equals("SQLITE")) {
+            config.setMaximumPoolSize(1);
+            config.setMinimumIdle(1);
+            config.setMaxLifetime(0);
+            config.setIdleTimeout(0);
+            config.setKeepaliveTime(0);
+        } else {
+            config.setMaximumPoolSize(poolSize);
+        }
         config.setConnectionTimeout(connTimeout);
 
         try {
@@ -284,6 +304,15 @@ public class DatabaseManager {
                         "sender_name VARCHAR(16), " +
                         "item_data TEXT, " +
                         "sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
+            } else if (storageType.equals("SQLITE")) {
+                stmt.execute("CREATE TABLE IF NOT EXISTS bharat_team_mailbox (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "team_id VARCHAR(36) NOT NULL, " +
+                    "sender_name VARCHAR(16) NOT NULL, " +
+                    "item_data TEXT NOT NULL, " +
+                    "sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, " +
+                    "FOREIGN KEY (team_id) REFERENCES bharat_teams(leader_uuid) ON DELETE CASCADE" +
+                    ")");
             } else {
                 stmt.execute("CREATE TABLE IF NOT EXISTS bharat_team_mailbox (" +
                     "id INT AUTO_INCREMENT PRIMARY KEY, " +
@@ -339,6 +368,13 @@ public class DatabaseManager {
                         "sender_name VARCHAR(16), " +
                         "message TEXT, " +
                         "sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
+            } else if (storageType.equals("SQLITE")) {
+                stmt.execute("CREATE TABLE IF NOT EXISTS bharat_mail (" +
+                        "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                        "receiver_uuid VARCHAR(36), " +
+                        "sender_name VARCHAR(16), " +
+                        "message TEXT, " +
+                        "sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
             } else {
                 stmt.execute("CREATE TABLE IF NOT EXISTS bharat_mail (" +
                         "id INT AUTO_INCREMENT PRIMARY KEY, " +
@@ -355,6 +391,15 @@ public class DatabaseManager {
                         "sender_uuid VARCHAR(36), " +
                         "receiver_uuid VARCHAR(36), " +
                         "amount DOUBLE PRECISION, " +
+                        "type VARCHAR(16), " +
+                        "details TEXT, " +
+                        "timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
+            } else if (storageType.equals("SQLITE")) {
+                stmt.execute("CREATE TABLE IF NOT EXISTS bharat_economy_history (" +
+                        "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                        "sender_uuid VARCHAR(36), " +
+                        "receiver_uuid VARCHAR(36), " +
+                        "amount DOUBLE, " +
                         "type VARCHAR(16), " +
                         "details TEXT, " +
                         "timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");

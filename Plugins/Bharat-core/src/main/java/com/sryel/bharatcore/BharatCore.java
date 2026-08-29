@@ -38,7 +38,6 @@ public class BharatCore extends JavaPlugin {
     private com.sryel.bharatcore.manager.GlowManager glowManager;
     private com.sryel.bharatcore.manager.DatabaseManager databaseManager;
     private com.sryel.bharatcore.manager.RedisManager redisManager;
-    private com.sryel.bharatcore.manager.ChatManager chatManager;
     private com.sryel.bharatcore.manager.JailManager jailManager;
     private com.sryel.bharatcore.listeners.BungeeChannelListener bungeeChannelListener;
     private com.sryel.bharatcore.manager.CacheManager cacheManager;
@@ -129,7 +128,6 @@ public class BharatCore extends JavaPlugin {
         configManager = new com.sryel.bharatcore.manager.ConfigManager(this);
         databaseManager = new com.sryel.bharatcore.manager.DatabaseManager(this);
         redisManager = new com.sryel.bharatcore.manager.RedisManager(this);
-        chatManager = new com.sryel.bharatcore.manager.ChatManager(this);
         moderationManager = new com.sryel.bharatcore.manager.ModerationManager(this);
 
         // Initialize High-Performance Libraries
@@ -248,6 +246,24 @@ public class BharatCore extends JavaPlugin {
                                      .map(e -> e.getKey().getKey())
                                      .toList();
                             case "@public_homes" -> context -> new java.util.ArrayList<>(homesManager.publicHomes.keySet());
+                            case "@coinshop_categories" -> context -> {
+                                if (configManager.coinShopMenuConfig != null && configManager.coinShopMenuConfig.contains("categories")) {
+                                    return new java.util.ArrayList<>(configManager.coinShopMenuConfig.getConfigurationSection("categories").getKeys(false));
+                                }
+                                return java.util.Collections.emptyList();
+                            };
+                            case "@coinshop_items" -> context -> {
+                                if (configManager.coinShopMenuConfig != null && configManager.coinShopMenuConfig.contains("categories")) {
+                                    java.util.List<String> items = new java.util.ArrayList<>();
+                                    for (String cat : configManager.coinShopMenuConfig.getConfigurationSection("categories").getKeys(false)) {
+                                        if (configManager.coinShopMenuConfig.contains("categories." + cat + ".items")) {
+                                            items.addAll(configManager.coinShopMenuConfig.getConfigurationSection("categories." + cat + ".items").getKeys(false));
+                                        }
+                                    }
+                                    return items;
+                                }
+                                return java.util.Collections.emptyList();
+                            };
                             default -> null;
                         };
                     });
@@ -305,6 +321,7 @@ public class BharatCore extends JavaPlugin {
         }
 
         getServer().getPluginManager().registerEvents(new com.sryel.bharatcore.listeners.MenuListener(), this);
+        getServer().getPluginManager().registerEvents(new com.sryel.bharatcore.coinshop.ChatPromptManager(this), this);
         new com.sryel.bharatcore.utils.DialogManager(this);
         getServer().getPluginManager().registerEvents(new com.sryel.bharatcore.listeners.VoidListener(this), this);
         getServer().getPluginManager().registerEvents(new com.sryel.bharatcore.listeners.ChunkFreezeListener(this), this);
@@ -513,7 +530,6 @@ public class BharatCore extends JavaPlugin {
     public com.sryel.bharatcore.manager.GlowManager getGlowManager() { return glowManager; }
     public com.sryel.bharatcore.manager.DatabaseManager getDatabaseManager() { return databaseManager; }
     public com.sryel.bharatcore.manager.RedisManager getRedisManager() { return redisManager; }
-    public com.sryel.bharatcore.manager.ChatManager getChatManager() { return chatManager; }
     public com.sryel.bharatcore.manager.CacheManager getCacheManager() { return cacheManager; }
     public com.sryel.bharatcore.manager.ProfileManager getProfileManager() { return profileManager; }
     public com.sryel.bharatcore.manager.ModerationManager getModerationManager() { return moderationManager; }
@@ -585,7 +601,10 @@ public class BharatCore extends JavaPlugin {
         }
         
         if (isModuleEnabled("glow")) {
+            getLogger().info("[CommandDebugger] 'glow' module is ENABLED. Registering GlowCommand.");
             registerModule("Glow", () -> lamp.register(new com.sryel.bharatcore.commands.GlowCommand(this)));
+        } else {
+            getLogger().warning("[CommandDebugger] 'glow' module is DISABLED in config. Skipping GlowCommand.");
         }
         
         if (isModuleEnabled("playtime")) {
@@ -632,15 +651,24 @@ public class BharatCore extends JavaPlugin {
         }
 
         if (isModuleEnabled("tags")) {
+            getLogger().info("[CommandDebugger] 'tags' module is ENABLED. Registering TagsCommand.");
             registerModule("Tags", () -> lamp.register(new com.sryel.bharatcore.commands.TagsCommand(this)));
+        } else {
+            getLogger().warning("[CommandDebugger] 'tags' module is DISABLED in config.");
         }
         
         if (isModuleEnabled("namecolor")) {
+            getLogger().info("[CommandDebugger] 'namecolor' module is ENABLED. Registering NameColorCommand.");
             registerModule("NameColor", () -> lamp.register(new com.sryel.bharatcore.commands.NameColorCommand(this)));
+        } else {
+            getLogger().warning("[CommandDebugger] 'namecolor' module is DISABLED in config. Skipping NameColorCommand.");
         }
         
         if (isModuleEnabled("chatcolor")) {
+            getLogger().info("[CommandDebugger] 'chatcolor' module is ENABLED. Registering ChatColorCommand.");
             registerModule("ChatColor", () -> lamp.register(new com.sryel.bharatcore.commands.ChatColorCommand(this)));
+        } else {
+            getLogger().warning("[CommandDebugger] 'chatcolor' module is DISABLED in config.");
         }
 
         if (isModuleEnabled("homes")) {
@@ -868,11 +896,12 @@ public class BharatCore extends JavaPlugin {
     }
 
     private void registerModule(String name, Runnable action) {
+        getLogger().info("[CommandDebugger] Starting registration for module: " + name);
         try {
             action.run();
-            getLogger().info("[Module] Successfully enabled: " + name);
+            getLogger().info("[CommandDebugger] [SUCCESS] Successfully registered module commands: " + name);
         } catch (Throwable t) {
-            getLogger().severe("CRITICAL: Failed to register " + name + " module commands!");
+            getLogger().severe("[CommandDebugger] [CRITICAL FAILURE] Exception while registering " + name + " module!");
             t.printStackTrace();
         }
     }

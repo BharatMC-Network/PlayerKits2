@@ -1,0 +1,24 @@
+# Auto-Broadcast Settings
+auto-broadcast:
+  enabled: true
+  interval: 300 # In seconds (5 minutes)
+  messages:
+    - "<green>Join our discord at <yellow><click:open_url:'https://discord.gg/bharatmc'>discord.gg/bharatmc</click>!"
+    - "<gold>Check out our web store at <yellow><click:open_url:'https://store.bharatmc.net'>store.bharatmc.net</click>"
+
+# Redis Event Broadcast Styling
+event-broadcast:
+  # {title} = Event Title
+  # {description} = Event Description 
+  # {link} = The actual event link (e.g., https://bharatmc.net/events/my-event)
+  # {status} = upcoming or started
+  hover-text: "<gray>Click to view event details!\n\n<gold>{title}\n<gray>{description}"
+  format: 
+    - ""
+    - "  <bold><color:#55FFFF>? {title} ?</color></bold>"
+    - ""
+    - "  <white>{description}</white>"
+    - ""
+    - "  <color:#55FFFF>? VIEW EVENT ?</color>"
+    - "  <click:open_url:'{link}'><hover:show_text:'{hover}'><color:#FFFF55>Click here to open link</color></hover></click>"
+    - ""

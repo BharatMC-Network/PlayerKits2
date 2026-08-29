@@ -42,6 +42,7 @@ net\bharatmc\sync\placeholders\PlaceholderManager.class
 net\bharatmc\sync\config\ConfigManager.class
 net\bharatmc\sync\integrations\KitSyncManager.class
 net\bharatmc\sync\messages\MessageSender.class
+net\bharatmc\sync\util\PlayerUtil.class
 net\bharatmc\sync\utils\BharatMCBanner.class
 net\bharatmc\sync\api\BharatMCAPI.class
 net\bharatmc\sync\placeholders\LegacyPlaceholderExpansion.class

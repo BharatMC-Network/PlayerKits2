@@ -140,6 +140,15 @@ public final class GuiListener implements Listener {
                 coinFlipManager.play(player, "sounds.error");
                 guiManager.openMain(player, 0);
             }
+            case ON_COOLDOWN -> {
+                long secs = coinFlipManager.getCooldownSeconds(player.getUniqueId());
+                player.sendMessage(config.applyPlaceholders(
+                        config.message("win-streak-cooldown"),
+                        com.example.coinflip.config.PluginConfig.placeholder("seconds", String.valueOf(secs))
+                ));
+                coinFlipManager.play(player, "sounds.error");
+                guiManager.openMain(player, 0);
+            }
         }
     }
 }

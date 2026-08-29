@@ -57,6 +57,45 @@ public class ApiClient {
     }
     
     /**
+     * Ingest manual vote payload
+     */
+    public CompletableFuture<Boolean> ingestManualVote(String username, String serviceName) {
+        return CompletableFuture.supplyAsync(() -> {
+            try {
+                String url = baseUrl + "/vote-rewards/plugin/ingest";
+                JsonObject requestBody = new JsonObject();
+                requestBody.addProperty("username", username);
+                requestBody.addProperty("minecraft_username", username);
+                requestBody.addProperty("serviceName", serviceName);
+                requestBody.addProperty("timestamp", System.currentTimeMillis());
+                requestBody.addProperty("address", "127.0.0.1");
+
+                String requestBodyString = gson.toJson(requestBody);
+
+                HttpRequest request = HttpRequest.newBuilder()
+                        .uri(URI.create(url))
+                        .timeout(Duration.ofSeconds(10))
+                        .header("Content-Type", "application/json")
+                        .header("x-plugin-secret", configManager.getApiKey())
+                        .POST(HttpRequest.BodyPublishers.ofString(requestBodyString))
+                        .build();
+
+                HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+                if (response.statusCode() >= 200 && response.statusCode() < 300) {
+                    return true;
+                } else {
+                    logger.warning("Failed to ingest manual vote. Status: " + response.statusCode() + " Response: " + response.body());
+                    return false;
+                }
+            } catch (Exception e) {
+                logger.severe("Exception ingesting manual vote: " + e.getMessage());
+                return false;
+            }
+        });
+    }
+    
+    /**
      * Fetch pending command jobs for this server
      */
     public CompletableFuture<List<CommandJob>> fetchPendingCommands(String serverName) {

@@ -92,6 +92,14 @@ public class BMCCommand implements CommandExecutor, TabCompleter {
             case "vote":
                 handleVoteCommand(sender, args);
                 break;
+                
+            case "addvote":
+                if (hasAdminAccess(sender, "bmc.admin.give")) {
+                    handleAddVoteCommand(sender, args);
+                } else {
+                    plugin.getMessageManager().sendMessage(sender, "bmc.no_permission");
+                }
+                break;
 
             case "link": // Link account to webstore
                 handleLinkCommand(sender, args);
@@ -708,6 +716,43 @@ public class BMCCommand implements CommandExecutor, TabCompleter {
         placeholders.put("vote_url", voteUrl);
         
         plugin.getMessageManager().sendMessageList(sender, "bmc.vote.link", placeholders);
+    }
+
+    /**
+     * Handle addvote command
+     * Usage: /bmc addvote <player> <site>
+     */
+    private void handleAddVoteCommand(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage("§cUsage: /bmc addvote <player> <site>");
+            return;
+        }
+        
+        String targetPlayer = args[1];
+        // Site name can be multiple words, so join them if needed, or assume single word.
+        String siteName = String.join(" ", Arrays.copyOfRange(args, 2, args.length));
+        
+        sender.sendMessage("§eAttempting to manually add vote for §a" + targetPlayer + " §eon site §a" + siteName + "§e...");
+        
+        plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
+            try {
+                net.bharatmc.sync.http.ApiClient apiClient = new net.bharatmc.sync.http.ApiClient(plugin.getConfigManager(), plugin.getHttpClient(), plugin.getLogger());
+                boolean success = apiClient.ingestManualVote(targetPlayer, siteName).join();
+                
+                plugin.getServer().getScheduler().runTask(plugin, () -> {
+                    if (success) {
+                        sender.sendMessage("§a§lSUCCESS! §eSuccessfully added manual vote for §a" + targetPlayer + " §eon §a" + siteName + "§e!");
+                    } else {
+                        sender.sendMessage("§c§lFAILED! §cCould not manually add vote. Check console for details.");
+                    }
+                });
+            } catch (Exception e) {
+                plugin.getLogger().severe("Error adding manual vote: " + e.getMessage());
+                plugin.getServer().getScheduler().runTask(plugin, () -> {
+                    sender.sendMessage("§c§lERROR! §cAn exception occurred: " + e.getMessage());
+                });
+            }
+        });
     }
 
     /**
@@ -1458,7 +1503,7 @@ public class BMCCommand implements CommandExecutor, TabCompleter {
             ));
 
             if (sender.hasPermission("bmc.admin") || sender.hasPermission("bmc.admin.sync") || sender.isOp()) {
-                subcommands.addAll(Arrays.asList("give", "take", "set", "check", "reload", "link-kit", "unlink-kit", "override-kit", "sync-kit", "sync-kits", "sync-products", "broadcast", "testbroadcast", "testcolors"));
+                subcommands.addAll(Arrays.asList("give", "take", "set", "check", "reload", "link-kit", "unlink-kit", "override-kit", "sync-kit", "sync-kits", "sync-products", "broadcast", "testbroadcast", "testcolors", "addvote"));
             }
 
             for (String sub : subcommands) {
@@ -1471,7 +1516,8 @@ public class BMCCommand implements CommandExecutor, TabCompleter {
 
             if (subcommand.equals("pay") || subcommand.equals("give") ||
                     subcommand.equals("take") || subcommand.equals("set") ||
-                    subcommand.equals("check") || subcommand.equals("balance") || subcommand.equals("bal")) {
+                    subcommand.equals("check") || subcommand.equals("balance") || subcommand.equals("bal") ||
+                    subcommand.equals("addvote")) {
                 // Suggest online player names
                 for (Player p : plugin.getServer().getOnlinePlayers()) {
                     if (p.getName().toLowerCase().startsWith(prefix)) {
@@ -1539,6 +1585,14 @@ public class BMCCommand implements CommandExecutor, TabCompleter {
                 for (String kit : kits) {
                     if (kit.toLowerCase().startsWith(prefix)) {
                         completions.add(kit);
+                    }
+                }
+            } else if (subcommand.equals("addvote") && hasAdminAccess(sender, "bmc.admin.give")) {
+                // Suggest common voting sites
+                List<String> sites = Arrays.asList("Minecraft.Buzz", "MinecraftServersList", "Minecraft-MP", "TopG", "PlanetMinecraft", "TopMinecraftServers", "MinecraftServers.org");
+                for (String site : sites) {
+                    if (site.toLowerCase().startsWith(prefix)) {
+                        completions.add(site);
                     }
                 }
             }

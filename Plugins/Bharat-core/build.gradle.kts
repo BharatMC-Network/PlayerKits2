@@ -37,6 +37,7 @@ repositories {
     maven("https://repo.opencollab.dev/maven-releases/")
     maven("https://repo.aurelium.dev/repository/maven-public/")
     maven("https://repo.viaversion.com")
+    maven("https://repo.dmulloy2.net/repository/public/")
 }
 
 dependencies {
@@ -51,6 +52,7 @@ dependencies {
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.9")
     compileOnly("dev.aurelium:auraskills-api:2.3.12")
     compileOnly("dev.aurelium:auraskills-api-bukkit:2.3.12")
+    compileOnly("com.comphenix.protocol:ProtocolLib:5.3.0")
 
     // High performance primitive collections
     implementation("it.unimi.dsi:fastutil:8.5.15")
@@ -61,6 +63,7 @@ dependencies {
     implementation("com.zaxxer:HikariCP:6.2.1")
     implementation("org.postgresql:postgresql:42.7.2")
     implementation("com.h2database:h2:2.2.224")
+    implementation("org.xerial:sqlite-jdbc:3.45.3.0")
 
     // Redis Integration for cross-server sync
     implementation("redis.clients:jedis:5.1.0")
@@ -88,16 +91,6 @@ tasks {
     shadowJar {
         archiveClassifier.set("shadow")
         archiveFileName.set("BharatCore-Production.jar")
-        
-        // Size Optimization
-        minimize {
-            exclude(dependency("com.github.ben-manes.caffeine:caffeine:.*"))
-            exclude(dependency("com.zaxxer:HikariCP:.*"))
-            exclude(dependency("org.postgresql:postgresql:.*"))
-            exclude(dependency("com.h2database:h2:.*"))
-            exclude(dependency("io.github.revxrsal:lamp.common:.*"))
-            exclude(dependency("io.github.revxrsal:lamp.bukkit:.*"))
-        }
 
         // Relocate all dependencies to prevent conflicts with other plugins
         relocate("it.unimi.dsi.fastutil", "com.sryel.bharatcore.lib.fastutil")
@@ -132,7 +125,7 @@ tasks {
         // Keep all command handlers and their annotations
         keep("class com.sryel.bharatcore.commands.** { *; }")
         keep("class com.sryel.bharatcore.gui.** { *; }")
-        keepattributes("RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,AnnotationDefault")
+        keepattributes("Exceptions,InnerClasses,Signature,Deprecated,SourceFile,LineNumberTable,*Annotation*,EnclosingMethod")
         
         // Keep PAPI expansion
         keep("public class com.sryel.bharatcore.hooks.PAPIExpansion")
@@ -143,6 +136,7 @@ tasks {
         // Keep DB Drivers and connection pool
         keep("class org.postgresql.** { *; }")
         keep("class org.h2.** { *; }")
+        keep("class org.sqlite.** { *; }")
         keep("class com.zaxxer.hikari.** { *; }")
 
         dependsOn(shadowJarTask)

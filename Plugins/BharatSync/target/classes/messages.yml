@@ -619,7 +619,7 @@ bmc:
       - '&#0EFF4F&lVOTE REWARDS'
       - ''
       - '&#0EFF4F⬇ &lVOTE TODAY &r&#0EFF4F⬇'
-      - '&#FFF914https://bharatmc.net/vote'
+      - '<click:open_url:"https://bharatmc.net/vote">&#FFF914https://bharatmc.net/vote</click>'
       - ''
   
     # Vote reward messages

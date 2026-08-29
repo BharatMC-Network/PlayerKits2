@@ -175,7 +175,7 @@ public class CommandJobManager {
             // Fix: Check if job is already queued for offline player
             if (offlinePlayerJobs.containsKey(jobKey)) {
                 // If player is still offline, silently skip (join listener will handle it)
-                if (findPlayerWithVariations(job.getPlayer()) == null) {
+                if (net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(job.getPlayer()) == null) {
                     if (plugin.getConfigManager().isDebugMode()) {
                         logger.info("💤 Skipping job " + jobKey + " (already queued for offline player "
                                 + job.getPlayer() + ")");
@@ -230,7 +230,7 @@ public class CommandJobManager {
             }
 
             // Validate player with Bedrock name variations (dot prefix, case insensitive)
-            Player player = findPlayerWithVariations(job.getPlayer());
+            Player player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(job.getPlayer());
             if (player == null && !job.isForceExecute()) {
                 // Enhanced offline player handling
                 handleOfflinePlayer(job);
@@ -375,22 +375,24 @@ public class CommandJobManager {
             }
             try {
                     String command = job.getExecuteCommand();
-
                     // FIX #5/13: Sanitize FIRST, then use sanitized name for ALL lookups
                     String sanitizedPlayerName = sanitizePlayerName(job.getPlayer());
 
-                    // Replace placeholders in command with sanitized name
-                    command = command.replace("{ign}", sanitizedPlayerName);
-                    command = command.replace("{player}", sanitizedPlayerName);
-                    command = command.replace("{username}", sanitizedPlayerName);
+                    // --- DEEP INTEGRATION START ---
+                    // FIX #5: Use sanitized name for player lookup, not raw job.getPlayer()
+                    Player player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(sanitizedPlayerName);
+                    if (player == null) player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(sanitizedPlayerName);
+
+                    // Use actual player name if online (important for Bedrock players with prefixes)
+                    String finalPlayerName = (player != null) ? player.getName() : sanitizedPlayerName;
+
+                    // Replace placeholders in command with the exact player name
+                    command = command.replace("{ign}", finalPlayerName);
+                    command = command.replace("{player}", finalPlayerName);
+                    command = command.replace("{username}", finalPlayerName);
 
                     // Final sanitization of the entire command after all placeholder replacements
                     command = sanitizeCommand(command);
-
-                    // --- DEEP INTEGRATION START ---
-                    // FIX #5: Use sanitized name for player lookup, not raw job.getPlayer()
-                    Player player = Bukkit.getPlayer(sanitizedPlayerName);
-                    if (player == null) player = findPlayerWithVariations(sanitizedPlayerName);
                     String lowerCommand = command.toLowerCase();
                     
                     // 1. Kit Integration
@@ -667,10 +669,12 @@ public class CommandJobManager {
         }
 
         if (jobId != null && !jobId.startsWith("local_")) {
+            // Robust Redis confirmation to bypass HTTP API blocks
+            plugin.getRedisSyncManager().sendDeliveryConfirmation(jobId, job.getPlayer(), "SUCCESS");
+            
             apiClient.updateCommandStatus(jobId, "Completed", null).thenAccept(successUpdate -> {
                 if (!successUpdate) {
-                    logger.severe("❌ CRITICAL: Failed to update command " + jobId + " status to Completed!");
-                    logger.severe("❌ This will cause duplicate execution - backend will keep returning this command as Pending!");
+                    logger.severe("❌ CRITICAL: Failed to update command " + jobId + " status to Completed via HTTP! (Redis will handle it)");
                 }
             });
         }
@@ -679,7 +683,7 @@ public class CommandJobManager {
         String successKey = buildSuccessMessageKey(job);
         boolean alreadySent = sentSuccessMessageKeys.putIfAbsent(successKey, System.currentTimeMillis()) != null;
         if (!alreadySent) {
-            Player player = Bukkit.getPlayer(job.getPlayer());
+            Player player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(job.getPlayer());
             if (player != null) {
                 java.util.Map<String, String> placeholders = new java.util.HashMap<>();
                 // Use online player's name for proper casing
@@ -834,10 +838,15 @@ public class CommandJobManager {
         logger.warning(typePrefix + "❌ FAILED | Job: " + jobId + " | Player: " + job.getPlayer() + " | Reason: " + reason);
         logger.warning(typePrefix + "❌ Command was: " + command);
 
-        apiClient.updateCommandStatus(jobId, "Failed", reason);
+        if (jobId != null && !jobId.startsWith("local_")) {
+            // Robust Redis confirmation to bypass HTTP API blocks
+            plugin.getRedisSyncManager().sendDeliveryConfirmation(jobId, job.getPlayer(), "FAILED");
+            
+            apiClient.updateCommandStatus(jobId, "Failed", reason);
+        }
 
         // Send error message to player
-        Player player = Bukkit.getPlayer(job.getPlayer());
+        Player player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(job.getPlayer());
         if (player != null) {
             java.util.Map<String, String> placeholders = new java.util.HashMap<>();
             placeholders.put("player", job.getPlayer());
@@ -925,7 +934,7 @@ public class CommandJobManager {
             
             // Phase 3: Delayed execution and message grouping
             plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-                Player player = Bukkit.getPlayer(playerName);
+                Player player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(playerName);
                 if (player != null && player.isOnline()) {
                     logger.info("✅ Executing " + jobsToExecute.size() + " delayed jobs for " + playerName);
                     
@@ -994,28 +1003,6 @@ public class CommandJobManager {
             }
         }
         return count;
-    }
-
-    /**
-     * Find player with Bedrock name variations (dot prefix, case insensitive)
-     */
-    private Player findPlayerWithVariations(String playerName) {
-        // First try exact match (fastest)
-        Player player = Bukkit.getPlayer(playerName);
-        if (player != null) {
-            return player;
-        }
-
-        // Try case-insensitive and Bedrock variations in one loop
-        String bedrockName = playerName.startsWith(".") ? playerName.substring(1) : "." + playerName;
-        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-            String name = onlinePlayer.getName();
-            if (name.equalsIgnoreCase(playerName) || name.equalsIgnoreCase(bedrockName)) {
-                return onlinePlayer;
-            }
-        }
-
-        return null;
     }
 
     /**

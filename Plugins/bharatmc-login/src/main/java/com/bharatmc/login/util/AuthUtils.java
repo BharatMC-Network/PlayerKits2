@@ -17,11 +17,17 @@ public class AuthUtils {
     }
 
     public static String hashPassword(String password) {
+        if (password.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            throw new IllegalArgumentException("Password exceeds maximum allowed length of 72 bytes.");
+        }
         return argon2.hash(3, 65536, 4, password.toCharArray());
     }
 
     public static boolean verifyPassword(String hash, String password) {
         if (hash == null || password == null) return false;
+        if (password.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            return false;
+        }
         
         // BCrypt hashes typically start with $2a$, $2b$, $2x$, or $2y$
         if (hash.startsWith("$2a$") || hash.startsWith("$2b$") || hash.startsWith("$2y$")) {
@@ -86,5 +92,38 @@ public class AuthUtils {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public static String getMaskedIP(String ip) {
+        try {
+            java.net.InetAddress address = java.net.InetAddress.getByName(ip);
+            if (address instanceof java.net.Inet6Address) {
+                byte[] bytes = address.getAddress();
+                // Mask to /64 (keep first 8 bytes, zero out the rest)
+                for (int i = 8; i < 16; i++) {
+                    bytes[i] = 0;
+                }
+                return java.net.InetAddress.getByAddress(bytes).getHostAddress();
+            }
+            return ip;
+        } catch (Exception e) {
+            return ip; // fallback to exact IP
+        }
+    }
+
+    public static String getBedrockDeviceId(ProxyServer server, Player player) {
+        try {
+            if (!server.getPluginManager().isLoaded("floodgate")) return null;
+            Class<?> apiClass = Class.forName("org.geysermc.floodgate.api.FloodgateApi");
+            Method getInstance = apiClass.getMethod("getInstance");
+            Object api = getInstance.invoke(null);
+            Method getPlayer = api.getClass().getMethod("getPlayer", UUID.class);
+            Object floodgatePlayer = getPlayer.invoke(api, player.getUniqueId());
+            if (floodgatePlayer != null) {
+                Method getDeviceId = floodgatePlayer.getClass().getMethod("getDeviceId");
+                return (String) getDeviceId.invoke(floodgatePlayer);
+            }
+        } catch (Exception ignored) {}
+        return null;
     }
 }

@@ -4,19 +4,25 @@ import io.lettuce.core.RedisClient;
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.api.StatefulRedisConnection;
 import io.lettuce.core.api.sync.RedisCommands;
-import io.lettuce.core.pubsub.StatefulRedisPubSubConnection;
-import io.lettuce.core.pubsub.RedisPubSubAdapter;
+import io.lettuce.core.ScanArgs;
+import io.lettuce.core.ScanCursor;
+import io.lettuce.core.KeyScanCursor;
 import io.lettuce.core.support.ConnectionPoolSupport;
 import org.apache.commons.pool2.impl.GenericObjectPool;
 import org.apache.commons.pool2.impl.GenericObjectPoolConfig;
 import lombok.Getter;
 import com.bharatmc.login.BharatLogin;
 import com.bharatmc.login.api.events.PlayerAuthSuccessEvent;
+import io.lettuce.core.pubsub.StatefulRedisPubSubConnection;
+import io.lettuce.core.pubsub.api.sync.RedisPubSubCommands;
+import io.lettuce.core.pubsub.RedisPubSubAdapter;
 
 import java.time.Duration;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
 
 /**
  * Redis manager with a full connection pool for high-concurrency safety.
@@ -24,15 +30,17 @@ import java.util.function.Consumer;
  * concurrent PreLoginEvent threads can clobber each other's Redis calls.
  *
  * Pattern: borrow a connection → run commands → return to pool.
- * A dedicated pub/sub connection is kept alive permanently for Discord 2FA.
  */
 public class RedisManager {
 
     @Getter private final RedisClient redisClient;
     private final GenericObjectPool<StatefulRedisConnection<String, String>> pool;
-    /** Dedicated persistent connection for Pub/Sub subscriptions. */
-    private StatefulRedisPubSubConnection<String, String> pubSubConn;
-
+    
+    // In-memory fallback cache (Caffeine) in case Redis goes offline
+    private final Cache<String, String> fallbackCache = Caffeine.newBuilder()
+            .expireAfterWrite(Duration.ofHours(24))
+            .maximumSize(100_000)
+            .build();
     public RedisManager(String host, int port, String password) {
         RedisURI.Builder builder = RedisURI.builder()
                 .withHost(host)
@@ -65,7 +73,23 @@ public class RedisManager {
         try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
             return fn.apply(conn.sync());
         } catch (Exception e) {
-            throw new RuntimeException("[BharatLogin] Redis pool error: " + e.getMessage(), e);
+            BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error: " + e.getMessage() + ". Using fallback cache.");
+            return null;
+        }
+    }
+
+    /**
+     * Executes the given function, falling back to local Caffeine cache if Redis is down.
+     */
+    public String getWithFallback(String key) {
+        try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
+            String value = conn.sync().get(key);
+            if (value != null) {
+                fallbackCache.put(key, value); // Sync to local cache just in case it drops later
+            }
+            return value;
+        } catch (Exception e) {
+            return fallbackCache.getIfPresent(key);
         }
     }
 
@@ -76,14 +100,46 @@ public class RedisManager {
         try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
             fn.accept(conn.sync());
         } catch (Exception e) {
-            throw new RuntimeException("[BharatLogin] Redis pool error: " + e.getMessage(), e);
+            BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (execute): " + e.getMessage() + ". Ignoring or falling back.");
+        }
+    }
+
+    public void setWithFallback(String key, String value, long ttlSeconds) {
+        fallbackCache.put(key, value);
+        try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
+            conn.sync().setex(key, ttlSeconds, value);
+        } catch (Exception e) {
+            BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (set): " + e.getMessage() + ". Value cached locally.");
+        }
+    }
+
+    public void delWithFallback(String key) {
+        fallbackCache.invalidate(key);
+        try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
+            conn.sync().del(key);
+        } catch (Exception e) {
+            BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (del): " + e.getMessage() + ". Value deleted locally.");
         }
     }
 
 
 
-    // ─────────────────────────────────────────────────────────────
-    //  Session management
+    /**
+     * Executes commands in a pipeline (batch mode) to minimize network round-trips.
+     */
+    public void pipeline(Consumer<io.lettuce.core.api.async.RedisAsyncCommands<String, String>> fn) {
+        try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
+            conn.setAutoFlushCommands(false);
+            try {
+                fn.accept(conn.async());
+            } finally {
+                conn.flushCommands();
+                conn.setAutoFlushCommands(true);
+            }
+        } catch (Exception e) {
+            BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (Pipeline): " + e.getMessage() + ".");
+        }
+    }
     // ─────────────────────────────────────────────────────────────
 
     private long sessionExpirySeconds = 86400L;
@@ -94,7 +150,7 @@ public class RedisManager {
 
     /** Stores a session in Redis with a configurable expiry. */
     public void setSession(String username, String ip) {
-        execute(cmd -> cmd.setex("auth:session:" + username.toLowerCase(), sessionExpirySeconds, ip));
+        setWithFallback("auth:session:" + username.toLowerCase(), ip, sessionExpirySeconds);
         
         // Fire Auth Success Event for other plugins
         try {
@@ -111,11 +167,11 @@ public class RedisManager {
 
     /** Gets the IP of the last session for a player. Returns null if no session. */
     public String getSessionIp(String username) {
-        return withCommands(cmd -> cmd.get("auth:session:" + username.toLowerCase()));
+        return getWithFallback("auth:session:" + username.toLowerCase());
     }
 
     public void deleteSession(String username) {
-        execute(cmd -> cmd.del("auth:session:" + username.toLowerCase()));
+        delWithFallback("auth:session:" + username.toLowerCase());
     }
 
     public void clear2FAPending(UUID uuid) {
@@ -127,10 +183,18 @@ public class RedisManager {
      * force all players to re-authenticate.
      */
     public void clearAllSessions() {
-        List<String> keys = withCommands(cmd -> cmd.keys("auth:session:*"));
-        if (!keys.isEmpty()) {
-            execute(cmd -> cmd.del(keys.toArray(new String[0])));
-        }
+        execute(cmd -> {
+            ScanCursor cursor = ScanCursor.INITIAL;
+            ScanArgs args = ScanArgs.Builder.matches("auth:session:*").limit(500);
+            do {
+                KeyScanCursor<String> scanResult = cmd.scan(cursor, args);
+                List<String> keys = scanResult.getKeys();
+                if (!keys.isEmpty()) {
+                    cmd.del(keys.toArray(new String[0]));
+                }
+                cursor = scanResult;
+            } while (!cursor.isFinished());
+        });
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -142,7 +206,7 @@ public class RedisManager {
      * Called on disconnect. TTL = grace period seconds from config.
      */
     public void saveGracePeriod(String username, String serverName, long ttlSeconds) {
-        execute(cmd -> cmd.setex("auth:grace:" + username.toLowerCase(), ttlSeconds, serverName));
+        setWithFallback("auth:grace:" + username.toLowerCase(), serverName, ttlSeconds);
     }
 
     /**
@@ -150,7 +214,7 @@ public class RedisManager {
      * Returns null if grace period has expired or was never set.
      */
     public String getGracePeriodServer(String username) {
-        return withCommands(cmd -> cmd.get("auth:grace:" + username.toLowerCase()));
+        return getWithFallback("auth:grace:" + username.toLowerCase());
     }
 
     /**
@@ -158,7 +222,7 @@ public class RedisManager {
      * Called immediately after the player is redirected to prevent double-use.
      */
     public void clearGracePeriod(String username) {
-        execute(cmd -> cmd.del("auth:grace:" + username.toLowerCase()));
+        delWithFallback("auth:grace:" + username.toLowerCase());
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -171,7 +235,8 @@ public class RedisManager {
      */
     public boolean incrementLoginAttempts(String ip) {
         String key = "auth:limit:" + ip;
-        long attempts = withCommands(cmd -> cmd.incr(key));
+        Long attempts = withCommands(cmd -> cmd.incr(key));
+        if (attempts == null) return false; // If Redis is offline, fallback to not blocking
         if (attempts == 1) {
             execute(cmd -> cmd.expire(key, 600L)); // 10 minute window
         } else if (attempts >= 4) {
@@ -198,7 +263,8 @@ public class RedisManager {
      */
     public boolean canSwitchMode(String username) {
         String key = "auth:mode_switch_cooldown:" + username.toLowerCase();
-        long attempts = withCommands(cmd -> cmd.incr(key));
+        Long attempts = withCommands(cmd -> cmd.incr(key));
+        if (attempts == null) return false; // If Redis is offline, block mode switches for security
         if (attempts == 1) {
             execute(cmd -> cmd.expire(key, 43200L)); // 12-hour cooldown
         }
@@ -206,36 +272,32 @@ public class RedisManager {
     }
 
     // ─────────────────────────────────────────────────────────────
-    //  Discord 2FA bridge (Pub/Sub)
+    //  TOTP replay protection
     // ─────────────────────────────────────────────────────────────
 
-    /** Publishes an auth request to the Discord bot via Redis Pub/Sub. */
-    public void sendDiscordAuthRequest(String uuid, String username, String ip, String discordId) {
-        String payload = String.format("%s:%s:%s:%s", uuid, username, ip, discordId);
-        execute(cmd -> cmd.publish("auth:discord:request", payload));
-    }
-
-    /** Publishes a Discord account link request. */
-    public void sendDiscordLinkRequest(String uuid, String username, String discordUser) {
-        String payload = String.format("%s:%s:%s", uuid, username, discordUser);
-        execute(cmd -> cmd.publish("auth:discord:link", payload));
+    /**
+     * Marks a TOTP code as used for this username. Expires after 31 seconds
+     * (one 30-second window + 1 second safety buffer), ensuring the same code
+     * cannot be replayed within its validity window.
+     *
+     * @param username lowercase Minecraft username
+     * @param code     the 6-digit TOTP code that was just validated
+     */
+    public void markTotpCodeUsed(String username, int code) {
+        String key = "auth:totp_used:" + username.toLowerCase() + ":" + code;
+        setWithFallback(key, "1", 31L);
     }
 
     /**
-     * Subscribes to responses from the Discord bot.
-     * Uses a dedicated persistent pub/sub connection (not from the pool).
+     * Returns {@code true} if this exact TOTP code was already used by this player
+     * within the current 30-second window (replay attack detected).
+     *
+     * @param username lowercase Minecraft username
+     * @param code     the 6-digit code the player is trying to use
      */
-    public void subscribeToDiscordResponses(Consumer<String> callback) {
-        this.pubSubConn = redisClient.connectPubSub();
-        pubSubConn.addListener(new RedisPubSubAdapter<String, String>() {
-            @Override
-            public void message(String channel, String message) {
-                if ("auth:discord:response".equals(channel)) {
-                    callback.accept(message);
-                }
-            }
-        });
-        pubSubConn.async().subscribe("auth:discord:response");
+    public boolean isTotpCodeUsed(String username, int code) {
+        String key = "auth:totp_used:" + username.toLowerCase() + ":" + code;
+        return getWithFallback(key) != null;
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -244,7 +306,6 @@ public class RedisManager {
 
     public void close() {
         try { if (pool != null) pool.close(); } catch (Exception ignored) {}
-        try { if (pubSubConn != null) pubSubConn.close(); } catch (Exception ignored) {}
         try { if (redisClient != null) redisClient.shutdown(); } catch (Exception ignored) {}
     }
 }

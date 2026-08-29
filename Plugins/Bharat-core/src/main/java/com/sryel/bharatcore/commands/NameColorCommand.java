@@ -7,6 +7,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import revxrsal.commands.annotation.Command;
 import revxrsal.commands.annotation.Description;
+import revxrsal.commands.annotation.Subcommand;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
 
 public class NameColorCommand {
@@ -27,7 +28,7 @@ public class NameColorCommand {
         new NameColorMenu(player, 1).open();
     }
 
-    @Command({"namecolor set", "nc set", "namecolors set"})
+    @Command({"namecolor set", "namecolors set", "nc set", "gradients set"})
     @CommandPermission("bharatcore.admin")
     @Description("Forcefully set a player's name color")
     public void setNameColor(CommandSender sender, Player target, String colorId) {
@@ -41,7 +42,7 @@ public class NameColorCommand {
         CC.send(target, "<green>Your name color was set to <white>" + colorId + "</white> by an administrator.");
     }
 
-    @Command({"namecolor reset", "nc reset", "namecolors reset", "namecolor clear", "nc clear"})
+    @Command({"namecolor reset", "namecolor clear", "namecolors reset", "namecolors clear", "nc reset", "nc clear", "gradients reset", "gradients clear"})
     @CommandPermission("bharatcore.admin")
     @Description("Forcefully remove a player's name color")
     public void resetNameColor(CommandSender sender, Player target) {

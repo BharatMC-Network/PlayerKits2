@@ -6,6 +6,10 @@ settings:
   refund-active-on-startup: true
   refund-active-on-disable: true
   max-flips-per-player: 3
+  # Anti-abuse: how many consecutive wins triggers a cooldown (0 = disabled)
+  max-win-streak: 5
+  # How long the cooldown lasts in seconds after hitting max-win-streak
+  win-streak-cooldown-seconds: 120
 
 gui:
   main:
@@ -98,3 +102,4 @@ messages:
   too-many-flips: "&cYou have reached the maximum number of active CoinFlips."
   coinflip-cancelled: "&aYou cancelled your CoinFlip and were refunded."
   coinflips-cancelled: "&aAll your active CoinFlips were cancelled."
+  win-streak-cooldown: "&cYou have won too many CoinFlips in a row! Please wait &f%seconds%s &cbefore playing again."

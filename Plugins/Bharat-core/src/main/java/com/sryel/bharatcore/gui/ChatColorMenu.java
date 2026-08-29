@@ -321,7 +321,8 @@ public class ChatColorMenu implements BaseMenu {
                     permission,
                     price,
                     new java.util.ArrayList<>(),
-                    new java.util.ArrayList<>()
+                    new java.util.ArrayList<>(),
+                    null
                 );
                 
                 player.closeInventory();
@@ -426,7 +427,8 @@ public class ChatColorMenu implements BaseMenu {
                                 permission,
                                 price,
                                 new java.util.ArrayList<>(),
-                                new java.util.ArrayList<>()
+                                new java.util.ArrayList<>(),
+                                null
                             );
                             
                             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {

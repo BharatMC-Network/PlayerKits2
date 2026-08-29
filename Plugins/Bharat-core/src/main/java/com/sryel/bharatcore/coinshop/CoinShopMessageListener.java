@@ -45,8 +45,8 @@ public class CoinShopMessageListener implements PluginMessageListener {
      * @param itemLabel human-readable item name (for feedback messages)
      * @param onSuccess callback run on main thread after all commands execute
      */
-    public void registerPending(UUID transactionId, List<String> commands, String itemLabel, int price, Runnable onSuccess) {
-        pending.put(transactionId, new PendingPurchase(commands, itemLabel, price, onSuccess));
+    public void registerPending(UUID transactionId, List<String> commands, String itemLabel, int price, org.bukkit.inventory.ItemStack itemStack, Runnable onSuccess) {
+        pending.put(transactionId, new PendingPurchase(commands, itemLabel, price, onSuccess, itemStack));
     }
 
     // ── Plugin message handling ─────────────────────────────────────────────
@@ -99,6 +99,14 @@ public class CoinShopMessageListener implements PluginMessageListener {
                     return;
                 }
 
+                // Give the physical item if one is configured
+                if (pp.itemStack() != null) {
+                    java.util.HashMap<Integer, org.bukkit.inventory.ItemStack> leftovers = target.getInventory().addItem(pp.itemStack().clone());
+                    for (org.bukkit.inventory.ItemStack leftover : leftovers.values()) {
+                        target.getWorld().dropItem(target.getLocation(), leftover);
+                    }
+                }
+
                 // Execute all purchase commands (givepermission, console, player, message…)
                 if (!pp.commands().isEmpty()) {
                     plugin.getCoinShopManager().executeCommands(target, pp.commands());
@@ -122,5 +130,5 @@ public class CoinShopMessageListener implements PluginMessageListener {
 
     // ── Internal record ─────────────────────────────────────────────────────
 
-    private record PendingPurchase(List<String> commands, String itemLabel, int price, Runnable onSuccess) {}
+    private record PendingPurchase(List<String> commands, String itemLabel, int price, Runnable onSuccess, org.bukkit.inventory.ItemStack itemStack) {}
 }

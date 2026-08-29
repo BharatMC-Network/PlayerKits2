@@ -1,0 +1,63 @@
+package com.bharatmc.login.command;
+
+import com.bharatmc.login.BharatLogin;
+import com.bharatmc.login.util.AuthUtils;
+import com.velocitypowered.api.command.SimpleCommand;
+import com.velocitypowered.api.proxy.Player;
+
+import java.util.Collections;
+import java.util.List;
+
+public abstract class BaseAuthCommand implements SimpleCommand {
+
+    protected final BharatLogin plugin;
+    private final boolean requiresAuth;
+    private final boolean allowBedrock;
+
+    public BaseAuthCommand(BharatLogin plugin, boolean requiresAuth, boolean allowBedrock) {
+        this.plugin = plugin;
+        this.requiresAuth = requiresAuth;
+        this.allowBedrock = allowBedrock;
+    }
+
+    @Override
+    public final void execute(Invocation invocation) {
+        if (!(invocation.source() instanceof Player player)) {
+            invocation.source().sendMessage(AuthUtils.color("§cOnly players can use these commands."));
+            return;
+        }
+
+        String ip = player.getRemoteAddress().getAddress().getHostAddress();
+        if (!com.bharatmc.login.util.RateLimiter.tryConsume(ip, 3)) {
+            player.sendMessage(AuthUtils.color("§cYou are sending commands too quickly. Please wait a moment."));
+            return;
+        }
+
+        boolean isBedrock = AuthUtils.isBedrockPlayer(plugin.getServer(), player);
+        if (isBedrock && !allowBedrock) {
+            player.sendMessage(AuthUtils.color("§cBedrock players cannot use this command."));
+            return;
+        }
+
+        boolean authenticated = isBedrock || plugin.getRedisManager().getSessionIp(player.getUsername()) != null;
+
+        if (requiresAuth && !authenticated) {
+            player.sendMessage(AuthUtils.color("§cYou must be logged in to use this command."));
+            return;
+        }
+
+        if (!requiresAuth && authenticated) {
+            player.sendMessage(AuthUtils.color("§cYou are already authenticated."));
+            return;
+        }
+
+        executeCommand(player, invocation.arguments());
+    }
+
+    @Override
+    public List<String> suggest(Invocation invocation) {
+        return Collections.emptyList();
+    }
+
+    protected abstract void executeCommand(Player player, String[] args);
+}

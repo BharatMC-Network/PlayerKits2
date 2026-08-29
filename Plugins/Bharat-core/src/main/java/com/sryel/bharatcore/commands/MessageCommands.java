@@ -25,15 +25,14 @@ public class MessageCommands {
         this.plugin = plugin;
     }
 
-    @Command({"message", "msg", "tell", "whisper", "w"})
+    @Command({"message", "msg", "tell", "whisper", "w", "pm"})
     @Description("Send a private message to a player")
     @Usage("/msg <player> <message>")
-    public void message(Player sender, @revxrsal.commands.annotation.Optional @Suggest("@players") Player target, @revxrsal.commands.annotation.Optional String[] messageArgs) {
-        if (target == null || messageArgs == null || messageArgs.length == 0) {
+    public void message(Player sender, @revxrsal.commands.annotation.Optional @Suggest("@players") Player target, @revxrsal.commands.annotation.Optional String message) {
+        if (target == null || message == null || message.trim().isEmpty()) {
             CC.send(sender, "<red>Usage: /msg <player> <message>");
             return;
         }
-        String message = String.join(" ", messageArgs);
         if (!plugin.isModuleEnabled("social")) {
             CC.send(sender, "<red>The social module is disabled.");
             return;
@@ -75,12 +74,11 @@ public class MessageCommands {
     @Command({"reply", "r"})
     @Description("Reply to your last private message")
     @Usage("/reply <message>")
-    public void reply(Player sender, @revxrsal.commands.annotation.Optional String[] messageArgs) {
-        if (messageArgs == null || messageArgs.length == 0) {
+    public void reply(Player sender, @revxrsal.commands.annotation.Optional String message) {
+        if (message == null || message.trim().isEmpty()) {
             CC.send(sender, "<red>Usage: /reply <message>");
             return;
         }
-        String message = String.join(" ", messageArgs);
         if (!plugin.isModuleEnabled("social")) {
             CC.send(sender, "<red>The social module is disabled.");
             return;

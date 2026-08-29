@@ -9,41 +9,6 @@ stagger-delay-ticks: 2
 # How many players receive rewards in a single batch.
 players-per-batch: 10
 
-# ==================== KEYALL MODE ========================= #
-# Select the operating mode for the plugin.
-# Options: 
-# MILESTONE - Uses player count targets to trigger keyalls.
-# TIMED     - Ignores player counts and runs on a fixed timer.
-keyall-mode: MILESTONE
-
-# ==================== TIMED KEYALL ======================== #
-# Settings for when keyall-mode is set to TIMED
-timed-keyall:
-  # Interval in seconds (7200 = 2 hours, 14400 = 4 hours)
-  interval-seconds: 14400
-  
-  # Countdown before rewards drop (like milestone countdowns)
-  countdown-seconds: 10
-  countdown-broadcast: "&eTime Keyall dropping in {time} seconds!"
-  countdown-title: "&e&l{time}"
-  countdown-subtitle: "&7Get ready..."
-  countdown-sound: "BLOCK_NOTE_BLOCK_PLING;1.0;1.0"
-  
-  # Rewards
-  rewards:
-    - "[CONSOLE] crate key giveall timekey 1"
-    - "[PLAYER] eco give {player} 5000"
-    
-  # Final Broadcast & Visuals
-  broadcasts:
-    - "&8&m----------------------------------------"
-    - "&e&lTIME KEYALL &8| &f4 Hours have passed!"
-    - "&7Everyone online has received a &bTime Key&7!"
-    - "&8&m----------------------------------------"
-  sound: "ENTITY_PLAYER_LEVELUP;1.0;1.0"
-  title: "&e&lTIME REWARD!"
-  subtitle: "&7Enjoy your keys!"
-
 # ==================== TIMERS & COOLDOWNS ================== #
 # Cooldown applied to a specific tier after it is triggered (in seconds).
 # 3600 = 1 hour. This prevents players from leaving and re-joining to claim
@@ -72,7 +37,16 @@ state-broadcast-cooldown-seconds: 30
 # Periodic announcement of the next target
 periodic-announcement:
   enabled: true
-  interval-seconds: 600 # 10 min
+  interval-seconds: 3600 # 1 hour
+  messages:
+    - title: "&b&lKEYALL"
+      subtitle: "&7Only &b{remaining} &7players left to reach &b{target} &7players!"
+      sound: "ENTITY_EXPERIENCE_ORB_PICKUP;1.0;1.0"
+      broadcast: [] # Leave empty to only send the title, or add lines for a chat broadcast
+    - title: "&e&lINVITE FRIENDS"
+      subtitle: "&7We are &e{remaining} &7players away from a Keyall drop!"
+      sound: "ENTITY_PLAYER_LEVELUP;1.0;1.0"
+      broadcast: []
 
 # ==================== AFK SUPPORT ========================= #
 # Set to true to use Bharat-core's AFK Manager to ignore AFK players for rewards.
@@ -89,6 +63,18 @@ messages:
   reloaded: "&aPlugin configuration reloaded successfully."
   manual-keyall: "&aManual keyall triggered."
   cooldown-active: "&cCannot trigger keyall, global cooldown is active."
+  
+  # Broadcasted exactly when a keyall finishes to hype up the NEXT available target.
+  next-tier-announcement:
+    - ""
+    - "&b&lNEXT TARGET &8| &fReach &b{target} players &fto unlock the next Keyall!"
+    - ""
+    
+  # Broadcasts for the State Machine logic. {time} is in minutes, {target} is player target.
+  stabilize-started: "&aTarget reached! Hold the player count for {time} minutes to unlock the Keyall!"
+  recovery-started: "&cA player left! You have {time} minutes to get back to {target} players or the Keyall is cancelled!"
+  recovery-failed: "&cKeyall cancelled. You failed to reach {target} players in time."
+  recovery-recovered: "&aPlayer count restored! Keyall stabilization resumed!"
   
   # For PlaceholderAPI (%bharatkeyall_status% and %bharatkeyall_cooldown%)
   cooldown-format: "%H%h %M%m %S%s"
@@ -108,117 +94,6 @@ milestones:
   tier-50:
     target-players: 50
     
-    # State Machine Broadcasts specific to this tier
-    stabilize-started: "&a50 Players reached! Hold the count for {time} minutes to unlock the Keyall!"
-    recovery-started: "&cA player left! You have {time} minutes to get back to 50 players or the Keyall is cancelled!"
-    recovery-failed: "&cKeyall cancelled. You failed to reach 50 players in time."
-    recovery-recovered: "&aPlayer count restored! Keyall stabilization resumed!"
-    next-tier-announcement:
-      - ""
-      - "&b&lNEXT TARGET &8| &fReach &b{target} players &fto unlock the next Keyall!"
-      - ""
-      
-    # Periodic Messages for this tier
-    periodic-messages:
-      - title: "&b&lKEYALL"
-        subtitle: "&7Only &b{remaining} &7players left to reach &b{target} &7players!"
-        sound: "ENTITY_EXPERIENCE_ORB_PICKUP;1.0;1.0"
-        broadcast: [] 
-      - title: "&e&lINVITE FRIENDS"
-        subtitle: "&7We are &e{remaining} &7players away from a Keyall drop!"
-        sound: "ENTITY_PLAYER_LEVELUP;1.0;1.0"
-        broadcast: []
-      - title: "&d&lALMOST THERE!"
-        subtitle: "&7Can we hit &d{target} &7players today?"
-        sound: "BLOCK_NOTE_BLOCK_PLING;1.0;1.0"
-        broadcast: 
-          - ""
-          - "&d&lKeyall update! &7We are only {remaining} players away!"
-          - ""
-      - title: "&6&l🔑 KEYALL"
-        subtitle: "&75x Party Keys at &b{target}&7 • &b{remaining} &7left!"
-        sound: "ENTITY_EXPERIENCE_ORB_PICKUP;1.0;1.0"
-        broadcast: []
-      
-      - title: "&e&lINVITE FRIENDS"
-        subtitle: "&7Only &e{remaining} &7more players for a Keyall!"
-        sound: "ENTITY_PLAYER_LEVELUP;1.0;1.0"
-        broadcast: []
-      
-      - title: "&d&lALMOST THERE!"
-        subtitle: "&75x Party Keyall at &d{target}&7 players!"
-        sound: "BLOCK_NOTE_BLOCK_PLING;1.0;1.0"
-        broadcast: []
-      
-      - title: ""
-        subtitle: ""
-        sound: "ENTITY_PLAYER_LEVELUP;1.0;1.0"
-        broadcast:
-          - ""
-          - "&6🔑 &lKEYALL"
-          - "&7Reach &b{target} &7players online for &e5x Party Keys&7!"
-          - "&7Only &b{remaining} &7players remaining."
-          - ""
-      
-      - title: ""
-        subtitle: ""
-        sound: "ENTITY_PLAYER_LEVELUP;1.0;1.0"
-        broadcast:
-          - ""
-          - "&e🎉 Invite your friends!"
-          - "&75x Party Keyall unlocks at &b50 online."
-          - "&b{remaining} &7players left."
-          - ""
-      
-      - title: ""
-        subtitle: ""
-        sound: "ENTITY_PLAYER_LEVELUP;1.0;1.0"
-        broadcast:
-          - ""
-          - "&6⚡ Community Goal"
-          - "&7Can we reach &b{target} &7players today?"
-          - "&7Only &b{remaining} &7more needed!"
-          - ""
-      
-      - title: "&c&lFREE REWARDS"
-        subtitle: "&e5x Party Keys waiting..."
-        sound: "ENTITY_EXPERIENCE_ORB_PICKUP;1.0;1.0"
-        broadcast: []
-      
-      - title: ""
-        subtitle: ""
-        sound: "ENTITY_PLAYER_LEVELUP;1.0;1.0"
-        broadcast:
-          - ""
-          - "&a💰 Free rewards for everyone!"
-          - "&75x Party Keyall at &b50 players."
-          - "&7Need only &b{remaining} &7more!"
-          - ""
-      
-      - title: "&6&l5x PARTY KEYALL"
-        subtitle: "&7Unlock at &b{target} &7players"
-        sound: "ENTITY_EXPERIENCE_ORB_PICKUP;1.0;1.0"
-        broadcast:
-          - ""
-          - "&6&l5x PARTY KEYALL"
-          - "&7Reward: &e5 Party Keys &7for every online player."
-          - "&7Need &b{remaining} &7more players to reach &b50."
-          - ""
-      - title: ""
-        subtitle: ""
-        sound: "ENTITY_PLAYER_LEVELUP;1.0;1.0"
-        broadcast:
-          - ""
-          - "&e⭐ COMMUNITY MILESTONE"
-          - "&75x Party Keys will be given to everyone online."
-          - "&7Reach &b50 &7players to unlock."
-          - "&b{remaining} &7players remaining."
-          - ""
-      - title: "&e&lLIMITED REWARD"
-        subtitle: "&75x Party Keys for all online players"
-        sound: "ENTITY_EXPERIENCE_ORB_PICKUP;1.0;1.0"
-        broadcast: []
-    
     # Send Approach broadcasts when exactly X players are remaining to reach the target.
     announce-when-remaining: [10, 5, 3, 2, 1]
     
@@ -227,6 +102,10 @@ milestones:
       - "&8&m----------------------------------------"
       - "&b&lKEYALL &8| &fOnly &b{remaining} &fplayers left for Keyall!"
       - "&8&m----------------------------------------"
+    approach-title: "&b{remaining} LEFT!"
+    approach-subtitle: "&7Invite your friends!"
+    # Sound Format: SOUND_NAME;VOLUME;PITCH
+    approach-sound: "ENTITY_EXPERIENCE_ORB_PICKUP;1.0;1.0"
     
     # Countdown before the keyall is given (in seconds) AFTER stabilization. Set to 0 for instant.
     countdown-seconds: 5
@@ -259,28 +138,14 @@ milestones:
   tier-100:
     target-players: 100
 
-    # State Machine Broadcasts specific to this tier
-    stabilize-started: "&d100 Players reached! Hold the count for {time} minutes to unlock the EPIC Keyall!"
-    recovery-started: "&cA player left! You have {time} minutes to get back to 100 players or the Epic Keyall is cancelled!"
-    recovery-failed: "&cEpic Keyall cancelled. You failed to reach 100 players in time."
-    recovery-recovered: "&aPlayer count restored! Epic Keyall stabilization resumed!"
-    next-tier-announcement:
-      - ""
-      - "&d&lNEXT TARGET &8| &fReach &d{target} players &fto unlock the Epic Keyall!"
-      - ""
-      
-    # Periodic Messages for this tier
-    periodic-messages:
-      - title: "&d&lEPIC KEYALL"
-        subtitle: "&7Only &d{remaining} &7players left to reach &d{target} &7players!"
-        sound: "ENTITY_EXPERIENCE_ORB_PICKUP;1.0;1.0"
-        broadcast: []
-
     announce-when-remaining: [20, 10, 5, 3, 2, 1]
     approach-broadcast:
       - "&8&m----------------------------------------"
       - "&d&lEPIC KEYALL &8| &fOnly &d{remaining} &fplayers left!"
       - "&8&m----------------------------------------"
+    approach-title: "&d{remaining} LEFT!"
+    approach-subtitle: "&7For the Epic Keyall!"
+    approach-sound: "ENTITY_EXPERIENCE_ORB_PICKUP;1.0;1.0"
     
     countdown-seconds: 10
     countdown-broadcast: "&dEpic Keyall happening in {time} seconds!"

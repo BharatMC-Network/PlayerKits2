@@ -1,0 +1,15 @@
+# Command quick reference for server owners.
+commands:
+  /bounty: "Open the main bounty GUI."
+  /bounty add <player> <amount>: "Place or add to a bounty."
+  /bounty remove <player>: "Remove a bounty, requires bmcbounty.remove."
+  /bounty top: "Show leaderboards."
+  /bounty gui: "Open the GUI."
+  /bounty stats: "Show your stats."
+  /bounty search <player>: "Search a player bounty."
+  /bounty help: "Show help."
+  /bounty reload: "Reload config files."
+  /bounty track <player>: "Track an online wanted target."
+  /bounty admin: "Open admin GUI."
+  /bounty inspect <player>: "Inspect a player."
+  /bounty wipe <player>: "Reset a player's bounty data."

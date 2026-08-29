@@ -76,6 +76,12 @@ public class CoinShopManager {
                 ? List.of("[givepermission] " + item.permission())
                 : item.commands();
             executeCommands(player, cmds);
+            if (item.itemStack() != null) {
+                java.util.HashMap<Integer, org.bukkit.inventory.ItemStack> leftovers = player.getInventory().addItem(item.itemStack().clone());
+                for (org.bukkit.inventory.ItemStack leftover : leftovers.values()) {
+                    player.getWorld().dropItem(player.getLocation(), leftover);
+                }
+            }
             CC.send(player, "<green>✔ <white>You have successfully unlocked <yellow>" + item.name() + "<white>!");
             logTransaction(player.getUniqueId(), player.getName(), item.name(), 0, true, "Free Unlock");
             if (onSuccess != null) {
@@ -103,7 +109,7 @@ public class CoinShopManager {
             List<String> cmds = item.commands().isEmpty()
                 ? List.of("[givepermission] " + item.permission())  // default: grant perm
                 : item.commands();
-            listener.registerPending(transactionId, cmds, item.name(), item.price(), onSuccess);
+            listener.registerPending(transactionId, cmds, item.name(), item.price(), item.itemStack(), onSuccess);
         }
 
         // Send TakeCoins request to BharatSync

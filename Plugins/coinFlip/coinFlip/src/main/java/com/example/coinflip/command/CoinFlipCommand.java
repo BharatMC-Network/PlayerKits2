@@ -64,6 +64,21 @@ public final class CoinFlipCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
+        if (args[0].equalsIgnoreCase("clearstreak") || args[0].equalsIgnoreCase("clearcd")) {
+            if (!sender.hasPermission("coinflip.admin")) {
+                sender.sendMessage(config.message("no-permission"));
+                return true;
+            }
+            if (args.length < 2) {
+                sender.sendMessage(org.bukkit.ChatColor.RED + "Usage: /cf clearstreak <player>");
+                return true;
+            }
+            org.bukkit.OfflinePlayer target = org.bukkit.Bukkit.getOfflinePlayer(args[1]);
+            coinFlipManager.clearCooldown(target.getUniqueId());
+            sender.sendMessage(org.bukkit.ChatColor.GREEN + "Cleared win-streak cooldown for " + args[1]);
+            return true;
+        }
+
         sender.sendMessage(config.message("usage"));
         return true;
     }
@@ -156,6 +171,14 @@ public final class CoinFlipCommand implements CommandExecutor, TabCompleter {
             }
             case TOO_MANY -> {
                 player.sendMessage(config.message("too-many-flips"));
+                coinFlipManager.play(player, "sounds.error");
+            }
+            case ON_COOLDOWN -> {
+                long secs = coinFlipManager.getCooldownSeconds(player.getUniqueId());
+                player.sendMessage(config.applyPlaceholders(
+                        config.message("win-streak-cooldown"),
+                        placeholder("seconds", String.valueOf(secs))
+                ));
                 coinFlipManager.play(player, "sounds.error");
             }
         }

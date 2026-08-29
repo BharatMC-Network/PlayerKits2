@@ -272,8 +272,10 @@ public class JoinLeaveListener implements Listener {
                 CC.send(p, "<gray>Your gamemode was reset to <green>Survival <gray>on join.");
             } else if (!p.hasPermission("bharatcore.fly") && !p.hasPermission("bharatcore.perks.fly") && p.getAllowFlight()) {
                 // Safety: player is in survival but has stale allowFlight=true from a previous session
-                p.setFlying(false);
-                p.setAllowFlight(false);
+                if (p.getGameMode() != org.bukkit.GameMode.CREATIVE && p.getGameMode() != org.bukkit.GameMode.SPECTATOR) {
+                    p.setFlying(false);
+                    p.setAllowFlight(false);
+                }
             }
         }
 

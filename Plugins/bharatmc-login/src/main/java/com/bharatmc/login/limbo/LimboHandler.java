@@ -22,7 +22,6 @@ import net.elytrium.limboapi.api.Limbo;
 import net.elytrium.limboapi.api.LimboFactory;
 import net.elytrium.limboapi.api.chunk.Dimension;
 
-
 /**
  * Manages the authentication limbo state for unverified players using LimboAPI.
  */
@@ -32,54 +31,37 @@ public class LimboHandler {
   private LimboFactory factory;
   private Limbo virtualServer;
 
-  /** UUID → Marker object (presence = player is in limbo) */
-  private final Map<UUID, Object> activeSessions = new HashMap<>();
+  /** UUID → LimboPlayer object (presence = player is in limbo) */
+  private final Map<UUID, net.elytrium.limboapi.api.player.LimboPlayer> activeSessions = new HashMap<>();
   private final Map<UUID, BossBar> activeBossBars = new HashMap<>();
   private final Map<UUID, ScheduledTask> activeTimers = new HashMap<>();
+  private final Map<UUID, ScheduledTask> activeKeepaliveTasks = new java.util.concurrent.ConcurrentHashMap<>();
+  private final Map<String, Player> playersByName = new java.util.concurrent.ConcurrentHashMap<>();
 
   private static final int TIMEOUT_SECONDS = 120;
 
+  public Optional<Player> getPlayer(String name) {
+    return Optional.ofNullable(playersByName.get(name.toLowerCase(java.util.Locale.ROOT)));
+  }
+
+  public Limbo getVirtualServer() {
+    return virtualServer;
+  }
+
+  public int getLimboPlayerCount() {
+    return activeSessions.size();
+  }
+
   public LimboHandler(BharatLogin plugin) {
     this.plugin = plugin;
-    
+
     Optional<PluginContainer> limboApiPlugin = plugin.getServer().getPluginManager().getPlugin("limboapi");
     if (limboApiPlugin.isPresent()) {
       try {
         this.factory = (LimboFactory) limboApiPlugin.get().getInstance().get();
         this.virtualServer = factory.createLimbo(
-            factory.createVirtualWorld(Dimension.OVERWORLD, 0, 0, 0, 0f, 0f)
-        );
+            factory.createVirtualWorld(Dimension.OVERWORLD, 0, 0, 0, 0f, 0f));
         plugin.getLogger().info("BharatMC-Login: Successfully initialized LimboAPI for auth.");
-        plugin.getServer().getEventManager().register(plugin, com.velocitypowered.api.event.player.FallbackPlayerEvent.class, event -> {
-            if (virtualServer != null) {
-                virtualServer.spawnPlayer(event.getPlayer(), new net.elytrium.limboapi.api.LimboSessionHandler() {
-                    private BossBar fallbackBar;
-
-                    @Override
-                    public void onSpawn(Limbo limbo, net.elytrium.limboapi.api.player.LimboPlayer limboPlayer) {
-                        limboPlayer.disableFalling();
-                        limboPlayer.getProxyPlayer().sendMessage(net.kyori.adventure.text.Component.text("All backend servers are down. You have been placed in the fallback limbo.", net.kyori.adventure.text.format.NamedTextColor.RED));
-                        
-                        fallbackBar = BossBar.bossBar(
-                            net.kyori.adventure.text.Component.text("You are in the Fallback Server. Please wait for a lobby to come online.", net.kyori.adventure.text.format.NamedTextColor.YELLOW), 
-                            1.0f, BossBar.Color.RED, BossBar.Overlay.PROGRESS
-                        );
-                        limboPlayer.getProxyPlayer().showBossBar(fallbackBar);
-                        limboPlayer.getProxyPlayer().sendActionBar(net.kyori.adventure.text.Component.text("Waiting for servers to come online...", net.kyori.adventure.text.format.NamedTextColor.GOLD));
-                    }
-
-                    @Override
-                    public void onDisconnect() {
-                        if (fallbackBar != null) {
-                            event.getPlayer().hideBossBar(fallbackBar);
-                        }
-                    }
-                });
-                event.setResult(com.velocitypowered.api.event.ResultedEvent.GenericResult.allowed());
-            } else {
-                event.setResult(com.velocitypowered.api.event.ResultedEvent.GenericResult.denied());
-            }
-        });
       } catch (Exception e) {
         plugin.getLogger().error("BharatMC-Login: Failed to initialize LimboAPI", e);
       }
@@ -92,7 +74,8 @@ public class LimboHandler {
   }
 
   public void registerCommands(Object[] commandMetas, Object commandHandler) {
-    if (virtualServer == null || commandMetas == null || commandHandler == null) return;
+    if (virtualServer == null || commandMetas == null || commandHandler == null)
+      return;
     com.velocitypowered.api.command.Command command = (com.velocitypowered.api.command.Command) commandHandler;
     for (Object metaObj : commandMetas) {
       if (metaObj instanceof com.velocitypowered.api.command.CommandMeta meta) {
@@ -102,59 +85,103 @@ public class LimboHandler {
   }
 
   public void capture(Player player) {
-    if (virtualServer == null) return;
+    if (virtualServer == null)
+      return;
 
-    activeSessions.put(player.getUniqueId(), new Object());
-    
+    plugin.debug("[LimboFlow] Capturing {} into Limbo waiting room", player.getUsername());
+
+    // Add a placeholder immediately so isInLimbo() returns true for
+    // KickedFromServerEvent
+    // in case the backend server instantly kicks the player (e.g. for outdated
+    // client)
+    activeSessions.put(player.getUniqueId(), null);
+
     virtualServer.spawnPlayer(player, new net.elytrium.limboapi.api.LimboSessionHandler() {
-        private net.elytrium.limboapi.api.player.LimboPlayer playerInstance;
+      private net.elytrium.limboapi.api.player.LimboPlayer playerInstance;
 
-        @Override
-        public void onSpawn(Limbo limbo, net.elytrium.limboapi.api.player.LimboPlayer limboPlayer) {
-            this.playerInstance = limboPlayer;
-            limboPlayer.disableFalling(); // Stop player from falling
-            com.bharatmc.login.util.CancellableTask.runAsync(plugin, player.getUniqueId(), () -> {
-              if (!player.isActive()) return;
-              boolean registered = plugin.getDatabaseManager().isRegistered(player.getUsername());
-              boolean has2fa = plugin.getDatabaseManager().has2FA(player.getUsername());
-              if (player.isActive()) {
-                  showAuthUI(player, registered, has2fa);
+      @Override
+      public void onSpawn(Limbo limbo, net.elytrium.limboapi.api.player.LimboPlayer limboPlayer) {
+        plugin.debug("[LimboFlow] Player {} physically spawned in Limbo", player.getUsername());
+        // If the key is missing, it means release() was already called via
+        // DisconnectEvent
+        if (!activeSessions.containsKey(player.getUniqueId()) || !player.isActive()) {
+          limboPlayer.disconnect();
+          return;
+        }
+        this.playerInstance = limboPlayer;
+        activeSessions.put(player.getUniqueId(), limboPlayer);
+        playersByName.put(player.getUsername().toLowerCase(java.util.Locale.ROOT), player);
+        limboPlayer.disableFalling(); // Stop player from falling
+
+        // Proactive keepalive: send a keepalive to the client every 15 seconds while
+        // the player is in Limbo. LimboAPI handles its own keepalives internally, but
+        // we also fire one from the Velocity side to ensure the Velocity read-timeout
+        // (which monitors the client→proxy channel) never fires during auth.
+        ScheduledTask keepaliveTask = plugin.getServer().getScheduler()
+            .buildTask(plugin, () -> {
+              if (!player.isActive() || !activeSessions.containsKey(player.getUniqueId())) return;
+              try {
+                // Use reflection to call sendKeepAlive() to avoid NoSuchMethodError across Velocity API versions
+                java.lang.reflect.Method method = player.getClass().getMethod("sendKeepAlive");
+                method.invoke(player);
+              } catch (Exception ignored) {
+                // If the API call fails or method doesn't exist, LimboAPI keepalives suffice.
               }
-            });
-        }
+            })
+            .repeat(15, TimeUnit.SECONDS)
+            .schedule();
+        activeKeepaliveTasks.put(player.getUniqueId(), keepaliveTask);
 
-        @Override
-        public void onMove(double posX, double posY, double posZ) {
-            if (this.playerInstance != null) {
-                // Cancel movement by teleporting them back to 0,0,0 while keeping their rotation
-                // Note: We don't have their current yaw/pitch here easily without tracking it,
-                // but we can just use 0,0 for now or ignore horizontal teleport since disableFalling() handles most of it.
-                // Actually, if we just cancel their Y change they won't fall.
-            }
-        }
-        
-        @Override
-        public void onMove(double posX, double posY, double posZ, float yaw, float pitch) {
-            if (this.playerInstance != null) {
-                // Teleport back to 0, 0, 0 but keep their yaw and pitch so their camera isn't locked!
-                this.playerInstance.teleport(0, 0, 0, yaw, pitch);
-            }
-        }
+        com.bharatmc.login.util.CancellableTask.runAsync(plugin, player.getUniqueId(), () -> {
+          if (!player.isActive())
+            return;
+          boolean registered = plugin.getDatabaseManager().isRegistered(player.getUsername());
+          boolean has2fa = plugin.getDatabaseManager().has2FA(player.getUsername());
+          if (player.isActive()) {
+            showAuthUI(player, registered, has2fa);
+          }
+        });
+      }
 
-        @Override
-        public void onDisconnect() {
+      @Override
+      public void onMove(double posX, double posY, double posZ) {
+        if (this.playerInstance != null) {
+          // Cancel movement by teleporting them back to 0,0,0 while keeping their
+          // rotation
+          // Note: We don't have their current yaw/pitch here easily without tracking it,
+          // but we can just use 0,0 for now or ignore horizontal teleport since
+          // disableFalling() handles most of it.
+          // Actually, if we just cancel their Y change they won't fall.
         }
-        @Override
-        public void onChat(String chat) {
-            if (chat.startsWith("/")) {
-                // Execute the command in Velocity asynchronously
-                plugin.getServer().getCommandManager().executeAsync(player, chat.substring(1));
-            } else {
-                // Execute chat in Velocity
-                // Chat requires PlayerChatEvent, but in Limbo we shouldn't allow normal chat
-                player.sendMessage(net.kyori.adventure.text.Component.text("§cYou cannot chat while in limbo. Use /login or /register."));
-            }
+      }
+
+      @Override
+      public void onMove(double posX, double posY, double posZ, float yaw, float pitch) {
+        if (this.playerInstance != null) {
+          // Teleport back to 0, 0, 0 but keep their yaw and pitch so their camera isn't
+          // locked!
+          this.playerInstance.teleport(0, 0, 0, yaw, pitch);
         }
+      }
+
+      @Override
+      public void onDisconnect() {
+        cleanup(player);
+        activeSessions.remove(player.getUniqueId());
+      }
+
+      @Override
+      public void onChat(String chat) {
+        if (chat.startsWith("/")) {
+          // Execute the command in Velocity asynchronously
+          plugin.getServer().getCommandManager().executeAsync(player, chat.substring(1));
+        } else {
+          // Execute chat in Velocity
+          // Chat requires PlayerChatEvent, but in Limbo we shouldn't allow normal chat
+          player.sendMessage(
+              net.kyori.adventure.text.Component.text("§cYou cannot chat while in limbo. Use /login or /register."));
+        }
+      }
     });
   }
 
@@ -200,8 +227,7 @@ public class LimboHandler {
         buildBarText(command, TIMEOUT_SECONDS),
         1.0f,
         BossBar.Color.YELLOW,
-        BossBar.Overlay.PROGRESS
-    );
+        BossBar.Overlay.PROGRESS);
     player.showBossBar(bar);
     activeBossBars.put(player.getUniqueId(), bar);
 
@@ -227,11 +253,16 @@ public class LimboHandler {
           bar.progress(Math.max(0.0f, Math.min(1.0f, progress)));
           bar.color(color);
 
-          if (left % 30 == 0) {
-            String sub = registered
-                ? (has2fa ? "§fType §a/login <password> <2fa-code>" : "§fType §a/login <password>")
-                : "§fType §a/register <pass> <pass>";
-            sendTitle(player, "§e§lBharatMC", sub, 35_000);
+          String sub = registered
+              ? (has2fa ? "§fType §a/login <password> <2fa-code>" : "§fType §a/login <password>")
+              : "§fType §a/register <pass> <pass>";
+              
+          player.sendActionBar(Component.text("§c§l" + left + "s §7| " + sub));
+
+          if (left % 10 == 0) {
+            sendTitle(player, "§c§lPlease Authenticate", sub, 2000);
+          } else if (left % 5 == 0) {
+            sendTitle(player, "§e§lBharatMC", sub, 2000);
           }
         })
         .repeat(1, TimeUnit.SECONDS)
@@ -244,8 +275,7 @@ public class LimboHandler {
     String timeColor = seconds > 30 ? "§e" : "§c";
     return LegacyComponentSerializer.legacySection().deserialize(
         "§7[§6>>§7] " + timeColor + "Authenticate in §l" + seconds + "s"
-            + "§r §8— §f" + command + " §7[§6<<§7]"
-    );
+            + "§r §8— §f" + command + " §7[§6<<§7]");
   }
 
   private void sendTitle(Player player, String title, String subtitle, long stayMs) {
@@ -255,45 +285,122 @@ public class LimboHandler {
         net.kyori.adventure.title.Title.Times.times(
             Duration.ZERO,
             Duration.ofMillis(stayMs),
-            Duration.ZERO)
-    ));
+            Duration.ZERO)));
   }
 
   public void releaseAndRedirect(Player player, RegisteredServer targetServer) {
+    plugin.debug("[LimboFlow] Releasing {} from Limbo and redirecting to {}", player.getUsername(), targetServer != null ? targetServer.getServerInfo().getName() : "null");
     cleanupTimer(player);
     cleanupBossBar(player);
-    
+
     player.clearTitle();
+
     sendTitle(player, "§a§lWelcome!", "§e" + player.getUsername() + ", redirecting you...", 5000);
 
-    activeSessions.remove(player.getUniqueId());
-    if (targetServer != null) {
-      targetServer.ping().whenComplete((ping, ex) -> {
-        player.createConnectionRequest(targetServer).fireAndForget();
-      });
+    net.elytrium.limboapi.api.player.LimboPlayer limboPlayer = activeSessions.remove(player.getUniqueId());
+
+    if (limboPlayer != null) {
+      if (targetServer != null) {
+        if (plugin.getServer().isQueueEnabled()) {
+          com.velocityctd.api.queue.Queue q = plugin.getServer().getQueueManager().getQueue(targetServer.getServerInfo().getName());
+          if (q.getServerStatus() == com.velocityctd.api.queue.ServerStatus.ONLINE && q.size() == 0) {
+            targetServer.ping().whenComplete((ping, ex) -> {
+              limboPlayer.disconnect(targetServer);
+            });
+          } else {
+            plugin.getServer().getQueueManager().queue(player, targetServer);
+            boolean transferredToIntegration = false;
+            try {
+              Object queueManager = plugin.getServer().getQueueManager();
+              boolean hasLimbo = (boolean) queueManager.getClass().getMethod("hasLimboIntegration").invoke(queueManager);
+              if (hasLimbo) {
+                Object integration = queueManager.getClass().getMethod("getLimboIntegration").invoke(queueManager);
+                integration.getClass().getMethod("registerExternalSession", 
+                    com.velocitypowered.api.proxy.Player.class, 
+                    net.elytrium.limboapi.api.player.LimboPlayer.class)
+                    .invoke(integration, player, limboPlayer);
+                transferredToIntegration = true;
+              }
+            } catch (Exception e) {
+              plugin.getLogger().warn("Failed to register LimboPlayer with QueueIntegration: " + e.getMessage());
+            }
+            
+            if (!transferredToIntegration) {
+              // We use the default hardcoded queue server name if present
+              plugin.getServer().getServer("queue").ifPresentOrElse(qs -> {
+                limboPlayer.disconnect(qs);
+              }, () -> {
+                limboPlayer.disconnect();
+              });
+            }
+          }
+        } else {
+          targetServer.ping().whenComplete((ping, ex) -> {
+            limboPlayer.disconnect(targetServer);
+          });
+        }
+      } else {
+        limboPlayer.disconnect();
+      }
+    } else {
+      if (targetServer != null) {
+        if (plugin.getServer().isQueueEnabled()) {
+          com.velocityctd.api.queue.Queue q = plugin.getServer().getQueueManager().getQueue(targetServer.getServerInfo().getName());
+          if (q.getServerStatus() == com.velocityctd.api.queue.ServerStatus.ONLINE && q.size() == 0) {
+            targetServer.ping().whenComplete((ping, ex) -> {
+              player.createConnectionRequest(targetServer).fireAndForget();
+            });
+          } else {
+            plugin.getServer().getQueueManager().queue(player, targetServer);
+          }
+        } else {
+          targetServer.ping().whenComplete((ping, ex) -> {
+            player.createConnectionRequest(targetServer).fireAndForget();
+          });
+        }
+      }
     }
   }
 
   public void release(Player player) {
+    net.elytrium.limboapi.api.player.LimboPlayer limboPlayer = activeSessions.remove(player.getUniqueId());
+    if (limboPlayer != null) {
+      limboPlayer.disconnect();
+    }
+    cleanup(player);
+  }
+
+  public void releaseWithoutDisconnect(Player player) {
     activeSessions.remove(player.getUniqueId());
     cleanup(player);
   }
 
   private void cleanup(Player player) {
+    playersByName.remove(player.getUsername().toLowerCase(java.util.Locale.ROOT));
     cleanupTimer(player);
     cleanupBossBar(player);
+    cleanupKeepalive(player);
   }
 
   private void cleanupTimer(Player player) {
     ScheduledTask task = activeTimers.remove(player.getUniqueId());
-    if (task != null) task.cancel();
+    if (task != null)
+      task.cancel();
   }
 
   private void cleanupBossBar(Player player) {
     BossBar bar = activeBossBars.remove(player.getUniqueId());
     if (bar != null) {
-      try { player.hideBossBar(bar); } catch (Exception ignored) { }
+      try {
+        player.hideBossBar(bar);
+      } catch (Exception ignored) {
+      }
     }
+  }
+
+  private void cleanupKeepalive(Player player) {
+    ScheduledTask task = activeKeepaliveTasks.remove(player.getUniqueId());
+    if (task != null) task.cancel();
   }
 
   public boolean isInLimbo(UUID uuid) {

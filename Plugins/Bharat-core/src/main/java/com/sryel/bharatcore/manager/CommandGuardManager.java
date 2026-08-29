@@ -37,7 +37,7 @@ public class CommandGuardManager {
         blockedCommands.clear();
         List<String> commands = config.getStringList("blocked-commands");
         for (String cmd : commands) {
-            blockedCommands.add(cmd.toLowerCase());
+            blockedCommands.add(cmd.replace("/", "").toLowerCase());
         }
 
         whitelistedColonPrefixes.clear();

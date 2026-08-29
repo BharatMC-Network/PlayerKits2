@@ -123,6 +123,7 @@ public class BMCCoinApiClient {
                 .uri(URI.create(url))
                 .header("x-api-key", apiKey)
                 .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
                 .GET()
                 .timeout(Duration.ofSeconds(15))
                 .build();
@@ -164,6 +165,7 @@ public class BMCCoinApiClient {
                 .uri(URI.create(url))
                 .header("x-api-key", apiKey)
                 .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
                 .GET()
                 .timeout(Duration.ofSeconds(15))
                 .build();
@@ -212,6 +214,7 @@ public class BMCCoinApiClient {
                 .uri(URI.create(url))
                 .header("x-api-key", apiKey)
                 .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(requestBody))
                 .timeout(Duration.ofSeconds(15))
                 .build();
@@ -253,6 +256,7 @@ public class BMCCoinApiClient {
                 .uri(URI.create(url))
                 .header("x-api-key", apiKey)
                 .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(requestBody))
                 .timeout(Duration.ofSeconds(15))
                 .build();

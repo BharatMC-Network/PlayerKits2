@@ -1,4 +1,5 @@
 # BharatMC Auth System Configuration
+debug: false
 use-limbo: true
 
 database:
@@ -28,6 +29,13 @@ security:
   hijack-protection: true
   # Cosmetic/Skin UUID support (Lunar Client fix)
   cosmetic-uuid-support: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Queue System
+# ─────────────────────────────────────────────────────────────────────────────
+queue:
+  enabled: true
+  max-players: 50
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Grace Period - Last Server Fast-Reconnect

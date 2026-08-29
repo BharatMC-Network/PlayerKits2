@@ -90,9 +90,10 @@ public class StorePluginMessageListener implements PluginMessageListener {
                         out.writeUTF(transactionIdStr);
                         out.writeUTF(uuidStr);
                         out.writeBoolean(result.isSuccess());
-                        out.writeUTF(result.getMessage());
+                        String msg = result.getMessage();
+                        out.writeUTF(msg != null ? msg : "Unknown status message");
 
-                        org.bukkit.entity.Player onlinePlayer = Bukkit.getPlayer(name);
+                        org.bukkit.entity.Player onlinePlayer = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(name);
                         if (onlinePlayer != null && onlinePlayer.isOnline()) {
                             onlinePlayer.sendPluginMessage(plugin, "bharatmc:store", out.toByteArray());
                         }

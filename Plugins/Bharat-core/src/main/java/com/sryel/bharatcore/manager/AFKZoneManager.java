@@ -204,17 +204,14 @@ public class AFKZoneManager {
         regions.put(name, region);
         
         plugin.getDatabaseManager().getExecutor().execute(() -> {
-            String sql = "INSERT INTO bharat_afk_zones (name, world, minX, minY, minZ, maxX, maxY, maxZ, reward, commands) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
-                         "ON CONFLICT(name) DO UPDATE SET world = EXCLUDED.world, minX = EXCLUDED.minX, minY = EXCLUDED.minY, minZ = EXCLUDED.minZ, " +
-                         "maxX = EXCLUDED.maxX, maxY = EXCLUDED.maxY, maxZ = EXCLUDED.maxZ, reward = EXCLUDED.reward, commands = EXCLUDED.commands";
-            
-            // For H2/MySQL compatibility
+            String sql;
             String type = plugin.getConfig().getString("storage.type", "H2").toUpperCase();
             if (type.equals("MYSQL")) {
                 sql = "INSERT INTO bharat_afk_zones (name, world, minX, minY, minZ, maxX, maxY, maxZ, reward, commands) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
-                      "ON DUPLICATE KEY UPDATE world = VALUES(world), minX = VALUES(minX), minY = VALUES(minY), minZ = VALUES(minZ), " +
-                      "maxX = VALUES(maxX), maxY = VALUES(maxY), maxZ = VALUES(maxZ), reward = VALUES(reward), commands = VALUES(commands)";
-            } else if (type.equals("H2")) {
+                      "ON DUPLICATE KEY UPDATE world = VALUES(world), minX = VALUES(minX), minY = VALUES(minY), minZ = VALUES(minZ), maxX = VALUES(maxX), maxY = VALUES(maxY), maxZ = VALUES(maxZ), reward = VALUES(reward), commands = VALUES(commands)";
+            } else if (type.equals("SQLITE")) {
+                sql = "REPLACE INTO bharat_afk_zones (name, world, minX, minY, minZ, maxX, maxY, maxZ, reward, commands) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            } else {
                 sql = "MERGE INTO bharat_afk_zones (name, world, minX, minY, minZ, maxX, maxY, maxZ, reward, commands) KEY(name) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
             }
 

@@ -16,5 +16,6 @@ public record CoinShopItem(
     String permission,   // auto-grant target when no commands list
     int price,
     List<String> description,
-    List<String> commands // DeluxeMenus-style action list (may be empty)
+    List<String> commands, // DeluxeMenus-style action list (may be empty)
+    org.bukkit.inventory.ItemStack itemStack // Physical item to give (may be null)
 ) {}

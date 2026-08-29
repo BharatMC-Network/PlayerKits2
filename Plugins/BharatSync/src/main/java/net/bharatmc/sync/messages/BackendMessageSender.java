@@ -36,7 +36,7 @@ public class BackendMessageSender implements MessageSender {
     }
 
     public void sendMessage(String playerName, String messageKey, Map<String, String> placeholders) {
-        Player player = Bukkit.getPlayer(playerName);
+        Player player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(playerName);
         if (player != null && player.isOnline()) {
             // Use MessageManager.sendMessageList which properly handles:
             // - PlaceholderAPI placeholders
@@ -51,7 +51,7 @@ public class BackendMessageSender implements MessageSender {
 
     @Override
     public void sendMessages(String playerName, List<String> messages) {
-        Player player = Bukkit.getPlayer(playerName);
+        Player player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(playerName);
         if (player != null && player.isOnline()) {
             for (String message : messages) {
                 // Use Adventure API via MiniMessageUtil for full hex/gradient support
@@ -105,7 +105,7 @@ public class BackendMessageSender implements MessageSender {
 
     @Override
     public void sendActionBar(String playerName, String message) {
-        Player player = Bukkit.getPlayer(playerName);
+        Player player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(playerName);
         if (player != null && player.isOnline()) {
             // Use Adventure API via MiniMessageUtil for action bar
             MiniMessageUtil.sendActionBar(player, message);
@@ -116,7 +116,7 @@ public class BackendMessageSender implements MessageSender {
 
     @Override
     public void sendTitle(String playerName, String title, String subtitle, int fadeIn, int stay, int fadeOut) {
-        Player player = Bukkit.getPlayer(playerName);
+        Player player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(playerName);
         if (player != null && player.isOnline()) {
             // Use Adventure API via MiniMessageUtil for title
             MiniMessageUtil.sendTitle(player, title, subtitle, fadeIn, stay, fadeOut);
@@ -127,7 +127,7 @@ public class BackendMessageSender implements MessageSender {
 
     @Override
     public boolean isPlayerOnline(String playerName) {
-        Player player = Bukkit.getPlayer(playerName);
+        Player player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(playerName);
         return player != null && player.isOnline();
     }
 

@@ -33,7 +33,29 @@ public class LobbyListener implements Listener {
         if (!isLobby()) return;
         
         Player player = event.getPlayer();
-        
+        plugin.getServer().getAsyncScheduler().runNow(plugin, task -> {
+            String session = null;
+            try {
+                session = plugin.getRedisManager().syncConnection().sync().get("auth:session:" + player.getName().toLowerCase());
+            } catch (Exception ignored) {}
+            
+            if (session != null) {
+                plugin.getServer().getGlobalRegionScheduler().run(plugin, t -> {
+                    if (player.isOnline()) {
+                        handleAuthenticatedJoin(player);
+                    }
+                });
+            }
+        });
+    }
+
+    @EventHandler
+    public void onPlayerAuthenticated(net.bharatmc.pvp.events.PlayerAuthenticatedEvent event) {
+        if (!isLobby()) return;
+        handleAuthenticatedJoin(event.getPlayer());
+    }
+
+    public void handleAuthenticatedJoin(Player player) {
         // Send to global spawn
         org.bukkit.Location spawn = plugin.getDatabaseManager().loadGlobalLocation("lobby");
         if (spawn != null) player.teleport(spawn);
