@@ -27,7 +27,7 @@ public class LoginCommand extends BaseAuthCommand {
         final String codeInput = args.length >= 2 ? args[1] : null;
         final String ip = player.getRemoteAddress().getAddress().getHostAddress();
 
-        com.bharatmc.login.util.CancellableTask.runAsync(plugin, player.getUniqueId(), () -> {
+        boolean started = com.bharatmc.login.util.CancellableTask.runAsync(plugin, player.getUniqueId(), () -> {
             try {
                 String hash = plugin.getDatabaseManager().getPasswordHash(player.getUsername());
                 if (hash == null) {
@@ -116,5 +116,9 @@ public class LoginCommand extends BaseAuthCommand {
                 player.sendMessage(AuthUtils.color("§cAuthentication servers are currently down for maintenance. Please try again later."));
             }
         });
+        
+        if (!started) {
+            player.sendMessage(AuthUtils.color("§cPlease wait for your previous request to process..."));
+        }
     }
 }

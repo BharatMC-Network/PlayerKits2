@@ -16,11 +16,12 @@ public class CancellableTask {
 
     /**
      * Run an async task that is bound to a player's UUID.
-     * If the player disconnects, you can cancel it via cancelTask(uuid).
+     * If a task is already executing for this player, it will return false to prevent DoS via connection exhaustion.
      */
-    public static void runAsync(BharatLogin plugin, UUID playerUuid, Runnable task) {
-        // Cancel any existing task for this player to prevent spam abuse
-        cancelTask(playerUuid);
+    public static boolean runAsync(BharatLogin plugin, UUID playerUuid, Runnable task) {
+        if (pendingTasks.containsKey(playerUuid)) {
+            return false;
+        }
 
         ScheduledTask scheduledTask = plugin.getServer().getScheduler().buildTask(plugin, () -> {
             try {
@@ -32,6 +33,7 @@ public class CancellableTask {
         }).schedule();
 
         pendingTasks.put(playerUuid, scheduledTask);
+        return true;
     }
 
     /**

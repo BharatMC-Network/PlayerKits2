@@ -775,13 +775,14 @@ public class DatabaseManager {
         Map<String, List<String>> network = new LinkedHashMap<>();
         // Use a Recursive CTE to find the full network of connected alt accounts (transitive closure)
         String sql = "WITH RECURSIVE AltNetwork AS (" +
-                     "    SELECT id FROM users WHERE uuid = ? " +
+                     "    SELECT id, 1 as depth FROM users WHERE uuid = ? " +
                      "    UNION " +
-                     "    SELECT u.id " +
+                     "    SELECT u.id, depth + 1 " +
                      "    FROM users u " +
                      "    JOIN user_ips ui1 ON u.id = ui1.user_id " +
                      "    JOIN user_ips ui2 ON ui1.masked_ip = ui2.masked_ip " +
-                     "    JOIN AltNetwork an ON ui2.user_id = an.id" +
+                     "    JOIN AltNetwork an ON ui2.user_id = an.id " +
+                     "    WHERE depth < 3" +
                      ") " +
                      "SELECT ui.ip_address, COALESCE(u.original_case_username, u.minecraft_username) AS display_name " +
                      "FROM users u " +

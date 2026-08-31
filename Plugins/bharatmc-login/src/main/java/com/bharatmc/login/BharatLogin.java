@@ -44,6 +44,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import com.google.gson.JsonObject;
 
 @Plugin(
         id = "bharatmc-login",
@@ -359,12 +360,6 @@ public class BharatLogin {
                             event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
                                     AuthUtils.color("§c[BharatMC] Authentication Service Unavailable\n\n§7We could not verify your premium account status.\n§7Please try rejoining in a few seconds.")));
                             return;
-                        } finally {
-                            // Clean up the lock to prevent memory leaks over time.
-                            // Minor risk: A simultaneous thread could acquire a newly created lock
-                            // while this one removes the old one, but both would eventually
-                            // see the Redis cache, safely mitigating the dog-pile anyway.
-                            mojangLocks.remove(username.toLowerCase());
                         }
                     }
                 }
@@ -551,8 +546,10 @@ public class BharatLogin {
     @Subscribe
     public void onProxyPing(ProxyPingEvent event) {
         if (redisManager == null) return;
-        redisManager.execute(cmd -> cmd.setex(
-                "auth:ping:" + event.getConnection().getRemoteAddress().getAddress().getHostAddress(), 300, "1"));
+        server.getScheduler().buildTask(this, () -> {
+            redisManager.execute(cmd -> cmd.setex(
+                    "auth:ping:" + event.getConnection().getRemoteAddress().getAddress().getHostAddress(), 300, "1"));
+        }).schedule();
     }
 
     @Subscribe
@@ -569,11 +566,15 @@ public class BharatLogin {
             server.getEventManager().fire(new PlayerLogoutEvent(player));
             
             // Publish Redis event for backend sync
-            String payload = String.format("{\"action\":\"auth_quit\",\"username\":\"%s\",\"uuid\":\"%s\"}",
-                player.getUsername(),
-                player.getUniqueId().toString()
-            );
-            redisManager.execute(cmd -> cmd.publish("bharatmc:login:events", payload));
+            JsonObject payloadObj = new JsonObject();
+            payloadObj.addProperty("action", "auth_quit");
+            payloadObj.addProperty("username", player.getUsername());
+            payloadObj.addProperty("uuid", player.getUniqueId().toString());
+            String payload = payloadObj.toString();
+            
+            server.getScheduler().buildTask(this, () -> {
+                redisManager.execute(cmd -> cmd.publish("bharatmc:login:events", payload));
+            }).schedule();
         }
 
         if (limboHandler != null) limboHandler.release(player);
@@ -765,18 +766,23 @@ public class BharatLogin {
             String serverName = event.getServer().getServerInfo().getName();
             // Strip trailing numbers/hyphens to get the dynamic server group name
             String groupName = serverName.replaceAll("[\\d\\-]+$", "");
-            redisManager.execute(cmd -> cmd.set(key, groupName));
             
-            // Publish Redis event for backend sync (store commands, votes)
-            boolean inLimbo = limboHandler != null && limboHandler.isInLimbo(event.getPlayer().getUniqueId());
-            if (!inLimbo && redisManager.getSessionIp(event.getPlayer().getUsername()) != null) {
-                String payload = String.format("{\"action\":\"auth_join\",\"username\":\"%s\",\"uuid\":\"%s\",\"server\":\"%s\"}",
-                    event.getPlayer().getUsername(),
-                    event.getPlayer().getUniqueId().toString(),
-                    serverName
-                );
-                redisManager.execute(cmd -> cmd.publish("bharatmc:login:events", payload));
-            }
+            server.getScheduler().buildTask(this, () -> {
+                redisManager.execute(cmd -> cmd.set(key, groupName));
+                
+                // Publish Redis event for backend sync (store commands, votes)
+                boolean inLimbo = limboHandler != null && limboHandler.isInLimbo(event.getPlayer().getUniqueId());
+                if (!inLimbo && redisManager.getSessionIp(event.getPlayer().getUsername()) != null) {
+                    JsonObject payloadObj = new JsonObject();
+                    payloadObj.addProperty("action", "auth_join");
+                    payloadObj.addProperty("username", event.getPlayer().getUsername());
+                    payloadObj.addProperty("uuid", event.getPlayer().getUniqueId().toString());
+                    payloadObj.addProperty("server", serverName);
+                    String payload = payloadObj.toString();
+                    
+                    redisManager.execute(cmd -> cmd.publish("bharatmc:login:events", payload));
+                }
+            }).schedule();
         }
     }
 

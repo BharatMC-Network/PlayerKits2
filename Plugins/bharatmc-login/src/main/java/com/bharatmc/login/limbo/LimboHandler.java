@@ -44,6 +44,9 @@ public class LimboHandler {
     return Optional.ofNullable(playersByName.get(name.toLowerCase(java.util.Locale.ROOT)));
   }
 
+  private static java.lang.reflect.Method sendKeepAliveMethod = null;
+  private static boolean keepAliveReflectionFailed = false;
+
   public Limbo getVirtualServer() {
     return virtualServer;
   }
@@ -113,6 +116,15 @@ public class LimboHandler {
         playersByName.put(player.getUsername().toLowerCase(java.util.Locale.ROOT), player);
         limboPlayer.disableFalling(); // Stop player from falling
 
+        // Cache keepalive method
+        if (sendKeepAliveMethod == null && !keepAliveReflectionFailed) {
+            try {
+                sendKeepAliveMethod = player.getClass().getMethod("sendKeepAlive");
+            } catch (Exception e) {
+                keepAliveReflectionFailed = true;
+            }
+        }
+
         // Proactive keepalive: send a keepalive to the client every 15 seconds while
         // the player is in Limbo. LimboAPI handles its own keepalives internally, but
         // we also fire one from the Velocity side to ensure the Velocity read-timeout
@@ -120,12 +132,12 @@ public class LimboHandler {
         ScheduledTask keepaliveTask = plugin.getServer().getScheduler()
             .buildTask(plugin, () -> {
               if (!player.isActive() || !activeSessions.containsKey(player.getUniqueId())) return;
-              try {
-                // Use reflection to call sendKeepAlive() to avoid NoSuchMethodError across Velocity API versions
-                java.lang.reflect.Method method = player.getClass().getMethod("sendKeepAlive");
-                method.invoke(player);
-              } catch (Exception ignored) {
-                // If the API call fails or method doesn't exist, LimboAPI keepalives suffice.
+              if (sendKeepAliveMethod != null) {
+                  try {
+                      sendKeepAliveMethod.invoke(player);
+                  } catch (Exception ignored) {
+                      // If the API call fails or method doesn't exist, LimboAPI keepalives suffice.
+                  }
               }
             })
             .repeat(15, TimeUnit.SECONDS)

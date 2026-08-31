@@ -77,18 +77,41 @@ public class AuthUtils {
         }
     }
 
-    public static boolean isBedrockPlayer(ProxyServer server, Player player) {
+    private static Object floodgateApiInstance;
+    private static Method isFloodgatePlayerMethod;
+    private static Method getPlayerMethod;
+    private static Method getDeviceIdMethod;
+    private static boolean reflectionInitialized = false;
+    private static boolean reflectionFailed = false;
+
+    private static void initFloodgateReflection() {
+        if (reflectionInitialized || reflectionFailed) return;
         try {
-            // Check if Floodgate is loaded
-            if (!server.getPluginManager().isLoaded("floodgate")) return false;
-            
-            // Use reflection to check if it's a floodgate player
             Class<?> apiClass = Class.forName("org.geysermc.floodgate.api.FloodgateApi");
             Method getInstance = apiClass.getMethod("getInstance");
-            Object api = getInstance.invoke(null);
-            Method isFloodgatePlayer = api.getClass().getMethod("isFloodgatePlayer", UUID.class);
+            floodgateApiInstance = getInstance.invoke(null);
             
-            return (boolean) isFloodgatePlayer.invoke(api, player.getUniqueId());
+            isFloodgatePlayerMethod = floodgateApiInstance.getClass().getMethod("isFloodgatePlayer", UUID.class);
+            getPlayerMethod = floodgateApiInstance.getClass().getMethod("getPlayer", UUID.class);
+            
+            // Note: we can't get the DeviceId method here without the player class, so we still lazily get it 
+            // once we have a player object, or we can assume it's org.geysermc.floodgate.api.player.FloodgatePlayer
+            Class<?> playerClass = Class.forName("org.geysermc.floodgate.api.player.FloodgatePlayer");
+            getDeviceIdMethod = playerClass.getMethod("getDeviceId");
+            
+            reflectionInitialized = true;
+        } catch (Exception e) {
+            reflectionFailed = true;
+        }
+    }
+
+    public static boolean isBedrockPlayer(ProxyServer server, Player player) {
+        if (!server.getPluginManager().isLoaded("floodgate")) return false;
+        initFloodgateReflection();
+        if (reflectionFailed) return false;
+        
+        try {
+            return (boolean) isFloodgatePlayerMethod.invoke(floodgateApiInstance, player.getUniqueId());
         } catch (Exception e) {
             return false;
         }
@@ -112,16 +135,14 @@ public class AuthUtils {
     }
 
     public static String getBedrockDeviceId(ProxyServer server, Player player) {
+        if (!server.getPluginManager().isLoaded("floodgate")) return null;
+        initFloodgateReflection();
+        if (reflectionFailed) return null;
+        
         try {
-            if (!server.getPluginManager().isLoaded("floodgate")) return null;
-            Class<?> apiClass = Class.forName("org.geysermc.floodgate.api.FloodgateApi");
-            Method getInstance = apiClass.getMethod("getInstance");
-            Object api = getInstance.invoke(null);
-            Method getPlayer = api.getClass().getMethod("getPlayer", UUID.class);
-            Object floodgatePlayer = getPlayer.invoke(api, player.getUniqueId());
+            Object floodgatePlayer = getPlayerMethod.invoke(floodgateApiInstance, player.getUniqueId());
             if (floodgatePlayer != null) {
-                Method getDeviceId = floodgatePlayer.getClass().getMethod("getDeviceId");
-                return (String) getDeviceId.invoke(floodgatePlayer);
+                return (String) getDeviceIdMethod.invoke(floodgatePlayer);
             }
         } catch (Exception ignored) {}
         return null;

@@ -45,7 +45,7 @@ public class RegisterCommand extends BaseAuthCommand {
             return;
         }
 
-        com.bharatmc.login.util.CancellableTask.runAsync(plugin, player.getUniqueId(), () -> {
+        boolean started = com.bharatmc.login.util.CancellableTask.runAsync(plugin, player.getUniqueId(), () -> {
             try {
                 if (plugin.getDatabaseManager().isRegistered(player.getUsername())) {
                     player.sendMessage(AuthUtils.color("§cYou are already registered. Use /login <password>"));
@@ -84,5 +84,9 @@ public class RegisterCommand extends BaseAuthCommand {
                 player.sendMessage(AuthUtils.color("§cAuthentication servers are currently down for maintenance. Please try again later."));
             }
         });
+
+        if (!started) {
+            player.sendMessage(AuthUtils.color("§cPlease wait for your previous request to process..."));
+        }
     }
 }
