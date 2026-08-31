@@ -56,7 +56,7 @@ public class RedirectUtil {
         // We directly fire a FallbackPlayerEvent so that the Limbo Queue Integration can catch it
         // and transition the player into the queue without attempting a real connection.
         plugin.getServer().getEventManager().fire(
-            new com.velocitypowered.api.event.player.FallbackPlayerEvent(player, 
+            new com.bharatmc.login.events.FallbackPlayerEvent(player, 
                 AuthUtils.color("§cAll servers offline. Placing you in the queue...")))
         .thenAcceptAsync(event -> {
             if (event.getResult().isAllowed()) {

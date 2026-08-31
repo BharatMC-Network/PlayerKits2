@@ -676,7 +676,7 @@ public class BharatLogin {
     }
 
     @Subscribe(order = com.velocitypowered.api.event.PostOrder.FIRST)
-    public void onFallback(com.velocitypowered.api.event.player.FallbackPlayerEvent event) {
+    public void onFallback(com.bharatmc.login.events.FallbackPlayerEvent event) {
         // If the dummy server fails (which it always will), we catch it here.
         // We return allowed() to tell Velocity that the fallback is handled natively.
         // Since LimboAPI already spawned them in the virtual Limbo, they stay connected safely!
