@@ -62,7 +62,7 @@ public class BharatNode extends JavaPlugin implements Listener {
     private void autoConfigureServer() {
         boolean requiresRestart = false;
 
-        // 1. Edit server.properties
+        // 1. Edit server.properties (ensure online-mode=false and enforce-secure-profile=false)
         java.io.File serverPropertiesFile = new java.io.File(getDataFolder().getParentFile().getParentFile(), "server.properties");
         if (serverPropertiesFile.exists()) {
             try {
@@ -75,11 +75,16 @@ public class BharatNode extends JavaPlugin implements Listener {
                     props.setProperty("online-mode", "false");
                     changed = true;
                 }
+                // Mandatory for modern Velocity hybrid online/offline & Paper 1.20.5+
+                if (!"false".equals(props.getProperty("enforce-secure-profile"))) {
+                    props.setProperty("enforce-secure-profile", "false");
+                    changed = true;
+                }
                 if (changed) {
                     try (java.io.FileOutputStream out = new java.io.FileOutputStream(serverPropertiesFile)) {
                         props.store(out, "Modified by BharatNode");
                     }
-                    getLogger().info("Updated server.properties successfully.");
+                    getLogger().info("Updated server.properties successfully (online-mode=false, enforce-secure-profile=false).");
                     requiresRestart = true;
                 }
             } catch (Exception e) {
@@ -121,6 +126,19 @@ public class BharatNode extends JavaPlugin implements Listener {
 
         // 4. Edit paper-global.yml
         String velocitySecret = getConfig().getString("server.velocity-secret", "");
+        // If not in config, attempt to retrieve from Redis
+        if ((velocitySecret == null || velocitySecret.isEmpty()) && jedisPool != null && !jedisPool.isClosed()) {
+            try (Jedis jedis = jedisPool.getResource()) {
+                String redisSecret = jedis.get("velocity:forwarding_secret");
+                if (redisSecret != null && !redisSecret.isEmpty()) {
+                    velocitySecret = redisSecret.trim();
+                    getConfig().set("server.velocity-secret", velocitySecret);
+                    saveConfig();
+                    getLogger().info("Automatically retrieved Velocity Forwarding Secret from Redis.");
+                }
+            } catch (Exception ignored) {}
+        }
+
         if (velocitySecret != null && !velocitySecret.isEmpty()) {
             java.io.File configDir = new java.io.File(getDataFolder().getParentFile().getParentFile(), "config");
             if (!configDir.exists()) configDir.mkdirs();

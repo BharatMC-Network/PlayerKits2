@@ -59,12 +59,15 @@ public class StorePluginMessageListener implements PluginMessageListener {
                 }
                 commandCooldowns.put(playerUuid, now);
 
+                int commandId = in.readInt();
                 String rawCommand = in.readUTF();
 
                 // SECURITY: sanitize before execution — strip newlines, shell separators, backticks
                 String command = sanitizePluginMessageCommand(rawCommand);
                 if (command.isEmpty()) {
                     plugin.getLogger().warning("⚠️ Received empty/invalid EXECUTE_COMMAND via plugin message — blocked.");
+                    // Still send failure result to prevent getting stuck
+                    sendExecuteCommandResult(player, commandId, false);
                     return;
                 }
 
@@ -74,6 +77,7 @@ public class StorePluginMessageListener implements PluginMessageListener {
                     if (!success) {
                         plugin.getLogger().warning("⚠️ Plugin-message command execution failed: " + command);
                     }
+                    sendExecuteCommandResult(player, commandId, success);
                 });
             } else if (messageType.equals("TakeCoins")) {
                 String transactionIdStr = in.readUTF();
@@ -595,6 +599,20 @@ public class StorePluginMessageListener implements PluginMessageListener {
             sanitized = sanitized.substring(0, 512);
         }
         return sanitized.trim();
+    }
+
+    /**
+     * Send command execution result back to proxy
+     */
+    private void sendExecuteCommandResult(org.bukkit.entity.Player player, int commandId, boolean success) {
+        if (player == null || !player.isOnline()) return;
+        
+        com.google.common.io.ByteArrayDataOutput out = ByteStreams.newDataOutput();
+        out.writeUTF("COMMAND_RESULT");
+        out.writeInt(commandId);
+        out.writeBoolean(success);
+        
+        player.sendPluginMessage(plugin, "bharatmc:store", out.toByteArray());
     }
 
     /**

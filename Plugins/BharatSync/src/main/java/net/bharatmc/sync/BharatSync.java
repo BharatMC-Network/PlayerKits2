@@ -279,43 +279,7 @@ public class BharatSync extends JavaPlugin {
      * Register server with backend API
      */
     private void registerServer() {
-        foliaLib.getImpl().runAsync((task) -> {
-            try {
-                String serverName = configManager.getServerName();
-                String apiUrl = configManager.getApiUrl();
-                String apiKey = configManager.getApiKey();
-
-                logger.info("🔗 Registering server '" + serverName + "' with backend API...");
-
-                java.net.http.HttpRequest request = java.net.http.HttpRequest.newBuilder()
-                        .uri(java.net.URI.create(apiUrl + "/servers/register"))
-                        .header("Content-Type", "application/json")
-                        .header("x-api-key", apiKey)
-                        .POST(java.net.http.HttpRequest.BodyPublishers.ofString(
-                                "{\"serverName\":\"" + serverName + "\",\"pluginType\":\"backend\"}"))
-                        .build();
-
-                // Non-blocking: sendAsync so we don't block the async thread
-                httpClient.sendAsync(request, java.net.http.HttpResponse.BodyHandlers.ofString())
-                        .thenAccept(response -> {
-                            if (response.statusCode() == 200 || response.statusCode() == 201) {
-                                logger.info("✅ Server '" + serverName + "' registered successfully with backend API");
-                            } else {
-                                logger.warning("⚠️ Server registration returned status: " + response.statusCode());
-                                if (configManager.isDebugMode()) {
-                                    logger.warning("Response: " + response.body());
-                                }
-                            }
-                        })
-                        .exceptionally(e -> {
-                            logger.severe("❌ Failed to register server: " + e.getMessage());
-                            return null;
-                        });
-
-            } catch (Exception e) {
-                logger.severe("❌ Failed to build server-registration request: " + e.getMessage());
-            }
-        });
+        logger.info("🔗 Skipping backend server registration (now handled by Velocity)");
     }
 
     /**

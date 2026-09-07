@@ -17,8 +17,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly "com.velocityctd:velocity-api:3.5.0-SNAPSHOT"
-    annotationProcessor "com.velocityctd:velocity-api:3.5.0-SNAPSHOT"
+    compileOnly "com.velocityctd:velocity-api:4.1.2"
+    annotationProcessor "com.velocityctd:velocity-api:4.1.2"
     compileOnly "net.luckperms:api:5.4"
     compileOnly ("net.elytrium.limboapi:api:1.1.27-SNAPSHOT") {
         transitive = false
@@ -37,11 +37,11 @@ dependencies {
     implementation "com.github.ben-manes.caffeine:caffeine:3.1.8"
     runtimeOnly "org.postgresql:postgresql:42.7.5"
     
-    compileOnly 'org.projectlombok:lombok:1.18.30'
-    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+    compileOnly 'org.projectlombok:lombok:1.18.38'
+    annotationProcessor 'org.projectlombok:lombok:1.18.38'
 }
 
-def targetJavaVersion = 21
+def targetJavaVersion = 25
 java {
     def javaVersion = JavaVersion.toVersion(targetJavaVersion)
     sourceCompatibility = javaVersion

@@ -10,7 +10,7 @@
 # Server name - auto-detected from velocity.toml
 # REQUIRED: Set this to your server name or leave empty for auto-detection
 server-name: ""
-api-url: "http://129.154.245.197:8888"
+api-url: "https://api.bharatmc.net"
 api-key: "KbTC1cfjm6OvSRtRGTzqPVQtttNLroRm4TaDPOpO"
 
 # ================================================
@@ -196,9 +196,9 @@ websocket-reconnect-delay: 5
 # ================================================
 # Enable Redis for sub-second command delivery latency
 redis-enabled: true
-redis-host: "db.sryel.com"
+redis-host: "157.15.98.189"
 redis-port: 6379
-redis-password: "Roiz@#$780"
+redis-password: "BharatMC_Redis@2580"
 
 # ================================================
 # PLUGIN INFORMATION

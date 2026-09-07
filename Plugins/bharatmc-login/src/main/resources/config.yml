@@ -4,15 +4,15 @@ use-limbo: true
 
 database:
   postgresql:
-    host: "129.154.245.197"
+    host: "157.15.98.189"
     port: 5432
-    database: "bharatmc"
-    username: "brdshado"
-    password: "Roiz@#$780"
+    database: "bharatmc_main"
+    username: "bharatmc_user"
+    password: "BharatMC@#$2580"
   redis:
-    host: "db.sryel.com"
+    host: "157.15.98.189"
     port: 6379
-    password: "Roiz@#$780"
+    password: "BharatMC_Redis@2580"
 
 security:
   # Max cracked accounts allowed per IP address (registration cap)

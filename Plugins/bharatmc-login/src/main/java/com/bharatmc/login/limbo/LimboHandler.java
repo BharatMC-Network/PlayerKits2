@@ -37,6 +37,8 @@ public class LimboHandler {
   private final Map<UUID, ScheduledTask> activeTimers = new HashMap<>();
   private final Map<UUID, ScheduledTask> activeKeepaliveTasks = new java.util.concurrent.ConcurrentHashMap<>();
   private final Map<String, Player> playersByName = new java.util.concurrent.ConcurrentHashMap<>();
+  private final java.util.Set<UUID> waitingPlayers = java.util.concurrent.ConcurrentHashMap.newKeySet();
+  private final Map<UUID, ScheduledTask> waitingTasks = new java.util.concurrent.ConcurrentHashMap<>();
 
   private static final int TIMEOUT_SECONDS = 120;
 
@@ -88,10 +90,14 @@ public class LimboHandler {
   }
 
   public void capture(Player player) {
+    capture(player, false);
+  }
+
+  public void capture(Player player, boolean isWaiting) {
     if (virtualServer == null)
       return;
 
-    plugin.debug("[LimboFlow] Capturing {} into Limbo waiting room", player.getUsername());
+    plugin.debug("[LimboFlow] Capturing {} into Limbo (isWaiting={})", player.getUsername(), isWaiting);
 
     // Add a placeholder immediately so isInLimbo() returns true for
     // KickedFromServerEvent
@@ -104,7 +110,7 @@ public class LimboHandler {
 
       @Override
       public void onSpawn(Limbo limbo, net.elytrium.limboapi.api.player.LimboPlayer limboPlayer) {
-        plugin.debug("[LimboFlow] Player {} physically spawned in Limbo", player.getUsername());
+        plugin.debug("[LimboFlow] Player {} physically spawned in Limbo (isWaiting={})", player.getUsername(), isWaiting);
         // If the key is missing, it means release() was already called via
         // DisconnectEvent
         if (!activeSessions.containsKey(player.getUniqueId()) || !player.isActive()) {
@@ -144,15 +150,19 @@ public class LimboHandler {
             .schedule();
         activeKeepaliveTasks.put(player.getUniqueId(), keepaliveTask);
 
-        com.bharatmc.login.util.CancellableTask.runAsync(plugin, player.getUniqueId(), () -> {
-          if (!player.isActive())
-            return;
-          boolean registered = plugin.getDatabaseManager().isRegistered(player.getUsername());
-          boolean has2fa = plugin.getDatabaseManager().has2FA(player.getUsername());
-          if (player.isActive()) {
-            showAuthUI(player, registered, has2fa);
-          }
-        });
+        if (isWaiting) {
+          startWaitingLoop(player);
+        } else {
+          com.bharatmc.login.util.CancellableTask.runAsync(plugin, player.getUniqueId(), () -> {
+            if (!player.isActive())
+              return;
+            boolean registered = plugin.getDatabaseManager().isRegistered(player.getUsername());
+            boolean has2fa = plugin.getDatabaseManager().has2FA(player.getUsername());
+            if (player.isActive()) {
+              showAuthUI(player, registered, has2fa);
+            }
+          });
+        }
       }
 
       @Override
@@ -160,10 +170,6 @@ public class LimboHandler {
         if (this.playerInstance != null) {
           // Cancel movement by teleporting them back to 0,0,0 while keeping their
           // rotation
-          // Note: We don't have their current yaw/pitch here easily without tracking it,
-          // but we can just use 0,0 for now or ignore horizontal teleport since
-          // disableFalling() handles most of it.
-          // Actually, if we just cancel their Y change they won't fall.
         }
       }
 
@@ -189,9 +195,13 @@ public class LimboHandler {
           plugin.getServer().getCommandManager().executeAsync(player, chat.substring(1));
         } else {
           // Execute chat in Velocity
-          // Chat requires PlayerChatEvent, but in Limbo we shouldn't allow normal chat
-          player.sendMessage(
-              net.kyori.adventure.text.Component.text("§cYou cannot chat while in limbo. Use /login or /register."));
+          if (waitingPlayers.contains(player.getUniqueId())) {
+            player.sendMessage(
+                net.kyori.adventure.text.Component.text("§e[BharatMC] Connecting you to an available lobby, please wait..."));
+          } else {
+            player.sendMessage(
+                net.kyori.adventure.text.Component.text("§cYou cannot chat while in limbo. Use /login or /register."));
+          }
         }
       }
     });
@@ -387,11 +397,61 @@ public class LimboHandler {
     cleanup(player);
   }
 
+  public void transitionToWaiting(Player player) {
+    if (!player.isActive() || !activeSessions.containsKey(player.getUniqueId())) return;
+    cleanupTimer(player);
+    cleanupBossBar(player);
+    player.clearTitle();
+    startWaitingLoop(player);
+  }
+
+  public boolean isWaiting(UUID uuid) {
+    return waitingPlayers.contains(uuid);
+  }
+
+  private void startWaitingLoop(Player player) {
+    UUID uuid = player.getUniqueId();
+    waitingPlayers.add(uuid);
+
+    sendTitle(player, "§e§lBharatMC", "§7Connecting to network...", 60_000);
+    player.sendMessage(Component.text("§6[BharatMC] §eLobbies are currently starting up... Please hold on!"));
+
+    // Periodic task: ping / find lobby every 2 seconds
+    ScheduledTask task = plugin.getServer().getScheduler()
+        .buildTask(plugin, () -> {
+          if (!player.isActive() || !activeSessions.containsKey(uuid) || !waitingPlayers.contains(uuid)) {
+            cleanupWaiting(player);
+            return;
+          }
+
+          player.sendActionBar(Component.text("§6§lConnecting to network... §7(Searching for lobby)"));
+
+          RegisteredServer target = plugin.findInitialServer();
+          if (target != null) {
+            cleanupWaiting(player);
+            releaseAndRedirect(player, target);
+          }
+        })
+        .repeat(2, TimeUnit.SECONDS)
+        .schedule();
+
+    waitingTasks.put(uuid, task);
+  }
+
+  private void cleanupWaiting(Player player) {
+    waitingPlayers.remove(player.getUniqueId());
+    ScheduledTask task = waitingTasks.remove(player.getUniqueId());
+    if (task != null) {
+      task.cancel();
+    }
+  }
+
   private void cleanup(Player player) {
     playersByName.remove(player.getUsername().toLowerCase(java.util.Locale.ROOT));
     cleanupTimer(player);
     cleanupBossBar(player);
     cleanupKeepalive(player);
+    cleanupWaiting(player);
   }
 
   private void cleanupTimer(Player player) {

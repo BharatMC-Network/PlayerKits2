@@ -69,6 +69,10 @@ public class BharatLogin {
     @Getter private com.bharatmc.login.command.UserCommandRouter authCommands;
     @Getter private AuthCommand adminCommands;
 
+    @Getter private com.bharatmc.login.sync.ServerAnalyticsTask serverAnalyticsTask;
+    @Getter private com.bharatmc.login.sync.StoreSyncManager storeSyncManager;
+    @Getter private com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier storeChannelIdentifier;
+
     @Getter private static BharatLogin instance;
 
     // In-memory locks to prevent Mojang API dog-piling from simultaneous logins
@@ -163,6 +167,20 @@ public class BharatLogin {
 
             // Register user commands directly to LimboAPI so the virtual world client knows about them
             limboHandler.registerCommands(userMetas, this.authCommands);
+            
+            // Register plugin messaging channel for Store Sync
+            this.storeChannelIdentifier = com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier.create("bharatmc", "store");
+            server.getChannelRegistrar().register(this.storeChannelIdentifier);
+
+            // Start Sync/Analytics Tasks
+            this.serverAnalyticsTask = new com.bharatmc.login.sync.ServerAnalyticsTask(this);
+            this.serverAnalyticsTask.start();
+            
+            this.storeSyncManager = new com.bharatmc.login.sync.StoreSyncManager(this);
+            this.storeSyncManager.start();
+
+            // Register Player Tracking Listener
+            server.getEventManager().register(this, new com.bharatmc.login.listeners.PlayerTrackingListener(this));
 
             logger.info("BharatMC-Login: Ready.");
         } catch (Exception e) {
@@ -185,6 +203,14 @@ public class BharatLogin {
                 try (InputStream in = getClass().getResourceAsStream("/config.yml")) {
                     if (in != null) {
                         Files.copy(in, configFile);
+                    }
+                }
+            }
+            Path installGuide = dataDirectory.resolve("installation.txt");
+            if (!Files.exists(installGuide)) {
+                try (InputStream in = getClass().getResourceAsStream("/installation.txt")) {
+                    if (in != null) {
+                        Files.copy(in, installGuide);
                     }
                 }
             }
@@ -236,31 +262,41 @@ public class BharatLogin {
         }
 
         // 1.2. Anti-VPN / Proxy Blocking
-        String vpnKey = "auth:vpn:" + ip;
-        String vpnCached = redisManager.withCommands(cmd -> cmd.get(vpnKey));
-        if (vpnCached == null) {
-            try {
-                java.net.URL url = new java.net.URL("https://blackbox.ipinfo.app/lookup/" + ip);
-                java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
-                conn.setRequestProperty("User-Agent", "BharatMC/1.0");
-                conn.setConnectTimeout(2000);
-                conn.setReadTimeout(2000);
-                if (conn.getResponseCode() == 200) {
-                    try (java.io.InputStream in = conn.getInputStream()) {
-                        String result = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim();
-                        vpnCached = "Y".equals(result) ? "Y" : "N";
-                        final String finalVpn = vpnCached;
-                        // Cache for 7 days
-                        redisManager.execute(cmd -> cmd.setex(vpnKey, 86400 * 7, finalVpn));
+        Map<String, Object> antiVpnConfig = getMap(config, "anti-vpn");
+        boolean antiVpnEnabled = antiVpnConfig == null || (boolean) antiVpnConfig.getOrDefault("enabled", true);
+        @SuppressWarnings("unchecked")
+        java.util.List<String> vpnWhitelist = antiVpnConfig != null
+            ? (java.util.List<String>) antiVpnConfig.getOrDefault("whitelisted-ips", java.util.List.of())
+            : java.util.List.of();
+        boolean isWhitelisted = vpnWhitelist.stream().anyMatch(wip -> wip.equals(ip));
+
+        if (antiVpnEnabled && !isWhitelisted) {
+            String vpnKey = "auth:vpn:" + ip;
+            String vpnCached = redisManager.withCommands(cmd -> cmd.get(vpnKey));
+            if (vpnCached == null) {
+                try {
+                    java.net.URL url = new java.net.URL("https://blackbox.ipinfo.app/lookup/" + ip);
+                    java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
+                    conn.setRequestProperty("User-Agent", "BharatMC/1.0");
+                    conn.setConnectTimeout(2000);
+                    conn.setReadTimeout(2000);
+                    if (conn.getResponseCode() == 200) {
+                        try (java.io.InputStream in = conn.getInputStream()) {
+                            String result = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim();
+                            vpnCached = "Y".equals(result) ? "Y" : "N";
+                            final String finalVpn = vpnCached;
+                            // Cache for 7 days
+                            redisManager.execute(cmd -> cmd.setex(vpnKey, 86400 * 7, finalVpn));
+                        }
                     }
-                }
-            } catch (Exception ignored) {}
-        }
-        if ("Y".equals(vpnCached)) {
-            logger.warn("Anti-VPN: Blocked connection from {} (VPN/Proxy detected)", ip);
-            event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
-                    com.bharatmc.login.util.AuthUtils.color("§c[BharatMC] VPN / Proxy Detected\n\n§7Please disable your VPN to play on this server.")));
-            return;
+                } catch (Exception ignored) {}
+            }
+            if ("Y".equals(vpnCached)) {
+                logger.warn("Anti-VPN: Blocked connection from {} (VPN/Proxy detected)", ip);
+                event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
+                        com.bharatmc.login.util.AuthUtils.color("§c[BharatMC] VPN / Proxy Detected\n\n§7Please disable your VPN to play on this server.")));
+                return;
+            }
         }
 
         // 1.5. Historical Alt Limit Check
@@ -606,32 +642,53 @@ public class BharatLogin {
         if (databaseManager == null || redisManager == null || limboHandler == null) return;
         Player player = event.getPlayer();
 
-        if (player.isOnlineMode() || AuthUtils.isBedrockPlayer(server, player)) {
-            return;
+        boolean useLimbo = (boolean) config.getOrDefault("use-limbo", true);
+        if (!useLimbo) return;
+
+        // Ensure dummy server is registered so background TCP failover keeps player in Limbo
+        if (server.getServer("auth-limbo-dummy").isEmpty()) {
+            server.registerServer(new com.velocitypowered.api.proxy.server.ServerInfo(
+                "auth-limbo-dummy", new java.net.InetSocketAddress("127.0.0.1", 1)
+            ));
         }
 
+        // Check authentication state
+        boolean isOnlineMode = player.isOnlineMode();
+        boolean isBedrock = AuthUtils.isBedrockPlayer(server, player);
         String sessionIp = redisManager.getSessionIp(player.getUsername());
         String currentIp = player.getRemoteAddress().getAddress().getHostAddress();
-        if (currentIp.equals(sessionIp)) {
+        boolean hasActiveSession = currentIp.equals(sessionIp);
+
+        boolean isAuthenticated = isOnlineMode || isBedrock || hasActiveSession;
+
+        if (isAuthenticated) {
+            // Player is authenticated! Check if there is an available backend server to connect to
+            com.velocitypowered.api.proxy.server.RegisteredServer initialServer = findInitialServer();
+            if (initialServer != null) {
+                // If velocity didn't pick a server or picked none, route to found server
+                if (event.getInitialServer().isEmpty()) {
+                    event.setInitialServer(initialServer);
+                }
+                return; // Let normal connection proceed
+            }
+
+            // All backend lobbies are OFFLINE! Route authenticated player into Limbo WAITING ROOM
+            debug("[LimboFlow] No backend servers online for authenticated player {}. Routing to Waiting Limbo.", player.getUsername());
+            if (!limboHandler.isInLimbo(player.getUniqueId())) {
+                limboHandler.capture(player, true);
+            } else if (!limboHandler.isWaiting(player.getUniqueId())) {
+                limboHandler.transitionToWaiting(player);
+            }
+            server.getServer("auth-limbo-dummy").ifPresent(event::setInitialServer);
             return;
         }
 
-        boolean useLimbo = (boolean) config.getOrDefault("use-limbo", true);
-        if (useLimbo) {
-            // Register a dummy server if it doesn't exist to allow safe background failure
-            if (server.getServer("auth-limbo-dummy").isEmpty()) {
-                server.registerServer(new com.velocitypowered.api.proxy.server.ServerInfo(
-                    "auth-limbo-dummy", new java.net.InetSocketAddress("127.0.0.1", 1)
-                ));
-            }
-
-            if (!limboHandler.isInLimbo(player.getUniqueId())) {
-                limboHandler.capture(player);
-            }
-
-            // Set initial server to the dummy server to force a background TCP failure
-            server.getServer("auth-limbo-dummy").ifPresent(event::setInitialServer);
+        // Unauthenticated cracked player -> Route to AUTH Limbo
+        if (!limboHandler.isInLimbo(player.getUniqueId())) {
+            limboHandler.capture(player, false);
         }
+        // Set initial server to the dummy server to force a background TCP failure
+        server.getServer("auth-limbo-dummy").ifPresent(event::setInitialServer);
     }
 
     @Subscribe
@@ -675,30 +732,14 @@ public class BharatLogin {
         }
     }
 
-    @Subscribe(order = com.velocitypowered.api.event.PostOrder.FIRST)
-    public void onFallback(com.bharatmc.login.events.FallbackPlayerEvent event) {
-        // If the dummy server fails (which it always will), we catch it here.
-        // We return allowed() to tell Velocity that the fallback is handled natively.
-        // Since LimboAPI already spawned them in the virtual Limbo, they stay connected safely!
-        if (limboHandler != null && limboHandler.isInLimbo(event.getPlayer().getUniqueId())) {
-            event.setResult(com.velocitypowered.api.event.ResultedEvent.GenericResult.allowed());
-        }
-    }
-
-    @Subscribe(order = com.velocitypowered.api.event.PostOrder.LAST)
-    public void onPlayerKicked(KickedFromServerEvent event) {
-        if (limboHandler != null && limboHandler.isInLimbo(event.getPlayer().getUniqueId())) {
-            // Only disconnect if the server is NOT the dummy server (e.g. they got kicked from a real server somehow)
-            if (event.getServer() != null && event.getServer().getServerInfo().getName().equals("auth-limbo-dummy")) {
-                // Return Notify so Velocity natively fires FallbackPlayerEvent for us, 
-                // which we then catch in onFallback to keep the player safely connected.
-                event.setResult(KickedFromServerEvent.Notify.create(Component.empty()));
-                return;
+    @Subscribe
+    public void onLimboRegister(net.elytrium.limboapi.api.event.LoginLimboRegisterEvent event) {
+        event.setOnKickCallback(kickEvent -> {
+            if (kickEvent.getServer() != null && kickEvent.getServer().getServerInfo().getName().equals("auth-limbo-dummy")) {
+                return true; // Break the event chain so Velocity doesn't disconnect the player
             }
-            event.setResult(KickedFromServerEvent.DisconnectPlayer.create(
-                event.getServerKickReason().orElse(AuthUtils.color("§cDisconnected during authentication."))
-            ));
-        }
+            return false;
+        });
     }
 
     /**
@@ -959,9 +1000,36 @@ public class BharatLogin {
 
         // 2. Fall back: name-prefix match (for static servers in velocity.toml)
         return server.getAllServers().stream()
+                .filter(s -> !s.getServerInfo().getName().equals("auth-limbo-dummy"))
                 .filter(s -> s.getServerInfo().getName().startsWith(groupName))
                 .findFirst()
                 .orElse(null);
+    }
+
+    public com.velocitypowered.api.proxy.server.RegisteredServer findInitialServer() {
+        // Check standard lobby groups in priority order
+        com.velocitypowered.api.proxy.server.RegisteredServer target = findServer("hub");
+        if (target == null) target = findServer("lobby");
+        if (target == null) target = findServer("pvp-lobby");
+
+        // Follow velocity attempt-connection-order if configured
+        if (target == null) {
+            java.util.List<String> pipeline = server.getConfiguration().getAttemptConnectionOrder();
+            for (String alias : pipeline) {
+                if (alias.equals("auth-limbo-dummy")) continue;
+                target = findServer(alias);
+                if (target != null) break;
+            }
+        }
+
+        // Final fallback: any registered server except dummy
+        if (target == null) {
+            target = server.getAllServers().stream()
+                    .filter(s -> !s.getServerInfo().getName().equals("auth-limbo-dummy"))
+                    .findFirst()
+                    .orElse(null);
+        }
+        return target;
     }
     public void debug(String message, Object... args) {
         Map<String, Object> debugCfg = getMap(config, "debug");

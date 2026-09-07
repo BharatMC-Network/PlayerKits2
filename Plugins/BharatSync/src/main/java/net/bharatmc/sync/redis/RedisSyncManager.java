@@ -35,9 +35,9 @@ public class RedisSyncManager {
     }
 
     private void initialize() {
-        String host = "db.sryel.com";
-        int port = 6379;
-        String password = "Roiz@#$780";
+        String host = plugin.getConfigManager() != null ? plugin.getConfigManager().getRedisHost() : plugin.getConfig().getString("redis.host", "157.15.98.189");
+        int port = plugin.getConfigManager() != null ? plugin.getConfigManager().getRedisPort() : plugin.getConfig().getInt("redis.port", 6379);
+        String password = plugin.getConfigManager() != null ? plugin.getConfigManager().getRedisPassword() : plugin.getConfig().getString("redis.password", "BharatMC_Redis@2580");
         boolean configEnabled = plugin.getConfig().getBoolean("redis.enabled", true);
 
         if (!configEnabled) {

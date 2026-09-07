@@ -578,12 +578,16 @@ public class AuthCommand implements SimpleCommand {
         if (target == null && !targetGroup.equals("lobby")) target = findServer("lobby");
         if (target == null && !targetGroup.equals("pvp-lobby")) target = findServer("pvp-lobby");
 
-        if (target == null) target = plugin.getServer().getAllServers().stream().findFirst().orElse(null);
+        if (target == null) target = plugin.findInitialServer();
 
         if (target != null) {
             plugin.getLimboHandler().releaseAndRedirect(player, target);
         } else {
-            player.sendMessage(AuthUtils.color("§c[BharatMC] No servers are online right now. Please wait..."));
+            if (plugin.getLimboHandler().isInLimbo(player.getUniqueId())) {
+                plugin.getLimboHandler().transitionToWaiting(player);
+            } else {
+                player.sendMessage(AuthUtils.color("§c[BharatMC] No servers are online right now. Please wait..."));
+            }
         }
     }
 

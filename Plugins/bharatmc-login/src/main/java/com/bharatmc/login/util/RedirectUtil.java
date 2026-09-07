@@ -52,20 +52,29 @@ public class RedirectUtil {
             }
         }
         
-        // 3. Last resort fallback to Global Queue Limbo
-        // We directly fire a FallbackPlayerEvent so that the Limbo Queue Integration can catch it
-        // and transition the player into the queue without attempting a real connection.
+        // 3. Fallback: Transition into Waiting Limbo if player is in Limbo, or search for any online server
+        RegisteredServer initialFallback = plugin.findInitialServer();
+        if (initialFallback != null) {
+            plugin.getLimboHandler().releaseAndRedirect(player, initialFallback);
+            return;
+        }
+
+        if (plugin.getLimboHandler().isInLimbo(player.getUniqueId())) {
+            plugin.debug("[LimboFlow] No backend servers available for {}. Transitioning to Waiting Room.", player.getUsername());
+            plugin.getLimboHandler().transitionToWaiting(player);
+            return;
+        }
+
+        // 4. Last resort fallback to Global Queue Limbo
         plugin.getServer().getEventManager().fire(
             new com.bharatmc.login.events.FallbackPlayerEvent(player, 
                 AuthUtils.color("§cAll servers offline. Placing you in the queue...")))
         .thenAcceptAsync(event -> {
             if (event.getResult().isAllowed()) {
-                // If it was allowed, the Limbo Queue Integration has already transitioned them!
                 plugin.debug("[LimboFlow] Player {} successfully routed to Fallback Limbo from RedirectUtil.", player.getUsername());
-                // We must release them from our internal Auth Limbo map without disconnecting them from the proxy
                 plugin.getLimboHandler().releaseWithoutDisconnect(player);
             } else {
-                player.disconnect(AuthUtils.color("§cNo fallback server available! (Pipeline exhausted)"));
+                player.disconnect(AuthUtils.color("§cNo servers are currently available to connect you to. Please try again shortly."));
             }
         });
     }

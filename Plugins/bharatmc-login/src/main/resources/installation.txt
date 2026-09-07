@@ -1,0 +1,128 @@
+================================================================================
+          BHARATMC-LOGIN (Velocity Auth & Limbo) - INSTALLATION & SECURITY GUIDE
+================================================================================
+
+This guide explains how to install and configure BharatMC-Login on Velocity 4.x
+and how to safely set up PostgreSQL without exposing other network databases.
+
+--------------------------------------------------------------------------------
+1. REQUIREMENTS
+--------------------------------------------------------------------------------
+- Java 21 or Java 25 Runtime (matches Velocity 4.1.x+)
+- Velocity Proxy (Velocity-CTD recommended)
+- LimboAPI (1.1.27-SNAPSHOT or newer for Velocity 4.x)
+- PostgreSQL Server 14+
+- Redis Server 6+
+
+--------------------------------------------------------------------------------
+2. DATABASE SETUP: ZERO-TRUST RESTRICTED POSTGRESQL USER
+--------------------------------------------------------------------------------
+IMPORTANT FOR MULTI-DEV NETWORKS:
+Never put your master 'postgres' or backend superuser in config.yml!
+Instead, run this SQL script on your PostgreSQL server once to create a
+dedicated user that CANNOT view store orders, staff records, financial logs, etc.
+
+--- RUN ON POSTGRES (e.g. via psql or pgAdmin) ---
+
+-- 1. Create the dedicated restricted user:
+CREATE USER velocity_login_user WITH PASSWORD 'YourSecurePasswordHere123!';
+
+-- 2. Connect to your database:
+\c bharatmc_main
+
+-- 3. Grant schema usage:
+REVOKE ALL ON SCHEMA public FROM velocity_login_user;
+GRANT USAGE ON SCHEMA public TO velocity_login_user;
+
+-- 4. Revoke access from all existing backend tables:
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM velocity_login_user;
+
+-- 5. Grant access to the 5 primary auth tables used by BharatMC-Login:
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE 
+    users, 
+    user_ips, 
+    social_purged_users, 
+    blacklists, 
+    connection_logs 
+TO velocity_login_user;
+
+-- Optional: If using the /forcepurge command to wipe social friends/mail:
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE 
+    social_mail,
+    social_friends,
+    social_block,
+    social_status,
+    social_keys,
+    social_messages
+TO velocity_login_user;
+
+-- 6. Grant sequence access (required for auto-incrementing user IDs):
+GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO velocity_login_user;
+
+-- 7. Grant table ownership on auth tables (required to run ALTER TABLE column migrations without errors):
+ALTER TABLE users OWNER TO velocity_login_user;
+ALTER TABLE user_ips OWNER TO velocity_login_user;
+ALTER TABLE blacklists OWNER TO velocity_login_user;
+ALTER TABLE connection_logs OWNER TO velocity_login_user;
+ALTER TABLE social_purged_users OWNER TO velocity_login_user;
+
+-- 8. Ensure future backend tables created by migrations remain hidden:
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM velocity_login_user;
+
+--------------------------------------------------------------------------------
+2.1. REMOTE ACCESS FIREWALL (pg_hba.conf)
+--------------------------------------------------------------------------------
+If your Velocity proxy runs on a separate machine/VPS, PostgreSQL blocks remote
+connections by default with:
+  "FATAL: no pg_hba.conf entry for host ..."
+
+To allow the proxy IP (e.g. 148.135.210.39 or your proxy subnet), run these two
+commands on the PostgreSQL server as root:
+
+  # 1. Whitelist the proxy IP in PostgreSQL's pg_hba.conf:
+  echo "host    bharatmc_main    velocity_login_user    148.135.210.39/32    scram-sha-256" >> $(sudo -u postgres psql -t -P format=unaligned -c 'SHOW hba_file;')
+
+  # (Or allow from any IP if your proxy IP rotates: 0.0.0.0/0)
+  # echo "host    bharatmc_main    velocity_login_user    0.0.0.0/0    scram-sha-256" >> $(sudo -u postgres psql -t -P format=unaligned -c 'SHOW hba_file;')
+
+  # 2. Reload PostgreSQL configuration without restarting:
+  sudo -u postgres psql -c "SELECT pg_reload_conf();"
+
+--------------------------------------------------------------------------------
+3. CONFIGURING CONFIG.YML
+--------------------------------------------------------------------------------
+Open 'plugins/bharatmc-login/config.yml' and configure your connections:
+
+database:
+  postgresql:
+    host: "127.0.0.1"        # IP of your PostgreSQL instance
+    port: 5432
+    database: "bharatmc_main" # Database name
+    username: "velocity_login_user"
+    password: "YourSecurePasswordHere123!"
+  redis:
+    host: "127.0.0.1"
+    port: 6379
+    password: "YourRedisPassword"
+
+security:
+  max-accounts-per-ip: 1
+  block-registrations-over-ip-limit: true
+  sticky-ip-session: true
+  session-expiry-hours: 24
+  hijack-protection: true
+  cosmetic-uuid-support: true
+
+--------------------------------------------------------------------------------
+4. FIRST BOOT & VERIFICATION
+--------------------------------------------------------------------------------
+1. Put 'limboapi-1.1.27-SNAPSHOT.jar' and 'bharatmc-login-5.0.jar' into
+   your Velocity proxy 'plugins/' folder.
+2. Start the proxy.
+3. Check the console logs:
+   - [BharatLogin] Connected to PostgreSQL.
+   - [BharatLogin] Connected to Redis.
+   - LimboHandler registered virtual Limbo server.
+4. Try joining with an unauthenticated client. You will spawn into Limbo
+   prompting '/register <password>' or '/login <password>'.
+================================================================================

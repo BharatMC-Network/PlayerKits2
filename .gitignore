@@ -6,3 +6,4 @@ strings*.txt
 cfr_output/
 *.jar
 *.sql
+.server_credentials

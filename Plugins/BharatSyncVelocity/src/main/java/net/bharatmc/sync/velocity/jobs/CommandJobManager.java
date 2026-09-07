@@ -599,6 +599,17 @@ public class CommandJobManager {
                 processDonorAnnouncement(eventData);
             } else if ("purchase_completed".equals(eventType)) {
                 processPurchaseCompleted(eventData);
+            } else if ("achievement_broadcast".equals(eventType)) {
+                String message = eventData.has("message") ? eventData.get("message").getAsString() : null;
+                if (message != null) {
+                    plugin.getMessageSender().broadcastMessage(message);
+                }
+            } else if ("achievement_personal".equals(eventType)) {
+                String message = eventData.has("message") ? eventData.get("message").getAsString() : null;
+                String targetPlayer = eventData.has("targetPlayer") ? eventData.get("targetPlayer").getAsString() : null;
+                if (message != null && targetPlayer != null) {
+                    plugin.getMessageSender().sendMessage(targetPlayer, message);
+                }
             }
 
         } catch (Exception e) {

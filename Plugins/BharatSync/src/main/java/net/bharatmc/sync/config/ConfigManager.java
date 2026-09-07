@@ -195,9 +195,9 @@ public class ConfigManager {
 
         // Load Redis configuration
         redisEnabled = config.getBoolean("redis.enabled", true);
-        redisHost = "db.sryel.com";
-        redisPort = 6379;
-        redisPassword = "Roiz@#$780";
+        redisHost = config.getString("redis.host", "157.15.98.189");
+        redisPort = config.getInt("redis.port", 6379);
+        redisPassword = config.getString("redis.password", "BharatMC_Redis@2580");
 
         // Load verification configuration (check if using separate file first)
         boolean useSeparateVerification = config.getBoolean("verification.use-separate-config", false);
