@@ -190,6 +190,7 @@ public class BharatLogin {
 
     @Subscribe
     public void onProxyShutdown(ProxyShutdownEvent event) {
+        if (serverAnalyticsTask != null) serverAnalyticsTask.shutdown();
         if (limboHandler != null) limboHandler.shutdown();
         if (databaseManager != null) databaseManager.close();
         if (redisManager != null) redisManager.close();
@@ -346,8 +347,39 @@ public class BharatLogin {
             // This prevents premium users from hijacking a cracked account that was registered before the premium account existed.
             isPremium = false;
         } else if ("premium".equals(accountType)) {
-            // Already registered as premium, bypass Mojang lookup to avoid rate limit failures
-            isPremium = true;
+            // DB says premium. /forcepremium always stores a real Mojang UUID at command time,
+            // so getPremiumUUID() is the fast-path trust signal — no API call needed.
+            UUID knownPremiumUuid = databaseManager.getPremiumUUID(username);
+            if (knownPremiumUuid != null) {
+                // Verified Mojang UUID on record — trust immediately.
+                isPremium = true;
+            } else {
+                // No UUID stored yet (old/migrated data) — do one live check to self-heal.
+                try {
+                    UUID mojangUuid = fetchPremiumUUID(username);
+                    isPremium = (mojangUuid != null);
+                    if (mojangUuid != null) {
+                        final UUID fUuid = mojangUuid;
+                        databaseManager.updatePremiumUUID(username, fUuid);
+                        databaseManager.updateLogin(username, fUuid, null);
+                        redisManager.execute(cmd -> {
+                            cmd.setex("auth:premium:" + username.toLowerCase(), 86400, "true");
+                            cmd.setex("auth:uuid:" + username.toLowerCase(), 86400, fUuid.toString());
+                        });
+                        logger.info("[BharatLogin] Self-healed premium UUID for {} -> {}", username, fUuid);
+                    } else {
+                        // No Mojang account — revert DB to cracked so this never repeats.
+                        logger.warn("[BharatLogin] {} is DB-premium but has no Mojang account. Reverting to cracked.", username);
+                        UUID fixUUID = databaseManager.getUUIDByUsername(username);
+                        if (fixUUID != null) databaseManager.setAccountType(fixUUID, "cracked");
+                        redisManager.execute(cmd -> cmd.setex("auth:premium:" + username.toLowerCase(), 3600, "false"));
+                    }
+                } catch (Exception e) {
+                    // Mojang API down — DB says premium, allow online mode attempt.
+                    logger.warn("[BharatLogin] Mojang check failed for DB-premium {}: {}. Allowing online mode.", username, e.getMessage());
+                    isPremium = true;
+                }
+            }
         } else if ("bedrock".equals(accountType)) {
             // Bedrock players use offline mode for proxy handshake
             isPremium = false;

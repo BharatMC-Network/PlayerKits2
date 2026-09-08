@@ -22,7 +22,7 @@ public class PlayerTrackingListener {
         this.plugin = plugin;
         
         // Fetch URL from config or use default
-        String url = "http://localhost:5000/api/status/player";
+        String url = "https://api.bharatmc.net/api/status/player";
         try {
             java.util.Map<String, Object> apiConfig = (java.util.Map<String, Object>) plugin.getConfig().get("api");
             if (apiConfig != null && apiConfig.containsKey("url")) {
@@ -54,7 +54,7 @@ public class PlayerTrackingListener {
                 conn.setRequestMethod("POST");
                 conn.setRequestProperty("Content-Type", "application/json");
                 
-                String apiKey = "B5M1v9kP8aL2cR7xJ0wQ4yN6hE3zF8"; // default
+                String apiKey = "KbTC1cfjm6OvSRtRGTzqPVQtttNLroRm4TaDPOpO"; // default
                 try {
                     java.util.Map<String, Object> apiConfig = (java.util.Map<String, Object>) plugin.getConfig().get("api");
                     if (apiConfig != null && apiConfig.containsKey("key")) {

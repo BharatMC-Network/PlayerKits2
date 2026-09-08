@@ -367,32 +367,96 @@ public class AuthCommand implements SimpleCommand {
     }
 
     private void handleForceAccountType(Invocation invocation, String targetName, String type) {
+        // ── For "premium": immediately resolve Mojang UUID and permanently embed it ──
+        // This ensures doPreLogin always finds a premium_uuid on record and never
+        // has to guess — the player is treated as premium forever, even after restarts.
+        if ("premium".equals(type)) {
+            invocation.source().sendMessage(AuthUtils.color("§7[Auth] §eLooking up Mojang profile for §f" + targetName + "§e..."));
+
+            // Run async so we don't block the command thread with an HTTP call
+            plugin.getServer().getScheduler().buildTask(plugin, () -> {
+                UUID mojangUuid = null;
+                try {
+                    mojangUuid = plugin.fetchPremiumUUID(targetName);
+                } catch (Exception e) {
+                    plugin.getLogger().warn("[BharatLogin] Mojang API failed during /forcepremium for {}: {}", targetName, e.getMessage());
+                }
+
+                if (mojangUuid == null) {
+                    // No Mojang account — forcing premium would disconnect the player every time
+                    invocation.source().sendMessage(AuthUtils.color(
+                        "§c[Auth] §f" + targetName + " §chas no Mojang account.\n" +
+                        "§7Forcing premium mode would disconnect them on every join.\n" +
+                        "§7If you want auto-login without password, use §e/forcestartsession §7instead."));
+                    return;
+                }
+
+                final UUID finalMojangUuid = mojangUuid;
+
+                // Resolve or create the DB row
+                UUID targetUUID = resolveUUID(targetName);
+                boolean inDb = false;
+                if (targetUUID != null) {
+                    java.util.Map<String, Object> profile = plugin.getDatabaseManager().getProfile(targetUUID);
+                    inDb = (profile != null);
+                }
+                if (!inDb) {
+                    // Not registered yet — create a placeholder row with the real Mojang UUID
+                    plugin.getDatabaseManager().register(finalMojangUuid, targetName, null, "127.0.0.1", "premium");
+                    targetUUID = finalMojangUuid;
+                }
+
+                // Update the DB row's uuid to the real Mojang UUID and set premium fields
+                // updateLogin also migrates the uuid column so future lookups by UUID work correctly
+                plugin.getDatabaseManager().updateLogin(targetName, finalMojangUuid, "127.0.0.1");
+                plugin.getDatabaseManager().setAccountType(finalMojangUuid, "premium");
+                plugin.getDatabaseManager().updatePremiumUUID(targetName, finalMojangUuid);
+
+                // Cache the premium status + UUID in Redis so the next join is instant
+                plugin.getRedisManager().execute(cmd -> {
+                    cmd.setex("auth:premium:" + targetName.toLowerCase(), 86400, "true");
+                    cmd.setex("auth:uuid:" + targetName.toLowerCase(), 86400, finalMojangUuid.toString());
+                });
+
+                invocation.source().sendMessage(AuthUtils.color(
+                    "§a[Auth] Successfully set §f" + targetName + " §ato §6PREMIUM§a.\n" +
+                    "§7Mojang UUID: §f" + finalMojangUuid + "\n" +
+                    "§7This is permanent — they will always auto-login via Mojang on every join."));
+
+                Optional<Player> target = (Optional<Player>) (Object) plugin.getPlayer(targetName);
+                if (target.isPresent()) {
+                    invocation.source().sendMessage(AuthUtils.color("§7Note: Takes effect on next join. Kicking them now..."));
+                    target.get().disconnect(AuthUtils.color("§6[Auth] §eYour account has been upgraded to Premium mode.\n§fPlease rejoin to apply changes."));
+                }
+            }).schedule();
+            return;
+        }
+
+        // ── For "cracked" / other types: simple DB update ──
         UUID targetUUID = resolveUUID(targetName);
         boolean inDb = false;
-        
         if (targetUUID != null) {
             java.util.Map<String, Object> profile = plugin.getDatabaseManager().getProfile(targetUUID);
-            if (profile != null) {
-                inDb = true;
-            }
+            inDb = (profile != null);
         }
-        
         if (!inDb) {
             UUID offlineUuid = java.util.UUID.nameUUIDFromBytes(("OfflinePlayer:" + targetName).getBytes(java.nio.charset.StandardCharsets.UTF_8));
             plugin.getDatabaseManager().register(offlineUuid, targetName, null, "127.0.0.1", type);
             targetUUID = offlineUuid;
         }
-        
+
         plugin.getDatabaseManager().setAccountType(targetUUID, type);
+        // Clear Redis premium cache so the cracked path is picked up immediately
         plugin.getRedisManager().execute(cmd -> {
             cmd.del("auth:premium:" + targetName.toLowerCase());
             cmd.del("auth:uuid:" + targetName.toLowerCase());
         });
-        invocation.source().sendMessage(AuthUtils.color("§aForcefully set " + targetName + " to " + type + " mode."));
-        
+
+        invocation.source().sendMessage(AuthUtils.color("§a[Auth] Set §f" + targetName + " §ato §c" + type.toUpperCase() + "§a mode."));
+
         Optional<Player> target = (Optional<Player>) (Object) plugin.getPlayer(targetName);
         if (target.isPresent()) {
-            invocation.source().sendMessage(AuthUtils.color("§7Note: This takes effect on the next join."));
+            invocation.source().sendMessage(AuthUtils.color("§7Note: Takes effect on next join. Kicking them now..."));
             target.get().disconnect(AuthUtils.color("§6[Auth] §eYour account security mode has been updated.\n§fPlease join again to apply changes."));
         }
     }

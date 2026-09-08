@@ -438,16 +438,23 @@ public class DatabaseManager {
     }
 
     public void updateLogin(String username, UUID uuid, String ip) {
-        String sql = "UPDATE users SET uuid = ?, original_case_username = ?, last_login = CURRENT_TIMESTAMP, ip_address = ? " +
-                     "WHERE LOWER(minecraft_username) = LOWER(?) AND status != 'deleted'";
+        String sql = ip != null
+            ? "UPDATE users SET uuid = ?, original_case_username = ?, last_login = CURRENT_TIMESTAMP, ip_address = ? " +
+              "WHERE LOWER(minecraft_username) = LOWER(?) AND status != 'deleted'"
+            : "UPDATE users SET uuid = ?, original_case_username = ?, last_login = CURRENT_TIMESTAMP " +
+              "WHERE LOWER(minecraft_username) = LOWER(?) AND status != 'deleted'";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, uuid.toString());
             pstmt.setString(2, username);
-            pstmt.setString(3, ip);
-            pstmt.setString(4, username);
+            if (ip != null) {
+                pstmt.setString(3, ip);
+                pstmt.setString(4, username);
+            } else {
+                pstmt.setString(3, username);
+            }
             pstmt.executeUpdate();
-            logHistoricalIp(username, ip);
+            if (ip != null) logHistoricalIp(username, ip);
         } catch (SQLException e) {
             err("updateLogin", e);
         }

@@ -2,6 +2,10 @@
 debug: false
 use-limbo: true
 
+api:
+  url: "https://api.bharatmc.net"
+  key: "B5M1v9kP8aL2cR7xJ0wQ4yN6hE3zF8"
+
 database:
   postgresql:
     host: "157.15.98.189"

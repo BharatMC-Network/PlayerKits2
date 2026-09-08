@@ -23,6 +23,23 @@ public class ServerAnalyticsTask {
             .schedule();
     }
 
+    public void shutdown() {
+        if (plugin.getRedisManager() == null || plugin.getRedisManager().getRedisClient() == null) return;
+        try {
+            JsonObject payload = new JsonObject();
+            JsonObject proxyObj = new JsonObject();
+            proxyObj.addProperty("isOnline", false);
+            proxyObj.addProperty("playerCount", 0);
+            payload.add("proxy", proxyObj);
+            payload.add("servers", new JsonArray());
+            payload.addProperty("timestamp", System.currentTimeMillis());
+
+            plugin.getRedisManager().execute(cmd -> {
+                cmd.publish("bharatsync:server_analytics", payload.toString());
+            });
+        } catch (Exception ignored) {}
+    }
+
     private void pushAnalytics() {
         if (plugin.getRedisManager() == null || plugin.getRedisManager().getRedisClient() == null) return;
 
@@ -48,6 +65,10 @@ public class ServerAnalyticsTask {
         }
 
         JsonObject payload = new JsonObject();
+        JsonObject proxyObj = new JsonObject();
+        proxyObj.addProperty("isOnline", true);
+        proxyObj.addProperty("playerCount", plugin.getServer().getPlayerCount());
+        payload.add("proxy", proxyObj);
         payload.add("servers", serversArray);
         payload.addProperty("timestamp", System.currentTimeMillis());
 
