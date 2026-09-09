@@ -189,11 +189,13 @@ public class BharatLogin {
 
             // Print debug mode indicator so it's obvious in console
             if (isDebugEnabled()) {
+                String purple = "\u001b[35m";
+                String reset = "\u001b[0m";
                 logger.info("");
-                logger.info("+--------------------------------------------------+");
-                logger.info("|  [BharatLogin] \u26a0 DEBUG MODE IS ENABLED \u26a0         |");
-                logger.info("|  Console will log all player sessions & analytics |");
-                logger.info("+--------------------------------------------------+");
+                logger.info(purple + "+--------------------------------------------------+" + reset);
+                logger.info(purple + "|  [BharatLogin] \u26a0 DEBUG MODE IS ENABLED \u26a0         |" + reset);
+                logger.info(purple + "|  Console will log all player sessions & analytics |" + reset);
+                logger.info(purple + "+--------------------------------------------------+" + reset);
                 logger.info("");
             }
 
@@ -1099,7 +1101,9 @@ public class BharatLogin {
 
     public void debug(String message, Object... args) {
         if (isDebugEnabled()) {
-            logger.info(message, args);
+            String purple = "\u001b[35m";
+            String reset = "\u001b[0m";
+            logger.info(purple + message + reset, args);
         }
     }
 
