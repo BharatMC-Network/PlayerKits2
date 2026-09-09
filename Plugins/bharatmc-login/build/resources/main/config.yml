@@ -35,6 +35,17 @@ security:
   cosmetic-uuid-support: true
 
 # ─────────────────────────────────────────────────────────────────────────────
+# Analytics & Session Tracking
+# ─────────────────────────────────────────────────────────────────────────────
+analytics:
+  # Timezone for all timestamps sent to the backend and written to the database.
+  # Uses Java ZoneId format. Examples: Asia/Kolkata, UTC, America/New_York, Europe/London
+  timezone: "Asia/Kolkata"
+  # How often (in seconds) the proxy sends a server analytics heartbeat to Redis.
+  # Lower = more real-time dashboard, higher = less load. Min: 5s, Recommended: 10s
+  heartbeat-interval: 5
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Queue System
 # ─────────────────────────────────────────────────────────────────────────────
 queue:

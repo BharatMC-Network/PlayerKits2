@@ -5,8 +5,10 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
 import com.velocitypowered.api.proxy.server.ServerPing;
+import java.time.ZonedDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.CompletableFuture;
 
 public class ServerAnalyticsTask {
 
@@ -17,9 +19,15 @@ public class ServerAnalyticsTask {
     }
 
     public void start() {
+        // Read interval from config (analytics.heartbeat-interval), default 5s
+        java.util.Map<String, Object> analyticsCfg = (java.util.Map<String, Object>) plugin.getConfig().get("analytics");
+        int intervalSeconds = analyticsCfg != null
+            ? ((Number) analyticsCfg.getOrDefault("heartbeat-interval", 5)).intValue()
+            : 5;
+        plugin.debug("[ServerAnalyticsTask] Scheduled to run every {} seconds!", intervalSeconds);
         plugin.getServer().getScheduler()
             .buildTask(plugin, this::pushAnalytics)
-            .repeat(30, TimeUnit.SECONDS)
+            .repeat(intervalSeconds, TimeUnit.SECONDS)
             .schedule();
     }
 
@@ -64,10 +72,28 @@ public class ServerAnalyticsTask {
             serversArray.add(serverObj);
         }
 
+        // Read timezone from config (analytics.timezone), default Asia/Kolkata
+        java.util.Map<String, Object> analyticsCfg = (java.util.Map<String, Object>) plugin.getConfig().get("analytics");
+        String tzId = analyticsCfg != null
+            ? (String) analyticsCfg.getOrDefault("timezone", "Asia/Kolkata")
+            : "Asia/Kolkata";
+        ZoneId zone;
+        try {
+            zone = ZoneId.of(tzId);
+        } catch (Exception e) {
+            plugin.debug("[Analytics] Invalid timezone '{}' in config, falling back to Asia/Kolkata", tzId);
+            zone = ZoneId.of("Asia/Kolkata");
+        }
+
+        // Build IST timestamp using configured timezone
+        String istTimestamp = ZonedDateTime.now(zone)
+            .format(DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+
         JsonObject payload = new JsonObject();
         JsonObject proxyObj = new JsonObject();
         proxyObj.addProperty("isOnline", true);
         proxyObj.addProperty("playerCount", plugin.getServer().getPlayerCount());
+        proxyObj.addProperty("timestamp_ist", istTimestamp);
         
         JsonArray onlinePlayers = new JsonArray();
         for (com.velocitypowered.api.proxy.Player p : plugin.getServer().getAllPlayers()) {
@@ -78,6 +104,13 @@ public class ServerAnalyticsTask {
         payload.add("proxy", proxyObj);
         payload.add("servers", serversArray);
         payload.addProperty("timestamp", System.currentTimeMillis());
+        payload.addProperty("timestamp_ist", istTimestamp);
+
+        plugin.debug("[BharatLogin-Analytics] Heartbeat sent | players={} | servers={} | time={}",
+            plugin.getServer().getPlayerCount(),
+            serversArray.size(),
+            istTimestamp
+        );
 
         plugin.getRedisManager().execute(cmd -> {
             cmd.publish("bharatsync:server_analytics", payload.toString());
