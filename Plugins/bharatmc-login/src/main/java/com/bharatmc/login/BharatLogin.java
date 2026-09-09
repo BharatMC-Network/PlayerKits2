@@ -186,6 +186,17 @@ public class BharatLogin {
             server.getEventManager().register(this, new com.bharatmc.login.listeners.PlayerTrackingListener(this));
 
             logger.info("BharatMC-Login: Ready.");
+
+            // Print debug mode indicator so it's obvious in console
+            if (isDebugEnabled()) {
+                logger.info("");
+                logger.info("+--------------------------------------------------+");
+                logger.info("|  [BharatLogin] \u26a0 DEBUG MODE IS ENABLED \u26a0         |");
+                logger.info("|  Console will log all player sessions & analytics |");
+                logger.info("+--------------------------------------------------+");
+                logger.info("");
+            }
+
         } catch (Exception e) {
             logger.error("FATAL: Failed to initialize BharatMC-Login! The plugin will not function correctly.", e);
         }
@@ -1066,10 +1077,28 @@ public class BharatLogin {
         }
         return target;
     }
+    /**
+     * Resolves the debug flag from config — accepts EITHER format:
+     *   debug: true              (scalar boolean)
+     *   debug:\n    enabled: true  (map with 'enabled' key)
+     */
+    public boolean isDebugEnabled() {
+        if (config == null) return false;
+        Object raw = config.get("debug");
+        if (raw == null) return false;
+        // Format 1: debug: true
+        if (raw instanceof Boolean) return (Boolean) raw;
+        // Format 2: debug:\n  enabled: true
+        if (raw instanceof Map) {
+            Map<?, ?> map = (Map<?, ?>) raw;
+            Object enabled = map.get("enabled");
+            return enabled instanceof Boolean && (Boolean) enabled;
+        }
+        return false;
+    }
+
     public void debug(String message, Object... args) {
-        Map<String, Object> debugCfg = getMap(config, "debug");
-        boolean isDebug = debugCfg != null && (boolean) debugCfg.getOrDefault("enabled", false);
-        if (isDebug) {
+        if (isDebugEnabled()) {
             logger.info(message, args);
         }
     }

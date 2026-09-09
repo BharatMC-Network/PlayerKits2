@@ -1,5 +1,7 @@
 # BharatMC Auth System Configuration
+# Debug mode — accepts both: 'debug: true' OR 'debug:\n  enabled: true'
 debug: false
+
 use-limbo: true
 
 api:
