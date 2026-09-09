@@ -117,6 +117,7 @@ public abstract class HotbarItem implements Listener {
 	public void onInventoryClick(InventoryClickEvent event) {
 		// If allowMovement is FALSE, we DENY movement (lock items)
 		if (allowMovement) return;
+		if (event.getSlot() < 0) return;
 		BuildMode buildMode = (BuildMode) getHotbarManager().getPlugin().getModuleManager().getModule(ModuleType.BUILD_MODE);
 		if (buildMode != null && buildMode.isPresent(event.getWhoClicked().getUniqueId())) return;
 

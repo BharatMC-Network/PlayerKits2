@@ -119,6 +119,9 @@ public class BharatLogin {
             long sessionExpiryHours = securityConfig != null ? ((Number) securityConfig.getOrDefault("session-expiry-hours", 24)).longValue() : 24;
             this.redisManager.setSessionExpirySeconds(sessionExpiryHours * 3600L);
 
+            // Clear ghost sessions left from previous proxy crashes
+            this.redisManager.clearAllSessions();
+
             this.limboHandler = new LimboHandler(this);
 
             // Initialize public API

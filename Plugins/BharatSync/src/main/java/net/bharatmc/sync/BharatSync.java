@@ -74,13 +74,12 @@ public class BharatSync extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
+        logger = getLogger();
         foliaLib = new com.tcoded.folialib.FoliaLib(this);
         // Display BharatMC banner
         BharatMCBanner banner = BharatMCBanner.forBackend("1.0.0", "1.21.1");
         banner.displayFullStartupSequence();
 
-        instance = this;
-        logger = getLogger();
         startTime = System.currentTimeMillis();
         this.asyncSaver = new AsyncSaver(this);
         
@@ -272,7 +271,9 @@ public class BharatSync extends JavaPlugin {
             asyncSaver.flushAll();
         }
 
-        logger.info("✅ BharatMC Store Backend Plugin disabled");
+        if (logger != null) {
+            logger.info("✅ BharatMC Store Backend Plugin disabled");
+        }
     }
 
     /**

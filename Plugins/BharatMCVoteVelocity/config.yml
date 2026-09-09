@@ -8,7 +8,7 @@ enabled: true
 backend-url: https://api.bharatmc.net
 
 # Plugin API key (must match PLUGIN_API_KEY env var on backend)
-plugin-api-key: jd5ghyhshj6t56yh5rqkctgat3vi5l
+plugin-api-key: KbTC1cfjm6OvSRtRGTzqPVQtttNLroRm4TaDPOpO
 
 # Include voter IP address in payload (optional, for fraud detection)
 include-address: false

@@ -68,6 +68,13 @@ public class ServerAnalyticsTask {
         JsonObject proxyObj = new JsonObject();
         proxyObj.addProperty("isOnline", true);
         proxyObj.addProperty("playerCount", plugin.getServer().getPlayerCount());
+        
+        JsonArray onlinePlayers = new JsonArray();
+        for (com.velocitypowered.api.proxy.Player p : plugin.getServer().getAllPlayers()) {
+            onlinePlayers.add(p.getUsername());
+        }
+        proxyObj.add("onlinePlayers", onlinePlayers);
+        
         payload.add("proxy", proxyObj);
         payload.add("servers", serversArray);
         payload.addProperty("timestamp", System.currentTimeMillis());
