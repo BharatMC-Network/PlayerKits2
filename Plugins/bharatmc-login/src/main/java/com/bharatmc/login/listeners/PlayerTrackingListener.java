@@ -8,9 +8,6 @@ import com.velocitypowered.api.event.player.ServerConnectedEvent;
 import com.velocitypowered.api.proxy.Player;
 import com.google.gson.JsonObject;
 
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.ZonedDateTime;
@@ -21,21 +18,10 @@ import java.util.concurrent.CompletableFuture;
 public class PlayerTrackingListener {
 
     private final BharatLogin plugin;
-    private final String backendApiUrl;
     private static final DateTimeFormatter ISO_FORMATTER = DateTimeFormatter.ISO_OFFSET_DATE_TIME;
 
     public PlayerTrackingListener(BharatLogin plugin) {
         this.plugin = plugin;
-
-        // Fetch URL from config or use default
-        String url = "https://api.bharatmc.net/api/status/player";
-        try {
-            java.util.Map<String, Object> apiConfig = (java.util.Map<String, Object>) plugin.getConfig().get("api");
-            if (apiConfig != null && apiConfig.containsKey("url")) {
-                url = (String) apiConfig.get("url") + "/api/status/player";
-            }
-        } catch (Exception ignored) {}
-        this.backendApiUrl = url;
     }
 
     @Subscribe
@@ -59,10 +45,27 @@ public class PlayerTrackingListener {
         boolean isPremium = player.isOnlineMode();
         String playerType = isBedrock ? "Bedrock" : (isPremium ? "Java" : "Cracked");
 
-        sendPlayerUpdate(player, "unknown", "logout", playerType);
+        // Determine disconnect reason from Velocity DisconnectEvent
+        String reason = "User Disconnect";
+        try {
+            DisconnectEvent.LoginStatus loginStatus = event.getLoginStatus();
+            if (loginStatus == DisconnectEvent.LoginStatus.CONFLICTING_LOGIN) {
+                reason = "Conflicting Login (Logged in elsewhere)";
+            } else if (loginStatus == DisconnectEvent.LoginStatus.CANCELLED_BY_USER) {
+                reason = "User Cancelled / Quit";
+            } else if (loginStatus == DisconnectEvent.LoginStatus.PRE_SERVER_JOIN) {
+                reason = "Abandoned in Auth/Limbo (Never Joined Server)";
+            }
+        } catch (Exception ignored) {}
+
+        sendPlayerUpdate(player, "unknown", "logout", playerType, reason);
     }
 
     private void sendPlayerUpdate(Player player, String server, String action, String playerType) {
+        sendPlayerUpdate(player, server, action, playerType, null);
+    }
+
+    private void sendPlayerUpdate(Player player, String server, String action, String playerType, String reason) {
         final String username = player.getUsername();
         final String uuid = player.getUniqueId().toString();
 
@@ -97,46 +100,32 @@ public class PlayerTrackingListener {
                     sessionId
                 );
 
-                URL url = new URL(backendApiUrl);
-                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-                conn.setRequestMethod("POST");
-                conn.setRequestProperty("Content-Type", "application/json");
-                conn.setConnectTimeout(5000);
-                conn.setReadTimeout(5000);
-
-                String apiKey = "KbTC1cfjm6OvSRtRGTzqPVQtttNLroRm4TaDPOpO"; // default
-                try {
-                    java.util.Map<String, Object> apiConfig = (java.util.Map<String, Object>) plugin.getConfig().get("api");
-                    if (apiConfig != null && apiConfig.containsKey("key")) {
-                        apiKey = (String) apiConfig.get("key");
-                    }
-                } catch (Exception ignored) {}
-
-                conn.setRequestProperty("x-api-key", apiKey);
-                conn.setDoOutput(true);
-
                 JsonObject json = new JsonObject();
+                // Both keys provided for backwards compatibility and direct RedisService handling
+                json.addProperty("action", action);
+                json.addProperty("username", username);
                 json.addProperty("minecraft_username", username);
                 json.addProperty("server", server);
                 json.addProperty("uuid", uuid);
-                json.addProperty("action", action);
                 json.addProperty("player_type", playerType);
-                json.addProperty("event_time_ist", istTime);   // Exact IST timestamp
-                json.addProperty("session_id", sessionId);     // Unique session identifier
-
-                String payload = json.toString();
-                try (OutputStream os = conn.getOutputStream()) {
-                    byte[] input = payload.getBytes(StandardCharsets.UTF_8);
-                    os.write(input, 0, input.length);
+                json.addProperty("event_time_ist", istTime);
+                json.addProperty("session_id", sessionId);
+                if (reason != null) {
+                    json.addProperty("reason", reason);
                 }
 
-                int responseCode = conn.getResponseCode();
-                if (responseCode >= 400) {
-                    plugin.debug("[SessionDebug] Backend returned HTTP {} for {} action on player {}",
-                        responseCode, action, username);
+                if (plugin.getRedisManager() != null && plugin.getRedisManager().getRedisClient() != null) {
+                    plugin.getRedisManager().execute(cmd -> {
+                        cmd.publish("bharatmc:login:events", json.toString());
+                    });
+                    plugin.debug("[SessionDebug] Redis published {} for {} (1-2ms instant{})", action, username, reason != null ? " | reason=" + reason : "");
                 } else {
-                    plugin.debug("[SessionDebug] Backend acknowledged {} for {} (HTTP {})",
-                        action, username, responseCode);
+                    plugin.debug("[SessionDebug] ERROR sending {} for {}: RedisManager not available", action, username);
+                }
+
+                // Trigger immediate analytics update so proxy/server player counts sync instantly across the network
+                if (plugin.getServerAnalyticsTask() != null) {
+                    plugin.getServerAnalyticsTask().triggerImmediate();
                 }
 
             } catch (Exception e) {
@@ -162,3 +151,4 @@ public class PlayerTrackingListener {
         }
     }
 }
+

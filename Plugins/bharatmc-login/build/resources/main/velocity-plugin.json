@@ -6,5 +6,19 @@
   "authors": [
     "brdshado"
   ],
-  "main": "com.bharatmc.login.BharatLogin"
+  "main": "com.bharatmc.login.BharatLogin",
+  "dependencies": [
+    {
+      "id": "geyser",
+      "optional": true
+    },
+    {
+      "id": "floodgate",
+      "optional": true
+    },
+    {
+      "id": "limboapi",
+      "optional": true
+    }
+  ]
 }

@@ -12,8 +12,9 @@ repositories {
     mavenLocal()
     mavenCentral()
     maven { url "https://repo.papermc.io/repository/maven-public/" }
-    maven { url "https://repo.elytrium.net/repository/releases/" }
-    maven { url "https://repo.elytrium.net/repository/snapshots/" }
+    maven { url "https://maven.elytrium.net/repo/" }
+    maven { url "https://repo.opencollab.dev/maven-snapshots/" }
+    maven { url "https://repo.opencollab.dev/maven-releases/" }
 }
 
 dependencies {
@@ -23,6 +24,14 @@ dependencies {
     compileOnly ("net.elytrium.limboapi:api:1.1.27-SNAPSHOT") {
         transitive = false
     }
+    // Official Geyser & Floodgate APIs
+    compileOnly("org.geysermc.geyser:api:2.4.2-SNAPSHOT") {
+        exclude group: "com.google.code.gson"
+    }
+    compileOnly("org.geysermc.floodgate:api:2.2.3-SNAPSHOT") {
+        exclude group: "com.google.code.gson"
+    }
+
     // Netty is provided by Velocity at runtime; compile-only for the embedded limbo server
     compileOnly "io.netty:netty-all:4.1.93.Final"
 

@@ -48,6 +48,10 @@ public class ServerAnalyticsTask {
         } catch (Exception ignored) {}
     }
 
+    public void triggerImmediate() {
+        plugin.getServer().getScheduler().buildTask(plugin, this::pushAnalytics).schedule();
+    }
+
     private void pushAnalytics() {
         if (plugin.getRedisManager() == null || plugin.getRedisManager().getRedisClient() == null) return;
 

@@ -94,8 +94,14 @@ public class LimboHandler {
   }
 
   public void capture(Player player, boolean isWaiting) {
-    if (virtualServer == null)
+    if (virtualServer == null || player == null)
       return;
+
+    // Bedrock players should NEVER be captured into Auth Limbo!
+    if (!isWaiting && com.bharatmc.login.util.AuthUtils.isBedrockPlayer(plugin.getServer(), player)) {
+      plugin.getLogger().info("Bedrock player {} bypassed Limbo capture.", player.getUsername());
+      return;
+    }
 
     plugin.debug("[LimboFlow] Capturing {} into Limbo (isWaiting={})", player.getUsername(), isWaiting);
 

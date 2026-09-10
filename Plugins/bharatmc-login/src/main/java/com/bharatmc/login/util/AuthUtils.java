@@ -77,44 +77,34 @@ public class AuthUtils {
         }
     }
 
-    private static Object floodgateApiInstance;
-    private static Method isFloodgatePlayerMethod;
-    private static Method getPlayerMethod;
-    private static Method getDeviceIdMethod;
-    private static boolean reflectionInitialized = false;
-    private static boolean reflectionFailed = false;
-
-    private static void initFloodgateReflection() {
-        if (reflectionInitialized || reflectionFailed) return;
-        try {
-            Class<?> apiClass = Class.forName("org.geysermc.floodgate.api.FloodgateApi");
-            Method getInstance = apiClass.getMethod("getInstance");
-            floodgateApiInstance = getInstance.invoke(null);
-            
-            isFloodgatePlayerMethod = floodgateApiInstance.getClass().getMethod("isFloodgatePlayer", UUID.class);
-            getPlayerMethod = floodgateApiInstance.getClass().getMethod("getPlayer", UUID.class);
-            
-            // Note: we can't get the DeviceId method here without the player class, so we still lazily get it 
-            // once we have a player object, or we can assume it's org.geysermc.floodgate.api.player.FloodgatePlayer
-            Class<?> playerClass = Class.forName("org.geysermc.floodgate.api.player.FloodgatePlayer");
-            getDeviceIdMethod = playerClass.getMethod("getDeviceId");
-            
-            reflectionInitialized = true;
-        } catch (Exception e) {
-            reflectionFailed = true;
-        }
+    public static boolean isBedrockUsername(String username) {
+        if (username == null || username.isEmpty()) return false;
+        return username.startsWith(".") || username.startsWith("_") || username.startsWith("*");
     }
 
     public static boolean isBedrockPlayer(ProxyServer server, Player player) {
-        if (!server.getPluginManager().isLoaded("floodgate")) return false;
-        initFloodgateReflection();
-        if (reflectionFailed) return false;
-        
-        try {
-            return (boolean) isFloodgatePlayerMethod.invoke(floodgateApiInstance, player.getUniqueId());
-        } catch (Exception e) {
-            return false;
+        if (player == null) return false;
+
+        // 1. Username Prefix check (Direct, instant, 100% reliable)
+        if (isBedrockUsername(player.getUsername())) {
+            return true;
         }
+
+        // 2. Official Floodgate API check
+        try {
+            if (org.geysermc.floodgate.api.FloodgateApi.getInstance().isFloodgatePlayer(player.getUniqueId())) {
+                return true;
+            }
+        } catch (Throwable ignored) {}
+
+        // 3. Official Geyser API check
+        try {
+            if (org.geysermc.geyser.api.GeyserApi.api().isBedrockPlayer(player.getUniqueId())) {
+                return true;
+            }
+        } catch (Throwable ignored) {}
+
+        return false;
     }
 
     public static String getMaskedIP(String ip) {
@@ -135,16 +125,17 @@ public class AuthUtils {
     }
 
     public static String getBedrockDeviceId(ProxyServer server, Player player) {
-        if (!server.getPluginManager().isLoaded("floodgate")) return null;
-        initFloodgateReflection();
-        if (reflectionFailed) return null;
-        
         try {
-            Object floodgatePlayer = getPlayerMethod.invoke(floodgateApiInstance, player.getUniqueId());
-            if (floodgatePlayer != null) {
-                return (String) getDeviceIdMethod.invoke(floodgatePlayer);
+            org.geysermc.floodgate.api.player.FloodgatePlayer fPlayer = 
+                org.geysermc.floodgate.api.FloodgateApi.getInstance().getPlayer(player.getUniqueId());
+            if (fPlayer != null) {
+                // If device ID or device OS is stored
+                if (fPlayer.hasProperty("device_id")) {
+                    return fPlayer.getProperty("device_id");
+                }
+                return fPlayer.getDeviceOs() != null ? fPlayer.getDeviceOs().name() : null;
             }
-        } catch (Exception ignored) {}
+        } catch (Throwable ignored) {}
         return null;
     }
 }

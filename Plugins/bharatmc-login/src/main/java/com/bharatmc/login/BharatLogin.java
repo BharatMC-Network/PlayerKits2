@@ -278,6 +278,15 @@ public class BharatLogin {
             return;
         }
 
+        // 1. Bedrock / Floodgate Bypass at PreLogin
+        // NOTE: At PreLogin stage UUID is not yet available, so prefix checking is the primary signal.
+        // Bedrock clients cannot register Java accounts with these prefixes.
+        boolean isBedrockName = AuthUtils.isBedrockUsername(username);
+        if (isBedrockName) {
+            event.setResult(PreLoginEvent.PreLoginComponentResult.forceOfflineMode());
+            return;
+        }
+
         // 1.2. Anti-VPN / Proxy Blocking
         Map<String, Object> antiVpnConfig = getMap(config, "anti-vpn");
         boolean antiVpnEnabled = antiVpnConfig == null || (boolean) antiVpnConfig.getOrDefault("enabled", true);
@@ -339,16 +348,6 @@ public class BharatLogin {
             event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
                     AuthUtils.color("§cAuthentication Error\n\n§7Please join using the exact username you registered with:\n§e" + originalCase)
             ));
-            return;
-        }
-
-        // 2. Bedrock / Floodgate Bypass
-        // NOTE: At PreLogin stage the UUID is not yet assigned so FloodgateApi.isFloodgatePlayer(uuid)
-        // cannot be used. The prefix check is the only reliable signal here, and it is set by
-        // Geyser/Floodgate itself — a regular cracked player cannot register a username starting with "."
-        // because Mojang and Velocity reject those usernames for Java clients.
-        if (username.startsWith(".") || username.startsWith("_")) {
-            event.setResult(PreLoginEvent.PreLoginComponentResult.forceOfflineMode());
             return;
         }
 
@@ -604,11 +603,15 @@ public class BharatLogin {
         
         if (isPremium || isBedrock) {
             // Premium and Bedrock players are already authenticated by Mojang/Xbox.
+            String ip = player.getRemoteAddress().getAddress().getHostAddress();
+            String accType = isBedrock ? "bedrock" : "premium";
+
+            // Immediately store active session in Redis so PlayerChooseInitialServerEvent / ServerPreConnectEvent
+            // never encounters a missing session race condition
+            redisManager.setSession(player.getUsername(), ip);
+
             server.getScheduler().buildTask(this, () -> {
                 try {
-                    String ip = player.getRemoteAddress().getAddress().getHostAddress();
-                    String accType = isBedrock ? "bedrock" : "premium";
-
                     if (!databaseManager.isRegistered(player.getUsername())) {
                         databaseManager.register(player.getUniqueId(), player.getUsername(), null, ip, accType);
                         databaseManager.setAccountType(player.getUniqueId(), accType);
@@ -616,7 +619,6 @@ public class BharatLogin {
                         databaseManager.updateLogin(player.getUsername(), player.getUniqueId(), ip);
                         databaseManager.setAccountType(player.getUniqueId(), accType); // Ensure type is updated if they switched
                     }
-                    redisManager.setSession(player.getUsername(), ip);
                     logger.info("{} player {} logged in seamlessly.", accType.toUpperCase(), player.getUsername());
                 } catch (Exception e) {
                     logger.error("Error during automatic seamless login registration for " + player.getUsername(), e);
@@ -970,7 +972,7 @@ public class BharatLogin {
     @Subscribe(order = com.velocitypowered.api.event.PostOrder.LAST)
     public void onGameProfileRequest(GameProfileRequestEvent event) {
         String username = event.getGameProfile().getName();
-        if (username.startsWith(".") || username.startsWith("_")) {
+        if (AuthUtils.isBedrockUsername(username)) {
             return; // Skip Bedrock players
         }
 
