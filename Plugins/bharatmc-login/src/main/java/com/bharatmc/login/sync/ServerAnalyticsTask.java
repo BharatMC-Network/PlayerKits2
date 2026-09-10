@@ -59,8 +59,22 @@ public class ServerAnalyticsTask {
 
         for (RegisteredServer server : plugin.getServer().getAllServers()) {
             JsonObject serverObj = new JsonObject();
-            serverObj.addProperty("name", server.getServerInfo().getName());
+            String serverName = server.getServerInfo().getName();
+            serverObj.addProperty("name", serverName);
             serverObj.addProperty("playerCount", server.getPlayersConnected().size());
+
+            JsonArray serverPlayers = new JsonArray();
+            for (com.velocitypowered.api.proxy.Player p : server.getPlayersConnected()) {
+                JsonObject pObj = new JsonObject();
+                pObj.addProperty("username", p.getUsername());
+                pObj.addProperty("uuid", p.getUniqueId().toString());
+                boolean isBedrock = com.bharatmc.login.util.AuthUtils.isBedrockPlayer(plugin.getServer(), p);
+                boolean isPremium = p.isOnlineMode();
+                String pType = isBedrock ? "Bedrock" : (isPremium ? "Java" : "Cracked");
+                pObj.addProperty("playerType", pType);
+                serverPlayers.add(pObj);
+            }
+            serverObj.add("players", serverPlayers);
             
             try {
                 // Perform a ping to check if it's truly online and get max players
