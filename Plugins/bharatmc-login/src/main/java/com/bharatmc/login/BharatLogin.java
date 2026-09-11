@@ -687,7 +687,7 @@ public class BharatLogin {
         }
     }
 
-    @Subscribe(order = com.velocitypowered.api.event.PostOrder.FIRST)
+    @Subscribe(order = com.velocitypowered.api.event.PostOrder.LAST)
     public void onPlayerChooseInitialServer(com.velocitypowered.api.event.player.PlayerChooseInitialServerEvent event) {
         if (databaseManager == null || redisManager == null || limboHandler == null) return;
         Player player = event.getPlayer();
@@ -771,14 +771,17 @@ public class BharatLogin {
 
 
 
-        // If the player is in Limbo and heading to the dummy server, ALLOW the event!
+        // If the player is in Limbo, ensure they are ONLY routing to the dummy server!
         // We explicitly DO NOT return denied() here. If we return denied(), Velocity will think
         // the initial connection was rejected and drop the player entirely!
-        // By allowing the event, we let the dummy TCP connection fail in the background, 
+        // By allowing the event to the dummy server, we let the TCP connection fail in the background, 
         // which safely triggers FallbackPlayerEvent where they remain securely in Limbo.
         if (limboHandler != null && limboHandler.isInLimbo(player.getUniqueId())) {
-            // Let it fall through normally (allowed)
-            // The connection to 127.0.0.1:1 will fail naturally.
+            if (!event.getOriginalServer().getServerInfo().getName().equals("auth-limbo-dummy")) {
+                server.getServer("auth-limbo-dummy").ifPresent(dummy -> 
+                    event.setResult(ServerPreConnectEvent.ServerResult.allowed(dummy))
+                );
+            }
         }
     }
 
