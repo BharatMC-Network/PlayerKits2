@@ -360,7 +360,13 @@ public class BharatLogin {
         if ("cracked".equals(accountType)) {
             // Already registered as cracked. Force offline mode to require password.
             // This prevents premium users from hijacking a cracked account that was registered before the premium account existed.
-            isPremium = false;
+            // Exception: If they only registered on the dashboard (ingame_password is null), 
+            // they aren't fully registered in-game yet. Allow them to be upgraded to premium.
+            if (!databaseManager.isRegistered(username)) {
+                accountType = null; 
+            } else {
+                isPremium = false;
+            }
         } else if ("premium".equals(accountType)) {
             // DB says premium. /forcepremium always stores a real Mojang UUID at command time,
             // so getPremiumUUID() is the fast-path trust signal — no API call needed.
