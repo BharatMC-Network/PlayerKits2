@@ -46,19 +46,53 @@ public class PlayerTrackingListener {
         String playerType = isBedrock ? "Bedrock" : (isPremium ? "Java" : "Cracked");
 
         // Determine disconnect reason from Velocity DisconnectEvent
-        String reason = "User Disconnect";
+        String reason = "User Cancelled / Quit";
         try {
-            DisconnectEvent.LoginStatus loginStatus = event.getLoginStatus();
-            if (loginStatus == DisconnectEvent.LoginStatus.CONFLICTING_LOGIN) {
-                reason = "Conflicting Login (Logged in elsewhere)";
-            } else if (loginStatus == DisconnectEvent.LoginStatus.CANCELLED_BY_USER) {
-                reason = "User Cancelled / Quit";
-            } else if (loginStatus == DisconnectEvent.LoginStatus.PRE_SERVER_JOIN) {
-                reason = "Abandoned in Auth/Limbo (Never Joined Server)";
-            }
-        } catch (Exception ignored) {}
+            // 1. Connection exception if any (e.g. ReadTimeoutException)
+            Throwable ex = event.getLastConnectionException().orElseGet(player::getLastConnectionException);
 
-        sendPlayerUpdate(player, "unknown", "logout", playerType, reason);
+            // 2. Disconnect reason component (e.g. wildcard kick or backend message)
+            net.kyori.adventure.text.Component compReason = event.getReason().orElseGet(player::getDisconnectReason);
+
+            String strReason = "";
+            if (compReason != null) {
+                strReason = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(compReason);
+            }
+
+            String exMsg = ex != null ? (ex.getClass().getSimpleName() + ": " + ex.getMessage()) : "";
+            String combined = (strReason + " " + exMsg).toLowerCase();
+
+            if (combined.contains("read timed out") 
+                || combined.contains("readtimeoutexception")
+                || combined.contains("internal-server-connection-error")
+                || combined.contains("server connection error")
+                || combined.contains("connection error")) {
+                reason = "Read timed out";
+            } else if (combined.contains("full or restarting")) {
+                reason = "Read timed out (Server Full/Restarting)";
+            } else {
+                DisconnectEvent.LoginStatus loginStatus = event.getLoginStatus();
+                if (loginStatus == DisconnectEvent.LoginStatus.CONFLICTING_LOGIN) {
+                    reason = "Conflicting Login (Logged in elsewhere)";
+                } else if (loginStatus == DisconnectEvent.LoginStatus.PRE_SERVER_JOIN) {
+                    reason = "Abandoned in Auth/Limbo (Never Joined Server)";
+                } else if (loginStatus == DisconnectEvent.LoginStatus.CANCELLED_BY_USER || loginStatus == DisconnectEvent.LoginStatus.CANCELLED_BY_USER_BEFORE_COMPLETE) {
+                    reason = "User Cancelled / Quit";
+                } else if (loginStatus == DisconnectEvent.LoginStatus.CANCELLED_BY_PROXY) {
+                    reason = !strReason.isBlank() ? strReason : "Cancelled by Proxy";
+                } else if (!strReason.isBlank() && !strReason.contains("has disconnected")) {
+                    reason = strReason;
+                }
+            }
+        } catch (Throwable t) {
+            plugin.getLogger().error("Error determining disconnect reason", t);
+        }
+
+        String serverName = player.getCurrentServer()
+            .map(s -> s.getServerInfo().getName())
+            .orElse("unknown");
+
+        sendPlayerUpdate(player, serverName, "logout", playerType, reason);
     }
 
     private void sendPlayerUpdate(Player player, String server, String action, String playerType) {
@@ -69,7 +103,7 @@ public class PlayerTrackingListener {
         final String username = player.getUsername();
         final String uuid = player.getUniqueId().toString();
 
-        CompletableFuture.runAsync(() -> {
+        plugin.getServer().getScheduler().buildTask(plugin, () -> {
             try {
                 // Read timezone from config (analytics.timezone), default Asia/Kolkata
                 ZoneId zone;
@@ -128,10 +162,10 @@ public class PlayerTrackingListener {
                     plugin.getServerAnalyticsTask().triggerImmediate();
                 }
 
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 plugin.debug("[SessionDebug] ERROR sending {} for {}: {}", action, username, e.getMessage());
             }
-        });
+        }).schedule();
     }
 
     /**
