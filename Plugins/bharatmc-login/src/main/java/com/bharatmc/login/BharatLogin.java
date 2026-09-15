@@ -17,6 +17,8 @@ import com.bharatmc.login.api.events.PlayerLogoutEvent;
 import com.velocitypowered.api.command.SimpleCommand;
 import com.velocitypowered.api.command.CommandSource;
 import net.kyori.adventure.text.Component;
+import com.velocitypowered.api.event.ResultedEvent;
+import com.velocitypowered.api.event.player.FallbackPlayerEvent;
 import com.velocitypowered.api.event.player.KickedFromServerEvent;
 import com.velocitypowered.api.event.player.PlayerChatEvent;
 import com.velocitypowered.api.event.player.PlayerSettingsChangedEvent;
@@ -153,6 +155,13 @@ public class BharatLogin {
 
             // User Commands
             this.authCommands = new com.bharatmc.login.command.UserCommandRouter(this);
+            com.bharatmc.login.command.impl.GlistCommand glistCmd = new com.bharatmc.login.command.impl.GlistCommand(this);
+            com.velocitypowered.api.command.CommandMeta glistMeta = server.getCommandManager().metaBuilder("glist")
+                    .aliases("alist", "findlist")
+                    .plugin(this)
+                    .build();
+            server.getCommandManager().register(glistMeta, glistCmd);
+
             com.velocitypowered.api.command.CommandMeta[] userMetas = new com.velocitypowered.api.command.CommandMeta[] {
                 server.getCommandManager().metaBuilder("login").aliases("l").plugin(this).build(),
                 server.getCommandManager().metaBuilder("register").aliases("reg").plugin(this).build(),
@@ -161,15 +170,19 @@ public class BharatLogin {
                 server.getCommandManager().metaBuilder("premium").plugin(this).build(),
                 server.getCommandManager().metaBuilder("cracked").plugin(this).build(),
                 server.getCommandManager().metaBuilder("unregister").plugin(this).build(),
-                server.getCommandManager().metaBuilder("logout").aliases("destroysession").plugin(this).build()
+                server.getCommandManager().metaBuilder("logout").aliases("destroysession").plugin(this).build(),
+                glistMeta
             };
 
             for (com.velocitypowered.api.command.CommandMeta meta : userMetas) {
-                server.getCommandManager().register(meta, this.authCommands);
+                if (meta != glistMeta) {
+                    server.getCommandManager().register(meta, this.authCommands);
+                }
             }
 
             // Register user commands directly to LimboAPI so the virtual world client knows about them
             limboHandler.registerCommands(userMetas, this.authCommands);
+            limboHandler.registerCommands(new com.velocitypowered.api.command.CommandMeta[]{ glistMeta }, glistCmd);
             
             // Register plugin messaging channel for Store Sync
             this.storeChannelIdentifier = com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier.create("bharatmc", "store");
@@ -264,27 +277,45 @@ public class BharatLogin {
             return;
         }
 
-        // 1.1. Anti-Bot / Join Throttling
+        // 1. Bedrock / Floodgate Bypass at PreLogin
+        // Bedrock clients connect via RakNet/UDP, have prefix (. / _ / *), and must bypass Java-specific ping checks
+        boolean isBedrockName = AuthUtils.isBedrockUsername(username);
+        if (isBedrockName) {
+            event.setResult(PreLoginEvent.PreLoginComponentResult.forceOfflineMode());
+            return;
+        }
+
+        // 1.1. Anti-Bot / Join Throttling (Per-IP localized rate limiting)
         long currentSecond = System.currentTimeMillis() / 1000L;
-        String throttleKey = "auth:joins:" + currentSecond;
+        String throttleKey = "auth:joins:" + ip + ":" + currentSecond;
         Long joinsThisSecond = redisManager.withCommands(cmd -> cmd.incr(throttleKey));
         if (joinsThisSecond != null && joinsThisSecond == 1) {
             redisManager.execute(cmd -> cmd.expire(throttleKey, 5));
         }
         if (joinsThisSecond != null && joinsThisSecond > 5) {
-            logger.warn("Anti-Bot: Blocked connection from {} due to throttling (> 5 joins/sec)", ip);
+            logger.warn("Anti-Bot: Blocked connection from {} due to per-IP throttling (> 5 joins/sec)", ip);
+            if (redisManager != null) {
+                redisManager.execute(cmd -> cmd.hincrby("analytics:security_events", "rate_limited_ips", 1));
+            }
             event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
-                    com.bharatmc.login.util.AuthUtils.color("§c[BharatMC] High Traffic Alert\n\n§7The server is receiving too many connections right now.\n§7Please wait a few seconds and try again.")));
+                    com.bharatmc.login.util.AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ RATE LIMITED</gradient>\n\n<gray>You are connecting too quickly.</gray>\n<dark_gray>Please wait a moment before reconnecting.</dark_gray>")));
             return;
         }
 
-        // 1. Bedrock / Floodgate Bypass at PreLogin
-        // NOTE: At PreLogin stage UUID is not yet available, so prefix checking is the primary signal.
-        // Bedrock clients cannot register Java accounts with these prefixes.
-        boolean isBedrockName = AuthUtils.isBedrockUsername(username);
-        if (isBedrockName) {
-            event.setResult(PreLoginEvent.PreLoginComponentResult.forceOfflineMode());
-            return;
+        // 1.2. Anti-Bot / Java Require-Ping Verification (Bedrock clients bypass)
+        Map<String, Object> botProtCfg = getMap(config, "bot-protection");
+        boolean requirePing = botProtCfg != null && (boolean) botProtCfg.getOrDefault("require-ping", false);
+        if (requirePing && !isBedrockName) {
+            String pingKey = "auth:ping:" + ip;
+            String pinged = redisManager.withCommands(cmd -> cmd.get(pingKey));
+            if (pinged == null) {
+                logger.warn("Anti-Bot: Blocked Java connection from {} (no ping received)", ip);
+                Map<String, Object> msgs = getMap(config, "messages");
+                String kickMsg = (String) msgs.getOrDefault("require-ping-kick",
+                        "<gradient:#FF416C:#FF4B2B>✕ VERIFICATION REQUIRED</gradient>\n\n<gray>Please refresh your server list to authenticate your connection.</gray>\n<dark_gray>Reason: Anti-Bot Handshake Required</dark_gray>");
+                event.setResult(PreLoginEvent.PreLoginComponentResult.denied(AuthUtils.color(kickMsg)));
+                return;
+            }
         }
 
         // 1.2. Anti-VPN / Proxy Blocking
@@ -320,7 +351,7 @@ public class BharatLogin {
             if ("Y".equals(vpnCached)) {
                 logger.warn("Anti-VPN: Blocked connection from {} (VPN/Proxy detected)", ip);
                 event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
-                        com.bharatmc.login.util.AuthUtils.color("§c[BharatMC] VPN / Proxy Detected\n\n§7Please disable your VPN to play on this server.")));
+                        com.bharatmc.login.util.AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ VPN / PROXY DETECTED</gradient>\n\n<white>Please disconnect from your VPN or proxy to play on BharatMC.</white>\n\n<gray>If you believe this is a mistake, please reach out to our team on Discord:</gray>\n<gradient:#00C9FF:#92FE9D>discord.gg/bharatmc</gradient>")));
                 return;
             }
         }
@@ -334,7 +365,7 @@ public class BharatLogin {
             boolean containsPlayer = accountsOnIp.stream().anyMatch(name -> name.equalsIgnoreCase(username));
             if (accountsOnIp.size() >= maxAccounts && !containsPlayer) {
                 event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
-                    AuthUtils.color("§cAuthentication Error\n\n§7Too many accounts have been registered\n§7on this connection. (Max: " + maxAccounts + ")")
+                    AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ ACCOUNT LIMIT REACHED</gradient>\n\n<gray>Too many accounts have been registered on your connection (Maximum: " + maxAccounts + ").</gray>\n<dark_gray>Please join using your existing registered accounts or contact support.</dark_gray>")
                 ));
                 return;
             }
@@ -346,7 +377,7 @@ public class BharatLogin {
         String originalCase = databaseManager.getOriginalCaseUsername(username);
         if (originalCase != null && !originalCase.equals(username)) {
             event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
-                    AuthUtils.color("§cAuthentication Error\n\n§7Please join using the exact username you registered with:\n§e" + originalCase)
+                    AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ USERNAME CASING MISMATCH</gradient>\n\n<gray>Please connect using the exact uppercase/lowercase spelling you registered with:</gray>\n\n<gradient:#00C9FF:#92FE9D><b>" + originalCase + "</b></gradient>\n\n<dark_gray>This prevents player data corruption across our servers.</dark_gray>")
             ));
             return;
         }
@@ -445,10 +476,9 @@ public class BharatLogin {
                                 }
                             }
                         } catch (Exception e) {
-                            logger.error("Failed to fetch premium UUID for {}: {}", username, e.getMessage());
-                            event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
-                                    AuthUtils.color("§c[BharatMC] Authentication Service Unavailable\n\n§7We could not verify your premium account status.\n§7Please try rejoining in a few seconds.")));
-                            return;
+                            logger.warn("Mojang verification timed out/failed for {}: {}. Falling back to offline limbo to avoid false-kicking player.", username, e.getMessage());
+                            // Graceful fallback: Do not kick the player! Allow them through to Limbo in offline mode.
+                            isPremium = false;
                         }
                     }
                 }
@@ -626,8 +656,12 @@ public class BharatLogin {
                         databaseManager.setAccountType(player.getUniqueId(), accType); // Ensure type is updated if they switched
                     }
                     logger.info("{} player {} logged in seamlessly.", accType.toUpperCase(), player.getUsername());
-                } catch (Exception e) {
-                    logger.error("Error during automatic seamless login registration for " + player.getUsername(), e);
+                } catch (Throwable t) {
+                    System.err.println("[BharatLogin] Error during automatic seamless login registration for " + player.getUsername());
+                    t.printStackTrace();
+                    try {
+                        logger.error("Error during automatic seamless login registration for " + player.getUsername(), t);
+                    } catch (Throwable ignored) {}
                 }
             }).schedule();
             return;
@@ -639,8 +673,12 @@ public class BharatLogin {
     public void onProxyPing(ProxyPingEvent event) {
         if (redisManager == null) return;
         server.getScheduler().buildTask(this, () -> {
-            redisManager.execute(cmd -> cmd.setex(
-                    "auth:ping:" + event.getConnection().getRemoteAddress().getAddress().getHostAddress(), 300, "1"));
+            try {
+                redisManager.execute(cmd -> cmd.setex(
+                        "auth:ping:" + event.getConnection().getRemoteAddress().getAddress().getHostAddress(), 300, "1"));
+            } catch (Throwable t) {
+                // Ignore transient ping cache errors
+            }
         }).schedule();
     }
 
@@ -652,9 +690,10 @@ public class BharatLogin {
         com.bharatmc.login.util.CancellableTask.cancelTask(player.getUniqueId());
         
         boolean wasInLimbo = limboHandler != null && limboHandler.isInLimbo(player.getUniqueId());
+        boolean wasWaiting = limboHandler != null && limboHandler.isWaiting(player.getUniqueId());
         
         // Fire Logout Event if they were fully authenticated
-        if (!wasInLimbo && redisManager != null && redisManager.getSessionIp(player.getUsername()) != null) {
+        if ((!wasInLimbo || wasWaiting) && redisManager != null && redisManager.getSessionIp(player.getUsername()) != null) {
             server.getEventManager().fire(new PlayerLogoutEvent(player));
             
             // Publish Redis event for backend sync
@@ -665,7 +704,15 @@ public class BharatLogin {
             String payload = payloadObj.toString();
             
             server.getScheduler().buildTask(this, () -> {
-                redisManager.execute(cmd -> cmd.publish("bharatmc:login:events", payload));
+                try {
+                    redisManager.execute(cmd -> {
+                        cmd.publish("bharatmc:login:events", payload);
+                        cmd.publish("bharatsync:login:events", payload);
+                    });
+                } catch (Throwable t) {
+                    System.err.println("[BharatLogin] Failed to publish auth_quit event to Redis for " + player.getUsername());
+                    t.printStackTrace();
+                }
             }).schedule();
         }
 
@@ -676,7 +723,7 @@ public class BharatLogin {
             // (not just in Limbo without authenticating)
             Map<String, Object> graceCfg = getMap(config, "grace-period");
             boolean graceEnabled = graceCfg != null && (boolean) graceCfg.getOrDefault("enabled", true);
-            if (graceEnabled && !wasInLimbo) {
+            if (graceEnabled && (!wasInLimbo || wasWaiting)) {
                 String lastServer = redisManager.withCommands(
                         cmd -> cmd.get("player:last_group:" + player.getUniqueId()));
                 if (lastServer != null) {
@@ -801,6 +848,38 @@ public class BharatLogin {
         });
     }
 
+    @Subscribe(order = com.velocitypowered.api.event.PostOrder.EARLY)
+    public void onFallbackPlayer(FallbackPlayerEvent event) {
+        Player player = event.getPlayer();
+        if (limboHandler == null || !player.isActive()) return;
+
+        logger.info("[LimboFlow] Intercepted FallbackPlayerEvent for {} (inLimbo={}) - routing to Waiting Limbo.", 
+            player.getUsername(), limboHandler.isInLimbo(player.getUniqueId()));
+
+        // Proactively clear titles and action bar immediately
+        try {
+            player.clearTitle();
+            player.clearPlayerListHeaderAndFooter();
+            player.sendActionBar(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Server is restarting or unavailable. Finding a lobby for you...</gray>"));
+        } catch (Exception ignored) {}
+
+        if (limboHandler.isInLimbo(player.getUniqueId())) {
+            if (!limboHandler.isWaiting(player.getUniqueId())) {
+                limboHandler.transitionToWaiting(player);
+            }
+        } else {
+            // Delay capture by 100ms (2 ticks) to allow the previous backend TCP channel to close cleanly
+            // and prevent 1.21.x packet collisions (Packet 85 / 87 desync)
+            server.getScheduler().buildTask(this, () -> {
+                if (player.isActive() && !limboHandler.isInLimbo(player.getUniqueId())) {
+                    limboHandler.capture(player, true);
+                }
+            }).delay(100, java.util.concurrent.TimeUnit.MILLISECONDS).schedule();
+        }
+        event.setResult(ResultedEvent.GenericResult.allowed());
+    }
+
+
     /**
      * Checks if the player has an active grace period and redirects them to their last server.
      * Called after confirming the player is authenticated (premium/bedrock/session valid).
@@ -880,7 +959,10 @@ public class BharatLogin {
                     payloadObj.addProperty("server", serverName);
                     String payload = payloadObj.toString();
                     
-                    redisManager.execute(cmd -> cmd.publish("bharatmc:login:events", payload));
+                    redisManager.execute(cmd -> {
+                        cmd.publish("bharatmc:login:events", payload);
+                        cmd.publish("bharatsync:login:events", payload);
+                    });
                 }
             }).schedule();
         }
@@ -896,6 +978,14 @@ public class BharatLogin {
         // Block raw chat while in Limbo — players should use /login or /register
         if (limboHandler != null && limboHandler.isInLimbo(event.getPlayer().getUniqueId())) {
             event.setResult(PlayerChatEvent.ChatResult.denied());
+        }
+    }
+
+    @Subscribe
+    public void onTabComplete(com.velocitypowered.api.event.player.TabCompleteEvent event) {
+        // Prevent tab completion while in Limbo to prevent leaking server commands, plugins, or player list
+        if (limboHandler != null && limboHandler.isInLimbo(event.getPlayer().getUniqueId())) {
+            event.getSuggestions().clear();
         }
     }
 
@@ -970,8 +1060,8 @@ public class BharatLogin {
 
         // If it's a non-auth command, block it entirely for Limbo players
         if (inLimbo) {
-            if (alias.equals("recovery")) {
-                return; // Allow third-party recovery command to pass through natively
+            if (alias.equals("recovery") || alias.equals("glist") || alias.equals("alist") || alias.equals("findlist")) {
+                return; // Allow recovery and glist inspection commands to pass through natively
             }
             event.setResult(CommandExecuteEvent.CommandResult.denied());
             player.sendMessage(AuthUtils.color("§cYou must authenticate before using commands!"));
@@ -985,6 +1075,34 @@ public class BharatLogin {
             return; // Skip Bedrock players
         }
 
+        // ── CRITICAL FIX: Never override UUID for online-mode (premium) players ──
+        // Premium players already have their real Mojang UUID from Velocity's Mojang auth.
+        // Overwriting it caused DB to store the offline UUID as premium_uuid on onLogin(),
+        // making getAccountType() fail the premium check on every subsequent join.
+        if (event.isOnlineMode()) {
+            // Cache their real Mojang UUID for fast lookups on future joins
+            UUID realUuid = event.getGameProfile().getId();
+            if (realUuid != null) {
+                String cacheKey = "auth:uuid:" + username.toLowerCase();
+                final UUID fUuid = realUuid;
+                redisManager.execute(cmd -> {
+                    cmd.setex(cacheKey, 86400, fUuid.toString());
+                    cmd.setex("auth:premium:" + username.toLowerCase(), 86400, "true");
+                });
+                // Persist to DB if not already set correctly
+                server.getScheduler().buildTask(this, () -> {
+                    UUID stored = databaseManager.getPremiumUUID(username);
+                    if (stored == null || !stored.equals(fUuid)) {
+                        databaseManager.updatePremiumUUID(username, fUuid);
+                        logger.info("[BharatLogin] Synced real Mojang UUID {} for premium player {}", fUuid, username);
+                    }
+                }).schedule();
+            }
+            logger.info("Online-mode player {} keeps real Mojang UUID {} (no override)", username, event.getGameProfile().getId());
+            return;
+        }
+
+        // ── Offline mode (cracked) player: apply stable offline UUID ──
         // Check if cosmetic-uuid-support is enabled
         Map<String, Object> securityConfig = getMap(config, "security");
         boolean cosmeticUuidSupport = (boolean) securityConfig.getOrDefault("cosmetic-uuid-support", true);
@@ -1021,7 +1139,7 @@ public class BharatLogin {
             }
         }
 
-        // ALWAYS assign offline UUID (JPremium parity)
+        // Assign stable offline UUID for cracked players (JPremium parity for skin rendering)
         UUID offlineUuid = java.util.UUID.nameUUIDFromBytes(("OfflinePlayer:" + username).getBytes(java.nio.charset.StandardCharsets.UTF_8));
         event.setGameProfile(event.getGameProfile().withId(offlineUuid));
 
@@ -1044,6 +1162,22 @@ public class BharatLogin {
         return Map.of();
     }
 
+    /**
+     * Checks if a server is currently online and healthy.
+     * Uses Velocity-CTD's ServerHealthMonitor if available, otherwise true.
+     */
+    public boolean isServerOnline(com.velocitypowered.api.proxy.server.RegisteredServer registeredServer) {
+        if (registeredServer == null) return false;
+        try {
+            Object monitor = server.getClass().getMethod("getServerHealthMonitor").invoke(server);
+            if (monitor != null) {
+                return (boolean) monitor.getClass().getMethod("isServerOnline", String.class)
+                        .invoke(monitor, registeredServer.getServerInfo().getName());
+            }
+        } catch (Exception ignored) {}
+        return true;
+    }
+
     public com.velocitypowered.api.proxy.server.RegisteredServer findServer(String groupName) {
         // 1. Try Velocity-CTD's ServerGroupManager for dynamic routing and load balancing
         try {
@@ -1052,7 +1186,10 @@ public class BharatLogin {
                 java.util.Optional<?> opt = (java.util.Optional<?>) groupManager.getClass()
                         .getMethod("selectBestServer", String.class).invoke(groupManager, groupName);
                 if (opt.isPresent()) {
-                    return (com.velocitypowered.api.proxy.server.RegisteredServer) opt.get();
+                    com.velocitypowered.api.proxy.server.RegisteredServer rs = (com.velocitypowered.api.proxy.server.RegisteredServer) opt.get();
+                    if (isServerOnline(rs)) {
+                        return rs;
+                    }
                 }
             }
         } catch (Exception ignored) {}
@@ -1061,34 +1198,34 @@ public class BharatLogin {
         return server.getAllServers().stream()
                 .filter(s -> !s.getServerInfo().getName().equals("auth-limbo-dummy"))
                 .filter(s -> s.getServerInfo().getName().startsWith(groupName))
+                .filter(this::isServerOnline)
                 .findFirst()
                 .orElse(null);
     }
 
     public com.velocitypowered.api.proxy.server.RegisteredServer findInitialServer() {
-        // Check standard lobby groups in priority order
-        com.velocitypowered.api.proxy.server.RegisteredServer target = findServer("hub");
-        if (target == null) target = findServer("lobby");
-        if (target == null) target = findServer("pvp-lobby");
-
-        // Follow velocity attempt-connection-order if configured
-        if (target == null) {
-            java.util.List<String> pipeline = server.getConfiguration().getAttemptConnectionOrder();
-            for (String alias : pipeline) {
-                if (alias.equals("auth-limbo-dummy")) continue;
-                target = findServer(alias);
-                if (target != null) break;
+        // 1. Follow velocity attempt-connection-order first
+        java.util.List<String> pipeline = server.getConfiguration().getAttemptConnectionOrder();
+        for (String alias : pipeline) {
+            if (alias.equalsIgnoreCase("auth-limbo-dummy")) continue;
+            com.velocitypowered.api.proxy.server.RegisteredServer target = findServer(alias);
+            if (target != null && isServerOnline(target)) {
+                return target;
             }
         }
 
-        // Final fallback: any registered server except dummy
-        if (target == null) {
-            target = server.getAllServers().stream()
-                    .filter(s -> !s.getServerInfo().getName().equals("auth-limbo-dummy"))
-                    .findFirst()
-                    .orElse(null);
-        }
-        return target;
+        // 2. Check standard lobby groups in priority order
+        com.velocitypowered.api.proxy.server.RegisteredServer target = findServer("hub");
+        if (target != null && isServerOnline(target)) return target;
+
+        target = findServer("lobby");
+        if (target != null && isServerOnline(target)) return target;
+
+        target = findServer("pvp-lobby");
+        if (target != null && isServerOnline(target)) return target;
+
+        // If no lobby server is online, return null so players wait in Limbo Waiting Room
+        return null;
     }
     /**
      * Resolves the debug flag from config — accepts EITHER format:

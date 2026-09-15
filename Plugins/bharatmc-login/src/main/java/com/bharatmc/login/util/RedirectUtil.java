@@ -3,14 +3,18 @@ package com.bharatmc.login.util;
 import com.bharatmc.login.BharatLogin;
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class RedirectUtil {
+
     @SuppressWarnings("unchecked")
     public static void releaseAndRedirect(Player player, BharatLogin plugin) {
         plugin.debug("[LimboFlow] RedirectUtil.releaseAndRedirect called for {}", player.getUsername());
-        // Check grace period first
+
+        // 1. Check grace period reconnection first
         String graceServer = plugin.getRedisManager().getGracePeriodServer(player.getUsername());
         if (graceServer != null) {
             Map<String, Object> graceCfg = (Map<String, Object>) plugin.getConfig().get("grace-period");
@@ -18,63 +22,117 @@ public class RedirectUtil {
             if (graceEnabled) {
                 List<String> excluded = (List<String>) graceCfg.getOrDefault("excluded-servers", List.of());
                 List<String> allowed = (List<String>) graceCfg.getOrDefault("servers", List.of());
-                
+
                 boolean isExcluded = excluded.stream().anyMatch(ex -> graceServer.toLowerCase().startsWith(ex.toLowerCase()));
                 boolean isAllowed = allowed.isEmpty() || allowed.stream().anyMatch(al -> graceServer.toLowerCase().startsWith(al.toLowerCase()));
 
                 if (!isExcluded && isAllowed) {
-                    plugin.getServer().getServer(graceServer).ifPresent(target -> {
+                    Optional<?> target = plugin.getServer().getServer(graceServer);
+                    if (target.isPresent() && plugin.isServerOnline((RegisteredServer) target.get())) {
                         plugin.getRedisManager().clearGracePeriod(player.getUsername());
-                        plugin.getLimboHandler().releaseAndRedirect(player, target);
-                    });
-                    return;
+                        plugin.getLimboHandler().releaseAndRedirect(player, (RegisteredServer) target.get());
+                        return;
+                    }
                 }
             }
         }
 
-        // Follow the 'try' connection order pipeline defined in velocity.toml
+        // 2. Build prioritized candidate list based on velocity.toml's attempt-connection-order ('try')
         List<String> pipeline = plugin.getServer().getConfiguration().getAttemptConnectionOrder();
-        
-        for (String alias : pipeline) {
-            // 1. Check for dynamic nodes matching this alias (e.g. 'lobby-8cfd')
-            for (RegisteredServer target : plugin.getServer().getAllServers()) {
-                if (target.getServerInfo().getName().startsWith(alias + "-")) {
-                    plugin.getLimboHandler().releaseAndRedirect(player, target);
-                    return;
+        List<RegisteredServer> candidates = buildCandidateList(plugin, pipeline);
+
+        // 3. Try each candidate sequentially with ping verification (Native Velocity style)
+        tryNextCandidate(player, plugin, candidates, 0);
+    }
+
+    /**
+     * Builds the ordered candidate list from velocity.toml 'try' order.
+     * Supports:
+     *   - "group:<groupName>" : Forces dynamic group discovery first (BharatNode nodes)
+     *   - "server:<name>"     : Forces exact static server in velocity.toml
+     *   - "<name>"            : Smart Hybrid (Tries dynamic group node first, then falls back to static server)
+     */
+    private static List<RegisteredServer> buildCandidateList(BharatLogin plugin, List<String> pipeline) {
+        List<RegisteredServer> candidates = new ArrayList<>();
+
+        for (String target : pipeline) {
+            if (target.equalsIgnoreCase("auth-limbo-dummy")) continue;
+
+            boolean explicitGroup = target.startsWith("group:");
+            boolean explicitServer = target.startsWith("server:");
+            String cleanName = explicitGroup ? target.substring(6) : (explicitServer ? target.substring(7) : target);
+
+            // CASE 1: Dynamic group check ("group:lobby" or smart hybrid "lobby")
+            if (!explicitServer) {
+                // Query ServerGroupManager for dynamic node (e.g. lobby-8cfd from BharatNode)
+                RegisteredServer bestNode = plugin.findServer(cleanName);
+                if (bestNode != null && !candidates.contains(bestNode) && plugin.isServerOnline(bestNode)) {
+                    candidates.add(bestNode);
+                }
+
+                // If explicit group was requested, do not check for static fallback server
+                if (explicitGroup) {
+                    continue;
                 }
             }
-            
-            // 2. Check for the exact literal server
-            java.util.Optional<?> exactTarget = plugin.getServer().getServer(alias);
-            if (exactTarget.isPresent()) {
-                plugin.getLimboHandler().releaseAndRedirect(player, (RegisteredServer) exactTarget.get());
+
+            // CASE 2: Static server check ("server:lobby" or static fallback for "lobby")
+            Optional<?> staticServer = plugin.getServer().getServer(cleanName);
+            if (staticServer.isPresent()) {
+                RegisteredServer rs = (RegisteredServer) staticServer.get();
+                if (!candidates.contains(rs) && plugin.isServerOnline(rs)) {
+                    candidates.add(rs);
+                }
+            }
+        }
+
+        // Fallback: If no candidate was found from pipeline, ask plugin.findInitialServer()
+        if (candidates.isEmpty()) {
+            RegisteredServer initialFallback = plugin.findInitialServer();
+            if (initialFallback != null && !candidates.contains(initialFallback)) {
+                candidates.add(initialFallback);
+            }
+        }
+
+        return candidates;
+    }
+
+    /**
+     * Tries candidate servers in order using asynchronous ping.
+     * If a server is offline or rebooting, it proceeds to the next candidate.
+     * If all servers are offline, it transitions the player into Waiting Limbo Room.
+     */
+    private static void tryNextCandidate(Player player, BharatLogin plugin, List<RegisteredServer> candidates, int index) {
+        if (!player.isActive()) return;
+
+        // Base case: All candidates in try order are offline or rebooting
+        if (index >= candidates.size()) {
+            if (plugin.getLimboHandler().isInLimbo(player.getUniqueId())) {
+                plugin.debug("[LimboFlow] No backend servers available for {}. Transitioning to Waiting Room.", player.getUsername());
+                plugin.getLimboHandler().transitionToWaiting(player);
                 return;
             }
-        }
-        
-        // 3. Fallback: Transition into Waiting Limbo if player is in Limbo, or search for any online server
-        RegisteredServer initialFallback = plugin.findInitialServer();
-        if (initialFallback != null) {
-            plugin.getLimboHandler().releaseAndRedirect(player, initialFallback);
+
+            plugin.debug("[LimboFlow] No backend servers available for {}. Capturing into Waiting Room.", player.getUsername());
+            plugin.getLimboHandler().capture(player, true);
             return;
         }
 
-        if (plugin.getLimboHandler().isInLimbo(player.getUniqueId())) {
-            plugin.debug("[LimboFlow] No backend servers available for {}. Transitioning to Waiting Room.", player.getUsername());
-            plugin.getLimboHandler().transitionToWaiting(player);
-            return;
-        }
+        RegisteredServer target = candidates.get(index);
 
-        // 4. Last resort fallback to Global Queue Limbo
-        plugin.getServer().getEventManager().fire(
-            new com.bharatmc.login.events.FallbackPlayerEvent(player, 
-                AuthUtils.color("§cAll servers offline. Placing you in the queue...")))
-        .thenAcceptAsync(event -> {
-            if (event.getResult().isAllowed()) {
-                plugin.debug("[LimboFlow] Player {} successfully routed to Fallback Limbo from RedirectUtil.", player.getUsername());
-                plugin.getLimboHandler().releaseWithoutDisconnect(player);
+        // Ping check before release & redirect to guarantee server is accepting packets
+        target.ping().whenComplete((pingResult, throwable) -> {
+            if (throwable == null && pingResult != null) {
+                // Server is alive & accepting connections!
+                plugin.debug("[LimboFlow] Target '{}' ping succeeded for {}. Redirecting...", target.getServerInfo().getName(), player.getUsername());
+                plugin.getLimboHandler().releaseAndRedirect(player, target);
             } else {
-                player.disconnect(AuthUtils.color("§cNo servers are currently available to connect you to. Please try again shortly."));
+                // Server is offline or restarting! Wait 3 seconds before trying the next candidate to prevent ping DDoS / NPE
+                plugin.debug("[LimboFlow] Target '{}' is offline/unreachable for {}. Waiting 3s before next attempt...", target.getServerInfo().getName(), player.getUsername());
+                plugin.getServer().getScheduler()
+                    .buildTask(plugin, () -> tryNextCandidate(player, plugin, candidates, index + 1))
+                    .delay(3, java.util.concurrent.TimeUnit.SECONDS)
+                    .schedule();
             }
         });
     }

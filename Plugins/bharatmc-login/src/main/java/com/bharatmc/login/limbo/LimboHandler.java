@@ -40,6 +40,12 @@ public class LimboHandler {
   private final java.util.Set<UUID> waitingPlayers = java.util.concurrent.ConcurrentHashMap.newKeySet();
   private final Map<UUID, ScheduledTask> waitingTasks = new java.util.concurrent.ConcurrentHashMap<>();
 
+  // Sliding window tracker for limbo drop-offs
+  private final java.util.concurrent.ConcurrentLinkedQueue<Long> limboDropOffTimestamps = new java.util.concurrent.ConcurrentLinkedQueue<>();
+
+  // Global per-server ping cooldown map to prevent DDoSing offline backend servers across all waiting players
+  private final Map<String, Long> lastServerPingAttempt = new java.util.concurrent.ConcurrentHashMap<>();
+
   private static final int TIMEOUT_SECONDS = 120;
 
   public Optional<Player> getPlayer(String name) {
@@ -65,8 +71,10 @@ public class LimboHandler {
       try {
         this.factory = (LimboFactory) limboApiPlugin.get().getInstance().get();
         this.virtualServer = factory.createLimbo(
-            factory.createVirtualWorld(Dimension.OVERWORLD, 0, 0, 0, 0f, 0f));
-        plugin.getLogger().info("BharatMC-Login: Successfully initialized LimboAPI for auth.");
+            factory.createVirtualWorld(Dimension.OVERWORLD, 0, 0, 0, 0f, 0f))
+            .setShouldRejoin(true)
+            .setShouldRespawn(true);
+        plugin.getLogger().info("BharatMC-Login: Successfully initialized LimboAPI for auth (rejoin & respawn enabled).");
       } catch (Exception e) {
         plugin.getLogger().error("BharatMC-Login: Failed to initialize LimboAPI", e);
       }
@@ -74,6 +82,7 @@ public class LimboHandler {
       plugin.getLogger().warn("BharatMC-Login: LimboAPI is not installed! Auth limbo will be disabled.");
     }
   }
+
 
   public void shutdown() {
   }
@@ -103,13 +112,29 @@ public class LimboHandler {
       return;
     }
 
+    if (activeSessions.containsKey(player.getUniqueId())) {
+      if (isWaiting && !isWaiting(player.getUniqueId())) {
+        transitionToWaiting(player);
+      }
+      return;
+    }
+
     plugin.debug("[LimboFlow] Capturing {} into Limbo (isWaiting={})", player.getUsername(), isWaiting);
+
+    // Clean client state before transition into virtual world to prevent 1.21.x decoder desync
+    try {
+      player.clearTitle();
+      player.sendActionBar(net.kyori.adventure.text.Component.empty());
+      player.clearPlayerListHeaderAndFooter();
+      cleanupBossBar(player);
+    } catch (Exception ignored) {}
 
     // Add a placeholder immediately so isInLimbo() returns true for
     // KickedFromServerEvent
     // in case the backend server instantly kicks the player (e.g. for outdated
     // client)
     activeSessions.put(player.getUniqueId(), null);
+
 
     virtualServer.spawnPlayer(player, new net.elytrium.limboapi.api.LimboSessionHandler() {
       private net.elytrium.limboapi.api.player.LimboPlayer playerInstance;
@@ -164,6 +189,9 @@ public class LimboHandler {
               return;
             boolean registered = plugin.getDatabaseManager().isRegistered(player.getUsername());
             boolean has2fa = plugin.getDatabaseManager().has2FA(player.getUsername());
+            if (!registered && plugin.getRedisManager() != null) {
+              plugin.getRedisManager().execute(cmd -> cmd.hincrby("analytics:auth_funnel", "limbo_entries", 1));
+            }
             if (player.isActive()) {
               showAuthUI(player, registered, has2fa);
             }
@@ -190,23 +218,38 @@ public class LimboHandler {
 
       @Override
       public void onDisconnect() {
+        boolean wasWaiting = waitingPlayers.contains(player.getUniqueId());
         cleanup(player);
         activeSessions.remove(player.getUniqueId());
+
+        if (wasWaiting) {
+            recordLimboDropOff();
+        }
       }
 
       @Override
       public void onChat(String chat) {
         if (chat.startsWith("/")) {
-          // Execute the command in Velocity asynchronously
-          plugin.getServer().getCommandManager().executeAsync(player, chat.substring(1));
+          String raw = chat.substring(1).trim();
+          String firstWord = raw.split("\\s+")[0].toLowerCase();
+          boolean isAllowedInLimbo = firstWord.equals("login") || firstWord.equals("l")
+                        || firstWord.equals("register") || firstWord.equals("reg")
+                        || firstWord.equals("recovery")
+                        || firstWord.equals("glist") || firstWord.equals("alist") || firstWord.equals("findlist");
+          if (isAllowedInLimbo) {
+            plugin.getServer().getCommandManager().executeAsync(player, raw);
+          } else {
+            player.sendMessage(com.bharatmc.login.util.AuthUtils.color(
+                "<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> <gray>You must authenticate first. Use <gradient:#00C9FF:#92FE9D>/login</gradient> or <gradient:#00C9FF:#92FE9D>/register</gradient>.</gray>"));
+          }
         } else {
           // Execute chat in Velocity
           if (waitingPlayers.contains(player.getUniqueId())) {
             player.sendMessage(
-                net.kyori.adventure.text.Component.text("§e[BharatMC] Connecting you to an available lobby, please wait..."));
+                com.bharatmc.login.util.AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Connecting you to an available lobby, please wait...</gray>"));
           } else {
             player.sendMessage(
-                net.kyori.adventure.text.Component.text("§cYou cannot chat while in limbo. Use /login or /register."));
+                com.bharatmc.login.util.AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> <gray>You cannot chat in Limbo. Use <gradient:#00C9FF:#92FE9D>/login</gradient> or <gradient:#00C9FF:#92FE9D>/register</gradient>.</gray>"));
           }
         }
       }
@@ -234,15 +277,15 @@ public class LimboHandler {
 
     if (registered) {
       if (has2fa) {
-        player.sendMessage(Component.text(
-            "§6[BharatMC] §e2FA is enabled! §fType §a/login <password> <2fa-code> §fto continue."));
+        player.sendMessage(com.bharatmc.login.util.AuthUtils.color(
+            "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>2FA is enabled. Type</gray> <gradient:#00C9FF:#92FE9D>/login <password> <2fa-code></gradient> <gray>to continue.</gray>"));
       } else {
-        player.sendMessage(Component.text(
-            "§6[BharatMC] §eWelcome back! §fType §a/login <password> §fto continue."));
+        player.sendMessage(com.bharatmc.login.util.AuthUtils.color(
+            "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Welcome back! Type</gray> <gradient:#00C9FF:#92FE9D>/login <password></gradient> <gray>to continue.</gray>"));
       }
     } else {
-      player.sendMessage(Component.text(
-          "§6[BharatMC] §eFirst time here! §fType §a/register <password> <password> §fto create an account."));
+      player.sendMessage(com.bharatmc.login.util.AuthUtils.color(
+          "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>First time here! Type</gray> <gradient:#00C9FF:#92FE9D>/register <password> <password></gradient> <gray>to create an account.</gray>"));
     }
 
     startCountdown(player, registered, has2fa, command);
@@ -270,8 +313,8 @@ public class LimboHandler {
 
           if (left <= 0) {
             cleanup(player);
-            player.disconnect(Component.text(
-                "§c§lAUTHENTICATION TIMEOUT\n§7You took too long to log in. Please reconnect."));
+            player.disconnect(com.bharatmc.login.util.AuthUtils.color(
+                "<gradient:#FF416C:#FF4B2B>✕ LOGIN TIMEOUT</gradient>\n\n<gray>You were inactive for more than 2 minutes.</gray>\n<dark_gray>Please reconnect when you are ready to play!</dark_gray>"));
             return;
           }
 
@@ -282,15 +325,16 @@ public class LimboHandler {
           bar.color(color);
 
           String sub = registered
-              ? (has2fa ? "§fType §a/login <password> <2fa-code>" : "§fType §a/login <password>")
-              : "§fType §a/register <pass> <pass>";
+              ? (has2fa ? "/login <password> <2fa-code>" : "/login <password>")
+              : "/register <password> <password>";
               
-          player.sendActionBar(Component.text("§c§l" + left + "s §7| " + sub));
+          player.sendActionBar(com.bharatmc.login.util.AuthUtils.color(
+              "<gradient:#FF416C:#FF4B2B><b>" + left + "s</b></gradient> <dark_gray>|</dark_gray> <gray>Type</gray> <gradient:#00C9FF:#92FE9D>" + sub + "</gradient>"));
 
           if (left % 10 == 0) {
-            sendTitle(player, "§c§lPlease Authenticate", sub, 2000);
+            sendTitle(player, "§c§lPlease Authenticate", "§fType §a" + sub, 2000);
           } else if (left % 5 == 0) {
-            sendTitle(player, "§e§lBharatMC", sub, 2000);
+            sendTitle(player, "§e§lBharatMC", "§fType §a" + sub, 2000);
           }
         })
         .repeat(1, TimeUnit.SECONDS)
@@ -300,10 +344,10 @@ public class LimboHandler {
   }
 
   private Component buildBarText(String command, int seconds) {
-    String timeColor = seconds > 30 ? "§e" : "§c";
-    return LegacyComponentSerializer.legacySection().deserialize(
-        "§7[§6>>§7] " + timeColor + "Authenticate in §l" + seconds + "s"
-            + "§r §8— §f" + command + " §7[§6<<§7]");
+    String timeColor = seconds > 30 ? "<yellow>" : "<red>";
+    return com.bharatmc.login.util.AuthUtils.color(
+        "<dark_gray>[</dark_gray><gold>>></gold><dark_gray>]</dark_gray> " + timeColor + "Authenticate in <b>" + seconds + "s</b></color>"
+            + " <dark_gray>—</dark_gray> <white>" + command + "</white> <dark_gray>[</dark_gray><gold><<</gold><dark_gray>]</dark_gray>");
   }
 
   private void sendTitle(Player player, String title, String subtitle, long stayMs) {
@@ -317,6 +361,11 @@ public class LimboHandler {
   }
 
   public void releaseAndRedirect(Player player, RegisteredServer targetServer) {
+    if (pendingRedirects.contains(player.getUniqueId())) {
+      return;
+    }
+    pendingRedirects.add(player.getUniqueId());
+
     plugin.debug("[LimboFlow] Releasing {} from Limbo and redirecting to {}", player.getUsername(), targetServer != null ? targetServer.getServerInfo().getName() : "null");
     cleanupTimer(player);
     cleanupBossBar(player);
@@ -363,8 +412,40 @@ public class LimboHandler {
             }
           }
         } else {
+          String srvName = targetServer.getServerInfo().getName();
+          long now = System.currentTimeMillis();
+          Long lastPing = lastServerPingAttempt.get(srvName);
+          if (lastPing != null && (now - lastPing) < 3500L) {
+            // Ping cooldown active for this target server: retain in waiting room and retry after 3s
+            plugin.getLogger().info("[LimboFlow] Ping cooldown active for {} (tested {}ms ago). Retaining {} in Limbo.",
+                srvName, (now - lastPing), player.getUsername());
+            activeSessions.put(player.getUniqueId(), limboPlayer);
+            if (!waitingPlayers.contains(player.getUniqueId())) {
+              startWaitingLoop(player);
+            }
+            plugin.getServer().getScheduler().buildTask(plugin, () -> {
+              pendingRedirects.remove(player.getUniqueId());
+              releaseAndRedirect(player, targetServer);
+            }).delay(3, TimeUnit.SECONDS).schedule();
+            return;
+          }
+
+          lastServerPingAttempt.put(srvName, now);
           targetServer.ping().whenComplete((ping, ex) -> {
-            limboPlayer.disconnect(targetServer);
+            if (ex == null && ping != null) {
+              limboPlayer.disconnect(targetServer);
+            } else {
+              plugin.getLogger().warn("[LimboFlow] Target server {} ping failed for {}. Retaining in Limbo waiting room.",
+                  srvName, player.getUsername());
+              pendingRedirects.remove(player.getUniqueId());
+              activeSessions.put(player.getUniqueId(), limboPlayer);
+              if (!waitingPlayers.contains(player.getUniqueId())) {
+                plugin.getServer().getScheduler()
+                    .buildTask(plugin, () -> startWaitingLoop(player))
+                    .delay(3, TimeUnit.SECONDS)
+                    .schedule();
+              }
+            }
           });
         }
       } else {
@@ -382,8 +463,37 @@ public class LimboHandler {
             plugin.getServer().getQueueManager().queue(player, targetServer);
           }
         } else {
+          String srvName = targetServer.getServerInfo().getName();
+          long now = System.currentTimeMillis();
+          Long lastPing = lastServerPingAttempt.get(srvName);
+          if (lastPing != null && (now - lastPing) < 3500L) {
+            plugin.getLogger().info("[LimboFlow] Ping cooldown active for {} (tested {}ms ago). Retaining {} in Limbo.",
+                srvName, (now - lastPing), player.getUsername());
+            if (!waitingPlayers.contains(player.getUniqueId())) {
+              startWaitingLoop(player);
+            }
+            plugin.getServer().getScheduler().buildTask(plugin, () -> {
+              pendingRedirects.remove(player.getUniqueId());
+              releaseAndRedirect(player, targetServer);
+            }).delay(3, TimeUnit.SECONDS).schedule();
+            return;
+          }
+
+          lastServerPingAttempt.put(srvName, now);
           targetServer.ping().whenComplete((ping, ex) -> {
-            player.createConnectionRequest(targetServer).fireAndForget();
+            if (ex == null && ping != null) {
+              player.createConnectionRequest(targetServer).fireAndForget();
+            } else {
+              plugin.getLogger().warn("[LimboFlow] Target server {} ping failed for {}. Retaining in Limbo waiting room.",
+                  srvName, player.getUsername());
+              pendingRedirects.remove(player.getUniqueId());
+              if (!waitingPlayers.contains(player.getUniqueId())) {
+                plugin.getServer().getScheduler()
+                    .buildTask(plugin, () -> startWaitingLoop(player))
+                    .delay(3, TimeUnit.SECONDS)
+                    .schedule();
+              }
+            }
           });
         }
       }
@@ -415,14 +525,25 @@ public class LimboHandler {
     return waitingPlayers.contains(uuid);
   }
 
+  private final java.util.Set<UUID> pendingRedirects = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
   private void startWaitingLoop(Player player) {
     UUID uuid = player.getUniqueId();
     waitingPlayers.add(uuid);
 
     sendTitle(player, "§e§lBharatMC", "§7Connecting to network...", 60_000);
-    player.sendMessage(Component.text("§6[BharatMC] §eLobbies are currently starting up... Please hold on!"));
+    player.sendMessage(com.bharatmc.login.util.AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Lobbies are currently starting up... Please hold on!</gray>"));
 
-    // Periodic task: ping / find lobby every 2 seconds
+    cleanupBossBar(player);
+    BossBar bar = BossBar.bossBar(
+        com.bharatmc.login.util.AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>—</dark_gray> <yellow>Waiting for network sync...</yellow>"),
+        1.0f,
+        BossBar.Color.YELLOW,
+        BossBar.Overlay.PROGRESS);
+    player.showBossBar(bar);
+    activeBossBars.put(uuid, bar);
+
+    // Periodic task: ping / find lobby every 4 seconds with backoff to prevent tight reconnect spam
     ScheduledTask task = plugin.getServer().getScheduler()
         .buildTask(plugin, () -> {
           if (!player.isActive() || !activeSessions.containsKey(uuid) || !waitingPlayers.contains(uuid)) {
@@ -430,7 +551,12 @@ public class LimboHandler {
             return;
           }
 
-          player.sendActionBar(Component.text("§6§lConnecting to network... §7(Searching for lobby)"));
+          if (pendingRedirects.contains(uuid)) {
+            return;
+          }
+
+          player.sendActionBar(com.bharatmc.login.util.AuthUtils.color(
+              "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Waiting for network sync... please hold.</gray>"));
 
           RegisteredServer target = plugin.findInitialServer();
           if (target != null) {
@@ -438,14 +564,18 @@ public class LimboHandler {
             releaseAndRedirect(player, target);
           }
         })
-        .repeat(2, TimeUnit.SECONDS)
+        .repeat(4, TimeUnit.SECONDS)
         .schedule();
 
-    waitingTasks.put(uuid, task);
+    ScheduledTask oldTask = waitingTasks.put(uuid, task);
+    if (oldTask != null) {
+      oldTask.cancel();
+    }
   }
 
   private void cleanupWaiting(Player player) {
     waitingPlayers.remove(player.getUniqueId());
+    pendingRedirects.remove(player.getUniqueId());
     ScheduledTask task = waitingTasks.remove(player.getUniqueId());
     if (task != null) {
       task.cancel();
@@ -454,6 +584,7 @@ public class LimboHandler {
 
   private void cleanup(Player player) {
     playersByName.remove(player.getUsername().toLowerCase(java.util.Locale.ROOT));
+    pendingRedirects.remove(player.getUniqueId());
     cleanupTimer(player);
     cleanupBossBar(player);
     cleanupKeepalive(player);
@@ -483,5 +614,60 @@ public class LimboHandler {
 
   public boolean isInLimbo(UUID uuid) {
     return activeSessions.containsKey(uuid);
+  }
+
+  public java.util.List<Player> getLimboPlayers() {
+    java.util.List<Player> list = new java.util.ArrayList<>();
+    for (UUID uuid : activeSessions.keySet()) {
+      plugin.getServer().getPlayer(uuid).ifPresent(list::add);
+    }
+    return list;
+  }
+
+  private void recordLimboDropOff() {
+    long now = System.currentTimeMillis();
+    limboDropOffTimestamps.add(now);
+
+    int windowSeconds = 60;
+    int threshold = 5;
+    long cutoff = now - (windowSeconds * 1000L);
+
+    // Evict old timestamps
+    while (!limboDropOffTimestamps.isEmpty()) {
+        Long first = limboDropOffTimestamps.peek();
+        if (first != null && first < cutoff) {
+            limboDropOffTimestamps.poll();
+        } else {
+            break;
+        }
+    }
+
+    int currentCount = limboDropOffTimestamps.size();
+    if (currentCount > threshold) {
+        // Collect lobby statuses asynchronously using proxy scheduler
+        plugin.getServer().getScheduler().buildTask(plugin, () -> {
+            com.google.gson.JsonObject lobbyStatuses = new com.google.gson.JsonObject();
+            for (String alias : new String[]{"hub", "lobby", "pvp-lobby", "queue"}) {
+                plugin.getServer().getServer(alias).ifPresent(srv -> {
+                    try {
+                        com.velocitypowered.api.proxy.server.ServerPing ping = srv.ping().get(1500, TimeUnit.MILLISECONDS);
+                        lobbyStatuses.addProperty(alias, ping.getDescriptionComponent() != null ? "Online" : "Responding");
+                    } catch (Exception e) {
+                        lobbyStatuses.addProperty(alias, "Offline / Unreachable (" + e.getClass().getSimpleName() + ")");
+                    }
+                });
+            }
+
+            if (plugin.getServerAnalyticsTask() != null) {
+                com.google.gson.JsonObject details = new com.google.gson.JsonObject();
+                details.addProperty("abandoned_sessions", currentCount);
+                details.addProperty("window_seconds", windowSeconds);
+                details.add("target_lobbies_status", lobbyStatuses);
+                details.addProperty("implication", "Players disconnecting while in Limbo waiting room. Backend lobbies may be crashing or unreachable.");
+
+                plugin.getServerAnalyticsTask().recordAlert("LIMBO_DROP_OFF", "WARNING", details);
+            }
+        }).schedule();
+    }
   }
 }

@@ -17,23 +17,23 @@ public class RegisterCommand extends BaseAuthCommand {
     @SuppressWarnings("unchecked")
     protected void executeCommand(Player player, String[] args) {
         if (args.length < 2) {
-            player.sendMessage(AuthUtils.color("§eUsage: /register <password> <password>"));
+            player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Usage:</gray> <gradient:#00C9FF:#92FE9D>/register <password> <password></gradient>"));
             return;
         }
         if (args[0].length() < 6) {
-            player.sendMessage(AuthUtils.color("§cPassword must be at least 6 characters!"));
+            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> <gray>Password must be at least 6 characters long.</gray>"));
             return;
         }
         if (args[0].length() > 64) {
-            player.sendMessage(AuthUtils.color("§cPassword must not exceed 64 characters!"));
+            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> <gray>Password must not exceed 64 characters.</gray>"));
             return;
         }
         if (!args[0].equals(args[1])) {
-            player.sendMessage(AuthUtils.color("§cPasswords do not match!"));
+            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> <gray>Passwords do not match! Please type the exact same password twice.</gray>"));
             return;
         }
         if (args[0].contains(" ")) {
-            player.sendMessage(AuthUtils.color("§cPassword must not contain spaces!"));
+            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> <gray>Password must not contain spaces.</gray>"));
             return;
         }
 
@@ -41,14 +41,14 @@ public class RegisterCommand extends BaseAuthCommand {
         final String ip = player.getRemoteAddress().getAddress().getHostAddress();
 
         if (com.bharatmc.login.util.ForbiddenPasswords.isForbidden(password)) {
-            player.sendMessage(AuthUtils.color("§cThis password is too common and weak. Please choose a more secure password."));
+            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SECURITY</gradient> <dark_gray>»</dark_gray> <gray>This password is too common or easily guessed. Please choose a stronger password.</gray>"));
             return;
         }
 
         boolean started = com.bharatmc.login.util.CancellableTask.runAsync(plugin, player.getUniqueId(), () -> {
             try {
                 if (plugin.getDatabaseManager().isRegistered(player.getUsername())) {
-                    player.sendMessage(AuthUtils.color("§cYou are already registered. Use /login <password>"));
+                    player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>You are already registered! Use</gray> <gradient:#00C9FF:#92FE9D>/login <password></gradient>"));
                     return;
                 }
 
@@ -58,8 +58,11 @@ public class RegisterCommand extends BaseAuthCommand {
                     int maxAccounts = security != null ? (int) security.getOrDefault("max-accounts-per-ip", 1) : 1;
                     List<String> existing = plugin.getDatabaseManager().getActivePlayersByIP(ip);
                     if (blockRegistrations && existing.size() >= maxAccounts) {
+                        if (plugin.getRedisManager() != null) {
+                            plugin.getRedisManager().execute(cmd -> cmd.hincrby("analytics:security_events", "alt_limit_blocks", 1));
+                        }
                         String usernames = String.join(", ", existing);
-                        player.sendMessage(AuthUtils.color("§cYou have too many accounts, alts are not allowed in this server! Please use your existing account(s) to login: §f" + usernames));
+                        player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ ACCOUNT LIMIT</gradient> <dark_gray>»</dark_gray> <gray>You have already registered an account on this connection (Max: " + maxAccounts + ").</gray>\n<gray>Please log in with your existing account:</gray> <yellow>" + usernames + "</yellow>"));
                         return;
                     }
                 }
@@ -68,6 +71,10 @@ public class RegisterCommand extends BaseAuthCommand {
                 plugin.getDatabaseManager().register(player.getUniqueId(), player.getUsername(), hash, ip, "cracked");
                 plugin.getDatabaseManager().setAccountType(player.getUniqueId(), "cracked");
                 plugin.getRedisManager().setSession(player.getUsername(), ip);
+
+                if (plugin.getRedisManager() != null) {
+                    plugin.getRedisManager().execute(cmd -> cmd.hincrby("analytics:auth_funnel", "successful_registers", 1));
+                }
 
                 int loggedAccounts = plugin.getDatabaseManager().getAccountsLoggedFromIpInLast12Hours(ip);
                 if (loggedAccounts > 5) {
@@ -78,15 +85,17 @@ public class RegisterCommand extends BaseAuthCommand {
                     }
                 }
 
-                player.sendMessage(AuthUtils.color("§aSuccessfully registered! Sending you to the lobby..."));
+                player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <green>Successfully registered! Sending you to the lobby...</green>"));
                 com.bharatmc.login.util.RedirectUtil.releaseAndRedirect(player, plugin);
-            } catch (RuntimeException e) {
-                player.sendMessage(AuthUtils.color("§cAuthentication servers are currently down for maintenance. Please try again later."));
+            } catch (Throwable t) {
+                plugin.getLogger().error("Authentication database/backend sync error during registration for " + player.getUsername(), t);
+                player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Authentication server is syncing. Please hold on and try registering again in a moment.</gray>"));
+                player.sendActionBar(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <yellow>Network syncing... please retry /register.</yellow>"));
             }
         });
 
         if (!started) {
-            player.sendMessage(AuthUtils.color("§cPlease wait for your previous request to process..."));
+            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> <gray>Please wait for your previous request to process...</gray>"));
         }
     }
 }

@@ -15,11 +15,11 @@ public class LoginCommand extends BaseAuthCommand {
     @Override
     protected void executeCommand(Player player, String[] args) {
         if (args.length < 1) {
-            player.sendMessage(AuthUtils.color("§eUsage: /login <password>"));
+            player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Usage:</gray> <gradient:#00C9FF:#92FE9D>/login <password></gradient>"));
             return;
         }
         if (args[0].length() > 64) {
-            player.sendMessage(AuthUtils.color("§cPassword is too long!"));
+            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> <gray>Password is too long (maximum 64 characters).</gray>"));
             return;
         }
 
@@ -32,19 +32,22 @@ public class LoginCommand extends BaseAuthCommand {
                 String hash = plugin.getDatabaseManager().getPasswordHash(player.getUsername());
                 if (hash == null) {
                     if (plugin.getDatabaseManager().isRegistered(player.getUsername())) {
-                        player.sendMessage(AuthUtils.color("§cYour account is set to Premium/Bedrock auto-login. Please join with a verified account."));
+                        player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>Your account is set to Premium/Bedrock automatic login. Please join using your verified account.</gray>"));
                     } else {
-                        player.sendMessage(AuthUtils.color("§cYou are not registered. Use /register <password> <password>"));
+                        player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>You are not registered yet! Use</gray> <gradient:#00C9FF:#92FE9D>/register <password> <password></gradient>"));
                     }
                     return;
                 }
 
                 // Wrong password
                 if (!AuthUtils.verifyPassword(hash, passwordInput)) {
+                    if (plugin.getRedisManager() != null) {
+                        plugin.getRedisManager().execute(cmd -> cmd.hincrby("analytics:security_events", "wrong_passwords", 1));
+                    }
                     if (plugin.getRedisManager().incrementLoginAttempts(ip)) {
-                        player.disconnect(AuthUtils.color("§cToo many failed attempts. Your IP is temporarily blocked."));
+                        player.disconnect(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ LOGIN ATTEMPTS EXCEEDED</gradient>\n\n<gray>Too many incorrect password attempts.</gray>\n<dark_gray>Please wait 5 minutes before trying again or join our Discord for account recovery.</dark_gray>"));
                     } else {
-                        player.sendMessage(AuthUtils.color("§cIncorrect password!"));
+                        player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>Incorrect password! Please double-check caps lock and try again.</gray>"));
                     }
                     return;
                 }
@@ -53,22 +56,22 @@ public class LoginCommand extends BaseAuthCommand {
                 String secret = plugin.getDatabaseManager().get2FASecret(player.getUsername());
                 if (secret != null) {
                     if (codeInput == null) {
-                        player.sendMessage(AuthUtils.color("§6[2FA] §eThis account has 2FA enabled."));
-                        player.sendMessage(AuthUtils.color("§eUse: §f/login <password> <2fa-code>"));
+                        player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ 2FA</gradient> <dark_gray>»</dark_gray> <yellow>Two-Factor Authentication is enabled on this account.</yellow>"));
+                        player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ 2FA</gradient> <dark_gray>»</dark_gray> <gray>Please use:</gray> <gradient:#00C9FF:#92FE9D>/login <password> <6-digit-code></gradient>"));
                         return;
                     }
                     try {
                         int code = Integer.parseInt(codeInput);
                         // Replay protection: reject if this exact code was already consumed
                         if (plugin.getRedisManager().isTotpCodeUsed(player.getUsername(), code)) {
-                            player.sendMessage(AuthUtils.color("§c[2FA] This code was already used. Wait for the next code."));
+                            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>This 2FA code was already used. Please wait for the next code on your authenticator app.</gray>"));
                             return;
                         }
                         if (!new GoogleAuthenticator().authorize(secret, code)) {
                             if (plugin.getRedisManager().incrementLoginAttempts(ip)) {
-                                player.disconnect(AuthUtils.color("§cToo many failed 2FA attempts. Your IP is temporarily blocked."));
+                                player.disconnect(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA ATTEMPTS EXCEEDED</gradient>\n\n<gray>Too many invalid 2FA attempts.</gray>\n<dark_gray>Please wait 5 minutes and verify the time on your authenticator device.</dark_gray>"));
                             } else {
-                                player.sendMessage(AuthUtils.color("§c[2FA] Invalid code! Use: /login <password> <2fa-code>"));
+                                player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>Invalid 2FA code! Use:</gray> <gradient:#00C9FF:#92FE9D>/login <password> <2fa-code></gradient>"));
                             }
                             return;
                         }
@@ -76,9 +79,9 @@ public class LoginCommand extends BaseAuthCommand {
                         plugin.getRedisManager().markTotpCodeUsed(player.getUsername(), code);
                     } catch (NumberFormatException e) {
                         if (plugin.getRedisManager().incrementLoginAttempts(ip)) {
-                            player.disconnect(AuthUtils.color("§cToo many failed 2FA attempts. Your IP is temporarily blocked."));
+                            player.disconnect(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA ATTEMPTS EXCEEDED</gradient>\n\n<gray>Too many invalid 2FA attempts.</gray>\n<dark_gray>Please check your authenticator code.</dark_gray>"));
                         } else {
-                            player.sendMessage(AuthUtils.color("§c[2FA] Code must be 6 digits."));
+                            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>2FA code must be exactly 6 numbers.</gray>"));
                         }
                         return;
                     }
@@ -110,15 +113,17 @@ public class LoginCommand extends BaseAuthCommand {
                     }
                 }
 
-                player.sendMessage(AuthUtils.color("§aLogin successful! Redirecting..."));
+                player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <green>Login successful! Sending you to the lobby...</green>"));
                 com.bharatmc.login.util.RedirectUtil.releaseAndRedirect(player, plugin);
-            } catch (RuntimeException e) {
-                player.sendMessage(AuthUtils.color("§cAuthentication servers are currently down for maintenance. Please try again later."));
+            } catch (Throwable t) {
+                plugin.getLogger().error("Authentication database/backend sync error for " + player.getUsername(), t);
+                player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Authentication server is syncing. Please hold on and try logging in again in a moment.</gray>"));
+                player.sendActionBar(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <yellow>Network syncing... please retry /login.</yellow>"));
             }
         });
         
         if (!started) {
-            player.sendMessage(AuthUtils.color("§cPlease wait for your previous request to process..."));
+            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> <gray>Please wait for your previous request to process...</gray>"));
         }
     }
 }

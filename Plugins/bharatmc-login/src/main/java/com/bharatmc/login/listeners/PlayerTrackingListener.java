@@ -92,7 +92,7 @@ public class PlayerTrackingListener {
             .map(s -> s.getServerInfo().getName())
             .orElse("unknown");
 
-        sendPlayerUpdate(player, serverName, "logout", playerType, reason);
+        sendPlayerUpdate(player, serverName, "disconnect", playerType, reason);
     }
 
     private void sendPlayerUpdate(Player player, String server, String action, String playerType) {
@@ -138,6 +138,7 @@ public class PlayerTrackingListener {
                 // Both keys provided for backwards compatibility and direct RedisService handling
                 json.addProperty("action", action);
                 json.addProperty("username", username);
+                json.addProperty("player", username);
                 json.addProperty("minecraft_username", username);
                 json.addProperty("server", server);
                 json.addProperty("uuid", uuid);
@@ -149,8 +150,13 @@ public class PlayerTrackingListener {
                 }
 
                 if (plugin.getRedisManager() != null && plugin.getRedisManager().getRedisClient() != null) {
+                    String payloadStr = json.toString();
                     plugin.getRedisManager().execute(cmd -> {
-                        cmd.publish("bharatmc:login:events", json.toString());
+                        cmd.publish("bharatmc:login:events", payloadStr);
+                        cmd.publish("bharatsync:login:events", payloadStr);
+                        if ("disconnect".equalsIgnoreCase(action) && reason != null) {
+                            cmd.hincrby("analytics:churn_reasons", reason, 1);
+                        }
                     });
                     plugin.debug("[SessionDebug] Redis published {} for {} (1-2ms instant{})", action, username, reason != null ? " | reason=" + reason : "");
                 } else {
