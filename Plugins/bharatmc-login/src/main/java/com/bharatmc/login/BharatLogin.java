@@ -201,7 +201,7 @@ public class BharatLogin {
             server.getEventManager().register(this, this.playerTrackingListener);
 
             logger.info("=========================================");
-            logger.info("🟢 BHARAT-LOGIN v5.0.0 - PHASE 22 ACTIVE 🟢");
+            logger.info("🟢 BHARAT-LOGIN v5.0.0 - PHASE 23 ACTIVE 🟢");
             logger.info("=========================================");
 
             logger.info("BharatMC-Login: Ready.");
@@ -688,8 +688,8 @@ public class BharatLogin {
         }).schedule();
     }
 
-    @Subscribe(order = com.velocitypowered.api.event.PostOrder.LAST)
-    public void onPlayerDisconnect(com.velocitypowered.api.event.connection.DisconnectEvent event) {
+    @Subscribe
+    public void onPlayerDisconnect(DisconnectEvent event) {
         String eventUsername = (event != null && event.getPlayer() != null) ? event.getPlayer().getUsername() : "unknown";
         System.out.println("[RawDebug] MAIN CLASS caught DisconnectEvent for " + eventUsername);
         try {
