@@ -87,14 +87,14 @@ public class CoinShopMessageListener implements PluginMessageListener {
                 // Guard against simulated/glitched transactions
                 if (pp == null) {
                     plugin.getLogger().warning("[CoinShop] Received TakeCoinsResult for player " + target.getName() + " but no pending purchase was registered!");
-                    com.sryel.bharatcore.utils.CC.send(target, "<red>✘ <white>Transaction cancelled: <gray>No pending purchase found.");
+                    com.sryel.bharatcore.utils.CC.send(target, "<error>✘ <white>Transaction cancelled: <gray>No pending purchase found.");
                     target.playSound(target.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
                     return;
                 }
 
                 if (!success) {
                     com.sryel.bharatcore.utils.CC.send(target,
-                        "<red>✘ <white>Transaction failed: <gray>" + msg);
+                        "<error>✘ <white>Transaction failed: <gray>" + msg);
                     target.playSound(target.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
                     return;
                 }
@@ -114,7 +114,7 @@ public class CoinShopMessageListener implements PluginMessageListener {
 
                 // Success feedback
                 com.sryel.bharatcore.utils.CC.send(target,
-                    "<green>✔ <white>Unlocked <yellow>" + label + "<white>!");
+                    "<success>✔ <white>Unlocked <warning>" + label + "<white>!");
                 target.playSound(target.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f);
 
                 // Re-open menu or any other caller hook

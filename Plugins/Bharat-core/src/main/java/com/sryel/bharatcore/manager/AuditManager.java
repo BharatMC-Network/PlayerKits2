@@ -74,9 +74,9 @@ public class AuditManager {
                                   detailsLower.contains(" /lp ") || detailsLower.startsWith("/lp ") ||
                                   detailsLower.contains(" /luckperms ") || detailsLower.startsWith("/luckperms ");
             String color = (action.equals("CONSOLE_CMD") || action.equals("PLAYER_CMD") || action.equals("OP_CMD")) && isDangerous
-                           ? "&4&lALERT " : "&8[&cAudit&8] ";
+                           ? "&4&lALERT " : "<neutral>[<error>Audit<neutral>] ";
             
-            net.kyori.adventure.text.Component broadcast = CC.parseMixed(color + "&7" + name + " &f" + action + " &7" + details);
+            net.kyori.adventure.text.Component broadcast = CC.parseMixed(color + "<neutral>" + name + " <highlight>" + action + " <neutral>" + details);
             for (Player p : Bukkit.getOnlinePlayers()) {
                 if (p.hasPermission("bharatcore.audit.view")) {
                     p.sendMessage(broadcast);

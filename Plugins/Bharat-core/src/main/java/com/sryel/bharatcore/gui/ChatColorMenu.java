@@ -91,13 +91,13 @@ public class ChatColorMenu implements BaseMenu {
         // Close Button
         inventory.setItem(cfg.getInt("close-button.slot", 31), 
             new ItemBuilder(Material.matchMaterial(cfg.getString("close-button.material", "BARRIER")))
-            .name(cfg.getString("close-button.name", "<red><bold>CLOSE"))
+            .name(cfg.getString("close-button.name", "<error><bold>CLOSE"))
             .lore(cfg.getStringList("close-button.lore").toArray(new String[0])).build());
 
         // Reset Button
         inventory.setItem(cfg.getInt("reset-button.slot", 30), 
             new ItemBuilder(Material.matchMaterial(cfg.getString("reset-button.material", "CAULDRON")))
-            .name(cfg.getString("reset-button.name", "<red><bold>RESET COLOR"))
+            .name(cfg.getString("reset-button.name", "<error><bold>RESET COLOR"))
             .lore(cfg.getStringList("reset-button.lore").toArray(new String[0])).build());
 
         // Switch Button (Now visible in all modes)
@@ -105,13 +105,13 @@ public class ChatColorMenu implements BaseMenu {
         String switchName;
         String nextType;
         if (type.equals("all")) {
-            switchName = "<yellow><bold>VIEW SOLID COLORS";
+            switchName = "<warning><bold>VIEW SOLID COLORS";
             nextType = "colors";
         } else if (type.equals("colors")) {
             switchName = cfg.getString(switchPath + ".name_solid", "<gradient:#FFD700:#FFA500><bold>VIEW GRADIENTS");
             nextType = "gradients";
         } else {
-            switchName = cfg.getString(switchPath + ".name_gradient", "<green><bold>VIEW ALL TYPES");
+            switchName = cfg.getString(switchPath + ".name_gradient", "<success><bold>VIEW ALL TYPES");
             nextType = "all";
         }
         
@@ -124,12 +124,12 @@ public class ChatColorMenu implements BaseMenu {
         int toggleSlot = cfg.getInt("toggle-button.slot", 51);
         if (showAll) {
             inventory.setItem(toggleSlot, new ItemBuilder(Material.GRAY_DYE)
-                    .name("<yellow><bold>SHOW UNLOCKED ONLY")
-                    .lore("<gray>Current: <white>Showing All " + (type.equals("colors") ? "Solid" : (type.equals("gradients") ? "Gradients" : "Types")), "<yellow>Click to view all your unlocked colors!").build());
+                    .name("<warning><bold>SHOW UNLOCKED ONLY")
+                    .lore("<gray>Current: <white>Showing All " + (type.equals("colors") ? "Solid" : (type.equals("gradients") ? "Gradients" : "Types")), "<warning>Click to view all your unlocked colors!").build());
         } else {
             inventory.setItem(toggleSlot, new ItemBuilder(Material.LIME_DYE)
-                    .name("<green><bold>SHOW ALL COLORS")
-                    .lore("<gray>Current: <white>Unlocked " + (type.equals("colors") ? "Solid" : (type.equals("gradients") ? "Gradients" : "Types")), "<yellow>Click to browse all locked & unlocked!").build());
+                    .name("<success><bold>SHOW ALL COLORS")
+                    .lore("<gray>Current: <white>Unlocked " + (type.equals("colors") ? "Solid" : (type.equals("gradients") ? "Gradients" : "Types")), "<warning>Click to browse all locked & unlocked!").build());
         }
 
         String equippedColorId = BharatCore.getInstance().getChatColorManager().getEquipped(player.getUniqueId());
@@ -171,7 +171,7 @@ public class ChatColorMenu implements BaseMenu {
                     
                     if (unlocked || hasPerm) {
                         lore.add("");
-                        lore.add(" <dark_gray>- <gray>Status: <green>[UNLOCKED]");
+                        lore.add(" <dark_gray>- <gray>Status: <success>[UNLOCKED]");
                     } else {
                         List<String> statusLines = new ArrayList<>(cfg.getStringList("status-lores.locked"));
                         if (itemCfg.contains("price")) {
@@ -184,7 +184,7 @@ public class ChatColorMenu implements BaseMenu {
                     }
                     
                     if (colorId.equals(equippedColorId)) {
-                        lore.add(" <dark_gray>- <gray>Equipped: <green>Yes");
+                        lore.add(" <dark_gray>- <gray>Equipped: <success>Yes");
                     }
 
                     ItemStack item = new ItemBuilder(mat != null ? mat : Material.NAME_TAG)
@@ -220,7 +220,7 @@ public class ChatColorMenu implements BaseMenu {
                     List<String> lore = new ArrayList<>(itemCfg.getStringList("lore"));
                     if (unlocked || hasPerm) {
                         lore.add("");
-                        lore.add(" <dark_gray>- <gray>Status: <green>[UNLOCKED]");
+                        lore.add(" <dark_gray>- <gray>Status: <success>[UNLOCKED]");
                     } else {
                         List<String> statusLines = new ArrayList<>(cfg.getStringList("status-lores.locked"));
                         if (itemCfg.contains("price")) {
@@ -233,7 +233,7 @@ public class ChatColorMenu implements BaseMenu {
                     }
                     
                     if (colorId.equals(equippedColorId)) {
-                        lore.add(" <dark_gray>- <gray>Equipped: <green>Yes");
+                        lore.add(" <dark_gray>- <gray>Equipped: <success>Yes");
                     }
 
                     ItemStack item = new ItemBuilder(mat != null ? mat : Material.NAME_TAG)
@@ -265,7 +265,7 @@ public class ChatColorMenu implements BaseMenu {
 
         if (slot == cfg.getInt("reset-button.slot", 30)) {
             BharatCore.getInstance().getChatColorManager().unequip(player.getUniqueId());
-            CC.send(player, "<green>Your chat color has been reset to default!");
+            CC.send(player, "<success>Your chat color has been reset to default!");
             player.closeInventory();
             return;
         }
@@ -330,13 +330,13 @@ public class ChatColorMenu implements BaseMenu {
                     com.sryel.bharatcore.utils.SchedulerUtil.runSync(this::open);
                 });
             } else {
-                CC.send(player, "<red>You have not unlocked this chat color!");
+                CC.send(player, "<error>You have not unlocked this chat color!");
             }
             return;
         }
 
         BharatCore.getInstance().getChatColorManager().equip(player.getUniqueId(), colorId);
-        CC.send(player, "<green>Equipped Chat Color: " + colorId + "<green>!");
+        CC.send(player, "<success>Equipped Chat Color: " + colorId + "<success>!");
         player.closeInventory();
     }
 
@@ -358,11 +358,11 @@ public class ChatColorMenu implements BaseMenu {
         
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("§c[x] Reset Color");
+        form.button("<error>[x] Reset Color");
         actions.add(() -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
                 BharatCore.getInstance().getChatColorManager().unequip(player.getUniqueId());
-                CC.send(player, "<green>Your chat color has been reset to default!");
+                CC.send(player, "<success>Your chat color has been reset to default!");
             });
         });
 
@@ -371,10 +371,10 @@ public class ChatColorMenu implements BaseMenu {
         else if (type.equals("colors")) next = "gradients";
         else next = "all";
         
-        form.button("§eSwitch Type");
+        form.button("<warning>Switch Type");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> new ChatColorMenu(player, next, showAll).open()));
 
-        form.button(showAll ? "§aShow Unlocked Only" : "§eShow All Colors");
+        form.button(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Colors");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> new ChatColorMenu(player, "all", !showAll).open()));
 
         String equippedColorId = BharatCore.getInstance().getChatColorManager().getEquipped(player.getUniqueId());
@@ -399,19 +399,19 @@ public class ChatColorMenu implements BaseMenu {
                 String displayName = CC.stripAll(itemCfg.getString("name", colorId));
                 
                 if (colorId.equals(equippedColorId)) {
-                    form.button("§a[E] " + displayName + "\n§8Equipped");
+                    form.button("<success>[E] " + displayName + "\n<neutral>Equipped");
                 } else if (unlocked || hasPerm) {
-                    form.button("§a[✔] " + displayName + "\n§8Unlocked");
+                    form.button("<success>[✔] " + displayName + "\n<neutral>Unlocked");
                 } else {
                     int price = itemCfg.getInt("price", 0);
-                    form.button(displayName + "\n§6Price: " + price + " Coins");
+                    form.button(displayName + "\n<primary>Price: " + price + " Coins");
                 }
 
                 actions.add(() -> {
                     if (unlocked || hasPerm) {
                         com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
                             BharatCore.getInstance().getChatColorManager().equip(player.getUniqueId(), colorId);
-                            CC.send(player, "<green>Equipped Chat Color: " + colorId + "<green>!");
+                            CC.send(player, "<success>Equipped Chat Color: " + colorId + "<success>!");
                         });
                     } else {
                         if (itemCfg.contains("price") && BharatCore.getInstance().isModuleEnabled("coinshop")) {
@@ -438,7 +438,7 @@ public class ChatColorMenu implements BaseMenu {
                             });
                         } else {
                             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
-                                CC.send(player, "<red>You have not unlocked this chat color!");
+                                CC.send(player, "<error>You have not unlocked this chat color!");
                             });
                         }
                     }

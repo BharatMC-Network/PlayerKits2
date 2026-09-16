@@ -25,7 +25,7 @@ public class EmojiCommands {
     public void listEmojis(Player player) {
         ConfigurationSection emojiSection = plugin.getConfig().getConfigurationSection("chat-settings.emojis");
         if (emojiSection == null) {
-            CC.send(player, "<red>No emojis are currently configured.");
+            CC.send(player, "<error>No emojis are currently configured.");
             return;
         }
 
@@ -37,9 +37,9 @@ public class EmojiCommands {
             String emojiChar = emojiSection.getString(key, key);
             
             if (player.hasPermission("bharatcore.emoji.*") || player.hasPermission("bharatcore.emoji." + stripped)) {
-                available.add("<yellow>" + key + " <gray>→ <white>" + emojiChar);
+                available.add("<warning>" + key + " <gray>→ <white>" + emojiChar);
             } else {
-                locked.add("<gray><st>" + key + " (" + emojiChar + ")</st> <red>✘");
+                locked.add("<gray><st>" + key + " (" + emojiChar + ")</st> <error>✘");
             }
         }
 
@@ -51,13 +51,13 @@ public class EmojiCommands {
             CC.send(player, "  <gray>No emojis found.");
         } else {
             if (!available.isEmpty()) {
-                CC.send(player, "  <green><bold>AVAILABLE:");
+                CC.send(player, "  <success><bold>AVAILABLE:");
                 for (String s : available) CC.send(player, "  <dark_gray>• " + s);
             }
             
             if (!locked.isEmpty()) {
                 if (!available.isEmpty()) CC.send(player, "");
-                CC.send(player, "  <red><bold>LOCKED <gray>(Requires rank):");
+                CC.send(player, "  <error><bold>LOCKED <gray>(Requires rank):");
                 for (String s : locked) CC.send(player, "  <dark_gray>• " + s);
             }
         }
@@ -71,7 +71,7 @@ public class EmojiCommands {
     public void showEmojiInfo(Player player) {
         ConfigurationSection emojiSection = plugin.getConfig().getConfigurationSection("chat-settings.emojis");
         if (emojiSection == null) {
-            CC.send(player, "<red>No emojis are currently configured.");
+            CC.send(player, "<error>No emojis are currently configured.");
             return;
         }
 
@@ -86,9 +86,9 @@ public class EmojiCommands {
 
         CC.send(player, "<dark_gray>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
         CC.send(player, "  <#7AFB00><bold>Emoji Status:");
-        CC.send(player, "  <gray>• Your Access: <green>" + availableCount + " <gray>/ <white>" + total);
+        CC.send(player, "  <gray>• Your Access: <success>" + availableCount + " <gray>/ <white>" + total);
         CC.send(player, "");
-        CC.send(player, "  <gray>Use <yellow>/emojis <gray>to see the full list.");
+        CC.send(player, "  <gray>Use <warning>/emojis <gray>to see the full list.");
         CC.send(player, "<dark_gray>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     }
 }

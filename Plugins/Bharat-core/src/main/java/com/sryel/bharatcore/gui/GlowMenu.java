@@ -52,12 +52,12 @@ public class GlowMenu implements BaseMenu {
         int toggleSlot = config.getInt("toggle-button.slot", 27);
         if (showAll) {
             inventory.setItem(toggleSlot, new ItemBuilder(Material.GRAY_DYE)
-                    .name("<yellow><bold>SHOW UNLOCKED ONLY")
-                    .lore("<gray>Current: <white>Showing All", "<yellow>Click to hide locked glows!").build());
+                    .name("<warning><bold>SHOW UNLOCKED ONLY")
+                    .lore("<gray>Current: <white>Showing All", "<warning>Click to hide locked glows!").build());
         } else {
             inventory.setItem(toggleSlot, new ItemBuilder(Material.LIME_DYE)
-                    .name("<green><bold>SHOW ALL GLOWS")
-                    .lore("<gray>Current: <white>Unlocked Only", "<yellow>Click to show all glows!").build());
+                    .name("<success><bold>SHOW ALL GLOWS")
+                    .lore("<gray>Current: <white>Unlocked Only", "<warning>Click to show all glows!").build());
         }
 
         // Colors
@@ -85,7 +85,7 @@ public class GlowMenu implements BaseMenu {
                         .name(displayName);
 
                 if (isCurrent) {
-                    builder.lore(config.getString("status-lores.currently-selected", "<green>✔ Currently selected"));
+                    builder.lore(config.getString("status-lores.currently-selected", "<success>✔ Currently selected"));
                     builder.glow();
                 } else if (hasPerm) {
                     builder.lore(config.getString("status-lores.click-to-select", "<gray>Left-Click to select this color!"));
@@ -117,7 +117,7 @@ public class GlowMenu implements BaseMenu {
             if (dlSlot >= 0 && dlSlot < inventory.getSize()) {
                 Material dlMat = Material.matchMaterial(config.getString("disable-button.material", "BARRIER"));
                 inventory.setItem(dlSlot, new ItemBuilder(dlMat != null ? dlMat : Material.BARRIER)
-                        .name(config.getString("disable-button.name", "<red><bold>DISABLE GLOW"))
+                        .name(config.getString("disable-button.name", "<error><bold>DISABLE GLOW"))
                         .lore(config.getStringList("disable-button.lore").toArray(new String[0]))
                         .build());
             }
@@ -140,16 +140,16 @@ public class GlowMenu implements BaseMenu {
 
         java.util.List<Runnable> actions = new java.util.ArrayList<>();
 
-        form.button("§c[x] Disable Glow");
+        form.button("<error>[x] Disable Glow");
         actions.add(() -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
                 BharatCore.getInstance().getGlowManager().disableGlow(player);
-                CC.send(player, "<dark_gray>» <gray>Your glow has been <red>disabled<gray>.");
+                CC.send(player, "<dark_gray>» <gray>Your glow has been <error>disabled<gray>.");
                 player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1f, 1f);
             });
         });
 
-        form.button(showAll ? "§aShow Unlocked Only" : "§eShow All Glows");
+        form.button(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Glows");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> new GlowMenu(player, !showAll).open()));
 
         ConfigurationSection colorsSection = config.getConfigurationSection("colors");
@@ -169,12 +169,12 @@ public class GlowMenu implements BaseMenu {
                 boolean isCurrent = colorId.equalsIgnoreCase(currentActive);
                 
                 if (isCurrent) {
-                    form.button("§a[E] " + displayName + "\n§8Equipped");
+                    form.button("<success>[E] " + displayName + "\n<neutral>Equipped");
                 } else if (hasPerm) {
-                    form.button("§a[✔] " + displayName + "\n§8Unlocked");
+                    form.button("<success>[✔] " + displayName + "\n<neutral>Unlocked");
                 } else {
                     int price = node.getInt("price", 0);
-                    form.button(displayName + "\n§6Price: " + price + " Coins");
+                    form.button(displayName + "\n<primary>Price: " + price + " Coins");
                 }
 
                 actions.add(() -> {
@@ -209,7 +209,7 @@ public class GlowMenu implements BaseMenu {
                             });
                         } else {
                             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
-                                CC.send(player, "<red>You don't have permission for this color!");
+                                CC.send(player, "<error>You don't have permission for this color!");
                                 player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
                             });
                         }
@@ -263,7 +263,7 @@ public class GlowMenu implements BaseMenu {
         if (slot == config.getInt("disable-button.slot", 31)) {
             BharatCore.getInstance().getGlowManager().disableGlow(player);
             player.closeInventory();
-            CC.send(player, "<dark_gray>» <gray>Your glow has been <red>disabled<gray>.");
+            CC.send(player, "<dark_gray>» <gray>Your glow has been <error>disabled<gray>.");
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1f, 1f);
             return;
         }
@@ -301,7 +301,7 @@ public class GlowMenu implements BaseMenu {
                     com.sryel.bharatcore.utils.SchedulerUtil.runSync(this::open);
                 });
             } else {
-                CC.send(player, "<red>You don't have permission for this color!");
+                CC.send(player, "<error>You don't have permission for this color!");
                 player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
             }
             return;

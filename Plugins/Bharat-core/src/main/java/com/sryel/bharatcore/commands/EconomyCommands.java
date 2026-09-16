@@ -22,14 +22,14 @@ public class EconomyCommands {
     @Description("Check your balance or another player's balance")
     public void balance(CommandSender sender, @Optional @Suggest("@players") OfflinePlayer target) {
         if (!plugin.isModuleEnabled("economy")) {
-            CC.send(sender, "<red>The economy module is disabled.");
+            CC.send(sender, "<error>The economy module is disabled.");
             return;
         }
 
         OfflinePlayer player = (target == null && sender instanceof Player) ? (Player) sender : target;
 
         if (player == null) {
-            CC.send(sender, "<red>Usage: /balance <player>");
+            CC.send(sender, "<error>Usage: /balance <player>");
             return;
         }
 
@@ -59,7 +59,7 @@ public class EconomyCommands {
     @Description("View the top wealthiest players")
     public void baltop(CommandSender sender, @Default("1") int page) {
         if (!plugin.isModuleEnabled("economy")) {
-            CC.send(sender, "<red>The economy module is disabled.");
+            CC.send(sender, "<error>The economy module is disabled.");
             return;
         }
 
@@ -69,13 +69,13 @@ public class EconomyCommands {
         CC.send(sender, "<#ffe474>Fetching top balances...");
         plugin.getEconomyManager().getTopBalances(100).thenAccept(top -> {
             if (top.isEmpty()) {
-                CC.send(sender, "<red>No data found.");
+                CC.send(sender, "<error>No data found.");
                 return;
             }
 
             int totalPages = (int) Math.ceil(top.size() / (double) limit);
             if (page > totalPages) {
-                CC.send(sender, "<red>Page " + page + " does not exist. Total pages: " + totalPages);
+                CC.send(sender, "<error>Page " + page + " does not exist. Total pages: " + totalPages);
                 return;
             }
 
@@ -104,12 +104,12 @@ public class EconomyCommands {
     @Description("Pay money to another player")
     public void pay(Player sender, @Suggest("@players") String targetName, @revxrsal.commands.annotation.Optional String amountStr) {
         if (!plugin.isModuleEnabled("economy")) {
-            CC.send(sender, "<red>The economy module is disabled.");
+            CC.send(sender, "<error>The economy module is disabled.");
             return;
         }
 
         if (sender.getName().equalsIgnoreCase(targetName)) {
-            CC.send(sender, "<red>You cannot pay yourself!");
+            CC.send(sender, "<error>You cannot pay yourself!");
             return;
         }
 
@@ -122,13 +122,13 @@ public class EconomyCommands {
 
         double amount = plugin.getEconomyManager().parse(amountStr);
         if (amount <= 0) {
-            CC.send(sender, "<red>Invalid amount! (Use numbers or suffixes like 1k, 1M)");
+            CC.send(sender, "<error>Invalid amount! (Use numbers or suffixes like 1k, 1M)");
             sender.playSound(sender.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
             return;
         }
 
         if (!plugin.getEconomyManager().has(sender.getUniqueId(), amount)) {
-            CC.send(sender, "<red>Insufficient funds!");
+            CC.send(sender, "<error>Insufficient funds!");
             sender.playSound(sender.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
             return;
         }
@@ -138,8 +138,8 @@ public class EconomyCommands {
         if (target != null) {
             var targetProfile = plugin.getProfileManager().getProfile(target.getUniqueId());
             if (targetProfile != null && !targetProfile.isPaymentsEnabled()) {
-                CC.send(sender, "<red>That player has their payments disabled.");
-                sender.sendActionBar(CC.parseMixed("<red>That player has their payments disabled."));
+                CC.send(sender, "<error>That player has their payments disabled.");
+                sender.sendActionBar(CC.parseMixed("<error>That player has their payments disabled."));
                 sender.playSound(sender.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
                 return;
             }
@@ -148,8 +148,8 @@ public class EconomyCommands {
             plugin.getEconomyManager().deposit(target.getUniqueId(), amount, "PAY", sender.getUniqueId());
 
             String formatted = plugin.getEconomyManager().format(amount);
-            CC.send(sender, "<green>You paid <white>" + formatted + " <green>to <white>" + target.getName() + "<green>.");
-            CC.send(target, "<green>You received <white>" + formatted + " <green>from <white>" + sender.getName() + "<green>.");
+            CC.send(sender, "<success>You paid <white>" + formatted + " <success>to <white>" + target.getName() + "<success>.");
+            CC.send(target, "<success>You received <white>" + formatted + " <success>from <white>" + sender.getName() + "<success>.");
             
             target.playSound(target.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
         } else {
@@ -158,7 +158,7 @@ public class EconomyCommands {
                 java.util.UUID targetUuid = plugin.getDatabaseManager().getUUIDFromName(targetName);
                 if (targetUuid == null) {
                     plugin.getServer().getScheduler().runTask(plugin, () -> {
-                        CC.send(sender, "<red>Player not found.");
+                        CC.send(sender, "<error>Player not found.");
                         sender.playSound(sender.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
                     });
                     return;
@@ -176,8 +176,8 @@ public class EconomyCommands {
 
                 if (!paymentsEnabled.get()) {
                     plugin.getServer().getScheduler().runTask(plugin, () -> {
-                        CC.send(sender, "<red>That player has their payments disabled.");
-                        sender.sendActionBar(CC.parseMixed("<red>That player has their payments disabled."));
+                        CC.send(sender, "<error>That player has their payments disabled.");
+                        sender.sendActionBar(CC.parseMixed("<error>That player has their payments disabled."));
                         sender.playSound(sender.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
                     });
                     return;
@@ -186,14 +186,14 @@ public class EconomyCommands {
                 plugin.getServer().getScheduler().runTask(plugin, () -> {
                     // Double check funds again since it's now back on main thread
                     if (!plugin.getEconomyManager().has(sender.getUniqueId(), amount)) {
-                        CC.send(sender, "<red>Insufficient funds!");
+                        CC.send(sender, "<error>Insufficient funds!");
                         return;
                     }
                     plugin.getEconomyManager().withdraw(sender.getUniqueId(), amount, "PAY", targetUuid);
                     plugin.getEconomyManager().deposit(targetUuid, amount, "PAY", sender.getUniqueId());
 
                     String formatted = plugin.getEconomyManager().format(amount);
-                    CC.send(sender, "<green>You paid <white>" + formatted + " <green>to <white>" + targetName + "<green>.");
+                    CC.send(sender, "<success>You paid <white>" + formatted + " <success>to <white>" + targetName + "<success>.");
                     
                     // Alert target across the network
                     plugin.getRedisManager().publishMessage("ECO_PAY", sender.getName() + ":" + targetUuid.toString() + ":" + amount);
@@ -213,9 +213,9 @@ public class EconomyCommands {
         profile.setPaymentsEnabled(newState);
         
         if (newState) {
-            CC.send(player, "<green>You have enabled receiving payments.");
+            CC.send(player, "<success>You have enabled receiving payments.");
         } else {
-            CC.send(player, "<red>You have disabled receiving payments.");
+            CC.send(player, "<error>You have disabled receiving payments.");
         }
         player.playSound(player.getLocation(), org.bukkit.Sound.UI_BUTTON_CLICK, 1.0f, 1.0f);
     }
@@ -239,17 +239,17 @@ public class EconomyCommands {
     @CommandPermission("bharatcore.admin")
     public void ecoGive(CommandSender sender, @Suggest("@players") OfflinePlayer target, @Suggest("actions") String amountStr) {
         if (!plugin.isModuleEnabled("economy")) {
-            CC.send(sender, "<red>The economy module is disabled.");
+            CC.send(sender, "<error>The economy module is disabled.");
             return;
         }
         double amount = plugin.getEconomyManager().parse(amountStr);
         if (amount < 0) {
-            CC.send(sender, "<red>Invalid amount!");
+            CC.send(sender, "<error>Invalid amount!");
             return;
         }
         plugin.getEconomyManager().deposit(target.getUniqueId(), amount);
         plugin.getAuditManager().log(sender, "ECONOMY GIVE", "Gave " + amountStr + " to " + target.getName());
-        CC.send(sender, "<#0C7FEC>ECONOMY <color:#666666>• <green>Gave <white>" + plugin.getEconomyManager().format(amount) + " <green>to <white>" + target.getName());
+        CC.send(sender, "<#0C7FEC>ECONOMY <color:#666666>• <success>Gave <white>" + plugin.getEconomyManager().format(amount) + " <success>to <white>" + target.getName());
     }
 
     @Command("eco take")
@@ -257,17 +257,17 @@ public class EconomyCommands {
     @CommandPermission("bharatcore.admin")
     public void ecoTake(CommandSender sender, @Suggest("@players") OfflinePlayer target, @Suggest("actions") String amountStr) {
         if (!plugin.isModuleEnabled("economy")) {
-            CC.send(sender, "<red>The economy module is disabled.");
+            CC.send(sender, "<error>The economy module is disabled.");
             return;
         }
         double amount = plugin.getEconomyManager().parse(amountStr);
         if (amount < 0) {
-            CC.send(sender, "<red>Invalid amount!");
+            CC.send(sender, "<error>Invalid amount!");
             return;
         }
         plugin.getEconomyManager().withdraw(target.getUniqueId(), amount);
         plugin.getAuditManager().log(sender, "ECONOMY TAKE", "Took " + amountStr + " from " + target.getName());
-        CC.send(sender, "<#0C7FEC>ECONOMY <color:#666666>• <red>Took <white>" + plugin.getEconomyManager().format(amount) + " <red>from <white>" + target.getName());
+        CC.send(sender, "<#0C7FEC>ECONOMY <color:#666666>• <error>Took <white>" + plugin.getEconomyManager().format(amount) + " <error>from <white>" + target.getName());
     }
 
     @Command("eco set")
@@ -275,12 +275,12 @@ public class EconomyCommands {
     @CommandPermission("bharatcore.admin")
     public void ecoSet(CommandSender sender, @Suggest("@players") OfflinePlayer target, @Suggest("actions") String amountStr) {
         if (!plugin.isModuleEnabled("economy")) {
-            CC.send(sender, "<red>The economy module is disabled.");
+            CC.send(sender, "<error>The economy module is disabled.");
             return;
         }
         double amount = plugin.getEconomyManager().parse(amountStr);
         if (amount < 0) {
-            CC.send(sender, "<red>Invalid amount!");
+            CC.send(sender, "<error>Invalid amount!");
             return;
         }
         double prev = plugin.getEconomyManager().getBalance(target.getUniqueId());
@@ -290,7 +290,7 @@ public class EconomyCommands {
         
         plugin.getEconomyManager().logTransaction(null, target.getUniqueId(), amount, "SET", "prev_bal:" + prev);
         plugin.getAuditManager().log(sender, "ECONOMY SET", "Set " + target.getName() + " balance to " + amountStr);
-        CC.send(sender, "<#0C7FEC>ECONOMY <color:#666666>• <green>Set <white>" + target.getName() + "'s <green>balance to <white>" + plugin.getEconomyManager().format(amount));
+        CC.send(sender, "<#0C7FEC>ECONOMY <color:#666666>• <success>Set <white>" + target.getName() + "'s <success>balance to <white>" + plugin.getEconomyManager().format(amount));
     }
 
     @Command("eco reset")
@@ -298,7 +298,7 @@ public class EconomyCommands {
     @CommandPermission("bharatcore.admin")
     public void ecoReset(CommandSender sender, @Suggest("@players") OfflinePlayer target) {
         if (!plugin.isModuleEnabled("economy")) {
-            CC.send(sender, "<red>The economy module is disabled.");
+            CC.send(sender, "<error>The economy module is disabled.");
             return;
         }
         double prev = plugin.getEconomyManager().getBalance(target.getUniqueId());
@@ -309,7 +309,7 @@ public class EconomyCommands {
         
         plugin.getEconomyManager().logTransaction(null, target.getUniqueId(), startingBalance, "RESET", "prev_bal:" + prev);
         plugin.getAuditManager().log(sender, "ECONOMY RESET", "Reset " + target.getName() + " balance");
-        CC.send(sender, "<#0C7FEC>ECONOMY <color:#666666>• <green>Reset <white>" + target.getName() + "'s <green>balance to <white>" + plugin.getEconomyManager().format(startingBalance));
+        CC.send(sender, "<#0C7FEC>ECONOMY <color:#666666>• <success>Reset <white>" + target.getName() + "'s <success>balance to <white>" + plugin.getEconomyManager().format(startingBalance));
     }
 
     @Command("eco giveall")
@@ -318,7 +318,7 @@ public class EconomyCommands {
     public void ecoGiveAll(CommandSender sender, String amountStr) {
         double amount = plugin.getEconomyManager().parse(amountStr);
         if (amount <= 0) {
-            CC.send(sender, "<red>Invalid amount!");
+            CC.send(sender, "<error>Invalid amount!");
             return;
         }
 
@@ -328,8 +328,8 @@ public class EconomyCommands {
             count++;
         }
 
-        CC.send(sender, "<#0C7FEC>ECONOMY <color:#666666>• <green>Gave <white>" + plugin.getEconomyManager().format(amount) + " <green>to <white>" + count + " <green>players.");
-        Bukkit.broadcast(CC.parseMixed("<#0C7FEC>ECONOMY <color:#666666>• <green>Everyone received <white>" + plugin.getEconomyManager().format(amount) + " <green>from <white>" + sender.getName() + "<green>!"));
+        CC.send(sender, "<#0C7FEC>ECONOMY <color:#666666>• <success>Gave <white>" + plugin.getEconomyManager().format(amount) + " <success>to <white>" + count + " <success>players.");
+        Bukkit.broadcast(CC.parseMixed("<#0C7FEC>ECONOMY <color:#666666>• <success>Everyone received <white>" + plugin.getEconomyManager().format(amount) + " <success>from <white>" + sender.getName() + "<success>!"));
     }
 
     @Command("eco info")
@@ -341,9 +341,9 @@ public class EconomyCommands {
         
         CC.send(sender, "<#0C7FEC><bold>Economy Info: " + target.getName() + "</bold>");
         CC.send(sender, " <gray>• <white>Balance: <#ffe474>" + plugin.getEconomyManager().format(balance));
-        CC.send(sender, " <gray>• <white>Status: " + (target.isOnline() ? "<green>Online" : "<red>Offline"));
+        CC.send(sender, " <gray>• <white>Status: " + (target.isOnline() ? "<success>Online" : "<error>Offline"));
         if (profile != null) {
-            CC.send(sender, " <gray>• <white>Payments Enabled: " + (profile.isPaymentsEnabled() ? "<green>Yes" : "<red>No"));
+            CC.send(sender, " <gray>• <white>Payments Enabled: " + (profile.isPaymentsEnabled() ? "<success>Yes" : "<error>No"));
         }
         CC.send(sender, " <gray>• <white>UUID: <gray>" + target.getUniqueId());
     }
@@ -353,14 +353,14 @@ public class EconomyCommands {
     @CommandPermission("bharatcore.admin")
     public void history(CommandSender sender, @Suggest("@players") OfflinePlayer target, @Default("10") int limit) {
         if (!plugin.isModuleEnabled("economy")) {
-            CC.send(sender, "<red>The economy module is disabled.");
+            CC.send(sender, "<error>The economy module is disabled.");
             return;
         }
 
         CC.send(sender, "<#ffe474>Fetching history for " + target.getName() + "...");
         plugin.getEconomyManager().getHistory(target.getUniqueId(), limit).thenAccept(history -> {
             if (history.isEmpty()) {
-                CC.send(sender, "<red>No transaction history found for this player.");
+                CC.send(sender, "<error>No transaction history found for this player.");
                 return;
             }
             CC.send(sender, "<#ffe474><bold>Transaction History (Last " + history.size() + "):</bold>");
@@ -375,12 +375,12 @@ public class EconomyCommands {
     @CommandPermission("bharatcore.admin")
     public void rollback(CommandSender sender, @Suggest("@players") OfflinePlayer target, @Default("1") int count, @Optional @Default("ALL") String type) {
         if (!plugin.isModuleEnabled("economy")) {
-            CC.send(sender, "<red>The economy module is disabled.");
+            CC.send(sender, "<error>The economy module is disabled.");
             return;
         }
 
         if (count <= 0) {
-            CC.send(sender, "<red>Count must be positive.");
+            CC.send(sender, "<error>Count must be positive.");
             return;
         }
 
@@ -389,10 +389,10 @@ public class EconomyCommands {
         
         plugin.getEconomyManager().reverseLastTransactions(target.getUniqueId(), count, type).thenAccept(reversed -> {
             if (reversed == 0) {
-                CC.send(sender, "<red>No reversible transactions found for this player matching the filter.");
+                CC.send(sender, "<error>No reversible transactions found for this player matching the filter.");
             } else {
                 plugin.getAuditManager().log(sender, "ECONOMY ROLLBACK", "Rolled back " + reversed + " transactions for " + target.getName());
-                CC.send(sender, "<green>Successfully rolled back <white>" + reversed + " <green>transactions!");
+                CC.send(sender, "<success>Successfully rolled back <white>" + reversed + " <success>transactions!");
             }
         });
     }

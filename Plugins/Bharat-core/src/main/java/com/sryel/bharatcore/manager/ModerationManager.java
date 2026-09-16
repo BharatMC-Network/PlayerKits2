@@ -63,7 +63,7 @@ public class ModerationManager {
             if (config.getBoolean("replace-with-lowercase", true)) {
                 return message.toLowerCase();
             } else {
-                CC.send(player, "<red>Please don't use too many caps!");
+                CC.send(player, "<error>Please don't use too many caps!");
                 return null;
             }
         }
@@ -95,7 +95,7 @@ public class ModerationManager {
                 
                 return cleaned;
             } else {
-                CC.send(player, "<red>Please don't flood the chat!");
+                CC.send(player, "<error>Please don't flood the chat!");
                 return null;
             }
         }
@@ -138,12 +138,12 @@ public class ModerationManager {
                 // Special case: if both are empty (just symbols), they match 100%
                 if (messageToCheck.isEmpty() && entry.normalized.isEmpty()) {
                     notifyStaff(config, player, message);
-                    CC.send(player, "<red>Please don't repeat symbols or empty messages!");
+                    CC.send(player, "<error>Please don't repeat symbols or empty messages!");
                     return false;
                 }
 
                 notifyStaff(config, player, message);
-                CC.send(player, "<red>Please don't repeat the same message!");
+                CC.send(player, "<error>Please don't repeat the same message!");
                 return false;
             }
         }
@@ -244,7 +244,7 @@ public class ModerationManager {
         if (found) {
             notifyStaffSimple(config, sender, detectedWord, originalMessage);
             if (cancel) {
-                CC.send(sender, "<red>Your message was blocked for containing swearing.");
+                CC.send(sender, "<error>Your message was blocked for containing swearing.");
                 return null;
             }
         }
@@ -302,7 +302,7 @@ public class ModerationManager {
 
         if (foundAd) {
             notifyStaffSimple(config, sender, detectedAd, message);
-            CC.send(sender, "<red>Advertisements are not allowed in chat!");
+            CC.send(sender, "<error>Advertisements are not allowed in chat!");
             return null;
         }
 

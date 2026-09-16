@@ -204,13 +204,13 @@ public class ConfigManager {
             settingsMenuConfig.set("settings.auction_fast_buy.material", "GOLD_NUGGET");
             settingsMenuConfig.set("settings.auction_fast_buy.name", "<#7AFB00><bold>Auction Fast Buy");
             settingsMenuConfig.set("settings.auction_fast_buy.lore", java.util.Arrays.asList(
-                "&7Toggle whether you want to skip",
-                "&7the confirmation menu when buying.",
+                "<neutral>Toggle whether you want to skip",
+                "<neutral>the confirmation menu when buying.",
                 "",
-                "&7Status: {status}"
+                "<neutral>Status: {status}"
             ));
-            settingsMenuConfig.set("settings.auction_fast_buy.status-enabled", "<green>ENABLED");
-            settingsMenuConfig.set("settings.auction_fast_buy.status-disabled", "<red>DISABLED");
+            settingsMenuConfig.set("settings.auction_fast_buy.status-enabled", "<success>ENABLED");
+            settingsMenuConfig.set("settings.auction_fast_buy.status-disabled", "<error>DISABLED");
             changed = true;
         }
         if (!settingsMenuConfig.contains("settings.auction_fast_sell")) {
@@ -218,13 +218,13 @@ public class ConfigManager {
             settingsMenuConfig.set("settings.auction_fast_sell.material", "GOLD_INGOT");
             settingsMenuConfig.set("settings.auction_fast_sell.name", "<#7AFB00><bold>Auction Fast Sell");
             settingsMenuConfig.set("settings.auction_fast_sell.lore", java.util.Arrays.asList(
-                "&7Toggle whether you want to skip",
-                "&7the confirmation menu when selling.",
+                "<neutral>Toggle whether you want to skip",
+                "<neutral>the confirmation menu when selling.",
                 "",
-                "&7Status: {status}"
+                "<neutral>Status: {status}"
             ));
-            settingsMenuConfig.set("settings.auction_fast_sell.status-enabled", "<green>ENABLED");
-            settingsMenuConfig.set("settings.auction_fast_sell.status-disabled", "<red>DISABLED");
+            settingsMenuConfig.set("settings.auction_fast_sell.status-enabled", "<success>ENABLED");
+            settingsMenuConfig.set("settings.auction_fast_sell.status-disabled", "<error>DISABLED");
             changed = true;
         }
         
@@ -413,6 +413,10 @@ public class ConfigManager {
         
         if (plugin.getCommandGuardManager() != null) {
             plugin.getCommandGuardManager().reload();
+        }
+
+        if (plugin.getCombatManager() != null) {
+            plugin.getCombatManager().reload();
         }
         
         plugin.getLogger().info("All configs reloaded.");

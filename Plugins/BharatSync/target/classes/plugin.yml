@@ -7,6 +7,7 @@ author: BharatMC
 description: Backend plugin for BharatMC Store command execution
 website: https://bharatmc.net
 depend: [PlaceholderAPI]
+softdepend: [PlayerKits2, ExcellentCrates, BharatCore]
 
 commands:
   # Main command - simplified
@@ -77,5 +78,3 @@ permissions:
   bmc.admin.broadcast:
     description: Permission to send broadcasts
     default: op
-
-

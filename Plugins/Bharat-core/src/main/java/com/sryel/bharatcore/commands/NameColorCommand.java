@@ -22,7 +22,7 @@ public class NameColorCommand {
     @Description("Open the name color selection menu")
     public void nameColor(Player player) {
         if (!plugin.isModuleEnabled("namecolor")) {
-            CC.send(player, "<red>The namecolor module is disabled.");
+            CC.send(player, "<error>The namecolor module is disabled.");
             return;
         }
         new NameColorMenu(player, 1).open();
@@ -33,13 +33,13 @@ public class NameColorCommand {
     @Description("Forcefully set a player's name color")
     public void setNameColor(CommandSender sender, Player target, String colorId) {
         if (!plugin.isModuleEnabled("namecolor")) {
-            CC.send(sender, "<red>The namecolor module is disabled.");
+            CC.send(sender, "<error>The namecolor module is disabled.");
             return;
         }
         plugin.getNameColorManager().equip(target.getUniqueId(), colorId);
         com.sryel.bharatcore.listeners.JoinLeaveListener.updateTabName(target);
-        CC.send(sender, "<green>Successfully set name color <white>" + colorId + "</white> for " + target.getName() + ".");
-        CC.send(target, "<green>Your name color was set to <white>" + colorId + "</white> by an administrator.");
+        CC.send(sender, "<success>Successfully set name color <white>" + colorId + "</white> for " + target.getName() + ".");
+        CC.send(target, "<success>Your name color was set to <white>" + colorId + "</white> by an administrator.");
     }
 
     @Command({"namecolor reset", "namecolor clear", "namecolors reset", "namecolors clear", "nc reset", "nc clear", "gradients reset", "gradients clear"})
@@ -47,12 +47,12 @@ public class NameColorCommand {
     @Description("Forcefully remove a player's name color")
     public void resetNameColor(CommandSender sender, Player target) {
         if (!plugin.isModuleEnabled("namecolor")) {
-            CC.send(sender, "<red>The namecolor module is disabled.");
+            CC.send(sender, "<error>The namecolor module is disabled.");
             return;
         }
         plugin.getNameColorManager().unequip(target.getUniqueId());
         com.sryel.bharatcore.listeners.JoinLeaveListener.updateTabName(target);
-        CC.send(sender, "<green>Successfully removed the name color for " + target.getName() + ".");
-        CC.send(target, "<red>Your name color was removed by an administrator.");
+        CC.send(sender, "<success>Successfully removed the name color for " + target.getName() + ".");
+        CC.send(target, "<error>Your name color was removed by an administrator.");
     }
 }

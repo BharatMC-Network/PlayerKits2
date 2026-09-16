@@ -108,7 +108,7 @@ public class TpaMenu implements BaseMenu {
             Material closeMat = Material.matchMaterial(cfg.getString("player-menu.close-button.material", "BARRIER"));
             inventory.setItem(closeSlot, 
                  new ItemBuilder(closeMat != null ? closeMat : Material.BARRIER)
-                 .name(cfg.getString("player-menu.close-button.name", "<red>CLOSE"))
+                 .name(cfg.getString("player-menu.close-button.name", "<error>CLOSE"))
                  .lore(cfg.getStringList("player-menu.close-button.lore").toArray(new String[0])).build());
         }
 

@@ -21,8 +21,8 @@ public class GenericConfirmMenu implements BaseMenu {
         this.onCancel = onCancel;
         this.inventory = Bukkit.createInventory(this, 27, CC.parseMM("<dark_gray>" + title));
         
-        inventory.setItem(11, new ItemBuilder(Material.RED_STAINED_GLASS_PANE).name("<red>CANCEL").build());
-        inventory.setItem(15, new ItemBuilder(Material.LIME_STAINED_GLASS_PANE).name("<green>CONFIRM").build());
+        inventory.setItem(11, new ItemBuilder(Material.RED_STAINED_GLASS_PANE).name("<error>CANCEL").build());
+        inventory.setItem(15, new ItemBuilder(Material.LIME_STAINED_GLASS_PANE).name("<success>CONFIRM").build());
     }
 
     @Override

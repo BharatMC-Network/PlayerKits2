@@ -20,7 +20,7 @@ public class NickCommand {
     @CommandPermission("bharatcore.nick")
     public void nick(Player sender, @revxrsal.commands.annotation.Optional String customName) {
         if (!plugin.isModuleEnabled("staff")) {
-            CC.send(sender, "<red>The nick feature is part of the staff module which is disabled.");
+            CC.send(sender, "<error>The nick feature is part of the staff module which is disabled.");
             return;
         }
 
@@ -40,7 +40,7 @@ public class NickCommand {
             String plainName = CC.stripAll(customName);
             
             if (plainName.isEmpty()) {
-                CC.send(sender, "<red>Your nickname cannot be empty after stripping colors!");
+                CC.send(sender, "<error>Your nickname cannot be empty after stripping colors!");
                 return;
             }
 
@@ -59,7 +59,7 @@ public class NickCommand {
         if (plugin.getNickManager().isNicked(sender.getUniqueId())) {
             plugin.getNickManager().unnick(sender);
         } else {
-            CC.send(sender, "<red>You are not currently nicked.");
+            CC.send(sender, "<error>You are not currently nicked.");
         }
     }
 }

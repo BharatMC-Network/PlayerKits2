@@ -57,7 +57,7 @@ public class BungeeChannelListener implements Listener {
             Bukkit.getScheduler().runTaskLater(plugin, () -> {
                 if (p.isOnline()) {
                     p.teleport(pendingLoc);
-                    com.sryel.bharatcore.utils.CC.send(p, "<green>Cross-server teleport completed!");
+                    com.sryel.bharatcore.utils.CC.send(p, "<success>Cross-server teleport completed!");
                     p.playSound(p.getLocation(), org.bukkit.Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
                 }
             }, 10L);

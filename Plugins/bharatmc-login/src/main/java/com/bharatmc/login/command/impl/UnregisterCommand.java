@@ -18,12 +18,12 @@ public class UnregisterCommand extends BaseAuthCommand {
             try {
                 String accountType = plugin.getDatabaseManager().getAccountType(player.getUsername());
                 if ("premium".equalsIgnoreCase(accountType)) {
-                    player.sendMessage(AuthUtils.color("§cPremium accounts cannot be unregistered in-game. Please contact an administrator."));
+                    player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> <gray>Premium accounts cannot be unregistered in-game. Please contact an administrator on Discord.</gray>"));
                     return;
                 }
 
                 if (!plugin.getDatabaseManager().isRegistered(player.getUsername())) {
-                    player.sendMessage(AuthUtils.color("§cYou are not registered."));
+                    player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>You are not registered.</gray>"));
                     return;
                 }
                 String hash = plugin.getDatabaseManager().getPasswordHash(player.getUsername());
@@ -38,10 +38,11 @@ public class UnregisterCommand extends BaseAuthCommand {
                 if (has2FA) requiredArgs++;
 
                 if (args.length < requiredArgs) {
-                    StringBuilder usage = new StringBuilder("§eUsage: /unregister");
+                    StringBuilder usage = new StringBuilder("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Usage:</gray> <gradient:#00C9FF:#92FE9D>/unregister");
                     if (!hasNoPassword) usage.append(" <ingame-password>");
                     if (hasWeb) usage.append(" <web-password>");
                     if (has2FA) usage.append(" <2fa-code>");
+                    usage.append("</gradient>");
                     player.sendMessage(AuthUtils.color(usage.toString()));
                     return;
                 }
@@ -49,11 +50,11 @@ public class UnregisterCommand extends BaseAuthCommand {
                 int argIndex = 0;
                 if (!hasNoPassword) {
                     if (args[argIndex].length() > 64) {
-                        player.sendMessage(AuthUtils.color("§cPasswords must not exceed 64 characters!"));
+                        player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> <gray>Passwords must not exceed 64 characters!</gray>"));
                         return;
                     }
                     if (!AuthUtils.verifyPassword(hash, args[argIndex])) {
-                        player.sendMessage(AuthUtils.color("§cIncorrect ingame password."));
+                        player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>Incorrect in-game password.</gray>"));
                         return;
                     }
                     argIndex++;
@@ -61,12 +62,12 @@ public class UnregisterCommand extends BaseAuthCommand {
 
                 if (hasWeb) {
                     if (args[argIndex].length() > 64) {
-                        player.sendMessage(AuthUtils.color("§cPasswords must not exceed 64 characters!"));
+                        player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> <gray>Passwords must not exceed 64 characters!</gray>"));
                         return;
                     }
                     String webHash = plugin.getDatabaseManager().getWebPasswordHash(player.getUsername());
                     if (webHash == null || !AuthUtils.verifyPassword(webHash, args[argIndex])) {
-                        player.sendMessage(AuthUtils.color("§cIncorrect web password."));
+                        player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>Incorrect web password.</gray>"));
                         return;
                     }
                     argIndex++;
@@ -77,16 +78,16 @@ public class UnregisterCommand extends BaseAuthCommand {
                     try {
                         int code = Integer.parseInt(args[argIndex]);
                         if (plugin.getRedisManager().isTotpCodeUsed(player.getUsername(), code)) {
-                            player.sendMessage(AuthUtils.color("§c[2FA] This code was already used. Wait for the next code."));
+                            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>This 2FA code was already used. Wait for the next code.</gray>"));
                             return;
                         }
                         if (!new GoogleAuthenticator().authorize(secret, code)) {
-                            player.sendMessage(AuthUtils.color("§cInvalid 2FA code."));
+                            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>Invalid 2FA code.</gray>"));
                             return;
                         }
                         plugin.getRedisManager().markTotpCodeUsed(player.getUsername(), code);
                     } catch (NumberFormatException e) {
-                        player.sendMessage(AuthUtils.color("§c2FA Code must be digits."));
+                        player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>2FA Code must be digits.</gray>"));
                         return;
                     }
                 }
@@ -99,9 +100,10 @@ public class UnregisterCommand extends BaseAuthCommand {
                     cmd.del("auth:uuid:" + player.getUsername().toLowerCase());
                 });
 
-                player.disconnect(AuthUtils.color("§aYour account has been unregistered successfully. Please rejoin."));
-            } catch (RuntimeException e) {
-                player.sendMessage(AuthUtils.color("§cAuthentication servers are currently down for maintenance. Please try again later."));
+                player.disconnect(AuthUtils.color("<gradient:#00C9FF:#92FE9D><b>✦ ACCOUNT UNREGISTERED</b></gradient>\n\n<white>Your account has been unregistered successfully.</white>\n\n<gray>You may now rejoin and register anew.</gray>"));
+            } catch (Throwable t) {
+                plugin.getLogger().error("Failed to unregister player " + player.getUsername(), t);
+                player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Authentication server is syncing. Please hold on and try again in a moment.</gray>"));
             }
         }).schedule();
     }

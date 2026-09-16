@@ -40,7 +40,7 @@ public class JailListener implements Listener {
             String cmd = e.getMessage().split(" ")[0].toLowerCase();
             if (!allowedCommands.contains(cmd)) {
                 e.setCancelled(true);
-                CC.send(e.getPlayer(), "<red>You cannot use this command while jailed.");
+                CC.send(e.getPlayer(), "<error>You cannot use this command while jailed.");
             }
         }
     }
@@ -48,23 +48,16 @@ public class JailListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onTeleport(PlayerTeleportEvent e) {
         if (plugin.getJailManager().isJailed(e.getPlayer().getUniqueId())) {
-            // Allow plugin to teleport them to the jail, but block leaving.
-            if (e.getCause() == PlayerTeleportEvent.TeleportCause.COMMAND || e.getCause() == PlayerTeleportEvent.TeleportCause.ENDER_PEARL || e.getCause() == PlayerTeleportEvent.TeleportCause.CHORUS_FRUIT || e.getCause() == PlayerTeleportEvent.TeleportCause.PLUGIN) {
-                // If it's a plugin teleport, we check if the destination is still inside the jail
-                JailManager.JailedPlayer jp = plugin.getJailManager().getJailedPlayer(e.getPlayer().getUniqueId());
-                if (jp != null) {
-                    JailManager.Jail jail = plugin.getJailManager().getJail(jp.jailName);
-                    if (jail != null && jail.contains(e.getTo())) {
-                        return; // Allowed
-                    }
-                }
-                
-                // If it's NOT a plugin teleport to the jail, block it
-                if (e.getCause() != PlayerTeleportEvent.TeleportCause.PLUGIN) {
-                    e.setCancelled(true);
-                    CC.send(e.getPlayer(), "<red>You cannot teleport while jailed.");
+            JailManager.JailedPlayer jp = plugin.getJailManager().getJailedPlayer(e.getPlayer().getUniqueId());
+            if (jp != null) {
+                JailManager.Jail jail = plugin.getJailManager().getJail(jp.jailName);
+                if (jail != null && jail.contains(e.getTo())) {
+                    return; // Allowed to teleport within the jail
                 }
             }
+            // If they are teleporting anywhere outside the jail boundaries, block it
+            e.setCancelled(true);
+            CC.send(e.getPlayer(), "<error>You cannot teleport while jailed.");
         }
     }
 

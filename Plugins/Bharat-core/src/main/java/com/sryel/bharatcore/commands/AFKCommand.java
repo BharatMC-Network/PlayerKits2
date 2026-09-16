@@ -19,7 +19,7 @@ public class AFKCommand {
     @Description("Teleport to the AFK zone")
     public void afk(Player p) {
         if (!plugin.isModuleEnabled("shards")) {
-            CC.send(p, "<red>The AFK zone module is disabled.");
+            CC.send(p, "<error>The AFK zone module is disabled.");
             return;
         }
 
@@ -32,7 +32,7 @@ public class AFKCommand {
 
         // Fallback: Teleport to the first AFK region found
         if (plugin.getAfkZoneManager().getRegions().isEmpty()) {
-            CC.send(p, "<red>No AFK zones are currently configured. Please contact an admin.");
+            CC.send(p, "<error>No AFK zones are currently configured. Please contact an admin.");
             return;
         }
 

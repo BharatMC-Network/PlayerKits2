@@ -1,0 +1,133 @@
+- generic [active] [ref=f9e1]:
+  - generic [ref=f9e2]:
+    - complementary [ref=f9e3]:
+      - generic [ref=f9e4]:
+        - generic [ref=f9e5]:
+          - generic [ref=f9e11]:
+            - generic [ref=f9e12]: SWARAJYA NOC
+            - generic [ref=f9e13]: CARRIER OPERATIONS
+          - generic [ref=f9e14]:
+            - generic [ref=f9e15]: Authenticated Staff
+            - generic [ref=f9e16]: NOC Lead Architect
+            - generic [ref=f9e17]: "Badge: #NOC-ENG-04 • Root Clearance"
+        - navigation [ref=f9e18]:
+          - link "Command Center" [ref=f9e19] [cursor=pointer]:
+            - /url: /admin/dashboard
+          - link "Analytics Hub Live" [ref=f9e27] [cursor=pointer]:
+            - /url: /admin/analytics
+            - generic [ref=f9e28]: Analytics Hub
+            - generic [ref=f9e32]: Live
+          - link "Enterprise Clients 38 B2B" [ref=f9e33] [cursor=pointer]:
+            - /url: /admin/clients
+            - generic [ref=f9e34]: Enterprise Clients
+            - generic [ref=f9e41]: 38 B2B
+          - link "Invoice Repository Upload" [ref=f9e42] [cursor=pointer]:
+            - /url: /admin/invoices
+            - generic [ref=f9e43]: Invoice Repository
+            - generic [ref=f9e48]: Upload
+          - link "Services Catalog" [ref=f9e49] [cursor=pointer]:
+            - /url: /admin/services
+          - link "Infrastructure" [ref=f9e55] [cursor=pointer]:
+            - /url: /admin/infrastructure
+          - link "NOC Tickets Desk 2 Open" [ref=f9e61] [cursor=pointer]:
+            - /url: /admin/tickets
+            - generic [ref=f9e62]: NOC Tickets Desk
+            - generic [ref=f9e71]: 2 Open
+          - link "Network Broadcasts" [ref=f9e72] [cursor=pointer]:
+            - /url: /admin/broadcasts
+          - link "My Profile" [ref=f9e80] [cursor=pointer]:
+            - /url: /admin/profile
+      - link "Exit Console (Gateway)" [ref=f9e88] [cursor=pointer]:
+        - /url: /
+    - generic [ref=f9e94]:
+      - generic [ref=f9e95]:
+        - generic [ref=f9e96]:
+          - heading "Infrastructure Control" [level=1] [ref=f9e97]
+          - paragraph [ref=f9e98]: PoP management, IP pools, VLAN registry, BGP peers, DWDM rings & hardware inventory
+        - button "Sync SNMP" [ref=f9e99] [cursor=pointer]
+      - generic [ref=f9e105]:
+        - button "PoP Status" [ref=f9e106] [cursor=pointer]
+        - button "IP Pool" [ref=f9e107] [cursor=pointer]
+        - button "VLAN Registry" [ref=f9e108] [cursor=pointer]
+        - button "BGP Peers" [ref=f9e109] [cursor=pointer]
+        - button "DWDM Rings" [ref=f9e110] [cursor=pointer]
+        - button "Hardware Inventory" [ref=f9e111] [cursor=pointer]
+        - button "Maintenance" [ref=f9e112] [cursor=pointer]
+      - generic [ref=f9e113]:
+        - generic [ref=f9e114]:
+          - generic [ref=f9e115]:
+            - generic [ref=f9e121]:
+              - generic [ref=f9e122]: Indore HQ
+              - generic [ref=f9e123]: Industrial Area Phase II, Indore
+            - generic [ref=f9e124]: Operational
+          - generic [ref=f9e126]:
+            - generic [ref=f9e127]: Capacity Used
+            - generic [ref=f9e128]: 31.2 / 48.5 Gbps (64%)
+          - generic [ref=f9e131]:
+            - generic [ref=f9e132]:
+              - generic [ref=f9e133]: Clients
+              - generic [ref=f9e134]: "22"
+            - generic [ref=f9e135]:
+              - generic [ref=f9e136]: Uptime
+              - generic [ref=f9e137]: 99.998%
+            - generic [ref=f9e138]:
+              - generic [ref=f9e139]: Lat/Lon
+              - generic [ref=f9e140]: 22.7196°N, 75.8577°E
+        - generic [ref=f9e141]:
+          - generic [ref=f9e142]:
+            - generic [ref=f9e148]:
+              - generic [ref=f9e149]: Ujjain Node
+              - generic [ref=f9e150]: Ujjain Fiber Exchange, Ujjain
+            - generic [ref=f9e151]: Operational
+          - generic [ref=f9e153]:
+            - generic [ref=f9e154]: Capacity Used
+            - generic [ref=f9e155]: 14.8 / 20 Gbps (74%)
+          - generic [ref=f9e158]:
+            - generic [ref=f9e159]:
+              - generic [ref=f9e160]: Clients
+              - generic [ref=f9e161]: "8"
+            - generic [ref=f9e162]:
+              - generic [ref=f9e163]: Uptime
+              - generic [ref=f9e164]: 99.995%
+            - generic [ref=f9e165]:
+              - generic [ref=f9e166]: Lat/Lon
+              - generic [ref=f9e167]: 23.1828°N, 75.7772°E
+        - generic [ref=f9e168]:
+          - generic [ref=f9e169]:
+            - generic [ref=f9e175]:
+              - generic [ref=f9e176]: Bhopal PoP
+              - generic [ref=f9e177]: MP Nagar Zone II, Bhopal
+            - generic [ref=f9e178]: Operational
+          - generic [ref=f9e180]:
+            - generic [ref=f9e181]: Capacity Used
+            - generic [ref=f9e182]: 6.1 / 10 Gbps (61%)
+          - generic [ref=f9e185]:
+            - generic [ref=f9e186]:
+              - generic [ref=f9e187]: Clients
+              - generic [ref=f9e188]: "5"
+            - generic [ref=f9e189]:
+              - generic [ref=f9e190]: Uptime
+              - generic [ref=f9e191]: 99.991%
+            - generic [ref=f9e192]:
+              - generic [ref=f9e193]: Lat/Lon
+              - generic [ref=f9e194]: 23.2599°N, 77.4126°E
+        - generic [ref=f9e195]:
+          - generic [ref=f9e196]:
+            - generic [ref=f9e202]:
+              - generic [ref=f9e203]: Mumbai IXP
+              - generic [ref=f9e204]: NXTRA DataCenter, Andheri East
+            - generic [ref=f9e205]: Operational
+          - generic [ref=f9e207]:
+            - generic [ref=f9e208]: Capacity Used
+            - generic [ref=f9e209]: 28.5 / 40 Gbps (71%)
+          - generic [ref=f9e212]:
+            - generic [ref=f9e213]:
+              - generic [ref=f9e214]: Clients
+              - generic [ref=f9e215]: "3"
+            - generic [ref=f9e216]:
+              - generic [ref=f9e217]: Uptime
+              - generic [ref=f9e218]: 99.999%
+            - generic [ref=f9e219]:
+              - generic [ref=f9e220]: Lat/Lon
+              - generic [ref=f9e221]: 19.0760°N, 72.8777°E
+  - button "Open Next.js Dev Tools" [ref=f9e227] [cursor=pointer]

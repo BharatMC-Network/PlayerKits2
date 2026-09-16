@@ -39,7 +39,7 @@ public class DailyRewardManager {
 
         String today = getTodayString();
         if (today.equals(profile.getLastClaimedDate())) {
-            CC.send(player, "<red>✗ You already claimed your daily reward today! Next reward at 12 AM.");
+            CC.send(player, "<error>✗ You already claimed your daily reward today! Next reward at 12 AM.");
             return;
         }
 

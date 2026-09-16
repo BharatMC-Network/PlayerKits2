@@ -14,7 +14,7 @@ public class LogoutCommand extends BaseAuthCommand {
     @Override
     protected void executeCommand(Player player, String[] args) {
         if (plugin.getLimboHandler().isInLimbo(player.getUniqueId())) {
-            player.sendMessage(AuthUtils.color("§cYou are already in Limbo/logged out."));
+            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>You are already in Limbo.</gray>"));
             return;
         }
 
@@ -22,16 +22,17 @@ public class LogoutCommand extends BaseAuthCommand {
             try {
                 String accountType = plugin.getDatabaseManager().getAccountType(player.getUsername());
                 if ("premium".equalsIgnoreCase(accountType)) {
-                    player.sendMessage(AuthUtils.color("§cPremium accounts cannot use the /logout command. You authenticate automatically via Mojang."));
+                    player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> <gray>Premium accounts log in automatically via Mojang and do not require in-game logout.</gray>"));
                     return;
                 }
 
                 plugin.getRedisManager().deleteSession(player.getUsername());
-                player.sendMessage(AuthUtils.color("§aYou have successfully logged out."));
+                player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <green>You have successfully logged out.</green>"));
                 
                 plugin.getLimboHandler().capture(player);
-            } catch (RuntimeException e) {
-                player.sendMessage(AuthUtils.color("§cAuthentication servers are currently down for maintenance. Please try again later."));
+            } catch (Throwable t) {
+                plugin.getLogger().error("Failed to log out player " + player.getUsername(), t);
+                player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Authentication server is syncing. Please hold on and try again in a moment.</gray>"));
             }
         }).schedule();
     }

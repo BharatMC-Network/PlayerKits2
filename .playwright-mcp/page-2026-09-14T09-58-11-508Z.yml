@@ -1,0 +1,30 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "← Portal Gateway" [ref=e4] [cursor=pointer]:
+      - /url: /
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - heading "Swarajya Carrier Portal" [level=1] [ref=e14]
+        - paragraph [ref=e15]: Enterprise Zero-Trust Authentication Gateway
+      - generic [ref=e16]:
+        - button "Enterprise Client" [ref=e17] [cursor=pointer]
+        - button "Carrier NOC / Admin" [ref=e18] [cursor=pointer]
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]: Company Account ID / Circuit ID
+          - textbox [ref=e27]: SRJ-IND-7821
+        - generic [ref=e28]:
+          - generic [ref=e29]: Corporate Email Address
+          - textbox [ref=e35]: ithead@apexlogistics.com
+        - generic [ref=e36]:
+          - generic [ref=e37]:
+            - generic [ref=e38]: Password
+            - button "Forgot?" [ref=e39] [cursor=pointer]
+          - generic [ref=e40]:
+            - textbox [ref=e45]: ••••••••••••
+            - button [ref=e46] [cursor=pointer]
+        - button "Sign In to Client Workspace" [ref=e50] [cursor=pointer]
+      - generic [ref=e54]:
+        - generic [ref=e55]: New Enterprise Client?
+        - button "Request Portal Provisioning" [ref=e56] [cursor=pointer]
+  - alert [ref=e57]

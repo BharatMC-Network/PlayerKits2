@@ -28,7 +28,7 @@ public class MentionsCommand {
         String soundStr = plugin.getConfig().getString("chat-settings.mentions.sound", "entity.experience_orb.pickup");
         p.playSound(p.getLocation(), soundStr.toLowerCase(), 1f, 1f);
         
-        if (newState) CC.send(p, prefix + "<green>Enabled <reset>chat mentions for you.");
-        else CC.send(p, prefix + "<red>Disabled <reset>chat mentions for you.");
+        if (newState) CC.send(p, prefix + "<success>Enabled <reset>chat mentions for you.");
+        else CC.send(p, prefix + "<error>Disabled <reset>chat mentions for you.");
     }
 }

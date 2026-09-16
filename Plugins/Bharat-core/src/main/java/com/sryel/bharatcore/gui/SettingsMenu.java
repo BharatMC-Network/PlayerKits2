@@ -48,7 +48,7 @@ public class SettingsMenu implements BaseMenu {
         Material closeMat = Material.matchMaterial(cfg.getString("close-button.material", "BARRIER"));
         inventory.setItem(cfg.getInt("close-button.slot", 22), 
              new ItemBuilder(closeMat != null ? closeMat : Material.BARRIER)
-             .name(cfg.getString("close-button.name", "<red><bold>CLOSE")).build());
+             .name(cfg.getString("close-button.name", "<error><bold>CLOSE")).build());
 
         // Mentions Setting
         if (BharatCore.getInstance().isModuleEnabled("mentions")) {
@@ -60,8 +60,8 @@ public class SettingsMenu implements BaseMenu {
                 List<String> lore = cfg.getStringList(mentionPath + ".lore");
                 
                 String status = profile.isMentionsEnabled() 
-                    ? cfg.getString(mentionPath + ".status-enabled", "<green>ENABLED")
-                    : cfg.getString(mentionPath + ".status-disabled", "<red>DISABLED");
+                    ? cfg.getString(mentionPath + ".status-enabled", "<success>ENABLED")
+                    : cfg.getString(mentionPath + ".status-disabled", "<error>DISABLED");
                 
                 List<String> finalLore = new ArrayList<>();
                 for (String line : lore) {
@@ -87,8 +87,8 @@ public class SettingsMenu implements BaseMenu {
                 List<String> lore = cfg.getStringList(tpaPath + ".lore");
                 
                 String status = profile.isTpaEnabled() 
-                    ? cfg.getString(tpaPath + ".status-enabled", "<green>ENABLED")
-                    : cfg.getString(tpaPath + ".status-disabled", "<red>DISABLED");
+                    ? cfg.getString(tpaPath + ".status-enabled", "<success>ENABLED")
+                    : cfg.getString(tpaPath + ".status-disabled", "<error>DISABLED");
                 
                 List<String> finalLore = new ArrayList<>();
                 for (String line : lore) {
@@ -113,8 +113,8 @@ public class SettingsMenu implements BaseMenu {
             List<String> lore = cfg.getStringList(chatPath + ".lore");
             
             String status = profile.isPublicChatVisible() 
-                ? cfg.getString(chatPath + ".status-enabled", "<green>VISIBLE")
-                : cfg.getString(chatPath + ".status-disabled", "<red>HIDDEN");
+                ? cfg.getString(chatPath + ".status-enabled", "<success>VISIBLE")
+                : cfg.getString(chatPath + ".status-disabled", "<error>HIDDEN");
             
             List<String> finalLore = new ArrayList<>();
             for (String line : lore) {
@@ -137,8 +137,8 @@ public class SettingsMenu implements BaseMenu {
             List<String> lore = cfg.getStringList(dmPath + ".lore");
             
             String status = profile.isDmsEnabled() 
-                ? cfg.getString(dmPath + ".status-enabled", "<green>ENABLED")
-                : cfg.getString(dmPath + ".status-disabled", "<red>DISABLED");
+                ? cfg.getString(dmPath + ".status-enabled", "<success>ENABLED")
+                : cfg.getString(dmPath + ".status-disabled", "<error>DISABLED");
             
             List<String> finalLore = new ArrayList<>();
             for (String line : lore) {
@@ -175,8 +175,8 @@ public class SettingsMenu implements BaseMenu {
             List<String> lore = cfg.getStringList(deathPath + ".lore");
             
             String status = profile.isDeathMessagesEnabled() 
-                ? cfg.getString(deathPath + ".status-enabled", "<green>ENABLED")
-                : cfg.getString(deathPath + ".status-disabled", "<red>DISABLED");
+                ? cfg.getString(deathPath + ".status-enabled", "<success>ENABLED")
+                : cfg.getString(deathPath + ".status-disabled", "<error>DISABLED");
             
             List<String> finalLore = new ArrayList<>();
             for (String line : lore) {
@@ -199,8 +199,8 @@ public class SettingsMenu implements BaseMenu {
             List<String> lore = cfg.getStringList(payPath + ".lore");
             
             String status = profile.isPaymentsEnabled() 
-                ? cfg.getString(payPath + ".status-enabled", "<green>ENABLED")
-                : cfg.getString(payPath + ".status-disabled", "<red>DISABLED");
+                ? cfg.getString(payPath + ".status-enabled", "<success>ENABLED")
+                : cfg.getString(payPath + ".status-disabled", "<error>DISABLED");
             
             List<String> finalLore = new ArrayList<>();
             for (String line : lore) {
@@ -223,8 +223,8 @@ public class SettingsMenu implements BaseMenu {
             List<String> lore = cfg.getStringList(nvPath + ".lore");
             
             String status = profile.isNightVisionEnabled() 
-                ? cfg.getString(nvPath + ".status-enabled", "<green>ENABLED")
-                : cfg.getString(nvPath + ".status-disabled", "<red>DISABLED");
+                ? cfg.getString(nvPath + ".status-enabled", "<success>ENABLED")
+                : cfg.getString(nvPath + ".status-disabled", "<error>DISABLED");
             
             List<String> finalLore = new ArrayList<>();
             for (String line : lore) {
@@ -249,8 +249,8 @@ public class SettingsMenu implements BaseMenu {
             boolean fmEnabled = !"false".equals(profile.getMetadata("fastmechanics"));
             
             String status = fmEnabled 
-                ? cfg.getString(fmPath + ".status-enabled", "<green>ENABLED")
-                : cfg.getString(fmPath + ".status-disabled", "<red>DISABLED");
+                ? cfg.getString(fmPath + ".status-enabled", "<success>ENABLED")
+                : cfg.getString(fmPath + ".status-disabled", "<error>DISABLED");
             
             List<String> finalLore = new ArrayList<>();
             for (String line : lore) {
@@ -283,8 +283,8 @@ public class SettingsMenu implements BaseMenu {
                 String name = sec.getString("name", key);
                 List<String> lore = sec.getStringList("lore");
                 String status = enabled
-                    ? sec.getString("status-enabled", "<green>ENABLED")
-                    : sec.getString("status-disabled", "<red>DISABLED");
+                    ? sec.getString("status-enabled", "<success>ENABLED")
+                    : sec.getString("status-disabled", "<error>DISABLED");
                 List<String> finalLore = new ArrayList<>();
                 for (String line : lore) finalLore.add(line.replace("{status}", status));
                 int slot = sec.getInt("slot", -1);
@@ -388,7 +388,7 @@ public class SettingsMenu implements BaseMenu {
                 boolean newState = !profile.isMentionsEnabled();
                 profile.setMentionsEnabled(newState);
                 
-                CC.send(owner, "<gray>Mention notifications are now " + (newState ? "<green>ENABLED" : "<red>DISABLED") + "<gray>.");
+                CC.send(owner, "<gray>Mention notifications are now " + (newState ? "<success>ENABLED" : "<error>DISABLED") + "<gray>.");
                 populate();
             }
         }
@@ -399,7 +399,7 @@ public class SettingsMenu implements BaseMenu {
                 boolean newState = !profile.isTpaEnabled();
                 profile.setTpaEnabled(newState);
                 
-                CC.send(owner, "<gray>Teleport requests are now " + (newState ? "<green>ENABLED" : "<red>DISABLED") + "<gray>.");
+                CC.send(owner, "<gray>Teleport requests are now " + (newState ? "<success>ENABLED" : "<error>DISABLED") + "<gray>.");
                 populate();
             }
         }
@@ -410,7 +410,7 @@ public class SettingsMenu implements BaseMenu {
                 boolean newState = !profile.isPublicChatVisible();
                 profile.setPublicChatVisible(newState);
                 
-                CC.send(owner, "<gray>Public chat visibility is now " + (newState ? "<green>VISIBLE" : "<red>HIDDEN") + "<gray>.");
+                CC.send(owner, "<gray>Public chat visibility is now " + (newState ? "<success>VISIBLE" : "<error>HIDDEN") + "<gray>.");
                 populate();
             }
         }
@@ -421,7 +421,7 @@ public class SettingsMenu implements BaseMenu {
                 boolean newState = !profile.isDmsEnabled();
                 profile.setDmsEnabled(newState);
                 
-                CC.send(owner, "<gray>Private messages are now " + (newState ? "<green>ENABLED" : "<red>DISABLED") + "<gray>.");
+                CC.send(owner, "<gray>Private messages are now " + (newState ? "<success>ENABLED" : "<error>DISABLED") + "<gray>.");
                 populate();
             }
         }
@@ -436,7 +436,7 @@ public class SettingsMenu implements BaseMenu {
                 boolean newState = !profile.isDeathMessagesEnabled();
                 profile.setDeathMessagesEnabled(newState);
                 
-                CC.send(owner, "<gray>Death messages are now " + (newState ? "<green>ENABLED" : "<red>DISABLED") + "<gray>.");
+                CC.send(owner, "<gray>Death messages are now " + (newState ? "<success>ENABLED" : "<error>DISABLED") + "<gray>.");
                 populate();
             }
         }
@@ -447,7 +447,7 @@ public class SettingsMenu implements BaseMenu {
                 boolean newState = !profile.isPaymentsEnabled();
                 profile.setPaymentsEnabled(newState);
                 
-                CC.send(owner, "<gray>Incoming payments are now " + (newState ? "<green>ENABLED" : "<red>DISABLED") + "<gray>.");
+                CC.send(owner, "<gray>Incoming payments are now " + (newState ? "<success>ENABLED" : "<error>DISABLED") + "<gray>.");
                 populate();
             }
         }
@@ -464,7 +464,7 @@ public class SettingsMenu implements BaseMenu {
                 boolean newState = !fmEnabled;
                 profile.setMetadata("fastmechanics", String.valueOf(newState));
                 
-                CC.send(owner, "<gray>Fast mechanics are now " + (newState ? "<green>ENABLED" : "<red>DISABLED") + "<gray>.");
+                CC.send(owner, "<gray>Fast mechanics are now " + (newState ? "<success>ENABLED" : "<error>DISABLED") + "<gray>.");
                 populate();
             }
         }
@@ -486,7 +486,7 @@ public class SettingsMenu implements BaseMenu {
                 boolean current = Boolean.parseBoolean(profile.getMetadata(metaKey));
                 profile.setMetadata(metaKey, String.valueOf(!current));
                 String settingName = CC.stripAll(sec.getString("name", key));
-                CC.send(owner, "<gray>" + settingName + " is now " + (!current ? "<green>ENABLED" : "<red>DISABLED") + "<gray>.");
+                CC.send(owner, "<gray>" + settingName + " is now " + (!current ? "<success>ENABLED" : "<error>DISABLED") + "<gray>.");
                 populate();
                 break;
             }
@@ -552,7 +552,7 @@ public class SettingsMenu implements BaseMenu {
 
         if (profile != null) {
             if (BharatCore.getInstance().isModuleEnabled("mentions")) {
-                form.button("Mentions: " + (profile.isMentionsEnabled() ? "§aENABLED" : "§cDISABLED"));
+                form.button("Mentions: " + (profile.isMentionsEnabled() ? "<success>ENABLED" : "<error>DISABLED"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                     profile.setMentionsEnabled(!profile.isMentionsEnabled());
                     new SettingsMenu(owner).open();
@@ -560,20 +560,20 @@ public class SettingsMenu implements BaseMenu {
             }
 
             if (BharatCore.getInstance().isModuleEnabled("tpa")) {
-                form.button("Teleport Requests: " + (profile.isTpaEnabled() ? "§aENABLED" : "§cDISABLED"));
+                form.button("Teleport Requests: " + (profile.isTpaEnabled() ? "<success>ENABLED" : "<error>DISABLED"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                     profile.setTpaEnabled(!profile.isTpaEnabled());
                     new SettingsMenu(owner).open();
                 }));
             }
 
-            form.button("Public Chat Visibility: " + (profile.isPublicChatVisible() ? "§aVISIBLE" : "§cHIDDEN"));
+            form.button("Public Chat Visibility: " + (profile.isPublicChatVisible() ? "<success>VISIBLE" : "<error>HIDDEN"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                 profile.setPublicChatVisible(!profile.isPublicChatVisible());
                 new SettingsMenu(owner).open();
             }));
 
-            form.button("Private Messages: " + (profile.isDmsEnabled() ? "§aENABLED" : "§cDISABLED"));
+            form.button("Private Messages: " + (profile.isDmsEnabled() ? "<success>ENABLED" : "<error>DISABLED"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                 profile.setDmsEnabled(!profile.isDmsEnabled());
                 new SettingsMenu(owner).open();
@@ -586,20 +586,20 @@ public class SettingsMenu implements BaseMenu {
                 }));
             }
 
-            form.button("Death Messages: " + (profile.isDeathMessagesEnabled() ? "§aENABLED" : "§cDISABLED"));
+            form.button("Death Messages: " + (profile.isDeathMessagesEnabled() ? "<success>ENABLED" : "<error>DISABLED"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                 profile.setDeathMessagesEnabled(!profile.isDeathMessagesEnabled());
                 new SettingsMenu(owner).open();
             }));
 
-            form.button("Incoming Payments: " + (profile.isPaymentsEnabled() ? "§aENABLED" : "§cDISABLED"));
+            form.button("Incoming Payments: " + (profile.isPaymentsEnabled() ? "<success>ENABLED" : "<error>DISABLED"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                 profile.setPaymentsEnabled(!profile.isPaymentsEnabled());
                 new SettingsMenu(owner).open();
             }));
 
             if (BharatCore.getInstance().isModuleEnabled("nightvision")) {
-                form.button("Night Vision: " + (profile.isNightVisionEnabled() ? "§aENABLED" : "§cDISABLED"));
+                form.button("Night Vision: " + (profile.isNightVisionEnabled() ? "<success>ENABLED" : "<error>DISABLED"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                     BharatCore.getInstance().getNightVisionManager().toggleNightVision(owner);
                     new SettingsMenu(owner).open();
@@ -607,7 +607,7 @@ public class SettingsMenu implements BaseMenu {
             }
 
             boolean fmEnabled = !"false".equals(profile.getMetadata("fastmechanics"));
-            form.button("Fast Mechanics: " + (fmEnabled ? "§aENABLED" : "§cDISABLED"));
+            form.button("Fast Mechanics: " + (fmEnabled ? "<success>ENABLED" : "<error>DISABLED"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                 profile.setMetadata("fastmechanics", String.valueOf(!fmEnabled));
                 new SettingsMenu(owner).open();
@@ -627,7 +627,7 @@ public class SettingsMenu implements BaseMenu {
                     boolean current = Boolean.parseBoolean(profile.getMetadata(metaKey));
                     String settingName = CC.stripAll(sec.getString("name", key));
 
-                    form.button(settingName + ": " + (current ? "§aENABLED" : "§cDISABLED"));
+                    form.button(settingName + ": " + (current ? "<success>ENABLED" : "<error>DISABLED"));
                     actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                         profile.setMetadata(metaKey, String.valueOf(!current));
                         new SettingsMenu(owner).open();

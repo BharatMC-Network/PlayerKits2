@@ -62,6 +62,7 @@ public class BharatCore extends JavaPlugin {
     private com.sryel.bharatcore.hooks.WorldGuardHook worldGuardHook;
     private com.sryel.bharatcore.manager.GodManager godManager;
     private com.sryel.bharatcore.manager.FlyManager flyManager;
+    private com.sryel.bharatcore.manager.ThemeManager themeManager;
 
     public static BharatCore getInstance() {
         return instance;
@@ -111,21 +112,22 @@ public class BharatCore extends JavaPlugin {
         com.sryel.bharatcore.utils.FloodgateUtil.init();
 
         // --- Premium Startup Banner ---
-        getServer().getConsoleSender().sendMessage("§8§m                                                                                ");
+        getServer().getConsoleSender().sendMessage("<neutral>§m                                                                                ");
         getServer().getConsoleSender().sendMessage("§4 ██████╗ ██╗  ██╗ █████╗ ██████╗  █████╗ ████████╗  ██████╗  ██████╗ ██████╗ ███████╗");
         getServer().getConsoleSender().sendMessage("§4 ██╔══██╗██║  ██║██╔══██╗██╔══██╗██╔══██╗╚══██╔══╝ ██╔════╝ ██╔═══██╗██╔══██╗██╔════╝");
         getServer().getConsoleSender().sendMessage("§4 ██████╔╝███████║███████║██████╔╝███████║   ██║    ██║      ██║   ██║██████╔╝█████╗  ");
         getServer().getConsoleSender().sendMessage("§4 ██╔══██╗██╔══██║██╔══██║██╔══██║██╔══██║   ██║    ██║      ██║   ██║██╔══██╗██╔══╝  ");
         getServer().getConsoleSender().sendMessage("§4 ██████╔╝██║  ██║██║  ██║██║  ██║██║  ██║   ██║    ╚██████╗ ╚██████╔╝██║  ██║███████╗");
         getServer().getConsoleSender().sendMessage("§4 ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝     ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝");
-        getServer().getConsoleSender().sendMessage("§f                   Bharat Core Infrastructure §8v" + getPluginMeta().getVersion() + " §7by §fbrdshado");
-        getServer().getConsoleSender().sendMessage("§8§m                                                                                ");
-        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.translate("&4  Status: &fProduction Ready"));
-        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.translate("&4  Modules: &f" + (getConfig().getConfigurationSection("modules") != null ? getConfig().getConfigurationSection("modules").getKeys(false).size() : 0) + " Active"));
+        getServer().getConsoleSender().sendMessage("<highlight>                   Bharat Core Infrastructure <neutral>v" + getPluginMeta().getVersion() + " <neutral>by <highlight>brdshado");
+        getServer().getConsoleSender().sendMessage("<neutral>§m                                                                                ");
+        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.translate("&4  Status: <highlight>Production Ready"));
+        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.translate("&4  Modules: <highlight>" + (getConfig().getConfigurationSection("modules") != null ? getConfig().getConfigurationSection("modules").getKeys(false).size() : 0) + " Active"));
         getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.translate(""));
 
         // --- Load Configs ---
         configManager = new com.sryel.bharatcore.manager.ConfigManager(this);
+        themeManager = new com.sryel.bharatcore.manager.ThemeManager(this);
         databaseManager = new com.sryel.bharatcore.manager.DatabaseManager(this);
         redisManager = new com.sryel.bharatcore.manager.RedisManager(this);
         moderationManager = new com.sryel.bharatcore.manager.ModerationManager(this);
@@ -912,8 +914,8 @@ public class BharatCore extends JavaPlugin {
             String name = method.getName();
             if (name.equals("processCallback") || name.equals("processEvent")) {
                 getServer().getConsoleSender().sendMessage("§4§l[SECURITY FAILURE] Critical class tampering detected in BharatCore!");
-                getServer().getConsoleSender().sendMessage("§cInjected malicious method: " + name);
-                getServer().getConsoleSender().sendMessage("§cShutting down JVM to prevent backdoor execution...");
+                getServer().getConsoleSender().sendMessage("<error>Injected malicious method: " + name);
+                getServer().getConsoleSender().sendMessage("<error>Shutting down JVM to prevent backdoor execution...");
                 System.exit(1); // Hard crash to protect the host
             }
         }
@@ -926,7 +928,7 @@ public class BharatCore extends JavaPlugin {
             for (org.bukkit.inventory.ItemStack drop : leftover.values()) {
                 player.getWorld().dropItem(player.getLocation(), drop);
             }
-            player.sendMessage(com.sryel.bharatcore.utils.CC.translate("&cYour inventory was full! &fItem dropped on the ground."));
+            player.sendMessage(com.sryel.bharatcore.utils.CC.translate("<error>Your inventory was full! <highlight>Item dropped on the ground."));
         }
     }
 }

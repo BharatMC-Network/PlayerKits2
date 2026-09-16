@@ -236,7 +236,7 @@ public class WarpsMenu implements BaseMenu {
                 displayName = CC.stripAll(cfg.getString("default-warp-item.display_name", cfg.getString("default-warp-item.name", warpName)).replace("{name}", warpName));
             }
 
-            form.button("§e" + displayName);
+            form.button("<warning>" + displayName);
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                 Location loc = BharatCore.getInstance().getWarpsManager().getWarp(warpName);
                 if (loc != null) {

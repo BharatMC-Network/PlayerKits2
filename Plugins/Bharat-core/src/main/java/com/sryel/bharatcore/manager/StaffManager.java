@@ -139,7 +139,7 @@ public class StaffManager {
             // Player is staff, ensure they are vanished if auto-vanish is on or they were already vanished
             if (autoVanish || vanishedPlayers.contains(joiner.getUniqueId())) {
                 setVanish(joiner, true);
-                String msg = plugin.getConfig().getString("staff-settings.vanish-enabled", "&bVANISH &6• &7Vanish &aEnabled &7(Auto)");
+                String msg = plugin.getConfig().getString("staff-settings.vanish-enabled", "&bVANISH <primary>• <neutral>Vanish <success>Enabled <neutral>(Auto)");
                 CC.send(joiner, msg);
             }
         } else {
@@ -159,7 +159,7 @@ public class StaffManager {
         boolean newState = !isVanished(player.getUniqueId());
         setVanish(player, newState);
         String msgPath = newState ? "staff-settings.vanish-enabled" : "staff-settings.vanish-disabled";
-        String def = newState ? "&bVANISH &6• &7Vanish &aEnabled" : "&bVANISH &6• &7Vanish &cDisabled";
+        String def = newState ? "&bVANISH <primary>• <neutral>Vanish <success>Enabled" : "&bVANISH <primary>• <neutral>Vanish <error>Disabled";
         CC.send(player, plugin.getConfig().getString(msgPath, def));
     }
 }

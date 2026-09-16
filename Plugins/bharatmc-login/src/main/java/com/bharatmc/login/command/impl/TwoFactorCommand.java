@@ -40,7 +40,7 @@ public class TwoFactorCommand extends BaseAuthCommand {
     @Override
     protected void executeCommand(Player player, String[] args) {
         if (args.length < 1) {
-            player.sendMessage(AuthUtils.color("§eUsage: /2fa <setup|confirm|remove>"));
+            player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Usage:</gray> <gradient:#00C9FF:#92FE9D>/2fa <setup|confirm|remove></gradient>"));
             return;
         }
 
@@ -49,7 +49,7 @@ public class TwoFactorCommand extends BaseAuthCommand {
 
         if (sub.equals("setup")) {
             if (plugin.getDatabaseManager().has2FA(player.getUsername())) {
-                player.sendMessage(AuthUtils.color("§c2FA is already enabled! Use /2fa remove <code> to disable it."));
+                player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>2FA is already enabled! Use</gray> <gradient:#00C9FF:#92FE9D>/2fa remove <code></gradient> <gray>to disable it.</gray>"));
                 return;
             }
 
@@ -62,51 +62,51 @@ public class TwoFactorCommand extends BaseAuthCommand {
         } else if (sub.equals("confirm")) {
             String secret = plugin.getRedisManager().getWithFallback("auth:2fa_setup:" + player.getUniqueId());
             if (secret == null || args.length < 2) {
-                player.sendMessage(AuthUtils.color("§cPlease use /2fa setup first."));
+                player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>Please run</gray> <gradient:#00C9FF:#92FE9D>/2fa setup</gradient> <gray>first before confirming.</gray>"));
                 return;
             }
             try {
                 int code = Integer.parseInt(args[1]);
                 if (plugin.getRedisManager().isTotpCodeUsed(player.getUsername(), code)) {
-                    player.sendMessage(AuthUtils.color("§c[2FA] This code was already used. Wait for the next code."));
+                    player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>This 2FA code was already used. Wait for the next code on your authenticator app.</gray>"));
                     return;
                 }
                 if (gAuth.authorize(secret, code)) {
                     plugin.getDatabaseManager().set2FASecret(player.getUniqueId(), secret);
                     plugin.getRedisManager().delWithFallback("auth:2fa_setup:" + player.getUniqueId());
                     plugin.getRedisManager().markTotpCodeUsed(player.getUsername(), code);
-                    player.sendMessage(AuthUtils.color("§a[2FA] Successfully enabled! Next login: /login <pass> <code>"));
+                    player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <green>2FA successfully enabled!</green> <gray>Next login will require:</gray> <gradient:#00C9FF:#92FE9D>/login <password> <code></gradient>"));
                 } else {
-                    player.sendMessage(AuthUtils.color("§c[2FA] Invalid code."));
+                    player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>Invalid 2FA code. Please verify the time on your phone and try again.</gray>"));
                 }
             } catch (NumberFormatException e) {
-                player.sendMessage(AuthUtils.color("§c[2FA] Code must be 6 digits."));
+                player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>2FA code must be exactly 6 digits.</gray>"));
             }
         } else if (sub.equals("remove") || sub.equals("disable")) {
             if (!plugin.getDatabaseManager().has2FA(player.getUsername())) {
-                player.sendMessage(AuthUtils.color("§c2FA is not enabled on your account."));
+                player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>2FA is not enabled on your account.</gray>"));
                 return;
             }
             if (args.length < 2) {
-                player.sendMessage(AuthUtils.color("§cUsage: /2fa remove <code>"));
+                player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Usage:</gray> <gradient:#00C9FF:#92FE9D>/2fa remove <code></gradient>"));
                 return;
             }
             String secret = plugin.getDatabaseManager().get2FASecret(player.getUsername());
             try {
                 int code = Integer.parseInt(args[1]);
                 if (plugin.getRedisManager().isTotpCodeUsed(player.getUsername(), code)) {
-                    player.sendMessage(AuthUtils.color("§c[2FA] This code was already used. Wait for the next code."));
+                    player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>This 2FA code was already used. Wait for the next code.</gray>"));
                     return;
                 }
                 if (gAuth.authorize(secret, code)) {
                     plugin.getDatabaseManager().set2FASecret(player.getUniqueId(), null);
                     plugin.getRedisManager().markTotpCodeUsed(player.getUsername(), code);
-                    player.sendMessage(AuthUtils.color("§a[2FA] Successfully disabled 2FA for your account."));
+                    player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <green>Successfully disabled 2FA for your account.</green>"));
                 } else {
-                    player.sendMessage(AuthUtils.color("§c[2FA] Invalid code."));
+                    player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>Invalid 2FA code.</gray>"));
                 }
             } catch (NumberFormatException e) {
-                player.sendMessage(AuthUtils.color("§c[2FA] Code must be 6 digits."));
+                player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ 2FA</gradient> <dark_gray>»</dark_gray> <gray>2FA code must be exactly 6 digits.</gray>"));
             }
         }
     }
@@ -121,23 +121,23 @@ public class TwoFactorCommand extends BaseAuthCommand {
                 + java.net.URLEncoder.encode(otpAuth, java.nio.charset.StandardCharsets.UTF_8).replace("+", "%20");
 
         player.sendMessage(Component.empty());
-        player.sendMessage(AuthUtils.color("§8§m--------------------------------------------------"));
-        player.sendMessage(AuthUtils.color("§6§lTwo-Factor Authentication Setup"));
+        player.sendMessage(AuthUtils.color("<dark_gray>--------------------------------------------------</dark_gray>"));
+        player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D><b>Two-Factor Authentication Setup</b></gradient>"));
         player.sendMessage(Component.empty());
-        player.sendMessage(AuthUtils.color("§eYour secret key: §f" + secret + " ")
-                .append(AuthUtils.color("§a§n[CLICK TO COPY]")
+        player.sendMessage(AuthUtils.color("<gray>Your secret key: </gray><yellow>" + secret + "</yellow> ")
+                .append(AuthUtils.color("<gradient:#00C9FF:#92FE9D><u>[CLICK TO COPY]</u></gradient>")
                         .clickEvent(ClickEvent.copyToClipboard(secret))
                         .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(
-                                AuthUtils.color("§7Click to copy to clipboard")))));
+                                AuthUtils.color("<gray>Click to copy key to clipboard</gray>")))));
         player.sendMessage(Component.empty());
-        player.sendMessage(AuthUtils.color("§eOr scan the QR Code:"));
-        player.sendMessage(AuthUtils.color("§b§n[CLICK TO VIEW QR CODE]")
+        player.sendMessage(AuthUtils.color("<gray>Or scan QR Code in Google/Microsoft Authenticator:</gray>"));
+        player.sendMessage(AuthUtils.color("<aqua><u>[CLICK TO VIEW QR CODE]</u></aqua>")
                 .clickEvent(ClickEvent.openUrl(qrUrl))
                 .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(
-                        AuthUtils.color("§7Open in browser to scan"))));
+                        AuthUtils.color("<gray>Open QR code in browser to scan</gray>"))));
         player.sendMessage(Component.empty());
-        player.sendMessage(AuthUtils.color("§7Once scanned, type: §f/2fa confirm <code>"));
-        player.sendMessage(AuthUtils.color("§8§m--------------------------------------------------"));
+        player.sendMessage(AuthUtils.color("<gray>Once added, type:</gray> <gradient:#00C9FF:#92FE9D>/2fa confirm <code></gradient>"));
+        player.sendMessage(AuthUtils.color("<dark_gray>--------------------------------------------------</dark_gray>"));
         player.sendMessage(Component.empty());
     }
 }

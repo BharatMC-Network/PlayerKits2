@@ -1,0 +1,113 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]:
+          - generic [ref=e11]:
+            - generic [ref=e12]: SWARAJYA NOC
+            - generic [ref=e13]: CARRIER OPERATIONS
+          - generic [ref=e14]:
+            - generic [ref=e15]: Authenticated Staff
+            - generic [ref=e16]: NOC Lead Architect
+            - generic [ref=e17]: "Badge: #NOC-ENG-04 • Root Clearance"
+        - navigation [ref=e18]:
+          - link "Command Center" [ref=e19] [cursor=pointer]:
+            - /url: /admin/dashboard
+          - link "Analytics Hub Live" [ref=e27] [cursor=pointer]:
+            - /url: /admin/analytics
+            - generic [ref=e28]: Analytics Hub
+            - generic [ref=e32]: Live
+          - link "Enterprise Clients 38 B2B" [active] [ref=e33] [cursor=pointer]:
+            - /url: /admin/clients
+            - generic [ref=e34]: Enterprise Clients
+            - generic [ref=e41]: 38 B2B
+          - link "Invoice Repository Upload" [ref=e42] [cursor=pointer]:
+            - /url: /admin/invoices
+            - generic [ref=e43]: Invoice Repository
+            - generic [ref=e48]: Upload
+          - link "Services Catalog" [ref=e49] [cursor=pointer]:
+            - /url: /admin/services
+          - link "Infrastructure" [ref=e55] [cursor=pointer]:
+            - /url: /admin/infrastructure
+          - link "NOC Tickets Desk 2 Open" [ref=e61] [cursor=pointer]:
+            - /url: /admin/tickets
+            - generic [ref=e62]: NOC Tickets Desk
+            - generic [ref=e71]: 2 Open
+          - link "Network Broadcasts" [ref=e72] [cursor=pointer]:
+            - /url: /admin/broadcasts
+          - link "My Profile" [ref=e80] [cursor=pointer]:
+            - /url: /admin/profile
+      - link "Exit Console (Gateway)" [ref=e88] [cursor=pointer]:
+        - /url: /
+    - generic [ref=e93]:
+      - banner [ref=e754]:
+        - generic [ref=e755]:
+          - heading "B2B Enterprise Client Directory" [level=1] [ref=e756]
+          - paragraph [ref=e757]: Master directory of contracted enterprise clients, SLA agreements, and circuit allocations
+        - generic [ref=e758]:
+          - generic [ref=e759]: Metro Optical Core 100% Up
+          - link "Upload External Bill" [ref=e762] [cursor=pointer]:
+            - /url: /admin/invoices
+          - button [ref=e768] [cursor=pointer]
+      - generic [ref=e772]:
+        - generic [ref=e773]:
+          - textbox "Search Organization, Account ID, or GSTIN..." [ref=e779]
+          - button "Onboard Enterprise Client" [ref=e780] [cursor=pointer]
+        - table [ref=e785]:
+          - rowgroup [ref=e786]:
+            - row [ref=e787]:
+              - columnheader "Account ID" [ref=e788]
+              - columnheader "Organization Legal Name" [ref=e789]
+              - columnheader "GSTIN" [ref=e790]
+              - columnheader "Circuits" [ref=e791]
+              - columnheader "Committed Capacity" [ref=e792]
+              - columnheader "MRR Value" [ref=e793]
+              - columnheader "Relationship Mgr" [ref=e794]
+              - columnheader "Status" [ref=e795]
+          - rowgroup [ref=e796]:
+            - row [ref=e797]:
+              - cell "SRJ-IND-7821" [ref=e798]
+              - 'cell "Apex Logistics India Pvt Ltd POC: Rajesh Sharma (IT VP) (ithead@apexlogistics.com)" [ref=e799]':
+                - generic [ref=e800]: Apex Logistics India Pvt Ltd
+                - generic [ref=e801]: "POC: Rajesh Sharma (IT VP) (ithead@apexlogistics.com)"
+              - cell "23AABCU9603R1ZM" [ref=e802]
+              - cell "3 Active" [ref=e803]
+              - cell "1.5 Gbps (DIA + P2P)" [ref=e805]
+              - cell "₹1,41,600" [ref=e806]
+              - cell "Vikram Rathore" [ref=e807]
+              - cell "Contract Active" [ref=e808]
+            - row [ref=e811]:
+              - cell "SRJ-IND-6410" [ref=e812]
+              - 'cell "Medwin Health Systems POC: Dr. Alok Mehta (cio@medwin.health)" [ref=e813]':
+                - generic [ref=e814]: Medwin Health Systems
+                - generic [ref=e815]: "POC: Dr. Alok Mehta (cio@medwin.health)"
+              - cell "23AABCM4410P1Z1" [ref=e816]
+              - cell "2 Active" [ref=e817]
+              - cell "1.0 Gbps (Dual Ring)" [ref=e819]
+              - cell "₹2,12,400" [ref=e820]
+              - cell "Vikram Rathore" [ref=e821]
+              - cell "Contract Active" [ref=e822]
+            - row [ref=e825]:
+              - cell "SRJ-IND-5199" [ref=e826]
+              - 'cell "Indore Agro Exporters Ltd POC: Praveen Jain (it@indoreagro.com)" [ref=e827]':
+                - generic [ref=e828]: Indore Agro Exporters Ltd
+                - generic [ref=e829]: "POC: Praveen Jain (it@indoreagro.com)"
+              - cell "23AABCI9021L1ZB" [ref=e830]
+              - cell "1 Active" [ref=e831]
+              - cell "200 Mbps DIA" [ref=e833]
+              - cell "₹88,500" [ref=e834]
+              - cell "Kunal Singhal" [ref=e835]
+              - cell "Contract Active" [ref=e836]
+            - row [ref=e839]:
+              - cell "SRJ-IND-4011" [ref=e840]
+              - 'cell "Symbiosis Tech Labs POC: Sandeep Verma (devops@symbiosistech.io)" [ref=e841]':
+                - generic [ref=e842]: Symbiosis Tech Labs
+                - generic [ref=e843]: "POC: Sandeep Verma (devops@symbiosistech.io)"
+              - cell "27AABCS7712Q1ZX" [ref=e844]
+              - cell "4 Active" [ref=e845]
+              - cell "10 Gbps (Dark Fiber P2P)" [ref=e847]
+              - cell "₹2,95,000" [ref=e848]
+              - cell "Vikram Rathore" [ref=e849]
+              - cell "Contract Active" [ref=e850]
+  - button "Open Next.js Dev Tools" [ref=e621] [cursor=pointer]
+  - alert [ref=e625]: B2B Enterprise Client Directory

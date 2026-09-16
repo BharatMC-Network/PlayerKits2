@@ -36,7 +36,7 @@ public class FreezeListener implements Listener {
                 reset.setPitch(to.getPitch());
                 event.setTo(reset);
                 // Use action bar to prevent chat spam when falling/glitching
-                CC.sendActionBar(event.getPlayer(), "<red>You cannot move while frozen!");
+                CC.sendActionBar(event.getPlayer(), "<error>You cannot move while frozen!");
             }
         }
     }
@@ -83,7 +83,7 @@ public class FreezeListener implements Listener {
             // Allow only /msg and /r
             if (!cmd.equals("/msg") && !cmd.equals("/r") && !cmd.equals("/reply") && !cmd.equals("/message")) {
                 event.setCancelled(true);
-                CC.send(event.getPlayer(), "<red>You cannot use that command while frozen!");
+                CC.send(event.getPlayer(), "<error>You cannot use that command while frozen!");
             }
         }
     }
@@ -93,7 +93,7 @@ public class FreezeListener implements Listener {
         Player p = event.getPlayer();
         if (plugin.getFreezeManager().isFrozen(p.getUniqueId())) {
             // Alert staff if a frozen player logs out
-            org.bukkit.Bukkit.broadcast(CC.parseMixed("<red><bold>[ALERT] <yellow>" + p.getName() + " <red>has logged out while frozen!"), "bharatcore.staff");
+            org.bukkit.Bukkit.broadcast(CC.parseMixed("<error><bold>[ALERT] <warning>" + p.getName() + " <error>has logged out while frozen!"), "bharatcore.staff");
             plugin.getFreezeManager().removePlayer(p.getUniqueId());
         }
     }

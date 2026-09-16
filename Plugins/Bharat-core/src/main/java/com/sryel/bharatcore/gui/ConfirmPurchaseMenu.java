@@ -39,13 +39,13 @@ public class ConfirmPurchaseMenu implements BaseMenu {
         // Cancel Button
         inventory.setItem(11, new ItemBuilder(Material.RED_STAINED_GLASS_PANE)
                 .name("<#fd0100>ᴄᴀɴᴄᴇʟ")
-                .lore("&fClick to cancel")
+                .lore("<highlight>Click to cancel")
                 .build());
 
         // Confirm Button
         inventory.setItem(15, new ItemBuilder(Material.LIME_STAINED_GLASS_PANE)
                 .name("<#01fc01>ᴄᴏɴꜰɪʀᴍ")
-                .lore("&fClick to buy")
+                .lore("<highlight>Click to buy")
                 .build());
 
         // Display Item
@@ -66,7 +66,7 @@ public class ConfirmPurchaseMenu implements BaseMenu {
 
         if (slot == 11) { // Cancel
             float vol = (float) cfg.getDouble("sounds.click-volume", 0.5);
-            owner.playSound(owner.getLocation(), Sound.valueOf(cfg.getString("sounds.click", "UI_BUTTON_CLICK")), vol, 1f);
+            owner.playSound(owner.getLocation(), CC.getSound(cfg.getString("sounds.click", "UI_BUTTON_CLICK"), null), vol, 1f);
             new ShardShopMenu(owner).open();
             return;
         }
@@ -94,15 +94,15 @@ public class ConfirmPurchaseMenu implements BaseMenu {
                 
                 // Sound
                 float successVol = (float) cfg.getDouble("sounds.success-volume", 0.5);
-                owner.playSound(owner.getLocation(), Sound.valueOf(cfg.getString("sounds.success", "ENTITY_EXPERIENCE_ORB_PICKUP")), successVol, 1f);
+                owner.playSound(owner.getLocation(), CC.getSound(cfg.getString("sounds.success", "ENTITY_EXPERIENCE_ORB_PICKUP"), null), successVol, 1f);
                 
                 // Return to shop
                 new ShardShopMenu(owner).open();
             } else {
-                CC.send(owner, cfg.getString("not-enough-shards", "<red>Not enough shards."));
-                owner.sendActionBar(CC.translate(cfg.getString("not-enough-shards", "<red>Not enough shards.")));
+                CC.send(owner, cfg.getString("not-enough-shards", "<error>Not enough shards."));
+                owner.sendActionBar(CC.translate(cfg.getString("not-enough-shards", "<error>Not enough shards.")));
                 float failVol = (float) cfg.getDouble("sounds.failure-volume", 0.5);
-                owner.playSound(owner.getLocation(), Sound.valueOf(cfg.getString("sounds.failure", "ENTITY_VILLAGER_NO")), failVol, 1f);
+                owner.playSound(owner.getLocation(), CC.getSound(cfg.getString("sounds.failure", "ENTITY_VILLAGER_NO"), null), failVol, 1f);
                 new ShardShopMenu(owner).open();
             }
         }
@@ -127,8 +127,8 @@ public class ConfirmPurchaseMenu implements BaseMenu {
         org.geysermc.cumulus.form.ModalForm.Builder form = org.geysermc.cumulus.form.ModalForm.builder()
             .title("Confirm Purchase")
             .content("Are you sure you want to buy " + itemName + " for " + price + " Shards?")
-            .button1("§aCONFIRM")
-            .button2("§cCANCEL");
+            .button1("<success>CONFIRM")
+            .button2("<error>CANCEL");
 
         form.validResultHandler((f, response) -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
@@ -146,19 +146,19 @@ public class ConfirmPurchaseMenu implements BaseMenu {
                         owner.sendActionBar(CC.translate(rawMsg));
                         
                         float successVol = (float) cfg.getDouble("sounds.success-volume", 0.5);
-                        owner.playSound(owner.getLocation(), Sound.valueOf(cfg.getString("sounds.success", "ENTITY_EXPERIENCE_ORB_PICKUP")), successVol, 1f);
+                        owner.playSound(owner.getLocation(), CC.getSound(cfg.getString("sounds.success", "ENTITY_EXPERIENCE_ORB_PICKUP"), null), successVol, 1f);
                         
                         new ShardShopMenu(owner).open();
                     } else {
-                        CC.send(owner, cfg.getString("not-enough-shards", "<red>Not enough shards."));
-                        owner.sendActionBar(CC.translate(cfg.getString("not-enough-shards", "<red>Not enough shards.")));
+                        CC.send(owner, cfg.getString("not-enough-shards", "<error>Not enough shards."));
+                        owner.sendActionBar(CC.translate(cfg.getString("not-enough-shards", "<error>Not enough shards.")));
                         float failVol = (float) cfg.getDouble("sounds.failure-volume", 0.5);
-                        owner.playSound(owner.getLocation(), Sound.valueOf(cfg.getString("sounds.failure", "ENTITY_VILLAGER_NO")), failVol, 1f);
+                        owner.playSound(owner.getLocation(), CC.getSound(cfg.getString("sounds.failure", "ENTITY_VILLAGER_NO"), null), failVol, 1f);
                         new ShardShopMenu(owner).open();
                     }
                 } else { // Cancel
                     float vol = (float) cfg.getDouble("sounds.click-volume", 0.5);
-                    owner.playSound(owner.getLocation(), Sound.valueOf(cfg.getString("sounds.click", "UI_BUTTON_CLICK")), vol, 1f);
+                    owner.playSound(owner.getLocation(), CC.getSound(cfg.getString("sounds.click", "UI_BUTTON_CLICK"), null), vol, 1f);
                     new ShardShopMenu(owner).open();
                 }
             });

@@ -27,25 +27,25 @@ public class MailCommands {
     @Usage("/mail send <player> <message>")
     public void sendMail(Player sender, @Suggest("@players") OfflinePlayer target, String[] messageArgs) {
         if (!plugin.isModuleEnabled("social")) {
-            CC.send(sender, "<red>The social module is disabled.");
+            CC.send(sender, "<error>The social module is disabled.");
             return;
         }
 
         if (sender.getUniqueId().equals(target.getUniqueId())) {
-            CC.send(sender, "<red>You cannot mail yourself!");
+            CC.send(sender, "<error>You cannot mail yourself!");
             return;
         }
 
         String message = String.join(" ", messageArgs);
         plugin.getSocialManager().sendMail(target.getUniqueId(), sender.getName(), message);
-        CC.send(sender, "<green>Mail sent to <yellow>" + target.getName() + "<green>.");
+        CC.send(sender, "<success>Mail sent to <warning>" + target.getName() + "<success>.");
     }
 
     @Subcommand("read")
     @Description("Read your received mail")
     public void readMail(Player sender) {
         if (!plugin.isModuleEnabled("social")) {
-            CC.send(sender, "<red>The social module is disabled.");
+            CC.send(sender, "<error>The social module is disabled.");
             return;
         }
 
@@ -68,11 +68,11 @@ public class MailCommands {
     @Description("Clear all your received mail")
     public void clearMail(Player sender) {
         if (!plugin.isModuleEnabled("social")) {
-            CC.send(sender, "<red>The social module is disabled.");
+            CC.send(sender, "<error>The social module is disabled.");
             return;
         }
 
         plugin.getSocialManager().clearMail(sender.getUniqueId());
-        CC.send(sender, "<green>All mail cleared.");
+        CC.send(sender, "<success>All mail cleared.");
     }
 }

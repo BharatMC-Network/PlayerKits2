@@ -147,14 +147,13 @@
                             <goal>shade</goal>
                         </goals>
                         <configuration>
-                            <shadedArtifactAttached>true</shadedArtifactAttached>
+                            <shadedArtifactAttached>false</shadedArtifactAttached>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <relocations>
                                 <relocation>
                                     <pattern>com.tcoded.folialib</pattern>
                                     <shadedPattern>net.bharatmc.sync.libs.folialib</shadedPattern>
                                 </relocation>
-
                             </relocations>
                         </configuration>
                     </execution>

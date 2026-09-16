@@ -1,0 +1,210 @@
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e11]:
+          - generic [ref=e12]: SWARAJYA NOC
+          - generic [ref=e13]: CARRIER OPERATIONS
+        - generic [ref=e14]:
+          - generic [ref=e15]: Authenticated Staff
+          - generic [ref=e16]: NOC Lead Architect
+          - generic [ref=e17]: "Badge: #NOC-ENG-04 • Root Clearance"
+      - navigation [ref=e18]:
+        - link "Command Center" [ref=e19] [cursor=pointer]:
+          - /url: /admin/dashboard
+        - link "Analytics Hub Live" [ref=e27] [cursor=pointer]:
+          - /url: /admin/analytics
+          - generic [ref=e28]: Analytics Hub
+          - generic [ref=e32]: Live
+        - link "Enterprise Clients 38 B2B" [ref=e33] [cursor=pointer]:
+          - /url: /admin/clients
+          - generic [ref=e34]: Enterprise Clients
+          - generic [ref=e41]: 38 B2B
+        - link "Invoice Repository Upload" [ref=e42] [cursor=pointer]:
+          - /url: /admin/invoices
+          - generic [ref=e43]: Invoice Repository
+          - generic [ref=e48]: Upload
+        - link "Services Catalog" [ref=e49] [cursor=pointer]:
+          - /url: /admin/services
+        - link "Infrastructure" [ref=e55] [cursor=pointer]:
+          - /url: /admin/infrastructure
+        - link "NOC Tickets Desk 2 Open" [ref=e61] [cursor=pointer]:
+          - /url: /admin/tickets
+          - generic [ref=e62]: NOC Tickets Desk
+          - generic [ref=e71]: 2 Open
+        - link "Network Broadcasts" [ref=e72] [cursor=pointer]:
+          - /url: /admin/broadcasts
+        - link "My Profile" [ref=e80] [cursor=pointer]:
+          - /url: /admin/profile
+    - link "Exit Console (Gateway)" [ref=e88] [cursor=pointer]:
+      - /url: /
+  - generic [ref=e94]:
+    - generic [ref=e95]:
+      - generic [ref=e96]:
+        - heading "Analytics Hub" [level=1] [ref=e97]
+        - paragraph [ref=e98]: Network telemetry, revenue metrics & per-client service graphs
+      - generic [ref=e99]:
+        - button "24h" [ref=e100] [cursor=pointer]
+        - button "7d" [ref=e101] [cursor=pointer]
+        - button "30d" [ref=e102] [cursor=pointer]
+        - button "90d" [ref=e103] [cursor=pointer]
+        - button "All Clients" [ref=e105] [cursor=pointer]
+        - button "Export CSV" [ref=e113] [cursor=pointer]
+    - generic [ref=e117]:
+      - generic [ref=e118]:
+        - generic [ref=e119]: Total Provisioned BW
+        - generic [ref=e126]: 48.5 Gbps
+        - generic [ref=e127]: +3.2 Gbps this month
+      - generic [ref=e128]:
+        - generic [ref=e129]: Monthly Recurring Revenue
+        - generic [ref=e135]: ₹48.2L
+        - generic [ref=e136]: +14.2% vs last quarter
+      - generic [ref=e137]:
+        - generic [ref=e138]: Active B2B Circuits
+        - generic [ref=e143]: 64 Live
+        - generic [ref=e144]: 38 contracted clients
+      - generic [ref=e145]:
+        - generic [ref=e146]: Network SLA Compliance
+        - generic [ref=e152]: 99.994%
+        - generic [ref=e153]: 0 active P1 incidents
+    - generic [ref=e154]:
+      - generic [ref=e155]:
+        - generic [ref=e156]:
+          - generic [ref=e157]:
+            - generic [ref=e158]: Bandwidth Utilization — All Clients (Aggregated)
+            - generic [ref=e159]: Inbound & Outbound Mbps over 7d
+          - generic [ref=e160]:
+            - generic [ref=e161]: Inbound
+            - generic [ref=e163]: Outbound
+        - generic [ref=e172]:
+          - generic [ref=e173]: Mon
+          - generic [ref=e174]: Tue
+          - generic [ref=e175]: Wed
+          - generic [ref=e176]: Thu
+          - generic [ref=e177]: Fri
+          - generic [ref=e178]: Sat
+          - generic [ref=e179]: Sun
+        - generic [ref=e180]:
+          - generic [ref=e181]:
+            - generic [ref=e182]: PEAK INBOUND
+            - generic [ref=e183]: 1340 Mbps
+          - generic [ref=e184]:
+            - generic [ref=e185]: PEAK OUTBOUND
+            - generic [ref=e186]: 510 Mbps
+          - generic [ref=e187]:
+            - generic [ref=e188]: AVG INBOUND
+            - generic [ref=e189]: 1045 Mbps
+      - generic [ref=e190]:
+        - generic [ref=e191]: Service Type Mix
+        - generic [ref=e198]:
+          - generic [ref=e199]:
+            - generic [ref=e200]: DIA Leased Line
+            - generic [ref=e202]: 55%
+          - generic [ref=e203]:
+            - generic [ref=e204]: P2P Dark Fiber
+            - generic [ref=e206]: 25%
+          - generic [ref=e207]:
+            - generic [ref=e208]: MPLS L3VPN
+            - generic [ref=e210]: 12%
+          - generic [ref=e211]:
+            - generic [ref=e212]: 5G Failover
+            - generic [ref=e214]: 8%
+    - generic [ref=e215]:
+      - generic [ref=e216]:
+        - generic [ref=e217]: MRR Growth
+        - generic [ref=e218]: Monthly Recurring Revenue (₹)
+        - generic [ref=e219]:
+          - generic [ref=e220]: Apr
+          - generic [ref=e223]: May
+          - generic [ref=e226]: Jun
+          - generic [ref=e229]: Jul
+          - generic [ref=e232]: Aug
+          - generic [ref=e235]: Sep
+        - generic [ref=e238]:
+          - generic [ref=e239]: Current MRR
+          - generic [ref=e240]: ₹48,20,000
+      - generic [ref=e241]:
+        - generic [ref=e242]: SLA Compliance
+        - generic [ref=e243]: Network Uptime % by Month
+        - generic [ref=e248]:
+          - generic [ref=e249]: Apr
+          - generic [ref=e250]: May
+          - generic [ref=e251]: Jun
+          - generic [ref=e252]: Jul
+          - generic [ref=e253]: Aug
+          - generic [ref=e254]: Sep
+        - generic [ref=e255]:
+          - generic [ref=e256]: Avg SLA
+          - generic [ref=e257]: 99.993%
+      - generic [ref=e258]:
+        - generic [ref=e259]: Latency Trends
+        - generic [ref=e260]: Avg RTT (ms) — Last 7 Days
+        - generic [ref=e265]:
+          - generic [ref=e266]: Mon
+          - generic [ref=e267]: Tue
+          - generic [ref=e268]: Wed
+          - generic [ref=e269]: Thu
+          - generic [ref=e270]: Fri
+          - generic [ref=e271]: Sat
+          - generic [ref=e272]: Sun
+        - generic [ref=e273]:
+          - generic [ref=e274]: Avg RTT
+          - generic [ref=e275]: 5.3ms
+    - generic [ref=e276]:
+      - generic [ref=e277]:
+        - generic [ref=e278]: PoP Capacity Utilization
+        - generic [ref=e279]:
+          - generic [ref=e281]:
+            - generic [ref=e282]: Indore HQ
+            - generic [ref=e283]: 31.2 / 48.5 Gbps (64%)
+          - generic [ref=e287]:
+            - generic [ref=e288]: Ujjain Node
+            - generic [ref=e289]: 14.8 / 20 Gbps (74%)
+          - generic [ref=e293]:
+            - generic [ref=e294]: Bhopal PoP
+            - generic [ref=e295]: 6.1 / 10 Gbps (61%)
+          - generic [ref=e299]:
+            - generic [ref=e300]: Mumbai IXP
+            - generic [ref=e301]: 28.5 / 40 Gbps (71%)
+      - generic [ref=e304]:
+        - generic [ref=e305]: Ticket Distribution by Priority
+        - generic [ref=e306]:
+          - generic [ref=e307]:
+            - generic [ref=e308]: "0"
+            - generic [ref=e310]: P1 Critical
+          - generic [ref=e311]:
+            - generic [ref=e312]: "3"
+            - generic [ref=e314]: P2 High
+          - generic [ref=e315]:
+            - generic [ref=e316]: "14"
+            - generic [ref=e318]: P3 Normal
+          - generic [ref=e319]:
+            - generic [ref=e320]: "8"
+            - generic [ref=e322]: P4 Low
+        - generic [ref=e324]:
+          - generic [ref=e325]: Total Open
+          - generic [ref=e326]: 25 Tickets
+    - generic [ref=e327]:
+      - generic [ref=e328]: Packet Loss Monitor
+      - generic [ref=e329]: Network packet loss % — all upstream BGP peering sessions
+      - generic [ref=e334]:
+        - generic [ref=e335]: Mon
+        - generic [ref=e336]: Tue
+        - generic [ref=e337]: Wed
+        - generic [ref=e338]: Thu
+        - generic [ref=e339]: Fri
+        - generic [ref=e340]: Sat
+        - generic [ref=e341]: Sun
+      - generic [ref=e342]:
+        - generic [ref=e343]:
+          - generic [ref=e344]: CURRENT LOSS
+          - generic [ref=e345]: 0.00%
+        - generic [ref=e346]:
+          - generic [ref=e347]: 7D AVG
+          - generic [ref=e348]: 0.016%
+        - generic [ref=e349]:
+          - generic [ref=e350]: 7D PEAK
+          - generic [ref=e351]: 0.05%
+        - generic [ref=e352]:
+          - generic [ref=e353]: SLA THRESHOLD
+          - generic [ref=e354]: 0.5%

@@ -49,7 +49,7 @@ public class GodManager {
                     // Unlimited god mode
                 } else if (remaining <= 0) {
                     disableGodMode(p);
-                    CC.send(p, "<red>Your God Mode has expired!");
+                    CC.send(p, "<error>Your God Mode has expired!");
                     p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
                     continue;
                 } else {
@@ -66,7 +66,7 @@ public class GodManager {
                 
                 if (sendActionbarHere) {
                     String formatted = formatTime(profile.getGodTimeSeconds());
-                    CC.sendActionBar(p, "<yellow>Godmode: <white>" + formatted);
+                    CC.sendActionBar(p, "<warning>Godmode: <white>" + formatted);
                 }
             }
         }, 20L, 20L); // 1 second (20 ticks)
@@ -81,7 +81,7 @@ public class GodManager {
         if (profile == null) return;
         
         if (profile.getGodTimeSeconds() <= 0) {
-            CC.send(p, "<red>You do not have any God time remaining! Purchase it from the /coinshop.");
+            CC.send(p, "<error>You do not have any God time remaining! Purchase it from the /coinshop.");
             return;
         }
         
@@ -93,12 +93,12 @@ public class GodManager {
         p.setFireTicks(0);
         p.getActivePotionEffects().forEach(effect -> p.removePotionEffect(effect.getType()));
         
-        CC.send(p, "<green>God Mode <yellow>enabled<green>! Timer started.");
+        CC.send(p, "<success>God Mode <warning>enabled<success>! Timer started.");
     }
 
     public void disableGodMode(Player p) {
         activeGods.remove(p.getUniqueId());
-        CC.send(p, "<red>God Mode disabled. Timer paused.");
+        CC.send(p, "<error>God Mode disabled. Timer paused.");
     }
     
     public void toggleGodMode(Player p) {

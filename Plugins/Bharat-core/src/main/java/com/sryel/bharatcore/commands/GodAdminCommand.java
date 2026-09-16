@@ -26,14 +26,14 @@ public class GodAdminCommand {
     public void addTime(CommandSender sender, Player target, long seconds) {
         PlayerProfile profile = plugin.getProfileManager().getProfile(target.getUniqueId());
         if (profile == null) {
-            CC.send(sender, "<red>Player profile not loaded.");
+            CC.send(sender, "<error>Player profile not loaded.");
             return;
         }
 
         if (profile.getGodTimeSeconds() == -1) profile.setGodTimeSeconds(0);
         profile.setGodTimeSeconds(profile.getGodTimeSeconds() + seconds);
-        CC.send(sender, "<green>Added <white>" + seconds + "s <green>of God Mode to <white>" + target.getName() + "<green>. Total: <white>" + plugin.getGodManager().formatTime(profile.getGodTimeSeconds()));
-        CC.send(target, "<green>You received <white>" + plugin.getGodManager().formatTime(seconds) + " <green>of God Mode time!");
+        CC.send(sender, "<success>Added <white>" + seconds + "s <success>of God Mode to <white>" + target.getName() + "<success>. Total: <white>" + plugin.getGodManager().formatTime(profile.getGodTimeSeconds()));
+        CC.send(target, "<success>You received <white>" + plugin.getGodManager().formatTime(seconds) + " <success>of God Mode time!");
     }
 
     @Subcommand("remove")
@@ -41,13 +41,13 @@ public class GodAdminCommand {
     public void removeTime(CommandSender sender, Player target, long seconds) {
         PlayerProfile profile = plugin.getProfileManager().getProfile(target.getUniqueId());
         if (profile == null) {
-            CC.send(sender, "<red>Player profile not loaded.");
+            CC.send(sender, "<error>Player profile not loaded.");
             return;
         }
 
         long newTime = Math.max(0, profile.getGodTimeSeconds() - seconds);
         profile.setGodTimeSeconds(newTime);
-        CC.send(sender, "<green>Removed <white>" + seconds + "s <green>of God Mode from <white>" + target.getName() + "<green>. Total: <white>" + plugin.getGodManager().formatTime(newTime));
+        CC.send(sender, "<success>Removed <white>" + seconds + "s <success>of God Mode from <white>" + target.getName() + "<success>. Total: <white>" + plugin.getGodManager().formatTime(newTime));
     }
 
     @Subcommand("set")
@@ -55,14 +55,14 @@ public class GodAdminCommand {
     public void setTime(CommandSender sender, Player target, long seconds) {
         PlayerProfile profile = plugin.getProfileManager().getProfile(target.getUniqueId());
         if (profile == null) {
-            CC.send(sender, "<red>Player profile not loaded.");
+            CC.send(sender, "<error>Player profile not loaded.");
             return;
         }
 
         profile.setGodTimeSeconds(seconds);
         String timeStr = seconds == -1 ? "Unlimited" : plugin.getGodManager().formatTime(seconds);
-        CC.send(sender, "<green>Set God Mode time for <white>" + target.getName() + " <green>to <white>" + timeStr);
-        CC.send(target, "<green>Your God Mode time has been set to <white>" + timeStr);
+        CC.send(sender, "<success>Set God Mode time for <white>" + target.getName() + " <success>to <white>" + timeStr);
+        CC.send(target, "<success>Your God Mode time has been set to <white>" + timeStr);
     }
 
     @Subcommand("check")
@@ -70,10 +70,10 @@ public class GodAdminCommand {
     public void checkTime(CommandSender sender, Player target) {
         PlayerProfile profile = plugin.getProfileManager().getProfile(target.getUniqueId());
         if (profile == null) {
-            CC.send(sender, "<red>Player profile not loaded.");
+            CC.send(sender, "<error>Player profile not loaded.");
             return;
         }
 
-        CC.send(sender, "<yellow>" + target.getName() + "'s God Mode Time: <white>" + plugin.getGodManager().formatTime(profile.getGodTimeSeconds()));
+        CC.send(sender, "<warning>" + target.getName() + "'s God Mode Time: <white>" + plugin.getGodManager().formatTime(profile.getGodTimeSeconds()));
     }
 }

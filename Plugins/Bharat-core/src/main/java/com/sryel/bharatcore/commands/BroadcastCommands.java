@@ -29,7 +29,7 @@ public class BroadcastCommands implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, @NotNull String[] args) {
         if (args.length < 2) {
-            CC.send(sender, "<red>Usage: /" + label + " <type/player> <text...>");
+            CC.send(sender, "<error>Usage: /" + label + " <type/player> <text...>");
             return true;
         }
 
@@ -52,7 +52,7 @@ public class BroadcastCommands implements CommandExecutor, TabCompleter {
         // Granular Permission Check
         String perm = "bharatcore.broadcast.global." + type.toLowerCase();
         if (!sender.hasPermission("bharatcore.broadcast") && !sender.hasPermission(perm) && !sender.hasPermission("bharatcore.broadcast.global.*") && !sender.hasPermission("bharatcore.admin")) {
-            CC.send(sender, "<red>You do not have permission for '" + type.toUpperCase() + "' broadcasts! <gray>(" + perm + ")");
+            CC.send(sender, "<error>You do not have permission for '" + type.toUpperCase() + "' broadcasts! <gray>(" + perm + ")");
             return;
         }
 
@@ -65,7 +65,7 @@ public class BroadcastCommands implements CommandExecutor, TabCompleter {
 
     private void handleTargeted(CommandSender sender, Player target, String[] args) {
         if (args.length < 3) {
-            CC.send(sender, "<red>Usage: /bc <player> <type> <message>");
+            CC.send(sender, "<error>Usage: /bc <player> <type> <message>");
             return;
         }
 
@@ -75,7 +75,7 @@ public class BroadcastCommands implements CommandExecutor, TabCompleter {
         // Granular Permission Check
         String perm = "bharatcore.broadcast.targeted." + subType.toLowerCase();
         if (!sender.hasPermission("bharatcore.broadcast") && !sender.hasPermission(perm) && !sender.hasPermission("bharatcore.broadcast.targeted.*") && !sender.hasPermission("bharatcore.admin")) {
-            CC.send(sender, "<red>You do not have permission for targeted '" + subType + "' alerts! <gray>(" + perm + ")");
+            CC.send(sender, "<error>You do not have permission for targeted '" + subType + "' alerts! <gray>(" + perm + ")");
             return;
         }
 
@@ -95,7 +95,7 @@ public class BroadcastCommands implements CommandExecutor, TabCompleter {
         }
         
         target.playSound(target.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 1f, 1f);
-        CC.send(sender, "<green>Sent " + subType + " alert to " + target.getName() + "!");
+        CC.send(sender, "<success>Sent " + subType + " alert to " + target.getName() + "!");
     }
 
     private void sendGlobalTitle(String msg, String path) {

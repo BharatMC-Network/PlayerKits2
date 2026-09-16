@@ -148,7 +148,7 @@ public class ShardShopMenu implements BaseMenu {
         
         // Click Sound
         float volume = (float) cfg.getDouble("sounds.click-volume", 0.5);
-        owner.playSound(owner.getLocation(), Sound.valueOf(cfg.getString("sounds.click", "UI_BUTTON_CLICK")), volume, 1f);
+        owner.playSound(owner.getLocation(), CC.getSound(cfg.getString("sounds.click", "UI_BUTTON_CLICK"), null), volume, 1f);
 
         // Open Confirmation GUI
         new ConfirmPurchaseMenu(owner, itemId, clicked).open();
@@ -183,11 +183,11 @@ public class ShardShopMenu implements BaseMenu {
                 String name = CC.stripAll(itemCfg.getString("name", key));
                 double price = itemCfg.getDouble("price");
                 
-                form.button(name + "\n§8" + price + " Shards");
+                form.button(name + "\n<neutral>" + price + " Shards");
                 
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                     float volume = (float) cfg.getDouble("sounds.click-volume", 0.5);
-                    owner.playSound(owner.getLocation(), Sound.valueOf(cfg.getString("sounds.click", "UI_BUTTON_CLICK")), volume, 1f);
+                    owner.playSound(owner.getLocation(), CC.getSound(cfg.getString("sounds.click", "UI_BUTTON_CLICK"), null), volume, 1f);
                     
                     new ConfirmPurchaseMenu(owner, key, new ItemStack(Material.AIR)).open();
                 }));

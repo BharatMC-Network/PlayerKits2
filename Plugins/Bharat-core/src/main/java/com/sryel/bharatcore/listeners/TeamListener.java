@@ -72,7 +72,7 @@ public class TeamListener implements Listener {
         if (teamA != null && teamV != null && teamA.getLeader().equals(teamV.getLeader())) {
             if (!teamA.isFriendlyFire()) {
                 event.setCancelled(true);
-                CC.send(attacker, "&cSafe PvP is ON. You cannot damage your teammates.");
+                CC.send(attacker, "<error>Safe PvP is ON. You cannot damage your teammates.");
             }
             return; // No need to check allies if same team
         }
@@ -80,7 +80,7 @@ public class TeamListener implements Listener {
         // --- Allied-team PvP protection ---
         if (manager.areAllied(attacker.getUniqueId(), victim.getUniqueId())) {
             event.setCancelled(true);
-            CC.send(attacker, "&6[Allies] &cYou cannot damage allied team members!");
+            CC.send(attacker, "<primary>[Allies] <error>You cannot damage allied team members!");
         }
     }
 
@@ -91,21 +91,21 @@ public class TeamListener implements Listener {
         int maxLength = plugin.getConfig().getInt("team-settings.max-name-length", 12);
 
         if (!name.matches(regex)) {
-            CC.send(player, prefix + "&cInvalid name! Only letters allowed (A-Z).");
+            CC.send(player, prefix + "<error>Invalid name! Only letters allowed (A-Z).");
             return false;
         }
         if (name.length() > maxLength) {
-            CC.send(player, prefix + "&cTeam name cannot exceed " + maxLength + " characters.");
+            CC.send(player, prefix + "<error>Team name cannot exceed " + maxLength + " characters.");
             return false;
         }
         for (String word : plugin.getConfigManager().teamForbiddenWords) {
             if (name.toLowerCase().contains(word.toLowerCase())) {
-                CC.send(player, prefix + "&cThat name contains a forbidden word.");
+                CC.send(player, prefix + "<error>That name contains a forbidden word.");
                 return false;
             }
         }
         if (manager.getTeamByName(name) != null) {
-            CC.send(player, prefix + "&cThat team name is already taken!");
+            CC.send(player, prefix + "<error>That team name is already taken!");
             return false;
         }
         return true;
@@ -150,7 +150,7 @@ public class TeamListener implements Listener {
                 if (team != null && team.isModerator(p.getUniqueId()) && data != null) {
                     UUID targetId = UUID.fromString(data);
                     if (targetId.equals(team.getLeader())) {
-                        CC.send(p, "&cYou cannot manage the leader.");
+                        CC.send(p, "<error>You cannot manage the leader.");
                         return;
                     }
                     if (event.isRightClick()) {
@@ -174,13 +174,13 @@ public class TeamListener implements Listener {
                         if (nextRole != null) {
                             team.addMember(targetId, nextRole);
                             manager.syncMemberRole(team.getLeader(), targetId, nextRole);
-                            CC.send(p, "&aPromoted &f" + org.bukkit.Bukkit.getOfflinePlayer(targetId).getName() + "&a to &e" + nextRole.name());
+                            CC.send(p, "<success>Promoted <highlight>" + org.bukkit.Bukkit.getOfflinePlayer(targetId).getName() + "<success> to <warning>" + nextRole.name());
                             TeamGUI.openMemberManager(p, team, targetId);
                         } else {
-                            CC.send(p, "&cYou cannot promote this member any higher.");
+                            CC.send(p, "<error>You cannot promote this member any higher.");
                         }
                     } else {
-                        CC.send(p, "&cYou don't have permission to promote this member.");
+                        CC.send(p, "<error>You don't have permission to promote this member.");
                     }
                 }
             }
@@ -198,13 +198,13 @@ public class TeamListener implements Listener {
                         if (prevRole != null) {
                             team.addMember(targetId, prevRole);
                             manager.syncMemberRole(team.getLeader(), targetId, prevRole);
-                            CC.send(p, "&aDemoted &f" + org.bukkit.Bukkit.getOfflinePlayer(targetId).getName() + "&a to &e" + prevRole.name());
+                            CC.send(p, "<success>Demoted <highlight>" + org.bukkit.Bukkit.getOfflinePlayer(targetId).getName() + "<success> to <warning>" + prevRole.name());
                             TeamGUI.openMemberManager(p, team, targetId);
                         } else {
-                            CC.send(p, "&cThis member is already at the lowest rank.");
+                            CC.send(p, "<error>This member is already at the lowest rank.");
                         }
                     } else {
-                        CC.send(p, "&cYou don't have permission to demote this member.");
+                        CC.send(p, "<error>You don't have permission to demote this member.");
                     }
                 }
             }
@@ -213,7 +213,7 @@ public class TeamListener implements Listener {
                 if (team != null && team.getLeader().equals(p.getUniqueId()) && data != null) {
                     UUID targetId = UUID.fromString(data);
                     manager.transferLeadership(team, targetId);
-                    CC.send(p, "&aOwnership successfully transferred to &f" + org.bukkit.Bukkit.getOfflinePlayer(targetId).getName());
+                    CC.send(p, "<success>Ownership successfully transferred to <highlight>" + org.bukkit.Bukkit.getOfflinePlayer(targetId).getName());
                     TeamGUI.openTeamInfo(p, manager.getTeam(targetId));
                 }
             }
@@ -225,10 +225,10 @@ public class TeamListener implements Listener {
                     com.sryel.bharatcore.model.TeamRole tRole = team.getRole(targetId);
                     if (pRole.getWeight() > tRole.getWeight()) {
                         manager.removeMember(team, targetId);
-                        CC.send(p, "&aKicked &f" + org.bukkit.Bukkit.getOfflinePlayer(targetId).getName() + " &afrom the team.");
+                        CC.send(p, "<success>Kicked <highlight>" + org.bukkit.Bukkit.getOfflinePlayer(targetId).getName() + " <success>from the team.");
                         TeamGUI.openTeamInfo(p, team);
                     } else {
-                        CC.send(p, "&cYou cannot kick someone with an equal or higher role!");
+                        CC.send(p, "<error>You cannot kick someone with an equal or higher role!");
                     }
                 }
             }
@@ -244,15 +244,15 @@ public class TeamListener implements Listener {
                 if (team != null) {
                     if (event.isRightClick() && team.isModerator(p.getUniqueId())) {
                         if (team.getHomes().size() >= team.getMaxHomes() && team.getHome("home") == null) {
-                            CC.send(p, "&cYour team has reached the maximum number of homes (" + team.getMaxHomes() + ").");
+                            CC.send(p, "<error>Your team has reached the maximum number of homes (" + team.getMaxHomes() + ").");
                             return;
                         }
                         team.setHome("home", p.getLocation());
-                        CC.send(p, "&aTeam default home set to your current location!");
+                        CC.send(p, "<success>Team default home set to your current location!");
                         TeamGUI.openTeamInfo(p, team);
                     } else if (event.isLeftClick()) {
                         if (!team.isMember(p.getUniqueId())) {
-                            CC.send(p, "&cYou must be a member of this team to view homes.");
+                            CC.send(p, "<error>You must be a member of this team to view homes.");
                             return;
                         }
                         TeamGUI.openTeamHomes(p, team);
@@ -263,7 +263,7 @@ public class TeamListener implements Listener {
                 Team team = manager.getTeamByName(data);
                 if (team != null) {
                     if (!team.isMember(p.getUniqueId())) {
-                        CC.send(p, "&cYou must be a member of this team to view warps.");
+                        CC.send(p, "<error>You must be a member of this team to view warps.");
                         return;
                     }
                     TeamGUI.openTeamWarps(p, team);
@@ -276,14 +276,14 @@ public class TeamListener implements Listener {
                     String warpName = parts[1];
                     if (event.isRightClick() && team.isModerator(p.getUniqueId())) {
                         team.removeWarp(warpName);
-                        CC.send(p, "&aDeleted warp '&e" + warpName + "&a'.");
+                        CC.send(p, "<success>Deleted warp '<warning>" + warpName + "<success>'.");
                         TeamGUI.openTeamWarps(p, team);
                     } else if (event.isLeftClick()) {
                         org.bukkit.Location loc = team.getWarp(warpName);
                         if (loc != null) {
                             p.teleportAsync(loc).thenAccept(success -> {
-                                if (success) CC.send(p, "&aTeleported to team warp '&e" + warpName + "&a'.");
-                                else CC.send(p, "&cFailed to teleport to team warp.");
+                                if (success) CC.send(p, "<success>Teleported to team warp '<warning>" + warpName + "<success>'.");
+                                else CC.send(p, "<error>Failed to teleport to team warp.");
                             });
                         }
                     }
@@ -296,14 +296,14 @@ public class TeamListener implements Listener {
                     String homeName = parts[1];
                     if (event.isRightClick() && team.isModerator(p.getUniqueId())) {
                         team.removeHome(homeName);
-                        CC.send(p, "&aDeleted home '&e" + homeName + "&a'.");
+                        CC.send(p, "<success>Deleted home '<warning>" + homeName + "<success>'.");
                         TeamGUI.openTeamHomes(p, team);
                     } else if (event.isLeftClick()) {
                         org.bukkit.Location loc = team.getHome(homeName);
                         if (loc != null) {
                             p.teleportAsync(loc).thenAccept(success -> {
-                                if (success) CC.send(p, "&aTeleported to team home '&e" + homeName + "&a'.");
-                                else CC.send(p, "&cFailed to teleport to team home.");
+                                if (success) CC.send(p, "<success>Teleported to team home '<warning>" + homeName + "<success>'.");
+                                else CC.send(p, "<error>Failed to teleport to team home.");
                             });
                         }
                     }
@@ -313,7 +313,7 @@ public class TeamListener implements Listener {
                 Team team = manager.getTeamByName(data);
                 if (team != null && team.isMember(p.getUniqueId())) {
                     manager.removeMember(team, p.getUniqueId());
-                    CC.send(p, "&aYou have successfully left the team.");
+                    CC.send(p, "<success>You have successfully left the team.");
                     p.closeInventory();
                 }
             }
@@ -327,7 +327,7 @@ public class TeamListener implements Listener {
                 Team team = manager.getTeamByName(data);
                 if (team != null && team.getLeader().equals(p.getUniqueId())) {
                     manager.disbandTeam(team.getLeader());
-                    CC.send(p, "&c&lTEAM DISBANDED! &7Your team and its data have been removed.");
+                    CC.send(p, "<error>&lTEAM DISBANDED! <neutral>Your team and its data have been removed.");
                     p.closeInventory();
                 }
             }
@@ -382,25 +382,25 @@ public class TeamListener implements Listener {
                 if (team != null && team.getLeader().equals(p.getUniqueId())) {
                     com.sryel.bharatcore.model.TeamLevel nextLevel = plugin.getConfigManager().teamLevels.get(team.getLevel() + 1);
                     if (nextLevel == null) {
-                        CC.send(p, "&cYour team is already at max level!");
+                        CC.send(p, "<error>Your team is already at max level!");
                         return;
                     }
                     
                     if (team.getTotalMobsKilled() < nextLevel.getReqMobsKilled() ||
                         team.getTotalBlocksBroken() < nextLevel.getReqBlocksBroken() ||
                         team.getKills() < nextLevel.getReqPlayerKills()) {
-                        CC.send(p, "&cYou have not met all the task requirements to rank up!");
+                        CC.send(p, "<error>You have not met all the task requirements to rank up!");
                         return;
                     }
                     
                     // Deduct Shards and Eco
                     if (team.getBalance() < nextLevel.getCostShards()) {
-                        CC.send(p, "&cYour Team Bank does not have enough Shards to rank up!");
+                        CC.send(p, "<error>Your Team Bank does not have enough Shards to rank up!");
                         return;
                     }
                     
                     if (plugin.getEconomyManager().getBalance(p.getUniqueId()) < nextLevel.getCostEco()) {
-                        CC.send(p, "&cYou do not have enough money to rank up the team! ($" + nextLevel.getCostEco() + ")");
+                        CC.send(p, "<error>You do not have enough money to rank up the team! ($" + nextLevel.getCostEco() + ")");
                         return;
                     }
                     
@@ -410,12 +410,12 @@ public class TeamListener implements Listener {
                     
                     // Level Up
                     team.addLevel();
-                    team.broadcast("&b&lTEAM RANK UP! &7Your team is now Level &f" + team.getLevel() + "&7!");
+                    team.broadcast("&b&lTEAM RANK UP! <neutral>Your team is now Level <highlight>" + team.getLevel() + "<neutral>!");
                     manager.addLog(team, "[Upgrades] " + p.getName() + " ranked the team up to level " + team.getLevel());
                     
                     TeamGUI.openTeamProgression(p, team);
                 } else {
-                    CC.send(p, "&cOnly the Team Leader can Rank Up the team.");
+                    CC.send(p, "<error>Only the Team Leader can Rank Up the team.");
                 }
             }
             case "open_logs" -> {
@@ -455,10 +455,10 @@ public class TeamListener implements Listener {
                     if (p.getInventory().firstEmpty() != -1) {
                         p.getInventory().addItem(giveItem);
                         manager.removeMailboxItem(id);
-                        CC.send(p, "&aClaimed item from team mailbox!");
+                        CC.send(p, "<success>Claimed item from team mailbox!");
                         TeamGUI.openMailbox(p, team);
                     } else {
-                        CC.send(p, "&cYour inventory is full!");
+                        CC.send(p, "<error>Your inventory is full!");
                     }
                 }
             }
@@ -483,10 +483,10 @@ public class TeamListener implements Listener {
                 if (event.isRightClick() && myTeam.getLeader().equals(p.getUniqueId())) {
                     // Break the alliance
                     manager.removeAlly(myTeam.getLeader(), alliedTeam.getLeader());
-                    myTeam.broadcast(plugin.getConfig().getString("team-settings.prefix", "&8» ")
-                            + "&cAlliance with &f" + alliedTeam.getName() + "&c has been broken.");
-                    alliedTeam.broadcast(plugin.getConfig().getString("team-settings.prefix", "&8» ")
-                            + "&c&lALLIANCE BROKEN! &f" + myTeam.getName() + "&c removed you as an ally.");
+                    myTeam.broadcast(plugin.getConfig().getString("team-settings.prefix", "<neutral>» ")
+                            + "<error>Alliance with <highlight>" + alliedTeam.getName() + "<error> has been broken.");
+                    alliedTeam.broadcast(plugin.getConfig().getString("team-settings.prefix", "<neutral>» ")
+                            + "<error>&lALLIANCE BROKEN! <highlight>" + myTeam.getName() + "<error> removed you as an ally.");
                     manager.addLog(myTeam, "[Diplomacy] " + p.getName() + " broke alliance with " + alliedTeam.getName());
                     manager.addLog(alliedTeam, "[Diplomacy] " + myTeam.getName() + " broke the alliance.");
                     // Refresh allies GUI
@@ -511,17 +511,17 @@ public class TeamListener implements Listener {
                 if (team != null && team.getLeader().equals(p.getUniqueId())) {
                     int maxExtraMembers = plugin.getConfig().getInt("team-settings.upgrade-max-members", 5);
                     if (team.getExtraSlots() >= maxExtraMembers) {
-                        CC.send(p, "&cYour team has already purchased the maximum number of extra member slots.");
+                        CC.send(p, "<error>Your team has already purchased the maximum number of extra member slots.");
                         return;
                     }
                     int price = (team.getExtraSlots() + 1) * 100;
                     if (team.withdraw(price)) {
                         team.setExtraSlots(team.getExtraSlots() + 1);
                         manager.addLog(team, "[Upgrades] " + p.getName() + " purchased an extra slot for " + price + " Shards from Team Bank.");
-                        CC.send(p, "&aSuccessfully purchased an extra team slot!");
+                        CC.send(p, "<success>Successfully purchased an extra team slot!");
                         TeamGUI.openTeamProgression(p, team);
                     } else {
-                        CC.send(p, "&cNot enough Shards in Team Bank! (" + price + " required)");
+                        CC.send(p, "<error>Not enough Shards in Team Bank! (" + price + " required)");
                     }
                 }
             }
@@ -532,10 +532,10 @@ public class TeamListener implements Listener {
                     if (team.withdraw(price)) {
                         team.setExtraAllies(team.getExtraAllies() + 1);
                         manager.addLog(team, "[Upgrades] " + p.getName() + " purchased +1 Max Ally limit for " + price + " Shards from Team Bank.");
-                        CC.send(p, "&aSuccessfully purchased an extra ally slot!");
+                        CC.send(p, "<success>Successfully purchased an extra ally slot!");
                         TeamGUI.openTeamProgression(p, team);
                     } else {
-                        CC.send(p, "&cNot enough Shards in Team Bank! (" + price + " required)");
+                        CC.send(p, "<error>Not enough Shards in Team Bank! (" + price + " required)");
                     }
                 }
             }
@@ -544,17 +544,17 @@ public class TeamListener implements Listener {
                 if (team != null && team.getLeader().equals(p.getUniqueId())) {
                     int maxExtraHomes = plugin.getConfig().getInt("team-settings.upgrade-max-homes", 2);
                     if (team.getExtraHomes() >= maxExtraHomes) {
-                        CC.send(p, "&cYour team has already purchased the maximum number of extra homes.");
+                        CC.send(p, "<error>Your team has already purchased the maximum number of extra homes.");
                         return;
                     }
                     int price = (team.getExtraHomes() + 1) * 150;
                     if (team.withdraw(price)) {
                         team.setExtraHomes(team.getExtraHomes() + 1);
                         manager.addLog(team, "[Upgrades] " + p.getName() + " purchased +1 Max Homes limit for " + price + " Shards from Team Bank.");
-                        CC.send(p, "&aSuccessfully purchased an extra team home!");
+                        CC.send(p, "<success>Successfully purchased an extra team home!");
                         TeamGUI.openTeamProgression(p, team);
                     } else {
-                        CC.send(p, "&cNot enough Shards in Team Bank! (" + price + " required)");
+                        CC.send(p, "<error>Not enough Shards in Team Bank! (" + price + " required)");
                     }
                 }
             }
@@ -563,17 +563,17 @@ public class TeamListener implements Listener {
                 if (team != null && team.getLeader().equals(p.getUniqueId())) {
                     int maxExtraWarps = plugin.getConfig().getInt("team-settings.upgrade-max-warps", 4);
                     if (team.getExtraWarps() >= maxExtraWarps) {
-                        CC.send(p, "&cYour team has already purchased the maximum number of extra warps.");
+                        CC.send(p, "<error>Your team has already purchased the maximum number of extra warps.");
                         return;
                     }
                     int price = (team.getExtraWarps() + 1) * 200;
                     if (team.withdraw(price)) {
                         team.setExtraWarps(team.getExtraWarps() + 1);
                         manager.addLog(team, "[Upgrades] " + p.getName() + " purchased +1 Max Warps limit for " + price + " Shards from Team Bank.");
-                        CC.send(p, "&aSuccessfully purchased an extra team warp!");
+                        CC.send(p, "<success>Successfully purchased an extra team warp!");
                         TeamGUI.openTeamProgression(p, team);
                     } else {
-                        CC.send(p, "&cNot enough Shards in Team Bank! (" + price + " required)");
+                        CC.send(p, "<error>Not enough Shards in Team Bank! (" + price + " required)");
                     }
                 }
             }
@@ -583,7 +583,7 @@ public class TeamListener implements Listener {
                     team.setTeamColor(data);
                     team.setDirty(true);
                     manager.addLog(team, "[System] " + p.getName() + " changed team color to " + data);
-                    CC.send(p, "&aTeam color updated to " + data + " This Color&a.");
+                    CC.send(p, "<success>Team color updated to " + data + " This Color<success>.");
                     TeamGUI.openTeamProgression(p, team);
                 }
             }

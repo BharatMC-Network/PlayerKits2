@@ -26,12 +26,12 @@ public class JailCommands {
     public void jailCommand(CommandSender sender, @Suggest("@players") String targetName, @Optional String timeStr, @Optional String reasonStr) {
         Player target = Bukkit.getPlayer(targetName);
         if (target == null) {
-            CC.send(sender, "<red>Player not found or offline.");
+            CC.send(sender, "<error>Player not found or offline.");
             return;
         }
 
         if (plugin.getJailManager().getJails().isEmpty()) {
-            CC.send(sender, "<red>No jails have been created yet.");
+            CC.send(sender, "<error>No jails have been created yet.");
             return;
         }
         
@@ -58,7 +58,7 @@ public class JailCommands {
         if (reason.length() > 250) reason = reason.substring(0, 250); // DB limit
 
         plugin.getJailManager().jailPlayer(target, jailName, timeMillis, reason, sender.getName());
-        CC.send(sender, "<green>Jailed " + target.getName() + " for " + (timeMillis/60000) + " minutes.");
+        CC.send(sender, "<success>Jailed " + target.getName() + " for " + (timeMillis/60000) + " minutes.");
         plugin.getAuditManager().log(sender, "JAIL", "Jailed " + target.getName() + " for " + (timeMillis/60000) + "m. Reason: " + reason);
     }
 
@@ -68,17 +68,17 @@ public class JailCommands {
     public void unjailCommand(CommandSender sender, @Suggest("@players") String targetName) {
         Player target = Bukkit.getPlayer(targetName);
         if (target == null) {
-            CC.send(sender, "<red>Player not found.");
+            CC.send(sender, "<error>Player not found.");
             return;
         }
 
         if (!plugin.getJailManager().isJailed(target.getUniqueId())) {
-            CC.send(sender, "<red>Player is not in jail.");
+            CC.send(sender, "<error>Player is not in jail.");
             return;
         }
 
         plugin.getJailManager().unjailPlayer(target.getUniqueId());
-        CC.send(sender, "<green>Unjailed " + target.getName() + ".");
+        CC.send(sender, "<success>Unjailed " + target.getName() + ".");
         plugin.getAuditManager().log(sender, "UNJAIL", "Unjailed " + target.getName());
     }
 
@@ -87,11 +87,11 @@ public class JailCommands {
     @Description("Get the jail wand to select boundaries")
     public void jailWand(Player player) {
         ItemStack wand = new com.sryel.bharatcore.utils.ItemBuilder(Material.WOODEN_AXE)
-                .name("<#22deff><b>Jail Wand")
+                .name("<secondary><b>Jail Wand")
                 .lore("<gray>Left-click to set Pos 1", "<gray>Right-click to set Pos 2")
                 .build();
         player.getInventory().addItem(wand);
-        CC.send(player, "<green>Given jail wand.");
+        CC.send(player, "<success>Given jail wand.");
     }
 
     @Command("createjail")
@@ -107,11 +107,11 @@ public class JailCommands {
     public void setJailSpawn(Player player, String name) {
         JailManager.Jail jail = plugin.getJailManager().getJail(name);
         if (jail == null) {
-            CC.send(player, "<red>Jail '" + name + "' not found.");
+            CC.send(player, "<error>Jail '" + name + "' not found.");
             return;
         }
         plugin.getJailManager().setJailSpawn(name, player.getLocation());
-        CC.send(player, "<green>Spawn for jail '" + name + "' set to your location.");
+        CC.send(player, "<success>Spawn for jail '" + name + "' set to your location.");
     }
 
     @Command("jailmenu")

@@ -76,7 +76,7 @@ public class MenuListener implements Listener {
                 String colorId = pdc.get(key, org.bukkit.persistence.PersistentDataType.STRING);
                 
                 if (BharatCore.getInstance().getChatColorManager().hasUnlocked(player.getUniqueId(), colorId)) {
-                    CC.send(player, "<red>You have already claimed this chatcolor.");
+                    CC.send(player, "<error>You have already claimed this chatcolor.");
                 } else {
                     BharatCore.getInstance().getChatColorManager().unlockColor(player.getUniqueId(), colorId);
                     item.setAmount(item.getAmount() - 1); // Consume the token

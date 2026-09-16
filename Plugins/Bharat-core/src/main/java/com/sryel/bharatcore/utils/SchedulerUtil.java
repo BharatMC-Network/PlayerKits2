@@ -162,7 +162,7 @@ public class SchedulerUtil {
                 } else {
                     // Strict Move Check
                     if (player.getLocation().distanceSquared(startLoc) > 0.25) {
-                        player.sendActionBar(CC.parseMixed("<red>✖ Teleportation Cancelled (Movement)"));
+                        player.sendActionBar(CC.parseMixed("<error>✖ Teleportation Cancelled (Movement)"));
                         cancel();
                         return;
                     }

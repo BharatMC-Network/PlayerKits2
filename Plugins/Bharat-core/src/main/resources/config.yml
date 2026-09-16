@@ -186,22 +186,22 @@ chat-settings:
       - "<#7AFB00><bold>{player_name}'s Statistics"
       - "<gray>STATISTICS"
       - ""
-      - "<red>� � <white>Hearts: <red>%player_health_rounded%"
-      - "<#fdd835>⌛ <white>Playtime: <#fdd835>%bharatcore_playtime_formatted%"
-      - "<#7AFB00>★ <white>Rank: %luckperms_prefix%"
-      - "<#42a5f5>🔎 <white>First Join: <gray>%player_first_join_date%"
-      - "<#66bb6a>💰 <white>Balance: <#66bb6a>%vault_eco_balance_formatted%"
-      - "<#9e9e9e>�  <white>Deaths: <#9e9e9e>%bharatcore_deaths%"
-      - "<#DC143C>⚔ <white>Kills: <#DC143C>%bharatcore_kills%"
-      - "<#A303F9>✧ <white>Shards: <#A303F9>%bharatcore_shards%"
+      - "<red>â ¤ <white>Hearts: <red>%player_health_rounded%"
+      - "<#fdd835>âŒ› <white>Playtime: <#fdd835>%bharatcore_playtime_formatted%"
+      - "<#7AFB00>â˜… <white>Rank: %luckperms_prefix%"
+      - "<#42a5f5>ðŸ”Ž <white>First Join: <gray>%player_first_join_date%"
+      - "<#66bb6a>ðŸ’° <white>Balance: <#66bb6a>%vault_eco_balance_formatted%"
+      - "<#9e9e9e>â˜  <white>Deaths: <#9e9e9e>%bharatcore_deaths%"
+      - "<#DC143C>âš” <white>Kills: <#DC143C>%bharatcore_kills%"
+      - "<#A303F9>âœ§ <white>Shards: <#A303F9>%bharatcore_shards%"
       - ""
       - "<#7AFB00>Click To Message {player_name}"
 
-  format: "%luckperms_prefix%{player_name} %bharatcore_equipped_tag% <#7AFB00>» <gray>{message}"
+  format: "%luckperms_prefix%{player_name} %bharatcore_equipped_tag% <#7AFB00>Â» <gray>{message}"
   
   mentions:
     # Prefix for toggle command feedback
-    prefix: "<#ffe474><bold>MENTIONS </bold><gray>→ <reset>"
+    prefix: "<#ffe474><bold>MENTIONS </bold><gray>â†’ <reset>"
     # Highlight applied to the player name in chat
     highlight-color: "<#7AFB00>"
     # The sound played to the player when they are mentioned (Minecraft Sound Key)
@@ -232,63 +232,63 @@ chat-settings:
     # Required Permission: bharatcore.emoji.<key without colons>
     # Alternatively: bharatcore.emoji.* to use all
     # ------------------
-    "<3": "� �"
-    ":)": "😊"
-    ":(": "☹"
-    ":D": "😄"
-    ":>": "😉"
-    ":star:": "� "
-    ":skull:": "� "
-    ":smile:": "😊"
-    ":fire:": "🔥"
-    ":check:": "✔"
-    ":cross:": "✖"
-    ":warning:": "� "
-    ":peace:": "✌"
-    ":music:": "♫"
-    ":sun:": "☀"
-    ":moon:": "☾"
-    ":cloud:": "� "
-    ":umbrella:": "☂"
-    ":snowman:": "☃"
-    ":coffee:": "☕"
-    ":sword:": "⚔"
-    ":shield:": "🛡"
-    ":pickaxe:": "� "
-    ":bow:": "� �"
-    ":crown:": "♚"
-    ":gem:": "💎"
-    ":money:": "💲"
-    ":clock:": "⌚"
-    ":heart_eyes:": "� "
-    ":laughing:": "😆"
-    ":sad:": "☹"
-    ":angry:": "� "
-    ":poop:": "💩"
-    ":ghost:": "👻"
-    ":alien:": "👽"
-    ":robot:": "🤖"
-    ":rocket:": "🚀"
-    ":yes:": "✔"
-    ":no:": "✖"
-    ":thinking:": "🤔"
-    ":cool:": "😎"
-    ":ok:": "👌"
-    ":clap:": "� "
-    ":eyes:": "👀"
-    ":100:": "💯"
-    ":party:": "🎉"
-    ":shrug:": "¯\\_(ツ)_/¯"
-    ":tableflip:": "(╯°□°）╯︵ ┻� ┻"
-    ":heart:": "� �"
-    ":broken_heart:": "💔"
-    ":crying:": "😢"
-    ":joy:": "😂"
-    ":wink:": "😉"
-    ":kiss:": "😘"
-    ":tongue:": "😛"
-    ":sleeping:": "😴"
-    ":sunglasses:": "😎"
+    "<3": "â ¤"
+    ":)": "ðŸ˜Š"
+    ":(": "â˜¹"
+    ":D": "ðŸ˜„"
+    ":>": "ðŸ˜‰"
+    ":star:": "â­ "
+    ":skull:": "â˜ "
+    ":smile:": "ðŸ˜Š"
+    ":fire:": "ðŸ”¥"
+    ":check:": "âœ”"
+    ":cross:": "âœ–"
+    ":warning:": "âš "
+    ":peace:": "âœŒ"
+    ":music:": "â™«"
+    ":sun:": "â˜€"
+    ":moon:": "â˜¾"
+    ":cloud:": "â˜ "
+    ":umbrella:": "â˜‚"
+    ":snowman:": "â˜ƒ"
+    ":coffee:": "â˜•"
+    ":sword:": "âš”"
+    ":shield:": "ðŸ›¡"
+    ":pickaxe:": "â› "
+    ":bow:": "ðŸ ¹"
+    ":crown:": "â™š"
+    ":gem:": "ðŸ’Ž"
+    ":money:": "ðŸ’²"
+    ":clock:": "âŒš"
+    ":heart_eyes:": "ðŸ˜ "
+    ":laughing:": "ðŸ˜†"
+    ":sad:": "â˜¹"
+    ":angry:": "ðŸ˜ "
+    ":poop:": "ðŸ’©"
+    ":ghost:": "ðŸ‘»"
+    ":alien:": "ðŸ‘½"
+    ":robot:": "ðŸ¤–"
+    ":rocket:": "ðŸš€"
+    ":yes:": "âœ”"
+    ":no:": "âœ–"
+    ":thinking:": "ðŸ¤”"
+    ":cool:": "ðŸ˜Ž"
+    ":ok:": "ðŸ‘Œ"
+    ":clap:": "ðŸ‘ "
+    ":eyes:": "ðŸ‘€"
+    ":100:": "ðŸ’¯"
+    ":party:": "ðŸŽ‰"
+    ":shrug:": "Â¯\\_(ãƒ„)_/Â¯"
+    ":tableflip:": "(â•¯Â°â–¡Â°ï¼‰â•¯ï¸µ â”»â” â”»"
+    ":heart:": "â ¤"
+    ":broken_heart:": "ðŸ’”"
+    ":crying:": "ðŸ˜¢"
+    ":joy:": "ðŸ˜‚"
+    ":wink:": "ðŸ˜‰"
+    ":kiss:": "ðŸ˜˜"
+    ":tongue:": "ðŸ˜›"
+    ":sleeping:": "ðŸ˜´"
+    ":sunglasses:": "ðŸ˜Ž"
 
   # --- Chat Moderation (Caps, Swears, etc.) ---
   chat-moderation:
@@ -299,22 +299,22 @@ chat-settings:
       # If true, converts caps to lowercase. If false, cancels the message.
       replace-with-lowercase: true
       # Staff notification format
-      notification: "<red>CORE &7• <yellow>{player} <white>shouted: <gray>{message}"
+      notification: "<red>CORE &7â€¢ <yellow>{player} <white>shouted: <gray>{message}"
       permission-notify: "bharatcore.notify"
 
     anti-swear:
       enabled: true
       # Notification to staff when a swear is blocked
-      notification: "<red>CORE &7• <yellow>{player} <white>swore: <red>{word}"
+      notification: "<red>CORE &7â€¢ <yellow>{player} <white>swore: <red>{word}"
 
     flood:
       enabled: true
       # If true, trims the flood instead of cancelling the message
       replace: true
       # Pattern rules (Repeated chars, long strings, length)
-      pattern: "(\\w)\\1{5,}|(\\w{28,})|([^\\wñ]{20,})|(^.{220,}$)"
+      pattern: "(\\w)\\1{5,}|(\\w{28,})|([^\\wÃ±]{20,})|(^.{220,}$)"
       # Staff notification format
-      notification: "<red>CORE &7• <yellow>{player} <white>flooded: <gray>{message}"
+      notification: "<red>CORE &7â€¢ <yellow>{player} <white>flooded: <gray>{message}"
 
     spam:
       enabled: true
@@ -331,7 +331,7 @@ chat-settings:
       # Messages shorter than this will be ignored by the spam filter (useful for "gg")
       min-message-length: 0
       # Staff notification format
-      notification: "<red>CORE &7• <yellow>{player} <white>spammed: <gray>{message}"
+      notification: "<red>CORE &7â€¢ <yellow>{player} <white>spammed: <gray>{message}"
 
     anti-ad:
       enabled: true
@@ -340,7 +340,7 @@ chat-settings:
         - "bharatmc.net"
         - "play.bharatmc.net"
       # Staff notification format
-      notification: "<red>CORE &7• <yellow>{player} <white>advertised: <red>{word}"
+      notification: "<red>CORE &7â€¢ <yellow>{player} <white>advertised: <red>{word}"
       permission-notify: "bharatcore.notify"
   broadcast-settings:
     # Permissions
@@ -359,9 +359,9 @@ chat-settings:
     # Targeted Alert Formats (e.g., /alert <player> warn <msg>)
     # These are only seen by the TARGETED player
     targeted:
-      warn: "<red>WARN &7• <gray>{message}"
-      alert: "<yellow>ALERT &7• <gray>{message}"
-      info: "<aqua>INFO &7• <gray>{message}"
+      warn: "<red>WARN &7â€¢ <gray>{message}"
+      alert: "<yellow>ALERT &7â€¢ <gray>{message}"
+      info: "<aqua>INFO &7â€¢ <gray>{message}"
 
     # Toggles
     enable-sounds: true
@@ -374,8 +374,8 @@ chat-settings:
 announcement-settings:
   # The join/quit messages (MiniMessage tags!)
   # Set to "" to disable specific messages
-  join-message: "<color:#7AFB00><bold>✔</bold> <color:#7AFB00>{player_name}"
-  quit-message: "<color:#FF4A4A><bold>✘</bold> <color:#FF4A4A>{player_name}"
+  join-message: "<color:#7AFB00><bold>âœ”</bold> <color:#7AFB00>{player_name}"
+  quit-message: "<color:#FF4A4A><bold>âœ˜</bold> <color:#FF4A4A>{player_name}"
 
   # Group-based Join/Quit Messages (Priority from top to bottom)
   # If enabled, the plugin checks these groups first. If a player has the permission, 
@@ -404,7 +404,7 @@ announcement-settings:
   # {joins} will be replaced with the total unique player count from your database
   unique-join-message:
     - ""
-    - "<gradient:#7AFB00:#DFFF00><bold>★ UNIQUE JOIN ★</bold></gradient>"
+    - "<gradient:#7AFB00:#DFFF00><bold>â˜… UNIQUE JOIN â˜…</bold></gradient>"
     - "<gray>Welcome <white>{player_name} <gray>to <gradient:#7AFB00:#DFFF00>BharatMC!</gradient>"
     - "<gray>You are our <gradient:#7AFB00:#DFFF00>#{joins}</gradient> unique explorer!"
     - ""
@@ -422,7 +422,7 @@ announcement-settings:
       - ""
       - " <white>This is Economy Survival, <#66bb6a>Player Economy"
       - " <#fdd835>Balanced System<gray>, Everything like Vanilla."
-      - " <#DC143C>Enjoy <#DC143C>� �"
+      - " <#DC143C>Enjoy <#DC143C>â ¤"
       - ""
       - " <white>bharatmc.net"
 
@@ -488,8 +488,8 @@ team-settings:
   upgrade-max-homes: 2
   
   # Messages and Formats
-  prefix: "&8» "
-  team-chat-format: "<#0C7FEC>[TEAM] <player> <gray>» <white><message>"
+  prefix: "&8Â» "
+  team-chat-format: "<#0C7FEC>[TEAM] <player> <gray>Â» <white><message>"
   
   # Forbidden words to prevent offensive team names
   forbidden-words:
@@ -514,9 +514,9 @@ teleport-settings:
 staff-settings:
   # Automatically vanish OPs and staff on join
   auto-vanish: true
-  vanish-enabled: "<color:#22deff>VANISH <color:#666666>• <gray>Vanish <green>Enabled"
-  vanish-disabled: "<color:#22deff>VANISH <color:#666666>• <gray>Vanish <red>Disabled"
-  vanish-actionbar: "<color:#22deff>VANISHED <color:#666666>• <gray>You are currently hidden"
+  vanish-enabled: "<color:#22deff>VANISH <color:#666666>â€¢ <gray>Vanish <green>Enabled"
+  vanish-disabled: "<color:#22deff>VANISH <color:#666666>â€¢ <gray>Vanish <red>Disabled"
+  vanish-actionbar: "<color:#22deff>VANISHED <color:#666666>â€¢ <gray>You are currently hidden"
 
   # Whether to broadcast audit logs to online staff with permission
   # Requirement: players must have 'bharatcore.audit.view' to see alerts.
@@ -539,7 +539,7 @@ report-settings:
   cooldown: 300 # Cooldown in seconds between reports for the same player (to prevent spam)
   
   # Notification sent to staff when a new report arrives
-  staff-notification: "<#FF0000>REPORT &7• <yellow>{player} &7reported <red>{target} &7for <gray>{reason}"
+  staff-notification: "<#FF0000>REPORT &7â€¢ <yellow>{player} &7reported <red>{target} &7for <gray>{reason}"
   
   # Messages
   success: "<green>Your report for <white>{player} <green>has been sent to our staff. Thank you!"
@@ -556,7 +556,7 @@ helpop-settings:
   cooldown: 60 # Cooldown in seconds
   
   # Format sent to staff players
-  staff-format: "<#22deff>HELPOP &7• <yellow>{player} <gray>» <white>{message}"
+  staff-format: "<#22deff>HELPOP &7â€¢ <yellow>{player} <gray>Â» <white>{message}"
   
   # Messages
   success: "<green>Your message has been sent to all online staff!"
@@ -590,9 +590,9 @@ afk-zone-settings:
   # Messages shown on Action Bar
   enter-message: "<#7AFB00>Entering AFK Zone - Stay here for rewards!"
   leave-message: "<#FF4B4B>Leaving AFK Zone - Countdown stopped."
-  actionbar-progress: "<#A303F9>✧ <white>AFK EARNINGS <#A303F9>• <#7AFB00>{shards} <gray>Shards"
+  actionbar-progress: "<#A303F9>âœ§ <white>AFK EARNINGS <#A303F9>â€¢ <#7AFB00>{shards} <gray>Shards"
   title-timer: ""
-  subtitle-timer: "<#7AFB00>⌛ <gray>Reward in: <white>{timer}"
+  subtitle-timer: "<#7AFB00>âŒ› <gray>Reward in: <white>{timer}"
 
 # -----------------
 # Shards Module Settings
@@ -624,10 +624,10 @@ void-spawn-settings:
   sound: "entity.enderman.teleport"
   
   # Show a message? (Leave empty to disable)
-  message: "<red>�  <gray>You fell into the void and were teleported back to spawn!"
+  message: "<red>âš  <gray>You fell into the void and were teleported back to spawn!"
   
   # Message shown when teleported to a safe location in a non-whitelisted world
-  safe-location-message: "<yellow>�  <gray>You fell into the void and were teleported to a safe location!"
+  safe-location-message: "<yellow>âš  <gray>You fell into the void and were teleported to a safe location!"
 
 # ==========================================
 # Combat Logger Module
@@ -646,6 +646,32 @@ combat:
     - "/w"
     - "/r"
     - "/reply"
+
+  # Combat Restrictions (All disabled by default - safe to leave as-is)
+  restrictions:
+    # Disable gliding with Elytra while in combat
+    disable-elytra: false
+    # Allow Elytra gliding, but prevent using firework rockets to boost while gliding in combat
+    disable-elytra-fireworks: false
+    # Prevent throwing ender pearls while in combat
+    disable-ender-pearls: false
+    # Prevent using tridents (throwing or Riptide) while in combat
+    disable-trident: false
+    # Prevent throwing wind charges while in combat
+    disable-wind-charge: false
+    # Prevent eating chorus fruit to teleport while in combat
+    disable-chorus-fruit: false
+    # Additional materials to block from right-clicking/consuming in combat (e.g. TOTEM_OF_UNDYING, POTION)
+    blocked-items: []
+
+  messages:
+    elytra-disabled: "<error>You cannot use an Elytra while in combat!"
+    elytra-fireworks-disabled: "<error>You cannot use fireworks while gliding in combat!"
+    ender-pearl-disabled: "<error>You cannot use Ender Pearls while in combat!"
+    trident-disabled: "<error>You cannot use a Trident while in combat!"
+    wind-charge-disabled: "<error>You cannot use Wind Charges while in combat!"
+    chorus-fruit-disabled: "<error>You cannot eat Chorus Fruit while in combat!"
+    item-blocked: "<error>You cannot use this item while in combat!"
 
 # ==========================================
 # Security Settings

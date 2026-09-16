@@ -31,8 +31,8 @@ public class EnderSeeMenu implements BaseMenu {
         Player targetPlayer = Bukkit.getPlayer(targetUuid);
         this.isTargetOnline = targetPlayer != null;
 
-        String status = isTargetOnline ? "<green>●" : "<red>○";
-        String title = "<dark_gray>Ender: <#22deff>" + targetName + " " + status;
+        String status = isTargetOnline ? "<success>●" : "<error>○";
+        String title = "<dark_gray>Ender: <secondary>" + targetName + " " + status;
         this.inventory = Bukkit.createInventory(this, 27, CC.parseMixed(title));
         
         load();

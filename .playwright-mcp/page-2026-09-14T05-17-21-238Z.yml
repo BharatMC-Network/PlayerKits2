@@ -1,0 +1,200 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - complementary [ref=f2e3]:
+      - generic [ref=f2e4]:
+        - generic [ref=f2e5]:
+          - generic [ref=f2e14]:
+            - generic [ref=f2e15]: SWARAJYA
+            - generic [ref=f2e16]: CLIENT PORTAL
+          - generic [ref=f2e17]:
+            - generic [ref=f2e18]: Contracted Client
+            - generic [ref=f2e19]: Apex Logistics Pvt Ltd
+            - generic [ref=f2e20]: "ID: SRJ-IND-7821 • Indore Hub"
+        - navigation [ref=f2e21]:
+          - link "Live Dashboard" [ref=f2e22] [cursor=pointer]:
+            - /url: /client/dashboard
+          - link "Analytics" [ref=f2e30] [cursor=pointer]:
+            - /url: /client/analytics
+          - link "My Circuits & IPs 3 Active" [ref=f2e35] [cursor=pointer]:
+            - /url: /client/circuits
+            - generic [ref=f2e36]: My Circuits & IPs
+            - generic [ref=f2e44]: 3 Active
+          - link "Billing & Invoices" [ref=f2e45] [cursor=pointer]:
+            - /url: /client/billing
+          - link "Buy & Upgrade Boost" [ref=f2e51] [cursor=pointer]:
+            - /url: /client/marketplace
+            - generic [ref=f2e52]: Buy & Upgrade
+            - generic [ref=f2e57]: Boost
+          - link "Support & SLA Tickets 1 Open" [ref=f2e58] [cursor=pointer]:
+            - /url: /client/tickets
+            - generic [ref=f2e59]: Support & SLA Tickets
+            - generic [ref=f2e68]: 1 Open
+          - link "My Profile" [ref=f2e69] [cursor=pointer]:
+            - /url: /client/profile
+      - generic [ref=f2e76]:
+        - generic [ref=f2e77]:
+          - generic [ref=f2e78]: DEDICATED ACCOUNT MGR
+          - generic [ref=f2e81]: Vikram Rathore
+          - generic [ref=f2e82]: +91 96697 31612
+        - link "Exit Workspace (Gateway)" [ref=f2e83] [cursor=pointer]:
+          - /url: /
+    - generic [ref=f2e89]:
+      - generic [ref=f2e90]:
+        - generic [ref=f2e91]:
+          - heading "Service Analytics" [level=1] [ref=f2e92]
+          - paragraph [ref=f2e93]: Per-circuit telemetry, SLA compliance history & billing summary
+        - generic [ref=f2e94]:
+          - button "24h" [ref=f2e95] [cursor=pointer]
+          - button "7d" [ref=f2e96] [cursor=pointer]
+          - button "30d" [ref=f2e97] [cursor=pointer]
+          - button "Export" [ref=f2e98] [cursor=pointer]
+      - generic [ref=f2e102]:
+        - button "Indore HQ Primary Core DIA 1 Gbps • CIR-MP-IND-0481" [ref=f2e103] [cursor=pointer]:
+          - generic [ref=f2e104]: Indore HQ Primary Core
+          - generic [ref=f2e105]: DIA 1 Gbps • CIR-MP-IND-0481
+        - button "Indore Branch Failover DIA 500 Mbps • CIR-MP-IND-0214" [ref=f2e106] [cursor=pointer]:
+          - generic [ref=f2e107]: Indore Branch Failover
+          - generic [ref=f2e108]: DIA 500 Mbps • CIR-MP-IND-0214
+        - button "Mumbai DC Dark Fiber P2P Dark Fiber • CIR-P2P-MUM-8910" [ref=f2e109] [cursor=pointer]:
+          - generic [ref=f2e110]: Mumbai DC Dark Fiber
+          - generic [ref=f2e111]: P2P Dark Fiber • CIR-P2P-MUM-8910
+      - generic [ref=f2e112]:
+        - generic [ref=f2e113]:
+          - generic [ref=f2e114]: Peak Inbound
+          - generic [ref=f2e121]: 1150 Mbps
+        - generic [ref=f2e122]:
+          - generic [ref=f2e123]: Peak Outbound
+          - generic [ref=f2e128]: 430 Mbps
+        - generic [ref=f2e129]:
+          - generic [ref=f2e130]: Avg Latency
+          - generic [ref=f2e136]: 4.9 ms
+        - generic [ref=f2e137]:
+          - generic [ref=f2e138]: Packet Loss
+          - generic [ref=f2e144]: 0.001%
+      - generic [ref=f2e145]:
+        - generic [ref=f2e146]:
+          - generic [ref=f2e147]:
+            - generic [ref=f2e148]: Indore HQ Primary Core — Bandwidth
+            - generic [ref=f2e149]: DIA 1 Gbps • CIR-MP-IND-0481
+          - generic [ref=f2e150]:
+            - generic [ref=f2e151]: Inbound
+            - generic [ref=f2e153]: Outbound
+        - generic [ref=f2e161]:
+          - generic [ref=f2e162]: Mon
+          - generic [ref=f2e163]: Tue
+          - generic [ref=f2e164]: Wed
+          - generic [ref=f2e165]: Thu
+          - generic [ref=f2e166]: Fri
+          - generic [ref=f2e167]: Sat
+          - generic [ref=f2e168]: Sun
+      - generic [ref=f2e169]:
+        - generic [ref=f2e170]:
+          - generic [ref=f2e171]: Latency (RTT ms)
+          - generic [ref=f2e172]: CIR-MP-IND-0481 — last 7 days
+          - generic [ref=f2e177]:
+            - generic [ref=f2e178]: Mon
+            - generic [ref=f2e179]: Tue
+            - generic [ref=f2e180]: Wed
+            - generic [ref=f2e181]: Thu
+            - generic [ref=f2e182]: Fri
+            - generic [ref=f2e183]: Sat
+            - generic [ref=f2e184]: Sun
+          - generic [ref=f2e185]:
+            - generic [ref=f2e186]:
+              - generic [ref=f2e187]: MIN
+              - generic [ref=f2e188]: 4.7ms
+            - generic [ref=f2e189]:
+              - generic [ref=f2e190]: MAX
+              - generic [ref=f2e191]: 5.1ms
+            - generic [ref=f2e192]:
+              - generic [ref=f2e193]: AVG
+              - generic [ref=f2e194]: 4.9ms
+        - generic [ref=f2e195]:
+          - generic [ref=f2e196]: Packet Loss %
+          - generic [ref=f2e197]: CIR-MP-IND-0481 — last 7 days
+          - generic [ref=f2e202]:
+            - generic [ref=f2e203]: Mon
+            - generic [ref=f2e204]: Tue
+            - generic [ref=f2e205]: Wed
+            - generic [ref=f2e206]: Thu
+            - generic [ref=f2e207]: Fri
+            - generic [ref=f2e208]: Sat
+            - generic [ref=f2e209]: Sun
+          - generic [ref=f2e210]:
+            - generic [ref=f2e211]:
+              - generic [ref=f2e212]: CURRENT
+              - generic [ref=f2e213]: 0.000%
+            - generic [ref=f2e214]:
+              - generic [ref=f2e215]: 7D PEAK
+              - generic [ref=f2e216]: 0.01%
+            - generic [ref=f2e217]:
+              - generic [ref=f2e218]: SLA LIMIT
+              - generic [ref=f2e219]: 0.5%
+      - generic [ref=f2e220]:
+        - generic [ref=f2e221]:
+          - generic [ref=f2e222]: SLA Compliance History
+          - generic [ref=f2e223]: Network uptime % — last 6 months
+          - generic [ref=f2e228]:
+            - generic [ref=f2e229]: Apr
+            - generic [ref=f2e230]: May
+            - generic [ref=f2e231]: Jun
+            - generic [ref=f2e232]: Jul
+            - generic [ref=f2e233]: Aug
+            - generic [ref=f2e234]: Sep
+          - generic [ref=f2e235]:
+            - generic [ref=f2e236]:
+              - generic [ref=f2e237]: Apr 2026
+              - generic [ref=f2e238]: 99.991%
+            - generic [ref=f2e241]:
+              - generic [ref=f2e242]: May 2026
+              - generic [ref=f2e243]: 99.995%
+            - generic [ref=f2e246]:
+              - generic [ref=f2e247]: Jun 2026
+              - generic [ref=f2e248]: 99.988%
+            - generic [ref=f2e251]:
+              - generic [ref=f2e252]: Jul 2026
+              - generic [ref=f2e253]: 99.999%
+            - generic [ref=f2e256]:
+              - generic [ref=f2e257]: Aug 2026
+              - generic [ref=f2e258]: 99.994%
+            - generic [ref=f2e261]:
+              - generic [ref=f2e262]: Sep 2026
+              - generic [ref=f2e263]: 99.994%
+        - generic [ref=f2e266]:
+          - generic [ref=f2e267]: Invoice Payment Summary
+          - generic [ref=f2e268]: Billing cycle compliance — last 6 months
+          - generic [ref=f2e269]:
+            - generic [ref=f2e270]:
+              - generic [ref=f2e271]:
+                - generic [ref=f2e272]: Apr 2026
+                - generic [ref=f2e273]: ₹1,41,600 + GST
+              - generic [ref=f2e274]: PAID & CLEARED
+            - generic [ref=f2e275]:
+              - generic [ref=f2e276]:
+                - generic [ref=f2e277]: May 2026
+                - generic [ref=f2e278]: ₹2,12,400 + GST
+              - generic [ref=f2e279]: PAID & CLEARED
+            - generic [ref=f2e280]:
+              - generic [ref=f2e281]:
+                - generic [ref=f2e282]: Jun 2026
+                - generic [ref=f2e283]: ₹1,41,600 + GST
+              - generic [ref=f2e284]: PAID & CLEARED
+            - generic [ref=f2e285]:
+              - generic [ref=f2e286]:
+                - generic [ref=f2e287]: Jul 2026
+                - generic [ref=f2e288]: ₹2,95,000 + GST
+              - generic [ref=f2e289]: PAID & CLEARED
+            - generic [ref=f2e290]:
+              - generic [ref=f2e291]:
+                - generic [ref=f2e292]: Aug 2026
+                - generic [ref=f2e293]: ₹1,41,600 + GST
+              - generic [ref=f2e294]: PAID & CLEARED
+            - generic [ref=f2e295]:
+              - generic [ref=f2e296]:
+                - generic [ref=f2e297]: Sep 2026
+                - generic [ref=f2e298]: ₹1,41,600 + GST
+              - generic [ref=f2e299]: OVERDUE
+          - generic [ref=f2e300]:
+            - generic [ref=f2e301]: On-Time Payment Rate
+            - generic [ref=f2e302]: 83%
+  - button "Open Next.js Dev Tools" [ref=f2e308] [cursor=pointer]

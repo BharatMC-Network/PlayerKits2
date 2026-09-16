@@ -53,7 +53,7 @@ public class FreezeManager {
         } else {
             frozenPlayers.remove(player.getUniqueId());
             screenSharePlayers.remove(player.getUniqueId());
-            player.sendMessage(CC.parseMixed("<green>You have been unfrozen!"));
+            player.sendMessage(CC.parseMixed("<success>You have been unfrozen!"));
             player.clearTitle();
             if (player.getOpenInventory().getTopInventory().getHolder() instanceof com.sryel.bharatcore.gui.FreezeMenu) {
                 player.closeInventory();
@@ -71,12 +71,12 @@ public class FreezeManager {
     }
 
     private void sendFreezeAlert(Player player) {
-        player.sendMessage(CC.parseMixed("<red><bold>YOU HAVE BEEN FROZEN BY STAFF!"));
+        player.sendMessage(CC.parseMixed("<error><bold>YOU HAVE BEEN FROZEN BY STAFF!"));
         player.sendMessage(CC.parseMixed("<gray>You have been punished for and join discord link to talk with staff"));
-        player.sendMessage(CC.parseMixed("<yellow>discord.gg/bharatmc"));
+        player.sendMessage(CC.parseMixed("<warning>discord.gg/bharatmc"));
         
         player.showTitle(net.kyori.adventure.title.Title.title(
-            CC.parseMixed("<red><bold>FROZEN"),
+            CC.parseMixed("<error><bold>FROZEN"),
             CC.parseMixed("<white>Do not log out!"),
             net.kyori.adventure.title.Title.Times.times(
                 java.time.Duration.ofMillis(500),

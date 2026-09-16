@@ -25,7 +25,7 @@ public class GlowCommand {
     // @Autocomplete("off|disable|toggle|red|blue|green|yellow|white|gold|purple|aqua|gray")
     public void glow(Player player, @Optional String color) {
         if (!plugin.isModuleEnabled("glow")) {
-            CC.send(player, "<red>The glow module is disabled.");
+            CC.send(player, "<error>The glow module is disabled.");
             return;
         }
 
@@ -37,16 +37,16 @@ public class GlowCommand {
         if (color.equalsIgnoreCase("off") || color.equalsIgnoreCase("disable") || color.equalsIgnoreCase("toggle")) {
             if (plugin.getGlowManager().isGlowing(player.getUniqueId())) {
                 plugin.getGlowManager().disableGlow(player);
-                CC.send(player, "<dark_gray>» <gray>Your glow has been <red>disabled<gray>.");
+                CC.send(player, "<dark_gray>» <gray>Your glow has been <error>disabled<gray>.");
             } else {
                 plugin.getGlowManager().enableGlow(player, "white");
-                CC.send(player, "<dark_gray>» <gray>Your glow has been <green>enabled <gray>(White)!");
+                CC.send(player, "<dark_gray>» <gray>Your glow has been <success>enabled <gray>(White)!");
             }
             return;
         }
 
         if (!player.hasPermission("bharatcore.glow.color." + color.toLowerCase()) && !player.hasPermission("bharatcore.glow.color.*")) {
-            CC.send(player, "<red>You do not have permission for that color!");
+            CC.send(player, "<error>You do not have permission for that color!");
             return;
         }
 
@@ -59,12 +59,12 @@ public class GlowCommand {
     @Description("Forcefully set a player's glow color")
     public void setGlow(CommandSender sender, Player target, String colorId) {
         if (!plugin.isModuleEnabled("glow")) {
-            CC.send(sender, "<red>The glow module is disabled.");
+            CC.send(sender, "<error>The glow module is disabled.");
             return;
         }
         plugin.getGlowManager().enableGlow(target, colorId);
-        CC.send(sender, "<green>Successfully set glow <white>" + colorId + "</white> for " + target.getName() + ".");
-        CC.send(target, "<green>Your glow was set to <white>" + colorId + "</white> by an administrator.");
+        CC.send(sender, "<success>Successfully set glow <white>" + colorId + "</white> for " + target.getName() + ".");
+        CC.send(target, "<success>Your glow was set to <white>" + colorId + "</white> by an administrator.");
     }
 
     @Command({"glow reset", "glow clear", "glow off"})
@@ -72,11 +72,11 @@ public class GlowCommand {
     @Description("Forcefully remove a player's glow")
     public void resetGlow(CommandSender sender, Player target) {
         if (!plugin.isModuleEnabled("glow")) {
-            CC.send(sender, "<red>The glow module is disabled.");
+            CC.send(sender, "<error>The glow module is disabled.");
             return;
         }
         plugin.getGlowManager().disableGlow(target);
-        CC.send(sender, "<green>Successfully disabled glow for " + target.getName() + ".");
-        CC.send(target, "<red>Your glow was disabled by an administrator.");
+        CC.send(sender, "<success>Successfully disabled glow for " + target.getName() + ".");
+        CC.send(target, "<error>Your glow was disabled by an administrator.");
     }
 }

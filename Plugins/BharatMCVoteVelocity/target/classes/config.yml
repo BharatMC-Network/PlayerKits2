@@ -5,6 +5,9 @@ enabled: true
 
 # (Backend URL and API Key are hardcoded in the plugin jar for security)
 
+# Website URL for voting page sent to players in /vote
+vote-url: "https://bharatmc.net/vote"
+
 # Optional: include voter address in payload (not required by backend)
 include-address: false
 

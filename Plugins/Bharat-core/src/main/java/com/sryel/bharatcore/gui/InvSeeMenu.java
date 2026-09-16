@@ -48,8 +48,8 @@ public class InvSeeMenu implements BaseMenu {
         Player targetPlayer = Bukkit.getPlayer(targetUuid);
         this.isTargetOnline = targetPlayer != null;
 
-        String status = isTargetOnline ? "<green>●" : "<red>○";
-        String title = "<dark_gray>Inspect: <#22deff>" + targetName + " " + status;
+        String status = isTargetOnline ? "<success>●" : "<error>○";
+        String title = "<dark_gray>Inspect: <secondary>" + targetName + " " + status;
         this.inventory = Bukkit.createInventory(this, 54, CC.parseMixed(title));
         
         load();
@@ -74,12 +74,12 @@ public class InvSeeMenu implements BaseMenu {
         
         // Stats Item
         ItemStack info = new ItemBuilder(Material.PLAYER_HEAD)
-                .name("<#22deff><bold>PLAYER STATS <green>(ONLINE)")
+                .name("<secondary><bold>PLAYER STATS <success>(ONLINE)")
                 .lore(
-                    "&7Health: &c" + (int) target.getHealth() + "/" + (int) target.getMaxHealth(),
-                    "&7Food: &6" + target.getFoodLevel() + "/20",
-                    "&7Level: &a" + target.getLevel(),
-                    "&7Gamemode: &e" + target.getGameMode().name().toLowerCase()
+                    "<neutral>Health: <error>" + (int) target.getHealth() + "/" + (int) target.getMaxHealth(),
+                    "<neutral>Food: <primary>" + target.getFoodLevel() + "/20",
+                    "<neutral>Level: <success>" + target.getLevel(),
+                    "<neutral>Gamemode: <warning>" + target.getGameMode().name().toLowerCase()
                 ).build();
         inventory.setItem(8, info);
     }
@@ -100,13 +100,13 @@ public class InvSeeMenu implements BaseMenu {
 
         // Stats Item
         ItemStack info = new ItemBuilder(Material.PLAYER_HEAD)
-                .name("<#22deff><bold>PLAYER STATS <red>(OFFLINE)")
+                .name("<secondary><bold>PLAYER STATS <error>(OFFLINE)")
                 .lore(
-                    "&7Status: &cOffline",
-                    "&7Data: &7Loaded from Database",
+                    "<neutral>Status: <error>Offline",
+                    "<neutral>Data: <neutral>Loaded from Database",
                     " ",
-                    "&eModifying this inventory will save",
-                    "&eto the player's profile."
+                    "<warning>Modifying this inventory will save",
+                    "<warning>to the player's profile."
                 ).build();
         inventory.setItem(8, info);
     }

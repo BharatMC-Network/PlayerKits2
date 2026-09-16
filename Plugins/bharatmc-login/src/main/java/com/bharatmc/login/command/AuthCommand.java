@@ -412,6 +412,11 @@ public class AuthCommand implements SimpleCommand {
                 plugin.getDatabaseManager().setAccountType(finalMojangUuid, "premium");
                 plugin.getDatabaseManager().updatePremiumUUID(targetName, finalMojangUuid);
 
+                // ── KEY FIX: purge any stale row for the same username with a different UUID ──
+                // If the player previously joined cracked (offline UUID), a second row may exist.
+                // Leaving it causes getAccountType() to randomly return "cracked" after restarts.
+                plugin.getDatabaseManager().deleteStaleUsernameRows(targetName, finalMojangUuid);
+
                 // Cache the premium status + UUID in Redis so the next join is instant
                 plugin.getRedisManager().execute(cmd -> {
                     cmd.setex("auth:premium:" + targetName.toLowerCase(), 86400, "true");
@@ -431,6 +436,7 @@ public class AuthCommand implements SimpleCommand {
             }).schedule();
             return;
         }
+
 
         // ── For "cracked" / other types: simple DB update ──
         UUID targetUUID = resolveUUID(targetName);
@@ -635,24 +641,7 @@ public class AuthCommand implements SimpleCommand {
     }
 
     private void releaseAndRedirect(Player player) {
-        String group       = plugin.getRedisManager().withCommands(cmd -> cmd.get("player:last_group:" + player.getUniqueId()));
-        String targetGroup = (group == null) ? "lobby" : group;
-
-        RegisteredServer target = findServer(targetGroup);
-        if (target == null && !targetGroup.equals("lobby")) target = findServer("lobby");
-        if (target == null && !targetGroup.equals("pvp-lobby")) target = findServer("pvp-lobby");
-
-        if (target == null) target = plugin.findInitialServer();
-
-        if (target != null) {
-            plugin.getLimboHandler().releaseAndRedirect(player, target);
-        } else {
-            if (plugin.getLimboHandler().isInLimbo(player.getUniqueId())) {
-                plugin.getLimboHandler().transitionToWaiting(player);
-            } else {
-                player.sendMessage(AuthUtils.color("§c[BharatMC] No servers are online right now. Please wait..."));
-            }
-        }
+        com.bharatmc.login.util.RedirectUtil.releaseAndRedirect(player, plugin);
     }
 
     private RegisteredServer findServer(String groupName) {

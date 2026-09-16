@@ -23,7 +23,7 @@ public class HomesCommands {
     @Description("View all your homes")
     public void homes(Player sender, @Optional String targetName) {
         if (!plugin.isModuleEnabled("homes")) {
-            CC.send(sender, "<red>The homes module is disabled.");
+            CC.send(sender, "<error>The homes module is disabled.");
             return;
         }
         if (targetName != null && sender.hasPermission("bharatcore.staff")) {
@@ -32,7 +32,7 @@ public class HomesCommands {
                 new HomesMenu(sender, target, 1).open();
                 return;
             } else {
-                CC.send(sender, "<red>Player not found or offline.");
+                CC.send(sender, "<error>Player not found or offline.");
                 return;
             }
         }
@@ -43,7 +43,7 @@ public class HomesCommands {
     @Description("Teleport to one of your homes")
     public void home(Player sender, @Optional @Suggest("@homes") String name) {
         if (!plugin.isModuleEnabled("homes")) {
-            CC.send(sender, "<red>The homes module is disabled.");
+            CC.send(sender, "<error>The homes module is disabled.");
             return;
         }
 
@@ -62,19 +62,19 @@ public class HomesCommands {
                     return;
                 }
             }
-            CC.send(sender, "<red>Home '" + name + "' does not exist.");
+            CC.send(sender, "<error>Home '" + name + "' does not exist.");
             return;
         }
 
         manager.teleportWithDelay(sender, loc);
-        sender.sendActionBar(CC.parseMixed("<green>Teleporting to home '<yellow>" + name + "</yellow>'..."));
+        sender.sendActionBar(CC.parseMixed("<success>Teleporting to home '<warning>" + name + "</yellow>'..."));
     }
 
     @Command("sethome")
     @Description("Set a new home at your location")
     public void setHome(Player sender, @Optional @Default("home") @Suggest("@homes") String name) {
         if (!plugin.isModuleEnabled("homes")) {
-            CC.send(sender, "<red>The homes module is disabled.");
+            CC.send(sender, "<error>The homes module is disabled.");
             return;
         }
 
@@ -83,10 +83,10 @@ public class HomesCommands {
         String currentWorld = sender.getWorld().getName();
 
         if (restrictionMode.equals("whitelist") && !restrictedWorlds.contains(currentWorld)) {
-            CC.send(sender, "<red>You cannot set a home in this world.");
+            CC.send(sender, "<error>You cannot set a home in this world.");
             return;
         } else if (restrictionMode.equals("blacklist") && restrictedWorlds.contains(currentWorld)) {
-            CC.send(sender, "<red>You cannot set a home in this world.");
+            CC.send(sender, "<error>You cannot set a home in this world.");
             return;
         }
 
@@ -97,19 +97,19 @@ public class HomesCommands {
         String homeName = name.toLowerCase();
 
         if (!currentHomes.containsKey(homeName) && currentHomes.size() >= maxHomes) {
-            CC.send(sender, "<red>You have reached the maximum number of homes (" + maxHomes + ").");
+            CC.send(sender, "<error>You have reached the maximum number of homes (" + maxHomes + ").");
             return;
         }
 
         manager.setHome(sender.getUniqueId(), homeName, sender.getLocation());
-        CC.send(sender, "<green>Home '<yellow>" + homeName + "</yellow>' has been set!");
+        CC.send(sender, "<success>Home '<warning>" + homeName + "</yellow>' has been set!");
     }
 
     @Command("delhome")
     @Description("Delete one of your homes")
     public void delHome(Player sender, @Suggest("@homes") String name) {
         if (!plugin.isModuleEnabled("homes")) {
-            CC.send(sender, "<red>The homes module is disabled.");
+            CC.send(sender, "<error>The homes module is disabled.");
             return;
         }
 
@@ -117,19 +117,19 @@ public class HomesCommands {
         String homeName = name.toLowerCase();
 
         if (manager.getHome(sender.getUniqueId(), homeName) == null) {
-            CC.send(sender, "<red>Home '" + homeName + "' does not exist.");
+            CC.send(sender, "<error>Home '" + homeName + "' does not exist.");
             return;
         }
 
         manager.deleteHome(sender.getUniqueId(), homeName);
-        CC.send(sender, "<green>Home '<yellow>" + homeName + "</yellow>' deleted.");
+        CC.send(sender, "<success>Home '<warning>" + homeName + "</yellow>' deleted.");
     }
 
     @Command("phome")
     @Description("View or teleport to public homes")
     public void phome(Player sender, @Optional @Suggest("@public_homes") String target) {
         if (!plugin.isModuleEnabled("homes")) {
-            CC.send(sender, "<red>The homes module is disabled.");
+            CC.send(sender, "<error>The homes module is disabled.");
             return;
         }
 
@@ -137,27 +137,27 @@ public class HomesCommands {
             HomesManager.PublicHome ph = plugin.getHomesManager().publicHomes.get(target.toLowerCase());
             if (ph != null) {
                 plugin.getTeleportManager().teleportWithWarmup(sender, ph.location, plugin.getConfig().getInt("teleport-settings.home-warmup", 5));
-                sender.sendActionBar(CC.parseMixed("<green>Teleporting to public home '<yellow>" + target + "</yellow>'..."));
+                sender.sendActionBar(CC.parseMixed("<success>Teleporting to public home '<warning>" + target + "</yellow>'..."));
                 return;
             }
         }
         
         // Open GUI if no target or target not found
         // sender.openInventory(new PublicHomesMenu(sender).getInventory());
-        CC.send(sender, "<yellow>Public Homes functionality is active. Use /home <player>:<name> or browse via GUI (Coming soon).");
+        CC.send(sender, "<warning>Public Homes functionality is active. Use /home <player>:<name> or browse via GUI (Coming soon).");
     }
 
     @Command("setpublic")
     @Description("Make one of your homes public")
     public void setPublic(Player sender, @Suggest("@homes") String name) {
         if (!plugin.isModuleEnabled("homes")) {
-            CC.send(sender, "<red>The homes module is disabled.");
+            CC.send(sender, "<error>The homes module is disabled.");
             return;
         }
 
         HomesManager manager = plugin.getHomesManager();
         if (manager.getHome(sender.getUniqueId(), name.toLowerCase()) == null) {
-            CC.send(sender, "<red>Home '" + name + "' does not exist.");
+            CC.send(sender, "<error>Home '" + name + "' does not exist.");
             return;
         }
 

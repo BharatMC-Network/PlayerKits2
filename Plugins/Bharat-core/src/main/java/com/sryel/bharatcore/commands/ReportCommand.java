@@ -52,14 +52,14 @@ public class ReportCommand {
     public void viewReports(org.bukkit.command.CommandSender sender) {
         java.util.List<ReportManager.ReportData> history = plugin.getReportManager().getReportHistory();
         if (history.isEmpty()) {
-            CC.send(sender, "<red>There are no recent reports.");
+            CC.send(sender, "<error>There are no recent reports.");
             return;
         }
 
         CC.send(sender, "<#FF0000><bold>RECENT REPORTS (" + history.size() + ")");
         for (ReportManager.ReportData data : history) {
             long ago = (System.currentTimeMillis() - data.getTimestamp()) / 1000L / 60L;
-            CC.send(sender, " <#FF0000>• <yellow>" + data.getReporter() + " <gray>reported <red>" + data.getTarget() + " <gray>(" + ago + "m ago)");
+            CC.send(sender, " <#FF0000>• <warning>" + data.getReporter() + " <gray>reported <error>" + data.getTarget() + " <gray>(" + ago + "m ago)");
             CC.send(sender, "   <gray>Reason: <white>" + data.getReason());
         }
     }
@@ -69,6 +69,6 @@ public class ReportCommand {
     @revxrsal.commands.bukkit.annotation.CommandPermission("bharatcore.reports.admin")
     public void clearReports(org.bukkit.command.CommandSender sender) {
         plugin.getReportManager().clearHistory();
-        CC.send(sender, "<green>Report history has been cleared.");
+        CC.send(sender, "<success>Report history has been cleared.");
     }
 }

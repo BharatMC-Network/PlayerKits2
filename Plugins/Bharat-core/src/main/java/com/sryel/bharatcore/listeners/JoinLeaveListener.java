@@ -36,7 +36,7 @@ public class JoinLeaveListener implements Listener {
     public void onAsyncPreLogin(org.bukkit.event.player.AsyncPlayerPreLoginEvent event) {
         com.sryel.bharatcore.model.PlayerProfile profile = plugin.getProfileManager().loadProfile(event.getUniqueId(), event.getName()).join();
         if (profile != null && profile.isFailedLoad()) {
-            event.disallow(org.bukkit.event.player.AsyncPlayerPreLoginEvent.Result.KICK_OTHER, CC.parseMixed("&c[BharatCore]\n\n&cFailed to load your player profile from the database.\n&7To prevent data loss, please try reconnecting."));
+            event.disallow(org.bukkit.event.player.AsyncPlayerPreLoginEvent.Result.KICK_OTHER, CC.parseMixed("<error>[BharatCore]\n\n<error>Failed to load your player profile from the database.\n<neutral>To prevent data loss, please try reconnecting."));
         }
     }
 
@@ -75,7 +75,7 @@ public class JoinLeaveListener implements Listener {
         com.sryel.bharatcore.model.PlayerProfile pProfile = plugin.getProfileManager().getProfile(p.getUniqueId());
         
         if (pProfile == null || pProfile.isFailedLoad()) {
-            p.kick(CC.parseMixed("&c[BharatCore]\n\n&cFailed to load your player profile from the database.\n&7To prevent data loss, please try reconnecting."));
+            p.kick(CC.parseMixed("<error>[BharatCore]\n\n<error>Failed to load your player profile from the database.\n<neutral>To prevent data loss, please try reconnecting."));
             return;
         }
 
@@ -269,7 +269,7 @@ public class JoinLeaveListener implements Listener {
                 // CRITICAL: Clear flight state to prevent floating glitch on rejoin
                 p.setFlying(false);
                 p.setAllowFlight(false);
-                CC.send(p, "<gray>Your gamemode was reset to <green>Survival <gray>on join.");
+                CC.send(p, "<gray>Your gamemode was reset to <success>Survival <gray>on join.");
             } else if (!p.hasPermission("bharatcore.fly") && !p.hasPermission("bharatcore.perks.fly") && p.getAllowFlight()) {
                 // Safety: player is in survival but has stale allowFlight=true from a previous session
                 if (p.getGameMode() != org.bukkit.GameMode.CREATIVE && p.getGameMode() != org.bukkit.GameMode.SPECTATOR) {

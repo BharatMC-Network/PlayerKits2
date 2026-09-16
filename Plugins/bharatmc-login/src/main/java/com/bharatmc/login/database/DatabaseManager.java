@@ -62,6 +62,8 @@ public class DatabaseManager {
         config.setKeepaliveTime(60_000);         // every 60 s
         // validationTimeout: max time to check if a borrowed connection is alive
         config.setValidationTimeout(3_000);
+        // leakDetectionThreshold: log a warning if a thread holds a connection > 10 seconds
+        config.setLeakDetectionThreshold(10_000);
 
         // ── Statement cache (PgSQL driver) ─────────────────────────────────────
         config.addDataSourceProperty("cachePrepStmts", "true");
@@ -93,15 +95,95 @@ public class DatabaseManager {
         return false;
     }
 
+    public int getActiveConnections() {
+        if (dataSource != null && dataSource.getHikariPoolMXBean() != null) {
+            return dataSource.getHikariPoolMXBean().getActiveConnections();
+        }
+        return 0;
+    }
+
+    public int getMaximumPoolSize() {
+        if (dataSource != null) {
+            return dataSource.getMaximumPoolSize();
+        }
+        return 10;
+    }
+
+    public int getAwaitingThreads() {
+        if (dataSource != null && dataSource.getHikariPoolMXBean() != null) {
+            return dataSource.getHikariPoolMXBean().getThreadsAwaitingConnection();
+        }
+        return 0;
+    }
+
+    public void checkPoolStarvation() {
+        if (dataSource == null) return;
+        try {
+            int active = getActiveConnections();
+            int max = getMaximumPoolSize();
+            int awaiting = getAwaitingThreads();
+
+            if (awaiting > 0 || (active >= max && max > 0)) {
+                if (BharatLogin.getInstance() != null && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+                    com.google.gson.JsonObject details = new com.google.gson.JsonObject();
+                    details.addProperty("subsystem", "PostgreSQL");
+                    details.addProperty("active_connections", active);
+                    details.addProperty("max_connections", max);
+                    details.addProperty("awaiting_threads", awaiting);
+                    details.addProperty("thread", Thread.currentThread().getName());
+                    details.addProperty("message", "Database pool near or at capacity");
+
+                    BharatLogin.getInstance().getServerAnalyticsTask().recordAlert("POOL_STARVATION", "CRITICAL", details);
+                }
+            }
+        } catch (Throwable ignored) {}
+    }
+
     public Connection getConnection() throws SQLException {
         if (databaseOffline.get() && isDatabaseOffline()) {
             throw new SQLException("Database is marked offline (fast-fail mode)");
         }
+
+        checkPoolStarvation();
+        long start = System.currentTimeMillis();
+
         try {
             Connection conn = dataSource.getConnection();
             databaseOffline.set(false);
+
+            long elapsed = System.currentTimeMillis() - start;
+            if (elapsed > 1500) {
+                if (BharatLogin.getInstance() != null && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+                    com.google.gson.JsonObject details = new com.google.gson.JsonObject();
+                    details.addProperty("subsystem", "PostgreSQL (Borrow Connection)");
+                    details.addProperty("latency_ms", elapsed);
+                    details.addProperty("active_connections", getActiveConnections());
+                    details.addProperty("max_connections", getMaximumPoolSize());
+
+                    BharatLogin.getInstance().getServerAnalyticsTask().recordAlert("LATENCY_SPIKE", "WARNING", details);
+                }
+            }
+
             return conn;
         } catch (SQLException e) {
+            long elapsed = System.currentTimeMillis() - start;
+            int active = getActiveConnections();
+            int max = getMaximumPoolSize();
+            int awaiting = getAwaitingThreads();
+
+            if (BharatLogin.getInstance() != null && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+                com.google.gson.JsonObject details = new com.google.gson.JsonObject();
+                details.addProperty("subsystem", "PostgreSQL");
+                details.addProperty("latency_ms", elapsed);
+                details.addProperty("active_connections", active);
+                details.addProperty("max_connections", max);
+                details.addProperty("awaiting_threads", awaiting);
+                details.addProperty("thread", Thread.currentThread().getName());
+                details.addProperty("error", e.getMessage());
+
+                BharatLogin.getInstance().getServerAnalyticsTask().recordAlert("POOL_STARVATION", "CRITICAL", details);
+            }
+
             if (e instanceof java.sql.SQLTransientConnectionException) {
                 databaseOffline.set(true);
                 lastOfflineCheck = System.currentTimeMillis();
@@ -127,6 +209,9 @@ public class DatabaseManager {
         String[] migrations = {
             // Remove duplicate UUIDs (keep the one with the most recent last_login)
             "DELETE FROM users WHERE id NOT IN (SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY uuid ORDER BY COALESCE(last_login, created_at) DESC) as row_num FROM users WHERE uuid IS NOT NULL) t WHERE t.row_num = 1) AND uuid IS NOT NULL;",
+            // Remove duplicate minecraft_username rows — keep premium > bedrock > cracked, then most recent
+            // This fixes the root cause of /forcepremium being forgotten: two rows for same username
+            "DELETE FROM users WHERE status != 'deleted' AND id NOT IN (SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY LOWER(minecraft_username) ORDER BY CASE player_type WHEN 'premium' THEN 0 WHEN 'bedrock' THEN 1 ELSE 2 END ASC, COALESCE(last_login, created_at) DESC) as rn FROM users WHERE status != 'deleted' AND minecraft_username IS NOT NULL) t WHERE t.rn = 1) AND minecraft_username IS NOT NULL;",
             // Core table
             "CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, uuid VARCHAR(36) UNIQUE);",
             "ALTER TABLE users ADD CONSTRAINT users_uuid_key UNIQUE (uuid);",
@@ -157,15 +242,15 @@ public class DatabaseManager {
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS first_address VARCHAR(45);",
             // IP history table (must exist before the backfill below)
             "CREATE TABLE IF NOT EXISTS user_ips (id SERIAL PRIMARY KEY, user_id INT REFERENCES users(id) ON DELETE CASCADE, ip_address VARCHAR(45), first_seen TIMESTAMP DEFAULT CURRENT_TIMESTAMP, last_seen TIMESTAMP DEFAULT CURRENT_TIMESTAMP, UNIQUE(user_id, ip_address));",
-            "CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_user_ips_ip ON user_ips (ip_address);",
+            "CREATE INDEX IF NOT EXISTS idx_user_ips_ip ON user_ips (ip_address);",
             // Backfill historical IPs from users table
             "INSERT INTO user_ips (user_id, ip_address) SELECT id, ip_address FROM users WHERE ip_address IS NOT NULL ON CONFLICT DO NOTHING;",
             // Backfill first_address from user_ips (oldest recorded IP per user)
             "UPDATE users u SET first_address = (SELECT ui.ip_address FROM user_ips ui WHERE ui.user_id = u.id ORDER BY ui.first_seen ASC LIMIT 1) WHERE u.first_address IS NULL;",
             // Indexes
-            "CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_users_minecraft_username ON users (LOWER(minecraft_username));",
-            "CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_users_status ON users (status);",
-            "CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_users_ip_last_login ON users (ip_address, last_login DESC);",
+            "CREATE INDEX IF NOT EXISTS idx_users_minecraft_username ON users (LOWER(minecraft_username));",
+            "CREATE INDEX IF NOT EXISTS idx_users_status ON users (status);",
+            "CREATE INDEX IF NOT EXISTS idx_users_ip_last_login ON users (ip_address, last_login DESC);",
             // Social purge tracker
             "CREATE TABLE IF NOT EXISTS social_purged_users (uuid VARCHAR(36) PRIMARY KEY, purged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);",
             // LibreLogin Migration: Convert sentinels and 'java' default into explicit player_types
@@ -177,7 +262,7 @@ public class DatabaseManager {
             // Passive Intelligence
             "ALTER TABLE user_ips ADD COLUMN IF NOT EXISTS masked_ip VARCHAR(45);",
             "UPDATE user_ips SET masked_ip = ip_address WHERE masked_ip IS NULL;",
-            "CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_user_ips_masked ON user_ips (masked_ip);",
+            "CREATE INDEX IF NOT EXISTS idx_user_ips_masked ON user_ips (masked_ip);",
             // Unregistered Connection Logs
             "CREATE TABLE IF NOT EXISTS connection_logs (id SERIAL PRIMARY KEY, username VARCHAR(64), ip_address VARCHAR(45), masked_ip VARCHAR(45), connected_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);"
         };
@@ -292,7 +377,10 @@ public class DatabaseManager {
     }
 
     public UUID getPremiumUUID(String username) {
-        String sql = "SELECT premium_uuid FROM users WHERE LOWER(minecraft_username) = LOWER(?) AND status != 'deleted'";
+        // ORDER BY ensures the premium row is always returned first if duplicate username rows exist
+        String sql = "SELECT premium_uuid FROM users WHERE LOWER(minecraft_username) = LOWER(?) AND status != 'deleted' " +
+                     "ORDER BY CASE player_type WHEN 'premium' THEN 0 WHEN 'bedrock' THEN 1 ELSE 2 END ASC " +
+                     "LIMIT 1";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, username);
@@ -663,9 +751,12 @@ public class DatabaseManager {
     }
 
     public String getAccountType(String username) {
-        // Only query active rows. Deleted rows are not considered for account type.
+        // ORDER BY ensures premium > bedrock > cracked when duplicate username rows exist.
+        // This prevents a stale cracked row from shadowing a forcepremium'd row after restarts.
         String sql = "SELECT player_type FROM users " +
-                     "WHERE LOWER(minecraft_username) = LOWER(?) AND status = 'active' LIMIT 1";
+                     "WHERE LOWER(minecraft_username) = LOWER(?) AND status = 'active' " +
+                     "ORDER BY CASE player_type WHEN 'premium' THEN 0 WHEN 'bedrock' THEN 1 ELSE 2 END ASC " +
+                     "LIMIT 1";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, username);
@@ -682,6 +773,26 @@ public class DatabaseManager {
             err("getAccountType", e);
         }
         return null; // Not registered
+    }
+
+    /**
+     * Deletes any stale row(s) for the given username that use a DIFFERENT uuid.
+     * Called by /forcepremium before switching a player's UUID to their real Mojang UUID,
+     * preventing duplicate rows that cause getAccountType to randomly return the wrong type.
+     */
+    public void deleteStaleUsernameRows(String username, UUID keepUuid) {
+        String sql = "DELETE FROM users WHERE LOWER(minecraft_username) = LOWER(?) AND uuid != ? AND status != 'deleted'";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            pstmt.setString(2, keepUuid.toString());
+            int deleted = pstmt.executeUpdate();
+            if (deleted > 0 && log != null) {
+                log.info("[BharatLogin] deleteStaleUsernameRows: removed {} stale row(s) for {} (kept uuid={})", deleted, username, keepUuid);
+            }
+        } catch (SQLException e) {
+            err("deleteStaleUsernameRows", e);
+        }
     }
 
     // ──────────────────────────────────────────────────────────────────────────

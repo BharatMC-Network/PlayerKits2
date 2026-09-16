@@ -37,17 +37,17 @@ public class CoinShopEditorItemMenu implements BaseMenu {
         this.inventory = Bukkit.createInventory(this, 27, CC.parseMixed("<dark_red><bold>EDIT: <dark_gray>" + itemId));
 
         inventory.setItem(SLOT_LORE, new ItemBuilder(Material.WRITABLE_BOOK)
-            .name("<yellow><bold>Edit Lore")
+            .name("<warning><bold>Edit Lore")
             .lore("<gray>Click to enter lore editor mode in chat.")
             .build());
 
         inventory.setItem(SLOT_PRICE, new ItemBuilder(Material.GOLD_INGOT)
-            .name("<gold><bold>Edit Price")
+            .name("<primary><bold>Edit Price")
             .lore("<gray>Click to change the price in chat.")
             .build());
 
         inventory.setItem(SLOT_DELETE, new ItemBuilder(Material.BARRIER)
-            .name("<red><bold>Delete Item")
+            .name("<error><bold>Delete Item")
             .lore("<gray>Click to permanently delete this item.")
             .build());
 
@@ -92,7 +92,7 @@ public class CoinShopEditorItemMenu implements BaseMenu {
                 e.printStackTrace();
             }
             BharatCore.getInstance().getConfigManager().reload();
-            CC.send(player, "<green>✔ <white>Item deleted.");
+            CC.send(player, "<success>✔ <white>Item deleted.");
             SchedulerUtil.runSync(() -> new CoinShopEditorCategoryMenu(player, categoryId, 1).open());
         }
     }

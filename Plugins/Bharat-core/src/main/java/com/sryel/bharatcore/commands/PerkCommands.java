@@ -94,7 +94,7 @@ public class PerkCommands implements Listener {
     @CommandPermission("bharatcore.perks.heal")
     public void heal(CommandSender sender, @Optional @Suggest("@players") String targetName) {
         if (!(sender instanceof Player) && targetName == null) {
-            CC.send(sender, "<red>Console usage: /heal <player>|*");
+            CC.send(sender, "<error>Console usage: /heal <player>|*");
             return;
         }
 
@@ -102,7 +102,7 @@ public class PerkCommands implements Listener {
 
         if (targetName != null && (targetName.equals("*") || targetName.equals("@a") || targetName.equals("**"))) {
             if (sender instanceof Player sp && !sp.hasPermission("bharatcore.perks.heal.others")) {
-                CC.send(sender, "<red>You don't have permission to heal others!");
+                CC.send(sender, "<error>You don't have permission to heal others!");
                 return;
             }
             for (Player p : Bukkit.getOnlinePlayers()) {
@@ -110,21 +110,21 @@ public class PerkCommands implements Listener {
                 p.setFoodLevel(20);
                 p.setFireTicks(0);
                 p.getActivePotionEffects().forEach(effect -> p.removePotionEffect(effect.getType()));
-                CC.send(p, "<green>You have been healed!");
+                CC.send(p, "<success>You have been healed!");
             }
-            CC.send(sender, "<green>You healed <white>everyone<green>!");
+            CC.send(sender, "<success>You healed <white>everyone<success>!");
             return;
         }
 
         Player p = (targetName != null) ? Bukkit.getPlayer(targetName) : (Player) sender;
         
         if (p == null) {
-            CC.send(sender, "<red>Player not found.");
+            CC.send(sender, "<error>Player not found.");
             return;
         }
 
         if (sender instanceof Player sp && targetName != null && !sp.getName().equalsIgnoreCase(p.getName()) && !sp.hasPermission("bharatcore.perks.heal.others")) {
-            CC.send(sender, "<red>You don't have permission to heal others!");
+            CC.send(sender, "<error>You don't have permission to heal others!");
             return;
         }
 
@@ -133,9 +133,9 @@ public class PerkCommands implements Listener {
         p.setFireTicks(0);
         p.getActivePotionEffects().forEach(effect -> p.removePotionEffect(effect.getType()));
 
-        CC.send(p, "<green>You have been healed!");
+        CC.send(p, "<success>You have been healed!");
         if (targetName != null && (!sender.getName().equalsIgnoreCase(p.getName()))) {
-            CC.send(sender, "<green>You healed <white>" + p.getName() + "<green>!");
+            CC.send(sender, "<success>You healed <white>" + p.getName() + "<success>!");
         }
     }
 
@@ -144,7 +144,7 @@ public class PerkCommands implements Listener {
     @CommandPermission("bharatcore.perks.feed")
     public void feed(CommandSender sender, @Optional @Suggest("@players") String targetName) {
         if (!(sender instanceof Player) && targetName == null) {
-            CC.send(sender, "<red>Console usage: /feed <player>|*");
+            CC.send(sender, "<error>Console usage: /feed <player>|*");
             return;
         }
 
@@ -152,35 +152,35 @@ public class PerkCommands implements Listener {
 
         if (targetName != null && (targetName.equals("*") || targetName.equals("@a") || targetName.equals("**"))) {
             if (sender instanceof Player sp && !sp.hasPermission("bharatcore.perks.feed.others")) {
-                CC.send(sender, "<red>You don't have permission to feed others!");
+                CC.send(sender, "<error>You don't have permission to feed others!");
                 return;
             }
             for (Player p : Bukkit.getOnlinePlayers()) {
                 p.setFoodLevel(20);
                 p.setSaturation(20);
-                CC.send(p, "<green>Your hunger has been restored!");
+                CC.send(p, "<success>Your hunger has been restored!");
             }
-            CC.send(sender, "<green>You fed <white>everyone<green>!");
+            CC.send(sender, "<success>You fed <white>everyone<success>!");
             return;
         }
 
         Player p = (targetName != null) ? Bukkit.getPlayer(targetName) : (Player) sender;
         
         if (p == null) {
-            CC.send(sender, "<red>Player not found.");
+            CC.send(sender, "<error>Player not found.");
             return;
         }
 
         if (sender instanceof Player sp && targetName != null && !sp.getName().equalsIgnoreCase(p.getName()) && !sp.hasPermission("bharatcore.perks.feed.others")) {
-            CC.send(sender, "<red>You don't have permission to feed others!");
+            CC.send(sender, "<error>You don't have permission to feed others!");
             return;
         }
 
         p.setFoodLevel(20);
         p.setSaturation(20);
-        CC.send(p, "<green>Your hunger has been restored!");
+        CC.send(p, "<success>Your hunger has been restored!");
         if (targetName != null && (!sender.getName().equalsIgnoreCase(p.getName()))) {
-            CC.send(sender, "<green>You fed <white>" + p.getName() + "<green>!");
+            CC.send(sender, "<success>You fed <white>" + p.getName() + "<success>!");
         }
     }
 
@@ -192,7 +192,7 @@ public class PerkCommands implements Listener {
 
         if (time.equalsIgnoreCase("reset")) {
             p.resetPlayerTime();
-            CC.send(p, "<green>Your personal time has been reset to server time.");
+            CC.send(p, "<success>Your personal time has been reset to server time.");
             return;
         }
 
@@ -206,13 +206,13 @@ public class PerkCommands implements Listener {
                 try {
                     ticks = Long.parseLong(time);
                 } catch (NumberFormatException e) {
-                    CC.send(p, "<red>Invalid time! Use: day, noon, night, midnight, reset, or a number.");
+                    CC.send(p, "<error>Invalid time! Use: day, noon, night, midnight, reset, or a number.");
                     return;
                 }
             }
         }
         p.setPlayerTime(ticks, false);
-        CC.send(p, "<green>Your personal time has been set to <white>" + time + "<green>.");
+        CC.send(p, "<success>Your personal time has been set to <white>" + time + "<success>.");
     }
 
     @Command("pweather")
@@ -223,18 +223,18 @@ public class PerkCommands implements Listener {
 
         if (weather.equalsIgnoreCase("reset")) {
             p.resetPlayerWeather();
-            CC.send(p, "<green>Your personal weather has been reset to server weather.");
+            CC.send(p, "<success>Your personal weather has been reset to server weather.");
             return;
         }
 
         if (weather.equalsIgnoreCase("sun") || weather.equalsIgnoreCase("clear")) {
             p.setPlayerWeather(WeatherType.CLEAR);
-            CC.send(p, "<green>Your personal weather has been set to <white>SUNNY<green>.");
+            CC.send(p, "<success>Your personal weather has been set to <white>SUNNY<success>.");
         } else if (weather.equalsIgnoreCase("rain") || weather.equalsIgnoreCase("storm")) {
             p.setPlayerWeather(WeatherType.DOWNFALL);
-            CC.send(p, "<green>Your personal weather has been set to <white>RAINING<green>.");
+            CC.send(p, "<success>Your personal weather has been set to <white>RAINING<success>.");
         } else {
-            CC.send(p, "<red>Invalid weather! Use: sun, rain, or reset.");
+            CC.send(p, "<error>Invalid weather! Use: sun, rain, or reset.");
         }
     }
 
@@ -327,12 +327,12 @@ public class PerkCommands implements Listener {
         ItemStack item = sender.getInventory().getItemInMainHand();
         
         if (item.getType() == Material.AIR) {
-            CC.send(sender, "<red>You must be holding an item to enchant it!");
+            CC.send(sender, "<error>You must be holding an item to enchant it!");
             return;
         }
 
         if (level < 0 || level > 255) {
-            CC.send(sender, "<red>Enchantment level must be between 0 and 255!");
+            CC.send(sender, "<error>Enchantment level must be between 0 and 255!");
             return;
         }
 
@@ -343,12 +343,12 @@ public class PerkCommands implements Listener {
         if (level == 0) {
             meta.removeEnchant(enchantment);
             item.setItemMeta(meta);
-            CC.send(sender, "<green>Removed <white>" + enchantName + "<green> from your item.");
+            CC.send(sender, "<success>Removed <white>" + enchantName + "<success> from your item.");
         } else {
             // This will ALWAYS replace the old level with the new one
             meta.addEnchant(enchantment, level, true);
             item.setItemMeta(meta);
-            CC.send(sender, "<green>Applied <white>" + enchantName + " " + level + "<green> to your item (replaced old level).");
+            CC.send(sender, "<success>Applied <white>" + enchantName + " " + level + "<success> to your item (replaced old level).");
         }
     }
 
@@ -360,14 +360,14 @@ public class PerkCommands implements Listener {
 
         ItemStack inHand = p.getInventory().getItemInMainHand();
         if (inHand.getType() == Material.AIR) {
-            CC.send(p, "<red>You must be holding an item to use it as a hat!");
+            CC.send(p, "<error>You must be holding an item to use it as a hat!");
             return;
         }
 
         ItemStack currentHat = p.getInventory().getHelmet();
         p.getInventory().setHelmet(inHand);
         p.getInventory().setItemInMainHand(currentHat);
-        CC.send(p, "<green>Enjoy your new hat!");
+        CC.send(p, "<success>Enjoy your new hat!");
     }
 
     @Command("condense")
@@ -411,9 +411,9 @@ public class PerkCommands implements Listener {
         }
 
         if (condensedCount > 0) {
-            CC.send(p, "<green>Condensed your ingots into <white>" + condensedCount + " <green>blocks!");
+            CC.send(p, "<success>Condensed your ingots into <white>" + condensedCount + " <success>blocks!");
         } else {
-            CC.send(p, "<red>No items to condense in your inventory.");
+            CC.send(p, "<error>No items to condense in your inventory.");
         }
     }
 
@@ -424,7 +424,7 @@ public class PerkCommands implements Listener {
         if (onCooldown(p, "top")) return;
         Block highest = p.getWorld().getHighestBlockAt(p.getLocation());
         p.teleport(highest.getLocation().add(0.5, 1, 0.5).setDirection(p.getLocation().getDirection()));
-        CC.send(p, "<green>Teleported to the top!");
+        CC.send(p, "<success>Teleported to the top!");
     }
 
     @Command("near")
@@ -448,7 +448,7 @@ public class PerkCommands implements Listener {
         }
 
         if (!found) {
-            CC.send(p, "<red>No players nearby.");
+            CC.send(p, "<error>No players nearby.");
         } else {
             CC.send(p, sb.toString());
         }
@@ -459,36 +459,75 @@ public class PerkCommands implements Listener {
     @CommandPermission("bharatcore.perks.trash")
     public void trash(Player p) {
         if (onCooldown(p, "trash")) return;
-        p.openInventory(Bukkit.createInventory(null, 36, CC.parseMixed("<red>Disposal (Items will be deleted)")));
+        p.openInventory(Bukkit.createInventory(null, 36, CC.parseMixed("<error>Disposal (Items will be deleted)")));
     }
 
     @Command({"repair", "fix"})
-    @Description("Repair the item in your hand")
+    @Description("Repair the item in your hand or all items")
     @CommandPermission("bharatcore.perks.repair")
-    public void repair(Player p) {
+    public void repair(Player p, @Optional @Suggest({"hand", "all"}) String mode) {
+        if (mode != null && mode.equalsIgnoreCase("all")) {
+            if (!p.hasPermission("bharatcore.perks.repair.all")) {
+                CC.send(p, "<error>You don't have permission to repair all items!");
+                return;
+            }
+            if (onCooldown(p, "repair")) return;
+            
+            boolean repairedAny = false;
+            // Repair main inventory
+            for (ItemStack item : p.getInventory().getContents()) {
+                if (item != null && item.getType() != Material.AIR) {
+                    ItemMeta meta = item.getItemMeta();
+                    if (meta instanceof Damageable damageable && damageable.getDamage() > 0) {
+                        damageable.setDamage(0);
+                        item.setItemMeta(meta);
+                        repairedAny = true;
+                    }
+                }
+            }
+            // Repair armor
+            for (ItemStack item : p.getInventory().getArmorContents()) {
+                if (item != null && item.getType() != Material.AIR) {
+                    ItemMeta meta = item.getItemMeta();
+                    if (meta instanceof Damageable damageable && damageable.getDamage() > 0) {
+                        damageable.setDamage(0);
+                        item.setItemMeta(meta);
+                        repairedAny = true;
+                    }
+                }
+            }
+            
+            if (repairedAny) {
+                CC.send(p, "<success>All your items have been repaired!");
+                p.playSound(p.getLocation(), Sound.BLOCK_ANVIL_USE, 1.0f, 1.0f);
+            } else {
+                CC.send(p, "<error>You don't have any items that need repairing.");
+            }
+            return;
+        }
+
         if (onCooldown(p, "repair")) return;
 
         ItemStack item = p.getInventory().getItemInMainHand();
         if (item.getType() == Material.AIR) {
-            CC.send(p, "<red>You must be holding an item to repair it!");
+            CC.send(p, "<error>You must be holding an item to repair it!");
             return;
         }
 
         ItemMeta meta = item.getItemMeta();
         if (!(meta instanceof Damageable damageable)) {
-            CC.send(p, "<red>This item cannot be repaired!");
+            CC.send(p, "<error>This item cannot be repaired!");
             return;
         }
 
         if (damageable.getDamage() == 0) {
-            CC.send(p, "<yellow>This item is already at full durability.");
+            CC.send(p, "<warning>This item is already at full durability.");
             return;
         }
 
         damageable.setDamage(0);
         item.setItemMeta(meta);
-        CC.send(p, plugin.getConfig().getString("perk-settings.repair-success", "&bPERKS &6• &7Your item has been &arepaired&7."));
-        CC.send(p, "<green>Your item has been repaired!");
+        CC.send(p, plugin.getConfig().getString("perk-settings.repair-success", "&bPERKS <primary>• <neutral>Your item has been <success>repaired<neutral>."));
         p.playSound(p.getLocation(), Sound.BLOCK_ANVIL_USE, 1.0f, 1.0f);
     }
 
@@ -501,26 +540,26 @@ public class PerkCommands implements Listener {
     @CommandPermission("bharatcore.perks.ext")
     public void ext(CommandSender sender, @Optional @Suggest("@players") Player target) {
         if (!(sender instanceof Player) && target == null) {
-            CC.send(sender, "<red>Console usage: /ext <player>");
+            CC.send(sender, "<error>Console usage: /ext <player>");
             return;
         }
         if (sender instanceof Player sp && onCooldown(sp, "ext")) return;
 
         Player p = (target != null) ? target : (Player) sender;
         if (sender instanceof Player sp && target != null && !sp.hasPermission("bharatcore.perks.ext.others")) {
-            CC.send(sender, "<red>You don't have permission to extinguish others!");
+            CC.send(sender, "<error>You don't have permission to extinguish others!");
             return;
         }
 
         if (p.getFireTicks() <= 0) {
-            CC.send(sender, "<yellow>" + p.getName() + " is not on fire!");
+            CC.send(sender, "<warning>" + p.getName() + " is not on fire!");
             return;
         }
 
         p.setFireTicks(0);
-        CC.send(p, "<green>You have been extinguished!");
+        CC.send(p, "<success>You have been extinguished!");
         if (target != null) {
-            CC.send(sender, "<green>You extinguished <white>" + target.getName() + "<green>!");
+            CC.send(sender, "<success>You extinguished <white>" + target.getName() + "<success>!");
         }
     }
 
@@ -529,14 +568,14 @@ public class PerkCommands implements Listener {
     @CommandPermission("bharatcore.perks.god")
     public void god(CommandSender sender, @Optional @Suggest("@players") Player target) {
         if (!(sender instanceof Player) && target == null) {
-            CC.send(sender, "<red>Console usage: /god <player>");
+            CC.send(sender, "<error>Console usage: /god <player>");
             return;
         }
         if (sender instanceof Player sp && onCooldown(sp, "god")) return;
 
         Player p = (target != null) ? target : (Player) sender;
         if (sender instanceof Player sp && target != null && !sp.hasPermission("bharatcore.perks.god.others")) {
-            CC.send(sender, "<red>You don't have permission to toggle god mode for others!");
+            CC.send(sender, "<error>You don't have permission to toggle god mode for others!");
             return;
         }
 
@@ -556,21 +595,21 @@ public class PerkCommands implements Listener {
     @CommandPermission("bharatcore.perks.ci")
     public void clearInventory(CommandSender sender, @Optional @Suggest("@players") Player target) {
         if (!(sender instanceof Player) && target == null) {
-            CC.send(sender, "<red>Console usage: /ci <player>");
+            CC.send(sender, "<error>Console usage: /ci <player>");
             return;
         }
         if (sender instanceof Player sp && onCooldown(sp, "ci")) return;
 
         Player p = (target != null) ? target : (Player) sender;
         if (sender instanceof Player sp && target != null && !sp.hasPermission("bharatcore.perks.ci.others")) {
-            CC.send(sender, "<red>You don't have permission to clear others' inventory!");
+            CC.send(sender, "<error>You don't have permission to clear others' inventory!");
             return;
         }
 
         p.getInventory().clear();
-        CC.send(p, "<green>Your inventory has been cleared!");
+        CC.send(p, "<success>Your inventory has been cleared!");
         if (target != null) {
-            CC.send(sender, "<green>Cleared <white>" + p.getName() + "'s<green> inventory!");
+            CC.send(sender, "<success>Cleared <white>" + p.getName() + "'s<success> inventory!");
         }
     }
 
@@ -600,18 +639,18 @@ public class PerkCommands implements Listener {
 
         Player owner = (target != null) ? target : sender;
         if (target != null && !sender.hasPermission("bharatcore.perks.skull.others")) {
-            CC.send(sender, "<red>You don't have permission to get other players' skulls!");
+            CC.send(sender, "<error>You don't have permission to get other players' skulls!");
             return;
         }
 
         double cost = plugin.getConfig().getDouble("perks.skull-cost", 5000.0);
         if (cost > 0 && !sender.hasPermission("bharatcore.perks.skull.bypasscost")) {
             if (!plugin.getEconomyManager().has(sender.getUniqueId(), cost)) {
-                CC.send(sender, "<red>You need <white>" + plugin.getEconomyManager().format(cost) + " <red>to get a player skull!");
+                CC.send(sender, "<error>You need <white>" + plugin.getEconomyManager().format(cost) + " <error>to get a player skull!");
                 return;
             }
             plugin.getEconomyManager().withdraw(sender.getUniqueId(), cost);
-            CC.send(sender, "<red>-" + plugin.getEconomyManager().format(cost) + " <gray>(Player Skull Fee)");
+            CC.send(sender, "<error>-" + plugin.getEconomyManager().format(cost) + " <gray>(Player Skull Fee)");
         }
 
         ItemStack skull = new ItemStack(Material.PLAYER_HEAD);
@@ -622,9 +661,9 @@ public class PerkCommands implements Listener {
 
         java.util.Map<Integer, ItemStack> leftover = sender.getInventory().addItem(skull);
         if (!leftover.isEmpty()) {
-            CC.send(sender, "<red>Your inventory is full!");
+            CC.send(sender, "<error>Your inventory is full!");
         } else {
-            CC.send(sender, "<green>Added <white>" + owner.getName() + "'s head<green> to your inventory!");
+            CC.send(sender, "<success>Added <white>" + owner.getName() + "'s head<success> to your inventory!");
         }
     }
 
@@ -632,7 +671,7 @@ public class PerkCommands implements Listener {
     @Description("Open the perks selection menu")
     public void perks(Player sender) {
         if (!plugin.isModuleEnabled("perks")) {
-            CC.send(sender, "<red>The perks module is disabled.");
+            CC.send(sender, "<error>The perks module is disabled.");
             return;
         }
         new PerksMenu(sender, 1).open();

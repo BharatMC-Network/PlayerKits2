@@ -113,25 +113,25 @@ public class NameColorMenu implements BaseMenu {
         if (page > 1 && config.contains("prev-page")) {
             inventory.setItem(config.getInt("prev-page.slot", 48), 
                 new ItemBuilder(Material.matchMaterial(config.getString("prev-page.material", "ARROW")))
-                .name(config.getString("prev-page.name", "<red>Previous Page")).build());
+                .name(config.getString("prev-page.name", "<error>Previous Page")).build());
         }
 
         if (page < maxPage && config.contains("next-page")) {
             inventory.setItem(config.getInt("next-page.slot", 50), 
                 new ItemBuilder(Material.matchMaterial(config.getString("next-page.material", "ARROW")))
-                .name(config.getString("next-page.name", "<green>Next Page")).build());
+                .name(config.getString("next-page.name", "<success>Next Page")).build());
         }
 
         if (config.contains("close-button")) {
             inventory.setItem(config.getInt("close-button.slot", 49), 
                 new ItemBuilder(Material.matchMaterial(config.getString("close-button.material", "BARRIER")))
-                .name(config.getString("close-button.name", "<red>Close")).build());
+                .name(config.getString("close-button.name", "<error>Close")).build());
         }
 
         if (config.contains("reset-button")) {
             inventory.setItem(config.getInt("reset-button.slot", 45), 
                 new ItemBuilder(Material.matchMaterial(config.getString("reset-button.material", "CAULDRON")))
-                .name(config.getString("reset-button.name", "<red><bold>CLEAR NAME COLOR"))
+                .name(config.getString("reset-button.name", "<error><bold>CLEAR NAME COLOR"))
                 .lore(config.getStringList("reset-button.lore").toArray(new String[0])).build());
         }
 
@@ -139,12 +139,12 @@ public class NameColorMenu implements BaseMenu {
         int toggleSlot = config.getInt("toggle-button.slot", 46);
         if (showAll) {
             inventory.setItem(toggleSlot, new ItemBuilder(Material.GRAY_DYE)
-                    .name("<yellow><bold>SHOW UNLOCKED COLORS")
-                    .lore("<gray>Current: <white>Showing All", "<yellow>Click to show only unlocked colors!").build());
+                    .name("<warning><bold>SHOW UNLOCKED COLORS")
+                    .lore("<gray>Current: <white>Showing All", "<warning>Click to show only unlocked colors!").build());
         } else {
             inventory.setItem(toggleSlot, new ItemBuilder(Material.LIME_DYE)
-                    .name("<green><bold>SHOW ALL COLORS")
-                    .lore("<gray>Current: <white>Unlocked Only", "<yellow>Click to show all colors!").build());
+                    .name("<success><bold>SHOW ALL COLORS")
+                    .lore("<gray>Current: <white>Unlocked Only", "<warning>Click to show all colors!").build());
         }
 
         // Populate
@@ -212,7 +212,7 @@ public class NameColorMenu implements BaseMenu {
         if (slot == config.getInt("reset-button.slot", 45)) {
             BharatCore.getInstance().getNameColorManager().unequip(player.getUniqueId());
             com.sryel.bharatcore.listeners.JoinLeaveListener.updateTabName(player);
-            CC.send(player, "<red>You have unequipped your Name Color!");
+            CC.send(player, "<error>You have unequipped your Name Color!");
             player.playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
             com.sryel.bharatcore.utils.SchedulerUtil.runSync(this::open);
             return;
@@ -267,7 +267,7 @@ public class NameColorMenu implements BaseMenu {
         if (hasPermission(player, colorId)) {
             BharatCore.getInstance().getNameColorManager().equip(player.getUniqueId(), colorId);
             com.sryel.bharatcore.listeners.JoinLeaveListener.updateTabName(player);
-            CC.send(player, "<green>You have successfully equipped a new name color!");
+            CC.send(player, "<success>You have successfully equipped a new name color!");
             player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 2f);
             com.sryel.bharatcore.utils.SchedulerUtil.runSync(this::open);
         } else {
@@ -296,7 +296,7 @@ public class NameColorMenu implements BaseMenu {
                     com.sryel.bharatcore.utils.SchedulerUtil.runSync(this::open);
                 });
             } else {
-                CC.send(player, "<red>You do not have permission to equip this name color!");
+                CC.send(player, "<error>You do not have permission to equip this name color!");
                 player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
             }
         }
@@ -320,17 +320,17 @@ public class NameColorMenu implements BaseMenu {
         
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("§c[x] Clear Name Color");
+        form.button("<error>[x] Clear Name Color");
         actions.add(() -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
                 BharatCore.getInstance().getNameColorManager().unequip(player.getUniqueId());
                 com.sryel.bharatcore.listeners.JoinLeaveListener.updateTabName(player);
-                CC.send(player, "<red>You have unequipped your Name Color!");
+                CC.send(player, "<error>You have unequipped your Name Color!");
                 player.playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
             });
         });
 
-        form.button(showAll ? "§aShow Unlocked Only" : "§eShow All Colors");
+        form.button(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Colors");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> new NameColorMenu(player, 1, !showAll).open()));
 
         String equippedId = BharatCore.getInstance().getNameColorManager().getEquipped(player.getUniqueId());
@@ -346,12 +346,12 @@ public class NameColorMenu implements BaseMenu {
             String displayName = CC.stripAll(colorNode.getString("name", tagString + player.getName()));
             
             if (isEquipped) {
-                form.button("§a[E] " + displayName + "\n§8Equipped");
+                form.button("<success>[E] " + displayName + "\n<neutral>Equipped");
             } else if (hasPerm) {
-                form.button("§a[✔] " + displayName + "\n§8Unlocked");
+                form.button("<success>[✔] " + displayName + "\n<neutral>Unlocked");
             } else {
                 int price = colorNode.getInt("price", 0);
-                form.button(displayName + "\n§6Price: " + price + " Coins");
+                form.button(displayName + "\n<primary>Price: " + price + " Coins");
             }
 
             actions.add(() -> {
@@ -359,7 +359,7 @@ public class NameColorMenu implements BaseMenu {
                     com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
                         BharatCore.getInstance().getNameColorManager().equip(player.getUniqueId(), colorId);
                         com.sryel.bharatcore.listeners.JoinLeaveListener.updateTabName(player);
-                        CC.send(player, "<green>You have successfully equipped a new name color!");
+                        CC.send(player, "<success>You have successfully equipped a new name color!");
                         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 2f);
                         new NameColorMenu(player, 1, showAll).open();
                     });
@@ -389,7 +389,7 @@ public class NameColorMenu implements BaseMenu {
                         });
                     } else {
                         com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
-                            CC.send(player, "<red>You do not have permission to equip this name color!");
+                            CC.send(player, "<error>You do not have permission to equip this name color!");
                             player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
                         });
                     }

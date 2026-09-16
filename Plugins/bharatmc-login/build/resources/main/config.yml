@@ -1,12 +1,12 @@
 # BharatMC Auth System Configuration
 # Debug mode — accepts both: 'debug: true' OR 'debug:\n  enabled: true'
-debug: false
+debug: true
 
 use-limbo: true
 
 api:
   url: "https://api.bharatmc.net"
-  key: "B5M1v9kP8aL2cR7xJ0wQ4yN6hE3zF8"
+  key: "KbTC1cfjm6OvSRtRGTzqPVQtttNLroRm4TaDPOpO"
 
 database:
   postgresql:
@@ -101,8 +101,13 @@ bot-protection:
   # Global join rate limit (per second) across all proxies
   max-joins-per-second: 10
 
+branding:
+  prefix: "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> "
+  error-prefix: "<gradient:#FF416C:#FF4B2B>✕ SYSTEM</gradient> <dark_gray>»</dark_gray> "
+
 messages:
-  require-ping-kick: "&c[BharatMC] Please refresh your server list and try again.\n&7(Anti-Bot Verification)"
-  ip-blocked: "&cYour IP is temporarily blocked due to too many failed login attempts."
-  max-accounts-reached: "&cYou have reached the maximum number of accounts allowed for your IP."
-  login-success: "&aWelcome back to BharatMC!"
+  require-ping-kick: "<gradient:#FF416C:#FF4B2B>✕ VERIFICATION REQUIRED</gradient>\n\n<gray>Please refresh your server list to authenticate your connection.</gray>\n<dark_gray>Reason: Anti-Bot Handshake Required</dark_gray>"
+  ip-blocked: "<gradient:#FF416C:#FF4B2B>✕ ACCESS RESTRICTED</gradient>\n\n<gray>Your IP address has been temporarily rate-limited.</gray>\n<dark_gray>Please wait a few minutes or contact support on Discord.</dark_gray>"
+  max-accounts-reached: "<gradient:#FF416C:#FF4B2B>✕ REGISTRATION CAP</gradient>\n\n<gray>You have reached the maximum allowed accounts for this IP.</gray>"
+  login-success: "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <white>Welcome back to <gradient:#00C9FF:#92FE9D>BharatMC</gradient>!</white>"
+  already-connected: "<gradient:#FF416C:#FF4B2B>✕ SESSION ACTIVE</gradient>\n\n<gray>You are already connected to this proxy network.</gray>\n<dark_gray>Terminating stale session...</dark_gray>"

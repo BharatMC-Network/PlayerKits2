@@ -49,19 +49,19 @@ public class TeamGUI {
             return;
         }
 
-        Inventory inv = Bukkit.createInventory(null, 27, CC.parseMixed("&8&lBharatMC Teams"));
+        Inventory inv = Bukkit.createInventory(null, 27, CC.parseMixed("<neutral>&lBharatMC Teams"));
 
         // [11] Create Team
-        inv.setItem(11, createItem(Material.EMERALD, "&a&lCreate Team", "close", "gui",
-                "&7Use &b/team create <name> &7to start your own team!"));
+        inv.setItem(11, createItem(Material.EMERALD, "<success>&lCreate Team", "close", "gui",
+                "<neutral>Use &b/team create <name> <neutral>to start your own team!"));
 
         // [13] View Teams List
-        inv.setItem(13, createItem(Material.PAPER, "&e&lView Teams", "open_list", "1",
-                "&7Browse all the teams on the server."));
+        inv.setItem(13, createItem(Material.PAPER, "<warning>&lView Teams", "open_list", "1",
+                "<neutral>Browse all the teams on the server."));
 
         // [15] Top Teams
-        inv.setItem(15, createItem(Material.GOLD_BLOCK, "&6&lTop Teams", "open_top", "1",
-                "&7See the most powerful teams on the server."));
+        inv.setItem(15, createItem(Material.GOLD_BLOCK, "<primary>&lTop Teams", "open_top", "1",
+                "<neutral>See the most powerful teams on the server."));
 
         viewer.openInventory(inv);
     }
@@ -73,7 +73,7 @@ public class TeamGUI {
 
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("§2Create Team\n§8Enter a team name");
+        form.button("§2Create Team\n<neutral>Enter a team name");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
             // Open a Cumulus CustomForm with text input for team name
             org.geysermc.cumulus.form.CustomForm.Builder nameForm = org.geysermc.cumulus.form.CustomForm.builder()
@@ -90,10 +90,10 @@ public class TeamGUI {
             com.sryel.bharatcore.utils.FloodgateUtil.sendForm(viewer, nameForm.build());
         }));
 
-        form.button("§0View Teams\n§8Browse all teams");
+        form.button("§0View Teams\n<neutral>Browse all teams");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamList(viewer, plugin, 1)));
 
-        form.button("§6Top Teams\n§8View Leaderboard");
+        form.button("<primary>Top Teams\n<neutral>View Leaderboard");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamTop(viewer, plugin)));
 
         form.validResultHandler((f, response) -> {
@@ -129,53 +129,53 @@ public class TeamGUI {
         // [0] Team Overview
         double kd = team.getDeaths() == 0 ? team.getKills() : (double) team.getKills() / team.getDeaths();
         inv.setItem(0, createItem(Material.BOOK, "&b&lTeam Overview", "none", null,
-                "&7Name: &f" + team.getName(),
-                "&7Leader: &6" + leaderName,
-                "&7Members: &f" + team.getRoles().size() + " &8/ &7" + BharatCore.getInstance().getTeamManager().getTotalLimit(team),
-                "&7Allies: &a" + allyCount,
+                "<neutral>Name: <highlight>" + team.getName(),
+                "<neutral>Leader: <primary>" + leaderName,
+                "<neutral>Members: <highlight>" + team.getRoles().size() + " <neutral>/ <neutral>" + BharatCore.getInstance().getTeamManager().getTotalLimit(team),
+                "<neutral>Allies: <success>" + allyCount,
                 "",
                 "&b&lDESCRIPTION:",
-                "&f" + team.getDescription(),
+                "<highlight>" + team.getDescription(),
                 "",
                 "&3&lSTATISTICS:",
-                "&8» &7Kills: &f" + team.getKills(),
-                "&8» &7Deaths: &f" + team.getDeaths(),
-                "&8» &7K/D Ratio: &f" + String.format("%.2f", kd)));
+                "<neutral>» <neutral>Kills: <highlight>" + team.getKills(),
+                "<neutral>» <neutral>Deaths: <highlight>" + team.getDeaths(),
+                "<neutral>» <neutral>K/D Ratio: <highlight>" + String.format("%.2f", kd)));
 
         // [1] Team List
-        inv.setItem(1, createItem(Material.ENDER_EYE, "&aTeam List", "open_list", "1",
-                "&7Click to browse all teams"));
+        inv.setItem(1, createItem(Material.ENDER_EYE, "<success>Team List", "open_list", "1",
+                "<neutral>Click to browse all teams"));
 
         // [2] Invite Player (mod+ only)
         if (isViewerMod) {
-            inv.setItem(2, createItem(Material.WRITABLE_BOOK, "&eInvite Player", "invite_player", team.getName(),
-                    "&7Click to invite someone"));
+            inv.setItem(2, createItem(Material.WRITABLE_BOOK, "<warning>Invite Player", "invite_player", team.getName(),
+                    "<neutral>Click to invite someone"));
         } else {
             inv.setItem(2, borderGlass);
         }
 
         // [3] Rename Team (leader only)
         if (isViewerLeader) {
-            inv.setItem(3, createItem(Material.NAME_TAG, "&eRename Team", "rename_team", team.getName(),
-                    "&7Click to rename your team"));
+            inv.setItem(3, createItem(Material.NAME_TAG, "<warning>Rename Team", "rename_team", team.getName(),
+                    "<neutral>Click to rename your team"));
         } else {
             inv.setItem(3, borderGlass);
         }
 
         // [4] Leader Head (centre of top row)
-        inv.setItem(4, createPlayerHead(leader, "&66 &b👑 " + leaderName, "none", null,
-                "&7Role: &6Leader",
-                "&7Status: " + (leader.isOnline() ? "&aOnline" : "&cOffline"),
+        inv.setItem(4, createPlayerHead(leader, "<primary>6 &b👑 " + leaderName, "none", null,
+                "<neutral>Role: <primary>Leader",
+                "<neutral>Status: " + (leader.isOnline() ? "<success>Online" : "<error>Offline"),
                 "",
-                "&7Members: &f" + team.getAllMembers().size() + " / " + team.getMaxMembers()));
+                "<neutral>Members: <highlight>" + team.getAllMembers().size() + " / " + team.getMaxMembers()));
 
         // [5] Team Home
         if (isViewerMember) {
             inv.setItem(5, createItem(Material.RED_BED, "&bTeam Homes", "open_homes", team.getName(),
-                    "&7Homes: &f" + team.getHomes().size() + " / " + team.getMaxHomes(),
+                    "<neutral>Homes: <highlight>" + team.getHomes().size() + " / " + team.getMaxHomes(),
                     "",
-                    "&fLeft-Click &7to view Homes",
-                    isViewerMod ? "&eRight-Click &7to set new home here" : ""));
+                    "<highlight>Left-Click <neutral>to view Homes",
+                    isViewerMod ? "<warning>Right-Click <neutral>to set new home here" : ""));
         } else {
             inv.setItem(5, borderGlass);
         }
@@ -183,20 +183,20 @@ public class TeamGUI {
         // [6] Team Warps
         if (isViewerMember) {
             inv.setItem(6, createItem(Material.ENDER_PEARL, "&bTeam Warps", "open_warps", team.getName(),
-                    "&7Warps: &f" + team.getWarps().size() + " / " + team.getMaxWarps(),
+                    "<neutral>Warps: <highlight>" + team.getWarps().size() + " / " + team.getMaxWarps(),
                     "",
-                    "&fLeft-Click &7to view Warps"));
+                    "<highlight>Left-Click <neutral>to view Warps"));
         } else {
             inv.setItem(6, borderGlass);
         }
 
         // [7] Team Allies
         inv.setItem(7, createItem(Material.SHIELD, "&b&lAlliances", "open_allies", team.getName(),
-                "&7View and manage ally teams.",
+                "<neutral>View and manage ally teams.",
                 "",
-                "&7Allies: &f" + allyCount + " / " + team.getMaxAllies(),
+                "<neutral>Allies: <highlight>" + allyCount + " / " + team.getMaxAllies(),
                 "",
-                isViewerLeader ? "&eClick to manage allies" : "&7Click to view allies"));
+                isViewerLeader ? "<warning>Click to manage allies" : "<neutral>Click to view allies"));
 
         // [8] Limit Warning if active, else glass
         if (team.getPendingKickTimestamp() > 0) {
@@ -204,10 +204,10 @@ public class TeamGUI {
             String timeStr = remaining > 0
                     ? (remaining / 3600000) + "h " + ((remaining % 3600000) / 60000) + "m"
                     : "EXPIRED";
-            inv.setItem(8, createItem(Material.CLOCK, "&c&lLIMIT WARNING", "none", null,
-                    "&7Your team exceeds the rank limit.",
-                    "&7Time remaining: &f" + timeStr,
-                    "&7Upgrade slots or members will be kicked."));
+            inv.setItem(8, createItem(Material.CLOCK, "<error>&lLIMIT WARNING", "none", null,
+                    "<neutral>Your team exceeds the rank limit.",
+                    "<neutral>Time remaining: <highlight>" + timeStr,
+                    "<neutral>Upgrade slots or members will be kicked."));
         } else {
             inv.setItem(8, borderGlass);
         }
@@ -225,20 +225,20 @@ public class TeamGUI {
 
             String rolePrefix;
             if      (role == com.sryel.bharatcore.model.TeamRole.ADMIN)     rolePrefix = "&b⚔ ";
-            else if (role == com.sryel.bharatcore.model.TeamRole.MODERATOR) rolePrefix = "&e⛏ ";
-            else                                                              rolePrefix = "&7";
+            else if (role == com.sryel.bharatcore.model.TeamRole.MODERATOR) rolePrefix = "<warning>⛏ ";
+            else                                                              rolePrefix = "<neutral>";
 
             List<String> lore = new ArrayList<>();
-            lore.add("&7Role: &f" + role.name());
-            lore.add("&7Status: " + (member.isOnline() ? "&a● Online" : "&c○ Offline"));
+            lore.add("<neutral>Role: <highlight>" + role.name());
+            lore.add("<neutral>Status: " + (member.isOnline() ? "<success>● Online" : "<error>○ Offline"));
             lore.add("");
             if (isViewerMod) {
-                lore.add("&e&lMANAGEMENT:");
-                lore.add("&8» &fLeft-Click: &eManage Member");
-                lore.add("&8» &fRight-Click: &bView Member Stats");
+                lore.add("<warning>&lMANAGEMENT:");
+                lore.add("<neutral>» <highlight>Left-Click: <warning>Manage Member");
+                lore.add("<neutral>» <highlight>Right-Click: &bView Member Stats");
             } else if (isViewerMember) {
-                lore.add("&e&lMANAGEMENT:");
-                lore.add("&8» &fLeft-Click: &bView Member Stats");
+                lore.add("<warning>&lMANAGEMENT:");
+                lore.add("<neutral>» <highlight>Left-Click: &bView Member Stats");
             }
 
             inv.setItem(slot++, createPlayerHead(member, rolePrefix + memberName,
@@ -250,44 +250,44 @@ public class TeamGUI {
         if (isViewerMember) {
             // [46] Upgrades -> Progression
             inv.setItem(46, createItem(Material.DIAMOND, "&bTeam Progression", "open_upgrades", team.getName(),
-                    "&7Purchase extra slots and perks."));
+                    "<neutral>Purchase extra slots and perks."));
 
             // [47] Friendly Fire
-            String pvpStatus = team.isFriendlyFire() ? "&a&lENABLED" : "&c&lDISABLED";
-            inv.setItem(47, createItem(Material.DIAMOND_SWORD, "&6&lFriendly Fire",
+            String pvpStatus = team.isFriendlyFire() ? "<success>&lENABLED" : "<error>&lDISABLED";
+            inv.setItem(47, createItem(Material.DIAMOND_SWORD, "<primary>&lFriendly Fire",
                     isViewerMod ? "toggle_pvp" : "none", team.getName(),
-                    "&7Teammates can damage each other.",
+                    "<neutral>Teammates can damage each other.",
                     "",
-                    "&7Status: " + pvpStatus,
-                    isViewerMod ? "&e&nClick to Toggle" : ""));
+                    "<neutral>Status: " + pvpStatus,
+                    isViewerMod ? "<warning>&nClick to Toggle" : ""));
 
             // [48] Team Access
-            String accessStatus = team.isOpen() ? "&a&lOPEN (Everyone)" : "&c&lCLOSED (Invite Only)";
-            inv.setItem(48, createItem(Material.OAK_DOOR, "&6&lTeam Access",
+            String accessStatus = team.isOpen() ? "<success>&lOPEN (Everyone)" : "<error>&lCLOSED (Invite Only)";
+            inv.setItem(48, createItem(Material.OAK_DOOR, "<primary>&lTeam Access",
                     isViewerLeader ? "toggle_access" : "none", team.getName(),
-                    "&7Who can join your team.",
+                    "<neutral>Who can join your team.",
                     "",
-                    "&7Status: " + accessStatus,
-                    isViewerLeader ? "&e&nClick to Toggle" : ""));
+                    "<neutral>Status: " + accessStatus,
+                    isViewerLeader ? "<warning>&nClick to Toggle" : ""));
 
             // [49] Ender Chest
             inv.setItem(49, createItem(Material.ENDER_CHEST, "&5Team Enderchest", "open_ec", team.getName(),
-                    "&7Click to open the shared team Enderchest"));
+                    "<neutral>Click to open the shared team Enderchest"));
 
             // [50] Mailbox
-            inv.setItem(50, createItem(Material.CHEST_MINECART, "&6Team Mailbox", "open_mailbox", team.getName(),
-                    "&7View items sent to your team by admins."));
+            inv.setItem(50, createItem(Material.CHEST_MINECART, "<primary>Team Mailbox", "open_mailbox", team.getName(),
+                    "<neutral>View items sent to your team by admins."));
 
             // [53] Disband / Leave
             if (isViewerLeader) {
-                inv.setItem(53, createItem(Material.TNT, "&cDisband Team", "disband_team", team.getName(),
-                        "&7Click to disband your team forever."));
+                inv.setItem(53, createItem(Material.TNT, "<error>Disband Team", "disband_team", team.getName(),
+                        "<neutral>Click to disband your team forever."));
             } else {
-                inv.setItem(53, createItem(Material.RED_BED, "&cLeave Team", "leave_team", team.getName(),
-                        "&7Click to leave the team."));
+                inv.setItem(53, createItem(Material.RED_BED, "<error>Leave Team", "leave_team", team.getName(),
+                        "<neutral>Click to leave the team."));
             }
         } else {
-            inv.setItem(53, createItem(Material.BARRIER, "&cClose", "close", null));
+            inv.setItem(53, createItem(Material.BARRIER, "<error>Close", "close", null));
         }
 
         viewer.openInventory(inv);
@@ -301,8 +301,8 @@ public class TeamGUI {
         boolean isViewerMember  = team.isMember(viewer.getUniqueId());
 
         double kd = team.getDeaths() == 0 ? team.getKills() : (double) team.getKills() / team.getDeaths();
-        String ffStatus  = team.isFriendlyFire() ? "§aON" : "§cOFF";
-        String accStatus = team.isOpen() ? "§aOPEN" : "§cINVITE ONLY";
+        String ffStatus  = team.isFriendlyFire() ? "<success>ON" : "<error>OFF";
+        String accStatus = team.isOpen() ? "<success>OPEN" : "<error>INVITE ONLY";
 
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
             .title(team.getName() + " - Team Hub")
@@ -324,21 +324,21 @@ public class TeamGUI {
 
         if (isViewerMember) {
             // Homes
-            form.button("§1🏠 Team Homes  §8(" + team.getHomes().size() + "/" + team.getMaxHomes() + ")");
+            form.button("§1🏠 Team Homes  <neutral>(" + team.getHomes().size() + "/" + team.getMaxHomes() + ")");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamHomes(viewer, team)));
 
             // Warps
-            form.button("§1⚡ Team Warps  §8(" + team.getWarps().size() + "/" + team.getMaxWarps() + ")");
+            form.button("§1⚡ Team Warps  <neutral>(" + team.getWarps().size() + "/" + team.getMaxWarps() + ")");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamWarps(viewer, team)));
 
             // Members list (mod+)
             if (isViewerMod) {
-                form.button("§0👥 Members §8(tap to manage)");
+                form.button("§0👥 Members <neutral>(tap to manage)");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockMemberList(viewer, team)));
             }
 
             // Alliances
-            form.button("§2⚔ Alliances  §8(" + team.getAllies().size() + ")");
+            form.button("§2⚔ Alliances  <neutral>(" + team.getAllies().size() + ")");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamAllies(viewer, team)));
 
             // Progression
@@ -350,12 +350,12 @@ public class TeamGUI {
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> viewer.performCommand("team ec")));
 
             // Mailbox
-            form.button("§6📫 Team Mailbox");
+            form.button("<primary>📫 Team Mailbox");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openMailbox(viewer, team)));
 
             // Logs (mod+)
             if (isViewerMod) {
-                form.button("§8📜 Team Logs");
+                form.button("<neutral>📜 Team Logs");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamLogs(viewer, team)));
             }
 
@@ -381,22 +381,22 @@ public class TeamGUI {
 
             // Friendly Fire toggle (mod+ only)
             if (isViewerMod) {
-                form.button((team.isFriendlyFire() ? "§2Friendly Fire: ON" : "§4Friendly Fire: OFF") + "  §8[Toggle]");
+                form.button((team.isFriendlyFire() ? "§2Friendly Fire: ON" : "§4Friendly Fire: OFF") + "  <neutral>[Toggle]");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                     team.setFriendlyFire(!team.isFriendlyFire());
                     team.setDirty(true);
-                    CC.send(viewer, "<green>Friendly fire is now " + (team.isFriendlyFire() ? "<green>enabled" : "<red>disabled"));
+                    CC.send(viewer, "<success>Friendly fire is now " + (team.isFriendlyFire() ? "<success>enabled" : "<error>disabled"));
                     openTeamInfo(viewer, team);
                 }));
             }
 
             // Team Access toggle (leader only)
             if (isViewerLeader) {
-                form.button((team.isOpen() ? "§2Access: OPEN" : "§4Access: INVITE ONLY") + "  §8[Toggle]");
+                form.button((team.isOpen() ? "§2Access: OPEN" : "§4Access: INVITE ONLY") + "  <neutral>[Toggle]");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                     team.setOpen(!team.isOpen());
                     team.setDirty(true);
-                    CC.send(viewer, "<green>Team access is now " + (team.isOpen() ? "<green>open" : "<red>invite only"));
+                    CC.send(viewer, "<success>Team access is now " + (team.isOpen() ? "<success>open" : "<error>invite only"));
                     openTeamInfo(viewer, team);
                 }));
             }
@@ -437,7 +437,7 @@ public class TeamGUI {
             .content("Select a member to manage:");
 
         List<Runnable> actions = new ArrayList<>();
-        form.button("§c[<] BACK TO TEAM");
+        form.button("<error>[<] BACK TO TEAM");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         for (Map.Entry<UUID, com.sryel.bharatcore.model.TeamRole> entry : team.getRoles().entrySet()) {
@@ -447,12 +447,12 @@ public class TeamGUI {
             String memberName = member.getName() != null ? member.getName() : "Unknown";
             boolean online = member.isOnline();
 
-            String prefix = role == com.sryel.bharatcore.model.TeamRole.LEADER ? "§6👑 " :
+            String prefix = role == com.sryel.bharatcore.model.TeamRole.LEADER ? "<primary>👑 " :
                             role == com.sryel.bharatcore.model.TeamRole.ADMIN ? "§b⚔ " :
-                            role == com.sryel.bharatcore.model.TeamRole.MODERATOR ? "§e⛏ " : "§7";
-            String status = online ? "§a●" : "§c●";
+                            role == com.sryel.bharatcore.model.TeamRole.MODERATOR ? "<warning>⛏ " : "<neutral>";
+            String status = online ? "<success>●" : "<error>●";
 
-            form.button(prefix + memberName + " " + status + "\n§8" + role.name());
+            form.button(prefix + memberName + " " + status + "\n<neutral>" + role.name());
             final UUID finalId = memberId;
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openMemberManager(viewer, team, finalId)));
         }
@@ -475,11 +475,11 @@ public class TeamGUI {
             .content(alliedLeaders.isEmpty() ? "No allied teams.\nUse '/team ally <name>' to send an ally request." : "Select an ally to view:");
 
         List<Runnable> actions = new ArrayList<>();
-        form.button("§c[<] BACK TO TEAM");
+        form.button("<error>[<] BACK TO TEAM");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         if (isLeader) {
-            form.button("§a§lSend Ally Request\n§r§8Click to open input");
+            form.button("<success>§lSend Ally Request\n§r<neutral>Click to open input");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                 com.sryel.bharatcore.utils.DialogManager.showTextInput(viewer, "Send Ally Request", "Target Team Name:", "", (input) -> {
                     viewer.performCommand("team ally " + input);
@@ -509,9 +509,9 @@ public class TeamGUI {
 
         org.geysermc.cumulus.form.ModalForm.Builder form = org.geysermc.cumulus.form.ModalForm.builder()
             .title(isLeader ? "Confirm Disband" : "Confirm Leave")
-            .content(isLeader ? "§cAre you SURE you want to disband your team? This cannot be undone!" : "§cAre you sure you want to leave the team?")
-            .button1("§aYES, do it")
-            .button2("§cNO, cancel");
+            .content(isLeader ? "<error>Are you SURE you want to disband your team? This cannot be undone!" : "<error>Are you sure you want to leave the team?")
+            .button1("<success>YES, do it")
+            .button2("<error>NO, cancel");
 
         form.validResultHandler((f, response) -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
@@ -549,12 +549,12 @@ public class TeamGUI {
         for (int i = 45; i < 54; i++) inv.setItem(i, border);
 
         if (alliedLeaders.isEmpty()) {
-            inv.setItem(22, createItem(Material.BARRIER, "&cNo Allies Yet", "none", null,
-                    "&7Your team has no allied teams.",
+            inv.setItem(22, createItem(Material.BARRIER, "<error>No Allies Yet", "none", null,
+                    "<neutral>Your team has no allied teams.",
                     "",
-                    "&7Ask another team leader to send",
-                    "&7an ally request with:",
-                    "&f/team ally " + team.getName()));
+                    "<neutral>Ask another team leader to send",
+                    "<neutral>an ally request with:",
+                    "<highlight>/team ally " + team.getName()));
         } else {
             int slot = 9;
             for (UUID leaderUuid : alliedLeaders) {
@@ -568,12 +568,12 @@ public class TeamGUI {
                         : (double) allied.getKills() / allied.getDeaths();
 
                 List<String> lore = new ArrayList<>();
-                lore.add("&7Leader: &6" + allyLeaderName);
-                lore.add("&7Members: &f" + allied.getRoles().size());
-                lore.add("&7K/D: &f" + String.format("%.2f", allyKd));
+                lore.add("<neutral>Leader: <primary>" + allyLeaderName);
+                lore.add("<neutral>Members: <highlight>" + allied.getRoles().size());
+                lore.add("<neutral>K/D: <highlight>" + String.format("%.2f", allyKd));
                 lore.add("");
-                lore.add("&7Left-Click: &eView team info");
-                if (isLeader) lore.add("&7Right-Click: &cBreak alliance");
+                lore.add("<neutral>Left-Click: <warning>View team info");
+                if (isLeader) lore.add("<neutral>Right-Click: <error>Break alliance");
 
                 inv.setItem(slot++, createPlayerHead(allyLeader,
                         "&b&l" + allied.getName(), "ally_action", allied.getName(),
@@ -582,14 +582,14 @@ public class TeamGUI {
         }
 
         // Back button — slot 49 (centre of bottom border)
-        inv.setItem(49, createItem(Material.ARROW, "&7Back to Team", "view_team", team.getName()));
+        inv.setItem(49, createItem(Material.ARROW, "<neutral>Back to Team", "view_team", team.getName()));
 
         // Leader-only: send ally request — slot 45
         if (isLeader) {
-            inv.setItem(45, createItem(Material.GOLDEN_SWORD, "&a&lSend Ally Request",
+            inv.setItem(45, createItem(Material.GOLDEN_SWORD, "<success>&lSend Ally Request",
                     "start_ally_request", team.getName(),
-                    "&7Click to open",
-                    "&7ally request menu."));
+                    "<neutral>Click to open",
+                    "<neutral>ally request menu."));
         }
 
         viewer.openInventory(inv);
@@ -607,13 +607,13 @@ public class TeamGUI {
         ItemStack glass = createItem(Material.GRAY_STAINED_GLASS_PANE, " ", "none", null);
         for (int i = 0; i < 27; i++) inv.setItem(i, glass);
 
-        inv.setItem(11, createItem(Material.GREEN_TERRACOTTA, "&a&lCANCEL", "view_team", team.getName(),
-                "&7Go back to team info"));
-        inv.setItem(13, createItem(Material.BARRIER, "&c&lWARNING", "none", null,
-                "&7Disbanding your team is &4&lPERMANENT&7.",
-                "&7All progress, levels, and bank will be &clost&7."));
-        inv.setItem(15, createItem(Material.RED_TERRACOTTA, "&c&lCONFIRM DISBAND", "disband_team_confirmed", team.getName(),
-                "&7Click to disband team FOREVER"));
+        inv.setItem(11, createItem(Material.GREEN_TERRACOTTA, "<success>&lCANCEL", "view_team", team.getName(),
+                "<neutral>Go back to team info"));
+        inv.setItem(13, createItem(Material.BARRIER, "<error>&lWARNING", "none", null,
+                "<neutral>Disbanding your team is &4&lPERMANENT<neutral>.",
+                "<neutral>All progress, levels, and bank will be <error>lost<neutral>."));
+        inv.setItem(15, createItem(Material.RED_TERRACOTTA, "<error>&lCONFIRM DISBAND", "disband_team_confirmed", team.getName(),
+                "<neutral>Click to disband team FOREVER"));
 
         viewer.openInventory(inv);
     }
@@ -645,31 +645,31 @@ public class TeamGUI {
             OfflinePlayer ldr = Bukkit.getOfflinePlayer(team.getLeader());
             String ldrName    = ldr.getName() != null ? ldr.getName() : "Unknown";
             double kd         = team.getDeaths() == 0 ? team.getKills() : (double) team.getKills() / team.getDeaths();
-            String access     = team.isOpen() ? "&a&lOPEN" : "&c&lCLOSED";
+            String access     = team.isOpen() ? "<success>&lOPEN" : "<error>&lCLOSED";
 
             inv.setItem(slot++, createPlayerHead(ldr, "&b&l" + team.getName(), "view_team", team.getName(),
-                    "&7Leader: &f" + ldrName,
-                    "&7Members: &f" + team.getRoles().size() + " &8/ &7" + plugin.getTeamManager().getTotalLimit(team),
-                    "&7Allies: &a" + team.getAllies().size(),
-                    "&7Access: " + access,
+                    "<neutral>Leader: <highlight>" + ldrName,
+                    "<neutral>Members: <highlight>" + team.getRoles().size() + " <neutral>/ <neutral>" + plugin.getTeamManager().getTotalLimit(team),
+                    "<neutral>Allies: <success>" + team.getAllies().size(),
+                    "<neutral>Access: " + access,
                     "",
                     "&3&lSTATISTICS:",
-                    " &8» &7Kills: &f" + team.getKills(),
-                    " &8» &7Deaths: &f" + team.getDeaths(),
-                    " &8» &7K/D: &f" + String.format("%.2f", kd),
+                    " <neutral>» <neutral>Kills: <highlight>" + team.getKills(),
+                    " <neutral>» <neutral>Deaths: <highlight>" + team.getDeaths(),
+                    " <neutral>» <neutral>K/D: <highlight>" + String.format("%.2f", kd),
                     "",
-                    "&e&nClick to view full info"));
+                    "<warning>&nClick to view full info"));
         }
 
-        if (finalPage > 1) inv.setItem(27, createItem(Material.ARROW, "&ePrevious Page", "open_list", String.valueOf(finalPage - 1)));
-        if (finalPage < pages) inv.setItem(35, createItem(Material.ARROW, "&eNext Page", "open_list", String.valueOf(finalPage + 1)));
+        if (finalPage > 1) inv.setItem(27, createItem(Material.ARROW, "<warning>Previous Page", "open_list", String.valueOf(finalPage - 1)));
+        if (finalPage < pages) inv.setItem(35, createItem(Material.ARROW, "<warning>Next Page", "open_list", String.valueOf(finalPage + 1)));
 
         Team playerTeam = plugin.getTeamManager().getTeam(viewer.getUniqueId());
         if (playerTeam == null) {
-            inv.setItem(30, createItem(Material.EMERALD, "&a&lCreate Team", "create_team", null,
-                    "&7Click to create a new team!"));
+            inv.setItem(30, createItem(Material.EMERALD, "<success>&lCreate Team", "create_team", null,
+                    "<neutral>Click to create a new team!"));
         }
-        inv.setItem(31, createItem(Material.BARRIER, "&cClose", "close", null));
+        inv.setItem(31, createItem(Material.BARRIER, "<error>Close", "close", null));
         viewer.openInventory(inv);
     }
 
@@ -689,16 +689,16 @@ public class TeamGUI {
         for (int i = 0; i < Math.min(topTeams.size(), 9); i++) {
             Team team = topTeams.get(i);
             OfflinePlayer ldr = Bukkit.getOfflinePlayer(team.getLeader());
-            inv.setItem(9 + i, createPlayerHead(ldr, "&6#" + (i + 1) + " &b&l" + team.getName(), "view_team", team.getName(),
-                    "&7Leader: &f" + (ldr.getName() != null ? ldr.getName() : "Unknown"),
-                    "&7Score: &e" + String.format("%.0f", plugin.getTeamManager().calculateTeamScore(team)),
-                    "&7Level: &f" + team.getLevel(),
-                    "&7Kills: &f" + team.getKills(),
-                    "&7Deaths: &f" + team.getDeaths(),
+            inv.setItem(9 + i, createPlayerHead(ldr, "<primary>#" + (i + 1) + " &b&l" + team.getName(), "view_team", team.getName(),
+                    "<neutral>Leader: <highlight>" + (ldr.getName() != null ? ldr.getName() : "Unknown"),
+                    "<neutral>Score: <warning>" + String.format("%.0f", plugin.getTeamManager().calculateTeamScore(team)),
+                    "<neutral>Level: <highlight>" + team.getLevel(),
+                    "<neutral>Kills: <highlight>" + team.getKills(),
+                    "<neutral>Deaths: <highlight>" + team.getDeaths(),
                     "",
-                    "&e&nClick to view info"));
+                    "<warning>&nClick to view info"));
         }
-        inv.setItem(22, createItem(Material.BARRIER, "&cClose", "close", null));
+        inv.setItem(22, createItem(Material.BARRIER, "<error>Close", "close", null));
         viewer.openInventory(inv);
     }
 
@@ -725,102 +725,102 @@ public class TeamGUI {
         if (nextLevel == null) {
             // Max level - star in center
             inv.setItem(4, createItem(Material.NETHER_STAR, "&b&lMax Level Reached!", "none", null,
-                    "&7Your team is at the maximum level."));
+                    "<neutral>Your team is at the maximum level."));
         } else {
             boolean reqKills  = team.getTotalMobsKilled()   >= nextLevel.getReqMobsKilled();
             boolean reqBlocks = team.getTotalBlocksBroken()  >= nextLevel.getReqBlocksBroken();
             boolean reqPKills = team.getKills()              >= nextLevel.getReqPlayerKills();
 
             // Slot 1: Player Kills
-            inv.setItem(1, createItem(Material.DIAMOND_SWORD, "&cPlayer Kills", "none", null,
-                    "&7Progress: &f" + team.getKills() + " / " + nextLevel.getReqPlayerKills(),
-                    reqPKills ? "&a&l✔ COMPLETE" : "&c&l✘ INCOMPLETE"));
+            inv.setItem(1, createItem(Material.DIAMOND_SWORD, "<error>Player Kills", "none", null,
+                    "<neutral>Progress: <highlight>" + team.getKills() + " / " + nextLevel.getReqPlayerKills(),
+                    reqPKills ? "<success>&l✔ COMPLETE" : "<error>&l✘ INCOMPLETE"));
 
             // Slot 2: Mob Kills
             inv.setItem(2, createItem(Material.ZOMBIE_HEAD, "&2Mob Kills", "none", null,
-                    "&7Progress: &f" + team.getTotalMobsKilled() + " / " + nextLevel.getReqMobsKilled(),
-                    reqKills ? "&a&l✔ COMPLETE" : "&c&l✘ INCOMPLETE"));
+                    "<neutral>Progress: <highlight>" + team.getTotalMobsKilled() + " / " + nextLevel.getReqMobsKilled(),
+                    reqKills ? "<success>&l✔ COMPLETE" : "<error>&l✘ INCOMPLETE"));
 
             // Slot 4: Level Up button (CENTER)
             inv.setItem(4, createItem(Material.NETHER_STAR, "&b&lLevel Up → " + nextLevel.getLevel(), "rank_up", team.getName(),
-                    "&7Rank up your team to unlock",
-                    "&7new perks and higher limits!",
+                    "<neutral>Rank up your team to unlock",
+                    "<neutral>new perks and higher limits!",
                     "",
-                    "&eCost: &f" + nextLevel.getCostShards() + " Shards &a& $" + nextLevel.getCostEco(),
-                    "&eClick to Rank Up!"));
+                    "<warning>Cost: <highlight>" + nextLevel.getCostShards() + " Shards <success>& $" + nextLevel.getCostEco(),
+                    "<warning>Click to Rank Up!"));
 
             // Slot 6: Blocks Broken
             inv.setItem(6, createItem(Material.DIAMOND_PICKAXE, "&bBlocks Broken", "none", null,
-                    "&7Progress: &f" + team.getTotalBlocksBroken() + " / " + nextLevel.getReqBlocksBroken(),
-                    reqBlocks ? "&a&l✔ COMPLETE" : "&c&l✘ INCOMPLETE"));
+                    "<neutral>Progress: <highlight>" + team.getTotalBlocksBroken() + " / " + nextLevel.getReqBlocksBroken(),
+                    reqBlocks ? "<success>&l✔ COMPLETE" : "<error>&l✘ INCOMPLETE"));
 
             // Slot 7: Rewards
-            inv.setItem(7, createItem(Material.BOOK, "&6Level " + nextLevel.getLevel() + " Rewards", "none", null,
-                    "&7- Max Allies Bonus: +&f" + nextLevel.getMaxAlliesBonus(),
-                    "&7- Max Members Bonus: +&f" + nextLevel.getMaxMembersBonus(),
-                    "&7- Max Warps Bonus: +&f" + nextLevel.getMaxWarpsBonus(),
-                    "&7- Max Homes Bonus: +&f" + nextLevel.getMaxHomesBonus(),
-                    "&7- Unlock Colors: " + (nextLevel.isUnlockColors() ? "&aYes" : "&cNo"),
-                    "&7- Eco Boost: &f" + (nextLevel.getEcoBoostMultiplier() * 100) + "%"));
+            inv.setItem(7, createItem(Material.BOOK, "<primary>Level " + nextLevel.getLevel() + " Rewards", "none", null,
+                    "<neutral>- Max Allies Bonus: +<highlight>" + nextLevel.getMaxAlliesBonus(),
+                    "<neutral>- Max Members Bonus: +<highlight>" + nextLevel.getMaxMembersBonus(),
+                    "<neutral>- Max Warps Bonus: +<highlight>" + nextLevel.getMaxWarpsBonus(),
+                    "<neutral>- Max Homes Bonus: +<highlight>" + nextLevel.getMaxHomesBonus(),
+                    "<neutral>- Unlock Colors: " + (nextLevel.isUnlockColors() ? "<success>Yes" : "<error>No"),
+                    "<neutral>- Eco Boost: <highlight>" + (nextLevel.getEcoBoostMultiplier() * 100) + "%"));
         }
 
         // ── ROW 2: 4 purchasable upgrades ────────────────────────────────────
         // Layout: [18=Back][19=glass][20=Member][21=Ally][22=glass][23=Warp][24=Home][25=glass][26=glass]
 
         // Slot 18: Back
-        inv.setItem(18, createItem(Material.ARROW, "&7← Back", "view_team", team.getName()));
+        inv.setItem(18, createItem(Material.ARROW, "<neutral>← Back", "view_team", team.getName()));
 
         // Slot 20: +1 Member Slot
         int maxExtraMembers = com.sryel.bharatcore.BharatCore.getInstance().getConfig().getInt("team-settings.upgrade-max-members", 5);
         if (team.getExtraSlots() >= maxExtraMembers) {
-            inv.setItem(20, createItem(Material.PLAYER_HEAD, "&c&lMax Upgrades Reached", "none", null,
-                    "&7You've purchased the max extra slots.",
-                    "&7Current Limit: &f" + team.getMaxMembers() + " members."));
+            inv.setItem(20, createItem(Material.PLAYER_HEAD, "<error>&lMax Upgrades Reached", "none", null,
+                    "<neutral>You've purchased the max extra slots.",
+                    "<neutral>Current Limit: <highlight>" + team.getMaxMembers() + " members."));
         } else {
-            inv.setItem(20, createItem(Material.PLAYER_HEAD, "&a&l+1 Member Slot", "buy_slot", team.getName(),
-                    "&7Increase your team's maximum",
-                    "&7member capacity by &f1&7.",
+            inv.setItem(20, createItem(Material.PLAYER_HEAD, "<success>&l+1 Member Slot", "buy_slot", team.getName(),
+                    "<neutral>Increase your team's maximum",
+                    "<neutral>member capacity by <highlight>1<neutral>.",
                     "",
-                    "&eCost: &f" + ((team.getExtraSlots() + 1) * 100) + " Shards",
-                    "&eClick to purchase"));
+                    "<warning>Cost: <highlight>" + ((team.getExtraSlots() + 1) * 100) + " Shards",
+                    "<warning>Click to purchase"));
         }
 
         // Slot 21: +1 Ally Slot
-        inv.setItem(21, createItem(Material.SHIELD, "&a&l+1 Ally Slot", "buy_ally_slot", team.getName(),
-                "&7Increase your team's maximum",
-                "&7ally limit by &f1&7.",
+        inv.setItem(21, createItem(Material.SHIELD, "<success>&l+1 Ally Slot", "buy_ally_slot", team.getName(),
+                "<neutral>Increase your team's maximum",
+                "<neutral>ally limit by <highlight>1<neutral>.",
                 "",
-                "&eCost: &f" + ((team.getExtraAllies() + 1) * 250) + " Shards",
-                "&eClick to purchase"));
+                "<warning>Cost: <highlight>" + ((team.getExtraAllies() + 1) * 250) + " Shards",
+                "<warning>Click to purchase"));
 
         // Slot 23: +1 Team Warp
         int maxExtraWarps = com.sryel.bharatcore.BharatCore.getInstance().getConfig().getInt("team-settings.upgrade-max-warps", 4);
         if (team.getExtraWarps() >= maxExtraWarps) {
-            inv.setItem(23, createItem(Material.ENDER_PEARL, "&c&lMax Upgrades Reached", "none", null,
-                    "&7You've purchased the max extra warps.",
-                    "&7Current Limit: &f" + team.getMaxWarps() + " warps."));
+            inv.setItem(23, createItem(Material.ENDER_PEARL, "<error>&lMax Upgrades Reached", "none", null,
+                    "<neutral>You've purchased the max extra warps.",
+                    "<neutral>Current Limit: <highlight>" + team.getMaxWarps() + " warps."));
         } else {
-            inv.setItem(23, createItem(Material.ENDER_PEARL, "&a&l+1 Team Warp", "buy_warp_slot", team.getName(),
-                    "&7Unlock an additional warp",
-                    "&7location for your team.",
+            inv.setItem(23, createItem(Material.ENDER_PEARL, "<success>&l+1 Team Warp", "buy_warp_slot", team.getName(),
+                    "<neutral>Unlock an additional warp",
+                    "<neutral>location for your team.",
                     "",
-                    "&eCost: &f" + ((team.getExtraWarps() + 1) * 200) + " Shards",
-                    "&eClick to purchase"));
+                    "<warning>Cost: <highlight>" + ((team.getExtraWarps() + 1) * 200) + " Shards",
+                    "<warning>Click to purchase"));
         }
 
         // Slot 24: +1 Team Home
         int maxExtraHomes = com.sryel.bharatcore.BharatCore.getInstance().getConfig().getInt("team-settings.upgrade-max-homes", 2);
         if (team.getExtraHomes() >= maxExtraHomes) {
-            inv.setItem(24, createItem(Material.RED_BED, "&c&lMax Upgrades Reached", "none", null,
-                    "&7You've purchased the max extra homes.",
-                    "&7Current Limit: &f" + team.getMaxHomes() + " homes."));
+            inv.setItem(24, createItem(Material.RED_BED, "<error>&lMax Upgrades Reached", "none", null,
+                    "<neutral>You've purchased the max extra homes.",
+                    "<neutral>Current Limit: <highlight>" + team.getMaxHomes() + " homes."));
         } else {
-            inv.setItem(24, createItem(Material.RED_BED, "&a&l+1 Team Home", "buy_home_slot", team.getName(),
-                    "&7Unlock an additional home",
-                    "&7location for your team.",
+            inv.setItem(24, createItem(Material.RED_BED, "<success>&l+1 Team Home", "buy_home_slot", team.getName(),
+                    "<neutral>Unlock an additional home",
+                    "<neutral>location for your team.",
                     "",
-                    "&eCost: &f" + ((team.getExtraHomes() + 1) * 150) + " Shards",
-                    "&eClick to purchase"));
+                    "<warning>Cost: <highlight>" + ((team.getExtraHomes() + 1) * 150) + " Shards",
+                    "<warning>Click to purchase"));
         }
 
     }
@@ -843,28 +843,28 @@ public class TeamGUI {
         
         if (team.getWarps().isEmpty()) {
             if (isMod) {
-                inv.setItem(13, createItem(Material.EMERALD, "&a&lCreate Warp", "create_warp", team.getName(),
-                        "&7Click to create a new team warp",
-                        "&7at your current location."));
+                inv.setItem(13, createItem(Material.EMERALD, "<success>&lCreate Warp", "create_warp", team.getName(),
+                        "<neutral>Click to create a new team warp",
+                        "<neutral>at your current location."));
             } else {
-                inv.setItem(13, createItem(Material.BARRIER, "&cNo Warps Set", "none", null,
-                        "&7Your team has no warps set."));
+                inv.setItem(13, createItem(Material.BARRIER, "<error>No Warps Set", "none", null,
+                        "<neutral>Your team has no warps set."));
             }
         } else {
             for (Map.Entry<String, org.bukkit.Location> entry : team.getWarps().entrySet()) {
                 if (slot >= 27) break;
                 String warpName = entry.getKey();
                 List<String> lore = new ArrayList<>();
-                lore.add("&7Location: &f" + entry.getValue().getBlockX() + ", " + entry.getValue().getBlockY() + ", " + entry.getValue().getBlockZ());
+                lore.add("<neutral>Location: <highlight>" + entry.getValue().getBlockX() + ", " + entry.getValue().getBlockY() + ", " + entry.getValue().getBlockZ());
                 lore.add("");
-                lore.add("&fLeft-Click &7to Teleport");
-                if (isMod) lore.add("&cRight-Click &7to Delete");
+                lore.add("<highlight>Left-Click <neutral>to Teleport");
+                if (isMod) lore.add("<error>Right-Click <neutral>to Delete");
 
                 inv.setItem(slot++, createItem(Material.ENDER_PEARL, "&b&l" + warpName.substring(0, 1).toUpperCase() + warpName.substring(1), "warp_action", team.getName() + ":" + warpName, lore.toArray(new String[0])));
             }
         }
 
-        inv.setItem(31, createItem(Material.ARROW, "&7Back to Team", "view_team", team.getName()));
+        inv.setItem(31, createItem(Material.ARROW, "<neutral>Back to Team", "view_team", team.getName()));
         viewer.openInventory(inv);
     }
 
@@ -884,28 +884,28 @@ public class TeamGUI {
         
         if (team.getHomes().isEmpty()) {
             if (isMod) {
-                inv.setItem(13, createItem(Material.EMERALD, "&a&lCreate Home", "create_home", team.getName(),
-                        "&7Click to set a new team home",
-                        "&7at your current location."));
+                inv.setItem(13, createItem(Material.EMERALD, "<success>&lCreate Home", "create_home", team.getName(),
+                        "<neutral>Click to set a new team home",
+                        "<neutral>at your current location."));
             } else {
-                inv.setItem(13, createItem(Material.BARRIER, "&cNo Homes Set", "none", null,
-                        "&7Your team has no homes set."));
+                inv.setItem(13, createItem(Material.BARRIER, "<error>No Homes Set", "none", null,
+                        "<neutral>Your team has no homes set."));
             }
         } else {
             for (Map.Entry<String, org.bukkit.Location> entry : team.getHomes().entrySet()) {
                 if (slot >= 27) break;
                 String homeName = entry.getKey();
                 List<String> lore = new ArrayList<>();
-                lore.add("&7Location: &f" + entry.getValue().getBlockX() + ", " + entry.getValue().getBlockY() + ", " + entry.getValue().getBlockZ());
+                lore.add("<neutral>Location: <highlight>" + entry.getValue().getBlockX() + ", " + entry.getValue().getBlockY() + ", " + entry.getValue().getBlockZ());
                 lore.add("");
-                lore.add("&fLeft-Click &7to Teleport");
-                if (isMod) lore.add("&cRight-Click &7to Delete");
+                lore.add("<highlight>Left-Click <neutral>to Teleport");
+                if (isMod) lore.add("<error>Right-Click <neutral>to Delete");
 
                 inv.setItem(slot++, createItem(Material.RED_BED, "&b&l" + homeName.substring(0, 1).toUpperCase() + homeName.substring(1), "home_action", team.getName() + ":" + homeName, lore.toArray(new String[0])));
             }
         }
 
-        inv.setItem(31, createItem(Material.ARROW, "&7Back to Team", "view_team", team.getName()));
+        inv.setItem(31, createItem(Material.ARROW, "<neutral>Back to Team", "view_team", team.getName()));
         viewer.openInventory(inv);
     }
 
@@ -923,10 +923,10 @@ public class TeamGUI {
         List<String> logs = team.getLogs();
         int slot = 9;
         for (int i = 0; i < Math.min(logs.size(), 18); i++) {
-            inv.setItem(slot++, createItem(Material.PAPER, "&fLog #" + (i + 1), "none", null,
-                    "&7" + logs.get(i)));
+            inv.setItem(slot++, createItem(Material.PAPER, "<highlight>Log #" + (i + 1), "none", null,
+                    "<neutral>" + logs.get(i)));
         }
-        inv.setItem(31, createItem(Material.ARROW, "&7Back", "view_team", team.getName()));
+        inv.setItem(31, createItem(Material.ARROW, "<neutral>Back", "view_team", team.getName()));
         viewer.openInventory(inv);
     }
 
@@ -944,9 +944,9 @@ public class TeamGUI {
         for (int i = 0; i < colors.length; i++) {
             inv.setItem(10 + i - (i > 6 ? 1 : 0),
                     createItem(mats[i], CC.translate(colors[i] + "Select Color"), "set_color", colors[i],
-                            "&7Preview: " + colors[i] + "Team Name"));
+                            "<neutral>Preview: " + colors[i] + "Team Name"));
         }
-        inv.setItem(18, createItem(Material.ARROW, "&7Back", "open_upgrades", team.getName()));
+        inv.setItem(18, createItem(Material.ARROW, "<neutral>Back", "open_upgrades", team.getName()));
         viewer.openInventory(inv);
     }
 
@@ -1005,9 +1005,9 @@ public class TeamGUI {
             ItemMeta meta = displayItem.getItemMeta();
             if (meta != null) {
                 List<String> lore = meta.hasLore() ? meta.getLore() : new ArrayList<>();
-                lore.add("&8&m------------------------");
-                lore.add("&7Sent by: &e" + mbItem.senderName);
-                lore.add("&aLeft-Click to claim this item!");
+                lore.add("<neutral>&m------------------------");
+                lore.add("<neutral>Sent by: <warning>" + mbItem.senderName);
+                lore.add("<success>Left-Click to claim this item!");
                 meta.setLore(lore);
                 meta.getPersistentDataContainer().set(ACTION_KEY, PersistentDataType.STRING, "take_mailbox");
                 meta.getPersistentDataContainer().set(DATA_KEY, PersistentDataType.STRING, team.getName() + ":" + mbItem.id);
@@ -1029,14 +1029,14 @@ public class TeamGUI {
         Team.MemberStats stats = team.getMemberStats(memberId);
         if (stats == null) stats = new Team.MemberStats();
         
-        inv.setItem(13, createPlayerHead(member, "&a" + member.getName(), "none", null,
-                "&7Role: &f" + team.getRole(memberId).name(),
+        inv.setItem(13, createPlayerHead(member, "<success>" + member.getName(), "none", null,
+                "<neutral>Role: <highlight>" + team.getRole(memberId).name(),
                 "",
-                "&e&lSTATISTICS:",
-                "&8» &7Mobs Killed: &f" + stats.mobsKilled,
-                "&8» &7Blocks Broken: &f" + stats.blocksBroken,
-                "&8» &7Blocks Placed: &f" + stats.blocksPlaced,
-                "&8» &7Playtime: &f" + (stats.playtimeSeconds / 3600) + "h " + ((stats.playtimeSeconds % 3600) / 60) + "m"
+                "<warning>&lSTATISTICS:",
+                "<neutral>» <neutral>Mobs Killed: <highlight>" + stats.mobsKilled,
+                "<neutral>» <neutral>Blocks Broken: <highlight>" + stats.blocksBroken,
+                "<neutral>» <neutral>Blocks Placed: <highlight>" + stats.blocksPlaced,
+                "<neutral>» <neutral>Playtime: <highlight>" + (stats.playtimeSeconds / 3600) + "h " + ((stats.playtimeSeconds % 3600) / 60) + "m"
         ));
         
         for (int i = 0; i < 27; i++) {
@@ -1055,9 +1055,9 @@ public class TeamGUI {
 
         Inventory inv = Bukkit.createInventory(new TeamMenuHolder("inspect"), 27, CC.parseMixed("<#ff5555>Admin Inspect: " + team.getName()));
         
-        inv.setItem(11, createItem(Material.BOOK, "&cView Main GUI", "view_team", team.getName(), "&7Open the team's main interface."));
-        inv.setItem(13, createItem(Material.CHEST_MINECART, "&6View Mailbox", "open_mailbox", team.getName(), "&7Open the team's mailbox."));
-        inv.setItem(15, createItem(Material.ENDER_CHEST, "&5View Enderchest", "open_ec", team.getName(), "&7Peek into the team enderchest."));
+        inv.setItem(11, createItem(Material.BOOK, "<error>View Main GUI", "view_team", team.getName(), "<neutral>Open the team's main interface."));
+        inv.setItem(13, createItem(Material.CHEST_MINECART, "<primary>View Mailbox", "open_mailbox", team.getName(), "<neutral>Open the team's mailbox."));
+        inv.setItem(15, createItem(Material.ENDER_CHEST, "&5View Enderchest", "open_ec", team.getName(), "<neutral>Peek into the team enderchest."));
         
         for (int i = 0; i < 27; i++) {
             if (inv.getItem(i) == null) {
@@ -1084,36 +1084,36 @@ public class TeamGUI {
         for (int i = 0; i < 36; i++) inv.setItem(i, bg);
 
         // [4] Target Head
-        inv.setItem(4, createPlayerHead(member, "&a" + memberName, "none", null,
-                "&7Role: &f" + tRole.name(),
-                "&7Status: " + (member.isOnline() ? "&a● Online" : "&c○ Offline")));
+        inv.setItem(4, createPlayerHead(member, "<success>" + memberName, "none", null,
+                "<neutral>Role: <highlight>" + tRole.name(),
+                "<neutral>Status: " + (member.isOnline() ? "<success>● Online" : "<error>○ Offline")));
 
         // [10] Promote
-        inv.setItem(10, createItem(Material.EMERALD, "&a&lPromote", "promote_member", targetId.toString(),
-                "&7Increase this member's rank."));
+        inv.setItem(10, createItem(Material.EMERALD, "<success>&lPromote", "promote_member", targetId.toString(),
+                "<neutral>Increase this member's rank."));
 
         // [12] Demote
-        inv.setItem(12, createItem(Material.REDSTONE, "&c&lDemote", "demote_member", targetId.toString(),
-                "&7Decrease this member's rank."));
+        inv.setItem(12, createItem(Material.REDSTONE, "<error>&lDemote", "demote_member", targetId.toString(),
+                "<neutral>Decrease this member's rank."));
 
         // [14] Stats
         inv.setItem(14, createItem(Material.BOOK, "&b&lView Stats", "view_stats", targetId.toString(),
-                "&7View this member's activity."));
+                "<neutral>View this member's activity."));
 
         // [16] Kick
-        inv.setItem(16, createItem(Material.BARRIER, "&c&lKick Member", "kick_member", targetId.toString(),
-                "&7Remove this member from the team."));
+        inv.setItem(16, createItem(Material.BARRIER, "<error>&lKick Member", "kick_member", targetId.toString(),
+                "<neutral>Remove this member from the team."));
 
         // [22] Transfer Leadership
         if (team.getLeader().equals(viewer.getUniqueId())) {
-            inv.setItem(22, createItem(Material.NETHER_STAR, "&6&lTransfer Leadership", "transfer_leader", targetId.toString(),
-                    "&7Make this member the new leader.",
-                    "&c&lWARNING: &cYou will be demoted!"));
+            inv.setItem(22, createItem(Material.NETHER_STAR, "<primary>&lTransfer Leadership", "transfer_leader", targetId.toString(),
+                    "<neutral>Make this member the new leader.",
+                    "<error>&lWARNING: <error>You will be demoted!"));
         }
 
         // [31] Back
-        inv.setItem(31, createItem(Material.ARROW, "&cBack", "view_team", team.getName(),
-                "&7Return to Team Info."));
+        inv.setItem(31, createItem(Material.ARROW, "<error>Back", "view_team", team.getName(),
+                "<neutral>Return to Team Info."));
 
         viewer.openInventory(inv);
     }
@@ -1135,18 +1135,18 @@ public class TeamGUI {
         List<Runnable> actions = new ArrayList<>();
 
         if (finalPage > 1) {
-            form.button("§e[<] Previous Page");
+            form.button("<warning>[<] Previous Page");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockTeamList(viewer, plugin, finalPage - 1)));
         }
 
         for (int i = start; i < end; i++) {
             Team t = allTeams.get(i);
-            form.button("§b" + t.getName() + "\n§8Lvl: " + t.getLevel() + " | Members: " + t.getAllMembers().size());
+            form.button("§b" + t.getName() + "\n<neutral>Lvl: " + t.getLevel() + " | Members: " + t.getAllMembers().size());
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, t)));
         }
 
         if (finalPage < pages) {
-            form.button("§eNext Page [>]");
+            form.button("<warning>Next Page [>]");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockTeamList(viewer, plugin, finalPage + 1)));
         }
 
@@ -1170,7 +1170,7 @@ public class TeamGUI {
 
         int rank = 1;
         for (Team t : topTeams) {
-            form.button("§6#" + rank + " §b" + t.getName() + "\n§8Lvl: " + t.getLevel() + " | Kills: " + t.getKills());
+            form.button("<primary>#" + rank + " §b" + t.getName() + "\n<neutral>Lvl: " + t.getLevel() + " | Kills: " + t.getKills());
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> viewer.performCommand("team info " + t.getName())));
             rank++;
             if (rank > 10) break;
@@ -1200,36 +1200,36 @@ public class TeamGUI {
 
         // Build content header
         StringBuilder content = new StringBuilder();
-        content.append("§bTeam Level: §f").append(team.getLevel()).append("\n");
-        content.append("§7Team Bank: §f").append((int) team.getBalance()).append(" Shards\n\n");
+        content.append("§bTeam Level: <highlight>").append(team.getLevel()).append("\n");
+        content.append("<neutral>Team Bank: <highlight>").append((int) team.getBalance()).append(" Shards\n\n");
 
         if (nextLevel != null) {
             boolean reqPKills = team.getKills() >= nextLevel.getReqPlayerKills();
             boolean reqMobs   = team.getTotalMobsKilled() >= nextLevel.getReqMobsKilled();
             boolean reqBlocks = team.getTotalBlocksBroken() >= nextLevel.getReqBlocksBroken();
 
-            content.append("§e── Level Up Requirements ──\n");
-            content.append(reqPKills ? "§a✔" : "§c✘").append(" Player Kills: §f").append(team.getKills()).append(" / ").append(nextLevel.getReqPlayerKills()).append("\n");
-            content.append(reqMobs   ? "§a✔" : "§c✘").append(" Mob Kills:    §f").append(team.getTotalMobsKilled()).append(" / ").append(nextLevel.getReqMobsKilled()).append("\n");
-            content.append(reqBlocks ? "§a✔" : "§c✘").append(" Blocks:       §f").append(team.getTotalBlocksBroken()).append(" / ").append(nextLevel.getReqBlocksBroken()).append("\n\n");
+            content.append("<warning>── Level Up Requirements ──\n");
+            content.append(reqPKills ? "<success>✔" : "<error>✘").append(" Player Kills: <highlight>").append(team.getKills()).append(" / ").append(nextLevel.getReqPlayerKills()).append("\n");
+            content.append(reqMobs   ? "<success>✔" : "<error>✘").append(" Mob Kills:    <highlight>").append(team.getTotalMobsKilled()).append(" / ").append(nextLevel.getReqMobsKilled()).append("\n");
+            content.append(reqBlocks ? "<success>✔" : "<error>✘").append(" Blocks:       <highlight>").append(team.getTotalBlocksBroken()).append(" / ").append(nextLevel.getReqBlocksBroken()).append("\n\n");
 
-            content.append("§e── Level ").append(nextLevel.getLevel()).append(" Rewards ──\n");
-            content.append("§7+").append(nextLevel.getMaxMembersBonus()).append(" Members  ");
-            content.append("§7+").append(nextLevel.getMaxAlliesBonus()).append(" Allies\n");
-            content.append("§7+").append(nextLevel.getMaxWarpsBonus()).append(" Warps  ");
-            content.append("§7+").append(nextLevel.getMaxHomesBonus()).append(" Homes\n");
-            content.append("§7Eco Boost: ").append((int)(nextLevel.getEcoBoostMultiplier() * 100)).append("%\n");
-            if (nextLevel.isUnlockColors()) content.append("§aUnlocks Team Colors!\n");
-            content.append("\n§eCost: §f").append(nextLevel.getCostShards()).append(" Shards + $").append(nextLevel.getCostEco());
+            content.append("<warning>── Level ").append(nextLevel.getLevel()).append(" Rewards ──\n");
+            content.append("<neutral>+").append(nextLevel.getMaxMembersBonus()).append(" Members  ");
+            content.append("<neutral>+").append(nextLevel.getMaxAlliesBonus()).append(" Allies\n");
+            content.append("<neutral>+").append(nextLevel.getMaxWarpsBonus()).append(" Warps  ");
+            content.append("<neutral>+").append(nextLevel.getMaxHomesBonus()).append(" Homes\n");
+            content.append("<neutral>Eco Boost: ").append((int)(nextLevel.getEcoBoostMultiplier() * 100)).append("%\n");
+            if (nextLevel.isUnlockColors()) content.append("<success>Unlocks Team Colors!\n");
+            content.append("\n<warning>Cost: <highlight>").append(nextLevel.getCostShards()).append(" Shards + $").append(nextLevel.getCostEco());
         } else {
-            content.append("§a§lMAXIMUM LEVEL REACHED!\n§r§7Your team is fully leveled up.");
+            content.append("<success>§lMAXIMUM LEVEL REACHED!\n§r<neutral>Your team is fully leveled up.");
         }
 
-        content.append("\n\n§e── Slot Shop (Team Bank) ──\n");
-        content.append("§7Members: §f").append(team.getMaxMembers()).append("  Extra: ").append(team.getExtraSlots()).append("/").append(maxExtraMembers).append("\n");
-        content.append("§7Allies:  §f").append(team.getMaxAllies()).append("  Extra: ").append(team.getExtraAllies()).append("\n");
-        content.append("§7Warps:   §f").append(team.getMaxWarps()).append("  Extra: ").append(team.getExtraWarps()).append("/").append(maxExtraWarps).append("\n");
-        content.append("§7Homes:   §f").append(team.getMaxHomes()).append("  Extra: ").append(team.getExtraHomes()).append("/").append(maxExtraHomes);
+        content.append("\n\n<warning>── Slot Shop (Team Bank) ──\n");
+        content.append("<neutral>Members: <highlight>").append(team.getMaxMembers()).append("  Extra: ").append(team.getExtraSlots()).append("/").append(maxExtraMembers).append("\n");
+        content.append("<neutral>Allies:  <highlight>").append(team.getMaxAllies()).append("  Extra: ").append(team.getExtraAllies()).append("\n");
+        content.append("<neutral>Warps:   <highlight>").append(team.getMaxWarps()).append("  Extra: ").append(team.getExtraWarps()).append("/").append(maxExtraWarps).append("\n");
+        content.append("<neutral>Homes:   <highlight>").append(team.getMaxHomes()).append("  Extra: ").append(team.getExtraHomes()).append("/").append(maxExtraHomes);
 
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
             .title("Team Progression")
@@ -1258,7 +1258,7 @@ public class TeamGUI {
             if (team.getExtraSlots() >= maxExtraMembers) {
                 form.button("\u00a78+1 Member Slot\n\u00a7cMAX REACHED");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
-                    CC.send(viewer, "<red>Your team has reached the max extra member slots.")));
+                    CC.send(viewer, "<error>Your team has reached the max extra member slots.")));
             } else {
                 form.button("\u00a7a+1 Member Slot\n\u00a7r\u00a78Cost: " + memberPrice + " Shards");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
@@ -1266,9 +1266,9 @@ public class TeamGUI {
                         if (team.withdraw(memberPrice)) {
                             team.setExtraSlots(team.getExtraSlots() + 1);
                             BharatCore.getInstance().getTeamManager().addLog(team, "[Upgrades] " + viewer.getName() + " purchased an extra slot for " + memberPrice + " Shards.");
-                            CC.send(viewer, "<green>Successfully purchased an extra member slot!");
+                            CC.send(viewer, "<success>Successfully purchased an extra member slot!");
                         } else {
-                            CC.send(viewer, "<red>Not enough Shards in Team Bank! (" + memberPrice + " required)");
+                            CC.send(viewer, "<error>Not enough Shards in Team Bank! (" + memberPrice + " required)");
                         }
                         openTeamProgression(viewer, team);
                     })
@@ -1282,9 +1282,9 @@ public class TeamGUI {
                     if (team.withdraw(allyPrice)) {
                         team.setExtraAllies(team.getExtraAllies() + 1);
                         BharatCore.getInstance().getTeamManager().addLog(team, "[Upgrades] " + viewer.getName() + " purchased +1 Ally limit for " + allyPrice + " Shards.");
-                        CC.send(viewer, "<green>Successfully purchased an extra ally slot!");
+                        CC.send(viewer, "<success>Successfully purchased an extra ally slot!");
                     } else {
-                        CC.send(viewer, "<red>Not enough Shards in Team Bank! (" + allyPrice + " required)");
+                        CC.send(viewer, "<error>Not enough Shards in Team Bank! (" + allyPrice + " required)");
                     }
                     openTeamProgression(viewer, team);
                 })
@@ -1294,7 +1294,7 @@ public class TeamGUI {
             if (team.getExtraWarps() >= maxExtraWarps) {
                 form.button("\u00a78+1 Warp Slot\n\u00a7cMAX REACHED");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
-                    CC.send(viewer, "<red>Your team has reached the max extra warps.")));
+                    CC.send(viewer, "<error>Your team has reached the max extra warps.")));
             } else {
                 form.button("\u00a7a+1 Warp Slot\n\u00a7r\u00a78Cost: " + warpPrice + " Shards");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
@@ -1302,9 +1302,9 @@ public class TeamGUI {
                         if (team.withdraw(warpPrice)) {
                             team.setExtraWarps(team.getExtraWarps() + 1);
                             BharatCore.getInstance().getTeamManager().addLog(team, "[Upgrades] " + viewer.getName() + " purchased +1 Warp limit for " + warpPrice + " Shards.");
-                            CC.send(viewer, "<green>Successfully purchased an extra warp slot!");
+                            CC.send(viewer, "<success>Successfully purchased an extra warp slot!");
                         } else {
-                            CC.send(viewer, "<red>Not enough Shards in Team Bank! (" + warpPrice + " required)");
+                            CC.send(viewer, "<error>Not enough Shards in Team Bank! (" + warpPrice + " required)");
                         }
                         openTeamProgression(viewer, team);
                     })
@@ -1315,7 +1315,7 @@ public class TeamGUI {
             if (team.getExtraHomes() >= maxExtraHomes) {
                 form.button("\u00a78+1 Home Slot\n\u00a7cMAX REACHED");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
-                    CC.send(viewer, "<red>Your team has reached the max extra homes.")));
+                    CC.send(viewer, "<error>Your team has reached the max extra homes.")));
             } else {
                 form.button("\u00a7a+1 Home Slot\n\u00a7r\u00a78Cost: " + homePrice + " Shards");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
@@ -1323,9 +1323,9 @@ public class TeamGUI {
                         if (team.withdraw(homePrice)) {
                             team.setExtraHomes(team.getExtraHomes() + 1);
                             BharatCore.getInstance().getTeamManager().addLog(team, "[Upgrades] " + viewer.getName() + " purchased +1 Home limit for " + homePrice + " Shards.");
-                            CC.send(viewer, "<green>Successfully purchased an extra home slot!");
+                            CC.send(viewer, "<success>Successfully purchased an extra home slot!");
                         } else {
-                            CC.send(viewer, "<red>Not enough Shards in Team Bank! (" + homePrice + " required)");
+                            CC.send(viewer, "<error>Not enough Shards in Team Bank! (" + homePrice + " required)");
                         }
                         openTeamProgression(viewer, team);
                     })
@@ -1346,9 +1346,9 @@ public class TeamGUI {
     private static void openBedrockConfirmPurchase(Player viewer, Team team, String itemName, String costDisplay, Runnable onConfirm) {
         org.geysermc.cumulus.form.ModalForm.Builder modal = org.geysermc.cumulus.form.ModalForm.builder()
             .title("Confirm Purchase")
-            .content("Purchase: §f" + itemName + "\n\nCost: §e" + costDisplay + "\n\n§7Proceed?")
-            .button1("§aBuy Now")
-            .button2("§cCancel");
+            .content("Purchase: <highlight>" + itemName + "\n\nCost: <warning>" + costDisplay + "\n\n<neutral>Proceed?")
+            .button1("<success>Buy Now")
+            .button2("<error>Cancel");
 
         modal.validResultHandler((f, response) -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
@@ -1371,12 +1371,12 @@ public class TeamGUI {
             .content(isEmpty ? "No warps set yet!\nAs a leader you can set one here." : "Select a warp:");
 
         List<Runnable> actions = new ArrayList<>();
-        form.button("§c[<] BACK TO TEAM");
+        form.button("<error>[<] BACK TO TEAM");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         // If empty and leader/admin, show a quick "Set Warp Here" button
         if (isEmpty && isLeaderOrCoLeader) {
-            form.button("§a➕ Set Warp Here");
+            form.button("<success>➕ Set Warp Here");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockSetWarpName(viewer, team)));
         }
 
@@ -1405,8 +1405,8 @@ public class TeamGUI {
         org.geysermc.cumulus.form.ModalForm.Builder modal = org.geysermc.cumulus.form.ModalForm.builder()
             .title("Set Team Warp")
             .content("Enter a name for the warp at your current location:")
-            .button1("§aSet Warp")
-            .button2("§cCancel");
+            .button1("<success>Set Warp")
+            .button2("<error>Cancel");
 
         // ModalForm doesn't have text input; use CustomForm for text input
         org.geysermc.cumulus.form.CustomForm.Builder inputForm = org.geysermc.cumulus.form.CustomForm.builder()
@@ -1431,8 +1431,8 @@ public class TeamGUI {
             .content("Warp: " + warpName);
 
         form.button("Teleport");
-        form.button("§cDelete Warp");
-        form.button("§8Back");
+        form.button("<error>Delete Warp");
+        form.button("<neutral>Back");
 
         form.validResultHandler((f, response) -> {
             int index = response.clickedButtonId();
@@ -1458,12 +1458,12 @@ public class TeamGUI {
             .content(isEmpty ? "No homes set yet!\nAs a leader you can set one here." : "Select a home:");
 
         List<Runnable> actions = new ArrayList<>();
-        form.button("§c[<] BACK TO TEAM");
+        form.button("<error>[<] BACK TO TEAM");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         // If empty and leader/admin, show a quick "Set Home Here" button
         if (isEmpty && isLeaderOrCoLeader) {
-            form.button("§a➕ Set Home Here");
+            form.button("<success>➕ Set Home Here");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockSetHomeName(viewer, team)));
         }
 
@@ -1511,8 +1511,8 @@ public class TeamGUI {
             .content("Home: " + homeName);
 
         form.button("Teleport");
-        form.button("§cDelete Home");
-        form.button("§8Back");
+        form.button("<error>Delete Home");
+        form.button("<neutral>Back");
 
         form.validResultHandler((f, response) -> {
             int index = response.clickedButtonId();
@@ -1542,7 +1542,7 @@ public class TeamGUI {
         }
         form.content(sb.toString());
 
-        form.button("§c[<] BACK TO TEAM");
+        form.button("<error>[<] BACK TO TEAM");
 
         form.validResultHandler((f, response) -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team));
@@ -1559,7 +1559,7 @@ public class TeamGUI {
             .content("Select a chat color for your team:");
 
         List<Runnable> actions = new ArrayList<>();
-        form.button("§c[<] BACK TO TEAM");
+        form.button("<error>[<] BACK TO TEAM");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         for (int i = 0; i < colors.length; i++) {
@@ -1588,25 +1588,25 @@ public class TeamGUI {
             .content(items.isEmpty() ? "Your team mailbox is empty." : "Items in mailbox:");
 
         List<Runnable> actions = new ArrayList<>();
-        form.button("§c[<] BACK TO TEAM");
+        form.button("<error>[<] BACK TO TEAM");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         for (int i = 0; i < items.size(); i++) {
             com.sryel.bharatcore.manager.TeamManager.MailboxItem item = items.get(i);
             String name = item.item != null && item.item.hasItemMeta() && item.item.getItemMeta().hasDisplayName() ? item.item.getItemMeta().getDisplayName() : (item.item != null ? item.item.getType().name() : "Item");
-            form.button(CC.stripAll(name) + " x" + (item.item != null ? item.item.getAmount() : 1) + "\n§8From: " + item.senderName);
+            form.button(CC.stripAll(name) + " x" + (item.item != null ? item.item.getAmount() : 1) + "\n<neutral>From: " + item.senderName);
             
             final int index = i;
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                 // To collect, we just use a command or handle it here. The chest GUI handles it in listener.
                 // It's easier to give the player the item and remove it from mailbox here.
                 if (viewer.getInventory().firstEmpty() == -1) {
-                    CC.send(viewer, "<red>Your inventory is full!");
+                    CC.send(viewer, "<error>Your inventory is full!");
                     return;
                 }
                 viewer.getInventory().addItem(item.item);
                 BharatCore.getInstance().getTeamManager().getMailbox(team).remove(index);
-                CC.send(viewer, "<green>Claimed item from mailbox.");
+                CC.send(viewer, "<success>Claimed item from mailbox.");
                 openBedrockMailbox(viewer, team); // Refresh
             }));
             
@@ -1632,12 +1632,12 @@ public class TeamGUI {
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
             .title(memberName + "'s Stats")
             .content("§b" + memberName + "'s Statistics:\n\n" +
-                     "§7Mobs Killed: §f" + stats.mobsKilled + "\n" +
-                     "§7Blocks Broken: §f" + stats.blocksBroken + "\n" +
-                     "§7Blocks Placed: §f" + stats.blocksPlaced + "\n" +
-                     "§7Playtime: §f" + (stats.playtimeSeconds / 3600) + "h " + ((stats.playtimeSeconds % 3600) / 60) + "m");
+                     "<neutral>Mobs Killed: <highlight>" + stats.mobsKilled + "\n" +
+                     "<neutral>Blocks Broken: <highlight>" + stats.blocksBroken + "\n" +
+                     "<neutral>Blocks Placed: <highlight>" + stats.blocksPlaced + "\n" +
+                     "<neutral>Playtime: <highlight>" + (stats.playtimeSeconds / 3600) + "h " + ((stats.playtimeSeconds % 3600) / 60) + "m");
 
-        form.button("§c[<] BACK");
+        form.button("<error>[<] BACK");
         
         form.validResultHandler((f, response) -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team));
@@ -1652,10 +1652,10 @@ public class TeamGUI {
 
         List<Runnable> actions = new ArrayList<>();
         
-        form.button("§cView Main GUI");
+        form.button("<error>View Main GUI");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(admin, () -> openTeamInfo(admin, team)));
         
-        form.button("§6View Mailbox");
+        form.button("<primary>View Mailbox");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(admin, () -> openMailbox(admin, team)));
         
         form.button("§5View Enderchest");
@@ -1700,14 +1700,14 @@ public class TeamGUI {
 
         if (tRole != com.sryel.bharatcore.model.TeamRole.LEADER) {
             // Promote
-            form.button("§a⬆ Promote");
+            form.button("<success>⬆ Promote");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                 viewer.performCommand("team promote " + memberName);
                 openBedrockMemberList(viewer, team);
             }));
 
             // Demote
-            form.button("§c⬇ Demote");
+            form.button("<error>⬇ Demote");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                 viewer.performCommand("team demote " + memberName);
                 openBedrockMemberList(viewer, team);
@@ -1722,13 +1722,13 @@ public class TeamGUI {
 
             // Transfer Leadership (leader only)
             if (isViewerLeader) {
-                form.button("§6👑 Transfer Leadership");
+                form.button("<primary>👑 Transfer Leadership");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockTransferConfirm(viewer, team, targetId, memberName)));
             }
         }
 
         // Back
-        form.button("§8[<] Back to Members");
+        form.button("<neutral>[<] Back to Members");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockMemberList(viewer, team)));
 
         form.validResultHandler((f, response) -> {
@@ -1743,9 +1743,9 @@ public class TeamGUI {
     private static void openBedrockTransferConfirm(Player viewer, Team team, UUID targetId, String targetName) {
         org.geysermc.cumulus.form.ModalForm.Builder modal = org.geysermc.cumulus.form.ModalForm.builder()
             .title("Transfer Leadership")
-            .content("§cAre you sure you want to transfer leadership to §f" + targetName + "§c?\n\n§7You will be demoted to Admin. This cannot be easily undone!")
-            .button1("§aYES, Transfer")
-            .button2("§cCancel");
+            .content("<error>Are you sure you want to transfer leadership to <highlight>" + targetName + "<error>?\n\n<neutral>You will be demoted to Admin. This cannot be easily undone!")
+            .button1("<success>YES, Transfer")
+            .button2("<error>Cancel");
 
         modal.validResultHandler((f, response) -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {

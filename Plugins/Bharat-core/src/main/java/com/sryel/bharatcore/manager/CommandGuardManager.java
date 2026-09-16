@@ -50,7 +50,7 @@ public class CommandGuardManager {
 
         blockColon = config.getBoolean("settings.block-colon-commands", true);
         bypassPerm = config.getString("settings.bypass-permission", "bharatcore.admin");
-        blockedMsg = config.getString("settings.blocked-message", "&cUnknown command.");
+        blockedMsg = config.getString("settings.blocked-message", "<error>Unknown command.");
     }
 
     public boolean isBlocked(Player player, String commandLine) {

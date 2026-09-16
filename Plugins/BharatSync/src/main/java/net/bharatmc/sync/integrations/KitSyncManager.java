@@ -130,10 +130,16 @@ public class KitSyncManager {
 
         if (bukkitItems.isEmpty()) {
             if (admin != null) {
-                admin.sendMessage("§cNo items found for kit '" + kitName + "' or kit doesn't exist.");
-                List<String> available = plugin.getPlayerKitsHook().getKitNames();
-                if (!available.isEmpty()) {
-                    admin.sendMessage("§7Available kits: §f" + String.join(", ", available));
+                if (!plugin.getPlayerKitsHook().isEnabled()) {
+                    admin.sendMessage("§c❌ PlayerKits2 plugin is not detected or not enabled on this server!");
+                } else {
+                    admin.sendMessage("§cNo items found for kit '" + kitName + "' or kit doesn't exist.");
+                    List<String> available = plugin.getPlayerKitsHook().getKitNames();
+                    if (!available.isEmpty()) {
+                        admin.sendMessage("§7Available kits: §f" + String.join(", ", available));
+                    } else {
+                        admin.sendMessage("§7No kits found in PlayerKits2. Create kits using §e/kit create <name>§7.");
+                    }
                 }
             }
             return;

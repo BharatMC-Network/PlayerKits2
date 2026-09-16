@@ -1,0 +1,142 @@
+- generic [active] [ref=f4e1]:
+  - generic [ref=f4e2]:
+    - complementary [ref=f4e3]:
+      - generic [ref=f4e4]:
+        - generic [ref=f4e5]:
+          - generic [ref=f4e11]:
+            - generic [ref=f4e12]: SWARAJYA NOC
+            - generic [ref=f4e13]: CARRIER OPERATIONS
+          - generic [ref=f4e14]:
+            - generic [ref=f4e15]: Authenticated Staff
+            - generic [ref=f4e16]: NOC Lead Architect
+            - generic [ref=f4e17]: "Badge: #NOC-ENG-04 • Root Clearance"
+        - navigation [ref=f4e18]:
+          - link "Command Center" [ref=f4e19] [cursor=pointer]:
+            - /url: /admin/dashboard
+          - link "Analytics Hub Live" [ref=f4e27] [cursor=pointer]:
+            - /url: /admin/analytics
+            - generic [ref=f4e28]: Analytics Hub
+            - generic [ref=f4e32]: Live
+          - link "Enterprise Clients 38 B2B" [ref=f4e33] [cursor=pointer]:
+            - /url: /admin/clients
+            - generic [ref=f4e34]: Enterprise Clients
+            - generic [ref=f4e41]: 38 B2B
+          - link "Invoice Repository Upload" [ref=f4e42] [cursor=pointer]:
+            - /url: /admin/invoices
+            - generic [ref=f4e43]: Invoice Repository
+            - generic [ref=f4e48]: Upload
+          - link "Services Catalog" [ref=f4e49] [cursor=pointer]:
+            - /url: /admin/services
+          - link "Infrastructure" [ref=f4e55] [cursor=pointer]:
+            - /url: /admin/infrastructure
+          - link "NOC Tickets Desk 2 Open" [ref=f4e61] [cursor=pointer]:
+            - /url: /admin/tickets
+            - generic [ref=f4e62]: NOC Tickets Desk
+            - generic [ref=f4e71]: 2 Open
+          - link "Network Broadcasts" [ref=f4e72] [cursor=pointer]:
+            - /url: /admin/broadcasts
+          - link "My Profile" [ref=f4e80] [cursor=pointer]:
+            - /url: /admin/profile
+      - link "Exit Console (Gateway)" [ref=f4e88] [cursor=pointer]:
+        - /url: /
+    - generic [ref=f4e93]:
+      - banner [ref=f4e94]:
+        - generic [ref=f4e95]:
+          - heading "Carrier NOC Incident & Ticket Triage Desk" [level=1] [ref=f4e96]
+          - paragraph [ref=f4e97]: Manage Level-1, Level-2, Level-3 & Level-4 carrier incidents with live bridge
+        - generic [ref=f4e98]:
+          - generic [ref=f4e99]: Metro Optical Core 100% Up
+          - link "Upload External Bill" [ref=f4e102] [cursor=pointer]:
+            - /url: /admin/invoices
+          - button [ref=f4e108] [cursor=pointer]
+      - generic [ref=f4e112]:
+        - generic [ref=f4e113]:
+          - generic [ref=f4e114]:
+            - 'textbox "Search ticket #, client, circuit..." [ref=f4e120]'
+            - generic [ref=f4e121]:
+              - button "All Tiers" [ref=f4e122] [cursor=pointer]
+              - button "L1" [ref=f4e123] [cursor=pointer]
+              - button "L2" [ref=f4e124] [cursor=pointer]
+              - button "L3" [ref=f4e125] [cursor=pointer]
+              - button "L4" [ref=f4e126] [cursor=pointer]
+          - generic [ref=f4e127]: "NOC On-Call: 4 Engineers Active"
+        - generic [ref=f4e131]:
+          - generic [ref=f4e132]:
+            - generic [ref=f4e133] [cursor=pointer]:
+              - generic [ref=f4e134]:
+                - generic [ref=f4e135]:
+                  - generic [ref=f4e136]: SRJ-TKT-8012
+                  - generic [ref=f4e137]: L2
+                - generic [ref=f4e138]: P3 Normal
+              - generic [ref=f4e140]: Reverse DNS (PTR) Delegation for Mailserver IP 103.142.70.18
+              - generic [ref=f4e141]: Apex Logistics India Pvt Ltd
+              - generic [ref=f4e142]: "Dept: L2 BGP Routing & IP Transit Ops"
+            - generic [ref=f4e143] [cursor=pointer]:
+              - generic [ref=f4e144]:
+                - generic [ref=f4e145]:
+                  - generic [ref=f4e146]: SRJ-TKT-7988
+                  - generic [ref=f4e147]: L1
+                - generic [ref=f4e148]: P3 Normal
+              - generic [ref=f4e150]: Temporary Bandwidth Boost +500M Provisioning Verification
+              - generic [ref=f4e151]: Medwin Health Systems
+              - generic [ref=f4e152]: "Dept: L1 NOC Triage & Dispatch"
+            - generic [ref=f4e153] [cursor=pointer]:
+              - generic [ref=f4e154]:
+                - generic [ref=f4e155]:
+                  - generic [ref=f4e156]: SRJ-TKT-7921
+                  - generic [ref=f4e157]: L3
+                - generic [ref=f4e158]: P2 High Priority
+              - generic [ref=f4e160]: BGP Prefix Filter Optimization & Route Prepending
+              - generic [ref=f4e161]: Symbiosis Tech Labs
+              - generic [ref=f4e162]: "Dept: L3 Core Optical (DWDM) & Backbone"
+          - generic [ref=f4e163]:
+            - generic [ref=f4e164]:
+              - generic [ref=f4e165]:
+                - generic [ref=f4e166]:
+                  - generic [ref=f4e167]:
+                    - generic [ref=f4e168]: SRJ-TKT-8012
+                    - generic [ref=f4e169]: L2 Escalation Desk
+                    - generic [ref=f4e170]: L2 BGP Routing & IP Transit Ops
+                    - generic [ref=f4e171]: P3 Normal
+                  - heading "Reverse DNS (PTR) Delegation for Mailserver IP 103.142.70.18" [level=3] [ref=f4e173]
+                  - generic [ref=f4e174]:
+                    - text: "Client:"
+                    - strong [ref=f4e175]: Apex Logistics India Pvt Ltd
+                    - text: "• Circuit: CIR-MP-IND-0481"
+                - generic [ref=f4e176]:
+                  - button "Escalate Dept" [ref=f4e177] [cursor=pointer]
+                  - button "Resolve & RCA" [ref=f4e181] [cursor=pointer]
+              - generic [ref=f4e186]:
+                - generic [ref=f4e187]: "Assigned Engineer: Mohit Verma (DNS & BGP Ops)"
+                - generic [ref=f4e188]: "SLA Timer: 18h remaining"
+                - generic [ref=f4e189]: Client Connected Live
+              - generic [ref=f4e192]:
+                - generic [ref=f4e194]:
+                  - generic [ref=f4e195]:
+                    - generic [ref=f4e196]: Rajesh Sharma (Apex IT Head)
+                    - generic [ref=f4e197]: 12 Sep 14:20
+                  - generic [ref=f4e198]: Hello Swarajya NOC, we are setting up our primary corporate mail relay on 103.142.70.18. Please configure the PTR record pointing to mail.apexlogistics.com.
+                - generic [ref=f4e200]:
+                  - generic [ref=f4e201]:
+                    - generic [ref=f4e202]: Mohit Verma (Carrier NOC)
+                    - generic [ref=f4e203]: 12 Sep 15:05
+                  - generic [ref=f4e204]: Acknowledged Rajesh. We verified ownership of AS and the IP block. The PTR record has been staged in our primary DNS zone files (ns1.swarajya.net.in) and is currently propagating.
+                - generic [ref=f4e205]: Ticket assigned to L2 BGP Routing & IP Transit Ops by Kunal Singhal. • 12 Sep 15:06
+                - generic [ref=f4e207]:
+                  - generic [ref=f4e208]:
+                    - generic [ref=f4e209]: 🔒 [INTERNAL NOTE] Mohit Verma (Carrier NOC)
+                    - generic [ref=f4e210]: 12 Sep 15:10
+                  - generic [ref=f4e211]: BIND9 forward and reverse zones reloaded on primary and secondary nameservers. Awaiting TTL expiration from root servers.
+            - generic [ref=f4e212]:
+              - generic [ref=f4e213]:
+                - generic [ref=f4e214]:
+                  - button "💬 Reply to Client Live" [ref=f4e215] [cursor=pointer]
+                  - button "🔒 Internal NOC Note Only" [ref=f4e216] [cursor=pointer]
+                - generic [ref=f4e217]:
+                  - button "+Traceroute" [ref=f4e218] [cursor=pointer]
+                  - button "+PTR Propagation" [ref=f4e219] [cursor=pointer]
+                  - button "+BGP Flap" [ref=f4e220] [cursor=pointer]
+              - generic [ref=f4e221]:
+                - textbox "Type technical response sent directly to client portal..." [ref=f4e222]
+                - button "Send Reply" [ref=f4e223] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=f4e233] [cursor=pointer]

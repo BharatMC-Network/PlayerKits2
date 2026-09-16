@@ -7,11 +7,16 @@ import org.bukkit.command.CommandSender;
 
 public class CC {
     private static final MiniMessage MM = MiniMessage.miniMessage();
+    private static com.sryel.bharatcore.manager.ThemeManager themeManager;
     private static final LegacyComponentSerializer AMPERSAND = LegacyComponentSerializer.builder()
             .character('&')
             .hexColors()
             .extractUrls()
             .build();
+    
+    public static void setThemeManager(com.sryel.bharatcore.manager.ThemeManager manager) {
+        themeManager = manager;
+    }
     
     private static final LegacyComponentSerializer SECTION = LegacyComponentSerializer.builder()
             .character('§')
@@ -58,10 +63,10 @@ public class CC {
         text = text.replaceAll("(?i)<##([A-Fa-f0-9]{6})>", "<#$1>");
 
         // 3. Map standard legacy codes to MiniMessage tags
-        String[] legacy = {"&0", "&1", "&2", "&3", "&4", "&5", "&6", "&7", "&8", "&9", "&a", "&b", "&c", "&d", "&e", "&f", "&l", "&m", "&n", "&o", "&k", "&r",
-                           "§0", "§1", "§2", "§3", "§4", "§5", "§6", "§7", "§8", "§9", "§a", "§b", "§c", "§d", "§e", "§f", "§l", "§m", "§n", "§o", "§k", "§r"};
-        String[] mm = {"<black>", "<dark_blue>", "<dark_green>", "<dark_aqua>", "<dark_red>", "<dark_purple>", "<gold>", "<gray>", "<dark_gray>", "<blue>", "<green>", "<aqua>", "<red>", "<light_purple>", "<yellow>", "<white>", "<bold>", "<strikethrough>", "<underlined>", "<italic>", "<obfuscated>", "<reset>",
-                       "<black>", "<dark_blue>", "<dark_green>", "<dark_aqua>", "<dark_red>", "<dark_purple>", "<gold>", "<gray>", "<dark_gray>", "<blue>", "<green>", "<aqua>", "<red>", "<light_purple>", "<yellow>", "<white>", "<bold>", "<strikethrough>", "<underlined>", "<italic>", "<obfuscated>", "<reset>"};
+        String[] legacy = {"&0", "&1", "&2", "&3", "&4", "&5", "<primary>", "<neutral>", "<neutral>", "&9", "<success>", "&b", "<error>", "&d", "<warning>", "<highlight>", "&l", "&m", "&n", "&o", "&k", "&r",
+                           "§0", "§1", "§2", "§3", "§4", "§5", "<primary>", "<neutral>", "<neutral>", "§9", "<success>", "§b", "<error>", "§d", "<warning>", "<highlight>", "§l", "§m", "§n", "§o", "§k", "§r"};
+        String[] mm = {"<black>", "<dark_blue>", "<dark_green>", "<dark_aqua>", "<dark_red>", "<dark_purple>", "<primary>", "<gray>", "<dark_gray>", "<blue>", "<success>", "<aqua>", "<error>", "<light_purple>", "<warning>", "<white>", "<bold>", "<strikethrough>", "<underlined>", "<italic>", "<obfuscated>", "<reset>",
+                       "<black>", "<dark_blue>", "<dark_green>", "<dark_aqua>", "<dark_red>", "<dark_purple>", "<primary>", "<gray>", "<dark_gray>", "<blue>", "<success>", "<aqua>", "<error>", "<light_purple>", "<warning>", "<white>", "<bold>", "<strikethrough>", "<underlined>", "<italic>", "<obfuscated>", "<reset>"};
 
         for (int i = 0; i < legacy.length; i++) {
             text = text.replace(legacy[i], mm[i]);
@@ -90,6 +95,10 @@ public class CC {
      */
     public static Component parseMixed(String text) {
         if (text == null || text.isEmpty()) return Component.empty();
+        
+        if (themeManager != null) {
+            text = themeManager.applyTheme(text);
+        }
         
         // First convert to MiniMessage format
         String processed = translate(text);
@@ -169,6 +178,31 @@ public class CC {
         plain = plain.replaceAll("(?i)[&§][0-9a-fk-orx]", "");
         plain = plain.replaceAll("(?i)[&§]#[A-Fa-f0-9]{6}", "");
         
+        
         return plain;
+    }
+
+    /**
+     * Safely gets a Sound, avoiding 1.21 deprecation warnings for Sound.valueOf()
+     * and supporting modern NamespacedKey registries.
+     */
+    @SuppressWarnings({"removal", "deprecation"})
+    public static org.bukkit.Sound getSound(String soundStr, org.bukkit.Sound fallback) {
+        if (soundStr == null || soundStr.isEmpty()) return fallback;
+        try {
+            // Modern Paper 1.21+ approach
+            org.bukkit.NamespacedKey key = org.bukkit.NamespacedKey.minecraft(soundStr.toLowerCase().replace(".", "_"));
+            org.bukkit.Sound sound = org.bukkit.Registry.SOUNDS.get(key);
+            if (sound != null) return sound;
+        } catch (Throwable t) {
+            // Ignored, might not be on 1.21+
+        }
+        
+        try {
+            // Legacy approach
+            return org.bukkit.Sound.valueOf(soundStr.toUpperCase());
+        } catch (Exception e) {
+            return fallback;
+        }
     }
 }

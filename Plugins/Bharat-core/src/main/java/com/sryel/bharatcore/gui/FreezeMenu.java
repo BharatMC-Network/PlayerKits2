@@ -12,7 +12,7 @@ public class FreezeMenu implements BaseMenu {
     private final Inventory inventory;
 
     public FreezeMenu() {
-        this.inventory = Bukkit.createInventory(this, 27, CC.toLegacy(CC.parseMixed("<red><bold>SCREEN SHARE REQUIRED")));
+        this.inventory = Bukkit.createInventory(this, 27, CC.toLegacy(CC.parseMixed("<error><bold>SCREEN SHARE REQUIRED")));
         populate();
     }
 
@@ -23,20 +23,20 @@ public class FreezeMenu implements BaseMenu {
         }
 
         org.bukkit.inventory.ItemStack rules = new ItemBuilder(Material.WRITTEN_BOOK)
-            .name("<gold><bold>Server Rules")
+            .name("<primary><bold>Server Rules")
             .lore(
                 "<gray>Click to receive a link",
                 "<gray>to our server rules."
             ).build();
 
         org.bukkit.inventory.ItemStack info = new ItemBuilder(Material.ENCHANTED_BOOK)
-            .name("<red><bold>YOU ARE FROZEN!")
+            .name("<error><bold>YOU ARE FROZEN!")
             .lore(
                 "",
                 "<gray>You have been flagged for a Screen-Share.",
                 "<gray>Do <bold>NOT</bold> log out or you will be banned.",
                 "",
-                "<yellow>Please join our Discord to talk with staff:",
+                "<warning>Please join our Discord to talk with staff:",
                 "<white>discord.gg/bharatmc"
             ).build();
             
@@ -61,7 +61,7 @@ public class FreezeMenu implements BaseMenu {
     public void onClick(InventoryClickEvent event) {
         event.setCancelled(true);
         if (event.getRawSlot() == 11) {
-            event.getWhoClicked().sendMessage(CC.parseMixed("<gold>Rules Link: <white><click:open_url:'https://bharatmc.net/rules'><u>https://bharatmc.net/rules</u></click>"));
+            event.getWhoClicked().sendMessage(CC.parseMixed("<primary>Rules Link: <white><click:open_url:'https://bharatmc.net/rules'><u>https://bharatmc.net/rules</u></click>"));
         } else if (event.getRawSlot() == 15) {
             org.bukkit.entity.Player p = (org.bukkit.entity.Player) event.getWhoClicked();
             p.sendMessage(CC.parseMixed("\n<#5865F2>Discord Link: <white><click:open_url:'https://discord.gg/bharatmc'><u>https://discord.gg/bharatmc</u></click>\n<gray><i>(Press 'T' to open chat. Your menu will reopen in 10 seconds)</i>\n"));

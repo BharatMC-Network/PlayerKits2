@@ -141,7 +141,7 @@ public class DialogManager implements Listener {
             Runnable onCancel = pendingCancels.remove(uuid);
             pendingTextInputs.remove(uuid);
             if (onCancel != null) SchedulerUtil.runGlobalTask(onCancel);
-            CC.send(player, "<red>Action cancelled.");
+            CC.send(player, "<error>Action cancelled.");
             return;
         }
 

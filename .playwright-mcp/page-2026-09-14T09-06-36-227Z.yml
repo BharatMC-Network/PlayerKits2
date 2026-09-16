@@ -1,0 +1,98 @@
+- generic [active] [ref=f14e1]:
+  - generic [ref=f14e2]:
+    - complementary [ref=f14e3]:
+      - generic [ref=f14e4]:
+        - generic [ref=f14e5]:
+          - generic [ref=f14e14]:
+            - generic [ref=f14e15]: SWARAJYA
+            - generic [ref=f14e16]: CLIENT PORTAL
+          - generic [ref=f14e17]:
+            - generic [ref=f14e18]: Contracted Client
+            - generic [ref=f14e19]: Apex Logistics Pvt Ltd
+            - generic [ref=f14e20]: "ID: SRJ-IND-7821 • Indore Hub"
+        - navigation [ref=f14e21]:
+          - link "Live Dashboard" [ref=f14e22] [cursor=pointer]:
+            - /url: /client/dashboard
+          - link "My Circuits & IPs 3 Active" [ref=f14e30] [cursor=pointer]:
+            - /url: /client/circuits
+            - generic [ref=f14e31]: My Circuits & IPs
+            - generic [ref=f14e39]: 3 Active
+          - link "Billing & Invoices" [ref=f14e40] [cursor=pointer]:
+            - /url: /client/billing
+          - link "Buy & Upgrade Boost" [ref=f14e46] [cursor=pointer]:
+            - /url: /client/marketplace
+            - generic [ref=f14e47]: Buy & Upgrade
+            - generic [ref=f14e52]: Boost
+          - link "Support & SLA Tickets 1 Open" [ref=f14e53] [cursor=pointer]:
+            - /url: /client/tickets
+            - generic [ref=f14e54]: Support & SLA Tickets
+            - generic [ref=f14e63]: 1 Open
+      - generic [ref=f14e64]:
+        - generic [ref=f14e65]:
+          - generic [ref=f14e66]: DEDICATED ACCOUNT MGR
+          - generic [ref=f14e69]: Vikram Rathore
+          - generic [ref=f14e70]: +91 96697 31612
+        - link "Exit Workspace (Gateway)" [ref=f14e71] [cursor=pointer]:
+          - /url: /
+    - generic [ref=f14e76]:
+      - banner [ref=f14e77]:
+        - generic [ref=f14e78]:
+          - heading "Support & SLA Tickets" [level=1] [ref=f14e79]
+          - paragraph [ref=f14e80]: Contractually guaranteed Level-3 carrier technical desk
+        - generic [ref=f14e81]:
+          - generic [ref=f14e82]: All 3 Circuits 100% Up
+          - button "Report Outage (P1)" [ref=f14e85] [cursor=pointer]
+          - button [ref=f14e89] [cursor=pointer]
+      - generic [ref=f14e94]:
+        - generic [ref=f14e95]:
+          - generic [ref=f14e101]:
+            - generic [ref=f14e102]: "Enterprise MTTR SLA Commitment: ≤ 4 Hours Resolution"
+            - generic [ref=f14e103]: Direct bridge to on-call Level-3 network architects. Zero tier-1 scripting delays.
+          - button "Open Technical Ticket" [ref=f14e104] [cursor=pointer]
+        - generic [ref=f14e107]:
+          - generic [ref=f14e108]:
+            - generic [ref=f14e109]: Active Incidents & Queries (2)
+            - generic [ref=f14e110]:
+              - generic [ref=f14e111] [cursor=pointer]:
+                - generic [ref=f14e112]:
+                  - generic [ref=f14e113]: SRJ-TKT-8012
+                  - generic [ref=f14e114]: P3 Normal
+                - generic [ref=f14e116]: Reverse DNS (PTR) Delegation for Mailserver IP 103.142.70.18
+                - generic [ref=f14e117]: CIR-MP-IND-0481 (Indore HQ) • 12 Sep 2026, 14:20 IST
+              - generic [ref=f14e118] [cursor=pointer]:
+                - generic [ref=f14e119]:
+                  - generic [ref=f14e120]: SRJ-TKT-7921
+                  - generic [ref=f14e121]: P2 High Priority
+                - generic [ref=f14e123]: BGP Prefix Filter Expansion for Disaster Recovery Failover
+                - generic [ref=f14e124]: CIR-MP-BHP-0192 (Bhopal DC) • 28 Aug 2026
+          - generic [ref=f14e125]:
+            - generic [ref=f14e126]:
+              - generic [ref=f14e127]:
+                - generic [ref=f14e128]:
+                  - generic [ref=f14e129]: SRJ-TKT-8012
+                  - generic [ref=f14e130]: P3 Normal
+                  - generic [ref=f14e132]: • Under L2 Review
+                - heading "Reverse DNS (PTR) Delegation for Mailserver IP 103.142.70.18" [level=3] [ref=f14e133]
+                - generic [ref=f14e134]:
+                  - text: "Assigned NOC Specialist:"
+                  - strong [ref=f14e135]: Mohit Verma (DNS & BGP Ops)
+              - generic [ref=f14e136]:
+                - generic [ref=f14e137]: SLA Target
+                - generic [ref=f14e138]: Next Business Day
+            - generic [ref=f14e139]:
+              - generic [ref=f14e141]:
+                - generic [ref=f14e142]:
+                  - generic [ref=f14e143]: Rajesh Sharma (Apex IT Head)
+                  - generic [ref=f14e144]: 12 Sep 14:20
+                - generic [ref=f14e145]: Hello Swarajya NOC, we are setting up our primary corporate mail relay on 103.142.70.18. Please configure the PTR record pointing to mail.apexlogistics.com.
+              - generic [ref=f14e146]:
+                - generic [ref=f14e147]: NOC
+                - generic [ref=f14e148]:
+                  - generic [ref=f14e149]:
+                    - generic [ref=f14e150]: Mohit Verma (Carrier NOC)
+                    - generic [ref=f14e151]: 12 Sep 15:05
+                  - generic [ref=f14e152]: Acknowledged Rajesh. We verified ownership of AS and the IP block. The PTR record has been staged in our primary DNS zone files (ns1.swarajya.net.in) and is currently propagating.
+            - generic [ref=f14e153]:
+              - textbox "Type technical reply, router output, or question..." [ref=f14e154]
+              - button "Send" [ref=f14e155] [cursor=pointer]
+  - alert [ref=f14e160]

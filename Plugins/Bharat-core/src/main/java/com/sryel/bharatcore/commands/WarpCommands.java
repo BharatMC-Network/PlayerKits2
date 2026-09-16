@@ -22,7 +22,7 @@ public class WarpCommands {
     @Description("Teleport to a server warp")
     public void warp(Player sender, @Optional @Suggest("@warps") String name) {
         if (!plugin.isModuleEnabled("warps")) {
-            CC.send(sender, "<red>The warps module is disabled.");
+            CC.send(sender, "<error>The warps module is disabled.");
             return;
         }
 
@@ -33,7 +33,7 @@ public class WarpCommands {
 
         Location loc = plugin.getWarpsManager().getWarp(name);
         if (loc == null) {
-            CC.send(sender, "<red>Warp '" + name + "' not found.");
+            CC.send(sender, "<error>Warp '" + name + "' not found.");
             return;
         }
 
@@ -45,11 +45,11 @@ public class WarpCommands {
     @Description("Set a new server warp")
     public void setWarp(Player sender, @Suggest("@warps") String name) {
         if (!plugin.isModuleEnabled("warps")) {
-            CC.send(sender, "<red>The warps module is disabled.");
+            CC.send(sender, "<error>The warps module is disabled.");
             return;
         }
         plugin.getWarpsManager().setWarp(name, sender.getLocation());
-        CC.send(sender, "<green>Warp <gradient:#0C7FEC:#0C7FEC>" + name + "</gradient> has been set!");
+        CC.send(sender, "<success>Warp <gradient:#0C7FEC:#0C7FEC>" + name + "</gradient> has been set!");
     }
 
     @Command("delwarp")
@@ -57,15 +57,15 @@ public class WarpCommands {
     @Description("Delete a server warp")
     public void delWarp(Player sender, @Suggest("@warps") String name) {
         if (!plugin.isModuleEnabled("warps")) {
-            CC.send(sender, "<red>The warps module is disabled.");
+            CC.send(sender, "<error>The warps module is disabled.");
             return;
         }
         if (plugin.getWarpsManager().getWarp(name) == null) {
-            CC.send(sender, "<red>Warp '" + name + "' not found.");
+            CC.send(sender, "<error>Warp '" + name + "' not found.");
             return;
         }
         plugin.getWarpsManager().deleteWarp(name);
-        CC.send(sender, "<red>Warp <white>" + name + " <red>deleted.");
+        CC.send(sender, "<error>Warp <white>" + name + " <error>deleted.");
     }
 
     @Command("warps")
@@ -73,7 +73,7 @@ public class WarpCommands {
     @Description("View all server warps")
     public void warps(Player sender) {
         if (!plugin.isModuleEnabled("warps")) {
-            CC.send(sender, "<red>The warps module is disabled.");
+            CC.send(sender, "<error>The warps module is disabled.");
             return;
         }
         new WarpsMenu(sender).open();

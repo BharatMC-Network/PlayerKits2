@@ -86,16 +86,16 @@ public class CoinShopMainMenu implements BaseMenu {
             }
             inventory.setItem(balSlot, new ItemBuilder(Material.SUNFLOWER)
                 .name("<#FFD300>BMC Coins Balance")
-                .lore("<gray>Balance: <yellow>" + balStr + " Coins",
+                .lore("<gray>Balance: <warning>" + balStr + " Coins",
                       "",
                       "<#FFD300><bold>WALLET TOP-UP INFO",
                       "<gray>Want more Coins? Purchase them on our website:",
-                      "<yellow>➜ store.bharatmc.net",
+                      "<warning>➜ store.bharatmc.net",
                       "",
                       "<gray>Choose the <white>Coins Topup <gray>section in store",
                       "<gray>to instantly add coins to your in-game wallet!",
                       "",
-                      "<yellow>Click this item to get the store link in chat!").build());
+                      "<warning>Click this item to get the store link in chat!").build());
         }
 
         // Category buttons
@@ -128,7 +128,7 @@ public class CoinShopMainMenu implements BaseMenu {
             CC.send(player, "");
             CC.send(player, "<#FFD300><bold>✦ BHARATMC COINS TOP-UP ✦");
             CC.send(player, "<gray>Visit our official store to buy BMC Coins instantly:");
-            CC.send(player, "<yellow><click:open_url:'https://store.bharatmc.net'><u>store.bharatmc.net</u></click>");
+            CC.send(player, "<warning><click:open_url:'https://store.bharatmc.net'><u>store.bharatmc.net</u></click>");
             CC.send(player, "");
             player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1f);
             return;
@@ -163,7 +163,7 @@ public class CoinShopMainMenu implements BaseMenu {
         
         form.content("Balance: " + balStr + " Coins\n\nSelect a category to browse items:");
         
-        form.button("§l§6✦ TOP-UP COINS ✦");
+        form.button("§l<primary>✦ TOP-UP COINS ✦");
 
         for (CoinShopCategory cat : categories) {
             form.button(CC.stripAll(cat.name()));
@@ -177,7 +177,7 @@ public class CoinShopMainMenu implements BaseMenu {
                     CC.send(player, "");
                     CC.send(player, "<#FFD300><bold>✦ BHARATMC COINS TOP-UP ✦");
                     CC.send(player, "<gray>Visit our official store to buy BMC Coins instantly:");
-                    CC.send(player, "<yellow><click:open_url:'https://store.bharatmc.net'><u>store.bharatmc.net</u></click>");
+                    CC.send(player, "<warning><click:open_url:'https://store.bharatmc.net'><u>store.bharatmc.net</u></click>");
                     CC.send(player, "");
                     player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1f);
                 });

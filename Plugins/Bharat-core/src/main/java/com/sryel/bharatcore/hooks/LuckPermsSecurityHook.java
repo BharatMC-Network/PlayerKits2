@@ -72,7 +72,7 @@ public class LuckPermsSecurityHook {
                             plugin.getLogger().info("[Security] Automatically stripped dangerous permission '" + nodeKey + "' from " + targetName + ".");
                             
                             // Alert online staff
-                            String alertMsg = CC.translate("&4&l[SECURITY] &cUnauthorized permission '&e" + nodeKey + "&c' stripped from &e" + targetName + "&c.");
+                            String alertMsg = CC.translate("&4&l[SECURITY] <error>Unauthorized permission '<warning>" + nodeKey + "<error>' stripped from <warning>" + targetName + "<error>.");
                             for (Player p : Bukkit.getOnlinePlayers()) {
                                 if (p.hasPermission("bharatcore.notify") || p.isOp()) {
                                     p.sendMessage(alertMsg);

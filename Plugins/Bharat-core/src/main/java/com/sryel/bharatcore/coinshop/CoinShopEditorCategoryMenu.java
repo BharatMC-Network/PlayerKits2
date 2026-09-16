@@ -89,9 +89,9 @@ public class CoinShopEditorCategoryMenu implements BaseMenu {
             .name("<#FF2424><bold>RETURN").lore("<gray>Back to categories").build());
 
         if (page > 1)
-            inventory.setItem(SLOT_PREV, new ItemBuilder(Material.ARROW).name("<yellow>◀ Previous").build());
+            inventory.setItem(SLOT_PREV, new ItemBuilder(Material.ARROW).name("<warning>◀ Previous").build());
         if (page < totalPages)
-            inventory.setItem(SLOT_NEXT, new ItemBuilder(Material.ARROW).name("<green>Next ▶").build());
+            inventory.setItem(SLOT_NEXT, new ItemBuilder(Material.ARROW).name("<success>Next ▶").build());
 
         int start = (page - 1) * ITEMS_PER_PAGE;
         for (int i = 0; i < ITEMS_PER_PAGE; i++) {
@@ -109,7 +109,7 @@ public class CoinShopEditorCategoryMenu implements BaseMenu {
                 builder = new ItemBuilder(mat).name(ci.name());
             }
 
-            builder.lore("<gray>Price: <gold>" + ci.price(), "", "<yellow>‣ Click to edit");
+            builder.lore("<gray>Price: <primary>" + ci.price(), "", "<warning>‣ Click to edit");
             builder.persistentData("cs_edit_item_id", PersistentDataType.STRING, ci.id());
             inventory.setItem(CONTENT_SLOTS[i], builder.build());
         }

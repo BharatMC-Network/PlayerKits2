@@ -63,7 +63,7 @@ public class CoinShopEditorMainMenu implements BaseMenu {
 
             inventory.setItem(slot, new ItemBuilder(mat)
                 .name(cat.name())
-                .lore("<gray>Category ID: <yellow>" + cat.id(), "", "<yellow>‣ Click to edit items")
+                .lore("<gray>Category ID: <warning>" + cat.id(), "", "<warning>‣ Click to edit items")
                 .persistentData("cs_cat_id", PersistentDataType.STRING, cat.id())
                 .build());
         }

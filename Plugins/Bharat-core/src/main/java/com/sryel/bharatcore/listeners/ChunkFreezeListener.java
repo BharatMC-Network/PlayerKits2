@@ -81,7 +81,7 @@ public class ChunkFreezeListener implements Listener {
             SchedulerUtil.runGlobalDelayed(() -> {
                 if (player.isOnline()) {
                     player.teleport(destination);
-                    CC.send(player, "<yellow><bold>⚠</bold> <gray>Chunk not loaded — you were safely returned to your last position.");
+                    CC.send(player, "<warning><bold>⚠</bold> <gray>Chunk not loaded — you were safely returned to your last position.");
                 }
             }, 1L);
 

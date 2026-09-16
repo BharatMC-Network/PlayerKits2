@@ -26,7 +26,7 @@ public class IgnoreListMenu implements BaseMenu {
 
     public IgnoreListMenu(Player owner) {
         this.owner = owner;
-        this.inventory = Bukkit.createInventory(this, 54, CC.parseMixed("<red>Ignored Players"));
+        this.inventory = Bukkit.createInventory(this, 54, CC.parseMixed("<error>Ignored Players"));
         this.ignoredList = new ArrayList<>();
         
         populate();
@@ -41,12 +41,12 @@ public class IgnoreListMenu implements BaseMenu {
         for (int i = 45; i < 54; i++) inventory.setItem(i, filler);
 
         // Back Button
-        inventory.setItem(49, new ItemBuilder(Material.ARROW).name("<yellow>« Back to Settings").build());
+        inventory.setItem(49, new ItemBuilder(Material.ARROW).name("<warning>« Back to Settings").build());
 
         // Ignored Players
         Set<UUID> ignores = BharatCore.getInstance().getSocialManager().getIgnoreList(owner.getUniqueId());
         if (ignores == null || ignores.isEmpty()) {
-            inventory.setItem(22, new ItemBuilder(Material.BARRIER).name("<red>No Ignored Players").build());
+            inventory.setItem(22, new ItemBuilder(Material.BARRIER).name("<error>No Ignored Players").build());
             return;
         }
 
@@ -62,10 +62,10 @@ public class IgnoreListMenu implements BaseMenu {
             SkullMeta meta = (SkullMeta) head.getItemMeta();
             if (meta != null) {
                 meta.setOwningPlayer(op);
-                meta.displayName(CC.parseMixed("<red>" + (op.getName() != null ? op.getName() : "Unknown")));
+                meta.displayName(CC.parseMixed("<error>" + (op.getName() != null ? op.getName() : "Unknown")));
                 List<net.kyori.adventure.text.Component> lore = new ArrayList<>();
                 lore.add(CC.parseMixed(""));
-                lore.add(CC.parseMixed(" <gray>Status: <red>IGNORED"));
+                lore.add(CC.parseMixed(" <gray>Status: <error>IGNORED"));
                 lore.add(CC.parseMixed(""));
                 lore.add(CC.parseMixed(" <gray>» <white>Click to unignore"));
                 meta.lore(lore);
@@ -96,7 +96,7 @@ public class IgnoreListMenu implements BaseMenu {
         if (listIndex >= 0 && listIndex < ignoredList.size()) {
             UUID target = ignoredList.get(listIndex);
             BharatCore.getInstance().getSocialManager().toggleIgnore(owner.getUniqueId(), target);
-            CC.send(owner, "<green>You have unignored <yellow>" + (Bukkit.getOfflinePlayer(target).getName()) + "<green>.");
+            CC.send(owner, "<success>You have unignored <warning>" + (Bukkit.getOfflinePlayer(target).getName()) + "<success>.");
             populate();
         }
     }
@@ -119,20 +119,20 @@ public class IgnoreListMenu implements BaseMenu {
         
         if (ignores == null || ignores.isEmpty()) {
             form.content("You have no ignored players.");
-            form.button("§eBack to Settings");
+            form.button("<warning>Back to Settings");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> new SettingsMenu(owner).open()));
         } else {
             form.content("Click a player to unignore them.");
-            form.button("§eBack to Settings");
+            form.button("<warning>Back to Settings");
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> new SettingsMenu(owner).open()));
 
             for (UUID uuid : ignores) {
                 OfflinePlayer op = Bukkit.getOfflinePlayer(uuid);
                 String name = op.getName() != null ? op.getName() : "Unknown";
-                form.button("§c" + name + "\n§8Ignored");
+                form.button("<error>" + name + "\n<neutral>Ignored");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                     BharatCore.getInstance().getSocialManager().toggleIgnore(owner.getUniqueId(), uuid);
-                    CC.send(owner, "<green>You have unignored <yellow>" + name + "<green>.");
+                    CC.send(owner, "<success>You have unignored <warning>" + name + "<success>.");
                     new IgnoreListMenu(owner).open();
                 }));
             }

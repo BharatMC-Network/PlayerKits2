@@ -35,11 +35,11 @@ public class PlaytimeMenu implements BaseMenu {
         this.cfg = BharatCore.getInstance().getConfigManager().playtimeRewardsConfig;
 
         if (this.cfg == null) {
-            this.inventory = Bukkit.createInventory(this, 9, CC.parseMixed("<red>Config Not Found"));
+            this.inventory = Bukkit.createInventory(this, 9, CC.parseMixed("<error>Config Not Found"));
             return;
         }
 
-        String title = cfg.getString("menu-title", "&8Playtime Rewards");
+        String title = cfg.getString("menu-title", "<neutral>Playtime Rewards");
         int size = cfg.getInt("menu-size", 54);
 
         this.inventory = Bukkit.createInventory(this, size, CC.parseMixed(title + " (Page " + page + ")"));
@@ -97,16 +97,16 @@ public class PlaytimeMenu implements BaseMenu {
             
             ItemBuilder builder = new ItemBuilder(mat);
             
-            String statusColor = isClaimed ? "&a" : (isAvailable ? "&e" : "&c");
+            String statusColor = isClaimed ? "<success>" : (isAvailable ? "<warning>" : "<error>");
             String statusText = isClaimed ? "Claimed" : (isAvailable ? "Click to Claim" : "Locked");
             
-            builder.name(statusColor + "&lLevel " + level + " &7(" + requiredHours + " Hours)");
+            builder.name(statusColor + "&lLevel " + level + " <neutral>(" + requiredHours + " Hours)");
             
             List<String> lore = new ArrayList<>();
-            lore.add("&7Rewards:");
-            if (money > 0) lore.add(" &8- &a" + BharatCore.getInstance().getEconomyManager().format(money));
-            if (shards > 0) lore.add(" &8- &d" + BharatCore.getInstance().getEconomyManager().formatNumber(shards) + " Shards");
-            if (exp > 0) lore.add(" &8- &b" + BharatCore.getInstance().getEconomyManager().formatNumber(exp) + " EXP Levels");
+            lore.add("<neutral>Rewards:");
+            if (money > 0) lore.add(" <neutral>- <success>" + BharatCore.getInstance().getEconomyManager().format(money));
+            if (shards > 0) lore.add(" <neutral>- &d" + BharatCore.getInstance().getEconomyManager().formatNumber(shards) + " Shards");
+            if (exp > 0) lore.add(" <neutral>- &b" + BharatCore.getInstance().getEconomyManager().formatNumber(exp) + " EXP Levels");
             
             java.util.List<String> customLore = reward.getStringList("custom-lore");
             for (String line : customLore) {
@@ -114,8 +114,8 @@ public class PlaytimeMenu implements BaseMenu {
             }
 
             lore.add("");
-            lore.add("&7Status: " + statusColor + statusText);
-            lore.add("&7Your Playtime: &f" + playtimeHours + " Hours");
+            lore.add("<neutral>Status: " + statusColor + statusText);
+            lore.add("<neutral>Your Playtime: <highlight>" + playtimeHours + " Hours");
             
             builder.lore(lore.toArray(new String[0]));
             
@@ -134,12 +134,12 @@ public class PlaytimeMenu implements BaseMenu {
         }
 
         if (currentPage > 1) {
-            ItemStack prev = new ItemBuilder(Material.ARROW).name("&aPrevious Page").build();
+            ItemStack prev = new ItemBuilder(Material.ARROW).name("<success>Previous Page").build();
             inventory.setItem(45, prev);
         }
 
         if (currentPage < totalPages) {
-            ItemStack next = new ItemBuilder(Material.ARROW).name("&aNext Page").build();
+            ItemStack next = new ItemBuilder(Material.ARROW).name("<success>Next Page").build();
             inventory.setItem(53, next);
         }
     }
@@ -182,12 +182,12 @@ public class PlaytimeMenu implements BaseMenu {
         long playtimeHours = profile.getPlaytimeSeconds() / 3600;
 
         if (profile.hasClaimedPlaytimeLevel(level)) {
-            CC.send(player, "&cYou have already claimed this reward!");
+            CC.send(player, "<error>You have already claimed this reward!");
             return;
         }
 
         if (playtimeHours < requiredHours) {
-            CC.send(player, "&cYou need " + requiredHours + " hours of playtime to claim this reward. You have " + playtimeHours + ".");
+            CC.send(player, "<error>You need " + requiredHours + " hours of playtime to claim this reward. You have " + playtimeHours + ".");
             return;
         }
 
@@ -215,7 +215,7 @@ public class PlaytimeMenu implements BaseMenu {
         profile.addClaimedPlaytimeLevel(level);
         BharatCore.getInstance().getProfileManager().saveProfile(profile);
 
-        CC.send(player, "&aSuccessfully claimed Level " + level + " Playtime Reward!");
+        CC.send(player, "<success>Successfully claimed Level " + level + " Playtime Reward!");
         
         // Refresh Menu
         loadItems();
@@ -261,20 +261,20 @@ public class PlaytimeMenu implements BaseMenu {
             boolean isClaimed = profile.hasClaimedPlaytimeLevel(level);
             boolean isAvailable = !isClaimed && playtimeHours >= requiredHours;
 
-            String statusColor = isClaimed ? "§a" : (isAvailable ? "§e" : "§c");
+            String statusColor = isClaimed ? "<success>" : (isAvailable ? "<warning>" : "<error>");
             String statusText = isClaimed ? "Claimed" : (isAvailable ? "Click to Claim" : "Locked");
 
-            form.button(statusColor + "Level " + level + "\n§8" + requiredHours + " Hours - " + statusText);
+            form.button(statusColor + "Level " + level + "\n<neutral>" + requiredHours + " Hours - " + statusText);
 
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
                 if (isClaimed) {
-                    CC.send(player, "&cYou have already claimed this reward!");
+                    CC.send(player, "<error>You have already claimed this reward!");
                     new PlaytimeMenu(player, page).open();
                     return;
                 }
 
                 if (!isAvailable) {
-                    CC.send(player, "&cYou need " + requiredHours + " hours of playtime to claim this reward. You have " + playtimeHours + ".");
+                    CC.send(player, "<error>You need " + requiredHours + " hours of playtime to claim this reward. You have " + playtimeHours + ".");
                     new PlaytimeMenu(player, page).open();
                     return;
                 }
@@ -302,7 +302,7 @@ public class PlaytimeMenu implements BaseMenu {
                 profile.addClaimedPlaytimeLevel(level);
                 BharatCore.getInstance().getProfileManager().saveProfile(profile);
 
-                CC.send(player, "&aSuccessfully claimed Level " + level + " Playtime Reward!");
+                CC.send(player, "<success>Successfully claimed Level " + level + " Playtime Reward!");
                 new PlaytimeMenu(player, page).open();
             }));
         }

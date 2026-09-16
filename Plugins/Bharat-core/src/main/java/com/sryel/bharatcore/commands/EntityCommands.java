@@ -45,7 +45,7 @@ public class EntityCommands {
                     try {
                         radius = Double.parseDouble(scope);
                     } catch (NumberFormatException e) {
-                        CC.send(sender, "<red>Invalid radius or world name.");
+                        CC.send(sender, "<error>Invalid radius or world name.");
                         return;
                     }
                 }
@@ -105,6 +105,6 @@ public class EntityCommands {
         }
 
         String worldScope = targetWorlds.size() > 1 ? "of <white>all worlds" : "of <white>" + targetWorlds.get(0).getName();
-        CC.send(sender, "<#22deff>CLEANER <color:#666666>• <gray>Removed <#22deff>" + count + " <gray>entities matching <white>" + targetLower + " <gray>in " + worldScope + (radius > 0 ? " <gray>(Radius: <white>" + radius + "<gray>)" : ""));
+        CC.send(sender, "<secondary>CLEANER <color:#666666>• <gray>Removed <secondary>" + count + " <gray>entities matching <white>" + targetLower + " <gray>in " + worldScope + (radius > 0 ? " <gray>(Radius: <white>" + radius + "<gray>)" : ""));
     }
 }

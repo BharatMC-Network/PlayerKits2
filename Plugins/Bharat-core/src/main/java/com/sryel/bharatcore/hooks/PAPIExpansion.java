@@ -248,7 +248,7 @@ public class PAPIExpansion extends PlaceholderExpansion {
             }
             // %bharatcore_team_prefix%
             if (identifier.equalsIgnoreCase("team_prefix")) {
-                return team != null ? "&8[" + team.getTeamColor() + team.getName() + "&8] " : "";
+                return team != null ? "<neutral>[" + team.getTeamColor() + team.getName() + "<neutral>] " : "";
             }
             // %bharatcore_team_leader%
             if (identifier.equalsIgnoreCase("team_leader")) {
@@ -358,9 +358,9 @@ public class PAPIExpansion extends PlaceholderExpansion {
             if (identifier.equalsIgnoreCase("jail_title") && plugin.isModuleEnabled("jail")) {
                 int count = plugin.getJailManager().getJailCount(uuid);
                 if (count >= 10) return "&4[Most Wanted]";
-                if (count >= 6) return "&c[Mob Boss]";
-                if (count >= 3) return "&6[Thief]";
-                if (count >= 1) return "&e[Pickpocket]";
+                if (count >= 6) return "<error>[Mob Boss]";
+                if (count >= 3) return "<primary>[Thief]";
+                if (count >= 1) return "<warning>[Pickpocket]";
                 return "";
             }
 

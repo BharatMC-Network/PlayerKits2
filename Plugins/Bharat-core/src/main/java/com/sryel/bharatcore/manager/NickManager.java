@@ -98,7 +98,7 @@ public class NickManager {
         // 5. Tell TAB plugin to restore their real group
         com.sryel.bharatcore.hooks.TabHook.clearTemporaryGroup(player.getUniqueId());
 
-        CC.send(player, "<dark_gray>» <gray>Your nick has been <red>removed<gray>.");
+        CC.send(player, "<dark_gray>» <gray>Your nick has been <error>removed<gray>.");
         refreshPlayer(player);
     }
 
@@ -178,7 +178,7 @@ public class NickManager {
                 nickTeam.addEntry(player.getName());
 
                 if (notify) {
-                    CC.send(player, "<dark_gray>» <gray>You are now nicked as <green>" + nickName + "<gray>.");
+                    CC.send(player, "<dark_gray>» <gray>You are now nicked as <success>" + nickName + "<gray>.");
                 }
 
                 // --- TAB PLUGIN INTEGRATION ---

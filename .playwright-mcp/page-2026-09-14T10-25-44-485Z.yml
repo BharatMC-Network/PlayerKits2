@@ -1,0 +1,30 @@
+- generic [ref=f4e1]:
+  - generic [ref=f4e2]:
+    - link "← Portal Gateway" [ref=f4e4] [cursor=pointer]:
+      - /url: /
+    - generic [ref=f4e5]:
+      - generic [ref=f4e6]:
+        - heading "Swarajya Carrier Portal" [level=1] [ref=f4e14]
+        - paragraph [ref=f4e15]: Enterprise Zero-Trust Authentication Gateway
+      - generic [ref=f4e16]:
+        - button "Enterprise Client" [ref=f4e17] [cursor=pointer]
+        - button "Carrier NOC / Admin" [active] [ref=f4e18] [cursor=pointer]
+      - generic [ref=f4e19]:
+        - generic [ref=f4e20]:
+          - generic [ref=f4e21]: "Staff Identification Badge #"
+          - textbox [ref=f4e27]: NOC-ENG-04
+        - generic [ref=f4e28]:
+          - generic [ref=f4e29]: Corporate Email Address
+          - textbox [ref=f4e35]: ops.lead@swarajya.net.in
+        - generic [ref=f4e36]:
+          - generic [ref=f4e37]:
+            - generic [ref=f4e38]: Password
+            - button "Forgot?" [ref=f4e39] [cursor=pointer]
+          - generic [ref=f4e40]:
+            - textbox [ref=f4e45]: SwarajyaNOC2026!
+            - button [ref=f4e46] [cursor=pointer]
+        - button "Enter Operations Console" [ref=f4e60] [cursor=pointer]
+      - generic [ref=f4e54]:
+        - generic [ref=f4e55]: New Enterprise Client?
+        - button "Request Portal Provisioning" [ref=f4e56] [cursor=pointer]
+  - alert [ref=f4e57]

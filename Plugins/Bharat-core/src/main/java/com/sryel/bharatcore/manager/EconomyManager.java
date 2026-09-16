@@ -173,12 +173,12 @@ public class EconomyManager {
                         
                         if (type.equalsIgnoreCase("PAY")) {
                             if (sender.equals(uuid.toString())) {
-                                list.add("<red>[" + timestamp + "] SENT " + format(amount) + " to " + getPlayerName(receiver));
+                                list.add("<error>[" + timestamp + "] SENT " + format(amount) + " to " + getPlayerName(receiver));
                             } else {
-                                list.add("<green>[" + timestamp + "] RECEIVED " + format(amount) + " from " + getPlayerName(sender));
+                                list.add("<success>[" + timestamp + "] RECEIVED " + format(amount) + " from " + getPlayerName(sender));
                             }
                         } else {
-                            list.add("<yellow>[" + timestamp + "] " + type + " " + format(amount));
+                            list.add("<warning>[" + timestamp + "] " + type + " " + format(amount));
                         }
                     }
                 }

@@ -177,8 +177,8 @@ public class FlyManager implements Listener {
                         SchedulerUtil.runGlobalTask(() -> {
                             disableFly(p);
                             quotaCutoff.add(uuid);
-                            actionBar(p, "<red>✈ <dark_red>Daily flight limit reached! Buy more time.");
-                            CC.send(p, "<red>Your daily flight time has run out! Purchase more from /coinshop.");
+                            actionBar(p, "<error>✈ <dark_red>Daily flight limit reached! Buy more time.");
+                            CC.send(p, "<error>Your daily flight time has run out! Purchase more from /coinshop.");
                         });
                     }
                 }
@@ -205,13 +205,13 @@ public class FlyManager implements Listener {
                 StringBuilder sb = new StringBuilder();
                 boolean isGod = plugin.getGodManager() != null && plugin.getGodManager().isGod(uuid);
                 if (isGod) {
-                    sb.append("§eGodmode: §f").append(plugin.getGodManager().formatTime(profile.getGodTimeSeconds()));
+                    sb.append("<warning>Godmode: <highlight>").append(plugin.getGodManager().formatTime(profile.getGodTimeSeconds()));
                 }
 
                 String flyStr = buildFlyActionBar(p, profile);
 
                 if (isGod) {
-                    sb.append(" §7| §b").append(net.md_5.bungee.api.ChatColor.stripColor(flyStr).replace("✈", "").trim());
+                    sb.append(" <neutral>| §b").append(net.md_5.bungee.api.ChatColor.stripColor(flyStr).replace("✈", "").trim());
                 } else {
                     sb.append(flyStr);
                 }
@@ -225,38 +225,38 @@ public class FlyManager implements Listener {
 
     /**
      * Builds the action bar fly status string based on daily limit, elapsed, and bank.
-     * - Staff / unlimited: "§7✈ §bUnlimited"
-     * - Daily ok:          "§7✈ §bDaily: 8m 30s §7| Bank: 2h 15m"
-     * - On bank:           "§c✈ §eBank: 2h 15m §7remaining"
-     * - Both low (≤5 min): "§c✈ §4Xm Xs §c— Buy more time!"
-     * - Empty:             "§c✈ §4No time left!"
+     * - Staff / unlimited: "<neutral>✈ §bUnlimited"
+     * - Daily ok:          "<neutral>✈ §bDaily: 8m 30s <neutral>| Bank: 2h 15m"
+     * - On bank:           "<error>✈ <warning>Bank: 2h 15m <neutral>remaining"
+     * - Both low (≤5 min): "<error>✈ §4Xm Xs <error>— Buy more time!"
+     * - Empty:             "<error>✈ §4No time left!"
      */
     private String buildFlyActionBar(Player p, PlayerProfile profile) {
         long daily = getPermissionDailyLimit(p);
-        if (daily == UNLIMITED) return "§7✈ §bUnlimited";
+        if (daily == UNLIMITED) return "<neutral>✈ §bUnlimited";
 
         long elapsed = profile.getFlyTimeElapsed();
         long bank = profile.getFlyTimeBank();
         long dailyRemaining = Math.max(0L, daily - elapsed);
         long total = dailyRemaining + bank;
 
-        if (total <= 0) return "§c✈ §4No time left!";
+        if (total <= 0) return "<error>✈ §4No time left!";
 
         boolean usingBank = dailyRemaining <= 0;
         boolean lowWarning = total <= 300; // ≤ 5 minutes
 
         if (lowWarning) {
-            return "§c✈ §4" + formatTime(total) + " §c— Buy more time!";
+            return "<error>✈ §4" + formatTime(total) + " <error>— Buy more time!";
         }
 
         if (usingBank) {
-            return "§c✈ §eBank: §b" + formatTime(bank) + " §7remaining";
+            return "<error>✈ <warning>Bank: §b" + formatTime(bank) + " <neutral>remaining";
         }
 
         // Both daily + bank available — show both if bank > 0
-        String dailyPart = "§7✈ §bDaily: " + formatTime(dailyRemaining);
+        String dailyPart = "<neutral>✈ §bDaily: " + formatTime(dailyRemaining);
         if (bank > 0) {
-            return dailyPart + " §7| Bank: §b" + formatTime(bank);
+            return dailyPart + " <neutral>| Bank: §b" + formatTime(bank);
         }
         return dailyPart;
     }
@@ -331,17 +331,17 @@ public class FlyManager implements Listener {
         if (p.getAllowFlight()) {
             disableFly(p);
             flightDisabledPreference.add(p.getUniqueId());
-            CC.send(p, "<red>Fly disabled!");
+            CC.send(p, "<error>Fly disabled!");
         } else {
             if (isInCombat(p)) {
-                CC.send(p, "<red>Flight disabled - combat!");
+                CC.send(p, "<error>Flight disabled - combat!");
                 return;
             }
             long daily = getPermissionDailyLimit(p);
             if (daily != UNLIMITED) {
                 PlayerProfile profile = plugin.getProfileManager().getProfile(p.getUniqueId());
                 if (profile != null && getTotalRemaining(p, profile) <= 0) {
-                    CC.send(p, "<red>Your flight time has run out! Buy more time from <yellow>/coinshop<red>.");
+                    CC.send(p, "<error>Your flight time has run out! Buy more time from <warning>/coinshop<error>.");
                     return;
                 }
             }
@@ -349,9 +349,9 @@ public class FlyManager implements Listener {
                 flightDisabledPreference.remove(p.getUniqueId());
                 quotaCutoff.remove(p.getUniqueId());
                 enableFly(p);
-                CC.send(p, "<green>Fly enabled!");
+                CC.send(p, "<success>Fly enabled!");
             } else {
-                CC.send(p, "<red>You cannot fly here!");
+                CC.send(p, "<error>You cannot fly here!");
             }
         }
     }
@@ -404,14 +404,14 @@ public class FlyManager implements Listener {
                 }
                 if (left <= 0) {
                     disableFly(p);
-                    actionBar(p, "<red>Flight cut off!");
+                    actionBar(p, "<error>Flight cut off!");
                     fallProtection.add(uuid);
                     SchedulerUtil.runGlobalDelayed(() -> fallProtection.remove(uuid), fallProtTimeout * 20L);
                     p.playSound(p.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 0.5f);
                     cancelCountdown(p, true);
                     return;
                 }
-                actionBar(p, "<yellow>Leaving area! Fly off in <red>" + left + "s");
+                actionBar(p, "<warning>Leaving area! Fly off in <error>" + left + "s");
                 p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 1f);
                 left--;
             }
@@ -424,7 +424,7 @@ public class FlyManager implements Listener {
         if (t != null) {
             t.cancel();
             if (!silent) {
-                actionBar(p, "<green>Flight stabilized!");
+                actionBar(p, "<success>Flight stabilized!");
                 p.playSound(p.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 0.5f, 1.5f);
             }
         }
@@ -479,10 +479,12 @@ public class FlyManager implements Listener {
     }
 
     private void tagCombat(Player p) {
+        if (p.hasPermission("bharatcore.combat.bypass")) return;
+        
         combatLog.put(p.getUniqueId(), System.currentTimeMillis() + combatDuration * 1000L);
         if (p.getAllowFlight()) {
             disableFly(p);
-            CC.send(p, "<red>Flight disabled - combat!");
+            CC.send(p, "<error>Flight disabled - combat!");
             p.playSound(p.getLocation(), Sound.ENTITY_ITEM_BREAK, 1f, 0.5f);
         }
     }

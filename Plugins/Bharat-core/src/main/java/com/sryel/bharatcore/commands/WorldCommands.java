@@ -25,18 +25,18 @@ public class WorldCommands {
     @Command({"world", "worlds"})
     @CommandPermission("bharatcore.world.admin")
     public void help(CommandSender sender) {
-        CC.send(sender, "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-        CC.send(sender, "  &4&lBharatMC &8» &fWorld Manager");
+        CC.send(sender, "<neutral>&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        CC.send(sender, "  &4&lBharatMC <neutral>» <highlight>World Manager");
         CC.send(sender, "");
-        CC.send(sender, "  &c/world list &8- &7All worlds (loaded / managed / importable)");
-        CC.send(sender, "  &c/world import &e<name> &8[env] [gen] &8- &7Import existing world folder");
-        CC.send(sender, "  &c/world create &e<name> &8[env] [gen] &8- &7Generate a brand-new world");
-        CC.send(sender, "  &c/world load &e<name> &8- &7Load a registered-but-unloaded world");
-        CC.send(sender, "  &c/world unload &e<name> &8- &7Unload (stays registered, reloads on restart)");
-        CC.send(sender, "  &c/world remove &e<name> &8- &7Unload + remove from registry (no restart reload)");
-        CC.send(sender, "  &c/world tp &e<name> &8- &7Teleport to world spawn");
-        CC.send(sender, "  &c/world info &e<name> &8- &7World details");
-        CC.send(sender, "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        CC.send(sender, "  <error>/world list <neutral>- <neutral>All worlds (loaded / managed / importable)");
+        CC.send(sender, "  <error>/world import <warning><name> <neutral>[env] [gen] <neutral>- <neutral>Import existing world folder");
+        CC.send(sender, "  <error>/world create <warning><name> <neutral>[env] [gen] <neutral>- <neutral>Generate a brand-new world");
+        CC.send(sender, "  <error>/world load <warning><name> <neutral>- <neutral>Load a registered-but-unloaded world");
+        CC.send(sender, "  <error>/world unload <warning><name> <neutral>- <neutral>Unload (stays registered, reloads on restart)");
+        CC.send(sender, "  <error>/world remove <warning><name> <neutral>- <neutral>Unload + remove from registry (no restart reload)");
+        CC.send(sender, "  <error>/world tp <warning><name> <neutral>- <neutral>Teleport to world spawn");
+        CC.send(sender, "  <error>/world info <warning><name> <neutral>- <neutral>World details");
+        CC.send(sender, "<neutral>&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     }
 
     // ─── List ─────────────────────────────────────────────────────────────────
@@ -44,30 +44,30 @@ public class WorldCommands {
     @Command({"world list", "worlds list"})
     @CommandPermission("bharatcore.world.admin")
     public void listWorlds(CommandSender sender) {
-        CC.send(sender, "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        CC.send(sender, "<neutral>&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
         CC.send(sender, "  &4&lWorld List");
         CC.send(sender, "");
 
         // Loaded worlds
-        CC.send(sender, "  &fLoaded Worlds:");
+        CC.send(sender, "  <highlight>Loaded Worlds:");
         for (World world : Bukkit.getWorlds()) {
             boolean managed = worldManager.isManaged(world.getName());
-            String tag = managed ? "&a[managed]" : "&7[unmanaged]";
+            String tag = managed ? "<success>[managed]" : "<neutral>[unmanaged]";
             long players = world.getPlayers().stream()
                     .filter(p -> !plugin.getStaffManager().isVanished(p.getUniqueId()))
                     .count();
-            CC.send(sender, "    &8• &f" + world.getName()
-                    + " &8(&7" + world.getEnvironment().name() + "&8) "
-                    + tag + " &8| &7" + players + " player(s)");
+            CC.send(sender, "    <neutral>• <highlight>" + world.getName()
+                    + " <neutral>(<neutral>" + world.getEnvironment().name() + "<neutral>) "
+                    + tag + " <neutral>| <neutral>" + players + " player(s)");
         }
 
         // Registered but currently unloaded
         java.util.List<String> unloaded = worldManager.getUnloadedManagedWorlds();
         if (!unloaded.isEmpty()) {
             CC.send(sender, "");
-            CC.send(sender, "  &eRegistered but Unloaded:");
+            CC.send(sender, "  <warning>Registered but Unloaded:");
             for (String name : unloaded) {
-                CC.send(sender, "    &8• &7" + name + " &c[offline]");
+                CC.send(sender, "    <neutral>• <neutral>" + name + " <error>[offline]");
             }
         }
 
@@ -75,13 +75,13 @@ public class WorldCommands {
         java.util.List<String> importable = worldManager.getImportableWorlds();
         if (!importable.isEmpty()) {
             CC.send(sender, "");
-            CC.send(sender, "  &6Importable (on disk, not managed):");
+            CC.send(sender, "  <primary>Importable (on disk, not managed):");
             for (String name : importable) {
-                CC.send(sender, "    &8• &6" + name + " &8- &7/world import " + name);
+                CC.send(sender, "    <neutral>• <primary>" + name + " <neutral>- <neutral>/world import " + name);
             }
         }
 
-        CC.send(sender, "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        CC.send(sender, "<neutral>&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     }
 
     // ─── Import ───────────────────────────────────────────────────────────────
@@ -92,20 +92,20 @@ public class WorldCommands {
     public void importWorld(CommandSender sender, String name,
                             @Optional World.Environment environment,
                             @Optional String generator) {
-        CC.send(sender, "&eImporting world &f" + name + "&e...");
+        CC.send(sender, "<warning>Importing world <highlight>" + name + "<warning>...");
 
         WorldManager.ImportResult result = worldManager.importWorld(name, environment, generator);
         switch (result) {
             case SUCCESS ->
-                CC.send(sender, "&aWorld &f" + name + " &aimported and loaded! It will auto-load on restart.");
+                CC.send(sender, "<success>World <highlight>" + name + " <success>imported and loaded! It will auto-load on restart.");
             case ALREADY_LOADED_NOW_REGISTERED ->
-                CC.send(sender, "&aWorld &f" + name + " &awas already loaded — now registered in worlds.yml.");
+                CC.send(sender, "<success>World <highlight>" + name + " <success>was already loaded — now registered in worlds.yml.");
             case ALREADY_MANAGED ->
-                CC.send(sender, "&eWorld &f" + name + " &eis already managed by BharatCore.");
+                CC.send(sender, "<warning>World <highlight>" + name + " <warning>is already managed by BharatCore.");
             case FOLDER_NOT_FOUND ->
-                CC.send(sender, "&cNo world folder named &f'" + name + "' &cfound on the server.");
+                CC.send(sender, "<error>No world folder named <highlight>'" + name + "' <error>found on the server.");
             case LOAD_FAILED ->
-                CC.send(sender, "&cWorld folder found but Bukkit failed to load it. Check console for errors.");
+                CC.send(sender, "<error>World folder found but Bukkit failed to load it. Check console for errors.");
         }
     }
 
@@ -118,15 +118,15 @@ public class WorldCommands {
                             @Optional World.Environment environment,
                             @Optional String generator) {
         if (worldManager.isManaged(name) || worldManager.isLoaded(name)) {
-            CC.send(sender, "&cWorld &f" + name + " &calready exists. Use &f/world import&c if it's on disk.");
+            CC.send(sender, "<error>World <highlight>" + name + " <error>already exists. Use <highlight>/world import<error> if it's on disk.");
             return;
         }
-        CC.send(sender, "&eGenerating world &f" + name + "&e... This may freeze the server briefly.");
+        CC.send(sender, "<warning>Generating world <highlight>" + name + "<warning>... This may freeze the server briefly.");
         boolean success = worldManager.createWorld(name, environment, generator);
         if (success) {
-            CC.send(sender, "&aWorld &f" + name + " &acreated and registered!");
+            CC.send(sender, "<success>World <highlight>" + name + " <success>created and registered!");
         } else {
-            CC.send(sender, "&cFailed to create world &f" + name + "&c. Check console for errors.");
+            CC.send(sender, "<error>Failed to create world <highlight>" + name + "<error>. Check console for errors.");
         }
     }
 
@@ -136,17 +136,17 @@ public class WorldCommands {
     @CommandPermission("bharatcore.world.admin")
     @Description("Load a registered-but-currently-unloaded world")
     public void loadWorld(CommandSender sender, @Suggest("@worlds") String name) {
-        CC.send(sender, "&eLoading world &f" + name + "&e...");
+        CC.send(sender, "<warning>Loading world <highlight>" + name + "<warning>...");
         WorldManager.LoadResult result = worldManager.loadWorld(name);
         switch (result) {
             case SUCCESS ->
-                CC.send(sender, "&aWorld &f" + name + " &ais now loaded!");
+                CC.send(sender, "<success>World <highlight>" + name + " <success>is now loaded!");
             case ALREADY_LOADED ->
-                CC.send(sender, "&eWorld &f" + name + " &eis already loaded.");
+                CC.send(sender, "<warning>World <highlight>" + name + " <warning>is already loaded.");
             case NOT_REGISTERED ->
-                CC.send(sender, "&cWorld &f'" + name + "' &cis not registered. Use &f/world import &cto add it first.");
+                CC.send(sender, "<error>World <highlight>'" + name + "' <error>is not registered. Use <highlight>/world import <error>to add it first.");
             case FAILED ->
-                CC.send(sender, "&cFailed to load world &f" + name + "&c. Check console for errors.");
+                CC.send(sender, "<error>Failed to load world <highlight>" + name + "<error>. Check console for errors.");
         }
     }
 
@@ -157,19 +157,19 @@ public class WorldCommands {
     @Description("Unload a world at runtime — stays registered, reloads on next restart")
     public void unloadWorld(CommandSender sender, @Suggest("@worlds") String name) {
         if (Bukkit.getWorlds().get(0).getName().equalsIgnoreCase(name)) {
-            CC.send(sender, "&cCannot unload the default server world!");
+            CC.send(sender, "<error>Cannot unload the default server world!");
             return;
         }
         WorldManager.UnloadResult result = worldManager.unloadWorld(name);
         switch (result) {
             case SUCCESS ->
-                CC.send(sender, "&aWorld &f" + name + " &aunloaded. &7It will reload automatically on next restart.");
+                CC.send(sender, "<success>World <highlight>" + name + " <success>unloaded. <neutral>It will reload automatically on next restart.");
             case NOT_LOADED ->
-                CC.send(sender, "&eWorld &f" + name + " &eis not currently loaded.");
+                CC.send(sender, "<warning>World <highlight>" + name + " <warning>is not currently loaded.");
             case DEFAULT_WORLD ->
-                CC.send(sender, "&cCannot unload the default server world!");
+                CC.send(sender, "<error>Cannot unload the default server world!");
             case FAILED ->
-                CC.send(sender, "&cFailed to unload &f" + name + "&c. Players may still be inside.");
+                CC.send(sender, "<error>Failed to unload <highlight>" + name + "<error>. Players may still be inside.");
         }
     }
 
@@ -180,15 +180,15 @@ public class WorldCommands {
     @Description("Unload world and remove from registry — will NOT reload on restart")
     public void removeWorld(CommandSender sender, @Suggest("@worlds") String name) {
         if (Bukkit.getWorlds().get(0).getName().equalsIgnoreCase(name)) {
-            CC.send(sender, "&cCannot remove the default server world!");
+            CC.send(sender, "<error>Cannot remove the default server world!");
             return;
         }
         boolean success = worldManager.removeWorld(name);
         if (success) {
-            CC.send(sender, "&aWorld &f" + name + " &aremoved from registry and unloaded.");
-            CC.send(sender, "&7&oNote: World files are still on disk. Delete the folder manually if needed.");
+            CC.send(sender, "<success>World <highlight>" + name + " <success>removed from registry and unloaded.");
+            CC.send(sender, "<neutral>&oNote: World files are still on disk. Delete the folder manually if needed.");
         } else {
-            CC.send(sender, "&cWorld &f'" + name + "' &cis not managed by BharatCore.");
+            CC.send(sender, "<error>World <highlight>'" + name + "' <error>is not managed by BharatCore.");
         }
     }
 
@@ -199,11 +199,11 @@ public class WorldCommands {
     public void teleportToWorld(Player player, @Suggest("@worlds") String worldName) {
         World world = Bukkit.getWorld(worldName);
         if (world == null) {
-            CC.send(player, "&cWorld &f'" + worldName + "' &cis not loaded!");
+            CC.send(player, "<error>World <highlight>'" + worldName + "' <error>is not loaded!");
             return;
         }
         player.teleport(world.getSpawnLocation());
-        CC.send(player, "&aTeleported to &f" + world.getName() + "&a.");
+        CC.send(player, "<success>Teleported to <highlight>" + world.getName() + "<success>.");
     }
 
     // ─── Info ─────────────────────────────────────────────────────────────────
@@ -214,30 +214,30 @@ public class WorldCommands {
         World world = Bukkit.getWorld(worldName);
         boolean managed = worldManager.isManaged(worldName);
 
-        CC.send(sender, "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-        CC.send(sender, "  &4&lWorld Info &8» &f" + worldName);
+        CC.send(sender, "<neutral>&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        CC.send(sender, "  &4&lWorld Info <neutral>» <highlight>" + worldName);
         CC.send(sender, "");
 
         if (world == null) {
-            CC.send(sender, "  &cStatus: &fUnloaded");
-            CC.send(sender, "  &cRegistered: &f" + (managed ? "&aYes" : "&cNo"));
+            CC.send(sender, "  <error>Status: <highlight>Unloaded");
+            CC.send(sender, "  <error>Registered: <highlight>" + (managed ? "<success>Yes" : "<error>No"));
         } else {
-            CC.send(sender, "  &7Status: &aLoaded");
-            CC.send(sender, "  &7Registered: &f" + (managed ? "&aYes (worlds.yml)" : "&eNo (unmanaged)"));
-            CC.send(sender, "  &7Environment: &f" + world.getEnvironment().name());
-            CC.send(sender, "  &7Seed: &f" + world.getSeed());
-            CC.send(sender, "  &7Time: &f" + world.getTime());
-            CC.send(sender, "  &7Players: &f" + world.getPlayers().stream()
+            CC.send(sender, "  <neutral>Status: <success>Loaded");
+            CC.send(sender, "  <neutral>Registered: <highlight>" + (managed ? "<success>Yes (worlds.yml)" : "<warning>No (unmanaged)"));
+            CC.send(sender, "  <neutral>Environment: <highlight>" + world.getEnvironment().name());
+            CC.send(sender, "  <neutral>Seed: <highlight>" + world.getSeed());
+            CC.send(sender, "  <neutral>Time: <highlight>" + world.getTime());
+            CC.send(sender, "  <neutral>Players: <highlight>" + world.getPlayers().stream()
                     .filter(p -> !plugin.getStaffManager().isVanished(p.getUniqueId()))
                     .count());
-            CC.send(sender, "  &7Difficulty: &f" + world.getDifficulty().name());
-            CC.send(sender, "  &7PvP: &f" + world.getPVP());
-            CC.send(sender, "  &7Spawn: &f"
+            CC.send(sender, "  <neutral>Difficulty: <highlight>" + world.getDifficulty().name());
+            CC.send(sender, "  <neutral>PvP: <highlight>" + world.getPVP());
+            CC.send(sender, "  <neutral>Spawn: <highlight>"
                     + (int) world.getSpawnLocation().getX() + ", "
                     + (int) world.getSpawnLocation().getY() + ", "
                     + (int) world.getSpawnLocation().getZ());
         }
-        CC.send(sender, "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        CC.send(sender, "<neutral>&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
     }
 
     // ─── Delete (legacy alias) ────────────────────────────────────────────────

@@ -49,14 +49,14 @@ public class PlaytimeCommand {
         String finalTime = timeString.toString().trim();
         
         if (p.equals(player)) {
-            CC.send(player, "&8» &bYour Playtime: &f" + finalTime);
+            CC.send(player, "<neutral>» &bYour Playtime: <highlight>" + finalTime);
             if (player != null) {
                 com.sryel.bharatcore.utils.SchedulerUtil.runSync(() -> {
                     new com.sryel.bharatcore.gui.PlaytimeMenu(player, 1).open();
                 });
             }
         } else {
-            CC.send(player, "&8» &b" + p.getName() + "'s Playtime: &f" + finalTime);
+            CC.send(player, "<neutral>» &b" + p.getName() + "'s Playtime: <highlight>" + finalTime);
         }
     }
 }

@@ -37,7 +37,7 @@ public class PingCommand {
             p.sendActionBar(CC.parseMixed(msg));
             p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1f);
         } else {
-            CC.send(sender, "<red>Console doesn't have a ping!");
+            CC.send(sender, "<error>Console doesn't have a ping!");
         }
     }
 }

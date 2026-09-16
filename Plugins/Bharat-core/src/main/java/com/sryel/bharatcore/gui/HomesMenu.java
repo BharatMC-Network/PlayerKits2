@@ -242,7 +242,7 @@ public class HomesMenu implements BaseMenu {
 
         // --- Handle Locked Slots ---
         if (clicked.getType() == Material.GRAY_BED) {
-            CC.send(viewer, "<red>You need to upgrade your rank to unlock this home slot!");
+            CC.send(viewer, "<error>You need to upgrade your rank to unlock this home slot!");
             viewer.playSound(viewer.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1f, 1f);
         }
 
@@ -307,7 +307,7 @@ public class HomesMenu implements BaseMenu {
             if (slot.isLocked) {
                 buttons.add(new com.sryel.bharatcore.utils.DialogManager.ButtonData("lock_" + slot.hashCode(), "  🔒 Locked Slot  ", net.kyori.adventure.text.format.NamedTextColor.DARK_RED));
                 actions.put("lock_" + slot.hashCode(), () -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
-                    CC.send(viewer, "<red>You need to upgrade your rank to unlock this home slot!");
+                    CC.send(viewer, "<error>You need to upgrade your rank to unlock this home slot!");
                     viewer.playSound(viewer.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1f, 1f);
                 }));
             } else if (slot.isSet) {
@@ -380,7 +380,7 @@ public class HomesMenu implements BaseMenu {
 
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("§eTeleport to Spawn");
+        form.button("<warning>Teleport to Spawn");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
             viewer.performCommand("spawn");
             viewer.playSound(viewer.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
@@ -388,13 +388,13 @@ public class HomesMenu implements BaseMenu {
 
         for (HomeSlot slot : allSlots) {
             if (slot.isLocked) {
-                form.button("§4Locked Slot\n§8Upgrade rank to unlock");
+                form.button("§4Locked Slot\n<neutral>Upgrade rank to unlock");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
-                    CC.send(viewer, "<red>You need to upgrade your rank to unlock this home slot!");
+                    CC.send(viewer, "<error>You need to upgrade your rank to unlock this home slot!");
                     viewer.playSound(viewer.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1f, 1f);
                 }));
             } else if (slot.isSet) {
-                form.button("§c" + slot.name.toUpperCase() + "\n§8" + slot.loc.getWorld().getName() + " (" + slot.loc.getBlockX() + ", " + slot.loc.getBlockY() + ", " + slot.loc.getBlockZ() + ")");
+                form.button("<error>" + slot.name.toUpperCase() + "\n<neutral>" + slot.loc.getWorld().getName() + " (" + slot.loc.getBlockX() + ", " + slot.loc.getBlockY() + ", " + slot.loc.getBlockZ() + ")");
                 actions.add(() -> {
                     // Open a sub-menu for this home
                     org.geysermc.cumulus.form.SimpleForm.Builder subForm = org.geysermc.cumulus.form.SimpleForm.builder()
@@ -403,20 +403,20 @@ public class HomesMenu implements BaseMenu {
                     
                     List<Runnable> subActions = new ArrayList<>();
                     
-                    subForm.button("§aTeleport");
+                    subForm.button("<success>Teleport");
                     subActions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                         Location loc = manager.getHome(target.getUniqueId(), slot.name);
                         if (loc != null) manager.teleportWithDelay(viewer, loc);
                     }));
 
-                    subForm.button("§cDelete Home");
+                    subForm.button("<error>Delete Home");
                     subActions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                         manager.deleteHome(target.getUniqueId(), slot.name);
                         CC.send(viewer, "<#FF4B4B>✔ Home '<white>" + slot.name + "<#FF4B4B>' deleted successfully.");
                         viewer.playSound(viewer.getLocation(), Sound.ENTITY_ITEM_BREAK, 1f, 1f);
                     }));
 
-                    subForm.button("§8Back");
+                    subForm.button("<neutral>Back");
                     subActions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockForm()));
 
                     subForm.validResultHandler((f, response) -> {
@@ -429,7 +429,7 @@ public class HomesMenu implements BaseMenu {
                     com.sryel.bharatcore.utils.FloodgateUtil.sendForm(viewer, subForm.build());
                 });
             } else {
-                form.button("§8Empty Home Slot\n§7Click to set home");
+                form.button("<neutral>Empty Home Slot\n<neutral>Click to set home");
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                     int nextNum = manager.getHomes(target.getUniqueId()).size() + 1;
                     String defaultName = "home" + nextNum;

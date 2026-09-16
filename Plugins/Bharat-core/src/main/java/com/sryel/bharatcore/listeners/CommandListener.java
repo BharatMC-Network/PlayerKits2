@@ -36,14 +36,10 @@ public class CommandListener implements Listener {
         if (plugin.isModuleEnabled("combat") && plugin.getCombatManager() != null) {
             if (plugin.getCombatManager().isInCombat(player.getUniqueId())) {
                 String cmd = message.split(" ")[0].toLowerCase();
-                java.util.List<String> whitelist = plugin.getConfig().getStringList("combat.whitelisted-commands");
-                if (whitelist.isEmpty()) {
-                    whitelist = java.util.Arrays.asList("/msg", "/r", "/reply", "/m", "/w", "/tell");
-                }
                 
-                if (!whitelist.contains(cmd)) {
+                if (!plugin.getCombatManager().isCommandWhitelisted(cmd)) {
                     event.setCancelled(true);
-                    CC.send(player, "<red>You cannot use this command while in combat!");
+                    CC.send(player, "<error>You cannot use this command while in combat!");
                     return;
                 }
             }

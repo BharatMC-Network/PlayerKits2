@@ -19,7 +19,7 @@ public class NightVisionCommand {
     @CommandPermission("bharatcore.nv")
     public void nightVision(Player player) {
         if (!plugin.isModuleEnabled("nightvision")) {
-            CC.send(player, "<red>The night vision module is disabled.");
+            CC.send(player, "<error>The night vision module is disabled.");
             return;
         }
 

@@ -43,7 +43,7 @@ public class AFKZoneManager {
             final boolean requireMovement = BharatCore.getInstance().getConfig().getBoolean("afk-zone-settings.require-movement", true);
             final String enterMsg = BharatCore.getInstance().getConfig().getString("afk-zone-settings.enter-message", "<#7AFB00>Entering AFK Zone");
             final String leaveMsg = BharatCore.getInstance().getConfig().getString("afk-zone-settings.leave-message", "<#FF4B4B>Leaving AFK Zone");
-            final String progressMsg = BharatCore.getInstance().getConfig().getString("afk-zone-settings.actionbar-progress", "<#A303F9>Earned: <white>+{shards} Shards");
+            final String progressMsg = BharatCore.getInstance().getConfig().getString("afk-zone-settings.actionbar-progress", "<primary>Earned: <white>+{shards} Shards");
             final String titleMsg = BharatCore.getInstance().getConfig().getString("afk-zone-settings.title-timer", "");
             final String subtitleMsg = BharatCore.getInstance().getConfig().getString("afk-zone-settings.subtitle-timer", "<gray>Reward in: <white>{timer}");
 
@@ -91,7 +91,7 @@ public class AFKZoneManager {
                         Location lastLoc = lastPositions.get(p.getUniqueId());
                         
                         if (lastLoc != null && lastLoc.getWorld().equals(playerLoc.getWorld()) && lastLoc.distanceSquared(playerLoc) < 0.0001) {
-                            String moveWarning = BharatCore.getInstance().getConfig().getString("afk-zone-settings.move-warning-message", "<red>⚠ Please move to continue earning rewards!");
+                            String moveWarning = BharatCore.getInstance().getConfig().getString("afk-zone-settings.move-warning-message", "<error>⚠ Please move to continue earning rewards!");
                             CC.sendActionBar(p, moveWarning);
                             // Don't update lastPositions here, keep the old one until they move
                             continue;

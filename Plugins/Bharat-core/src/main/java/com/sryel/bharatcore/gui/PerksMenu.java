@@ -122,31 +122,31 @@ public class PerksMenu implements BaseMenu {
         if (page > 1 && config.contains("prev-page")) {
             inventory.setItem(config.getInt("prev-page.slot", 48), 
                 new ItemBuilder(Material.matchMaterial(config.getString("prev-page.material", "ARROW")))
-                .name(config.getString("prev-page.name", "<red>Previous Page")).build());
+                .name(config.getString("prev-page.name", "<error>Previous Page")).build());
         }
 
         if (page < maxPage && config.contains("next-page")) {
             inventory.setItem(config.getInt("next-page.slot", 50), 
                 new ItemBuilder(Material.matchMaterial(config.getString("next-page.material", "ARROW")))
-                .name(config.getString("next-page.name", "<green>Next Page")).build());
+                .name(config.getString("next-page.name", "<success>Next Page")).build());
         }
 
         if (config.contains("close-button")) {
             inventory.setItem(config.getInt("close-button.slot", 49), 
                 new ItemBuilder(Material.matchMaterial(config.getString("close-button.material", "BARRIER")))
-                .name(config.getString("close-button.name", "<red>Close")).build());
+                .name(config.getString("close-button.name", "<error>Close")).build());
         }
 
         // Filter Toggle Button
         int toggleSlot = config.getInt("toggle-button.slot", 46);
         if (showAll) {
             inventory.setItem(toggleSlot, new ItemBuilder(Material.GRAY_DYE)
-                    .name("<yellow><bold>SHOW UNLOCKED PERKS")
-                    .lore("<gray>Current: <white>Showing All", "<yellow>Click to show only unlocked perks!").build());
+                    .name("<warning><bold>SHOW UNLOCKED PERKS")
+                    .lore("<gray>Current: <white>Showing All", "<warning>Click to show only unlocked perks!").build());
         } else {
             inventory.setItem(toggleSlot, new ItemBuilder(Material.LIME_DYE)
-                    .name("<green><bold>SHOW ALL PERKS")
-                    .lore("<gray>Current: <white>Unlocked Only", "<yellow>Click to show all perks!").build());
+                    .name("<success><bold>SHOW ALL PERKS")
+                    .lore("<gray>Current: <white>Unlocked Only", "<warning>Click to show all perks!").build());
         }
 
         // Populate Items for this page
@@ -269,7 +269,7 @@ public class PerksMenu implements BaseMenu {
                 player.closeInventory();
                 BharatCore.getInstance().getCoinShopManager().executeCommands(player, clickCommands);
             } else {
-                CC.send(player, "<green>You have already unlocked the " + perkNode.getString("name", perkId) + " perk!");
+                CC.send(player, "<success>You have already unlocked the " + perkNode.getString("name", perkId) + " perk!");
                 player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1f, 1f);
             }
         } else {
@@ -302,7 +302,7 @@ public class PerksMenu implements BaseMenu {
                     com.sryel.bharatcore.utils.SchedulerUtil.runSync(this::open);
                 });
             } else {
-                CC.send(player, "<red>You do not have permission to use this perk!");
+                CC.send(player, "<error>You do not have permission to use this perk!");
                 player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
             }
         }
@@ -328,7 +328,7 @@ public class PerksMenu implements BaseMenu {
 
         java.util.List<Runnable> actions = new java.util.ArrayList<>();
 
-        form.button(showAll ? "§aShow Unlocked Only" : "§eShow All Perks");
+        form.button(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Perks");
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> new PerksMenu(player, 1, !showAll).open()));
 
         for (String perkId : filteredPerks) {
@@ -339,10 +339,10 @@ public class PerksMenu implements BaseMenu {
             String displayName = CC.stripAll(perkNode.getString("name", perkId + " Perk"));
 
             if (hasPerm) {
-                form.button("§a[✔] " + displayName + "\n§8Unlocked");
+                form.button("<success>[✔] " + displayName + "\n<neutral>Unlocked");
             } else {
                 int price = perkNode.getInt("price", 0);
-                form.button(displayName + "\n§6Price: " + price + " Coins");
+                form.button(displayName + "\n<primary>Price: " + price + " Coins");
             }
 
             actions.add(() -> {
@@ -352,7 +352,7 @@ public class PerksMenu implements BaseMenu {
                         if (!clickCommands.isEmpty()) {
                             BharatCore.getInstance().getCoinShopManager().executeCommands(player, clickCommands);
                         } else {
-                            CC.send(player, "<green>You have already unlocked the " + perkNode.getString("name", perkId) + " perk!");
+                            CC.send(player, "<success>You have already unlocked the " + perkNode.getString("name", perkId) + " perk!");
                             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1f, 1f);
                         }
                     });
@@ -386,7 +386,7 @@ public class PerksMenu implements BaseMenu {
                         });
                     } else {
                         com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
-                            CC.send(player, "<red>You do not have permission to use this perk!");
+                            CC.send(player, "<error>You do not have permission to use this perk!");
                             player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
                         });
                     }

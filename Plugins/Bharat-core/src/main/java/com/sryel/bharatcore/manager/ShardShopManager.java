@@ -68,7 +68,7 @@ public class ShardShopManager {
 
         double balance = plugin.getShardsManager().getShards(player.getUniqueId());
         if (balance < item.price) {
-            CC.send(player, "<red>✗ You don't have enough Shards! Need: <white>" + plugin.getShardsManager().format(item.price));
+            CC.send(player, "<error>✗ You don't have enough Shards! Need: <white>" + plugin.getShardsManager().format(item.price));
             return;
         }
 
@@ -103,7 +103,7 @@ public class ShardShopManager {
             ItemStack is = new ItemStack(material);
             ItemMeta meta = is.getItemMeta();
             if (meta != null) {
-                meta.setDisplayName(CC.toLegacy(CC.parseMixed(displayName != null ? displayName : "<yellow>" + material.name())));
+                meta.setDisplayName(CC.toLegacy(CC.parseMixed(displayName != null ? displayName : "<warning>" + material.name())));
                 List<String> lore = new ArrayList<>();
                 lore.add("");
                 lore.add(CC.toLegacy(CC.parseMixed("<gray>Price: <#FFE474>" + price + " Shards")));

@@ -45,30 +45,30 @@ public class TeamCommands {
     @Subcommand("help")
     @Description("Show team commands help")
     public void help(Player p) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         CC.send(p, "&b&lTeam Commands Help");
-        CC.send(p, "&f/team &7- Open team info or list");
-        CC.send(p, "&f/team info &7- View your team info");
-        CC.send(p, "&f/team create <name> &7- Create a team");
-        CC.send(p, "&f/team invite <player> &7- Invite someone");
-        CC.send(p, "&f/team join <team> &7- Join an open team");
-        CC.send(p, "&f/team home &7- Teleport to team home");
-        CC.send(p, "&f/team msg <message> &7- Team chat");
-        CC.send(p, "&f/team chat &7- Toggle team chat mode");
-        CC.send(p, "&f/team leave &7- Leave your team");
-        CC.send(p, "&f/team list &7- View all teams");
-        CC.send(p, "&f/team promote <player> &7- Promote member");
-        CC.send(p, "&f/team demote <player> &7- Demote member");
-        CC.send(p, "&f/team safepvp &7- Toggle friendly fire");
-        CC.send(p, "&f/team rename <name> &7- Rename the team");
-        CC.send(p, "&f/team open/close &7- Toggle team access");
-        CC.send(p, "&f/team ec &7- Open team enderchest");
-        CC.send(p, "&f/team ally <team> &7- Send an ally request");
-        CC.send(p, "&f/team ally accept <team> &7- Accept an ally request");
-        CC.send(p, "&f/team ally remove <team> &7- Break an alliance");
-        CC.send(p, "&f/team ally list &7- View current allies");
-        CC.send(p, "&f/team allychat <msg> &7- Message allied teams");
-        CC.send(p, "&f/team sos &7- Request help from your team");
+        CC.send(p, "<highlight>/team <neutral>- Open team info or list");
+        CC.send(p, "<highlight>/team info <neutral>- View your team info");
+        CC.send(p, "<highlight>/team create <name> <neutral>- Create a team");
+        CC.send(p, "<highlight>/team invite <player> <neutral>- Invite someone");
+        CC.send(p, "<highlight>/team join <team> <neutral>- Join an open team");
+        CC.send(p, "<highlight>/team home <neutral>- Teleport to team home");
+        CC.send(p, "<highlight>/team msg <message> <neutral>- Team chat");
+        CC.send(p, "<highlight>/team chat <neutral>- Toggle team chat mode");
+        CC.send(p, "<highlight>/team leave <neutral>- Leave your team");
+        CC.send(p, "<highlight>/team list <neutral>- View all teams");
+        CC.send(p, "<highlight>/team promote <player> <neutral>- Promote member");
+        CC.send(p, "<highlight>/team demote <player> <neutral>- Demote member");
+        CC.send(p, "<highlight>/team safepvp <neutral>- Toggle friendly fire");
+        CC.send(p, "<highlight>/team rename <name> <neutral>- Rename the team");
+        CC.send(p, "<highlight>/team open/close <neutral>- Toggle team access");
+        CC.send(p, "<highlight>/team ec <neutral>- Open team enderchest");
+        CC.send(p, "<highlight>/team ally <team> <neutral>- Send an ally request");
+        CC.send(p, "<highlight>/team ally accept <team> <neutral>- Accept an ally request");
+        CC.send(p, "<highlight>/team ally remove <team> <neutral>- Break an alliance");
+        CC.send(p, "<highlight>/team ally list <neutral>- View current allies");
+        CC.send(p, "<highlight>/team allychat <msg> <neutral>- Message allied teams");
+        CC.send(p, "<highlight>/team sos <neutral>- Request help from your team");
     }
 
     @Subcommand("msg")
@@ -76,7 +76,7 @@ public class TeamCommands {
     public void msg(Player p, String message) {
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, "<red>You are not in a team.");
+            CC.send(p, "<error>You are not in a team.");
             return;
         }
         team.broadcast("<#7AFB00>[Team Chat] <white>" + p.getName() + ": <gray>" + message);
@@ -87,7 +87,7 @@ public class TeamCommands {
     public void allychat(Player p, String message) {
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, "<red>You are not in a team.");
+            CC.send(p, "<error>You are not in a team.");
             return;
         }
         
@@ -107,7 +107,7 @@ public class TeamCommands {
     public void sos(Player p) {
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, "<red>You are not in a team.");
+            CC.send(p, "<error>You are not in a team.");
             return;
         }
 
@@ -115,23 +115,23 @@ public class TeamCommands {
         long last = sosCooldowns.getOrDefault(p.getUniqueId(), 0L);
         if (now - last < 60000L) {
             long remaining = (60000L - (now - last)) / 1000L;
-            CC.send(p, "<red>You must wait " + remaining + " seconds before sending another SOS.");
+            CC.send(p, "<error>You must wait " + remaining + " seconds before sending another SOS.");
             return;
         }
 
         sosCooldowns.put(p.getUniqueId(), now);
-        CC.send(p, "<green>SOS alert sent to your team!");
+        CC.send(p, "<success>SOS alert sent to your team!");
 
         Location loc = p.getLocation();
         String world = loc.getWorld() != null ? loc.getWorld().getName() : "Unknown";
         
-        net.kyori.adventure.text.Component alert1 = CC.parseMixed("<red><bold>⚠ ALERT ⚠</bold>");
+        net.kyori.adventure.text.Component alert1 = CC.parseMixed("<error><bold>⚠ ALERT ⚠</bold>");
         net.kyori.adventure.text.Component alert2 = CC.parseMixed("<white>" + p.getName() + " <gray>needs immediate assistance!")
             .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/tpa " + p.getName()))
-            .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(CC.parseMixed("<green>Click to teleport")));
+            .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(CC.parseMixed("<success>Click to teleport")));
         net.kyori.adventure.text.Component alert3 = CC.parseMixed("<gray>Location: <white>" + world + " (" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ() + ")")
             .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/tpa " + p.getName()))
-            .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(CC.parseMixed("<green>Click to teleport")));
+            .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(CC.parseMixed("<success>Click to teleport")));
 
         for (UUID memberId : team.getAllMembers()) {
             if (memberId.equals(p.getUniqueId())) continue;
@@ -150,7 +150,7 @@ public class TeamCommands {
     public void chat(Player p) {
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, "<red>You must be in a team to toggle team chat.");
+            CC.send(p, "<error>You must be in a team to toggle team chat.");
             return;
         }
         com.sryel.bharatcore.model.PlayerProfile profile = plugin.getProfileManager().getProfile(p.getUniqueId());
@@ -162,7 +162,7 @@ public class TeamCommands {
         if (newState) {
             CC.send(p, "<#7AFB00>Team Chat enabled. All your messages will now be sent to your team.");
         } else {
-            CC.send(p, "<red>Team Chat disabled. Your messages are now global.");
+            CC.send(p, "<error>Team Chat disabled. Your messages are now global.");
         }
     }
 
@@ -178,75 +178,75 @@ public class TeamCommands {
         if (name == null || name.isEmpty()) {
             com.sryel.bharatcore.utils.DialogManager.showTextInput(p, "CREATE TEAM", "Enter your team name:", "", (input) -> {
                 if (input == null || input.isEmpty()) {
-                    CC.send(p, plugin.getConfig().getString("team-settings.prefix", "&8» ") + "&cTeam name cannot be empty.");
+                    CC.send(p, plugin.getConfig().getString("team-settings.prefix", "<neutral>» ") + "<error>Team name cannot be empty.");
                     return;
                 }
                 p.performCommand("team create " + input);
             }, null);
             return;
         }
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         String regex = plugin.getConfig().getString("team-settings.name-regex", "^[a-zA-Z]+$");
         int maxLength = plugin.getConfig().getInt("team-settings.max-name-length", 12);
 
         if (!name.matches(regex)) {
-            CC.send(p, prefix + "&cTeam names must follow the pattern: " + regex);
+            CC.send(p, prefix + "<error>Team names must follow the pattern: " + regex);
             return;
         }
         if (name.length() > maxLength) {
-            CC.send(p, prefix + "&cTeam names cannot exceed " + maxLength + " characters.");
+            CC.send(p, prefix + "<error>Team names cannot exceed " + maxLength + " characters.");
             return;
         }
 
         for (String word : plugin.getConfigManager().teamForbiddenWords) {
             if (name.toLowerCase().contains(word.toLowerCase())) {
-                CC.send(p, prefix + "&cThat team name contains forbidden words.");
+                CC.send(p, prefix + "<error>That team name contains forbidden words.");
                 return;
             }
         }
 
         if (manager.getTeamByName(name) != null) {
-            CC.send(p, prefix + "&cThat team name is already taken.");
+            CC.send(p, prefix + "<error>That team name is already taken.");
             return;
         }
         if (manager.getTeam(p.getUniqueId()) != null) {
-            CC.send(p, prefix + "&cYou are already in a team.");
+            CC.send(p, prefix + "<error>You are already in a team.");
             return;
         }
 
         manager.createTeam(p.getUniqueId(), name);
-        CC.send(p, prefix + "&aTeam '&f" + name + "&a' created! You are the leader.");
+        CC.send(p, prefix + "<success>Team '<highlight>" + name + "<success>' created! You are the leader.");
     }
 
     @Subcommand("invite")
     @Description("Invite a player to your team")
     public void invite(Player p, @Suggest("@players") Player target) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.isModerator(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly moderators can invite players.");
+            CC.send(p, prefix + "<error>Only moderators can invite players.");
             return;
         }
 
         int max = plugin.getTeamManager().getTotalLimit(team);
         if (team.getRoles().size() >= max) {
-            CC.send(p, prefix + "&cYour team is full! (Limit: " + max + ")");
+            CC.send(p, prefix + "<error>Your team is full! (Limit: " + max + ")");
             return;
         }
 
         if (manager.getTeam(target.getUniqueId()) != null) {
-            CC.send(p, prefix + "&cThat player is already in a team.");
+            CC.send(p, prefix + "<error>That player is already in a team.");
             return;
         }
 
         manager.invitePlayer(team.getLeader(), target.getUniqueId());
-        CC.send(p, prefix + "&aYou invited &f" + target.getName() + " &ato join your team.");
+        CC.send(p, prefix + "<success>You invited <highlight>" + target.getName() + " <success>to join your team.");
         CC.send(target,
-                prefix + "<yellow>" + p.getName() + " <gray>invited you to join <white>" + team.getName() + "<gray>.");
+                prefix + "<warning>" + p.getName() + " <gray>invited you to join <white>" + team.getName() + "<gray>.");
         CC.send(target, "  <click:run_command:/team accept " + p.getName()
-                + "><hover:show_text:'<green>Accept Invitation'><green><bold><u>ACCEPT</u></bold></green></hover></click>    " +
+                + "><hover:show_text:'<success>Accept Invitation'><success><bold><u>ACCEPT</u></bold></green></hover></click>    " +
                 "<click:run_command:/team deny " + p.getName()
-                + "><hover:show_text:'<red>Decline Invitation'><red><bold><u>DECLINE</u></bold></red></hover></click>    " +
+                + "><hover:show_text:'<error>Decline Invitation'><error><bold><u>DECLINE</u></bold></red></hover></click>    " +
                 "<click:run_command:/team deny " + p.getName() // Deny acts as ignore here as it clears the invite
                 + "><hover:show_text:'<orange>Click to Ignore (Silently remove request)'><orange><bold><u>IGNORE</u></bold></orange></hover></click>");
     }
@@ -254,145 +254,145 @@ public class TeamCommands {
     @Subcommand("accept")
     @Description("Accept a team invite")
     public void accept(Player p, @Suggest("@players") OfflinePlayer leader) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         if (!manager.hasInvite(p.getUniqueId(), leader.getUniqueId())) {
-            CC.send(p, prefix + "&cYou have no pending invite from that player.");
+            CC.send(p, prefix + "<error>You have no pending invite from that player.");
             return;
         }
 
         Team team = manager.getTeamByLeader(leader.getUniqueId());
         if (team == null) {
-            CC.send(p, prefix + "&cThat team no longer exists.");
+            CC.send(p, prefix + "<error>That team no longer exists.");
             manager.clearInvite(p.getUniqueId(), leader.getUniqueId());
             return;
         }
 
         if (manager.getTeam(p.getUniqueId()) != null) {
-            CC.send(p, prefix + "&cYou are already in a team! Leave it first.");
+            CC.send(p, prefix + "<error>You are already in a team! Leave it first.");
             return;
         }
 
         int max = plugin.getTeamManager().getTotalLimit(team);
         if (team.getRoles().size() >= max) {
-            CC.send(p, prefix + "&cThat team is currently full.");
+            CC.send(p, prefix + "<error>That team is currently full.");
             return;
         }
 
         manager.addMember(team, p.getUniqueId());
         manager.clearInvite(p.getUniqueId(), leader.getUniqueId());
         manager.addLog(team, "[Roster] " + p.getName() + " joined the team.");
-        team.broadcast(prefix + "&f" + p.getName() + " &ahas joined the team!");
-        CC.send(p, prefix + "&aYou are now a member of &f" + team.getName() + "&a.");
+        team.broadcast(prefix + "<highlight>" + p.getName() + " <success>has joined the team!");
+        CC.send(p, prefix + "<success>You are now a member of <highlight>" + team.getName() + "<success>.");
     }
 
     @Subcommand("deny")
     @Description("Deny a team invite")
     public void deny(Player p, @Suggest("@players") OfflinePlayer leader) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         if (!manager.hasInvite(p.getUniqueId(), leader.getUniqueId())) {
-            CC.send(p, prefix + "&cNo invite found from that player.");
+            CC.send(p, prefix + "<error>No invite found from that player.");
             return;
         }
         manager.clearInvite(p.getUniqueId(), leader.getUniqueId());
-        CC.send(p, prefix + "&eInvite denied.");
+        CC.send(p, prefix + "<warning>Invite denied.");
     }
 
     @Subcommand("join")
     @Description("Join an open team")
     public void join(Player p, String teamName) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeamByName(teamName);
         if (team == null) {
-            CC.send(p, prefix + "&cTeam not found.");
+            CC.send(p, prefix + "<error>Team not found.");
             return;
         }
         if (!team.isOpen()) {
-            CC.send(p, prefix + "&cThat team is closed. You need an invite.");
+            CC.send(p, prefix + "<error>That team is closed. You need an invite.");
             return;
         }
         if (manager.getTeam(p.getUniqueId()) != null) {
-            CC.send(p, prefix + "&cYou are already in a team.");
+            CC.send(p, prefix + "<error>You are already in a team.");
             return;
         }
 
         long cooldown = manager.getJoinCooldown(p.getUniqueId());
         if (cooldown > 0) {
             long diff = (cooldown - System.currentTimeMillis()) / 60000;
-            CC.send(p, prefix + "&cJoin cooldown: " + (diff / 60) + "h " + (diff % 60) + "m remaining.");
+            CC.send(p, prefix + "<error>Join cooldown: " + (diff / 60) + "h " + (diff % 60) + "m remaining.");
             return;
         }
 
         int max = manager.getTotalLimit(team);
         if (team.getRoles().size() >= max) {
-            CC.send(p, prefix + "&cThat team is full.");
+            CC.send(p, prefix + "<error>That team is full.");
             return;
         }
 
         manager.addMember(team, p.getUniqueId());
         manager.addLog(team, "[Roster] " + p.getName() + " joined the team.");
-        team.broadcast(prefix + "&f" + p.getName() + " &ajoined the team (Open Team)!");
-        CC.send(p, prefix + "&aYou joined &f" + team.getName() + "&a.");
+        team.broadcast(prefix + "<highlight>" + p.getName() + " <success>joined the team (Open Team)!");
+        CC.send(p, prefix + "<success>You joined <highlight>" + team.getName() + "<success>.");
     }
 
     @Subcommand("leave")
     @Description("Leave your current team")
     public void leave(Player p) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, prefix + "&cYou are not in a team.");
+            CC.send(p, prefix + "<error>You are not in a team.");
             return;
         }
         if (team.getLeader().equals(p.getUniqueId())) {
-            CC.send(p, prefix + "&cLeaders cannot leave. Use &e/team disband &cor promote someone else.");
+            CC.send(p, prefix + "<error>Leaders cannot leave. Use <warning>/team disband <error>or promote someone else.");
             return;
         }
         manager.removeMember(team, p.getUniqueId());
         manager.setJoinCooldown(p.getUniqueId());
         manager.addLog(team, "[Roster] " + p.getName() + " left the team.");
-        team.broadcast(prefix + "&f" + p.getName() + " &7left the team.");
-        CC.send(p, prefix + "&eYou left the team.");
+        team.broadcast(prefix + "<highlight>" + p.getName() + " <neutral>left the team.");
+        CC.send(p, prefix + "<warning>You left the team.");
     }
 
     @Subcommand("disband")
     @Description("Disband your team")
     public void disband(Player p, @Optional String confirm) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.getLeader().equals(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly the team leader can disband the team.");
+            CC.send(p, prefix + "<error>Only the team leader can disband the team.");
             return;
         }
 
         if (confirm == null || !confirm.equalsIgnoreCase("confirm")) {
             confirmDisband.put(p.getUniqueId(), System.currentTimeMillis() + 10000);
-            CC.send(p, prefix + "&cAre you sure? This will delete the team FOREVER.");
-            CC.send(p, prefix + "&cType &e/team disband confirm &cwithin 10 seconds.");
+            CC.send(p, prefix + "<error>Are you sure? This will delete the team FOREVER.");
+            CC.send(p, prefix + "<error>Type <warning>/team disband confirm <error>within 10 seconds.");
             return;
         }
 
         Long expiry = confirmDisband.get(p.getUniqueId());
         if (expiry == null || System.currentTimeMillis() > expiry) {
-            CC.send(p, prefix + "&cConfirmation expired. Try again.");
+            CC.send(p, prefix + "<error>Confirmation expired. Try again.");
             return;
         }
 
         confirmDisband.remove(p.getUniqueId());
         manager.disbandTeam(p.getUniqueId());
-        CC.send(p, prefix + "&cTeam disbanded.");
+        CC.send(p, prefix + "<error>Team disbanded.");
     }
 
     @Subcommand("kick")
     @Description("Kick a member from your team")
     public void kick(Player p, @Suggest("@players") OfflinePlayer target) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.isModerator(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly moderators can kick members.");
+            CC.send(p, prefix + "<error>Only moderators can kick members.");
             return;
         }
         if (!team.isMember(target.getUniqueId())) {
-            CC.send(p, prefix + "&cThat player is not in your team.");
+            CC.send(p, prefix + "<error>That player is not in your team.");
             return;
         }
 
@@ -400,45 +400,45 @@ public class TeamCommands {
         TeamRole tRole = team.getRole(target.getUniqueId());
 
         if (tRole.getWeight() >= pRole.getWeight()) {
-            CC.send(p, prefix + "&cYou cannot kick someone with an equal or higher role!");
+            CC.send(p, prefix + "<error>You cannot kick someone with an equal or higher role!");
             return;
         }
         manager.removeMember(team, target.getUniqueId());
         manager.addLog(team, "[Roster] " + p.getName() + " kicked " + target.getName() + ".");
-        team.broadcast(prefix + "&f" + target.getName() + " &7was kicked from the team.");
+        team.broadcast(prefix + "<highlight>" + target.getName() + " <neutral>was kicked from the team.");
     }
 
     @Subcommand("sethome")
     @Description("Set a team home location")
     public void sethome(Player p, @revxrsal.commands.annotation.Optional @Default("home") String name) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.isModerator(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly moderators can set a team home.");
+            CC.send(p, prefix + "<error>Only moderators can set a team home.");
             return;
         }
 
         if (!name.matches("^[a-zA-Z0-9_-]+$") || name.length() > 16) {
-            CC.send(p, prefix + "&cInvalid home name (alphanumeric, max 16 chars).");
+            CC.send(p, prefix + "<error>Invalid home name (alphanumeric, max 16 chars).");
             return;
         }
 
         if (team.getHome(name) == null && team.getHomes().size() >= team.getMaxHomes()) {
-            CC.send(p, prefix + "&cYour team has reached the maximum number of homes (" + team.getMaxHomes() + "). Upgrade your team to get more!");
+            CC.send(p, prefix + "<error>Your team has reached the maximum number of homes (" + team.getMaxHomes() + "). Upgrade your team to get more!");
             return;
         }
 
         team.setHome(name, p.getLocation());
-        CC.send(p, prefix + "&aTeam home '&f" + name + "&a' set successfully!");
+        CC.send(p, prefix + "<success>Team home '<highlight>" + name + "<success>' set successfully!");
     }
 
     @Subcommand("home")
     @Description("Teleport to a team home")
     public void home(Player p, @revxrsal.commands.annotation.Optional String name) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, prefix + "&cYou are not in a team.");
+            CC.send(p, prefix + "<error>You are not in a team.");
             return;
         }
         
@@ -452,7 +452,7 @@ public class TeamCommands {
         }
         Location loc = team.getHome(name);
         if (loc == null) {
-            CC.send(p, prefix + "&cTeam home '&f" + name + "&c' not found.");
+            CC.send(p, prefix + "<error>Team home '<highlight>" + name + "<error>' not found.");
             return;
         }
 
@@ -462,40 +462,40 @@ public class TeamCommands {
                 p.teleportAsync(loc);
             else
                 p.teleport(loc);
-            CC.send(p, prefix + "&aTeleported to team home '&f" + name + "&a'.");
+            CC.send(p, prefix + "<success>Teleported to team home '<highlight>" + name + "<success>'.");
             return;
         }
 
-        CC.send(p, prefix + "&7Teleporting to team home '&f" + name + "&7' in &c" + warmup + " seconds&7...");
+        CC.send(p, prefix + "<neutral>Teleporting to team home '<highlight>" + name + "<neutral>' in <error>" + warmup + " seconds<neutral>...");
         new com.sryel.bharatcore.utils.SchedulerUtil.TeamHomeTask(p, loc, p.getLocation().clone(), warmup).start();
     }
 
     @Subcommand("delhome")
     @Description("Delete a team home")
     public void delhome(Player p, String name) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.isModerator(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly moderators can delete team homes.");
+            CC.send(p, prefix + "<error>Only moderators can delete team homes.");
             return;
         }
 
         if (team.getHome(name) == null) {
-            CC.send(p, prefix + "&cTeam home '&f" + name + "&c' not found.");
+            CC.send(p, prefix + "<error>Team home '<highlight>" + name + "<error>' not found.");
             return;
         }
 
         team.removeHome(name);
-        CC.send(p, prefix + "&cTeam home '&f" + name + "&c' deleted.");
+        CC.send(p, prefix + "<error>Team home '<highlight>" + name + "<error>' deleted.");
     }
 
     @Subcommand("homes")
     @Description("Open the team homes menu")
     public void homes(Player p) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, prefix + "&cYou are not in a team.");
+            CC.send(p, prefix + "<error>You are not in a team.");
             return;
         }
 
@@ -505,34 +505,34 @@ public class TeamCommands {
     @Subcommand("setwarp")
     @Description("Set a team warp location")
     public void setwarp(Player p, @revxrsal.commands.annotation.Suggest("@teamwarps") String name) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.isModerator(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly moderators can set a team warp.");
+            CC.send(p, prefix + "<error>Only moderators can set a team warp.");
             return;
         }
 
         if (!name.matches("^[a-zA-Z0-9_-]+$") || name.length() > 16) {
-            CC.send(p, prefix + "&cInvalid warp name (alphanumeric, max 16 chars).");
+            CC.send(p, prefix + "<error>Invalid warp name (alphanumeric, max 16 chars).");
             return;
         }
 
         if (team.getWarp(name) == null && team.getWarps().size() >= team.getMaxWarps()) {
-            CC.send(p, prefix + "&cYour team has reached the maximum number of warps (" + team.getMaxWarps() + "). Upgrade your team to get more!");
+            CC.send(p, prefix + "<error>Your team has reached the maximum number of warps (" + team.getMaxWarps() + "). Upgrade your team to get more!");
             return;
         }
 
         team.setWarp(name, p.getLocation());
-        CC.send(p, prefix + "&aTeam warp '&f" + name + "&a' set successfully!");
+        CC.send(p, prefix + "<success>Team warp '<highlight>" + name + "<success>' set successfully!");
     }
 
     @Subcommand("warp")
     @Description("Teleport to a team warp")
     public void warp(Player p, @revxrsal.commands.annotation.Optional @revxrsal.commands.annotation.Suggest("@teamwarps") String name) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, prefix + "&cYou are not in a team.");
+            CC.send(p, prefix + "<error>You are not in a team.");
             return;
         }
         
@@ -542,7 +542,7 @@ public class TeamCommands {
         }
         Location loc = team.getWarp(name);
         if (loc == null) {
-            CC.send(p, prefix + "&cTeam warp '&f" + name + "&c' not found.");
+            CC.send(p, prefix + "<error>Team warp '<highlight>" + name + "<error>' not found.");
             return;
         }
 
@@ -552,40 +552,40 @@ public class TeamCommands {
                 p.teleportAsync(loc);
             else
                 p.teleport(loc);
-            CC.send(p, prefix + "&aTeleported to team warp '&f" + name + "&a'.");
+            CC.send(p, prefix + "<success>Teleported to team warp '<highlight>" + name + "<success>'.");
             return;
         }
 
-        CC.send(p, prefix + "&7Teleporting to team warp '&f" + name + "&7' in &c" + warmup + " seconds&7...");
+        CC.send(p, prefix + "<neutral>Teleporting to team warp '<highlight>" + name + "<neutral>' in <error>" + warmup + " seconds<neutral>...");
         new com.sryel.bharatcore.utils.SchedulerUtil.TeamHomeTask(p, loc, p.getLocation().clone(), warmup).start();
     }
 
     @Subcommand("delwarp")
     @Description("Delete a team warp")
     public void delwarp(Player p, @revxrsal.commands.annotation.Suggest("@teamwarps") String name) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.isModerator(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly moderators can delete team warps.");
+            CC.send(p, prefix + "<error>Only moderators can delete team warps.");
             return;
         }
 
         if (team.getWarp(name) == null) {
-            CC.send(p, prefix + "&cTeam warp '&f" + name + "&c' not found.");
+            CC.send(p, prefix + "<error>Team warp '<highlight>" + name + "<error>' not found.");
             return;
         }
 
         team.removeWarp(name);
-        CC.send(p, prefix + "&cTeam warp '&f" + name + "&c' deleted.");
+        CC.send(p, prefix + "<error>Team warp '<highlight>" + name + "<error>' deleted.");
     }
 
     @Subcommand("warps")
     @Description("Open the team warps menu")
     public void warps(Player p) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, prefix + "&cYou are not in a team.");
+            CC.send(p, prefix + "<error>You are not in a team.");
             return;
         }
 
@@ -611,102 +611,102 @@ public class TeamCommands {
     }
 
     private void toggleOpen(Player p, boolean open) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.isModerator(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly moderators can toggle access.");
+            CC.send(p, prefix + "<error>Only moderators can toggle access.");
             return;
         }
         team.setOpen(open);
         team.setDirty(true);
-        CC.send(p, prefix + "&aTeam is now " + (open ? "&2OPEN" : "&4CLOSED") + "&a.");
+        CC.send(p, prefix + "<success>Team is now " + (open ? "&2OPEN" : "&4CLOSED") + "<success>.");
     }
 
     @Subcommand("promote")
     @Description("Promote a team member")
     public void promote(Player p, @Suggest("@players") OfflinePlayer target) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.isAdmin(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly team leaders or admins can promote members.");
+            CC.send(p, prefix + "<error>Only team leaders or admins can promote members.");
             return;
         }
         if (!team.isMember(target.getUniqueId())) {
-            CC.send(p, prefix + "&cThat player is not in your team.");
+            CC.send(p, prefix + "<error>That player is not in your team.");
             return;
         }
 
         TeamRole currentRole = team.getRole(target.getUniqueId());
         if (currentRole == TeamRole.LEADER) {
-            CC.send(p, prefix + "&cYou cannot promote the leader!");
+            CC.send(p, prefix + "<error>You cannot promote the leader!");
             return;
         }
         if (currentRole == TeamRole.ADMIN) {
-            CC.send(p, prefix + "&cThat player is already an Admin.");
+            CC.send(p, prefix + "<error>That player is already an Admin.");
             return;
         }
 
         TeamRole newRole = (currentRole == TeamRole.MEMBER) ? TeamRole.MODERATOR : TeamRole.ADMIN;
         team.addMember(target.getUniqueId(), newRole);
         manager.syncMemberRole(team.getLeader(), target.getUniqueId(), newRole);
-        team.broadcast(prefix + "&f" + target.getName() + " &7is now a &e" + newRole.name() + "&7!");
+        team.broadcast(prefix + "<highlight>" + target.getName() + " <neutral>is now a <warning>" + newRole.name() + "<neutral>!");
     }
 
     @Subcommand("demote")
     @Description("Demote a team member")
     public void demote(Player p, @Suggest("@players") OfflinePlayer target) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.isAdmin(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly team leaders or admins can demote members.");
+            CC.send(p, prefix + "<error>Only team leaders or admins can demote members.");
             return;
         }
         if (!team.isMember(target.getUniqueId())) {
-            CC.send(p, prefix + "&cThat player is not in your team.");
+            CC.send(p, prefix + "<error>That player is not in your team.");
             return;
         }
 
         TeamRole currentRole = team.getRole(target.getUniqueId());
         if (currentRole == TeamRole.LEADER) {
-            CC.send(p, prefix + "&cYou cannot demote the leader!");
+            CC.send(p, prefix + "<error>You cannot demote the leader!");
             return;
         }
         if (currentRole == TeamRole.MEMBER) {
-            CC.send(p, prefix + "&cThat player is already a Member.");
+            CC.send(p, prefix + "<error>That player is already a Member.");
             return;
         }
 
         TeamRole newRole = (currentRole == TeamRole.ADMIN) ? TeamRole.MODERATOR : TeamRole.MEMBER;
         team.addMember(target.getUniqueId(), newRole);
         manager.syncMemberRole(team.getLeader(), target.getUniqueId(), newRole);
-        team.broadcast(prefix + "&f" + target.getName() + " &7has been demoted to &e" + newRole.name() + "&7.");
+        team.broadcast(prefix + "<highlight>" + target.getName() + " <neutral>has been demoted to <warning>" + newRole.name() + "<neutral>.");
     }
 
     @Subcommand({ "desc", "description" })
     @Description("Set your team's description")
     public void description(Player p, String description) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.isAdmin(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly admins can set the description.");
+            CC.send(p, prefix + "<error>Only admins can set the description.");
             return;
         }
         if (description.length() > 64) {
-            CC.send(p, prefix + "&cDescription too long (Max 64).");
+            CC.send(p, prefix + "<error>Description too long (Max 64).");
             return;
         }
         team.setDescription(description);
         team.setDirty(true);
-        CC.send(p, prefix + "&aTeam description updated!");
+        CC.send(p, prefix + "<success>Team description updated!");
     }
 
     @Subcommand({ "rename", "name" })
     @Description("Rename your team")
     public void rename(Player p, String newName) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.getLeader().equals(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly the leader can rename the team.");
+            CC.send(p, prefix + "<error>Only the leader can rename the team.");
             return;
         }
 
@@ -714,51 +714,51 @@ public class TeamCommands {
         int maxLength = plugin.getConfig().getInt("team-settings.max-name-length", 12);
 
         if (!newName.matches(regex)) {
-            CC.send(p, prefix + "&cInvalid name format.");
+            CC.send(p, prefix + "<error>Invalid name format.");
             return;
         }
         if (newName.length() > maxLength) {
-            CC.send(p, prefix + "&cTeam names cannot exceed " + maxLength + " characters.");
+            CC.send(p, prefix + "<error>Team names cannot exceed " + maxLength + " characters.");
             return;
         }
         for (String word : plugin.getConfigManager().teamForbiddenWords) {
             if (newName.toLowerCase().contains(word.toLowerCase())) {
-                CC.send(p, prefix + "&cThat name contains a forbidden word.");
+                CC.send(p, prefix + "<error>That name contains a forbidden word.");
                 return;
             }
         }
         if (manager.getTeamByName(newName) != null) {
-            CC.send(p, prefix + "&cName already taken.");
+            CC.send(p, prefix + "<error>Name already taken.");
             return;
         }
 
         String oldName = team.getName();
         team.setName(newName);
         team.setDirty(true);
-        team.broadcast(prefix + "&7Team renamed from &f" + oldName + " &7to &b" + newName);
+        team.broadcast(prefix + "<neutral>Team renamed from <highlight>" + oldName + " <neutral>to &b" + newName);
     }
 
     @Subcommand({ "safepvp", "ff", "friendlyfire" })
     @Description("Toggle friendly fire within your team")
     public void safepvp(Player p) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.isModerator(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly mods can toggle Friendly Fire.");
+            CC.send(p, prefix + "<error>Only mods can toggle Friendly Fire.");
             return;
         }
         team.setFriendlyFire(!team.isFriendlyFire());
         team.setDirty(true);
-        team.broadcast(prefix + "&7Friendly Fire is now " + (team.isFriendlyFire() ? "&aEnabled" : "&cDisabled"));
+        team.broadcast(prefix + "<neutral>Friendly Fire is now " + (team.isFriendlyFire() ? "<success>Enabled" : "<error>Disabled"));
     }
 
     @Subcommand("ec")
     @Description("Open your team's enderchest")
     public void ec(Player p) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, prefix + "&cYou are not in a team.");
+            CC.send(p, prefix + "<error>You are not in a team.");
             return;
         }
         p.openInventory(team.getEnderchest());
@@ -768,63 +768,63 @@ public class TeamCommands {
     @Subcommand({ "level", "lvl" })
     @Description("View your team's level and experience")
     public void level(Player p) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, prefix + "&cYou are not in a team.");
+            CC.send(p, prefix + "<error>You are not in a team.");
             return;
         }
-        CC.send(p, "&b&lKills: &f" + team.getKills());
-        CC.send(p, "&b&lDeaths: &f" + team.getDeaths());
-        CC.send(p, "&8&m----------------------------------------");
+        CC.send(p, "&b&lKills: <highlight>" + team.getKills());
+        CC.send(p, "&b&lDeaths: <highlight>" + team.getDeaths());
+        CC.send(p, "<neutral>&m----------------------------------------");
     }
 
     @Subcommand({ "deposit", "dep" })
     @Description("Deposit shards into your team bank")
     public void deposit(Player p, double amount) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, prefix + "&cYou are not in a team.");
+            CC.send(p, prefix + "<error>You are not in a team.");
             return;
         }
         if (amount <= 0) {
-            CC.send(p, "&cAmount must be positive.");
+            CC.send(p, "<error>Amount must be positive.");
             return;
         }
 
         double balance = plugin.getShardsManager().getShards(p.getUniqueId());
         if (balance < amount) {
-            CC.send(p, "&cInsufficient shards.");
+            CC.send(p, "<error>Insufficient shards.");
             return;
         }
 
         plugin.getShardsManager().takeShards(p.getUniqueId(), amount);
         team.deposit(amount);
-        team.broadcast("&a" + p.getName() + " &7deposited &e" + amount + " &7Shards into the team bank.");
+        team.broadcast("<success>" + p.getName() + " <neutral>deposited <warning>" + amount + " <neutral>Shards into the team bank.");
     }
 
     @Subcommand({ "withdraw", "with" })
     @Description("Withdraw shards from your team bank")
     public void withdraw(Player p, double amount) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.isModerator(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly team moderators can withdraw.");
+            CC.send(p, prefix + "<error>Only team moderators can withdraw.");
             return;
         }
         if (amount <= 0) {
-            CC.send(p, "&cAmount must be positive.");
+            CC.send(p, "<error>Amount must be positive.");
             return;
         }
 
         if (!team.withdraw(amount)) {
-            CC.send(p, "&cInsufficient team balance.");
+            CC.send(p, "<error>Insufficient team balance.");
             return;
         }
 
         plugin.getShardsManager().addShards(p.getUniqueId(), amount);
-        team.broadcast("&c" + p.getName() + " &7withdrew &e" + amount + " &7Shards from the team bank.");
+        team.broadcast("<error>" + p.getName() + " <neutral>withdrew <warning>" + amount + " <neutral>Shards from the team bank.");
     }
 
     @Subcommand("top")
@@ -838,7 +838,7 @@ public class TeamCommands {
     public void upgrades(Player p) {
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, "&cYou must be in a team to view upgrades.");
+            CC.send(p, "<error>You must be in a team to view upgrades.");
             return;
         }
         TeamGUI.openTeamProgression(p, team);
@@ -849,7 +849,7 @@ public class TeamCommands {
     public void logs(Player p) {
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null) {
-            CC.send(p, "&cYou must be in a team to view logs.");
+            CC.send(p, "<error>You must be in a team to view logs.");
             return;
         }
         TeamGUI.openTeamLogs(p, team);
@@ -860,13 +860,13 @@ public class TeamCommands {
     public void color(Player p) {
         Team team = manager.getTeam(p.getUniqueId());
         if (team == null || !team.getLeader().equals(p.getUniqueId())) {
-            CC.send(p, "&cOnly the leader can change team color.");
+            CC.send(p, "<error>Only the leader can change team color.");
             return;
         }
         
         com.sryel.bharatcore.model.TeamLevel tl = plugin.getConfigManager().teamLevels.get(team.getLevel());
         if (tl == null || !tl.isUnlockColors()) {
-            CC.send(p, "&cYour team must reach a higher level to unlock Team Colors!");
+            CC.send(p, "<error>Your team must reach a higher level to unlock Team Colors!");
             return;
         }
         
@@ -884,89 +884,89 @@ public class TeamCommands {
     @Subcommand("ally")
     @Description("Send an ally request to another team")
     public void ally(Player p, String targetTeamName) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team myTeam = manager.getTeam(p.getUniqueId());
         if (myTeam == null || !myTeam.getLeader().equals(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly the team leader can manage alliances.");
+            CC.send(p, prefix + "<error>Only the team leader can manage alliances.");
             return;
         }
 
         Team targetTeam = manager.getTeamByName(targetTeamName);
         if (targetTeam == null) {
-            CC.send(p, prefix + "&cTeam '&f" + targetTeamName + "&c' not found.");
+            CC.send(p, prefix + "<error>Team '<highlight>" + targetTeamName + "<error>' not found.");
             return;
         }
         if (targetTeam.getLeader().equals(myTeam.getLeader())) {
-            CC.send(p, prefix + "&cYou cannot ally with your own team.");
+            CC.send(p, prefix + "<error>You cannot ally with your own team.");
             return;
         }
         if (myTeam.isAlly(targetTeam.getLeader())) {
-            CC.send(p, prefix + "&eYou are already allied with &f" + targetTeam.getName() + "&e.");
+            CC.send(p, prefix + "<warning>You are already allied with <highlight>" + targetTeam.getName() + "<warning>.");
             return;
         }
         if (myTeam.getAllies().size() >= myTeam.getMaxAllies()) {
-            CC.send(p, prefix + "&cYour team has reached the maximum number of allies (" + myTeam.getMaxAllies() + ").");
+            CC.send(p, prefix + "<error>Your team has reached the maximum number of allies (" + myTeam.getMaxAllies() + ").");
             return;
         }
         if (targetTeam.getAllies().size() >= targetTeam.getMaxAllies()) {
-            CC.send(p, prefix + "&cThat team has reached their maximum number of allies (" + targetTeam.getMaxAllies() + ").");
+            CC.send(p, prefix + "<error>That team has reached their maximum number of allies (" + targetTeam.getMaxAllies() + ").");
             return;
         }
         if (manager.hasAllyRequest(targetTeam.getLeader(), myTeam.getLeader())) {
-            CC.send(p, prefix + "&eAlly request already pending for &f" + targetTeam.getName() + "&e.");
+            CC.send(p, prefix + "<warning>Ally request already pending for <highlight>" + targetTeam.getName() + "<warning>.");
             return;
         }
 
         manager.requestAlly(myTeam.getLeader(), targetTeam.getLeader());
-        CC.send(p, prefix + "&aAlly request sent to team &f" + targetTeam.getName() + "&a!");
+        CC.send(p, prefix + "<success>Ally request sent to team <highlight>" + targetTeam.getName() + "<success>!");
         manager.addLog(myTeam, "[Diplomacy] " + p.getName() + " sent an ally request to " + targetTeam.getName());
 
         // Notify the target team leader if online
         org.bukkit.entity.Player targetLeaderPlayer = Bukkit.getPlayer(targetTeam.getLeader());
         if (targetLeaderPlayer != null) {
-            CC.send(targetLeaderPlayer, prefix + "&e&lALLY REQUEST &8| &f" + myTeam.getName() + " &7wants to ally with you!");
+            CC.send(targetLeaderPlayer, prefix + "<warning>&lALLY REQUEST <neutral>| <highlight>" + myTeam.getName() + " <neutral>wants to ally with you!");
             CC.send(targetLeaderPlayer, "  <click:run_command:/team ally accept " + myTeam.getName()
-                    + "><hover:show_text:'<green>Accept Alliance'><green><bold><u>ACCEPT</u></bold></green></hover></click>    "
+                    + "><hover:show_text:'<success>Accept Alliance'><success><bold><u>ACCEPT</u></bold></green></hover></click>    "
                     + "<click:run_command:/team ally deny " + myTeam.getName()
-                    + "><hover:show_text:'<red>Decline Alliance'><red><bold><u>DECLINE</u></bold></red></hover></click>");
+                    + "><hover:show_text:'<error>Decline Alliance'><error><bold><u>DECLINE</u></bold></red></hover></click>");
         }
     }
 
     @Subcommand("ally accept")
     @Description("Accept an ally request")
     public void allyAccept(Player p, String requestingTeamName) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team myTeam = manager.getTeam(p.getUniqueId());
         if (myTeam == null || !myTeam.getLeader().equals(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly the team leader can manage alliances.");
+            CC.send(p, prefix + "<error>Only the team leader can manage alliances.");
             return;
         }
 
         Team requestingTeam = manager.getTeamByName(requestingTeamName);
         if (requestingTeam == null) {
-            CC.send(p, prefix + "&cTeam '&f" + requestingTeamName + "&c' not found.");
+            CC.send(p, prefix + "<error>Team '<highlight>" + requestingTeamName + "<error>' not found.");
             return;
         }
         if (!manager.hasAllyRequest(myTeam.getLeader(), requestingTeam.getLeader())) {
-            CC.send(p, prefix + "&cNo pending ally request from &f" + requestingTeamName + "&c.");
+            CC.send(p, prefix + "<error>No pending ally request from <highlight>" + requestingTeamName + "<error>.");
             return;
         }
         if (myTeam.isAlly(requestingTeam.getLeader())) {
-            CC.send(p, prefix + "&eYou are already allied with &f" + requestingTeam.getName() + "&e.");
+            CC.send(p, prefix + "<warning>You are already allied with <highlight>" + requestingTeam.getName() + "<warning>.");
             return;
         }
         if (myTeam.getAllies().size() >= myTeam.getMaxAllies()) {
-            CC.send(p, prefix + "&cYour team has reached the maximum number of allies (" + myTeam.getMaxAllies() + ").");
+            CC.send(p, prefix + "<error>Your team has reached the maximum number of allies (" + myTeam.getMaxAllies() + ").");
             return;
         }
         if (requestingTeam.getAllies().size() >= requestingTeam.getMaxAllies()) {
-            CC.send(p, prefix + "&cThat team has reached their maximum number of allies (" + requestingTeam.getMaxAllies() + ").");
+            CC.send(p, prefix + "<error>That team has reached their maximum number of allies (" + requestingTeam.getMaxAllies() + ").");
             return;
         }
 
         manager.acceptAlly(myTeam.getLeader(), requestingTeam.getLeader());
-        myTeam.broadcast(prefix + "&a&lALLY FORMED! &f" + requestingTeam.getName() + " &ais now your ally!");
-        requestingTeam.broadcast(prefix + "&a&lALLY FORMED! &f" + myTeam.getName() + " &aaccepted your ally request!");
+        myTeam.broadcast(prefix + "<success>&lALLY FORMED! <highlight>" + requestingTeam.getName() + " <success>is now your ally!");
+        requestingTeam.broadcast(prefix + "<success>&lALLY FORMED! <highlight>" + myTeam.getName() + " <success>accepted your ally request!");
         manager.addLog(myTeam, "[Diplomacy] Formed alliance with " + requestingTeam.getName());
         manager.addLog(requestingTeam, "[Diplomacy] Alliance formed with " + myTeam.getName());
     }
@@ -974,42 +974,42 @@ public class TeamCommands {
     @Subcommand("ally deny")
     @Description("Deny an ally request")
     public void allyDeny(Player p, String requestingTeamName) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team myTeam = manager.getTeam(p.getUniqueId());
         if (myTeam == null || !myTeam.getLeader().equals(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly the team leader can manage alliances.");
+            CC.send(p, prefix + "<error>Only the team leader can manage alliances.");
             return;
         }
 
         Team requestingTeam = manager.getTeamByName(requestingTeamName);
         if (requestingTeam == null || !manager.hasAllyRequest(myTeam.getLeader(), requestingTeam.getLeader())) {
-            CC.send(p, prefix + "&cNo pending ally request found.");
+            CC.send(p, prefix + "<error>No pending ally request found.");
             return;
         }
 
         manager.clearAllyRequest(myTeam.getLeader(), requestingTeam.getLeader());
-        CC.send(p, prefix + "&eAlly request from &f" + requestingTeamName + "&e denied.");
+        CC.send(p, prefix + "<warning>Ally request from <highlight>" + requestingTeamName + "<warning> denied.");
     }
 
     @Subcommand("ally remove")
     @Description("Break an existing alliance")
     public void allyRemove(Player p, String targetTeamName) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team myTeam = manager.getTeam(p.getUniqueId());
         if (myTeam == null || !myTeam.getLeader().equals(p.getUniqueId())) {
-            CC.send(p, prefix + "&cOnly the team leader can manage alliances.");
+            CC.send(p, prefix + "<error>Only the team leader can manage alliances.");
             return;
         }
 
         Team targetTeam = manager.getTeamByName(targetTeamName);
         if (targetTeam == null || !myTeam.isAlly(targetTeam.getLeader())) {
-            CC.send(p, prefix + "&cYou are not allied with &f" + targetTeamName + "&c.");
+            CC.send(p, prefix + "<error>You are not allied with <highlight>" + targetTeamName + "<error>.");
             return;
         }
 
         manager.removeAlly(myTeam.getLeader(), targetTeam.getLeader());
-        myTeam.broadcast(prefix + "&cAlliance with &f" + targetTeam.getName() + "&c has been broken.");
-        targetTeam.broadcast(prefix + "&c&lALLIANCE BROKEN! &f" + myTeam.getName() + "&c removed you as an ally.");
+        myTeam.broadcast(prefix + "<error>Alliance with <highlight>" + targetTeam.getName() + "<error> has been broken.");
+        targetTeam.broadcast(prefix + "<error>&lALLIANCE BROKEN! <highlight>" + myTeam.getName() + "<error> removed you as an ally.");
         manager.addLog(myTeam, "[Diplomacy] " + p.getName() + " broke alliance with " + targetTeam.getName());
         manager.addLog(targetTeam, "[Diplomacy] " + myTeam.getName() + " broke the alliance.");
     }
@@ -1017,27 +1017,27 @@ public class TeamCommands {
     @Subcommand("ally list")
     @Description("View your team's current allies")
     public void allyList(Player p) {
-        String prefix = plugin.getConfig().getString("team-settings.prefix", "&8» ");
+        String prefix = plugin.getConfig().getString("team-settings.prefix", "<neutral>» ");
         Team myTeam = manager.getTeam(p.getUniqueId());
         if (myTeam == null) {
-            CC.send(p, prefix + "&cYou are not in a team.");
+            CC.send(p, prefix + "<error>You are not in a team.");
             return;
         }
 
         Set<UUID> alliedLeaders = myTeam.getAllies();
         if (alliedLeaders.isEmpty()) {
-            CC.send(p, prefix + "&7Your team has no allies. Use &f/team ally <team> &7to request one.");
+            CC.send(p, prefix + "<neutral>Your team has no allies. Use <highlight>/team ally <team> <neutral>to request one.");
             return;
         }
 
-        CC.send(p, "&b&lTeam Allies &8(" + alliedLeaders.size() + ")");
+        CC.send(p, "&b&lTeam Allies <neutral>(" + alliedLeaders.size() + ")");
         for (UUID leaderUuid : alliedLeaders) {
             Team allied = manager.getTeamByLeader(leaderUuid);
             if (allied == null) continue;
             String allyName = allied.getName();
-            CC.send(p, " &7• &f" + allyName
+            CC.send(p, " <neutral>• <highlight>" + allyName
                     + " <click:run_command:/team ally remove " + allyName
-                    + "><hover:show_text:'<red>Break Alliance'> <red>[✕]</red></hover></click>");
+                    + "><hover:show_text:'<error>Break Alliance'> <error>[✕]</red></hover></click>");
         }
     }
     @Subcommand("admin inspect")
@@ -1046,7 +1046,7 @@ public class TeamCommands {
     public void adminInspect(Player p, String teamName) {
         Team targetTeam = manager.getTeamByName(teamName);
         if (targetTeam == null) {
-            CC.send(p, "&cTeam not found.");
+            CC.send(p, "<error>Team not found.");
             return;
         }
         TeamGUI.openAdminInspect(p, targetTeam);
@@ -1058,17 +1058,17 @@ public class TeamCommands {
     public void adminSendMail(Player p, String teamName) {
         Team targetTeam = manager.getTeamByName(teamName);
         if (targetTeam == null) {
-            CC.send(p, "&cTeam not found.");
+            CC.send(p, "<error>Team not found.");
             return;
         }
         org.bukkit.inventory.ItemStack item = p.getInventory().getItemInMainHand();
         if (item == null || item.getType() == org.bukkit.Material.AIR) {
-            CC.send(p, "&cYou must hold an item to send!");
+            CC.send(p, "<error>You must hold an item to send!");
             return;
         }
         manager.addMailboxItem(targetTeam, item.clone(), p.getName());
         p.getInventory().setItemInMainHand(null);
-        CC.send(p, "&aSent item to team " + targetTeam.getName() + "'s mailbox!");
+        CC.send(p, "<success>Sent item to team " + targetTeam.getName() + "'s mailbox!");
     }
 
     @Subcommand("admin forcedisband")
@@ -1077,11 +1077,11 @@ public class TeamCommands {
     public void adminForceDisband(Player p, String teamName) {
         Team targetTeam = manager.getTeamByName(teamName);
         if (targetTeam == null) {
-            CC.send(p, "&cTeam not found.");
+            CC.send(p, "<error>Team not found.");
             return;
         }
         manager.disbandTeam(targetTeam.getLeader());
-        CC.send(p, "&aForce-disbanded team " + teamName + ".");
+        CC.send(p, "<success>Force-disbanded team " + teamName + ".");
     }
 
     @Subcommand("admin forcejoin")
@@ -1090,7 +1090,7 @@ public class TeamCommands {
     public void adminForceJoin(Player p, String teamName, OfflinePlayer target) {
         Team targetTeam = manager.getTeamByName(teamName);
         if (targetTeam == null) {
-            CC.send(p, "&cTeam not found.");
+            CC.send(p, "<error>Team not found.");
             return;
         }
         Team oldTeam = manager.getTeam(target.getUniqueId());
@@ -1099,9 +1099,9 @@ public class TeamCommands {
         }
         targetTeam.addMember(target.getUniqueId(), TeamRole.MEMBER);
         manager.syncMemberRole(targetTeam.getLeader(), target.getUniqueId(), TeamRole.MEMBER);
-        CC.send(p, "&aForced " + target.getName() + " into team " + teamName + ".");
+        CC.send(p, "<success>Forced " + target.getName() + " into team " + teamName + ".");
         if (target.isOnline() && target.getPlayer() != null) {
-            CC.send(target.getPlayer(), "&aAn admin has placed you into team " + teamName + ".");
+            CC.send(target.getPlayer(), "<success>An admin has placed you into team " + teamName + ".");
         }
         manager.addLog(targetTeam, "[System] Admin " + p.getName() + " forced " + target.getName() + " to join.");
     }
@@ -1112,15 +1112,15 @@ public class TeamCommands {
     public void adminSetLeader(Player p, String teamName, OfflinePlayer target) {
         Team targetTeam = manager.getTeamByName(teamName);
         if (targetTeam == null) {
-            CC.send(p, "&cTeam not found.");
+            CC.send(p, "<error>Team not found.");
             return;
         }
         if (!targetTeam.isMember(target.getUniqueId())) {
-            CC.send(p, "&cPlayer must be in the team first.");
+            CC.send(p, "<error>Player must be in the team first.");
             return;
         }
         manager.transferLeadership(targetTeam, target.getUniqueId());
-        CC.send(p, "&aSet leader of " + teamName + " to " + target.getName() + ".");
+        CC.send(p, "<success>Set leader of " + teamName + " to " + target.getName() + ".");
         manager.addLog(targetTeam, "[System] Admin " + p.getName() + " set leader to " + target.getName() + ".");
     }
 
@@ -1130,11 +1130,11 @@ public class TeamCommands {
     public void adminSetBalance(Player p, String teamName, double amount) {
         Team targetTeam = manager.getTeamByName(teamName);
         if (targetTeam == null) {
-            CC.send(p, "&cTeam not found.");
+            CC.send(p, "<error>Team not found.");
             return;
         }
         targetTeam.setBalance(amount);
-        CC.send(p, "&aSet balance of " + teamName + " to " + amount + ".");
+        CC.send(p, "<success>Set balance of " + teamName + " to " + amount + ".");
         manager.addLog(targetTeam, "[Bank] Admin " + p.getName() + " set balance to " + amount);
     }
 }

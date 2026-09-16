@@ -24,12 +24,11 @@ public class ServerListListener implements Listener {
         this.plugin = plugin;
     }
 
+    @SuppressWarnings("removal")
     @EventHandler(priority = EventPriority.HIGHEST)
-    public void onServerListPing(ServerListPingEvent event) {
+    public void onServerListPing(org.bukkit.event.server.ServerListPingEvent event) {
         if (!plugin.isModuleEnabled("staff")) return;
 
-        // Iterating ServerListPingEvent and calling iterator.remove() both
-        // decrements the shown player count AND removes them from the hover list.
         Iterator<org.bukkit.entity.Player> it = event.iterator();
         while (it.hasNext()) {
             org.bukkit.entity.Player p = it.next();

@@ -1,0 +1,124 @@
+- generic [active] [ref=f11e1]:
+  - generic [ref=f11e2]:
+    - complementary [ref=f11e3]:
+      - generic [ref=f11e4]:
+        - generic [ref=f11e5]:
+          - generic [ref=f11e14]:
+            - generic [ref=f11e15]: SWARAJYA
+            - generic [ref=f11e16]: CLIENT PORTAL
+          - generic [ref=f11e17]:
+            - generic [ref=f11e18]: Contracted Client
+            - generic [ref=f11e19]: Apex Logistics Pvt Ltd
+            - generic [ref=f11e20]: "ID: SRJ-IND-7821 • Indore Hub"
+        - navigation [ref=f11e21]:
+          - link "Live Dashboard" [ref=f11e22] [cursor=pointer]:
+            - /url: /client/dashboard
+          - link "Analytics" [ref=f11e30] [cursor=pointer]:
+            - /url: /client/analytics
+          - link "My Circuits & IPs 3 Active" [ref=f11e35] [cursor=pointer]:
+            - /url: /client/circuits
+            - generic [ref=f11e36]: My Circuits & IPs
+            - generic [ref=f11e44]: 3 Active
+          - link "Billing & Invoices" [ref=f11e45] [cursor=pointer]:
+            - /url: /client/billing
+          - link "Buy & Upgrade Boost" [ref=f11e51] [cursor=pointer]:
+            - /url: /client/marketplace
+            - generic [ref=f11e52]: Buy & Upgrade
+            - generic [ref=f11e57]: Boost
+          - link "Support & SLA Tickets 1 Open" [ref=f11e58] [cursor=pointer]:
+            - /url: /client/tickets
+            - generic [ref=f11e59]: Support & SLA Tickets
+            - generic [ref=f11e68]: 1 Open
+          - link "My Profile" [ref=f11e69] [cursor=pointer]:
+            - /url: /client/profile
+      - generic [ref=f11e76]:
+        - generic [ref=f11e77]:
+          - generic [ref=f11e78]: DEDICATED ACCOUNT MGR
+          - generic [ref=f11e81]: Vikram Rathore
+          - generic [ref=f11e82]: +91 96697 31612
+        - link "Exit Workspace (Gateway)" [ref=f11e83] [cursor=pointer]:
+          - /url: /
+    - generic [ref=f11e88]:
+      - banner [ref=f11e89]:
+        - generic [ref=f11e90]:
+          - heading "My Circuits & IP Allocations" [level=1] [ref=f11e91]
+          - paragraph [ref=f11e92]: Full physical inventory of enterprise leased lines, dark fiber trunks, and subnets
+        - generic [ref=f11e93]:
+          - generic [ref=f11e94]: All 3 Circuits 100% Up
+          - button "Report Outage (P1)" [ref=f11e97] [cursor=pointer]
+          - button [ref=f11e101] [cursor=pointer]
+      - generic [ref=f11e106]:
+        - generic [ref=f11e107]:
+          - textbox "Search Circuit ID, location, or IP block..." [ref=f11e113]
+          - button "Test Circuit Loopbacks" [ref=f11e114] [cursor=pointer]
+        - generic [ref=f11e118]:
+          - generic [ref=f11e119]:
+            - generic [ref=f11e120]:
+              - generic [ref=f11e121]:
+                - generic [ref=f11e130]:
+                  - text: CIR-MP-IND-0481
+                  - generic [ref=f11e131]: "Commissioned: 14 Jan 2024"
+                - generic [ref=f11e132]: Operational
+              - heading "Indore Regional Headquarters Primary Link" [level=3] [ref=f11e134]
+              - paragraph [ref=f11e135]: Crystal IT Park, STP-II, Ring Road, Indore, MP
+              - generic [ref=f11e136]:
+                - generic [ref=f11e137]:
+                  - generic [ref=f11e138]: "Committed Bandwidth:"
+                  - generic [ref=f11e139]: 1,000 Mbps (1 Gbps) Symmetrical 1:1
+                - generic [ref=f11e140]:
+                  - generic [ref=f11e141]: "Assigned Subnet:"
+                  - generic [ref=f11e142]: 103.142.70.16/29 (5 Usable Public IPs)
+                - generic [ref=f11e143]:
+                  - generic [ref=f11e144]: "Handoff Terminal:"
+                  - generic [ref=f11e145]: 10G SFP+ Optical (Single-Mode LC Duplex)
+                - generic [ref=f11e146]:
+                  - generic [ref=f11e147]: "SLA Tier:"
+                  - generic [ref=f11e148]: 99.99% Uptime • MTTR ≤ 4h
+            - button "Technical Specs & IPs" [ref=f11e150] [cursor=pointer]
+          - generic [ref=f11e154]:
+            - generic [ref=f11e155]:
+              - generic [ref=f11e156]:
+                - generic [ref=f11e165]:
+                  - text: CIR-MP-BHP-0192
+                  - generic [ref=f11e166]: "Commissioned: 02 Jun 2024"
+                - generic [ref=f11e167]: Operational
+              - heading "Bhopal Disaster Recovery Datacenter" [level=3] [ref=f11e169]
+              - paragraph [ref=f11e170]: Govindpura Industrial Area, Tech Zone, Bhopal, MP
+              - generic [ref=f11e171]:
+                - generic [ref=f11e172]:
+                  - generic [ref=f11e173]: "Committed Bandwidth:"
+                  - generic [ref=f11e174]: 500 Mbps Symmetrical 1:1
+                - generic [ref=f11e175]:
+                  - generic [ref=f11e176]: "Assigned Subnet:"
+                  - generic [ref=f11e177]: 103.142.71.0/29 (5 Usable Public IPs)
+                - generic [ref=f11e178]:
+                  - generic [ref=f11e179]: "Handoff Terminal:"
+                  - generic [ref=f11e180]: 1G RJ45 Gigabit Ethernet
+                - generic [ref=f11e181]:
+                  - generic [ref=f11e182]: "SLA Tier:"
+                  - generic [ref=f11e183]: 99.99% Uptime • MTTR ≤ 4h
+            - button "Technical Specs & IPs" [ref=f11e185] [cursor=pointer]
+          - generic [ref=f11e189]:
+            - generic [ref=f11e190]:
+              - generic [ref=f11e191]:
+                - generic [ref=f11e200]:
+                  - text: CIR-P2P-MUM-8910
+                  - generic [ref=f11e201]: "Commissioned: 19 Nov 2024"
+                - generic [ref=f11e202]: Operational
+              - heading "Indore-Mumbai Interconnect Dark Fiber" [level=3] [ref=f11e204]
+              - paragraph [ref=f11e205]: Equinix MB1 Data Center, Chandivali, Mumbai
+              - generic [ref=f11e206]:
+                - generic [ref=f11e207]:
+                  - generic [ref=f11e208]: "Committed Bandwidth:"
+                  - generic [ref=f11e209]: 10 Gbps Metro Optical DWDM
+                - generic [ref=f11e210]:
+                  - generic [ref=f11e211]: "Assigned Subnet:"
+                  - generic [ref=f11e212]: Layer-2 Transparent Ethernet VLAN Trunk
+                - generic [ref=f11e213]:
+                  - generic [ref=f11e214]: "Handoff Terminal:"
+                  - generic [ref=f11e215]: Dual 10G LC Optical Trunk (Protected Ring)
+                - generic [ref=f11e216]:
+                  - generic [ref=f11e217]: "SLA Tier:"
+                  - generic [ref=f11e218]: 99.995% Optical Uptime
+            - button "Technical Specs & IPs" [ref=f11e220] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=f11e229] [cursor=pointer]

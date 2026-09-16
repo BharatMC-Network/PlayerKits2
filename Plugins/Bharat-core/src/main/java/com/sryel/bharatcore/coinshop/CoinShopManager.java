@@ -82,7 +82,7 @@ public class CoinShopManager {
                     player.getWorld().dropItem(player.getLocation(), leftover);
                 }
             }
-            CC.send(player, "<green>✔ <white>You have successfully unlocked <yellow>" + item.name() + "<white>!");
+            CC.send(player, "<success>✔ <white>You have successfully unlocked <warning>" + item.name() + "<white>!");
             logTransaction(player.getUniqueId(), player.getName(), item.name(), 0, true, "Free Unlock");
             if (onSuccess != null) {
                 onSuccess.run();
@@ -95,8 +95,8 @@ public class CoinShopManager {
         // Fast-fail if PAPI balance is available and too low
         if (balance >= 0 && balance < item.price()) {
             CC.send(player,
-                "<red>✘ <white>Not enough Coins! You need <yellow>" + item.price() +
-                " <white>BMC Coins. <dark_gray>(Balance: <yellow>" + (int) balance + "<dark_gray>)");
+                "<error>✘ <white>Not enough Coins! You need <warning>" + item.price() +
+                " <white>BMC Coins. <dark_gray>(Balance: <warning>" + (int) balance + "<dark_gray>)");
             player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
             return;
         }

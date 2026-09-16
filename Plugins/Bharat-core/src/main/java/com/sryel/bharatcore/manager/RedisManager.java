@@ -146,7 +146,7 @@ public class RedisManager {
 
             org.bukkit.entity.Player target = org.bukkit.Bukkit.getPlayer(targetUuid);
             if (target != null && target.isOnline()) {
-                com.sryel.bharatcore.utils.CC.send(target, "<green>" + senderName + " has sent you " + plugin.getEconomyManager().format(amount) + "!");
+                com.sryel.bharatcore.utils.CC.send(target, "<success>" + senderName + " has sent you " + plugin.getEconomyManager().format(amount) + "!");
                 target.playSound(target.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1f, 1f);
             }
         }
@@ -175,7 +175,7 @@ public class RedisManager {
                     com.sryel.bharatcore.utils.CC.send(target, "<#ffe474>" + senderName + " <white>has requested that you teleport to them.");
                 }
                 
-                com.sryel.bharatcore.utils.CC.send(target, "<gray>Type <green>/tpaccept <gray>to accept or <red>/tpdeny <gray>to deny.");
+                com.sryel.bharatcore.utils.CC.send(target, "<gray>Type <success>/tpaccept <gray>to accept or <error>/tpdeny <gray>to deny.");
                 
                 // Clickable Text
                 net.kyori.adventure.text.Component accept = net.kyori.adventure.text.Component.text("[ACCEPT]")
@@ -209,7 +209,7 @@ public class RedisManager {
                 // Sender goes to Target
                 org.bukkit.entity.Player sender = org.bukkit.Bukkit.getPlayer(senderUuid);
                 if (sender != null && sender.isOnline()) {
-                    com.sryel.bharatcore.utils.CC.send(sender, "<green>Your teleport request was accepted! Teleporting to " + targetServerName + "...");
+                    com.sryel.bharatcore.utils.CC.send(sender, "<success>Your teleport request was accepted! Teleporting to " + targetServerName + "...");
                     sender.playSound(sender.getLocation(), org.bukkit.Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
                     plugin.getBungeeChannelListener().connectOther(sender.getName(), targetServerName);
                 }
@@ -229,7 +229,7 @@ public class RedisManager {
                 
                 org.bukkit.entity.Player sender = org.bukkit.Bukkit.getPlayer(senderUuid);
                 if (sender != null && sender.isOnline()) {
-                    com.sryel.bharatcore.utils.CC.send(sender, "<green>Your TPAHere request was accepted! Waiting for player to arrive...");
+                    com.sryel.bharatcore.utils.CC.send(sender, "<success>Your TPAHere request was accepted! Waiting for player to arrive...");
                     plugin.getBungeeChannelListener().addPendingTeleport(targetUuid, sender.getLocation());
                 }
             }
@@ -283,8 +283,10 @@ public class RedisManager {
         if (plugin.getConfig().getBoolean("chat-settings.broadcast-settings.enable-sounds", true)) {
             String soundStr = plugin.getConfig().getString("chat-settings.broadcast-settings.sound", "ENTITY_ENDER_DRAGON_GROWL");
             try {
-                org.bukkit.Sound sound = org.bukkit.Sound.valueOf(soundStr.toUpperCase());
-                org.bukkit.Bukkit.getOnlinePlayers().forEach(p -> p.playSound(p.getLocation(), sound, 1f, 1f));
+                org.bukkit.Sound sound = com.sryel.bharatcore.utils.CC.getSound(soundStr, null);
+                if (sound != null) {
+                    org.bukkit.Bukkit.getOnlinePlayers().forEach(p -> p.playSound(p.getLocation(), sound, 1f, 1f));
+                }
             } catch (Exception ignored) {}
         }
     }

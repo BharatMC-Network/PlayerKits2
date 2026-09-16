@@ -70,9 +70,34 @@ public class RedisManager {
      * This is the correct thread-safe way to run Redis commands.
      */
     public <T> T withCommands(java.util.function.Function<RedisCommands<String, String>, T> fn) {
+        long start = System.currentTimeMillis();
         try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
-            return fn.apply(conn.sync());
+            T result = fn.apply(conn.sync());
+            long elapsed = System.currentTimeMillis() - start;
+            if (elapsed > 1500) {
+                if (BharatLogin.getInstance() != null && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+                    com.google.gson.JsonObject details = new com.google.gson.JsonObject();
+                    details.addProperty("subsystem", "Redis (withCommands)");
+                    details.addProperty("latency_ms", elapsed);
+                    details.addProperty("active_connections", pool.getNumActive());
+                    details.addProperty("max_connections", pool.getMaxTotal());
+
+                    BharatLogin.getInstance().getServerAnalyticsTask().recordAlert("LATENCY_SPIKE", "WARNING", details);
+                }
+            }
+            return result;
         } catch (Exception e) {
+            long elapsed = System.currentTimeMillis() - start;
+            if (elapsed > 1500 && BharatLogin.getInstance() != null && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+                com.google.gson.JsonObject details = new com.google.gson.JsonObject();
+                details.addProperty("subsystem", "Redis Exception (withCommands)");
+                details.addProperty("latency_ms", elapsed);
+                details.addProperty("active_connections", pool.getNumActive());
+                details.addProperty("max_connections", pool.getMaxTotal());
+                details.addProperty("error", e.getMessage());
+
+                BharatLogin.getInstance().getServerAnalyticsTask().recordAlert("LATENCY_SPIKE", "WARNING", details);
+            }
             BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error: " + e.getMessage() + ". Using fallback cache.");
             return null;
         }
@@ -82,8 +107,21 @@ public class RedisManager {
      * Executes the given function, falling back to local Caffeine cache if Redis is down.
      */
     public String getWithFallback(String key) {
+        long start = System.currentTimeMillis();
         try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
             String value = conn.sync().get(key);
+            long elapsed = System.currentTimeMillis() - start;
+            if (elapsed > 1500) {
+                if (BharatLogin.getInstance() != null && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+                    com.google.gson.JsonObject details = new com.google.gson.JsonObject();
+                    details.addProperty("subsystem", "Redis (getWithFallback)");
+                    details.addProperty("latency_ms", elapsed);
+                    details.addProperty("active_connections", pool.getNumActive());
+                    details.addProperty("max_connections", pool.getMaxTotal());
+
+                    BharatLogin.getInstance().getServerAnalyticsTask().recordAlert("LATENCY_SPIKE", "WARNING", details);
+                }
+            }
             if (value != null) {
                 fallbackCache.put(key, value); // Sync to local cache just in case it drops later
             }
@@ -97,8 +135,21 @@ public class RedisManager {
      * Convenience method for void operations (set, del, publish, etc.)
      */
     public void execute(Consumer<RedisCommands<String, String>> fn) {
+        long start = System.currentTimeMillis();
         try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
             fn.accept(conn.sync());
+            long elapsed = System.currentTimeMillis() - start;
+            if (elapsed > 1500) {
+                if (BharatLogin.getInstance() != null && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+                    com.google.gson.JsonObject details = new com.google.gson.JsonObject();
+                    details.addProperty("subsystem", "Redis (execute)");
+                    details.addProperty("latency_ms", elapsed);
+                    details.addProperty("active_connections", pool.getNumActive());
+                    details.addProperty("max_connections", pool.getMaxTotal());
+
+                    BharatLogin.getInstance().getServerAnalyticsTask().recordAlert("LATENCY_SPIKE", "WARNING", details);
+                }
+            }
         } catch (Exception e) {
             BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (execute): " + e.getMessage() + ". Ignoring or falling back.");
         }

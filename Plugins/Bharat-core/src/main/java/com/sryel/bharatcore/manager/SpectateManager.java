@@ -79,7 +79,7 @@ public class SpectateManager implements Listener {
         if (isSpectating(player.getUniqueId())) {
             // Re-apply spectator mode upon joining
             player.setGameMode(GameMode.SPECTATOR);
-            CC.send(player, "<#22deff>STAFF <color:#666666>• <gray>Resuming your spectate session. Use <white>/spectate <gray>to return.");
+            CC.send(player, "<secondary>STAFF <color:#666666>• <gray>Resuming your spectate session. Use <white>/spectate <gray>to return.");
         }
     }
 
@@ -102,7 +102,7 @@ public class SpectateManager implements Listener {
             // Check if we are currently in the process of stopping spectate
             // (The stopSpectating method removes them from the map first, so this is safe)
             event.setCancelled(true);
-            CC.send(player, "<red>You cannot change gamemode while spectating!");
+            CC.send(player, "<error>You cannot change gamemode while spectating!");
         }
     }
 
@@ -114,7 +114,7 @@ public class SpectateManager implements Listener {
             if (isSpectating(staff.getUniqueId())) {
                 if (staff.getSpectatorTarget() != null && staff.getSpectatorTarget().equals(target)) {
                     stopSpectating(staff);
-                    CC.send(staff, "<#22deff>STAFF <color:#666666>• <gray>Your spectate target disconnected. Returning you...");
+                    CC.send(staff, "<secondary>STAFF <color:#666666>• <gray>Your spectate target disconnected. Returning you...");
                 }
             }
         }
@@ -126,19 +126,19 @@ public class SpectateManager implements Listener {
                 stopSpectating(player);
             } else {
                 player.setSpectatorTarget(target);
-                CC.send(player, "<#22deff>STAFF <color:#666666>• <gray>Now spectating <#22deff>" + target.getName());
+                CC.send(player, "<secondary>STAFF <color:#666666>• <gray>Now spectating <secondary>" + target.getName());
             }
         } else {
             if (target == null) {
-                CC.send(player, "<red>Please specify a player to spectate.");
+                CC.send(player, "<error>Please specify a player to spectate.");
                 return;
             }
             if (target.equals(player)) {
-                CC.send(player, "<red>You cannot spectate yourself.");
+                CC.send(player, "<error>You cannot spectate yourself.");
                 return;
             }
             if (target.hasPermission("bharatcore.spectate.exempt") && !player.hasPermission("bharatcore.spectate.exempt.bypass")) {
-                CC.send(player, "<red>You do not have permission to spectate this player.");
+                CC.send(player, "<error>You do not have permission to spectate this player.");
                 return;
             }
             startSpectating(player, target);
@@ -174,8 +174,8 @@ public class SpectateManager implements Listener {
             }
         }, 1L);
 
-        CC.send(player, "<#22deff>STAFF <color:#666666>  <gray>Started spectating <#22deff>" + target.getName());
-        CC.send(player, "<#22deff>STAFF <color:#666666>• <gray>Use <white>/spectate <gray>again to return.");
+        CC.send(player, "<secondary>STAFF <color:#666666>  <gray>Started spectating <secondary>" + target.getName());
+        CC.send(player, "<secondary>STAFF <color:#666666>• <gray>Use <white>/spectate <gray>again to return.");
     }
 
     public void stopSpectating(Player player) {
@@ -208,10 +208,10 @@ public class SpectateManager implements Listener {
             player.teleport(returnLoc);
         } else {
             player.teleport(plugin.getServer().getWorlds().get(0).getSpawnLocation());
-            CC.send(player, "<red>Warning: Your old world was unloaded. Teleporting to spawn.");
+            CC.send(player, "<error>Warning: Your old world was unloaded. Teleporting to spawn.");
         }
 
-        CC.send(player, "<#22deff>STAFF <color:#666666>• <gray>Stopped spectating.");
+        CC.send(player, "<secondary>STAFF <color:#666666>• <gray>Stopped spectating.");
     }
 
     public boolean isSpectating(UUID uuid) {

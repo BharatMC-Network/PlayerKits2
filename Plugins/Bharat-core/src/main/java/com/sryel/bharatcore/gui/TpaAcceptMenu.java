@@ -38,7 +38,7 @@ public class TpaAcceptMenu implements BaseMenu {
 
     private void openBedrockForm() {
         if (requester == null || !requester.isOnline()) {
-            CC.send(requestee, "<red>Player is offline!");
+            CC.send(requestee, "<error>Player is offline!");
             return;
         }
 
@@ -47,9 +47,9 @@ public class TpaAcceptMenu implements BaseMenu {
 
         org.geysermc.cumulus.form.ModalForm.Builder form = org.geysermc.cumulus.form.ModalForm.builder()
             .title("Teleport Request")
-            .content("§e" + requester.getName() + " §r" + msg + "\n\nThey are currently " + (requester.isFlying() ? "Flying" : "Walking") + ".")
-            .button1("§aACCEPT")
-            .button2("§cDENY");
+            .content("<warning>" + requester.getName() + " §r" + msg + "\n\nThey are currently " + (requester.isFlying() ? "Flying" : "Walking") + ".")
+            .button1("<success>ACCEPT")
+            .button2("<error>DENY");
 
         form.validResultHandler((f, response) -> {
             if (response.clickedFirst()) {
@@ -67,7 +67,7 @@ public class TpaAcceptMenu implements BaseMenu {
         
         // Safety check if requester logged out
         if (requester == null || !requester.isOnline()) {
-            ItemStack error = new ItemBuilder(Material.BARRIER).name("<red>Player Offline").build();
+            ItemStack error = new ItemBuilder(Material.BARRIER).name("<error>Player Offline").build();
             inventory.setItem(13, error);
             return;
         }

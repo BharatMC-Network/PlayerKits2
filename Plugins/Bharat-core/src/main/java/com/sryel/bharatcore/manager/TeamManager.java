@@ -717,7 +717,7 @@ public class TeamManager {
             long expireTime = System.currentTimeMillis() + (24 * 60 * 60 * 1000); // 24 Hours
             team.setPendingKickTimestamp(expireTime);
             team.addLog("[System] Ownership transferred to " + Bukkit.getOfflinePlayer(newLeader).getName() + ". 24h grace period started due to member limit.");
-            team.broadcast("<red><bold>TEAM ALERT!</bold> The new owner's rank does not support your current member count. A 24h grace period has started.");
+            team.broadcast("<error><bold>TEAM ALERT!</bold> The new owner's rank does not support your current member count. A 24h grace period has started.");
         } else {
             team.setPendingKickTimestamp(0);
             team.addLog("[System] Ownership transferred to " + Bukkit.getOfflinePlayer(newLeader).getName());
@@ -879,7 +879,7 @@ public class TeamManager {
                 // Time up! Auto-kick newest members based on join date
                 int limit = getTotalLimit(team);
                 if (team.getRoles().size() > limit) {
-                    team.broadcast("<red><bold>GRACE PERIOD EXPIRED!</bold> Auto-kicking members to fit rank limit.");
+                    team.broadcast("<error><bold>GRACE PERIOD EXPIRED!</bold> Auto-kicking members to fit rank limit.");
                     
                     // Sort members by join date (newest first)
                     List<UUID> members = team.getMemberJoinDates().entrySet().stream()

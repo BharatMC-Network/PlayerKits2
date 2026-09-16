@@ -108,7 +108,7 @@ public class PerkCooldownManager {
             long cooldownMs = (long) cooldownSecs * 1000L;
             if (elapsedMs < cooldownMs) {
                 long remainingSecs = (long) Math.ceil((cooldownMs - elapsedMs) / 1000.0);
-                CC.send(player, "<red>You must wait <white>" + formatTime(remainingSecs) + " <red>before using <white>/" + perkName + " <red>again.");
+                CC.send(player, "<error>You must wait <white>" + formatTime(remainingSecs) + " <error>before using <white>/" + perkName + " <error>again.");
                 return true;
             }
         }

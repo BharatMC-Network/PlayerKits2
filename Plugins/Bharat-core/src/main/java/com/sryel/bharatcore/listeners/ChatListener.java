@@ -35,7 +35,7 @@ public class ChatListener implements Listener {
         // --- Chat Lock Check ---
         if (plugin.isChatLocked() && !sender.hasPermission("bharatcore.chat.bypass")) {
             event.setCancelled(true);
-            CC.send(sender, "<red>The chat is currently locked by a staff member.");
+            CC.send(sender, "<error>The chat is currently locked by a staff member.");
             return;
         }
 
@@ -51,7 +51,7 @@ public class ChatListener implements Listener {
                 long timeLeft = (delayMillis - (now - lastChat)) / 1000L;
                 if (timeLeft < 1) timeLeft = 1;
                 
-                String delayMsg = config.getString("chat-settings.delay.message", "<red>Please wait {time}s before typing again.")
+                String delayMsg = config.getString("chat-settings.delay.message", "<error>Please wait {time}s before typing again.")
                                         .replace("{time}", String.valueOf(timeLeft));
                 CC.send(sender, delayMsg);
                 event.setCancelled(true);
@@ -81,7 +81,7 @@ public class ChatListener implements Listener {
                 return;
             } else {
                 senderProfile.setTeamChatEnabled(false);
-                CC.send(sender, "<red>You are no longer in a team. Team chat disabled.");
+                CC.send(sender, "<error>You are no longer in a team. Team chat disabled.");
             }
         }
 
@@ -150,7 +150,7 @@ public class ChatListener implements Listener {
 
         final Component processedMessage = finalMessageComp;
         String formatTemplate = config.getString("chat-settings.format",
-                "%luckperms_prefix%{player_name} %bharatcore_equipped_tag% &7&l➠ <reset>{message}");
+                "%luckperms_prefix%{player_name} %bharatcore_equipped_tag% <neutral>&l➠ <reset>{message}");
 
         boolean isNicked = plugin.getNickManager().isNicked(sender.getUniqueId());
         String displayName = isNicked ? plugin.getNickManager().getNick(sender.getUniqueId()) : sender.getName();

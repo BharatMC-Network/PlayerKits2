@@ -12,7 +12,16 @@ public class AuthUtils {
 
     private static final Argon2 argon2 = Argon2Factory.create(Argon2Factory.Argon2Types.ARGON2id);
 
+    private static final net.kyori.adventure.text.minimessage.MiniMessage MINI_MESSAGE = net.kyori.adventure.text.minimessage.MiniMessage.miniMessage();
+
     public static net.kyori.adventure.text.Component color(String message) {
+        if (message == null || message.isEmpty()) {
+            return net.kyori.adventure.text.Component.empty();
+        }
+        // If string contains MiniMessage tags, parse with MiniMessage
+        if (message.contains("<") && message.contains(">")) {
+            return MINI_MESSAGE.deserialize(message);
+        }
         return net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(message.replace('&', '§'));
     }
 

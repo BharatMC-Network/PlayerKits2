@@ -29,7 +29,7 @@ public class TpaCommands {
     @Description("Request to teleport to a player")
     public void tpa(Player sender, @Optional @Suggest("@players") String targetName) {
         if (!plugin.isModuleEnabled("tpa")) {
-            CC.send(sender, "<red>The TPA module is disabled.");
+            CC.send(sender, "<error>The TPA module is disabled.");
             return;
         }
         if (targetName == null) {
@@ -43,7 +43,7 @@ public class TpaCommands {
     @Description("Request a player to teleport to you")
     public void tpaHere(Player sender, @Suggest("@players") String targetName) {
         if (!plugin.isModuleEnabled("tpa")) {
-            CC.send(sender, "<red>The TPA module is disabled.");
+            CC.send(sender, "<error>The TPA module is disabled.");
             return;
         }
         handleRequest(sender, targetName, TpaManager.Type.HERE);
@@ -53,7 +53,7 @@ public class TpaCommands {
     @Description("Accept a pending teleport request")
     public void tpAccept(Player p) {
         if (!plugin.isModuleEnabled("tpa")) {
-            CC.send(p, "<red>The TPA module is disabled.");
+            CC.send(p, "<error>The TPA module is disabled.");
             return;
         }
         handleResponse(p, true);
@@ -63,7 +63,7 @@ public class TpaCommands {
     @Description("Deny a pending teleport request")
     public void tpDeny(Player p) {
         if (!plugin.isModuleEnabled("tpa")) {
-            CC.send(p, "<red>The TPA module is disabled.");
+            CC.send(p, "<error>The TPA module is disabled.");
             return;
         }
         handleResponse(p, false);
@@ -73,32 +73,32 @@ public class TpaCommands {
     @Description("Toggle your teleport requests")
     public void tpaToggle(Player p) {
         if (!plugin.isModuleEnabled("tpa")) {
-            CC.send(p, "<red>The TPA module is disabled.");
+            CC.send(p, "<error>The TPA module is disabled.");
             return;
         }
         boolean current = tpaManager.isToggledOff(p.getUniqueId());
         tpaManager.setToggle(p.getUniqueId(), !current);
-        if (current) CC.send(p, "<green>You can now RECEIVE teleport requests.");
-        else CC.send(p, "<red>You are no longer receiving teleport requests.");
+        if (current) CC.send(p, "<success>You can now RECEIVE teleport requests.");
+        else CC.send(p, "<error>You are no longer receiving teleport requests.");
     }
 
     @Command("tpaignore")
     @Description("Ignore teleport requests from a specific player")
     public void tpaIgnore(Player p, @Suggest("@players") Player target) {
         if (!plugin.isModuleEnabled("tpa")) {
-            CC.send(p, "<red>The TPA module is disabled.");
+            CC.send(p, "<error>The TPA module is disabled.");
             return;
         }
         if (target.equals(p)) {
-            CC.send(p, "<red>You cannot ignore yourself.");
+            CC.send(p, "<error>You cannot ignore yourself.");
             return;
         }
 
         boolean isNowIgnored = tpaManager.toggleIgnore(p.getUniqueId(), target.getUniqueId());
         if (isNowIgnored) {
-            CC.send(p, "<green>You are now ignoring TPA requests from <yellow>" + target.getName() + "</yellow>.");
+            CC.send(p, "<success>You are now ignoring TPA requests from <warning>" + target.getName() + "</yellow>.");
         } else {
-            CC.send(p, "<green>You are no longer ignoring TPA requests from <yellow>" + target.getName() + "</yellow>.");
+            CC.send(p, "<success>You are no longer ignoring TPA requests from <warning>" + target.getName() + "</yellow>.");
         }
     }
 
@@ -106,12 +106,12 @@ public class TpaCommands {
     @Description("Cancel your outgoing teleport requests")
     public void tpaCancel(Player p) {
         tpaManager.removeOutgoingRequests(p.getUniqueId());
-        CC.send(p, "<green>All your outgoing TPA requests have been cancelled.");
+        CC.send(p, "<success>All your outgoing TPA requests have been cancelled.");
     }
 
     private void handleRequest(Player sender, String targetName, TpaManager.Type type) {
         if (targetName.equalsIgnoreCase(sender.getName())) {
-            CC.send(sender, "<red>You cannot send a TPA request to yourself.");
+            CC.send(sender, "<error>You cannot send a TPA request to yourself.");
             return;
         }
 
@@ -119,25 +119,25 @@ public class TpaCommands {
         if (target != null) {
             // Target is online locally
             if (tpaManager.isToggledOff(target.getUniqueId())) {
-                CC.send(sender, "<red>This player has disabled teleport requests.");
+                CC.send(sender, "<error>This player has disabled teleport requests.");
                 return;
             }
             if (tpaManager.isIgnored(target.getUniqueId(), sender.getUniqueId()) || plugin.getSocialManager().isIgnored(target.getUniqueId(), sender.getUniqueId())) {
                 // Shadow-ban the request
                 int expiry = plugin.getConfig().getInt("teleport-settings.tpa-expiry", 120);
                 String typeStr = (type == TpaManager.Type.NORMAL) ? "TPA" : "TPAHere";
-                CC.send(sender, "<green>" + typeStr + " request sent to <yellow>" + target.getName() + " <gray>(Expires in " + expiry + "s)");
+                CC.send(sender, "<success>" + typeStr + " request sent to <warning>" + target.getName() + " <gray>(Expires in " + expiry + "s)");
                 return;
             }
 
             TpaManager.TpaRequest existing = tpaManager.getRequest(target);
             if (existing != null && existing.sender.equals(sender.getUniqueId()) && !existing.isExpired()) {
-                CC.send(sender, "<red>You already have a pending teleport request to this player.");
+                CC.send(sender, "<error>You already have a pending teleport request to this player.");
                 return;
             }
 
             if (tpaManager.isOnCooldown(sender.getUniqueId())) {
-                CC.send(sender, "<red>Please wait a moment before sending another request.");
+                CC.send(sender, "<error>Please wait a moment before sending another request.");
                 return;
             }
             tpaManager.setCooldown(sender.getUniqueId());
@@ -146,7 +146,7 @@ public class TpaCommands {
             int expiry = plugin.getConfig().getInt("teleport-settings.tpa-expiry", 120);
 
             String typeStr = (type == TpaManager.Type.NORMAL) ? "TPA" : "TPAHere";
-            CC.send(sender, "<green>" + typeStr + " request sent to <yellow>" + target.getName() + " <gray>(Expires in " + expiry + "s)");
+            CC.send(sender, "<success>" + typeStr + " request sent to <warning>" + target.getName() + " <gray>(Expires in " + expiry + "s)");
             
             org.bukkit.configuration.file.YamlConfiguration cfg = plugin.getConfigManager().tpaMenuConfig;
             String path = (type == TpaManager.Type.NORMAL) ? "request-message" : "request-here-message";
@@ -161,21 +161,21 @@ public class TpaCommands {
                 java.util.UUID targetUuid = plugin.getDatabaseManager().getUUIDFromName(targetName);
                 if (targetUuid == null) {
                     plugin.getServer().getScheduler().runTask(plugin, () -> {
-                        CC.send(sender, "<red>Player not found.");
+                        CC.send(sender, "<error>Player not found.");
                     });
                     return;
                 }
 
                 plugin.getServer().getScheduler().runTask(plugin, () -> {
                     if (tpaManager.isOnCooldown(sender.getUniqueId())) {
-                        CC.send(sender, "<red>Please wait a moment before sending another request.");
+                        CC.send(sender, "<error>Please wait a moment before sending another request.");
                         return;
                     }
                     tpaManager.setCooldown(sender.getUniqueId());
 
                     int expiry = plugin.getConfig().getInt("teleport-settings.tpa-expiry", 120);
                     String typeStr = (type == TpaManager.Type.NORMAL) ? "TPA" : "TPAHere";
-                    CC.send(sender, "<green>" + typeStr + " request sent to <yellow>" + targetName + " <gray>(Expires in " + expiry + "s)");
+                    CC.send(sender, "<success>" + typeStr + " request sent to <warning>" + targetName + " <gray>(Expires in " + expiry + "s)");
                     
                     // Publish to Redis
                     String serverName = plugin.getConfig().getString("server-name", "unknown");
@@ -188,18 +188,18 @@ public class TpaCommands {
     private void handleResponse(Player p, boolean accept) {
         TpaManager.TpaRequest req = tpaManager.getRequest(p);
         if (req == null || req.isExpired()) {
-            CC.send(p, "<red>You have no pending or valid TPA requests.");
+            CC.send(p, "<error>You have no pending or valid TPA requests.");
             return;
         }
         Player pSender = Bukkit.getPlayer(req.sender);
         
         if (!accept) {
             tpaManager.removeRequest(p);
-            CC.send(p, "<red>You have declined the teleport request.");
+            CC.send(p, "<error>You have declined the teleport request.");
             if (pSender != null) {
-                CC.send(pSender, "<red>" + p.getName() + " has declined your teleport request.");
+                CC.send(pSender, "<error>" + p.getName() + " has declined your teleport request.");
             } else {
-                plugin.getRedisManager().publishMessage("CHAT_MSG", "System:" + req.sender.toString() + ":<red>" + p.getName() + " has declined your teleport request.");
+                plugin.getRedisManager().publishMessage("CHAT_MSG", "System:" + req.sender.toString() + ":<error>" + p.getName() + " has declined your teleport request.");
             }
             return;
         }
@@ -208,22 +208,22 @@ public class TpaCommands {
             int warmUp = plugin.getConfig().getInt("teleport-settings.tpa-warmup", 5);
 
             if (req.type == TpaManager.Type.NORMAL) {
-                p.sendActionBar(CC.parseMixed("<green>✔ Accepted TPA from " + pSender.getName()));
+                p.sendActionBar(CC.parseMixed("<success>✔ Accepted TPA from " + pSender.getName()));
                 plugin.getTeleportManager().teleportWithWarmup(pSender, p, warmUp);
             } else {
-                pSender.sendActionBar(CC.parseMixed("<green>✔ " + p.getName() + " accepted your TPAHere"));
+                pSender.sendActionBar(CC.parseMixed("<success>✔ " + p.getName() + " accepted your TPAHere"));
                 plugin.getTeleportManager().teleportWithWarmup(p, pSender, warmUp);
             }
         } else {
             // Sender is offline locally, cross-server teleport
-            p.sendActionBar(CC.parseMixed("<green>✔ Accepted cross-server TPA"));
+            p.sendActionBar(CC.parseMixed("<success>✔ Accepted cross-server TPA"));
             String serverName = plugin.getConfig().getString("server-name", "unknown");
 
             if (req.type == TpaManager.Type.HERE) {
                 if (req.senderServerName != null) {
                     plugin.getBungeeChannelListener().connectOther(p.getName(), req.senderServerName);
                 } else {
-                    CC.send(p, "<red>Error: Could not determine the sender's server.");
+                    CC.send(p, "<error>Error: Could not determine the sender's server.");
                 }
             }
             

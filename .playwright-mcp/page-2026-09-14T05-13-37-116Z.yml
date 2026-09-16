@@ -1,0 +1,111 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e2]:
+    - complementary [ref=f1e3]:
+      - generic [ref=f1e4]:
+        - generic [ref=f1e5]:
+          - generic [ref=f1e11]:
+            - generic [ref=f1e12]: SWARAJYA NOC
+            - generic [ref=f1e13]: CARRIER OPERATIONS
+          - generic [ref=f1e14]:
+            - generic [ref=f1e15]: Authenticated Staff
+            - generic [ref=f1e16]: NOC Lead Architect
+            - generic [ref=f1e17]: "Badge: #NOC-ENG-04 • Root Clearance"
+        - navigation [ref=f1e18]:
+          - link "Command Center" [ref=f1e19] [cursor=pointer]:
+            - /url: /admin/dashboard
+          - link "Analytics Hub Live" [ref=f1e27] [cursor=pointer]:
+            - /url: /admin/analytics
+            - generic [ref=f1e28]: Analytics Hub
+            - generic [ref=f1e32]: Live
+          - link "Enterprise Clients 38 B2B" [ref=f1e33] [cursor=pointer]:
+            - /url: /admin/clients
+            - generic [ref=f1e34]: Enterprise Clients
+            - generic [ref=f1e41]: 38 B2B
+          - link "Invoice Repository Upload" [ref=f1e42] [cursor=pointer]:
+            - /url: /admin/invoices
+            - generic [ref=f1e43]: Invoice Repository
+            - generic [ref=f1e48]: Upload
+          - link "Services Catalog" [ref=f1e49] [cursor=pointer]:
+            - /url: /admin/services
+          - link "Infrastructure" [ref=f1e55] [cursor=pointer]:
+            - /url: /admin/infrastructure
+          - link "NOC Tickets Desk 2 Open" [ref=f1e61] [cursor=pointer]:
+            - /url: /admin/tickets
+            - generic [ref=f1e62]: NOC Tickets Desk
+            - generic [ref=f1e71]: 2 Open
+          - link "Network Broadcasts" [ref=f1e72] [cursor=pointer]:
+            - /url: /admin/broadcasts
+          - link "My Profile" [ref=f1e80] [cursor=pointer]:
+            - /url: /admin/profile
+      - link "Exit Console (Gateway)" [ref=f1e88] [cursor=pointer]:
+        - /url: /
+    - generic [ref=f1e94]:
+      - generic [ref=f1e95]:
+        - generic [ref=f1e96]:
+          - link "Back to Clients" [ref=f1e97] [cursor=pointer]:
+            - /url: /admin/clients
+          - heading "Apex Logistics India Pvt Ltd" [level=1] [ref=f1e100]
+          - generic [ref=f1e101]:
+            - generic [ref=f1e102]: SRJ-IND-7821
+            - generic [ref=f1e103]: Active
+            - generic [ref=f1e104]: "SLA: 99.99%"
+            - generic [ref=f1e105]: ₹1,41,600/mo
+        - generic [ref=f1e106]:
+          - button "Suspend" [ref=f1e107] [cursor=pointer]
+          - button "Block Account" [ref=f1e110] [cursor=pointer]
+      - generic [ref=f1e115]:
+        - button "Overview" [ref=f1e116] [cursor=pointer]
+        - button "Edit Profile" [ref=f1e117] [cursor=pointer]
+        - button "Circuits" [ref=f1e118] [cursor=pointer]
+        - button "Billing Config" [ref=f1e119] [cursor=pointer]
+        - button "KYC Docs" [ref=f1e120] [cursor=pointer]
+        - button "Access Control" [ref=f1e121] [cursor=pointer]
+        - button "Analytics" [ref=f1e122] [cursor=pointer]
+      - generic [ref=f1e123]:
+        - generic [ref=f1e124]:
+          - generic [ref=f1e125]: MRR
+          - generic [ref=f1e126]: ₹1,41,600
+        - generic [ref=f1e131]:
+          - generic [ref=f1e132]: Active Circuits
+          - generic [ref=f1e133]: 3 Circuits
+        - generic [ref=f1e138]:
+          - generic [ref=f1e139]: Total Provisioned BW
+          - generic [ref=f1e140]: 11.5 Gbps
+        - generic [ref=f1e145]:
+          - generic [ref=f1e146]: Company Details
+          - generic [ref=f1e147]:
+            - generic [ref=f1e148]:
+              - generic [ref=f1e149]: Legal Name
+              - generic [ref=f1e150]: Apex Logistics India Pvt Ltd
+            - generic [ref=f1e151]:
+              - generic [ref=f1e152]: GSTIN
+              - generic [ref=f1e153]: 23AABCA1234B1ZN
+            - generic [ref=f1e154]:
+              - generic [ref=f1e155]: PAN
+              - generic [ref=f1e156]: AABCA1234B
+            - generic [ref=f1e157]:
+              - generic [ref=f1e158]: Industry
+              - generic [ref=f1e159]: Logistics & Supply Chain
+            - generic [ref=f1e160]:
+              - generic [ref=f1e161]: Contract Since
+              - generic [ref=f1e162]: Jan 15, 2024
+            - generic [ref=f1e163]:
+              - generic [ref=f1e164]: Payment Terms
+              - generic [ref=f1e165]: NET-30
+            - generic [ref=f1e166]:
+              - generic [ref=f1e167]: Credit Limit
+              - generic [ref=f1e168]: ₹5,00,000
+            - generic [ref=f1e169]:
+              - generic [ref=f1e170]: SLA Tier
+              - generic [ref=f1e171]: 99.99%
+        - generic [ref=f1e172]:
+          - generic [ref=f1e173]: Key Contacts
+          - generic [ref=f1e174]:
+            - generic [ref=f1e175]: Ankit Mehta
+            - generic [ref=f1e176]: Primary
+            - generic [ref=f1e177]: ankit@apexlogistics.in • +91 98001 23456
+          - generic [ref=f1e178]:
+            - generic [ref=f1e179]: Priya Shah
+            - generic [ref=f1e180]: Billing
+            - generic [ref=f1e181]: billing@apexlogistics.in • +91 97002 34567
+  - button "Open Next.js Dev Tools" [ref=f1e187] [cursor=pointer]

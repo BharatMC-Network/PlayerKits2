@@ -26,8 +26,8 @@ public class ChatManagementCommands {
         boolean newState = !plugin.isChatLocked();
         plugin.setChatLocked(newState);
         
-        String status = newState ? "&clocked" : "&aunlocked";
-        CC.broadcast("&8[&4&l!&8] &7The chat has been " + status + " &7by &f" + actor.name() + "&7.");
+        String status = newState ? "<error>locked" : "<success>unlocked";
+        CC.broadcast("<neutral>[&4&l!<neutral>] <neutral>The chat has been " + status + " <neutral>by <highlight>" + actor.name() + "<neutral>.");
     }
 
     @Command("clearchat")
@@ -38,9 +38,9 @@ public class ChatManagementCommands {
             // Clear for self
             if (actor.isPlayer()) {
                 clearPlayerChat(actor.asPlayer());
-                CC.send(actor.asPlayer(), "&aYou have cleared your own chat.");
+                CC.send(actor.asPlayer(), "<success>You have cleared your own chat.");
             } else {
-                actor.reply("&cConsole cannot clear its own chat.");
+                actor.reply("<error>Console cannot clear its own chat.");
             }
         } else if (target.equalsIgnoreCase("all")) {
             // Clear for everyone
@@ -49,17 +49,17 @@ public class ChatManagementCommands {
                     clearPlayerChat(player);
                 }
             }
-            CC.broadcast("&8[&4&l!&8] &7The chat has been cleared by &f" + actor.name() + "&7.");
+            CC.broadcast("<neutral>[&4&l!<neutral>] <neutral>The chat has been cleared by <highlight>" + actor.name() + "<neutral>.");
         } else {
             // Clear for specific player
             Player player = Bukkit.getPlayer(target);
             if (player == null) {
-                CC.send(actor.sender(), "&cPlayer not found.");
+                CC.send(actor.sender(), "<error>Player not found.");
                 return;
             }
             clearPlayerChat(player);
-            CC.send(actor.sender(), "&aYou have cleared the chat for &f" + player.getName() + "&a.");
-            CC.send(player, "&aYour chat has been cleared by a staff member.");
+            CC.send(actor.sender(), "<success>You have cleared the chat for <highlight>" + player.getName() + "<success>.");
+            CC.send(player, "<success>Your chat has been cleared by a staff member.");
         }
     }
 

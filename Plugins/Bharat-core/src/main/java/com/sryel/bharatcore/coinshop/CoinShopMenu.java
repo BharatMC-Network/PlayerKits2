@@ -330,12 +330,12 @@ public class CoinShopMenu implements BaseMenu {
 
         if (page > 1)
             inventory.setItem(SLOT_PREV, new ItemBuilder(Material.ARROW)
-                .name("<yellow>◀ Previous")
+                .name("<warning>◀ Previous")
                 .lore("<gray>Page " + (page - 1) + " / " + totalPages).build());
 
         if (page < totalPages)
             inventory.setItem(SLOT_NEXT, new ItemBuilder(Material.ARROW)
-                .name("<green>Next ▶")
+                .name("<success>Next ▶")
                 .lore("<gray>Page " + (page + 1) + " / " + totalPages).build());
 
         // Populate items for this page
@@ -402,22 +402,22 @@ public class CoinShopMenu implements BaseMenu {
         lore.add("");
 
         if (owned) {
-            lore.add("<green>✔ <white>Already Owned");
-            lore.add("<dark_gray>◆ <gray>Coins: <yellow>" + balStr);
+            lore.add("<success>✔ <white>Already Owned");
+            lore.add("<dark_gray>◆ <gray>Coins: <warning>" + balStr);
         } else {
             lore.add("<#FFD300>₹ <white>Price: <#FFD300>" + ci.price() + " Coins");
-            lore.add("<dark_gray>◆ <gray>Balance: <yellow>" + balStr + " Coins");
+            lore.add("<dark_gray>◆ <gray>Balance: <warning>" + balStr + " Coins");
             lore.add("");
-            lore.add("<yellow>‣ Click to Purchase");
+            lore.add("<warning>‣ Click to Purchase");
         }
 
         ItemBuilder builder;
         if (ci.itemStack() != null) {
             builder = new ItemBuilder(ci.itemStack());
-            builder.name(ci.name() + (owned ? " <green>[✔]" : " <red>[🔒]"));
+            builder.name(ci.name() + (owned ? " <success>[✔]" : " <error>[🔒]"));
         } else {
             builder = new ItemBuilder(mat)
-                .name(ci.name() + (owned ? " <green>[✔]" : " <red>[🔒]"));
+                .name(ci.name() + (owned ? " <success>[✔]" : " <error>[🔒]"));
         }
         
         return builder
@@ -463,7 +463,7 @@ public class CoinShopMenu implements BaseMenu {
         if (absoluteIndex < 0 || absoluteIndex >= items.size()) return;
 
         if (rawOwned != null && rawOwned == 1) {
-            CC.send(player, "<green>✔ <white>You already own this!");
+            CC.send(player, "<success>✔ <white>You already own this!");
             player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
             return;
         }
@@ -472,7 +472,7 @@ public class CoinShopMenu implements BaseMenu {
 
         // Double-check ownership in real-time (permission may have been granted meanwhile)
         if (isOwned(item)) {
-            CC.send(player, "<green>✔ <white>You already own this!");
+            CC.send(player, "<success>✔ <white>You already own this!");
             SchedulerUtil.runSync(() -> new CoinShopMenu(player, category, page).open());
             return;
         }
@@ -496,18 +496,18 @@ public class CoinShopMenu implements BaseMenu {
         String balStr = Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null
             ? PlaceholderAPI.setPlaceholders(player, "%bmc_coins%") : "?";
 
-        form.content("Balance: §e" + balStr + " Coins§r\n\nSelect an item to purchase:");
+        form.content("Balance: <warning>" + balStr + " Coins§r\n\nSelect an item to purchase:");
         
-        form.button("§c[<] BACK TO CATEGORIES");
+        form.button("<error>[<] BACK TO CATEGORIES");
 
         for (CoinShopItem ci : items) {
             boolean owned = isOwned(ci);
             String coloredName = CC.toLegacy(CC.parseMixed(ci.name()));
             
             if (owned) {
-                form.button(coloredName + " §a[✔]\n§8Owned");
+                form.button(coloredName + " <success>[✔]\n<neutral>Owned");
             } else {
-                form.button(coloredName + "\n§6Price: " + ci.price() + " Coins");
+                form.button(coloredName + "\n<primary>Price: " + ci.price() + " Coins");
             }
         }
 
@@ -525,7 +525,7 @@ public class CoinShopMenu implements BaseMenu {
 
             if (isOwned(item)) {
                 SchedulerUtil.runEntityTask(player, () -> {
-                    CC.send(player, "<green>✔ <white>You already own this!");
+                    CC.send(player, "<success>✔ <white>You already own this!");
                     player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
                     new CoinShopMenu(player, category, page).open();
                 });

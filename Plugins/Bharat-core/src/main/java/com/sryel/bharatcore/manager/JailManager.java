@@ -87,19 +87,19 @@ public class JailManager {
 
     public void setWandPos1(Player player, Location loc) {
         wandPos1.put(player.getUniqueId(), loc);
-        com.sryel.bharatcore.utils.CC.send(player, "<green>Pos 1 set to " + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ());
+        com.sryel.bharatcore.utils.CC.send(player, "<success>Pos 1 set to " + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ());
     }
 
     public void setWandPos2(Player player, Location loc) {
         wandPos2.put(player.getUniqueId(), loc);
-        com.sryel.bharatcore.utils.CC.send(player, "<green>Pos 2 set to " + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ());
+        com.sryel.bharatcore.utils.CC.send(player, "<success>Pos 2 set to " + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ());
     }
 
     public void createJail(Player player, String name) {
         Location p1 = wandPos1.get(player.getUniqueId());
         Location p2 = wandPos2.get(player.getUniqueId());
         if (p1 == null || p2 == null || p1.getWorld() != p2.getWorld()) {
-            com.sryel.bharatcore.utils.CC.send(player, "<red>You must set Pos 1 and Pos 2 in the same world using the Jail Wand!");
+            com.sryel.bharatcore.utils.CC.send(player, "<error>You must set Pos 1 and Pos 2 in the same world using the Jail Wand!");
             return;
         }
 
@@ -139,10 +139,10 @@ public class JailManager {
                 ps.setFloat(13, spawn.getPitch());
                 ps.executeUpdate();
                 
-                com.sryel.bharatcore.utils.CC.send(player, "<green>Successfully created/updated jail '" + name + "'. Spawn set to your location.");
+                com.sryel.bharatcore.utils.CC.send(player, "<success>Successfully created/updated jail '" + name + "'. Spawn set to your location.");
             } catch (SQLException e) {
                 e.printStackTrace();
-                com.sryel.bharatcore.utils.CC.send(player, "<red>Database error saving jail.");
+                com.sryel.bharatcore.utils.CC.send(player, "<error>Database error saving jail.");
             }
         });
     }
@@ -214,7 +214,7 @@ public class JailManager {
         incrementJailCount(uuid);
         
         target.teleport(jail.spawn);
-        target.sendTitle("§c§lYOU HAVE BEEN JAILED", "§fMine stone to reduce your time!", 10, 100, 20);
+        target.sendTitle("<error>§lYOU HAVE BEEN JAILED", "<highlight>Mine stone to reduce your time!", 10, 100, 20);
         target.playSound(target.getLocation(), org.bukkit.Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 1f, 1f);
     }
 
@@ -238,7 +238,7 @@ public class JailManager {
                 
                 Location spawn = Bukkit.getWorlds().get(0).getSpawnLocation();
                 p.teleport(spawn);
-                com.sryel.bharatcore.utils.CC.send(p, "<green>You have served your time. Do not break the rules again.");
+                com.sryel.bharatcore.utils.CC.send(p, "<success>You have served your time. Do not break the rules again.");
             }
         }
     }
@@ -372,7 +372,7 @@ public class JailManager {
         String formatted = String.format("%02d:%02d:%02d", h % 24, m % 60, sec % 60);
         if (d > 0) formatted = d + "d " + formatted;
         
-        com.sryel.bharatcore.utils.CC.sendActionBar(p, "<red><b>JAIL TIME REMAINING:</b> " + formatted + " <dark_gray>| <gray>Mine blocks to reduce!");
+        com.sryel.bharatcore.utils.CC.sendActionBar(p, "<error><b>JAIL TIME REMAINING:</b> " + formatted + " <dark_gray>| <gray>Mine blocks to reduce!");
     }
     
     public void reduceTime(UUID uuid, long amountMillis) {

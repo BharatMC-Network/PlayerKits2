@@ -30,7 +30,7 @@ public class CoreCommands {
     @Description("Check if you have a specific permission")
     public void debugPerms(Player p, String node) {
         boolean has = p.hasPermission(node);
-        CC.send(p, "<gray>Permission <yellow>" + node + "<gray>: " + (has ? "<green>YES" : "<red>NO"));
+        CC.send(p, "<gray>Permission <warning>" + node + "<gray>: " + (has ? "<success>YES" : "<error>NO"));
     }
 
     @Command("sync")
@@ -41,6 +41,6 @@ public class CoreCommands {
         for (Player p : Bukkit.getOnlinePlayers()) {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(p, () -> com.sryel.bharatcore.utils.SchedulerUtil.syncCommands(p));
         }
-        CC.send(sender, "<green>Command tree synchronization task has been dispatched for all players!");
+        CC.send(sender, "<success>Command tree synchronization task has been dispatched for all players!");
     }
 }

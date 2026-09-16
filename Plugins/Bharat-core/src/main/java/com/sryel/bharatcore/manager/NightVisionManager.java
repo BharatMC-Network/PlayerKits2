@@ -46,11 +46,11 @@ public class NightVisionManager {
 
         if (enabled) {
             player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, 1200, 0, false, false, false));
-            CC.send(player, "<green>Night vision has been enabled.");
+            CC.send(player, "<success>Night vision has been enabled.");
             player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1f);
         } else {
             player.removePotionEffect(PotionEffectType.NIGHT_VISION);
-            CC.send(player, "<red>Night vision has been disabled.");
+            CC.send(player, "<error>Night vision has been disabled.");
             player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
         }
     }

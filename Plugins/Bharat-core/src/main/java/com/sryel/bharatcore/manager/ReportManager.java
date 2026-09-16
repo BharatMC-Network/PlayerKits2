@@ -29,7 +29,7 @@ public class ReportManager {
 
     public void handleReport(Player reporter, String targetName, String reason) {
         if (!plugin.isModuleEnabled("reports")) {
-            CC.send(reporter, "<red>Reports are currently disabled.");
+            CC.send(reporter, "<error>Reports are currently disabled.");
             return;
         }
 
@@ -37,7 +37,7 @@ public class ReportManager {
         if (reportCooldowns.containsKey(reporter.getUniqueId())) {
             long remaining = reportCooldowns.get(reporter.getUniqueId()) + cooldown - System.currentTimeMillis();
             if (remaining > 0) {
-                CC.send(reporter, plugin.getConfig().getString("report-settings.cooldown-message", "<red>Please wait before reporting again!"));
+                CC.send(reporter, plugin.getConfig().getString("report-settings.cooldown-message", "<error>Please wait before reporting again!"));
                 return;
             }
         }
@@ -47,7 +47,7 @@ public class ReportManager {
         if (reportHistory.size() > 100) reportHistory.remove(0);
 
         // Notify Staff
-        String staffNotify = plugin.getConfig().getString("report-settings.staff-notification", "<#FF0000>REPORT &7• <yellow>{player} &7reported <red>{target} &7for <gray>{reason}")
+        String staffNotify = plugin.getConfig().getString("report-settings.staff-notification", "<#FF0000>REPORT <neutral>• <warning>{player} <neutral>reported <error>{target} <neutral>for <gray>{reason}")
                 .replace("{player}", reporter.getName())
                 .replace("{target}", targetName)
                 .replace("{reason}", reason);
@@ -71,14 +71,14 @@ public class ReportManager {
         }
 
         reportCooldowns.put(reporter.getUniqueId(), System.currentTimeMillis());
-        String successMsg = plugin.getConfig().getString("report-settings.success", "<green>Your report for <white>{player} <green>has been sent to our staff. Thank you!")
+        String successMsg = plugin.getConfig().getString("report-settings.success", "<success>Your report for <white>{player} <success>has been sent to our staff. Thank you!")
                 .replace("{player}", targetName);
         CC.send(reporter, successMsg);
     }
 
     public void handleHelpOp(Player player, String message) {
         if (!plugin.isModuleEnabled("helpop")) {
-            CC.send(player, "<red>HelpOp is currently disabled.");
+            CC.send(player, "<error>HelpOp is currently disabled.");
             return;
         }
 
@@ -86,13 +86,13 @@ public class ReportManager {
         if (helpOpCooldowns.containsKey(player.getUniqueId())) {
             long remaining = helpOpCooldowns.get(player.getUniqueId()) + cooldown - System.currentTimeMillis();
             if (remaining > 0) {
-                CC.send(player, plugin.getConfig().getString("helpop-settings.cooldown-message", "<red>Please wait before using HelpOp again!"));
+                CC.send(player, plugin.getConfig().getString("helpop-settings.cooldown-message", "<error>Please wait before using HelpOp again!"));
                 return;
             }
         }
 
         // Notify Staff
-        String staffFormat = plugin.getConfig().getString("helpop-settings.staff-format", "<#22deff>HELPOP &7• <yellow>{player} <gray>» <white>{message}")
+        String staffFormat = plugin.getConfig().getString("helpop-settings.staff-format", "<secondary>HELPOP <neutral>• <warning>{player} <gray>» <white>{message}")
                 .replace("{player}", player.getName())
                 .replace("{message}", message);
         
@@ -111,7 +111,7 @@ public class ReportManager {
         }
 
         helpOpCooldowns.put(player.getUniqueId(), System.currentTimeMillis());
-        CC.send(player, plugin.getConfig().getString("helpop-settings.success", "<green>Your message has been sent to all online staff!"));
+        CC.send(player, plugin.getConfig().getString("helpop-settings.success", "<success>Your message has been sent to all online staff!"));
     }
 
     public java.util.List<ReportData> getReportHistory() {

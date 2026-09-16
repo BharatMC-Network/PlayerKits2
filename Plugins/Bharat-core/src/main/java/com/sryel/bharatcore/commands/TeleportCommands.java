@@ -45,13 +45,13 @@ public class TeleportCommands {
     public void backList(Player sender) {
         int max = getMaxBacks(sender);
         if (max <= 0) {
-            CC.send(sender, "<red><bold>?</bold> <gray>You do not have permission to use this perk.");
+            CC.send(sender, "<error><bold>?</bold> <gray>You do not have permission to use this perk.");
             return;
         }
 
         LinkedList<SavedLocation> history = plugin.getTeleportManager().getHistory(sender.getUniqueId());
         if (history == null || history.isEmpty()) {
-            CC.send(sender, "<red><bold>o-</bold> <gray>You have no saved locations in your history.");
+            CC.send(sender, "<error><bold>o-</bold> <gray>You have no saved locations in your history.");
             return;
         }
 
@@ -74,11 +74,11 @@ public class TeleportCommands {
             if (envName.equals("Normal")) envName = "Overworld";
 
             // e.g. [1] 10s ago | Overworld (Death)
-            String msg = "<dark_gray>[</dark_gray><green>" + count + "</green><dark_gray>]</dark_gray> " +
+            String msg = "<dark_gray>[</dark_gray><success>" + count + "</green><dark_gray>]</dark_gray> " +
                          "<gray>" + timeStr + "</gray> <dark_gray>|</dark_gray> " +
-                         "<yellow>" + envName + "</yellow> " +
+                         "<warning>" + envName + "</yellow> " +
                          "<gray>(" + loc.getContext() + ")</gray> " +
-                         "<click:run_command:'/back " + count + "'><hover:show_text:'<green>Click to teleport back!'><dark_gray>[</dark_gray><green><bold>TP</bold></green><dark_gray>]</dark_gray></hover></click>";
+                         "<click:run_command:'/back " + count + "'><hover:show_text:'<success>Click to teleport back!'><dark_gray>[</dark_gray><success><bold>TP</bold></green><dark_gray>]</dark_gray></hover></click>";
             CC.send(sender, msg);
         }
     }
@@ -88,12 +88,12 @@ public class TeleportCommands {
     public void back(Player sender, @revxrsal.commands.annotation.Default("1") Integer index) {
         int max = getMaxBacks(sender);
         if (max <= 0) {
-            CC.send(sender, "<red><bold>?</bold> <gray>You do not have permission to use this perk.");
+            CC.send(sender, "<error><bold>?</bold> <gray>You do not have permission to use this perk.");
             return;
         }
 
         if (index < 1 || index > max) {
-            CC.send(sender, "<red><bold>o-</bold> <gray>You can only go back to your last 1-" + max + " locations!");
+            CC.send(sender, "<error><bold>o-</bold> <gray>You can only go back to your last 1-" + max + " locations!");
             return;
         }
 
@@ -101,12 +101,12 @@ public class TeleportCommands {
         Location lastLoc = savedLoc != null ? savedLoc.getLocation() : null;
         
         if (lastLoc == null || lastLoc.getWorld() == null) {
-            CC.send(sender, "<red><bold>o-</bold> <gray>No location found at history index " + index + ".");
+            CC.send(sender, "<error><bold>o-</bold> <gray>No location found at history index " + index + ".");
             return;
         }
 
         int warmup = plugin.getConfig().getInt("teleport-settings.back-warmup", 3);
-        CC.send(sender, "<green><bold>?</bold> <gray>Returning to your previous location (" + index + ")...");
+        CC.send(sender, "<success><bold>?</bold> <gray>Returning to your previous location (" + index + ")...");
         plugin.getTeleportManager().teleportWithWarmup(sender, lastLoc, warmup);
     }
 }

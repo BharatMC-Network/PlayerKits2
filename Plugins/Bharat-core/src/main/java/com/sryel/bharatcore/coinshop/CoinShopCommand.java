@@ -38,7 +38,7 @@ public class CoinShopCommand {
     @CommandPermission("bharatcore.coinshop")
     public void onCoinShop(Player player) {
         if (!plugin.isModuleEnabled("coinshop")) {
-            CC.send(player, "<red>The Coinshop is not available on this server.");
+            CC.send(player, "<error>The Coinshop is not available on this server.");
             return;
         }
         SchedulerUtil.runSync(() -> new CoinShopMainMenu(player).open());
@@ -56,7 +56,7 @@ public class CoinShopCommand {
     public void onAddItem(Player player, int price, @Suggest("@coinshop_categories") @Optional String categoryId) {
         ItemStack item = player.getInventory().getItemInMainHand();
         if (item == null || item.getType() == Material.AIR) {
-            CC.send(player, "<red>You must hold an item in your main hand.");
+            CC.send(player, "<error>You must hold an item in your main hand.");
             return;
         }
 
@@ -80,7 +80,7 @@ public class CoinShopCommand {
 
         saveConfig(cfg);
         plugin.getConfigManager().reload(); // Ensures the config is re-read by menus
-        CC.send(player, "<green>✔ <white>Item added to category <yellow>" + targetCat + " <white>for <gold>" + price + " Coins.");
+        CC.send(player, "<success>✔ <white>Item added to category <warning>" + targetCat + " <white>for <primary>" + price + " Coins.");
     }
 
     @Subcommand("category create")
@@ -89,13 +89,13 @@ public class CoinShopCommand {
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + id;
         if (cfg.contains(path)) {
-            CC.send(player, "<red>Category " + id + " already exists.");
+            CC.send(player, "<error>Category " + id + " already exists.");
             return;
         }
         
         cfg.set(path + ".enabled", true);
         cfg.set(path + ".title", "<dark_gray>Coinshop | " + id);
-        cfg.set(path + ".name", "<yellow><bold>" + id.toUpperCase());
+        cfg.set(path + ".name", "<warning><bold>" + id.toUpperCase());
         cfg.set(path + ".material", "CHEST");
         cfg.set(path + ".slot", slot);
         cfg.set(path + ".default-price", 1000);
@@ -103,7 +103,7 @@ public class CoinShopCommand {
         
         saveConfig(cfg);
         plugin.getConfigManager().reload();
-        CC.send(player, "<green>✔ <white>Category <yellow>" + id + " <white>created at slot <yellow>" + slot + ".");
+        CC.send(player, "<success>✔ <white>Category <warning>" + id + " <white>created at slot <warning>" + slot + ".");
     }
 
     @Subcommand("category seticon")
@@ -111,21 +111,21 @@ public class CoinShopCommand {
     public void onCategorySetIcon(Player player, @Suggest("@coinshop_categories") String id) {
         ItemStack item = player.getInventory().getItemInMainHand();
         if (item == null || item.getType() == Material.AIR) {
-            CC.send(player, "<red>You must hold an item in your main hand.");
+            CC.send(player, "<error>You must hold an item in your main hand.");
             return;
         }
 
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + id;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Category not found.");
+            CC.send(player, "<error>Category not found.");
             return;
         }
 
         cfg.set(path + ".material", item.getType().name());
         saveConfig(cfg);
         plugin.getConfigManager().reload();
-        CC.send(player, "<green>✔ <white>Icon for <yellow>" + id + " <white>set to <yellow>" + item.getType().name() + ".");
+        CC.send(player, "<success>✔ <white>Icon for <warning>" + id + " <white>set to <warning>" + item.getType().name() + ".");
     }
 
     @Subcommand("category setslot")
@@ -134,14 +134,14 @@ public class CoinShopCommand {
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + id;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Category not found.");
+            CC.send(player, "<error>Category not found.");
             return;
         }
 
         cfg.set(path + ".slot", slot);
         saveConfig(cfg);
         plugin.getConfigManager().reload();
-        CC.send(player, "<green>✔ <white>Slot for <yellow>" + id + " <white>set to <yellow>" + slot + ".");
+        CC.send(player, "<success>✔ <white>Slot for <warning>" + id + " <white>set to <warning>" + slot + ".");
     }
 
     @Subcommand("item setprice")
@@ -150,14 +150,14 @@ public class CoinShopCommand {
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + categoryId + ".items." + itemId;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Item not found.");
+            CC.send(player, "<error>Item not found.");
             return;
         }
 
         cfg.set(path + ".price", price);
         saveConfig(cfg);
         plugin.getConfigManager().reload();
-        CC.send(player, "<green>✔ <white>Price updated to <gold>" + price + " Coins.");
+        CC.send(player, "<success>✔ <white>Price updated to <primary>" + price + " Coins.");
     }
 
     @Subcommand("item seticon")
@@ -165,14 +165,14 @@ public class CoinShopCommand {
     public void onItemSetIcon(Player player, @Suggest("@coinshop_categories") String categoryId, @Suggest("@coinshop_items") String itemId) {
         ItemStack item = player.getInventory().getItemInMainHand();
         if (item == null || item.getType() == Material.AIR) {
-            CC.send(player, "<red>You must hold an item in your main hand.");
+            CC.send(player, "<error>You must hold an item in your main hand.");
             return;
         }
 
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + categoryId + ".items." + itemId;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Item not found.");
+            CC.send(player, "<error>Item not found.");
             return;
         }
 
@@ -180,7 +180,7 @@ public class CoinShopCommand {
         cfg.set(path + ".item-data-base64", com.sryel.bharatcore.utils.ItemSerializer.itemToBase64(item));
         saveConfig(cfg);
         plugin.getConfigManager().reload();
-        CC.send(player, "<green>✔ <white>Item icon updated.");
+        CC.send(player, "<success>✔ <white>Item icon updated.");
     }
 
     @Subcommand("item editlore")
@@ -189,7 +189,7 @@ public class CoinShopCommand {
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + categoryId + ".items." + itemId;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Item not found.");
+            CC.send(player, "<error>Item not found.");
             return;
         }
 
@@ -202,13 +202,13 @@ public class CoinShopCommand {
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + id;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Category not found.");
+            CC.send(player, "<error>Category not found.");
             return;
         }
         cfg.set(path, null);
         saveConfig(cfg);
         plugin.getConfigManager().reload();
-        CC.send(player, "<green>✔ <white>Category <yellow>" + id + " <white>deleted.");
+        CC.send(player, "<success>✔ <white>Category <warning>" + id + " <white>deleted.");
     }
 
     @Subcommand("category setname")
@@ -217,14 +217,14 @@ public class CoinShopCommand {
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + id;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Category not found.");
+            CC.send(player, "<error>Category not found.");
             return;
         }
         String name = String.join(" ", nameParts);
         cfg.set(path + ".name", name);
         saveConfig(cfg);
         plugin.getConfigManager().reload();
-        CC.send(player, "<green>✔ <white>Category name set to: <reset>" + name);
+        CC.send(player, "<success>✔ <white>Category name set to: <reset>" + name);
     }
 
     @Subcommand("category settitle")
@@ -233,14 +233,14 @@ public class CoinShopCommand {
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + id;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Category not found.");
+            CC.send(player, "<error>Category not found.");
             return;
         }
         String title = String.join(" ", titleParts);
         cfg.set(path + ".title", title);
         saveConfig(cfg);
         plugin.getConfigManager().reload();
-        CC.send(player, "<green>✔ <white>Category title set to: <reset>" + title);
+        CC.send(player, "<success>✔ <white>Category title set to: <reset>" + title);
     }
 
     @Subcommand("item delete")
@@ -249,13 +249,13 @@ public class CoinShopCommand {
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + categoryId + ".items." + itemId;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Item not found.");
+            CC.send(player, "<error>Item not found.");
             return;
         }
         cfg.set(path, null);
         saveConfig(cfg);
         plugin.getConfigManager().reload();
-        CC.send(player, "<green>✔ <white>Item <yellow>" + itemId + " <white>deleted.");
+        CC.send(player, "<success>✔ <white>Item <warning>" + itemId + " <white>deleted.");
     }
 
     @Subcommand("item setname")
@@ -264,14 +264,14 @@ public class CoinShopCommand {
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + categoryId + ".items." + itemId;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Item not found.");
+            CC.send(player, "<error>Item not found.");
             return;
         }
         String name = String.join(" ", nameParts);
         cfg.set(path + ".name", name);
         saveConfig(cfg);
         plugin.getConfigManager().reload();
-        CC.send(player, "<green>✔ <white>Item name set to: <reset>" + name);
+        CC.send(player, "<success>✔ <white>Item name set to: <reset>" + name);
     }
 
     @Subcommand("item setpermission")
@@ -280,13 +280,13 @@ public class CoinShopCommand {
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + categoryId + ".items." + itemId;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Item not found.");
+            CC.send(player, "<error>Item not found.");
             return;
         }
         cfg.set(path + ".permission", permission);
         saveConfig(cfg);
         plugin.getConfigManager().reload();
-        CC.send(player, "<green>✔ <white>Item permission set to: <yellow>" + permission);
+        CC.send(player, "<success>✔ <white>Item permission set to: <warning>" + permission);
     }
 
     @Subcommand("item addcmd")
@@ -295,7 +295,7 @@ public class CoinShopCommand {
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + categoryId + ".items." + itemId;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Item not found.");
+            CC.send(player, "<error>Item not found.");
             return;
         }
         String cmd = String.join(" ", cmdParts);
@@ -304,7 +304,7 @@ public class CoinShopCommand {
         cfg.set(path + ".commands", cmds);
         saveConfig(cfg);
         plugin.getConfigManager().reload();
-        CC.send(player, "<green>✔ <white>Added command: <gray>" + cmd);
+        CC.send(player, "<success>✔ <white>Added command: <gray>" + cmd);
     }
 
     @Subcommand("item clearcmds")
@@ -313,13 +313,13 @@ public class CoinShopCommand {
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + categoryId + ".items." + itemId;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Item not found.");
+            CC.send(player, "<error>Item not found.");
             return;
         }
         cfg.set(path + ".commands", new ArrayList<String>());
         saveConfig(cfg);
         plugin.getConfigManager().reload();
-        CC.send(player, "<green>✔ <white>Cleared all commands for item.");
+        CC.send(player, "<success>✔ <white>Cleared all commands for item.");
     }
 
     @Subcommand("item listcmds")
@@ -328,11 +328,11 @@ public class CoinShopCommand {
         YamlConfiguration cfg = plugin.getConfigManager().coinShopMenuConfig;
         String path = "categories." + categoryId + ".items." + itemId;
         if (!cfg.contains(path)) {
-            CC.send(player, "<red>Item not found.");
+            CC.send(player, "<error>Item not found.");
             return;
         }
         java.util.List<String> cmds = cfg.getStringList(path + ".commands");
-        CC.send(player, "<yellow>Commands for " + itemId + ":");
+        CC.send(player, "<warning>Commands for " + itemId + ":");
         for (int i = 0; i < cmds.size(); i++) {
             CC.send(player, "<gray>" + (i + 1) + ". <white>" + cmds.get(i));
         }

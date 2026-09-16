@@ -222,7 +222,7 @@ public class TeleportManager {
                 // Strict Move Check after grace period
                 if (!player.getWorld().equals(startLoc.getWorld())
                         || player.getLocation().distanceSquared(startLoc) > 0.1) {
-                    player.sendActionBar(CC.parseMixed("<red>âœ– Teleportation Cancelled (Movement)"));
+                    player.sendActionBar(CC.parseMixed("<error>âœ– Teleportation Cancelled (Movement)"));
                     cancelWarmup(player.getUniqueId());
                     return;
                 }
@@ -234,7 +234,7 @@ public class TeleportManager {
                     : target;
                 
                 if (destination == null) {
-                    player.sendActionBar(CC.parseMixed("<red>âœ– Teleportation Failed (Target Offline)"));
+                    player.sendActionBar(CC.parseMixed("<error>âœ– Teleportation Failed (Target Offline)"));
                 } else {
                     performTeleport(player, destination);
                 }

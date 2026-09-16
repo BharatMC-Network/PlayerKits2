@@ -31,7 +31,7 @@ public class AFKZoneCommand {
     public void create(Player p, String name, double reward) {
         Location[] sel = plugin.getAfkZoneManager().getSelection(p);
         if (sel == null || sel[0] == null || sel[1] == null) {
-            CC.send(p, "<red>Please select two points first using the wand!");
+            CC.send(p, "<error>Please select two points first using the wand!");
             return;
         }
 
@@ -53,7 +53,7 @@ public class AFKZoneCommand {
     public void list(CommandSender p) {
         java.util.List<Player> inZone = plugin.getAfkZoneManager().getPlayersInZones();
         if (inZone.isEmpty()) {
-            CC.send(p, "<red>There are currently no players in the AFK zone.");
+            CC.send(p, "<error>There are currently no players in the AFK zone.");
             return;
         }
 

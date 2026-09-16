@@ -1,0 +1,140 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - complementary [ref=f2e3]:
+      - generic [ref=f2e4]:
+        - generic [ref=f2e5]:
+          - generic [ref=f2e14]:
+            - generic [ref=f2e15]: SWARAJYA
+            - generic [ref=f2e16]: CLIENT PORTAL
+          - generic [ref=f2e17]:
+            - generic [ref=f2e18]: Contracted Client
+            - generic [ref=f2e19]: Apex Logistics Pvt Ltd
+            - generic [ref=f2e20]: "ID: SRJ-IND-7821 • Indore Hub"
+        - navigation [ref=f2e21]:
+          - link "Live Dashboard" [ref=f2e22] [cursor=pointer]:
+            - /url: /client/dashboard
+          - link "My Circuits & IPs 3 Active" [ref=f2e30] [cursor=pointer]:
+            - /url: /client/circuits
+            - generic [ref=f2e31]: My Circuits & IPs
+            - generic [ref=f2e39]: 3 Active
+          - link "Billing & Invoices" [ref=f2e40] [cursor=pointer]:
+            - /url: /client/billing
+          - link "Buy & Upgrade Boost" [ref=f2e46] [cursor=pointer]:
+            - /url: /client/marketplace
+            - generic [ref=f2e47]: Buy & Upgrade
+            - generic [ref=f2e52]: Boost
+          - link "Support & SLA Tickets 1 Open" [ref=f2e53] [cursor=pointer]:
+            - /url: /client/tickets
+            - generic [ref=f2e54]: Support & SLA Tickets
+            - generic [ref=f2e63]: 1 Open
+      - generic [ref=f2e64]:
+        - generic [ref=f2e65]:
+          - generic [ref=f2e66]: DEDICATED ACCOUNT MGR
+          - generic [ref=f2e69]: Vikram Rathore
+          - generic [ref=f2e70]: +91 96697 31612
+        - link "Exit Workspace (Gateway)" [ref=f2e71] [cursor=pointer]:
+          - /url: /
+    - generic [ref=f2e76]:
+      - banner [ref=f2e77]:
+        - generic [ref=f2e78]:
+          - heading "Enterprise Telemetry & Operations" [level=1] [ref=f2e79]
+          - paragraph [ref=f2e80]: "Contract: Apex Logistics India • Indore Metro Optical Ring #4"
+        - generic [ref=f2e81]:
+          - generic [ref=f2e82]: All 3 Circuits 100% Up
+          - button "Report Outage (P1)" [ref=f2e85] [cursor=pointer]
+          - button [ref=f2e89] [cursor=pointer]
+      - generic [ref=f2e94]:
+        - generic [ref=f2e95]:
+          - generic [ref=f2e100]:
+            - generic [ref=f2e101]: "Notice: Scheduled DWDM Backbone Optimization (Indore - Ujjain Fiber Ring)"
+            - generic [ref=f2e102]: "Window: 18th Sept 01:30 AM - 04:00 AM IST. Zero downtime expected due to automatic N+N optical failover."
+          - generic [ref=f2e103]: Scheduled Activity
+        - generic [ref=f2e105]:
+          - generic [ref=f2e106]:
+            - generic [ref=f2e107]: Subscribed Bandwidth
+            - generic [ref=f2e111]: 1.5 Gbps
+            - generic [ref=f2e112]: 100% Uncontended (1:1 CIR)
+          - generic [ref=f2e113]:
+            - generic [ref=f2e114]: Transit Latency
+            - generic [ref=f2e118]: 5.4 ms
+            - generic [ref=f2e119]: Direct Peering to NIXI-BOM / Cloud Hubs
+          - generic [ref=f2e120]:
+            - generic [ref=f2e121]: Contractual SLA Uptime
+            - generic [ref=f2e126]: 99.994%
+            - generic [ref=f2e127]: 0 Incidents this billing cycle
+          - generic [ref=f2e128]:
+            - generic [ref=f2e129]: Billing Status
+            - generic [ref=f2e134]: ₹0 Due
+            - generic [ref=f2e135]: Sept 2026 Invoice Cleared
+        - generic [ref=f2e136]:
+          - generic [ref=f2e137]:
+            - generic [ref=f2e138]:
+              - heading "Live Aggregate Bandwidth Telemetry" [level=3] [ref=f2e143]
+              - paragraph [ref=f2e144]: Streaming NetFlow metrics from Indore Edge BGP Gateway (SNMP Poll every 15s)
+            - button "Activate +1G Boost" [ref=f2e146] [cursor=pointer]
+          - generic [ref=f2e155]:
+            - generic [ref=f2e156]:
+              - generic [ref=f2e157]:
+                - generic [ref=f2e158]: Inbound Peak
+                - generic [ref=f2e159]: 982 Mbps
+              - generic [ref=f2e160]:
+                - generic [ref=f2e161]: Outbound Peak
+                - generic [ref=f2e162]: 426 Mbps
+            - generic [ref=f2e163]: Zero Jitter • 0.00% Packet Loss
+        - generic [ref=f2e164]:
+          - generic [ref=f2e165]:
+            - generic [ref=f2e166]:
+              - heading "Subscribed Fiber Links" [level=3] [ref=f2e167]
+              - paragraph [ref=f2e168]: Physical circuit terminations & IP subnet assignments
+            - link "View Detailed Circuit Drawer" [ref=f2e169] [cursor=pointer]:
+              - /url: /client/circuits
+          - generic [ref=f2e174]:
+            - generic [ref=f2e175]:
+              - generic [ref=f2e184]:
+                - generic [ref=f2e185]:
+                  - generic [ref=f2e186]: Indore HQ Primary Core
+                  - generic [ref=f2e187]: "[CIR-MP-IND-0481]"
+                - generic [ref=f2e188]: Dedicated Internet Access (DIA) • 1 Gbps 1:1 Symmetrical
+              - generic [ref=f2e189]:
+                - generic [ref=f2e190]:
+                  - generic [ref=f2e191]: Subnet Block
+                  - generic [ref=f2e192]: 103.142.70.16/29 (5 Usable Usable Static IPs)
+                - generic [ref=f2e193]:
+                  - generic [ref=f2e194]: Latency
+                  - generic [ref=f2e195]: 4.8 ms
+                - generic [ref=f2e196]: Active Trunk
+                - link "Details" [ref=f2e198] [cursor=pointer]:
+                  - /url: /client/circuits
+            - generic [ref=f2e199]:
+              - generic [ref=f2e208]:
+                - generic [ref=f2e209]:
+                  - generic [ref=f2e210]: Bhopal Datacenter Secondary Link
+                  - generic [ref=f2e211]: "[CIR-MP-BHP-0192]"
+                - generic [ref=f2e212]: High-Availability DIA • 500 Mbps 1:1 Symmetrical
+              - generic [ref=f2e213]:
+                - generic [ref=f2e214]:
+                  - generic [ref=f2e215]: Subnet Block
+                  - generic [ref=f2e216]: 103.142.71.0/29 (5 Usable Static IPs)
+                - generic [ref=f2e217]:
+                  - generic [ref=f2e218]: Latency
+                  - generic [ref=f2e219]: 7.1 ms
+                - generic [ref=f2e220]: Active Trunk
+                - link "Details" [ref=f2e222] [cursor=pointer]:
+                  - /url: /client/circuits
+            - generic [ref=f2e223]:
+              - generic [ref=f2e232]:
+                - generic [ref=f2e233]:
+                  - generic [ref=f2e234]: Mumbai Equinix Interconnect
+                  - generic [ref=f2e235]: "[CIR-P2P-MUM-8910]"
+                - generic [ref=f2e236]: Point-to-Point Dark Fiber DWDM • 10 Gbps Metro Ring
+              - generic [ref=f2e237]:
+                - generic [ref=f2e238]:
+                  - generic [ref=f2e239]: Subnet Block
+                  - generic [ref=f2e240]: Direct Layer-2 Optical Trunk
+                - generic [ref=f2e241]:
+                  - generic [ref=f2e242]: Latency
+                  - generic [ref=f2e243]: 11.2 ms
+                - generic [ref=f2e244]: Active Trunk
+                - link "Details" [ref=f2e246] [cursor=pointer]:
+                  - /url: /client/circuits
+  - alert [ref=f2e247]

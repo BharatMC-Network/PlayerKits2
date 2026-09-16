@@ -25,7 +25,7 @@ public class JailMenu implements BaseMenu {
     public JailMenu(BharatCore plugin, Player owner) {
         this.plugin = plugin;
         this.owner = owner;
-        this.inventory = Bukkit.createInventory(this, 54, CC.parseMixed("<red>Jailed Players"));
+        this.inventory = Bukkit.createInventory(this, 54, CC.parseMixed("<error>Jailed Players"));
         this.currentList = new ArrayList<>();
         populate();
     }
@@ -37,7 +37,7 @@ public class JailMenu implements BaseMenu {
         for (int i = 0; i < 9; i++) inventory.setItem(i, filler);
         for (int i = 45; i < 54; i++) inventory.setItem(i, filler);
 
-        inventory.setItem(49, new ItemBuilder(Material.BARRIER).name("<red>Close").build());
+        inventory.setItem(49, new ItemBuilder(Material.BARRIER).name("<error>Close").build());
 
         currentList.clear();
         currentList.addAll(plugin.getJailManager().getJailedPlayers());
@@ -60,17 +60,17 @@ public class JailMenu implements BaseMenu {
             SkullMeta meta = (SkullMeta) head.getItemMeta();
             if (meta != null) {
                 meta.setOwningPlayer(Bukkit.getOfflinePlayer(jp.uuid));
-                meta.displayName(CC.parseMixed("<red><b>" + name));
+                meta.displayName(CC.parseMixed("<error><b>" + name));
                 List<net.kyori.adventure.text.Component> lore = new ArrayList<>();
                 lore.add(CC.parseMixed(" "));
                 lore.add(CC.parseMixed("<gray>Jail: <white>" + jp.jailName));
                 lore.add(CC.parseMixed("<gray>Reason: <white>" + jp.reason));
                 lore.add(CC.parseMixed("<gray>Jailed By: <white>" + jp.jailedBy));
                 lore.add(CC.parseMixed(" "));
-                lore.add(CC.parseMixed("<gray>Time Left: <yellow>" + timeLeftStr + " <gray>/ " + initialTimeStr));
+                lore.add(CC.parseMixed("<gray>Time Left: <warning>" + timeLeftStr + " <gray>/ " + initialTimeStr));
                 lore.add(CC.parseMixed(" "));
-                lore.add(CC.parseMixed("<green>Left-Click to Unjail"));
-                lore.add(CC.parseMixed("<yellow>Right-Click to Teleport to them"));
+                lore.add(CC.parseMixed("<success>Left-Click to Unjail"));
+                lore.add(CC.parseMixed("<warning>Right-Click to Teleport to them"));
                 meta.lore(lore);
                 head.setItemMeta(meta);
             }
@@ -112,14 +112,14 @@ public class JailMenu implements BaseMenu {
             if (event.isLeftClick()) {
                 plugin.getJailManager().unjailPlayer(jp.uuid);
                 owner.closeInventory();
-                CC.send(owner, "<green>Unjailed player.");
+                CC.send(owner, "<success>Unjailed player.");
             } else if (event.isRightClick()) {
                 Player p = Bukkit.getPlayer(jp.uuid);
                 if (p != null) {
                     owner.teleport(p);
-                    CC.send(owner, "<green>Teleported to player.");
+                    CC.send(owner, "<success>Teleported to player.");
                 } else {
-                    CC.send(owner, "<red>Player is offline!");
+                    CC.send(owner, "<error>Player is offline!");
                 }
             }
         }

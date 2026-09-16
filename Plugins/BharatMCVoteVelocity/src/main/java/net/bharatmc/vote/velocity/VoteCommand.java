@@ -7,6 +7,7 @@ import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import java.net.URI;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -23,14 +24,34 @@ public class VoteCommand implements SimpleCommand {
     public void execute(Invocation invocation) {
         CommandSource source = invocation.source();
         
-        String backendUrl = plugin.getConfig().backendUrl;
-        String voteUrl;
-        if (backendUrl != null && !backendUrl.isEmpty()) {
-            if (backendUrl.endsWith("/")) backendUrl = backendUrl.substring(0, backendUrl.length() - 1);
-            String storeBase = backendUrl.replace("/api", "");
-            voteUrl = storeBase + "/vote";
-        } else {
-            voteUrl = "https://bharatmc.net/vote";
+        String voteUrl = null;
+        if (plugin.getConfig() != null && plugin.getConfig().voteUrl != null) {
+            voteUrl = plugin.getConfig().voteUrl.trim();
+        }
+
+        if (voteUrl == null || voteUrl.isEmpty()) {
+            String backendUrl = plugin.getConfig() != null ? plugin.getConfig().backendUrl : null;
+            if (backendUrl != null && !backendUrl.trim().isEmpty()) {
+                try {
+                    URI uri = URI.create(backendUrl.trim());
+                    String scheme = uri.getScheme() != null ? uri.getScheme() : "https";
+                    String host = uri.getHost();
+                    if (host != null && host.startsWith("api.")) {
+                        host = host.substring(4);
+                    }
+                    int port = uri.getPort();
+                    String portStr = (port > 0 && port != 80 && port != 443) ? ":" + port : "";
+                    voteUrl = scheme + "://" + host + portStr + "/vote";
+                } catch (Exception e) {
+                    voteUrl = "https://bharatmc.net/vote";
+                }
+            } else {
+                voteUrl = "https://bharatmc.net/vote";
+            }
+        }
+
+        if (!voteUrl.startsWith("http://") && !voteUrl.startsWith("https://")) {
+            voteUrl = "https://" + voteUrl;
         }
         
         source.sendMessage(Component.text("Vote for rewards at: ", NamedTextColor.GRAY)

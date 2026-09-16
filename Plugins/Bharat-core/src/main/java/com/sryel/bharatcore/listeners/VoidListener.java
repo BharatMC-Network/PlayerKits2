@@ -97,7 +97,7 @@ public class VoidListener implements Listener {
     private void playSoundAndMessage(Player player, String soundPath, String messagePath) {
         String soundKey = plugin.getConfig().getString(soundPath, "ENTITY_ENDERMAN_TELEPORT");
         try {
-            player.playSound(player.getLocation(), Sound.valueOf(soundKey.toUpperCase()), 1.0f, 1.0f);
+            player.playSound(player.getLocation(), CC.getSound(soundKey, null), 1.0f, 1.0f);
         } catch (Exception ignored) {}
 
         String message = plugin.getConfig().getString(messagePath, "");

@@ -60,7 +60,7 @@ public class CustomCommandManager {
 
                 Player player = (Player) sender;
                 if (!permission.isEmpty() && !player.hasPermission(permission)) {
-                    CC.send(player, plugin.getConfig().getString("messages.no-permission", "<red>I'm sorry, but you do not have permission to perform this command. Please contact the server administrators if you believe that this is in error."));
+                    CC.send(player, plugin.getConfig().getString("messages.no-permission", "<error>I'm sorry, but you do not have permission to perform this command. Please contact the server administrators if you believe that this is in error."));
                     return true;
                 }
 

@@ -26,37 +26,37 @@ public class FilterCommand {
     @Description("Add a word to the chat filter")
     public void addWord(CommandSender sender, String word) {
         if (!sender.hasPermission("bharatcore.admin.filter")) {
-            CC.send(sender, "<red>No permission.");
+            CC.send(sender, "<error>No permission.");
             return;
         }
         
         plugin.getConfigManager().addBlockedWord(word);
-        CC.send(sender, "<green>Successfully added '<white>" + word + "<green>' to the blocked words list.");
+        CC.send(sender, "<success>Successfully added '<white>" + word + "<success>' to the blocked words list.");
     }
 
     @Subcommand("remove")
     @Description("Remove a word from the chat filter")
     public void removeWord(CommandSender sender, @revxrsal.commands.annotation.Suggest("@blocked_words") String word) {
         if (!sender.hasPermission("bharatcore.admin.filter")) {
-            CC.send(sender, "<red>No permission.");
+            CC.send(sender, "<error>No permission.");
             return;
         }
         
         plugin.getConfigManager().removeBlockedWord(word);
-        CC.send(sender, "<green>Successfully removed '<white>" + word + "<green>' from the blocked words list.");
+        CC.send(sender, "<success>Successfully removed '<white>" + word + "<success>' from the blocked words list.");
     }
 
     @Subcommand("list")
     @Description("List all blocked words")
     public void listWords(CommandSender sender) {
         if (!sender.hasPermission("bharatcore.admin.filter")) {
-            CC.send(sender, "<red>No permission.");
+            CC.send(sender, "<error>No permission.");
             return;
         }
 
         Set<String> words = plugin.getConfigManager().blockedWords;
         if (words.isEmpty()) {
-            CC.send(sender, "<yellow>The blocked words list is currently empty.");
+            CC.send(sender, "<warning>The blocked words list is currently empty.");
             return;
         }
 
@@ -71,37 +71,37 @@ public class FilterCommand {
     @Description("Add a word to the filter whitelist")
     public void addWhitelist(CommandSender sender, String word) {
         if (!sender.hasPermission("bharatcore.admin.filter")) {
-            CC.send(sender, "<red>No permission.");
+            CC.send(sender, "<error>No permission.");
             return;
         }
         
         plugin.getConfigManager().addWhitelistedWord(word);
-        CC.send(sender, "<green>Successfully whitelisted '<white>" + word + "<green>'. It will no longer be flagged.");
+        CC.send(sender, "<success>Successfully whitelisted '<white>" + word + "<success>'. It will no longer be flagged.");
     }
 
     @Subcommand("whitelist remove")
     @Description("Remove a word from the filter whitelist")
     public void removeWhitelist(CommandSender sender, @revxrsal.commands.annotation.Suggest("@whitelisted_words") String word) {
         if (!sender.hasPermission("bharatcore.admin.filter")) {
-            CC.send(sender, "<red>No permission.");
+            CC.send(sender, "<error>No permission.");
             return;
         }
         
         plugin.getConfigManager().removeWhitelistedWord(word);
-        CC.send(sender, "<green>Successfully removed '<white>" + word + "<green>' from the whitelist.");
+        CC.send(sender, "<success>Successfully removed '<white>" + word + "<success>' from the whitelist.");
     }
 
     @Subcommand("whitelist list")
     @Description("List all whitelisted words")
     public void listWhitelist(CommandSender sender) {
         if (!sender.hasPermission("bharatcore.admin.filter")) {
-            CC.send(sender, "<red>No permission.");
+            CC.send(sender, "<error>No permission.");
             return;
         }
 
         Set<String> words = plugin.getConfigManager().whitelistedWords;
         if (words.isEmpty()) {
-            CC.send(sender, "<yellow>The whitelist is currently empty.");
+            CC.send(sender, "<warning>The whitelist is currently empty.");
             return;
         }
 

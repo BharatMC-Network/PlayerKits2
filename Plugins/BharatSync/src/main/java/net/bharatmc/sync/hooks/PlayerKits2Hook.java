@@ -2,8 +2,10 @@ package net.bharatmc.sync.hooks;
 
 import net.bharatmc.sync.BharatSync;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.Plugin;
 
 import java.lang.reflect.Constructor;
@@ -15,7 +17,7 @@ import java.util.logging.Logger;
 
 /**
  * Robust hook for PlayerKits2 using reflection with version-safe checks.
- * Centralizes all reflection logic to prevent duplication and improve maintainability.
+ * Supports lazy re-initialization, deep kit resolution, and fallback item recreation.
  */
 public class PlayerKits2Hook {
 
@@ -40,9 +42,13 @@ public class PlayerKits2Hook {
         initialize();
     }
 
-    private void initialize() {
+    public synchronized void initialize() {
         Plugin pk = Bukkit.getPluginManager().getPlugin("PlayerKits2");
-        if (pk == null || !pk.isEnabled()) return;
+        if (pk == null || !pk.isEnabled()) {
+            this.enabled = false;
+            this.pluginInstance = null;
+            return;
+        }
 
         this.pluginInstance = pk;
         
@@ -72,50 +78,65 @@ public class PlayerKits2Hook {
             this.enabled = true;
             logger.info("✅ PlayerKits2 Hook initialized successfully (" + basePackage + ")");
         } catch (Exception e) {
+            this.enabled = false;
+            logger.warning("⚠️ Failed to initialize PlayerKits2 hook: " + e.getMessage());
             if (plugin.getConfigManager().isDebugMode()) {
-                logger.warning("⚠️ Failed to initialize PlayerKits2 hook: " + e.getMessage());
+                e.printStackTrace();
             }
         }
     }
 
     public boolean isEnabled() {
+        if (!enabled) {
+            initialize();
+        }
         return enabled;
     }
 
     public List<String> getKitNames() {
-        if (!enabled) return Collections.emptyList();
+        if (!isEnabled()) {
+            logger.warning("⚠️ PlayerKits2 is not enabled or not detected on this server.");
+            return Collections.emptyList();
+        }
         
         try {
             Object kitsManager = getKitsManagerMethod.invoke(pluginInstance);
             List<?> kitsList = (List<?>) getKitsMethod.invoke(kitsManager);
+            if (kitsList == null) return Collections.emptyList();
+
             List<String> names = new ArrayList<>();
-            
             for (Object kit : kitsList) {
                 Method getName = kit.getClass().getMethod("getName");
                 names.add((String) getName.invoke(kit));
             }
             return names;
         } catch (Exception e) {
+            logger.warning("⚠️ Error fetching kit names from PlayerKits2: " + e.getMessage());
             return Collections.emptyList();
         }
     }
 
     public List<ItemStack> getKitItems(String kitName) {
-        if (!enabled) return Collections.emptyList();
+        if (!isEnabled()) {
+            logger.warning("⚠️ PlayerKits2 is not enabled or not detected. Cannot fetch items for kit: " + kitName);
+            return Collections.emptyList();
+        }
         
         try {
             Object kitsManager = getKitsManagerMethod.invoke(pluginInstance);
             Object kit = getKitByNameMethod.invoke(kitsManager, kitName);
             
-            // If not found, try case-insensitive search
+            // If not found, try case-insensitive and trimmed search
             if (kit == null) {
                 List<?> kitsList = (List<?>) getKitsMethod.invoke(kitsManager);
-                for (Object k : kitsList) {
-                    Method getName = k.getClass().getMethod("getName");
-                    String name = (String) getName.invoke(k);
-                    if (name.equalsIgnoreCase(kitName)) {
-                        kit = k;
-                        break;
+                if (kitsList != null) {
+                    for (Object k : kitsList) {
+                        Method getName = k.getClass().getMethod("getName");
+                        String name = (String) getName.invoke(k);
+                        if (name.equalsIgnoreCase(kitName.trim())) {
+                            kit = k;
+                            break;
+                        }
                     }
                 }
             }
@@ -128,13 +149,18 @@ public class PlayerKits2Hook {
             Method getItems = kit.getClass().getMethod("getItems");
             List<?> kitItems = (List<?>) getItems.invoke(kit);
             
+            if (kitItems == null || kitItems.isEmpty()) {
+                logger.warning("⚠️ Kit '" + kitName + "' has no items defined in PlayerKits2.");
+                return Collections.emptyList();
+            }
+
             Object kitItemManager = getKitItemManagerMethod.invoke(pluginInstance);
             List<ItemStack> items = new ArrayList<>();
             
             for (Object kitItem : kitItems) {
                 ItemStack is = null;
                 
-                // Try getOriginalItem() first — safe, no player needed
+                // 1. Try getOriginalItem() first — cleanest & most accurate
                 try {
                     Method getOriginalItem = kitItem.getClass().getMethod("getOriginalItem");
                     Object originalItem = getOriginalItem.invoke(kitItem);
@@ -143,23 +169,30 @@ public class PlayerKits2Hook {
                     }
                 } catch (Exception ignored) {}
                 
-                // Fallback to createItemFromKitItem if no original item
-                if (is == null) {
+                // 2. Fallback to PlayerKits2 createItemFromKitItem(kitItem, null, kit)
+                if (is == null && createItemMethod != null) {
                     try {
                         is = (ItemStack) createItemMethod.invoke(kitItemManager, kitItem, null, kit);
-                    } catch (Exception e) {
-                        // Last resort: try with kit as null to avoid placeholder NPE
+                    } catch (Exception e1) {
+                        // Retry with kit as null to avoid any placeholder / config issues
                         try {
                             is = (ItemStack) createItemMethod.invoke(kitItemManager, kitItem, null, null);
                         } catch (Exception ignored) {}
                     }
                 }
+
+                // 3. Robust fallback: Reconstruct ItemStack directly from KitItem fields if createItemMethod fails
+                if (is == null) {
+                    is = reconstructFromKitItem(kitItem);
+                }
                 
-                if (is != null) items.add(is);
+                if (is != null) {
+                    items.add(is);
+                }
             }
 
             if (items.isEmpty()) {
-                logger.warning("⚠️ Kit '" + kitName + "' exists but yielded 0 items. KitItems count: " + kitItems.size());
+                logger.warning("⚠️ Kit '" + kitName + "' exists with " + kitItems.size() + " items, but failed to parse into ItemStacks.");
             }
 
             return items;
@@ -170,9 +203,64 @@ public class PlayerKits2Hook {
         }
     }
 
+    /**
+     * Fallback reconstruction if PlayerKits2 item creation throws an exception with null player.
+     */
+    private ItemStack reconstructFromKitItem(Object kitItem) {
+        try {
+            Method getId = kitItem.getClass().getMethod("getId");
+            String id = (String) getId.invoke(kitItem);
+            if (id == null || id.isEmpty()) return null;
+
+            String matName = id.toUpperCase();
+            if (matName.contains(":")) {
+                matName = matName.split(":")[0];
+            }
+            matName = matName.replace("MINECRAFT:", "");
+            Material mat = Material.matchMaterial(matName);
+            if (mat == null) return null;
+
+            int amount = 1;
+            try {
+                Method getAmount = kitItem.getClass().getMethod("getAmount");
+                Object amt = getAmount.invoke(kitItem);
+                if (amt instanceof Integer) amount = Math.max(1, (Integer) amt);
+            } catch (Exception ignored) {}
+
+            ItemStack stack = new ItemStack(mat, amount);
+            ItemMeta meta = stack.getItemMeta();
+            if (meta != null) {
+                try {
+                    Method getName = kitItem.getClass().getMethod("getName");
+                    String name = (String) getName.invoke(kitItem);
+                    if (name != null && !name.isEmpty()) {
+                        meta.setDisplayName(name.replace('&', '§'));
+                    }
+                } catch (Exception ignored) {}
+
+                try {
+                    Method getLore = kitItem.getClass().getMethod("getLore");
+                    @SuppressWarnings("unchecked")
+                    List<String> lore = (List<String>) getLore.invoke(kitItem);
+                    if (lore != null && !lore.isEmpty()) {
+                        List<String> coloredLore = new ArrayList<>();
+                        for (String l : lore) {
+                            coloredLore.add(l.replace('&', '§'));
+                        }
+                        meta.setLore(coloredLore);
+                    }
+                } catch (Exception ignored) {}
+
+                stack.setItemMeta(meta);
+            }
+            return stack;
+        } catch (Exception e) {
+            return null;
+        }
+    }
 
     public boolean giveKit(Player player, String kitName) {
-        if (!enabled) return false;
+        if (!isEnabled()) return false;
         
         try {
             Object kitsManager = getKitsManagerMethod.invoke(pluginInstance);
@@ -185,6 +273,7 @@ public class PlayerKits2Hook {
             }
             return false;
         } catch (Exception e) {
+            logger.severe("❌ Error giving kit '" + kitName + "' via PlayerKits2: " + e.getMessage());
             return false;
         }
     }

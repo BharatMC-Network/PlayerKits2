@@ -476,6 +476,7 @@ public class BharatMCVoteVelocity {
 
         cfg.seenServices = parseCsvSet(values.getOrDefault("seen-services", ""));
         cfg.voteBroadcastMessage = values.getOrDefault("vote-broadcast-message", cfg.voteBroadcastMessage);
+        cfg.voteUrl = values.getOrDefault("vote-url", cfg.voteUrl);
 
         this.config = cfg;
 
@@ -597,6 +598,7 @@ public class BharatMCVoteVelocity {
         public long retryDelayMs;
         public Set<String> seenServices;
         public String voteBroadcastMessage;
+        public String voteUrl;
 
         static VoteForwardConfig defaultConfig() {
             VoteForwardConfig c = new VoteForwardConfig();
@@ -609,6 +611,7 @@ public class BharatMCVoteVelocity {
             c.retryDelayMs = 1000;
             c.seenServices = new LinkedHashSet<>();
             c.voteBroadcastMessage = "&a&lVOTE: &e{player} &7just voted on &b{service}&7! &d/vote";
+            c.voteUrl = "https://bharatmc.net/vote";
             return c;
         }
     }

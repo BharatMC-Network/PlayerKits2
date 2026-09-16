@@ -31,19 +31,19 @@ public class ChatPromptManager implements Listener {
     public static void startLoreEdit(Player player, String categoryId, String itemId) {
         prompts.put(player.getUniqueId(), new ActivePrompt("LORE", categoryId, itemId));
         CC.send(player, "");
-        CC.send(player, "<yellow><bold>✏ LORE EDITOR</bold>");
+        CC.send(player, "<warning><bold>✏ LORE EDITOR</bold>");
         CC.send(player, "<gray>Type in chat to add a line to the item's lore.");
-        CC.send(player, "<gray>You can use MiniMessage tags (e.g., <red>, <bold>).");
-        CC.send(player, "<gray>Type <red>!done<gray> to save and exit, or <red>!clear<gray> to clear all lore.");
+        CC.send(player, "<gray>You can use MiniMessage tags (e.g., <error>, <bold>).");
+        CC.send(player, "<gray>Type <error>!done<gray> to save and exit, or <error>!clear<gray> to clear all lore.");
         CC.send(player, "");
     }
 
     public static void startPriceEdit(Player player, String categoryId, String itemId) {
         prompts.put(player.getUniqueId(), new ActivePrompt("PRICE", categoryId, itemId));
         CC.send(player, "");
-        CC.send(player, "<yellow><bold>✏ PRICE EDITOR</bold>");
+        CC.send(player, "<warning><bold>✏ PRICE EDITOR</bold>");
         CC.send(player, "<gray>Type a number in chat to set the new price for this item.");
-        CC.send(player, "<gray>Type <red>!cancel<gray> to cancel.");
+        CC.send(player, "<gray>Type <error>!cancel<gray> to cancel.");
         CC.send(player, "");
     }
 
@@ -60,7 +60,7 @@ public class ChatPromptManager implements Listener {
         SchedulerUtil.runSync(() -> {
             if (message.equalsIgnoreCase("!cancel")) {
                 prompts.remove(player.getUniqueId());
-                CC.send(player, "<red>Editor closed.");
+                CC.send(player, "<error>Editor closed.");
                 return;
             }
 
@@ -68,7 +68,7 @@ public class ChatPromptManager implements Listener {
             String path = "categories." + prompt.categoryId + ".items." + prompt.itemId;
             
             if (!cfg.contains(path)) {
-                CC.send(player, "<red>Error: Item no longer exists in config.");
+                CC.send(player, "<error>Error: Item no longer exists in config.");
                 prompts.remove(player.getUniqueId());
                 return;
             }
@@ -78,14 +78,14 @@ public class ChatPromptManager implements Listener {
                     prompts.remove(player.getUniqueId());
                     saveConfig(cfg);
                     plugin.getConfigManager().reload();
-                    CC.send(player, "<green>✔ <white>Lore saved!");
+                    CC.send(player, "<success>✔ <white>Lore saved!");
                     return;
                 }
                 
                 List<String> lore = cfg.getStringList(path + ".lore");
                 if (message.equalsIgnoreCase("!clear")) {
                     lore.clear();
-                    CC.send(player, "<yellow>Lore cleared. Type new lines or !done.");
+                    CC.send(player, "<warning>Lore cleared. Type new lines or !done.");
                 } else {
                     lore.add(message);
                     CC.send(player, "<gray>Added: <white>" + message);
@@ -102,12 +102,12 @@ public class ChatPromptManager implements Listener {
                     saveConfig(cfg);
                     plugin.getConfigManager().reload();
                     prompts.remove(player.getUniqueId());
-                    CC.send(player, "<green>✔ <white>Price set to <gold>" + price + " Coins.");
+                    CC.send(player, "<success>✔ <white>Price set to <primary>" + price + " Coins.");
                     
                     // Return to editor GUI if open
                     new CoinShopEditorItemMenu(player, prompt.categoryId, prompt.itemId).open();
                 } catch (NumberFormatException e) {
-                    CC.send(player, "<red>Invalid number! Please type a positive integer, or !cancel.");
+                    CC.send(player, "<error>Invalid number! Please type a positive integer, or !cancel.");
                 }
             }
         });
