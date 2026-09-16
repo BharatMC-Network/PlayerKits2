@@ -37,84 +37,7 @@ public class PlayerTrackingListener {
         sendPlayerUpdate(player, serverName, action, playerType);
     }
 
-    @Subscribe
-    public void onDisconnect(DisconnectEvent event) {
-        System.out.println("[RawDebug] Velocity fired DisconnectEvent!");
-        try {
-            Player player = event.getPlayer();
-            if (player == null) {
-                return;
-            }
-            String username = player.getUsername();
-
-            // Safely get server or default to "proxy_drop" (never call .get() directly!)
-            String serverName = "proxy_drop";
-            try {
-                if (player.getCurrentServer().isPresent()) {
-                    serverName = player.getCurrentServer().get().getServerInfo().getName();
-                }
-            } catch (Throwable ignored) {
-                serverName = "proxy_drop";
-            }
-
-            // Safely determine reason
-            String reason = "User Cancelled / Quit";
-            try {
-                DisconnectEvent.LoginStatus loginStatus = event.getLoginStatus();
-                if (loginStatus != null && loginStatus != DisconnectEvent.LoginStatus.SUCCESSFUL_LOGIN) {
-                    if (loginStatus == DisconnectEvent.LoginStatus.CONFLICTING_LOGIN) {
-                        reason = "Conflicting Login (Logged in elsewhere)";
-                    } else if (loginStatus == DisconnectEvent.LoginStatus.PRE_SERVER_JOIN) {
-                        reason = "Abandoned in Auth/Limbo (Never Joined Server)";
-                    } else {
-                        reason = "Abandoned in Auth/Limbo";
-                    }
-                } else {
-                    // Check for connection exception if any (e.g. ReadTimeoutException)
-                    Throwable ex = null;
-                    try {
-                        if (event.getLastConnectionException().isPresent()) {
-                            ex = event.getLastConnectionException().get();
-                        }
-                    } catch (Throwable ignored) {}
-
-                    // Check disconnect reason component
-                    String strReason = "";
-                    try {
-                        if (event.getReason().isPresent()) {
-                            net.kyori.adventure.text.Component comp = event.getReason().get();
-                            strReason = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(comp);
-                        }
-                    } catch (Throwable ignored) {}
-
-                    String exMsg = ex != null ? (ex.getClass().getSimpleName() + ": " + ex.getMessage()) : "";
-                    String combined = (strReason + " " + exMsg).toLowerCase();
-
-                    if (combined.contains("read timed out")
-                            || combined.contains("readtimeoutexception")
-                            || combined.contains("internal-server-connection-error")
-                            || combined.contains("server connection error")
-                            || combined.contains("connection error")) {
-                        reason = "Read timed out";
-                    } else if (combined.contains("full or restarting")) {
-                        reason = "Read timed out (Server Full/Restarting)";
-                    } else if (!strReason.isBlank() && !strReason.contains("has disconnected")) {
-                        reason = strReason;
-                    }
-                }
-            } catch (Throwable t) {
-                reason = "User Cancelled / Quit";
-            }
-
-            // NOW call the update method
-            sendPlayerUpdate(player, serverName, "disconnect", getPlayerType(player), reason);
-        } catch (Exception e) {
-            String uname = (event != null && event.getPlayer() != null) ? event.getPlayer().getUsername() : "unknown";
-            plugin.getLogger().error("FATAL ERROR in DisconnectEvent for " + uname, e);
-        }
-    }
-
-    private String getPlayerType(Player player) {
+    public String getPlayerType(Player player) {
         if (player == null) return "Cracked";
         try {
             boolean isBedrock = AuthUtils.isBedrockPlayer(plugin.getServer(), player);
@@ -125,11 +48,11 @@ public class PlayerTrackingListener {
         }
     }
 
-    private void sendPlayerUpdate(Player player, String server, String action, String playerType) {
+    public void sendPlayerUpdate(Player player, String server, String action, String playerType) {
         sendPlayerUpdate(player, server, action, playerType, null);
     }
 
-    private void sendPlayerUpdate(Player player, String server, String action, String playerType, String reason) {
+    public void sendPlayerUpdate(Player player, String server, String action, String playerType, String reason) {
         final String username = player.getUsername();
         final String uuid = player.getUniqueId().toString();
 

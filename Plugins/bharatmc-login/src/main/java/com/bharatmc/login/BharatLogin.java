@@ -73,6 +73,7 @@ public class BharatLogin {
 
     @Getter private com.bharatmc.login.sync.ServerAnalyticsTask serverAnalyticsTask;
     @Getter private com.bharatmc.login.sync.StoreSyncManager storeSyncManager;
+    @Getter private com.bharatmc.login.listeners.PlayerTrackingListener playerTrackingListener;
     @Getter private com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier storeChannelIdentifier;
 
     @Getter private static BharatLogin instance;
@@ -195,11 +196,15 @@ public class BharatLogin {
             this.storeSyncManager = new com.bharatmc.login.sync.StoreSyncManager(this);
             this.storeSyncManager.start();
 
+            // Register self as Event Listener so methods in BharatLogin receive events
+            server.getEventManager().register(this, this);
+
             // Register Player Tracking Listener
-            server.getEventManager().register(this, new com.bharatmc.login.listeners.PlayerTrackingListener(this));
+            this.playerTrackingListener = new com.bharatmc.login.listeners.PlayerTrackingListener(this);
+            server.getEventManager().register(this, this.playerTrackingListener);
 
             logger.info("=========================================");
-            logger.info("🟢 BHARAT-LOGIN v5.0.0 - PHASE 20 ACTIVE 🟢");
+            logger.info("🟢 BHARAT-LOGIN v5.0.0 - PHASE 21 ACTIVE 🟢");
             logger.info("=========================================");
 
             logger.info("BharatMC-Login: Ready.");
@@ -686,61 +691,130 @@ public class BharatLogin {
         }).schedule();
     }
 
-    @Subscribe
-    public void onDisconnect(DisconnectEvent event) {
-        Player player = event.getPlayer();
-        
-        // Immediately cancel any pending async database operations for this player
-        com.bharatmc.login.util.CancellableTask.cancelTask(player.getUniqueId());
-        
-        boolean wasInLimbo = limboHandler != null && limboHandler.isInLimbo(player.getUniqueId());
-        boolean wasWaiting = limboHandler != null && limboHandler.isWaiting(player.getUniqueId());
-        
-        // Fire Logout Event if they were fully authenticated
-        if ((!wasInLimbo || wasWaiting) && redisManager != null && redisManager.getSessionIp(player.getUsername()) != null) {
-            server.getEventManager().fire(new PlayerLogoutEvent(player));
-            
-            // Publish Redis event for backend sync
-            JsonObject payloadObj = new JsonObject();
-            payloadObj.addProperty("action", "auth_quit");
-            payloadObj.addProperty("username", player.getUsername());
-            payloadObj.addProperty("uuid", player.getUniqueId().toString());
-            String payload = payloadObj.toString();
-            
-            server.getScheduler().buildTask(this, () -> {
-                try {
-                    redisManager.execute(cmd -> {
-                        cmd.publish("bharatmc:login:events", payload);
-                        cmd.publish("bharatsync:login:events", payload);
-                    });
-                } catch (Throwable t) {
-                    System.err.println("[BharatLogin] Failed to publish auth_quit event to Redis for " + player.getUsername());
-                    t.printStackTrace();
-                }
-            }).schedule();
-        }
+    @Subscribe(order = com.velocitypowered.api.event.PostOrder.LAST)
+    public void onPlayerDisconnect(com.velocitypowered.api.event.connection.DisconnectEvent event) {
+        String eventUsername = (event != null && event.getPlayer() != null) ? event.getPlayer().getUsername() : "unknown";
+        System.out.println("[RawDebug] MAIN CLASS caught DisconnectEvent for " + eventUsername);
+        try {
+            Player player = event.getPlayer();
+            if (player == null) return;
 
-        if (limboHandler != null) limboHandler.release(player);
-        if (redisManager != null) {
-            // Save grace period: remember last server so player can fast-reconnect
-            // Only save if grace period is enabled and the player was on an actual server
-            // (not just in Limbo without authenticating)
-            Map<String, Object> graceCfg = getMap(config, "grace-period");
-            boolean graceEnabled = graceCfg != null && (boolean) graceCfg.getOrDefault("enabled", true);
-            if (graceEnabled && (!wasInLimbo || wasWaiting)) {
-                String lastServer = redisManager.withCommands(
-                        cmd -> cmd.get("player:last_group:" + player.getUniqueId()));
-                if (lastServer != null) {
-                    long graceSecs = ((Number) graceCfg.getOrDefault("seconds", 120)).longValue();
-                    redisManager.saveGracePeriod(player.getUsername(), lastServer, graceSecs);
+            // Immediately cancel any pending async database operations for this player
+            com.bharatmc.login.util.CancellableTask.cancelTask(player.getUniqueId());
+
+            boolean wasInLimbo = limboHandler != null && limboHandler.isInLimbo(player.getUniqueId());
+            boolean wasWaiting = limboHandler != null && limboHandler.isWaiting(player.getUniqueId());
+
+            // Fire Logout Event if they were fully authenticated
+            if ((!wasInLimbo || wasWaiting) && redisManager != null && redisManager.getSessionIp(player.getUsername()) != null) {
+                server.getEventManager().fire(new PlayerLogoutEvent(player));
+
+                // Publish Redis event for backend sync
+                JsonObject payloadObj = new JsonObject();
+                payloadObj.addProperty("action", "auth_quit");
+                payloadObj.addProperty("username", player.getUsername());
+                payloadObj.addProperty("uuid", player.getUniqueId().toString());
+                String payload = payloadObj.toString();
+
+                server.getScheduler().buildTask(this, () -> {
+                    try {
+                        redisManager.execute(cmd -> {
+                            cmd.publish("bharatmc:login:events", payload);
+                            cmd.publish("bharatsync:login:events", payload);
+                        });
+                    } catch (Throwable t) {
+                        System.err.println("[BharatLogin] Failed to publish auth_quit event to Redis for " + player.getUsername());
+                        t.printStackTrace();
+                    }
+                }).schedule();
+            }
+
+            if (limboHandler != null) limboHandler.release(player);
+            if (redisManager != null) {
+                // Save grace period: remember last server so player can fast-reconnect
+                Map<String, Object> graceCfg = getMap(config, "grace-period");
+                boolean graceEnabled = graceCfg != null && (boolean) graceCfg.getOrDefault("enabled", true);
+                if (graceEnabled && (!wasInLimbo || wasWaiting)) {
+                    String lastServer = redisManager.withCommands(
+                            cmd -> cmd.get("player:last_group:" + player.getUniqueId()));
+                    if (lastServer != null) {
+                        long graceSecs = ((Number) graceCfg.getOrDefault("seconds", 120)).longValue();
+                        redisManager.saveGracePeriod(player.getUsername(), lastServer, graceSecs);
+                    }
+                }
+                // Strict session expiry — closing the game logs them out to prevent IP hijacking
+                Map<String, Object> secCfg = getMap(config, "security");
+                boolean stickySession = secCfg != null && (boolean) secCfg.getOrDefault("sticky-ip-session", true);
+                if (!stickySession) {
+                    redisManager.deleteSession(player.getUsername());
                 }
             }
-            // Strict session expiry — closing the game logs them out to prevent IP hijacking (unless sticky sessions are enabled)
-            Map<String, Object> secCfg = getMap(config, "security");
-            boolean stickySession = secCfg != null && (boolean) secCfg.getOrDefault("sticky-ip-session", true);
-            if (!stickySession) {
-                redisManager.deleteSession(player.getUsername());
+
+            // --- Phase 21 Relocated Telemetry & Churn Tracking ---
+            // Safely get server or default to "proxy_drop"
+            String serverName = "proxy_drop";
+            try {
+                if (player.getCurrentServer().isPresent()) {
+                    serverName = player.getCurrentServer().get().getServerInfo().getName();
+                }
+            } catch (Throwable ignored) {
+                serverName = "proxy_drop";
             }
+
+            // Safely determine reason
+            String reason = "User Cancelled / Quit";
+            try {
+                com.velocitypowered.api.event.connection.DisconnectEvent.LoginStatus loginStatus = event.getLoginStatus();
+                if (loginStatus != null && loginStatus != com.velocitypowered.api.event.connection.DisconnectEvent.LoginStatus.SUCCESSFUL_LOGIN) {
+                    if (loginStatus == com.velocitypowered.api.event.connection.DisconnectEvent.LoginStatus.CONFLICTING_LOGIN) {
+                        reason = "Conflicting Login (Logged in elsewhere)";
+                    } else if (loginStatus == com.velocitypowered.api.event.connection.DisconnectEvent.LoginStatus.PRE_SERVER_JOIN) {
+                        reason = "Abandoned in Auth/Limbo (Never Joined Server)";
+                    } else {
+                        reason = "Abandoned in Auth/Limbo";
+                    }
+                } else {
+                    Throwable ex = null;
+                    try {
+                        if (event.getLastConnectionException().isPresent()) {
+                            ex = event.getLastConnectionException().get();
+                        }
+                    } catch (Throwable ignored) {}
+
+                    String strReason = "";
+                    try {
+                        if (event.getReason().isPresent()) {
+                            net.kyori.adventure.text.Component comp = event.getReason().get();
+                            strReason = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(comp);
+                        }
+                    } catch (Throwable ignored) {}
+
+                    String exMsg = ex != null ? (ex.getClass().getSimpleName() + ": " + ex.getMessage()) : "";
+                    String combined = (strReason + " " + exMsg).toLowerCase();
+
+                    if (combined.contains("read timed out")
+                            || combined.contains("readtimeoutexception")
+                            || combined.contains("internal-server-connection-error")
+                            || combined.contains("server connection error")
+                            || combined.contains("connection error")) {
+                        reason = "Read timed out";
+                    } else if (combined.contains("full or restarting")) {
+                        reason = "Read timed out (Server Full/Restarting)";
+                    } else if (!strReason.isBlank() && !strReason.contains("has disconnected")) {
+                        reason = strReason;
+                    }
+                }
+            } catch (Throwable t) {
+                reason = "User Cancelled / Quit";
+            }
+
+            // Call tracking listener update method to publish telemetry & churn
+            if (playerTrackingListener != null) {
+                playerTrackingListener.sendPlayerUpdate(player, serverName, "disconnect", playerTrackingListener.getPlayerType(player), reason);
+            }
+
+        } catch (Exception e) {
+            getLogger().error("FATAL ERROR in Main DisconnectEvent for " + eventUsername, e);
         }
     }
 
