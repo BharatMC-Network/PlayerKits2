@@ -32,68 +32,96 @@ public class PlayerTrackingListener {
         // Determine player type accurately from Velocity's view
         boolean isBedrock = AuthUtils.isBedrockPlayer(plugin.getServer(), player);
         boolean isPremium = player.isOnlineMode();
-        String playerType = isBedrock ? "Bedrock" : (isPremium ? "Java" : "Cracked");
-
+        String playerType = getPlayerType(player);
         String action = event.getPreviousServer().isPresent() ? "server_switch" : "login";
         sendPlayerUpdate(player, serverName, action, playerType);
     }
 
     @Subscribe
     public void onDisconnect(DisconnectEvent event) {
-        Player player = event.getPlayer();
-        // Determine player type at disconnect time too
-        boolean isBedrock = AuthUtils.isBedrockPlayer(plugin.getServer(), player);
-        boolean isPremium = player.isOnlineMode();
-        String playerType = isBedrock ? "Bedrock" : (isPremium ? "Java" : "Cracked");
-
-        // Determine disconnect reason from Velocity DisconnectEvent
-        String reason = "User Cancelled / Quit";
         try {
-            // 1. Connection exception if any (e.g. ReadTimeoutException)
-            Throwable ex = event.getLastConnectionException().orElseGet(player::getLastConnectionException);
-
-            // 2. Disconnect reason component (e.g. wildcard kick or backend message)
-            net.kyori.adventure.text.Component compReason = event.getReason().orElseGet(player::getDisconnectReason);
-
-            String strReason = "";
-            if (compReason != null) {
-                strReason = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(compReason);
+            Player player = event.getPlayer();
+            if (player == null) {
+                return;
             }
+            String username = player.getUsername();
 
-            String exMsg = ex != null ? (ex.getClass().getSimpleName() + ": " + ex.getMessage()) : "";
-            String combined = (strReason + " " + exMsg).toLowerCase();
-
-            if (combined.contains("read timed out") 
-                || combined.contains("readtimeoutexception")
-                || combined.contains("internal-server-connection-error")
-                || combined.contains("server connection error")
-                || combined.contains("connection error")) {
-                reason = "Read timed out";
-            } else if (combined.contains("full or restarting")) {
-                reason = "Read timed out (Server Full/Restarting)";
-            } else {
-                DisconnectEvent.LoginStatus loginStatus = event.getLoginStatus();
-                if (loginStatus == DisconnectEvent.LoginStatus.CONFLICTING_LOGIN) {
-                    reason = "Conflicting Login (Logged in elsewhere)";
-                } else if (loginStatus == DisconnectEvent.LoginStatus.PRE_SERVER_JOIN) {
-                    reason = "Abandoned in Auth/Limbo (Never Joined Server)";
-                } else if (loginStatus == DisconnectEvent.LoginStatus.CANCELLED_BY_USER || loginStatus == DisconnectEvent.LoginStatus.CANCELLED_BY_USER_BEFORE_COMPLETE) {
-                    reason = "User Cancelled / Quit";
-                } else if (loginStatus == DisconnectEvent.LoginStatus.CANCELLED_BY_PROXY) {
-                    reason = !strReason.isBlank() ? strReason : "Cancelled by Proxy";
-                } else if (!strReason.isBlank() && !strReason.contains("has disconnected")) {
-                    reason = strReason;
+            // Safely get server or default to "proxy_drop" (never call .get() directly!)
+            String serverName = "proxy_drop";
+            try {
+                if (player.getCurrentServer().isPresent()) {
+                    serverName = player.getCurrentServer().get().getServerInfo().getName();
                 }
+            } catch (Throwable ignored) {
+                serverName = "proxy_drop";
             }
-        } catch (Throwable t) {
-            plugin.getLogger().error("Error determining disconnect reason", t);
+
+            // Safely determine reason
+            String reason = "User Cancelled / Quit";
+            try {
+                DisconnectEvent.LoginStatus loginStatus = event.getLoginStatus();
+                if (loginStatus != null && loginStatus != DisconnectEvent.LoginStatus.SUCCESSFUL_LOGIN) {
+                    if (loginStatus == DisconnectEvent.LoginStatus.CONFLICTING_LOGIN) {
+                        reason = "Conflicting Login (Logged in elsewhere)";
+                    } else if (loginStatus == DisconnectEvent.LoginStatus.PRE_SERVER_JOIN) {
+                        reason = "Abandoned in Auth/Limbo (Never Joined Server)";
+                    } else {
+                        reason = "Abandoned in Auth/Limbo";
+                    }
+                } else {
+                    // Check for connection exception if any (e.g. ReadTimeoutException)
+                    Throwable ex = null;
+                    try {
+                        if (event.getLastConnectionException().isPresent()) {
+                            ex = event.getLastConnectionException().get();
+                        }
+                    } catch (Throwable ignored) {}
+
+                    // Check disconnect reason component
+                    String strReason = "";
+                    try {
+                        if (event.getReason().isPresent()) {
+                            net.kyori.adventure.text.Component comp = event.getReason().get();
+                            strReason = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(comp);
+                        }
+                    } catch (Throwable ignored) {}
+
+                    String exMsg = ex != null ? (ex.getClass().getSimpleName() + ": " + ex.getMessage()) : "";
+                    String combined = (strReason + " " + exMsg).toLowerCase();
+
+                    if (combined.contains("read timed out")
+                            || combined.contains("readtimeoutexception")
+                            || combined.contains("internal-server-connection-error")
+                            || combined.contains("server connection error")
+                            || combined.contains("connection error")) {
+                        reason = "Read timed out";
+                    } else if (combined.contains("full or restarting")) {
+                        reason = "Read timed out (Server Full/Restarting)";
+                    } else if (!strReason.isBlank() && !strReason.contains("has disconnected")) {
+                        reason = strReason;
+                    }
+                }
+            } catch (Throwable t) {
+                reason = "User Cancelled / Quit";
+            }
+
+            // NOW call the update method
+            sendPlayerUpdate(player, serverName, "disconnect", getPlayerType(player), reason);
+        } catch (Exception e) {
+            String uname = (event != null && event.getPlayer() != null) ? event.getPlayer().getUsername() : "unknown";
+            plugin.getLogger().error("FATAL ERROR in DisconnectEvent for " + uname, e);
         }
+    }
 
-        String serverName = player.getCurrentServer()
-            .map(s -> s.getServerInfo().getName())
-            .orElse("unknown");
-
-        sendPlayerUpdate(player, serverName, "disconnect", playerType, reason);
+    private String getPlayerType(Player player) {
+        if (player == null) return "Cracked";
+        try {
+            boolean isBedrock = AuthUtils.isBedrockPlayer(plugin.getServer(), player);
+            boolean isPremium = player.isOnlineMode();
+            return isBedrock ? "Bedrock" : (isPremium ? "Java" : "Cracked");
+        } catch (Throwable t) {
+            return "Cracked";
+        }
     }
 
     private void sendPlayerUpdate(Player player, String server, String action, String playerType) {
