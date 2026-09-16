@@ -196,15 +196,12 @@ public class BharatLogin {
             this.storeSyncManager = new com.bharatmc.login.sync.StoreSyncManager(this);
             this.storeSyncManager.start();
 
-            // Register self as Event Listener so methods in BharatLogin receive events
-            server.getEventManager().register(this, this);
-
             // Register Player Tracking Listener
             this.playerTrackingListener = new com.bharatmc.login.listeners.PlayerTrackingListener(this);
             server.getEventManager().register(this, this.playerTrackingListener);
 
             logger.info("=========================================");
-            logger.info("🟢 BHARAT-LOGIN v5.0.0 - PHASE 21 ACTIVE 🟢");
+            logger.info("🟢 BHARAT-LOGIN v5.0.0 - PHASE 22 ACTIVE 🟢");
             logger.info("=========================================");
 
             logger.info("BharatMC-Login: Ready.");
