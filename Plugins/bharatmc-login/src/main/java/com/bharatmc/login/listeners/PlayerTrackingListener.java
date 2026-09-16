@@ -104,6 +104,11 @@ public class PlayerTrackingListener {
         final String username = player.getUsername();
         final String uuid = player.getUniqueId().toString();
 
+        if ("disconnect".equalsIgnoreCase(action)) {
+            // Directive requirement: Log disconnect event immediately at INFO level for console visibility
+            plugin.getLogger().info("[SessionDebug] DISCONNECT | player=" + username + " | reason=" + reason);
+        }
+
         plugin.getServer().getScheduler().buildTask(plugin, () -> {
             try {
                 // Read timezone from config (analytics.timezone), default Asia/Kolkata
@@ -153,15 +158,23 @@ public class PlayerTrackingListener {
                 if (plugin.getRedisManager() != null && plugin.getRedisManager().getRedisClient() != null) {
                     String payloadStr = json.toString();
                     plugin.getRedisManager().execute(cmd -> {
-                        cmd.publish("bharatmc:login:events", payloadStr);
-                        cmd.publish("bharatsync:login:events", payloadStr);
+                        // 1. Increment Churn Counter if disconnect
                         if ("disconnect".equalsIgnoreCase(action) && reason != null) {
                             cmd.hincrby("analytics:churn_reasons", reason, 1);
                         }
+                        // 2. Publish the Event so backend and sync modules know they left
+                        cmd.publish("bharatmc:login:events", payloadStr);
+                        cmd.publish("bharatsync:login:events", payloadStr);
                     });
-                    plugin.debug("[SessionDebug] Redis published {} for {} (1-2ms instant{})", action, username, reason != null ? " | reason=" + reason : "");
+
+                    if ("disconnect".equalsIgnoreCase(action)) {
+                        // Directive requirement: Explicit INFO log matching login logs
+                        plugin.getLogger().info("[SessionDebug] Redis published disconnect for " + username);
+                    } else {
+                        plugin.debug("[SessionDebug] Redis published {} for {} (1-2ms instant{})", action, username, reason != null ? " | reason=" + reason : "");
+                    }
                 } else {
-                    plugin.debug("[SessionDebug] ERROR sending {} for {}: RedisManager not available", action, username);
+                    plugin.getLogger().warn("[SessionDebug] ERROR sending {} for {}: RedisManager not available", action, username);
                 }
 
                 // Trigger immediate analytics update so proxy/server player counts sync instantly across the network
@@ -170,7 +183,7 @@ public class PlayerTrackingListener {
                 }
 
             } catch (Throwable e) {
-                plugin.debug("[SessionDebug] ERROR sending {} for {}: {}", action, username, e.getMessage());
+                plugin.getLogger().error("[SessionDebug] ERROR sending " + action + " for " + username + ": " + e.getMessage(), e);
             }
         }).schedule();
     }
