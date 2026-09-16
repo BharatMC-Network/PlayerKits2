@@ -74,6 +74,7 @@ public class BharatLogin {
     @Getter private com.bharatmc.login.sync.ServerAnalyticsTask serverAnalyticsTask;
     @Getter private com.bharatmc.login.sync.StoreSyncManager storeSyncManager;
     @Getter private com.bharatmc.login.listeners.PlayerTrackingListener playerTrackingListener;
+    @Getter private com.bharatmc.login.listeners.DiagnosticDisconnectListener diagnosticDisconnectListener;
     @Getter private com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier storeChannelIdentifier;
 
     @Getter private static BharatLogin instance;
@@ -200,8 +201,12 @@ public class BharatLogin {
             this.playerTrackingListener = new com.bharatmc.login.listeners.PlayerTrackingListener(this);
             server.getEventManager().register(this, this.playerTrackingListener);
 
+            // Register Diagnostic Disconnect Listener (Phase 24)
+            this.diagnosticDisconnectListener = new com.bharatmc.login.listeners.DiagnosticDisconnectListener(this);
+            server.getEventManager().register(this, this.diagnosticDisconnectListener);
+
             logger.info("=========================================");
-            logger.info("🟢 BHARAT-LOGIN v5.0.0 - PHASE 23 ACTIVE 🟢");
+            logger.info("🟢 BHARAT-LOGIN v5.0.0 - PHASE 24 ACTIVE 🟢");
             logger.info("=========================================");
 
             logger.info("BharatMC-Login: Ready.");
