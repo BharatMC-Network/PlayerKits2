@@ -34,7 +34,8 @@ public class PlayerTrackingListener {
         boolean isPremium = player.isOnlineMode();
         String playerType = isBedrock ? "Bedrock" : (isPremium ? "Java" : "Cracked");
 
-        sendPlayerUpdate(player, serverName, "login", playerType);
+        String action = event.getPreviousServer().isPresent() ? "server_switch" : "login";
+        sendPlayerUpdate(player, serverName, action, playerType);
     }
 
     @Subscribe
