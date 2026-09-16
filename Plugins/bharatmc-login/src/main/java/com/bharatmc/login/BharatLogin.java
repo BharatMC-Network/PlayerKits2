@@ -198,6 +198,10 @@ public class BharatLogin {
             // Register Player Tracking Listener
             server.getEventManager().register(this, new com.bharatmc.login.listeners.PlayerTrackingListener(this));
 
+            logger.info("=========================================");
+            logger.info("🟢 BHARAT-LOGIN v5.0.0 - PHASE 20 ACTIVE 🟢");
+            logger.info("=========================================");
+
             logger.info("BharatMC-Login: Ready.");
 
             // Print debug mode indicator so it's obvious in console

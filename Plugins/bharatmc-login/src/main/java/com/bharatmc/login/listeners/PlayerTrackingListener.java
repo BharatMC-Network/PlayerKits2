@@ -39,6 +39,7 @@ public class PlayerTrackingListener {
 
     @Subscribe
     public void onDisconnect(DisconnectEvent event) {
+        System.out.println("[RawDebug] Velocity fired DisconnectEvent!");
         try {
             Player player = event.getPlayer();
             if (player == null) {
