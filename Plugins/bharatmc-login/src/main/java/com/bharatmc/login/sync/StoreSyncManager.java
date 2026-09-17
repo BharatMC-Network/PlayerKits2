@@ -19,6 +19,7 @@ public class StoreSyncManager {
     private final BharatLogin plugin;
     private StatefulRedisPubSubConnection<String, String> pubSubConn;
     private static final String CHANNEL = "bharatsync:command_updates";
+    private static final String AUTH_EVENTS_CHANNEL = "bharatmc:auth:events";
     private static final String PLUGIN_MESSAGE_CHANNEL = "bharatmc:store";
 
     public StoreSyncManager(BharatLogin plugin) {
@@ -38,13 +39,15 @@ public class StoreSyncManager {
                 public void message(String channel, String message) {
                     if (CHANNEL.equals(channel)) {
                         handleCommandUpdate(message);
+                    } else if (AUTH_EVENTS_CHANNEL.equals(channel)) {
+                        handleAuthEvent(message);
                     }
                 }
             });
 
             RedisPubSubAsyncCommands<String, String> async = pubSubConn.async();
-            async.subscribe(CHANNEL);
-            plugin.getLogger().info("Subscribed to web store commands on Redis channel: " + CHANNEL);
+            async.subscribe(CHANNEL, AUTH_EVENTS_CHANNEL);
+            plugin.getLogger().info("Subscribed to Redis channels: " + CHANNEL + ", " + AUTH_EVENTS_CHANNEL);
 
             // Register event listener for incoming plugin messages
             plugin.getServer().getEventManager().register(plugin, this);
@@ -136,6 +139,31 @@ public class StoreSyncManager {
             plugin.getLogger().info("Routed store command to " + serverName + " via player " + carrier.getUsername());
         } catch (Exception e) {
             plugin.getLogger().error("Failed to send plugin message to " + serverName, e);
+        }
+    }
+
+    private void handleAuthEvent(String message) {
+        try {
+            JsonObject json = JsonParser.parseString(message).getAsJsonObject();
+            String action = json.has("action") ? json.get("action").getAsString() : "";
+            if ("force_logout".equalsIgnoreCase(action) || "revoke_session".equalsIgnoreCase(action)) {
+                String username = json.has("username") ? json.get("username").getAsString() : null;
+                if (username == null || username.isBlank()) return;
+
+                plugin.getLogger().info("[ForceLogout] Received session revocation for " + username);
+
+                // Execute on main proxy thread/scheduler
+                plugin.getServer().getScheduler().buildTask(plugin, () -> {
+                    plugin.getPlayer(username).ifPresent(player -> {
+                        plugin.getLogger().info("[ForceLogout] Disconnecting " + player.getUsername() + " due to revoked session.");
+                        player.disconnect(com.bharatmc.login.util.AuthUtils.color(
+                            "§c§l[BharatMC Security]\n\n§eYour active session was revoked by an administrator.\n§7Please rejoin to log in again."
+                        ));
+                    });
+                }).schedule();
+            }
+        } catch (Exception e) {
+            plugin.getLogger().error("Error handling auth event: " + message, e);
         }
     }
 }
