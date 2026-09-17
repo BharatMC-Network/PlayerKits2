@@ -35,12 +35,18 @@ public class RedisManager {
 
     @Getter private final RedisClient redisClient;
     private final GenericObjectPool<StatefulRedisConnection<String, String>> pool;
+    private volatile boolean closed = false;
     
     // In-memory fallback cache (Caffeine) in case Redis goes offline
     private final Cache<String, String> fallbackCache = Caffeine.newBuilder()
             .expireAfterWrite(Duration.ofHours(24))
             .maximumSize(100_000)
             .build();
+
+    public boolean isClosed() {
+        return closed || (pool != null && pool.isClosed());
+    }
+
     public RedisManager(String host, int port, String password) {
         RedisURI.Builder builder = RedisURI.builder()
                 .withHost(host)
@@ -70,12 +76,15 @@ public class RedisManager {
      * This is the correct thread-safe way to run Redis commands.
      */
     public <T> T withCommands(java.util.function.Function<RedisCommands<String, String>, T> fn) {
+        if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+            return null;
+        }
         long start = System.currentTimeMillis();
         try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
             T result = fn.apply(conn.sync());
             long elapsed = System.currentTimeMillis() - start;
             if (elapsed > 1500) {
-                if (BharatLogin.getInstance() != null && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+                if (BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
                     com.google.gson.JsonObject details = new com.google.gson.JsonObject();
                     details.addProperty("subsystem", "Redis (withCommands)");
                     details.addProperty("latency_ms", elapsed);
@@ -87,8 +96,11 @@ public class RedisManager {
             }
             return result;
         } catch (Exception e) {
+            if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+                return null;
+            }
             long elapsed = System.currentTimeMillis() - start;
-            if (elapsed > 1500 && BharatLogin.getInstance() != null && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+            if (elapsed > 1500 && BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
                 com.google.gson.JsonObject details = new com.google.gson.JsonObject();
                 details.addProperty("subsystem", "Redis Exception (withCommands)");
                 details.addProperty("latency_ms", elapsed);
@@ -107,12 +119,15 @@ public class RedisManager {
      * Executes the given function, falling back to local Caffeine cache if Redis is down.
      */
     public String getWithFallback(String key) {
+        if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+            return fallbackCache.getIfPresent(key);
+        }
         long start = System.currentTimeMillis();
         try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
             String value = conn.sync().get(key);
             long elapsed = System.currentTimeMillis() - start;
             if (elapsed > 1500) {
-                if (BharatLogin.getInstance() != null && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+                if (BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
                     com.google.gson.JsonObject details = new com.google.gson.JsonObject();
                     details.addProperty("subsystem", "Redis (getWithFallback)");
                     details.addProperty("latency_ms", elapsed);
@@ -135,12 +150,15 @@ public class RedisManager {
      * Convenience method for void operations (set, del, publish, etc.)
      */
     public void execute(Consumer<RedisCommands<String, String>> fn) {
+        if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+            return;
+        }
         long start = System.currentTimeMillis();
         try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
             fn.accept(conn.sync());
             long elapsed = System.currentTimeMillis() - start;
             if (elapsed > 1500) {
-                if (BharatLogin.getInstance() != null && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+                if (BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
                     com.google.gson.JsonObject details = new com.google.gson.JsonObject();
                     details.addProperty("subsystem", "Redis (execute)");
                     details.addProperty("latency_ms", elapsed);
@@ -151,25 +169,38 @@ public class RedisManager {
                 }
             }
         } catch (Exception e) {
+            if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+                return;
+            }
             BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (execute): " + e.getMessage() + ". Ignoring or falling back.");
         }
     }
 
     public void setWithFallback(String key, String value, long ttlSeconds) {
         fallbackCache.put(key, value);
+        if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+            return;
+        }
         try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
             conn.sync().setex(key, ttlSeconds, value);
         } catch (Exception e) {
-            BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (set): " + e.getMessage() + ". Value cached locally.");
+            if (!isClosed() && !(BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (set): " + e.getMessage() + ". Value cached locally.");
+            }
         }
     }
 
     public void delWithFallback(String key) {
         fallbackCache.invalidate(key);
+        if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+            return;
+        }
         try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
             conn.sync().del(key);
         } catch (Exception e) {
-            BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (del): " + e.getMessage() + ". Value deleted locally.");
+            if (!isClosed() && !(BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (del): " + e.getMessage() + ". Value deleted locally.");
+            }
         }
     }
 
@@ -179,6 +210,9 @@ public class RedisManager {
      * Executes commands in a pipeline (batch mode) to minimize network round-trips.
      */
     public void pipeline(Consumer<io.lettuce.core.api.async.RedisAsyncCommands<String, String>> fn) {
+        if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+            return;
+        }
         try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
             conn.setAutoFlushCommands(false);
             try {
@@ -188,7 +222,9 @@ public class RedisManager {
                 conn.setAutoFlushCommands(true);
             }
         } catch (Exception e) {
-            BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (Pipeline): " + e.getMessage() + ".");
+            if (!isClosed() && !(BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (Pipeline): " + e.getMessage() + ".");
+            }
         }
     }
     // ─────────────────────────────────────────────────────────────
@@ -197,6 +233,21 @@ public class RedisManager {
 
     public void setSessionExpirySeconds(long sessionExpirySeconds) {
         this.sessionExpirySeconds = sessionExpirySeconds;
+    }
+
+    public long getSessionExpirySeconds() {
+        return this.sessionExpirySeconds;
+    }
+
+    /** Refreshes the session expiry to start the 24h countdown upon disconnect */
+    public void refreshSessionExpiry(String username) {
+        if (username == null || isClosed()) return;
+        execute(cmd -> {
+            String key = "auth:session:" + username.toLowerCase();
+            if (cmd.exists(key) > 0) {
+                cmd.expire(key, sessionExpirySeconds);
+            }
+        });
     }
 
     /** Stores a session in Redis with a configurable expiry. */
@@ -245,6 +296,71 @@ public class RedisManager {
                 }
                 cursor = scanResult;
             } while (!cursor.isFinished());
+        });
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    //  Real-Time Player Server Routing
+    // ─────────────────────────────────────────────────────────────
+
+    /**
+     * Atomically sets the player's current active server in Redis keys and the network:player_servers hash.
+     * Keeps Velocity, Spigot, backend, and dashboard routing perfectly synchronized.
+     */
+    public void setPlayerServer(String username, UUID uuid, String serverName) {
+        if (closed || isClosed() || username == null || serverName == null) return;
+        String lowerUser = username.toLowerCase();
+        
+        // Strip trailing numbers/hyphens or dynamic hex for canonical group
+        String groupName = serverName.replaceAll("([\\d\\-]+|[0-9a-f]{4,8})$", "");
+        if (groupName.isEmpty()) groupName = serverName;
+
+        final String finalGroup = groupName;
+
+        // 1. Update in-memory fallback cache
+        fallbackCache.put("player:current_server:" + lowerUser, serverName);
+        if (uuid != null) {
+            fallbackCache.put("player:current_server:" + uuid, serverName);
+            fallbackCache.put("player:last_group:" + uuid, finalGroup);
+        }
+
+        // 2. Persist to Redis
+        execute(cmd -> {
+            cmd.setex("player:current_server:" + lowerUser, 86400L, serverName);
+            cmd.hset("network:player_servers", lowerUser, serverName);
+            if (uuid != null) {
+                cmd.setex("player:current_server:" + uuid, 86400L, serverName);
+                cmd.set("player:last_group:" + uuid, finalGroup);
+            }
+        });
+    }
+
+    /**
+     * Gets the player's active server from Redis or fallback cache.
+     */
+    public String getPlayerServer(String username) {
+        if (username == null) return null;
+        return getWithFallback("player:current_server:" + username.toLowerCase());
+    }
+
+    /**
+     * Removes the player's active server routing keys from Redis upon disconnect.
+     */
+    public void removePlayerServer(String username, UUID uuid) {
+        if (closed || isClosed() || username == null) return;
+        String lowerUser = username.toLowerCase();
+
+        fallbackCache.invalidate("player:current_server:" + lowerUser);
+        if (uuid != null) {
+            fallbackCache.invalidate("player:current_server:" + uuid);
+        }
+
+        execute(cmd -> {
+            cmd.del("player:current_server:" + lowerUser);
+            cmd.hdel("network:player_servers", lowerUser);
+            if (uuid != null) {
+                cmd.del("player:current_server:" + uuid);
+            }
         });
     }
 
@@ -356,7 +472,8 @@ public class RedisManager {
     // ─────────────────────────────────────────────────────────────
 
     public void close() {
-        try { if (pool != null) pool.close(); } catch (Exception ignored) {}
+        this.closed = true;
+        try { if (pool != null && !pool.isClosed()) pool.close(); } catch (Exception ignored) {}
         try { if (redisClient != null) redisClient.shutdown(); } catch (Exception ignored) {}
     }
 }
