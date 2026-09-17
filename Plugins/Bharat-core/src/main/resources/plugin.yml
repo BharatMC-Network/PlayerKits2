@@ -6,7 +6,7 @@ description: A dedicated, heavily optimized core plugin for BharatMC.
 author: brdshado
 website: sryel.com
 folia-supported: true
-softdepend: [PlaceholderAPI, TAB, Vault, LuckPerms, Multiverse-Core, floodgate]
+softdepend: [PlaceholderAPI, TAB, Vault, LuckPerms, Multiverse-Core, floodgate, Lands]
 
 permissions:
   bharatcore.module.tpa:

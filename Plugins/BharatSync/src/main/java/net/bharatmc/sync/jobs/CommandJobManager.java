@@ -194,29 +194,22 @@ public class CommandJobManager {
             // An order/vote can have multiple jobs; only the player-facing success message
             // is deduped.
 
-            // CRITICAL CHECK #2: Cooldown check - prevent rapid re-execution
+            // CRITICAL CHECK #2: Atomic Cooldown check - prevent rapid/concurrent re-execution
             long now = System.currentTimeMillis();
-            Long lastProcessed = lastProcessedJobs.get(jobKey);
+            Long previous = lastProcessedJobs.putIfAbsent(jobKey, now);
 
-            if (lastProcessed != null && now - lastProcessed < 5000) {
-                if (plugin.getConfigManager().isDebugMode()) {
-                    logger.info("🛡️ Job " + jobKey + " is already being processed - blocking duplicate execution");
+            if (previous != null) {
+                long elapsed = now - previous;
+                long threshold = bypassCooldown ? 5000L : 60000L;
+                if (elapsed < threshold) {
+                    if (plugin.getConfigManager().isDebugMode()) {
+                        logger.info("🛡️ Job " + jobKey + " is already being processed (" + (elapsed / 1000)
+                                + "s ago) - blocking duplicate execution");
+                    }
+                    return false;
                 }
-                return false;
+                lastProcessedJobs.put(jobKey, now);
             }
-
-            // For standard polling (not bypassCooldown), use a longer 60s cooldown
-            if (!bypassCooldown && lastProcessed != null && now - lastProcessed < 60000) {
-                logger.info("⏳ Job " + jobKey + " was processed recently (" + ((now - lastProcessed) / 1000)
-                        + "s ago) - skipping to prevent duplicates while status update is in progress");
-                return false;
-            }
-
-            // Mark as processed IMMEDIATELY to prevent concurrent execution
-            lastProcessedJobs.put(jobKey, now);
-
-            // Broadcasts are handled by the StorePluginMessageListener via REST
-            // API/websocket
 
             // SECURITY CHECK: Command Blacklist
             String cmdToExecute = job.getExecuteCommand();
@@ -232,6 +225,8 @@ public class CommandJobManager {
             // Validate player with Bedrock name variations (dot prefix, case insensitive)
             Player player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(job.getPlayer());
             if (player == null && !job.isForceExecute()) {
+                // Free up lock so player join can execute immediately when they connect
+                lastProcessedJobs.remove(jobKey);
                 // Enhanced offline player handling
                 handleOfflinePlayer(job);
                 return false;
@@ -265,6 +260,7 @@ public class CommandJobManager {
                 if (job.isForceExecute()) {
                     logger.info("⚡ Force execute: Bypassing server check for " + job.getPlayer() + " (Job Server: " + jobServer + ", Current: " + currentServer + ")");
                 } else {
+                    lastProcessedJobs.remove(jobKey);
                     logger.info("🔄 Player " + job.getPlayer() + " is on wrong server (" + currentServer
                             + "), queuing for correct server (" + jobServer + ")");
 
@@ -284,6 +280,12 @@ public class CommandJobManager {
             if (isGlobalServer) {
                 logger.info("🌍 Global command detected for " + job.getPlayer() + " - executing on current server: "
                         + currentServer);
+            }
+
+            // ATOMIC BACKEND LOCK: Immediately update backend status to PROCESSING
+            // This prevents duplicate execution from concurrent polling cycles or other sub-servers before Bukkit.dispatchCommand completes
+            if (job.getId() != null && !job.getId().startsWith("local_")) {
+                apiClient.updateCommandStatus(job.getId(), "Processing", null);
             }
 
             // Execute command
@@ -387,9 +389,12 @@ public class CommandJobManager {
                     String finalPlayerName = (player != null) ? player.getName() : sanitizedPlayerName;
 
                     // Replace placeholders in command with the exact player name
+                    String playerUuid = (player != null) ? player.getUniqueId().toString() : "";
                     command = command.replace("{ign}", finalPlayerName);
                     command = command.replace("{player}", finalPlayerName);
+                    command = command.replace("%player%", finalPlayerName);
                     command = command.replace("{username}", finalPlayerName);
+                    command = command.replace("{uuid}", playerUuid);
 
                     // Final sanitization of the entire command after all placeholder replacements
                     command = sanitizeCommand(command);
@@ -893,7 +898,7 @@ public class CommandJobManager {
                         plugin.getConfigManager().getServerName());
 
                 for (CommandJob job : jobs) {
-                    if (job.getPlayer().equalsIgnoreCase(playerName)) {
+                    if (net.bharatmc.sync.util.PlayerUtil.isPlayerMatching(job.getPlayer(), playerName)) {
                         processCommandJob(job, true);
                     }
                 }
@@ -913,30 +918,29 @@ public class CommandJobManager {
 
         java.util.List<OfflinePlayerJob> jobsToExecute = new java.util.ArrayList<>();
 
-        // Check for any queued jobs for this player
+        // Check for any queued jobs for this player (handling Bedrock dot variations seamlessly)
         java.util.Iterator<java.util.Map.Entry<String, OfflinePlayerJob>> iterator = offlinePlayerJobs.entrySet()
                 .iterator();
         while (iterator.hasNext()) {
             java.util.Map.Entry<String, OfflinePlayerJob> entry = iterator.next();
             OfflinePlayerJob offlineJob = entry.getValue();
-            if (offlineJob != null && offlineJob.getJob().getPlayer().equalsIgnoreCase(playerName)) {
+            if (offlineJob != null && net.bharatmc.sync.util.PlayerUtil.isPlayerMatching(offlineJob.getJob().getPlayer(), playerName)) {
                 iterator.remove();
                 jobsToExecute.add(offlineJob);
             }
         }
 
         if (!jobsToExecute.isEmpty()) {
-            // FIX #19: Prevent the 15-second ghost loop. If any job has been retried, reduce delay to 2 seconds.
-            boolean hasRetried = jobsToExecute.stream().anyMatch(job -> job.getRetryCount() > 0);
-            long delayTicks = hasRetried ? 40L : 300L; // 2 seconds vs 15 seconds
+            // Fast 2-second delay allows player chunks, inventory, and LuckPerms context to settle
+            long delayTicks = 40L;
             
-            logger.info("⏳ Found " + jobsToExecute.size() + " queued jobs for " + playerName + ". Waiting " + (delayTicks/20) + " seconds before execution...");
+            logger.info("⏳ Found " + jobsToExecute.size() + " queued jobs for " + playerName + ". Delivering in " + (delayTicks/20) + " seconds...");
             
-            // Phase 3: Delayed execution and message grouping
+            // Delayed execution and message grouping
             plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
                 Player player = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(playerName);
                 if (player != null && player.isOnline()) {
-                    logger.info("✅ Executing " + jobsToExecute.size() + " delayed jobs for " + playerName);
+                    logger.info("✅ Executing " + jobsToExecute.size() + " queued jobs for " + playerName);
                     
                     int voteCount = 0;
                     int storeCount = 0;
@@ -977,11 +981,10 @@ public class CommandJobManager {
             }, delayTicks);
         }
 
-        // If local jobs existed, the PATCH for Completed hasn't landed yet - polling
-        // immediately would cause double execution. Delay by 3 seconds as a safety buffer.
+        // Also check DB for any pending commands that arrived while offline (delayed by 2s)
         if (jobsToExecute.isEmpty()) {
             plugin.getServer().getScheduler().runTaskLaterAsynchronously(plugin, () ->
-                checkPendingCommandsForPlayer(playerName), 300L); // Also delay DB polling by 15s to be consistent
+                checkPendingCommandsForPlayer(playerName), 40L);
         }
     }
 
@@ -998,7 +1001,7 @@ public class CommandJobManager {
     public int getQueuedJobsCountForPlayer(String playerName) {
         int count = 0;
         for (OfflinePlayerJob job : offlinePlayerJobs.values()) {
-            if (job.getJob().getPlayer().equalsIgnoreCase(playerName)) {
+            if (net.bharatmc.sync.util.PlayerUtil.isPlayerMatching(job.getJob().getPlayer(), playerName)) {
                 count++;
             }
         }
@@ -1156,9 +1159,10 @@ public class CommandJobManager {
             return "UnknownPlayer";
         }
 
-        // Limit length to prevent extremely long names
-        if (sanitized.length() > 16) {
-            sanitized = sanitized.substring(0, 16);
+        // Limit length to prevent extremely long names (allow up to 32 chars for Bedrock gamertags with dot prefix)
+        int maxLength = sanitized.startsWith(".") ? 32 : 16;
+        if (sanitized.length() > maxLength) {
+            sanitized = sanitized.substring(0, maxLength);
         }
 
         // Log if sanitization changed the name
@@ -1195,7 +1199,8 @@ public class CommandJobManager {
     }
 
     private String buildSuccessMessageKey(CommandJob job) {
-        String player = job.getPlayer() != null ? job.getPlayer().toLowerCase() : "";
+        String rawPlayer = job.getPlayer();
+        String player = rawPlayer != null ? net.bharatmc.sync.util.PlayerUtil.getBareName(rawPlayer).toLowerCase() : "";
 
         String orderId = job.getOrderId();
         if (orderId != null && !orderId.isEmpty()) {

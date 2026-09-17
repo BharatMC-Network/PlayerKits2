@@ -47,6 +47,11 @@ public class PerkCommands implements Listener {
     // ──────────────────────────────────────────────────────────────────────────
 
     private boolean onCooldown(Player player, String perkName) {
+        if (plugin.getLandsManager() != null && plugin.getLandsManager().isLandsActive()) {
+            if (!plugin.getLandsManager().canUseStorePerk(player, player.getLocation(), true)) {
+                return true;
+            }
+        }
         return plugin.getPerkCooldownManager().isOnCooldown(player, perkName);
     }
 

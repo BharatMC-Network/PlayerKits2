@@ -257,6 +257,8 @@ public class DatabaseManager {
             "UPDATE users SET player_type = 'premium', ingame_password = NULL WHERE ingame_password = 'PREMIUM_NO_HASH';",
             "UPDATE users SET player_type = 'bedrock', ingame_password = NULL WHERE ingame_password = 'BEDROCK_NO_HASH';",
             "UPDATE users SET player_type = 'cracked' WHERE player_type = 'java';",
+            // Self-heal historical Bedrock misidentifications: revert non-Floodgate UUIDs back to premium or cracked
+            "UPDATE users SET player_type = CASE WHEN premium_uuid IS NOT NULL THEN 'premium' ELSE 'cracked' END WHERE player_type = 'bedrock' AND (uuid IS NULL OR uuid NOT LIKE '00000000-0000-0000-%');",
             // Persistent Blacklists
             "CREATE TABLE IF NOT EXISTS blacklists (target VARCHAR(255) PRIMARY KEY, target_type VARCHAR(64), reason VARCHAR(255), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);",
             // Passive Intelligence
@@ -795,6 +797,32 @@ public class DatabaseManager {
         }
     }
 
+    /**
+     * Purges duplicate Bedrock entries across dot-prefixed and bare usernames
+     * (e.g. .windybat2403 vs windybat2403) so only the active player session's format is retained.
+     */
+    public void cleanupBedrockDuplicates(String currentUsername, UUID currentUuid) {
+        String cleanName = com.bharatmc.login.util.AuthUtils.stripBedrockPrefix(currentUsername);
+        String dotName = "." + cleanName;
+        String oppositeName = currentUsername.startsWith(".") ? cleanName : dotName;
+
+        String sql = "DELETE FROM users WHERE LOWER(minecraft_username) = LOWER(?) " +
+                     "AND (uuid = ? OR uuid LIKE '00000000-0000-0000-%') " +
+                     "AND status != 'deleted'";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, oppositeName);
+            pstmt.setString(2, currentUuid.toString());
+            int deleted = pstmt.executeUpdate();
+            if (deleted > 0 && log != null) {
+                log.info("[BharatLogin] cleanupBedrockDuplicates: removed {} duplicate Bedrock row(s) for {} (kept username={}, uuid={})",
+                    deleted, oppositeName, currentUsername, currentUuid);
+            }
+        } catch (SQLException e) {
+            err("cleanupBedrockDuplicates", e);
+        }
+    }
+
     // ──────────────────────────────────────────────────────────────────────────
     //  Profile & Discord
     // ──────────────────────────────────────────────────────────────────────────
@@ -1073,5 +1101,4 @@ public class DatabaseManager {
         }
         return null;
     }
-
 }

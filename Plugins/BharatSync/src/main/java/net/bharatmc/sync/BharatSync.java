@@ -14,7 +14,6 @@ import net.bharatmc.sync.util.MessageManager;
 import net.bharatmc.sync.utils.BharatMCBanner;
 import net.bharatmc.sync.jobs.CommandJobManager;
 import net.bharatmc.sync.listeners.PlayerJoinListener;
-import net.bharatmc.sync.listeners.StorePluginMessageListener;
 import net.bharatmc.sync.listeners.DonationWebhookListener;
 import net.bharatmc.sync.donation.DonationManager;
 import net.bharatmc.sync.api.BharatMCAPI;
@@ -168,6 +167,17 @@ public class BharatSync extends JavaPlugin {
                 logger.warning("⚠️ Failed to register 'vote' command - command not found in plugin.yml!");
             }
 
+            // Staff proof command
+            org.bukkit.command.PluginCommand staffProofCmd = getCommand("staffproof");
+            if (staffProofCmd != null) {
+                net.bharatmc.sync.commands.StaffProofCommand proofExecutor = new net.bharatmc.sync.commands.StaffProofCommand(this);
+                staffProofCmd.setExecutor(proofExecutor);
+                staffProofCmd.setTabCompleter(proofExecutor);
+                logger.info("🛡️ Registered '/staffproof' command executor");
+            } else {
+                logger.warning("⚠️ Failed to register 'staffproof' command - command not found in plugin.yml!");
+            }
+
             // Register event listeners
             getServer().getPluginManager().registerEvents(new PlayerJoinListener(jobManager, this), this);
             // getServer().getPluginManager().registerEvents(menuManager, this);
@@ -179,18 +189,7 @@ public class BharatSync extends JavaPlugin {
             getServer().getPluginManager().registerEvents(this.voteReminderManager, this);
             logger.info("💰 Registered donation webhook listener for automatic donation processing");
 
-            // Create the plugin message listener instance
-            StorePluginMessageListener pluginMessageListener = new StorePluginMessageListener(this);
-
-            // Register plugin message listener for BharatMC store channel
-            getServer().getMessenger().registerIncomingPluginChannel(this, "bharatmc:store", pluginMessageListener);
-            getServer().getMessenger().registerOutgoingPluginChannel(this, "bharatmc:store");
-            logger.info("📞 Registered plugin message listener for channel: bharatmc:store");
-
-            // Register BungeeCord plugin messaging channel for cross-server broadcasts
-            getServer().getMessenger().registerOutgoingPluginChannel(this, "BungeeCord");
-            getServer().getMessenger().registerIncomingPluginChannel(this, "BungeeCord", pluginMessageListener);
-            logger.info("📞 Registered BungeeCord plugin channels for cross-server communication");
+            // All cross-server commands, rewards, and telemetry are synchronized in real-time via Redis and backend API
 
             // Register PlaceholderAPI expansions
             if (getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
@@ -291,9 +290,9 @@ public class BharatSync extends JavaPlugin {
             commandTask.cancel();
         }
 
-        commandTask = foliaLib.getImpl().runTimerAsync(() -> { if (jobManager != null) jobManager.fetchAndProcessJobs(); }, 20L, 18000L);
+        commandTask = foliaLib.getImpl().runTimerAsync(() -> { if (jobManager != null) jobManager.fetchAndProcessJobs(); }, 20L, 600L);
 
-        logger.info("⏰ Scheduled fallback task started (every 15 minutes)");
+        logger.info("⏰ Scheduled fallback task started (every 30 seconds)");
     }
 
     /**

@@ -84,6 +84,10 @@ public class BharatCore extends JavaPlugin {
         return worldGuardHook;
     }
 
+    public com.sryel.bharatcore.manager.LandsIntegrationManager getLandsManager() {
+        return com.sryel.bharatcore.manager.LandsIntegrationManager.getInstance();
+    }
+
     private com.sryel.bharatcore.commands.PerkCommands perkCommands;
     private com.sryel.bharatcore.coinshop.CoinShopManager coinShopManager;
     private com.sryel.bharatcore.coinshop.CoinShopMessageListener coinShopMessageListener;
@@ -92,6 +96,12 @@ public class BharatCore extends JavaPlugin {
     private java.net.http.HttpClient httpClient;
 
     public final java.util.List<com.sryel.bharatcore.utils.BCTask> activeTasks = java.util.Collections.synchronizedList(new java.util.ArrayList<>());
+
+    @Override
+    public void onLoad() {
+        // Register Lands custom role flags during onLoad
+        com.sryel.bharatcore.manager.LandsIntegrationManager.getInstance().initOnLoad(this);
+    }
 
     @Override
     public void onEnable() {
@@ -154,6 +164,9 @@ public class BharatCore extends JavaPlugin {
         perkCooldownManager = new com.sryel.bharatcore.manager.PerkCooldownManager(this);
         godManager = new com.sryel.bharatcore.manager.GodManager(this);
         flyManager = new com.sryel.bharatcore.manager.FlyManager(this);
+
+        // --- Initialize Lands Integration Module ---
+        com.sryel.bharatcore.manager.LandsIntegrationManager.getInstance().initOnEnable(this);
 
         if (isModuleEnabled("combat")) {
             worldGuardHook = new com.sryel.bharatcore.hooks.WorldGuardHook();

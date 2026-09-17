@@ -86,34 +86,106 @@ public class AuthUtils {
         }
     }
 
+    public static boolean isFloodgateId(UUID uuid) {
+        if (uuid == null) return false;
+        try {
+            org.geysermc.floodgate.api.FloodgateApi api = org.geysermc.floodgate.api.FloodgateApi.getInstance();
+            if (api != null) {
+                return api.isFloodgateId(uuid);
+            }
+        } catch (Throwable ignored) {}
+        // Mathematical fallback: Floodgate deterministic offline UUIDs have 0L for most significant bits
+        return uuid.getMostSignificantBits() == 0L;
+    }
+
+    public static org.geysermc.floodgate.api.player.FloodgatePlayer getFloodgatePlayer(com.velocitypowered.api.proxy.InboundConnection connection) {
+        if (connection == null) return null;
+        try {
+            Method getConnMethod = connection.getClass().getMethod("getConnection");
+            Object mcConn = getConnMethod.invoke(connection);
+            if (mcConn != null) {
+                Method getChannelMethod = mcConn.getClass().getMethod("getChannel");
+                io.netty.channel.Channel channel = (io.netty.channel.Channel) getChannelMethod.invoke(mcConn);
+                if (channel != null) {
+                    io.netty.util.AttributeKey<org.geysermc.floodgate.api.player.FloodgatePlayer> key =
+                            io.netty.util.AttributeKey.valueOf("floodgate-player");
+                    if (channel.hasAttr(key)) {
+                        return channel.attr(key).get();
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+        return null;
+    }
+
+    public static boolean isFloodgateConnection(com.velocitypowered.api.proxy.InboundConnection connection) {
+        return getFloodgatePlayer(connection) != null;
+    }
+
+    public static String stripBedrockPrefix(String username) {
+        if (username == null || username.isEmpty()) return username;
+        try {
+            org.geysermc.floodgate.api.FloodgateApi api = org.geysermc.floodgate.api.FloodgateApi.getInstance();
+            if (api != null) {
+                String prefix = api.getPlayerPrefix();
+                if (prefix != null && !prefix.isEmpty() && username.startsWith(prefix)) {
+                    return username.substring(prefix.length());
+                }
+            }
+        } catch (Throwable ignored) {}
+        if (username.startsWith(".")) {
+            return username.substring(1);
+        }
+        return username;
+    }
+
     public static boolean isBedrockUsername(String username) {
         if (username == null || username.isEmpty()) return false;
-        return username.startsWith(".") || username.startsWith("_") || username.startsWith("*");
+        try {
+            org.geysermc.floodgate.api.FloodgateApi api = org.geysermc.floodgate.api.FloodgateApi.getInstance();
+            if (api != null) {
+                String prefix = api.getPlayerPrefix();
+                if (prefix != null && !prefix.isEmpty()) {
+                    return username.startsWith(prefix);
+                }
+            }
+        } catch (Throwable ignored) {}
+        // Floodgate default prefix is "." — never treat "_" or "*" as Bedrock
+        return username.startsWith(".");
     }
 
     public static boolean isBedrockPlayer(ProxyServer server, Player player) {
         if (player == null) return false;
 
-        // 1. Username Prefix check (Direct, instant, 100% reliable)
-        if (isBedrockUsername(player.getUsername())) {
-            return true;
+        // Premium online-mode players authenticated by Mojang can NEVER be Bedrock
+        if (player.isOnlineMode()) {
+            return false;
         }
 
-        // 2. Official Floodgate API check
+        // 1. Official Floodgate API check by UUID
         try {
-            if (org.geysermc.floodgate.api.FloodgateApi.getInstance().isFloodgatePlayer(player.getUniqueId())) {
-                return true;
+            org.geysermc.floodgate.api.FloodgateApi floodgate = org.geysermc.floodgate.api.FloodgateApi.getInstance();
+            if (floodgate != null) {
+                if (floodgate.isFloodgatePlayer(player.getUniqueId()) || floodgate.isFloodgateId(player.getUniqueId())) {
+                    return true;
+                }
             }
         } catch (Throwable ignored) {}
 
-        // 3. Official Geyser API check
+        // 2. Official Geyser API check by UUID
         try {
             if (org.geysermc.geyser.api.GeyserApi.api().isBedrockPlayer(player.getUniqueId())) {
                 return true;
             }
         } catch (Throwable ignored) {}
 
-        return false;
+        // 3. Mathematical Floodgate UUID check
+        if (isFloodgateId(player.getUniqueId())) {
+            return true;
+        }
+
+        // 4. Fallback only if Floodgate API failed to initialize
+        return isBedrockUsername(player.getUsername());
     }
 
     public static String getMaskedIP(String ip) {

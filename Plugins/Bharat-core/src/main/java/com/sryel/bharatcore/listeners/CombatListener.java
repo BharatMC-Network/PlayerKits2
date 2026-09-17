@@ -109,42 +109,54 @@ public class CombatListener implements Listener {
 
         Player player = event.getPlayer();
         if (plugin.getCombatManager().isInCombat(player.getUniqueId())) {
-            boolean pvpAllowedHere = true;
-            if (plugin.getWorldGuardHook() != null && plugin.getWorldGuardHook().isEnabled()) {
-                if (!plugin.getWorldGuardHook().isPvpAllowed(to)) {
-                    // They are trying to enter a safezone while in combat!
-                    event.setCancelled(true);
-                    pvpAllowedHere = false;
-                    
-                    // Knockback calculation
-                    Vector direction = from.toVector().subtract(to.toVector()).normalize().multiply(0.5);
-                    direction.setY(0.2); // slight hop
-                    player.setVelocity(direction);
-                    
-                    CC.send(player, "<error>You cannot enter a safezone while in combat!");
-                }
-                
-                // --- Glass Barrier Logic ---
-                java.util.Set<Location> safeBlocks = new java.util.HashSet<>();
-                for (int x = -4; x <= 4; x++) {
-                    for (int y = -1; y <= 3; y++) {
-                        for (int z = -4; z <= 4; z++) {
-                            // Circular radius optimization
-                            if (x*x + z*z > 16) continue;
-                            Location loc = to.clone().add(x, y, z);
-                            
-                            // Only replace AIR blocks visually
-                            if (loc.getBlock().getType().isAir()) {
-                                if (!plugin.getWorldGuardHook().isPvpAllowed(loc)) {
-                                    safeBlocks.add(loc);
-                                }
+            boolean pvpAllowedHere = isPvpAllowedAt(to);
+            if (!pvpAllowedHere) {
+                // They are trying to enter a safezone while in combat!
+                event.setCancelled(true);
+
+                // Knockback calculation
+                Vector direction = from.toVector().subtract(to.toVector()).normalize().multiply(0.5);
+                direction.setY(0.2); // slight hop
+                player.setVelocity(direction);
+
+                CC.send(player, "<error>You cannot enter a safezone while in combat!");
+            }
+
+            // --- Glass Barrier Logic ---
+            java.util.Set<Location> safeBlocks = new java.util.HashSet<>();
+            for (int x = -4; x <= 4; x++) {
+                for (int y = -1; y <= 3; y++) {
+                    for (int z = -4; z <= 4; z++) {
+                        // Circular radius optimization
+                        if (x * x + z * z > 16) continue;
+                        Location loc = to.clone().add(x, y, z);
+
+                        // Only replace AIR blocks visually
+                        if (loc.getBlock().getType().isAir()) {
+                            if (!isPvpAllowedAt(loc)) {
+                                safeBlocks.add(loc);
                             }
                         }
                     }
                 }
-                plugin.getCombatManager().updateFakeBlocks(player, safeBlocks);
+            }
+            plugin.getCombatManager().updateFakeBlocks(player, safeBlocks);
+        }
+    }
+
+    private boolean isPvpAllowedAt(Location location) {
+        if (location == null) return true;
+        if (plugin.getWorldGuardHook() != null && plugin.getWorldGuardHook().isEnabled()) {
+            if (!plugin.getWorldGuardHook().isPvpAllowed(location)) {
+                return false;
             }
         }
+        if (plugin.getLandsManager() != null && plugin.getLandsManager().isLandsActive()) {
+            if (!plugin.getLandsManager().isPvpAllowed(location)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -153,11 +165,9 @@ public class CombatListener implements Listener {
         if (plugin.getCombatManager().isInCombat(player.getUniqueId())) {
             // If they are enderpearling into a safezone
             if (event.getCause() == PlayerTeleportEvent.TeleportCause.ENDER_PEARL || event.getCause().name().equals("CHORUS_FRUIT")) {
-                if (plugin.getWorldGuardHook() != null && plugin.getWorldGuardHook().isEnabled()) {
-                    if (!plugin.getWorldGuardHook().isPvpAllowed(event.getTo())) {
-                        event.setCancelled(true);
-                        CC.send(player, "<error>You cannot teleport into a safezone while in combat!");
-                    }
+                if (!isPvpAllowedAt(event.getTo())) {
+                    event.setCancelled(true);
+                    CC.send(player, "<error>You cannot teleport into a safezone while in combat!");
                 }
             }
         }

@@ -2,6 +2,7 @@ net\bharatmc\sync\listeners\PlayerJoinListener.class
 net\bharatmc\sync\jobs\CommandJob.class
 net\bharatmc\sync\util\MessageManager.class
 net\bharatmc\sync\exceptions\InsufficientBalanceException.class
+net\bharatmc\sync\commands\StaffProofCommand.class
 net\bharatmc\sync\hooks\ExcellentCratesHook.class
 net\bharatmc\sync\broadcast\BroadcastManager$CachedEvent.class
 net\bharatmc\sync\http\BMCCoinApiClient.class
@@ -18,7 +19,6 @@ net\bharatmc\sync\util\LoggerUtil.class
 net\bharatmc\sync\redis\RedisSyncManager.class
 net\bharatmc\sync\util\AsyncSaver$SaveTask.class
 net\bharatmc\sync\api\BharatMCAPIImpl.class
-net\bharatmc\sync\listeners\StorePluginMessageListener.class
 net\bharatmc\sync\integrations\KitScanner.class
 net\bharatmc\sync\jobs\CommandJobManager$OfflinePlayerJob.class
 net\bharatmc\sync\api\TransactionResult.class

@@ -19,12 +19,13 @@ public class CancellableTask {
      * If a task is already executing for this player, it will return false to prevent DoS via connection exhaustion.
      */
     public static boolean runAsync(BharatLogin plugin, UUID playerUuid, Runnable task) {
-        if (pendingTasks.containsKey(playerUuid)) {
+        if (plugin.isShuttingDown() || pendingTasks.containsKey(playerUuid)) {
             return false;
         }
 
         ScheduledTask scheduledTask = plugin.getServer().getScheduler().buildTask(plugin, () -> {
             try {
+                if (plugin.isShuttingDown()) return;
                 task.run();
             } finally {
                 // Remove self when done
@@ -42,7 +43,23 @@ public class CancellableTask {
     public static void cancelTask(UUID playerUuid) {
         ScheduledTask task = pendingTasks.remove(playerUuid);
         if (task != null && task.status() == com.velocitypowered.api.scheduler.TaskStatus.SCHEDULED) {
-            task.cancel();
+            try {
+                task.cancel();
+            } catch (Exception ignored) {}
         }
+    }
+
+    /**
+     * Cancel all active cancellable tasks during proxy shutdown.
+     */
+    public static void cancelAll() {
+        for (ScheduledTask task : pendingTasks.values()) {
+            if (task != null && task.status() == com.velocitypowered.api.scheduler.TaskStatus.SCHEDULED) {
+                try {
+                    task.cancel();
+                } catch (Exception ignored) {}
+            }
+        }
+        pendingTasks.clear();
     }
 }

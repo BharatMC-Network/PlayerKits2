@@ -71,11 +71,9 @@ public class FlyManager implements Listener {
     public FlyManager(BharatCore plugin) {
         this.plugin = plugin;
 
-        landsEnabled = Bukkit.getPluginManager().isPluginEnabled("Lands");
+        landsEnabled = plugin.getServer().getPluginManager().isPluginEnabled("Lands");
         if (landsEnabled) {
             landsHelper = new LandsHelper(plugin);
-            // Register Lands events separately to avoid ClassNotFoundException when Lands is absent
-            plugin.getServer().getPluginManager().registerEvents(new LandsListener(this), plugin);
         }
 
         plugin.getServer().getPluginManager().registerEvents(this, plugin);

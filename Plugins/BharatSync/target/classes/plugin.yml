@@ -28,7 +28,18 @@ commands:
     description: Quick access to active events
     usage: /events
 
+  staffproof:
+    description: Attach proof evidence URL to a punishment in Server Pulse
+    usage: "/staffproof <type: ban/mute/warn/kick> <id> <url> [notes]"
+    aliases: [proof, banproof, muteproof]
+    permission: bharatmc.staff.proof
+    permission-message: "&cYou don't have permission to attach punishment proofs!"
+
 permissions:
+  bharatmc.staff.proof:
+    description: Allows attaching proof URLs to punishments
+    default: op
+
   bmc.*:
     description: All BMC permissions
     default: false

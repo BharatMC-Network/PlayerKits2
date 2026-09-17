@@ -22,15 +22,31 @@ public class RedisSyncManager {
     private final String commandChannel;
     private final String broadcastChannel;
     private final String personalChannel;
+    private final java.util.List<String> channelsToSubscribe = new java.util.ArrayList<>();
     private Thread subscriberThread;
     private JedisPubSub currentPubSub;
 
     public RedisSyncManager(BharatSync plugin) {
         this.plugin = plugin;
-        // Use exact server name from config (no lowercase) to match backend
-        this.commandChannel = "bharatsync:commands:" + plugin.getConfigManager().getServerName();
+        String sName = plugin.getConfigManager().getServerName();
+        this.commandChannel = "bharatsync:commands:" + sName;
         this.broadcastChannel = "bharatmc:global:broadcast";
         this.personalChannel = "bharatmc:global:personal";
+
+        // Dynamic multi-channel setup
+        channelsToSubscribe.add(this.commandChannel);
+        if (!sName.equalsIgnoreCase(sName.toLowerCase())) {
+            channelsToSubscribe.add("bharatsync:commands:" + sName.toLowerCase());
+        }
+        channelsToSubscribe.add("bharatsync:commands:global");
+        channelsToSubscribe.add("bharatsync:commands:all");
+        channelsToSubscribe.add("bharatsync:commands:*");
+        channelsToSubscribe.add(this.broadcastChannel);
+        channelsToSubscribe.add("bharatsync:broadcasts");
+        channelsToSubscribe.add(this.personalChannel);
+        channelsToSubscribe.add("bharatsync:login:events");
+        channelsToSubscribe.add("bharatmc:login:events");
+
         initialize();
     }
 
@@ -68,10 +84,11 @@ public class RedisSyncManager {
 
             this.enabled = true;
             startListener();
+            String channelsList = String.join(", ", channelsToSubscribe);
             if (connected) {
-                plugin.getLogger().info("✅ Redis Engine online. Listening to: " + commandChannel + ", " + broadcastChannel + ", " + personalChannel);
+                plugin.getLogger().info("✅ Redis Engine online. Listening to: " + channelsList);
             } else {
-                plugin.getLogger().info("⚡ Redis Engine initialized in reconnect-loop mode. Listening to: " + commandChannel + ", " + broadcastChannel + ", " + personalChannel);
+                plugin.getLogger().info("⚡ Redis Engine initialized in reconnect-loop mode. Listening to: " + channelsList);
             }
         } catch (Exception e) {
             plugin.getLogger().severe("❌ Critical error during Redis initialization: " + e.getMessage());
@@ -92,7 +109,7 @@ public class RedisSyncManager {
                         lastAttemptFailed = false;
                         reconnectDelay = 5_000L; // Reset backoff on success
                     } else {
-                        plugin.getLogger().info("📡 Redis Subscriber started...");
+                        plugin.getLogger().info("📡 Redis Subscriber started on channels: " + String.join(", ", channelsToSubscribe));
                     }
                     
                     currentPubSub = new JedisPubSub() {
@@ -101,7 +118,7 @@ public class RedisSyncManager {
                             handleMessage(channel, message);
                         }
                     };
-                    jedis.subscribe(currentPubSub, commandChannel, broadcastChannel, personalChannel);
+                    jedis.subscribe(currentPubSub, channelsToSubscribe.toArray(new String[0]));
                 } catch (Exception e) {
                     if (enabled) {
                         String msg = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
@@ -160,8 +177,51 @@ public class RedisSyncManager {
         try {
             JsonObject data = new JsonParser().parse(message).getAsJsonObject();
 
-            // 1. Handle Global Broadcasts
-            if (channel.equals(broadcastChannel)) {
+            // 1. Handle Instant Commands and Responses (Specific or Global/All)
+            if (channel.startsWith("bharatsync:commands:")) {
+                if (data.has("type") && data.get("type").getAsString().equals("VOTE_STATUS_RESPONSE")) {
+                    String player = data.has("player") ? data.get("player").getAsString() : null;
+                    if (player != null && data.has("data")) {
+                        JsonObject statusData = data.getAsJsonObject("data");
+                        org.bukkit.entity.Player p = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(player);
+                        if (p != null) {
+                            plugin.getVoteReminderManager().triggerReminder(p, statusData);
+                        }
+                    }
+                    return;
+                }
+
+                CommandJob job = new CommandJob(data);
+                plugin.getLogger().info("⚡ [Redis] Direct command received on " + channel + " for: " + job.getPlayer());
+                
+                plugin.getFoliaLib().getImpl().runAsync((task) -> {
+                    plugin.getJobManager().processCommandJob(job, true);
+                });
+                return;
+            }
+
+            // 2. Handle Login & Server Switch Events from bharatmc-login
+            if (channel.equals("bharatsync:login:events") || channel.equals("bharatmc:login:events")) {
+                if (data.has("server") && data.has("username")) {
+                    String eventServer = data.get("server").getAsString();
+                    String currentServer = plugin.getConfigManager().getServerName();
+                    
+                    if (currentServer.equalsIgnoreCase(eventServer)) {
+                        String action = data.has("action") ? data.get("action").getAsString().toLowerCase() : "";
+                        if (action.equals("login") || action.equals("auth_join") || action.equals("server_switch") || action.equals("player_server_changed")) {
+                            String username = data.get("username").getAsString();
+                            plugin.getLogger().info("👤 [Redis Login] Player " + username + " joined " + currentServer + " (Action: " + action + "). Checking pending rewards...");
+                            plugin.getServer().getScheduler().runTask(plugin, () -> {
+                                plugin.getJobManager().onPlayerJoin(username);
+                            });
+                        }
+                    }
+                }
+                return;
+            }
+
+            // 3. Handle Global Broadcasts
+            if (channel.equals(broadcastChannel) || channel.equals("bharatsync:broadcasts")) {
                 if (data.has("message") || data.has("type")) {
                     String chatMsg = data.has("message") && !data.get("message").isJsonNull() ? data.get("message").getAsString() : null;
                     String subType = data.has("subType") && !data.get("subType").isJsonNull() ? data.get("subType").getAsString() : "";
@@ -231,7 +291,7 @@ public class RedisSyncManager {
                 }
             } 
             
-            // 1.5 Handle Personal Messages
+            // 4. Handle Personal Messages
             else if (channel.equals(personalChannel)) {
                 String chatMsg = data.has("message") && !data.get("message").isJsonNull() ? data.get("message").getAsString() : null;
                 if (data.has("targetPlayer") && chatMsg != null) {
@@ -245,50 +305,39 @@ public class RedisSyncManager {
                     });
                 }
             }
-            
-            // 2. Handle Instant Commands and Responses
-            else if (channel.equals(commandChannel)) {
-                if (data.has("type") && data.get("type").getAsString().equals("VOTE_STATUS_RESPONSE")) {
-                    String player = data.has("player") ? data.get("player").getAsString() : null;
-                    if (player != null && data.has("data")) {
-                        JsonObject statusData = data.getAsJsonObject("data");
-                        org.bukkit.entity.Player p = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(player);
-                        if (p != null) {
-                            plugin.getVoteReminderManager().triggerReminder(p, statusData);
-                        }
-                    }
-                    return;
-                }
-
-                CommandJob job = new CommandJob(data);
-                plugin.getLogger().info("⚡ [Redis] Incoming reward for: " + job.getPlayer());
-                
-                plugin.getServer().getScheduler().runTask(plugin, () -> {
-                    boolean success = plugin.getJobManager().processCommandJob(job);
-                    if (success) {
-                        // Already covered by handleExecutionSuccess, but keeping it here for instant delivery commands just in case
-                        sendDeliveryConfirmation(job.getId(), job.getPlayer(), "SUCCESS");
-                    }
-                });
-            }
         } catch (Exception e) {
             plugin.getLogger().warning("❌ Error processing Redis message: " + e.getMessage());
         }
     }
 
     public void sendDeliveryConfirmation(String jobId, String playerName, String status) {
+        boolean isSuccess = "Completed".equalsIgnoreCase(status) || "SUCCESS".equalsIgnoreCase(status);
+        sendDeliveryConfirmation(jobId, playerName, status, isSuccess);
+    }
+
+    public void sendDeliveryConfirmation(String jobId, String playerName, String status, boolean success) {
         if (!enabled || jedisPool == null) return;
         
         plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
             try (Jedis jedis = jedisPool.getResource()) {
                 JsonObject response = new JsonObject();
+                try {
+                    response.addProperty("id", Integer.parseInt(jobId));
+                } catch (Exception ignored) {
+                    response.addProperty("id", jobId);
+                }
                 response.addProperty("jobId", jobId);
                 response.addProperty("player", playerName);
                 response.addProperty("server", plugin.getConfigManager().getServerName());
                 response.addProperty("timestamp", System.currentTimeMillis());
                 response.addProperty("status", status);
+                response.addProperty("success", success);
                 
-                jedis.publish("bharatsync:delivery_updates", response.toString());
+                String payload = response.toString();
+                // 1. Dispatch to commandExecutionManager.ts (pubSubClient listening on bharatsync:command_results)
+                jedis.publish("bharatsync:command_results", payload);
+                // 2. Dispatch to RedisService.ts (subscriber listening on bharatsync:delivery_updates)
+                jedis.publish("bharatsync:delivery_updates", payload);
             } catch (Exception e) {
                 plugin.getLogger().warning("❌ Redis confirmation failed: " + e.getMessage());
             }

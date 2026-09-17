@@ -85,6 +85,36 @@ public class LimboHandler {
 
 
   public void shutdown() {
+    for (ScheduledTask task : activeKeepaliveTasks.values()) {
+      if (task != null) {
+        try { task.cancel(); } catch (Exception ignored) {}
+      }
+    }
+    activeKeepaliveTasks.clear();
+
+    for (ScheduledTask task : activeTimers.values()) {
+      if (task != null) {
+        try { task.cancel(); } catch (Exception ignored) {}
+      }
+    }
+    activeTimers.clear();
+
+    for (ScheduledTask task : waitingTasks.values()) {
+      if (task != null) {
+        try { task.cancel(); } catch (Exception ignored) {}
+      }
+    }
+    waitingTasks.clear();
+
+    for (BossBar bar : activeBossBars.values()) {
+      for (Player player : activeSessions.values().stream().map(s -> s.getProxyPlayer()).toList()) {
+        try { player.hideBossBar(bar); } catch (Exception ignored) {}
+      }
+    }
+    activeBossBars.clear();
+    activeSessions.clear();
+    playersByName.clear();
+    waitingPlayers.clear();
   }
 
   public void registerCommands(Object[] commandMetas, Object commandHandler) {
@@ -112,14 +142,26 @@ public class LimboHandler {
       return;
     }
 
+    boolean waiting = isWaiting;
+    // Safety: If player has an active session or is online mode, never put them into Auth mode
+    if (!waiting && plugin.getRedisManager() != null) {
+      String sessionIp = plugin.getRedisManager().getSessionIp(player.getUsername());
+      String currentIp = player.getRemoteAddress() != null && player.getRemoteAddress().getAddress() != null ?
+          player.getRemoteAddress().getAddress().getHostAddress() : null;
+      if (player.isOnlineMode() || (sessionIp != null && sessionIp.equals(currentIp))) {
+        waiting = true;
+      }
+    }
+    final boolean waitingMode = waiting;
+
     if (activeSessions.containsKey(player.getUniqueId())) {
-      if (isWaiting && !isWaiting(player.getUniqueId())) {
+      if (waitingMode && !isWaiting(player.getUniqueId())) {
         transitionToWaiting(player);
       }
       return;
     }
 
-    plugin.debug("[LimboFlow] Capturing {} into Limbo (isWaiting={})", player.getUsername(), isWaiting);
+    plugin.debug("[LimboFlow] Capturing {} into Limbo (isWaiting={})", player.getUsername(), waitingMode);
 
     // Clean client state before transition into virtual world to prevent 1.21.x decoder desync
     try {
@@ -141,7 +183,7 @@ public class LimboHandler {
 
       @Override
       public void onSpawn(Limbo limbo, net.elytrium.limboapi.api.player.LimboPlayer limboPlayer) {
-        plugin.debug("[LimboFlow] Player {} physically spawned in Limbo (isWaiting={})", player.getUsername(), isWaiting);
+        plugin.debug("[LimboFlow] Player {} physically spawned in Limbo (isWaiting={})", player.getUsername(), waitingMode);
         // If the key is missing, it means release() was already called via
         // DisconnectEvent
         if (!activeSessions.containsKey(player.getUniqueId()) || !player.isActive()) {
@@ -181,7 +223,7 @@ public class LimboHandler {
             .schedule();
         activeKeepaliveTasks.put(player.getUniqueId(), keepaliveTask);
 
-        if (isWaiting) {
+        if (waitingMode) {
           startWaitingLoop(player);
         } else {
           com.bharatmc.login.util.CancellableTask.runAsync(plugin, player.getUniqueId(), () -> {

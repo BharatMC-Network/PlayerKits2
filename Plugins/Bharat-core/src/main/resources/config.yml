@@ -65,6 +65,11 @@ modules:
   # Commands: /fly, /fly addtime, /fly settime
   flight: true
 
+  # Enables the Lands claim plugin soft-dependency integration.
+  # Integrates territory permissions, wilderness/claim isolation, custom store/rank flags,
+  # combat safezone sync, and Lands-aware flight (tempfly/own/others land checks).
+  lands: false
+
   # Enables "pinging" players in chat when typing their name, playing a sound.
   # Commands: /togglementions
   mentions: true

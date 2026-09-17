@@ -124,9 +124,6 @@ public class BharatLogin {
             long sessionExpiryHours = securityConfig != null ? ((Number) securityConfig.getOrDefault("session-expiry-hours", 24)).longValue() : 24;
             this.redisManager.setSessionExpirySeconds(sessionExpiryHours * 3600L);
 
-            // Clear ghost sessions left from previous proxy crashes
-            this.redisManager.clearAllSessions();
-
             this.limboHandler = new LimboHandler(this);
 
             // Initialize public API
@@ -943,15 +940,23 @@ public class BharatLogin {
         }
 
         boolean isAuthenticated = isOnlineMode || isBedrock || hasActiveSession;
+        logger.info("[AuthCheck] player={} sessionIp={} currentIp={} isOnlineMode={} isBedrock={} hasActiveSession={} isAuthenticated={}",
+                player.getUsername(), sessionIp, currentIp, isOnlineMode, isBedrock, hasActiveSession, isAuthenticated);
 
         if (isAuthenticated) {
-            // Player is authenticated! Check if there is an available backend server to connect to
+            // Player is authenticated! First check if Velocity has already assigned a valid backend server
+            com.velocitypowered.api.proxy.server.RegisteredServer chosenServer = event.getInitialServer().orElse(null);
+            if (chosenServer != null && !chosenServer.getServerInfo().getName().equals("auth-limbo-dummy") && isServerOnline(chosenServer)) {
+                // Initial server already assigned by ServerGroupManager / Velocity configuration!
+                logger.info("[LimboFlow] Player {} is authenticated. Proceeding to chosen server '{}'.", player.getUsername(), chosenServer.getServerInfo().getName());
+                return;
+            }
+
+            // Otherwise, look for an available lobby server
             com.velocitypowered.api.proxy.server.RegisteredServer initialServer = findInitialServer();
             if (initialServer != null) {
-                // If velocity didn't pick a server or picked none, route to found server
-                if (event.getInitialServer().isEmpty()) {
-                    event.setInitialServer(initialServer);
-                }
+                event.setInitialServer(initialServer);
+                debug("[LimboFlow] Player {} is authenticated. Routed to initial server '{}'.", player.getUsername(), initialServer.getServerInfo().getName());
                 return; // Let normal connection proceed
             }
 
@@ -1509,12 +1514,8 @@ public class BharatLogin {
                     limboHandler.release(onlinePlayer);
                 }
 
-                // 3. Purge Redis active session keys immediately
-                if (redisManager != null) {
-                    redisManager.deleteSession(onlineName);
-                    redisManager.deleteSession(cleanName);
-                    redisManager.deleteSession(dotName);
-                }
+                // 3. Do NOT delete persistent Redis session on ghost eviction!
+                // The incoming reconnecting player needs this token to authenticate without re-entering password.
 
                 // 4. Force-notify backend via Redis so player_sessions table closes the ghost session immediately
                 publishImmediateDisconnect(onlinePlayer, "Ghost session evicted by reconnect");
