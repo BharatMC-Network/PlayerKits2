@@ -302,13 +302,40 @@ public class BharatMCVoteVelocity {
                     }
                 }
 
-                // Broadcast is now handled by the backend (BharatSync via Redis)
+                // Broadcast vote across all proxy players network-wide
+                broadcastVote(username, finalServiceName);
+
                 // Schedule async status update for future caching anyway
                 proxy.getScheduler().buildTask(this, this::updateVotePartyStatus).delay(Duration.ofSeconds(2)).schedule();
             } catch (Exception e) {
                 logger.error("[BharatMCVoteVelocity] Error processing vote in background: {}", e.getMessage());
             }
         }).schedule();
+    }
+
+    public void broadcastVote(String username, String serviceName) {
+        if (config == null) return;
+        String template = config.voteBroadcastMessage;
+        if (template == null || template.trim().isEmpty()) {
+            template = "&a&lVOTE &8» &e{player} &7has cast a vote on &b{service}&7. &dVote Party Progress: {voteparty_votes}/{voteparty_target}";
+        }
+
+        int vpCurrent = votePartyCache != null ? votePartyCache.current_votes : 0;
+        int vpTarget = votePartyCache != null ? votePartyCache.votes_required : 100;
+
+        String formatted = template
+                .replace("{player}", username)
+                .replace("{service}", serviceName)
+                .replace("{voteparty_votes}", String.valueOf(vpCurrent))
+                .replace("{voteparty_target}", String.valueOf(vpTarget));
+
+        var serializer = net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacyAmpersand();
+        net.kyori.adventure.text.Component messageComponent = serializer.deserialize(formatted);
+
+        for (com.velocitypowered.api.proxy.Player player : proxy.getAllPlayers()) {
+            player.sendMessage(messageComponent);
+        }
+        logger.info("[BharatMCVoteVelocity] Network-wide broadcast sent for vote by {} on {}", username, serviceName);
     }
 
     private void postVote(JsonObject payload) throws IOException, InterruptedException {

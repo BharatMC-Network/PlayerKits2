@@ -19,6 +19,8 @@ import net.bharatmc.social.managers.IgnoreManager;
 import net.bharatmc.social.managers.MailManager;
 import net.bharatmc.social.managers.MessageRouter;
 import net.bharatmc.social.managers.PlayerCacheManager;
+import net.bharatmc.social.redis.SocialRedisManager;
+import net.bharatmc.social.redis.SocialStreamConsumer;
 import org.slf4j.Logger;
 
 import java.nio.file.Path;
@@ -62,6 +64,10 @@ public class BharatMCSocial {
     private LangManager langManager;
     private java.net.http.HttpClient httpClient;
 
+    // Phase 2A: Redis Stream infrastructure
+    private SocialRedisManager redisManager;
+    private SocialStreamConsumer streamConsumer;
+
     @Inject
     public BharatMCSocial(ProxyServer server, Logger logger, @DataDirectory Path dataDirectory) {
         this.server = server;
@@ -90,6 +96,24 @@ public class BharatMCSocial {
             // 2. Initialize crypto key manager
             keyManager = new ECDHKeyManager(dataDirectory, logger);
             logger.info("✅ ECDH Key Manager initialized");
+
+            // 2.5 Phase 2A: Initialize Redis Stream infrastructure
+            try {
+                redisManager = new SocialRedisManager(config, logger);
+                redisManager.connect();
+                redisManager.ensureConsumerGroupExists();
+
+                streamConsumer = new SocialStreamConsumer(config, redisManager, logger);
+                streamConsumer.start();
+                logger.info("✅ Phase 2A Redis Stream infrastructure initialized (proxy-id: {})",
+                        config.getRedisProxyId());
+            } catch (Exception redisEx) {
+                // Redis failure is non-fatal for Phase 2A — log and continue
+                // The outbox worker will retry XADD, and consumers can connect later
+                logger.error("⚠️ Phase 2A Redis initialization failed (non-fatal): {}", redisEx.getMessage());
+                redisManager = null;
+                streamConsumer = null;
+            }
 
             // 2b. Initialize shared HTTP client
             this.httpClient = java.net.http.HttpClient.newBuilder()
@@ -142,6 +166,17 @@ public class BharatMCSocial {
     @Subscribe
     public void onProxyShutdown(ProxyShutdownEvent event) {
         logger.info("🔴 BharatMC Social shutting down...");
+        // Phase 2A: Stop stream consumer before closing Redis connections
+        if (streamConsumer != null) {
+            try { streamConsumer.stop(); } catch (Exception e) {
+                logger.warn("Error stopping stream consumer: {}", e.getMessage());
+            }
+        }
+        if (redisManager != null) {
+            try { redisManager.shutdown(); } catch (Exception e) {
+                logger.warn("Error shutting down Redis manager: {}", e.getMessage());
+            }
+        }
         if (webSocketClient != null) webSocketClient.shutdown();
         logger.info("✅ BharatMC Social disabled.");
     }
@@ -248,4 +283,7 @@ public class BharatMCSocial {
     public PlayerCacheManager getPlayerCacheManager() { return playerCacheManager; }
     public LangManager getLang() { return langManager; }
     public SocialWebSocketClient getWebSocket() { return webSocketClient; }
+    // Phase 2A: Redis getters
+    public SocialRedisManager getRedisManager()       { return redisManager; }
+    public SocialStreamConsumer getStreamConsumer()   { return streamConsumer; }
 }

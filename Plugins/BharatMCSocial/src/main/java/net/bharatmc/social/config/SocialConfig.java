@@ -34,6 +34,18 @@ public class SocialConfig {
     private boolean emotesEnabled;
     private int emoteCooldown;
 
+    // Redis Stream (Phase 2A)
+    private String redisHost;
+    private int redisPort;
+    private String redisPassword;
+    private String redisProxyId;
+    private String redisStreamKey;
+    private String redisConsumerGroup;
+    private int redisBatchSize;
+    private long redisBlockMs;
+    private int redisPoolMax;
+    private int redisPoolMinIdle;
+
     public SocialConfig(Path dataDirectory, Logger logger) {
         this.dataDirectory = dataDirectory;
         this.logger = logger;
@@ -100,6 +112,20 @@ public class SocialConfig {
 
         emotesEnabled = (boolean) emotes.getOrDefault("enabled", true);
         emoteCooldown = (int) emotes.getOrDefault("cooldown-seconds", 5);
+
+        // Redis (Phase 2A)
+        @SuppressWarnings("unchecked")
+        Map<String, Object> redis = (Map<String, Object>) social.getOrDefault("redis", Map.of());
+        redisHost        = (String)  redis.getOrDefault("host",           "127.0.0.1");
+        redisPort        = (int)     redis.getOrDefault("port",           6379);
+        redisPassword    = (String)  redis.getOrDefault("password",       "");
+        redisProxyId     = (String)  redis.getOrDefault("proxy-id",       "velocity-1");
+        redisStreamKey   = (String)  redis.getOrDefault("stream-key",     "bmc:social:events");
+        redisConsumerGroup = (String)redis.getOrDefault("consumer-group", "grp:velocity");
+        redisBatchSize   = (int)     redis.getOrDefault("batch-size",     25);
+        redisBlockMs     = ((Number) redis.getOrDefault("block-ms",       2000)).longValue();
+        redisPoolMax     = (int)     redis.getOrDefault("pool-max",       8);
+        redisPoolMinIdle = (int)     redis.getOrDefault("pool-min-idle",  2);
     }
 
     /**
@@ -146,6 +172,17 @@ public class SocialConfig {
         maxFriends = 100;
         emotesEnabled = true;
         emoteCooldown = 5;
+        // Redis defaults
+        redisHost        = "127.0.0.1";
+        redisPort        = 6379;
+        redisPassword    = "";
+        redisProxyId     = "velocity-1";
+        redisStreamKey   = "bmc:social:events";
+        redisConsumerGroup = "grp:velocity";
+        redisBatchSize   = 25;
+        redisBlockMs     = 2000L;
+        redisPoolMax     = 8;
+        redisPoolMinIdle = 2;
     }
 
     // ── Getters ───────────────────────────────────────────────
@@ -164,4 +201,16 @@ public class SocialConfig {
     public int getMaxFriends() { return maxFriends; }
     public boolean isEmotesEnabled() { return emotesEnabled; }
     public int getEmoteCooldown() { return emoteCooldown; }
+
+    // Phase 2A: Redis Stream getters
+    public String getRedisHost()          { return redisHost; }
+    public int    getRedisPort()          { return redisPort; }
+    public String getRedisPassword()      { return redisPassword; }
+    public String getRedisProxyId()       { return redisProxyId; }
+    public String getRedisStreamKey()     { return redisStreamKey; }
+    public String getRedisConsumerGroup() { return redisConsumerGroup; }
+    public int    getRedisBatchSize()     { return redisBatchSize; }
+    public long   getRedisBlockMs()       { return redisBlockMs; }
+    public int    getRedisPoolMax()       { return redisPoolMax; }
+    public int    getRedisPoolMinIdle()   { return redisPoolMinIdle; }
 }

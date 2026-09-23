@@ -38,3 +38,25 @@ bharatmc-social:
   # Supported: en_US | hinglish
   # Note: hi_IN (Devanagari) is NOT supported — Minecraft font does not render it.
   language: en_US
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Phase 2A: Redis Stream Infrastructure
+  # ─────────────────────────────────────────────────────────────────────────────
+  redis:
+    host: "157.15.98.189"
+    port: 6379
+    password: "BharatMC_Redis@2580"
+    # This proxy's unique consumer ID within the grp:velocity consumer group.
+    # Must be unique per Velocity instance (e.g. velocity-1, velocity-2).
+    proxy-id: "velocity-1"
+    # Stream key published to by the backend outbox worker
+    stream-key: "bmc:social:events"
+    # Consumer group name (shared across all Velocity proxies)
+    consumer-group: "grp:velocity"
+    # Max entries to read per XREADGROUP poll
+    batch-size: 25
+    # BLOCK timeout in milliseconds for XREADGROUP (0 = block forever, not recommended)
+    block-ms: 2000
+    # Connection pool size
+    pool-max: 8
+    pool-min-idle: 2

@@ -1,10 +1,13 @@
+net\bharatmc\social\redis\SocialStreamConsumer$StreamConsumerMetrics.class
 net\bharatmc\social\managers\IgnoreManager.class
+net\bharatmc\social\redis\SocialStreamConsumer.class
 net\bharatmc\social\config\PluginCredentials.class
 net\bharatmc\social\config\SocialConfig.class
 net\bharatmc\social\managers\FriendManager.class
 net\bharatmc\social\managers\PlayerCacheManager.class
 net\bharatmc\social\commands\DndCommand.class
 net\bharatmc\social\commands\StatusCommand.class
+net\bharatmc\social\redis\SocialEventEnvelope.class
 net\bharatmc\social\commands\MsgCommand.class
 net\bharatmc\social\commands\FriendCommand.class
 net\bharatmc\social\BharatMCSocial.class
@@ -24,4 +27,5 @@ net\bharatmc\social\commands\MailCommand.class
 net\bharatmc\social\commands\SocialCommand.class
 net\bharatmc\social\crypto\ECDHKeyManager.class
 net\bharatmc\social\api\SocialApiClient.class
+net\bharatmc\social\redis\SocialRedisManager.class
 net\bharatmc\social\commands\ReportCommand.class

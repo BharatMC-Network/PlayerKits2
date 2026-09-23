@@ -10,6 +10,8 @@ D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\soci
 D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\api\SocialApiClient.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\commands\SocialCommand.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\managers\FriendManager.java
+D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\redis\SocialRedisManager.java
+D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\redis\SocialEventEnvelope.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\commands\MsgCommand.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\managers\MessageRouter.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\config\SocialConfig.java
@@ -21,6 +23,7 @@ D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\soci
 D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\commands\FriendCommand.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\commands\MailCommand.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\commands\DndCommand.java
+D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\redis\SocialStreamConsumer.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\commands\LastSeenCommand.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\managers\PlayerCacheManager.java
 D:\BharatMC\BharatMC V5.0\Plugins\BharatMCSocial\src\main\java\net\bharatmc\social\crypto\ECDHKeyManager.java
