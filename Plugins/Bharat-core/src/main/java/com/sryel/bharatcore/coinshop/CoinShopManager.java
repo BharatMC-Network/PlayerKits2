@@ -103,26 +103,62 @@ public class CoinShopManager {
 
         UUID transactionId = java.util.UUID.randomUUID();
 
-        // Register pending purchase — resolved by CoinShopMessageListener on result
-        CoinShopMessageListener listener = plugin.getCoinShopMessageListener();
-        if (listener != null) {
-            List<String> cmds = item.commands().isEmpty()
-                ? List.of("[givepermission] " + item.permission())  // default: grant perm
-                : item.commands();
-            listener.registerPending(transactionId, cmds, item.name(), item.price(), item.itemStack(), onSuccess);
-        }
-
-        // Send TakeCoins request to BharatSync
-        ByteArrayDataOutput out = ByteStreams.newDataOutput();
-        out.writeUTF("TakeCoins");
-        out.writeUTF(transactionId.toString());
-        out.writeUTF(player.getUniqueId().toString());
-        out.writeUTF(player.getName());
-        out.writeInt(item.price());
-        out.writeUTF("Coinshop: " + item.name());
-        player.sendPluginMessage(plugin, "bharatmc:store", out.toByteArray());
+        List<String> cmds = item.commands().isEmpty()
+            ? List.of("[givepermission] " + item.permission())
+            : item.commands();
 
         CC.send(player, "<dark_gray>⌛ <gray>Processing <white>" + item.name() + "<gray>...");
+
+        // Deduct coins directly via BMCCoinApiClient (BharatCore internal API)
+        if (plugin.getStoreModule() != null) {
+            plugin.getStoreModule().getCoinApiClient().modifyCoins("take", player.getName(), item.price(), "Coinshop: " + item.name())
+                .thenAccept(res -> {
+                    boolean success = res != null && res.has("success") && res.get("success").getAsBoolean();
+                    String msg = res != null && res.has("message") ? res.get("message").getAsString() : (success ? "Success" : "Failed");
+
+                    com.sryel.bharatcore.utils.SchedulerUtil.runSync(() -> {
+                        logTransaction(player.getUniqueId(), player.getName(), item.name(), item.price(), success, msg);
+
+                        if (!player.isOnline()) return;
+
+                        if (!success) {
+                            CC.send(player, "<error>✘ <white>Transaction failed: <gray>" + msg);
+                            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                            return;
+                        }
+
+                        // Give physical item if present
+                        if (item.itemStack() != null) {
+                            java.util.HashMap<Integer, org.bukkit.inventory.ItemStack> leftovers = player.getInventory().addItem(item.itemStack().clone());
+                            for (org.bukkit.inventory.ItemStack leftover : leftovers.values()) {
+                                player.getWorld().dropItem(player.getLocation(), leftover);
+                            }
+                        }
+
+                        // Execute purchase commands
+                        if (!cmds.isEmpty()) {
+                            executeCommands(player, cmds);
+                        }
+
+                        CC.send(player, "<success>✔ <white>Unlocked <warning>" + item.name() + "<white>!");
+                        player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f);
+
+                        if (onSuccess != null) {
+                            onSuccess.run();
+                        }
+                    });
+                }).exceptionally(ex -> {
+                    com.sryel.bharatcore.utils.SchedulerUtil.runSync(() -> {
+                        CC.send(player, "<error>✘ <white>Transaction error: <gray>" + ex.getMessage());
+                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                    });
+                    return null;
+                });
+            return;
+        }
+
+        // Fallback if store module disabled
+        CC.send(player, "<error>Coin system is currently unavailable.");
     }
 
     // ── Command execution ───────────────────────────────────────────────────

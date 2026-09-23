@@ -43,7 +43,7 @@ public class BharatLoginProviderImpl implements BharatLoginProvider {
         if (playerOpt.isPresent()) {
             Player player = playerOpt.get();
             if (plugin.getRedisManager() != null) {
-                plugin.getRedisManager().setSession(player.getUsername(), ipAddress);
+                plugin.getRedisManager().setSession(player.getUsername(), ipAddress, player.getUniqueId());
             }
             if (plugin.getLimboHandler() != null && plugin.getLimboHandler().isInLimbo(playerUuid)) {
                 plugin.getLimboHandler().release(player);

@@ -12,15 +12,63 @@ public class AuthUtils {
 
     private static final Argon2 argon2 = Argon2Factory.create(Argon2Factory.Argon2Types.ARGON2id);
 
+    // Dedicated bounded crypto executor to isolate CPU-intensive Argon2 hashing from Velocity's Netty/event threads
+    private static final java.util.concurrent.ThreadPoolExecutor cryptoExecutor = new java.util.concurrent.ThreadPoolExecutor(
+            2,
+            Math.max(4, Runtime.getRuntime().availableProcessors()),
+            60L,
+            java.util.concurrent.TimeUnit.SECONDS,
+            new java.util.concurrent.LinkedBlockingQueue<>(256),
+            new java.util.concurrent.ThreadFactory() {
+                private final java.util.concurrent.atomic.AtomicInteger count = new java.util.concurrent.atomic.AtomicInteger(1);
+                @Override
+                public Thread newThread(Runnable r) {
+                    Thread t = new Thread(r, "BharatLogin-Crypto-Worker-" + count.getAndIncrement());
+                    t.setDaemon(true);
+                    t.setPriority(Thread.NORM_PRIORITY - 1);
+                    return t;
+                }
+            },
+            new java.util.concurrent.ThreadPoolExecutor.CallerRunsPolicy()
+    );
+
+    public static java.util.concurrent.CompletableFuture<String> hashPasswordAsync(String password) {
+        return java.util.concurrent.CompletableFuture.supplyAsync(() -> hashPassword(password), cryptoExecutor);
+    }
+
+    public static java.util.concurrent.CompletableFuture<Boolean> verifyPasswordAsync(String hash, String password) {
+        return java.util.concurrent.CompletableFuture.supplyAsync(() -> verifyPassword(hash, password), cryptoExecutor);
+    }
+
+    public static void shutdownCryptoPool() {
+        cryptoExecutor.shutdown();
+        try {
+            if (!cryptoExecutor.awaitTermination(3, java.util.concurrent.TimeUnit.SECONDS)) {
+                cryptoExecutor.shutdownNow();
+            }
+        } catch (InterruptedException e) {
+            cryptoExecutor.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
+    }
+
     private static final net.kyori.adventure.text.minimessage.MiniMessage MINI_MESSAGE = net.kyori.adventure.text.minimessage.MiniMessage.miniMessage();
 
     public static net.kyori.adventure.text.Component color(String message) {
         if (message == null || message.isEmpty()) {
             return net.kyori.adventure.text.Component.empty();
         }
+        // If string contains legacy codes (§ or &), serialize directly with legacy Section serializer
+        if (message.contains("§") || message.contains("&")) {
+            return net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(message.replace('&', '§'));
+        }
         // If string contains MiniMessage tags, parse with MiniMessage
         if (message.contains("<") && message.contains(">")) {
-            return MINI_MESSAGE.deserialize(message);
+            try {
+                return MINI_MESSAGE.deserialize(message);
+            } catch (Exception e) {
+                return net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(message.replace('&', '§'));
+            }
         }
         return net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(message.replace('&', '§'));
     }
@@ -219,4 +267,9 @@ public class AuthUtils {
         } catch (Throwable ignored) {}
         return null;
     }
+
+    public static String generateConnectionId() {
+        return String.format("%06X", java.util.concurrent.ThreadLocalRandom.current().nextInt(0x1000000));
+    }
 }
+

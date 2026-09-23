@@ -34,6 +34,16 @@ public class JoinLeaveListener implements Listener {
 
     @org.bukkit.event.EventHandler(priority = org.bukkit.event.EventPriority.HIGHEST)
     public void onAsyncPreLogin(org.bukkit.event.player.AsyncPlayerPreLoginEvent event) {
+        // Zero-Trust Authentication check: verify that this player has a valid proxy session in Redis bound to their UUID
+        if (plugin.getRedisManager() != null && plugin.getRedisManager().isEnabled()) {
+            boolean authenticated = plugin.getRedisManager().validateSession(event.getName(), event.getUniqueId());
+            if (!authenticated) {
+                event.disallow(org.bukkit.event.player.AsyncPlayerPreLoginEvent.Result.KICK_OTHER,
+                        CC.parseMixed("<error>[BharatCore]\n\n<error>Authentication session missing or invalid.\n<neutral>Please connect through the official BharatMC proxy."));
+                return;
+            }
+        }
+
         com.sryel.bharatcore.model.PlayerProfile profile = plugin.getProfileManager().loadProfile(event.getUniqueId(), event.getName()).join();
         if (profile != null && profile.isFailedLoad()) {
             event.disallow(org.bukkit.event.player.AsyncPlayerPreLoginEvent.Result.KICK_OTHER, CC.parseMixed("<error>[BharatCore]\n\n<error>Failed to load your player profile from the database.\n<neutral>To prevent data loss, please try reconnecting."));

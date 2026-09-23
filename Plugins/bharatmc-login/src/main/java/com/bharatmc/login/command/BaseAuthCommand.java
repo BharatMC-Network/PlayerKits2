@@ -39,15 +39,7 @@ public abstract class BaseAuthCommand implements SimpleCommand {
             return;
         }
 
-        // A player is authenticated if:
-        // 1. They are Bedrock (handled by Floodgate/Geyser)
-        // 2. OR they are NOT in Limbo AND they have a matching valid IP session in Redis
-        boolean inLimbo = plugin.getLimboHandler() != null && plugin.getLimboHandler().isInLimbo(player.getUniqueId());
-        String currentIp = player.getRemoteAddress().getAddress().getHostAddress();
-        String sessionIp = plugin.getRedisManager().getSessionIp(player.getUsername());
-        boolean hasValidSession = !inLimbo && currentIp.equals(sessionIp);
-
-        boolean authenticated = isBedrock || hasValidSession;
+        boolean authenticated = plugin.isAuthenticated(player);
 
         if (requiresAuth && !authenticated) {
             player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>You must authenticate first before using this command.</gray>"));

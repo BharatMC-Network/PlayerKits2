@@ -1,0 +1,74 @@
+pinata:
+  enabled: true
+  name: "&d&lPARTY PIÑATA"
+  max_hits: 500
+  broadcasts:
+    spawn: "&d[Piñata] &fThe Party Piñata has spawned at the Arena!"
+    death: "&d[Piñata] &fThe Party Piñata was defeated by &e%killer%&f!"
+  sounds:
+    hit: "ENTITY_LLAMA_SPIT"
+    volume: 1.0
+    pitch: 1.5
+  loot:
+    empty_chance: 40
+    cash:
+      chance: 20
+      min: 5000
+      max: 10000
+    shards:
+      chance: 15
+      amounts:
+        - 2
+        - 5
+        - 10
+        - 15
+    coins:
+      chance: 5
+      amounts:
+        - 1
+        - 2
+        - 3
+    quest_scroll_chance: 20
+
+  scrolls:
+    tier1:
+      name: "&a&lVote Key Quest Scroll"
+      color: "GREEN"
+    tier2:
+      name: "&7&lCommon Key Quest Scroll"
+      color: "GRAY"
+    tier3:
+      name: "&b&lRare Key Quest Scroll"
+      color: "AQUA"
+    tier4:
+      name: "&d&lEpic Key Quest Scroll"
+      color: "LIGHT_PURPLE"
+    tier5:
+      name: "&e&lLegendary Key Quest Scroll"
+      color: "YELLOW"
+    tier6:
+      name: "&6&lUltimate Key Quest Scroll"
+      color: "GOLD"
+    tier7:
+      name: "&4&lEmperor Key Quest Scroll"
+      color: "DARK_RED"
+
+  quests:
+    tier1:
+      - "vote_quest_1"
+      - "vote_quest_2"
+      - "vote_quest_3"
+    tier2:
+      - "common_quest_1"
+      - "common_quest_2"
+    tier3:
+      - "rare_quest_1"
+      - "rare_quest_2"
+    tier4:
+      - "epic_quest_1"
+    tier5:
+      - "legendary_quest_1"
+    tier6:
+      - "ultimate_quest_1"
+    tier7:
+      - "emperor_quest_1"

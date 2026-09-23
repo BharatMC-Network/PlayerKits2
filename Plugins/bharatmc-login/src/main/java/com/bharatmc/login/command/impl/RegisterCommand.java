@@ -52,12 +52,19 @@ public class RegisterCommand extends BaseAuthCommand {
                     return;
                 }
 
+                String accType = plugin.getDatabaseManager().getAccountType(player.getUsername());
+                if ("premium".equalsIgnoreCase(accType)) {
+                    player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SECURITY</gradient> <dark_gray>»</dark_gray> <gray>This account is registered as a Premium Minecraft account. Registration with password is not permitted.</gray>"));
+                    return;
+                }
+
                 if (!player.isOnlineMode() && !AuthUtils.isBedrockPlayer(plugin.getServer(), player)) {
                     Map<String, Object> security = (Map<String, Object>) plugin.getConfig().get("security");
                     boolean blockRegistrations = security != null && (boolean) security.getOrDefault("block-registrations-over-ip-limit", true);
                     int maxAccounts = security != null ? (int) security.getOrDefault("max-accounts-per-ip", 1) : 1;
                     List<String> existing = plugin.getDatabaseManager().getActivePlayersByIP(ip);
-                    if (blockRegistrations && existing.size() >= maxAccounts) {
+                    boolean isWhitelisted = plugin.getDatabaseManager().getIpWhitelistInfo(player.getUsername()) != null;
+                    if (blockRegistrations && existing.size() >= maxAccounts && !isWhitelisted) {
                         if (plugin.getRedisManager() != null) {
                             plugin.getRedisManager().execute(cmd -> cmd.hincrby("analytics:security_events", "alt_limit_blocks", 1));
                         }
@@ -68,9 +75,19 @@ public class RegisterCommand extends BaseAuthCommand {
                 }
 
                 String hash = AuthUtils.hashPassword(password);
+                if (!player.isActive()) {
+                    return;
+                }
                 plugin.getDatabaseManager().register(player.getUniqueId(), player.getUsername(), hash, ip, "cracked");
                 plugin.getDatabaseManager().setAccountType(player.getUniqueId(), "cracked");
-                plugin.getRedisManager().setSession(player.getUsername(), ip);
+                plugin.getRedisManager().setSession(player.getUsername(), ip, player.getUniqueId());
+
+                BharatLogin.ConnectionContext ctx = plugin.getConnectionContext(player.getUniqueId());
+                if (ctx != null) {
+                    plugin.getRedisManager().claimOwnership(player.getUsername(), plugin.getProxyId(), ctx.connId(), player.getUniqueId(), ctx.generation(), 60L);
+                    plugin.debug("[DEBUG][SESSION][conn={}] SESSION_OWNER_CLAIM username={} uuid={} proxy={} generation={}",
+                            ctx.connId(), player.getUsername(), player.getUniqueId(), plugin.getProxyId(), ctx.generation());
+                }
 
                 if (plugin.getRedisManager() != null) {
                     plugin.getRedisManager().execute(cmd -> cmd.hincrby("analytics:auth_funnel", "successful_registers", 1));

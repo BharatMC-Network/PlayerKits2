@@ -192,6 +192,9 @@ public class ChatListener implements Listener {
                 : null;
         final String finalClickAction = interactive != null ? interactive.getString("click-action", "SUGGEST_COMMAND")
                 : null;
+        // Capture sender identity for per-viewer rendering inside the lambda
+        final String senderRealName = sender.getName();
+        final java.util.UUID senderUuid = sender.getUniqueId();
 
         event.renderer((source, sourceDisplayName, sourceMessage, viewer) -> {
             // 3. Name Color & Interactive Features
@@ -204,9 +207,34 @@ public class ChatListener implements Listener {
                 }
             }
 
-            Component nameComp = nameColorTag.isEmpty()
-                    ? Component.text(displayName, net.kyori.adventure.text.format.NamedTextColor.WHITE)
-                    : CC.parseMixed("<!bold>" + nameColorTag + displayName);
+            // --- Staff-aware name component ---
+            // Staff viewers see: Shadow (RealName)  — with hover details & /whois click
+            // Normal viewers see: Shadow             — no identity leak
+            Component nameComp;
+            boolean viewerIsStaff = (viewer instanceof Player viewerPlayer)
+                    && (viewerPlayer.hasPermission("bharatcore.staff")
+                        || viewerPlayer.hasPermission("bharatcore.admin")
+                        || viewerPlayer.hasPermission("bharatcore.staff.whois"));
+
+            if (isNicked && viewerIsStaff) {
+                // Build  Shadow <dark_gray>(<white>RealName<dark_gray>)
+                Component staffNameComp = CC.parseMixed(
+                        "<gray>" + displayName
+                        + " <dark_gray>(<white>" + senderRealName + "<dark_gray>)");
+                // Staff hover: real name, UUID, rank hint, click suggestion
+                Component staffHover = CC.parseMixed(
+                        "<gray>Real account: <white>" + senderRealName
+                        + "\n<gray>UUID: <white>" + senderUuid
+                        + "\n<gray>Nickname: <white>" + displayName
+                        + "\n\n<yellow>Click to suggest /whois");
+                nameComp = staffNameComp
+                        .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(staffHover))
+                        .clickEvent(net.kyori.adventure.text.event.ClickEvent.suggestCommand("/whois " + senderRealName));
+            } else {
+                nameComp = nameColorTag.isEmpty()
+                        ? Component.text(displayName, net.kyori.adventure.text.format.NamedTextColor.WHITE)
+                        : CC.parseMixed("<!bold>" + nameColorTag + displayName);
+            }
 
             // 4. Final Template Render
             Component finalComp = CC.parseMixed(finalTemplate)
@@ -219,18 +247,21 @@ public class ChatListener implements Listener {
                             .replacement(processedMessage)
                             .build());
 
-            // 5. Apply Interactive Features
-            if (finalClickCmd != null) {
-                try {
-                    net.kyori.adventure.text.event.ClickEvent.Action action = net.kyori.adventure.text.event.ClickEvent.Action
-                            .valueOf(finalClickAction);
-                    finalComp = finalComp
-                            .clickEvent(net.kyori.adventure.text.event.ClickEvent.clickEvent(action, finalClickCmd));
-                } catch (Exception ignored) {
+            // 5. Apply non-staff interactive features (not applied when staff override is active)
+            if (!isNicked || !viewerIsStaff) {
+                if (finalClickCmd != null) {
+                    try {
+                        net.kyori.adventure.text.event.ClickEvent.Action action =
+                                net.kyori.adventure.text.event.ClickEvent.Action.valueOf(finalClickAction);
+                        finalComp = finalComp
+                                .clickEvent(net.kyori.adventure.text.event.ClickEvent.clickEvent(action, finalClickCmd));
+                    } catch (Exception ignored) {
+                    }
                 }
-            }
-            if (finalHover != null) {
-                finalComp = finalComp.hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(finalHover));
+                if (finalHover != null) {
+                    finalComp = finalComp.hoverEvent(
+                            net.kyori.adventure.text.event.HoverEvent.showText(finalHover));
+                }
             }
 
             return finalComp;
@@ -278,6 +309,11 @@ public class ChatListener implements Listener {
         java.util.Map<String, Player> nameToPlayer = new java.util.HashMap<>();
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (p.equals(sender)) continue;
+            // Prevent normal players from mentioning vanished staff members
+            if (plugin.getStaffManager() != null && plugin.getStaffManager().isVanished(p.getUniqueId())
+                    && !sender.hasPermission("bharatcore.staff.seevanish")) {
+                continue;
+            }
             String name = p.getName();
             lowerNames.add(name.toLowerCase());
             nameToPlayer.put(name.toLowerCase(), p);

@@ -245,6 +245,61 @@ permissions:
     description: Admin access to manage flight time limits.
     default: op
 
+  bharatcore.store.*:
+    description: Full store and coin wallet access
+    default: false
+    children:
+      bharatcore.store.use: true
+      bharatcore.coins.use: true
+      bharatcore.coins.pay: true
+      bharatcore.coins.balance: true
+      bharatcore.admin.coins: true
+      bharatcore.admin.pinata: true
+      bharatcore.admin.vote: true
+  bharatcore.store.use:
+    description: Access to /store command
+    default: true
+  bharatcore.coins.use:
+    description: Access to /bmc command
+    default: true
+  bharatcore.coins.pay:
+    description: Permission to pay coins to other players
+    default: true
+  bharatcore.coins.balance:
+    description: Permission to check coin balance
+    default: true
+  bharatcore.admin.coins:
+    description: Administrative permission to give, take, set, and inspect coins
+    default: op
+  bharatcore.admin.pinata:
+    description: Administrative permission to manage Party Piñata minigame
+    default: op
+  bharatcore.admin.vote:
+    description: Administrative permission for vote testing
+    default: op
+  # Legacy bmc aliases for backwards compatibility with existing LuckPerms/group configs
+  bmc.*:
+    description: Legacy BMC permission alias
+    default: false
+    children:
+      bharatcore.store.*: true
+  bmc.use:
+    description: Legacy alias for bharatcore.coins.use
+    default: true
+  bmc.pay:
+    description: Legacy alias for bharatcore.coins.pay
+    default: true
+  bmc.balance:
+    description: Legacy alias for bharatcore.coins.balance
+    default: true
+  bmc.admin.*:
+    description: Legacy alias for bharatcore coin administration
+    default: op
+    children:
+      bharatcore.admin.coins: true
+      bharatcore.admin.pinata: true
+      bharatcore.admin.vote: true
+
 
 
 

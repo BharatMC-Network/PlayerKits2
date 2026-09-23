@@ -59,23 +59,44 @@ public class GlistCommand implements SimpleCommand {
                     playerNames));
         }
 
-        // 2. Identify players in Limbo / Authenticating
+        // 2. Handle players not yet counted (includes LimboAPI virtual-server players)
+        //    Separate into two buckets:
+        //      a) Authenticated but on a virtual/limbo server  → group under server name or "In-Game"
+        //      b) Genuinely authenticating (no Redis session)  → [Authenticating]
         List<Player> limboPlayers = new ArrayList<>();
-        if (plugin.getLimboHandler() != null) {
-            for (Player p : plugin.getLimboHandler().getLimboPlayers()) {
-                if (!countedUuids.contains(p.getUniqueId())) {
-                    limboPlayers.add(p);
-                    countedUuids.add(p.getUniqueId());
-                }
+        Map<String, List<Player>> virtualServerPlayers = new LinkedHashMap<>();
+
+        for (Player p : proxyServer.getAllPlayers()) {
+            if (countedUuids.contains(p.getUniqueId())) continue;
+
+            // Check if this player has an active authenticated session in Redis
+            boolean isAuthenticated = plugin.getRedisManager() != null
+                    && plugin.getRedisManager().getSessionIp(p.getUsername()) != null;
+
+            if (isAuthenticated) {
+                // They are authenticated — try to get their current server name
+                // (may be a LimboAPI virtual server not in getAllServers())
+                String serverName = p.getCurrentServer()
+                        .map(conn -> conn.getServerInfo().getName())
+                        .orElse("In-Game");
+                virtualServerPlayers.computeIfAbsent(serverName, k -> new ArrayList<>()).add(p);
+            } else {
+                // Genuinely in auth/limbo — not yet logged in
+                limboPlayers.add(p);
             }
+            countedUuids.add(p.getUniqueId());
         }
 
-        // Also check any proxy player who is not on any backend server
-        for (Player p : proxyServer.getAllPlayers()) {
-            if (!countedUuids.contains(p.getUniqueId())) {
-                limboPlayers.add(p);
-                countedUuids.add(p.getUniqueId());
-            }
+        // Add authenticated virtual-server players as real server groups
+        for (Map.Entry<String, List<Player>> entry : virtualServerPlayers.entrySet()) {
+            String playerNames = entry.getValue().stream()
+                    .map(Player::getUsername)
+                    .sorted(String.CASE_INSENSITIVE_ORDER)
+                    .collect(Collectors.joining(", "));
+            outputLines.add(String.format("§b[%s] §7(%d): §f%s",
+                    entry.getKey(),
+                    entry.getValue().size(),
+                    playerNames));
         }
 
         if (!limboPlayers.isEmpty()) {

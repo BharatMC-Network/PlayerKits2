@@ -56,6 +56,12 @@ public class NewOrderMenu extends BaseMenu {
             return;
         }
 
+        if (com.sryel.bmcorders.manager.OrderManager.hasContainerContents(hand)) {
+            player.sendMessage(ColorUtil.color(plugin.getLangManager().get("prefix") +
+                    plugin.getLangManager().get("cannot-order-filled-container")));
+            return;
+        }
+
         selectedItem = hand.clone();
         selectedItem.setAmount(1);
 
@@ -160,6 +166,11 @@ public class NewOrderMenu extends BaseMenu {
                 // Pick from hand
                 ItemStack hand = player.getInventory().getItemInMainHand();
                 if (hand != null && !hand.getType().isAir()) {
+                    if (com.sryel.bmcorders.manager.OrderManager.hasContainerContents(hand)) {
+                        player.sendMessage(ColorUtil.color(plugin.getLangManager().get("prefix") +
+                                plugin.getLangManager().get("cannot-order-filled-container")));
+                        return;
+                    }
                     selectedItem = hand.clone();
                     selectedItem.setAmount(1);
                     player.sendMessage(ColorUtil.color(plugin.getLangManager().get("prefix") +

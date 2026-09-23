@@ -140,6 +140,56 @@ modules:
   # Commands: /team
   teams: true
 
+  # ==========================================
+  # Store & Web Fulfillment Module (Migrated from BharatSync)
+  # ==========================================
+  store:
+    enabled: true
+    url: "https://store.bharatmc.net"
+    submodules:
+      # Real-time command execution via Redis
+      execution: true
+      # BMC Coin wallet & balance commands (/bmc bal, /bmc pay)
+      wallet: true
+      # Safe kit delivery
+      kits: true
+      # In-game donation event announcements
+      donations: true
+    api:
+      url: "http://127.0.0.1:3000"
+      key: "KbTC1cfjm6OvSRtRGTzqPVQtttNLroRm4TaDPOpO"
+      timeout-seconds: 10
+
+  # ==========================================
+  # Voting System Module (Migrated from BharatSync)
+  # ==========================================
+  vote:
+    enabled: true
+    submodules:
+      # Quick /vote command
+      commands: true
+      # Daily vote reminders on join
+      reminders: true
+      # Vote party milestone counter & rewards (toggled via web voting management)
+      party: true
+      # Party Piñata minigame event
+      pinata: true
+    links:
+      - " "
+      - "<#00d2ff><bold>BHARATMC VOTING</bold>"
+      - "<white>Vote daily for free ranks, keys, and BMC coins:"
+      - "<#00e1ff>https://bharatmc.net/vote"
+      - " "
+    reminders:
+      delay-seconds: 15
+      message:
+        - " "
+        - "<#00d2ff><bold>VOTE REMINDER</bold>"
+        - "<white>You have voted <#00d2ff>{voted_today}/{total_sites}<white> times today!"
+        - "<white>Sites left: <#00d2ff>{sites_left}"
+        - "<white>Type <#00d2ff>/vote <white>to vote and get rewards!"
+        - " "
+
 # ==========================================
 # Storage Configuration
 # Supported Engines: MYSQL, POSTGRES, MONGODB, H2
@@ -169,7 +219,7 @@ redis:
   port: 6379
   password: ""
 
-server-name: "BharatMC"
+server-name: "survival"
 
 # ==========================================
 
@@ -237,63 +287,63 @@ chat-settings:
     # Required Permission: bharatcore.emoji.<key without colons>
     # Alternatively: bharatcore.emoji.* to use all
     # ------------------
-    "<3": "â ¤"
-    ":)": "ðŸ˜Š"
-    ":(": "â˜¹"
-    ":D": "ðŸ˜„"
-    ":>": "ðŸ˜‰"
-    ":star:": "â­ "
-    ":skull:": "â˜ "
-    ":smile:": "ðŸ˜Š"
-    ":fire:": "ðŸ”¥"
-    ":check:": "âœ”"
-    ":cross:": "âœ–"
-    ":warning:": "âš "
-    ":peace:": "âœŒ"
-    ":music:": "â™«"
-    ":sun:": "â˜€"
-    ":moon:": "â˜¾"
-    ":cloud:": "â˜ "
-    ":umbrella:": "â˜‚"
-    ":snowman:": "â˜ƒ"
-    ":coffee:": "â˜•"
-    ":sword:": "âš”"
-    ":shield:": "ðŸ›¡"
-    ":pickaxe:": "â› "
-    ":bow:": "ðŸ ¹"
-    ":crown:": "â™š"
-    ":gem:": "ðŸ’Ž"
-    ":money:": "ðŸ’²"
-    ":clock:": "âŒš"
-    ":heart_eyes:": "ðŸ˜ "
-    ":laughing:": "ðŸ˜†"
-    ":sad:": "â˜¹"
-    ":angry:": "ðŸ˜ "
-    ":poop:": "ðŸ’©"
-    ":ghost:": "ðŸ‘»"
-    ":alien:": "ðŸ‘½"
-    ":robot:": "ðŸ¤–"
-    ":rocket:": "ðŸš€"
-    ":yes:": "âœ”"
-    ":no:": "âœ–"
-    ":thinking:": "ðŸ¤”"
-    ":cool:": "ðŸ˜Ž"
-    ":ok:": "ðŸ‘Œ"
-    ":clap:": "ðŸ‘ "
-    ":eyes:": "ðŸ‘€"
-    ":100:": "ðŸ’¯"
-    ":party:": "ðŸŽ‰"
-    ":shrug:": "Â¯\\_(ãƒ„)_/Â¯"
-    ":tableflip:": "(â•¯Â°â–¡Â°ï¼‰â•¯ï¸µ â”»â” â”»"
-    ":heart:": "â ¤"
-    ":broken_heart:": "ðŸ’”"
-    ":crying:": "ðŸ˜¢"
-    ":joy:": "ðŸ˜‚"
-    ":wink:": "ðŸ˜‰"
-    ":kiss:": "ðŸ˜˜"
-    ":tongue:": "ðŸ˜›"
-    ":sleeping:": "ðŸ˜´"
-    ":sunglasses:": "ðŸ˜Ž"
+    "<3": "❤"
+    ":)": "😊"
+    ":(": "☹"
+    ":D": "😄"
+    ":>": "😉"
+    ":star:": "⭐"
+    ":skull:": "☠"
+    ":smile:": "😊"
+    ":fire:": "🔥"
+    ":check:": "✔"
+    ":cross:": "✖"
+    ":warning:": "⚠"
+    ":peace:": "✌"
+    ":music:": "♫"
+    ":sun:": "☀"
+    ":moon:": "☾"
+    ":cloud:": "☁"
+    ":umbrella:": "☂"
+    ":snowman:": "☃"
+    ":coffee:": "☕"
+    ":sword:": "⚔"
+    ":shield:": "🛡"
+    ":pickaxe:": "⛏"
+    ":bow:": "🏹"
+    ":crown:": "♚"
+    ":gem:": "💎"
+    ":money:": "💵"
+    ":clock:": "⏰"
+    ":heart_eyes:": "😍"
+    ":laughing:": "😆"
+    ":sad:": "☹"
+    ":angry:": "😠"
+    ":poop:": "💩"
+    ":ghost:": "👻"
+    ":alien:": "👽"
+    ":robot:": "🤖"
+    ":rocket:": "🚀"
+    ":yes:": "✔"
+    ":no:": "✖"
+    ":thinking:": "🤔"
+    ":cool:": "😎"
+    ":ok:": "👌"
+    ":clap:": "👏"
+    ":eyes:": "👀"
+    ":100:": "💯"
+    ":party:": "🎉"
+    ":shrug:": "¯\\_(ツ)_/¯"
+    ":tableflip:": "(╯°□°）╯︵ ┻━┻"
+    ":heart:": "❤"
+    ":broken_heart:": "💔"
+    ":crying:": "😢"
+    ":joy:": "😂"
+    ":wink:": "😉"
+    ":kiss:": "😘"
+    ":tongue:": "😛"
+    ":sleeping:": "😴"
+    ":sunglasses:": "😎"
 
   # --- Chat Moderation (Caps, Swears, etc.) ---
   chat-moderation:
@@ -704,4 +754,3 @@ security:
       - "<white>Bonus Claimed: <#00d2ff>%VotingPlugin_Daily_Bonus%"
       - "<white>Type <#00d2ff>/vote <white>to vote and get rewards!"
       - ""
-

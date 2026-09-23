@@ -14,13 +14,18 @@ public class DiagnosticDisconnectListener {
 
     @Subscribe(order = PostOrder.FIRST)
     public void onDisconnectEarly(DisconnectEvent event) {
-        String username = (event != null && event.getPlayer() != null) ? event.getPlayer().getUsername() : "unknown";
-        System.out.println("[RawDebug-Diagnostic-FIRST] DisconnectEvent fired for " + username);
+        if (plugin.isDebugEnabled()) {
+            String username = (event != null && event.getPlayer() != null) ? event.getPlayer().getUsername() : "unknown";
+            plugin.debug("[DEBUG][SESSION] DISCONNECT_FIRST username={}", username);
+        }
     }
     
     @Subscribe(order = PostOrder.LAST)
     public void onDisconnectLate(DisconnectEvent event) {
-        String username = (event != null && event.getPlayer() != null) ? event.getPlayer().getUsername() : "unknown";
-        System.out.println("[RawDebug-Diagnostic-LAST] DisconnectEvent fired for " + username);
+        if (plugin.isDebugEnabled()) {
+            String username = (event != null && event.getPlayer() != null) ? event.getPlayer().getUsername() : "unknown";
+            plugin.debug("[DEBUG][SESSION] DISCONNECT_LAST username={}", username);
+        }
     }
+
 }

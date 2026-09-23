@@ -7,6 +7,11 @@ import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.BlockStateMeta;
+import org.bukkit.inventory.meta.BundleMeta;
+import org.bukkit.inventory.meta.EnchantmentStorageMeta;
+import org.bukkit.block.ShulkerBox;
+import org.bukkit.enchantments.Enchantment;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -76,8 +81,13 @@ public class OrderManager {
         return limit;
     }
 
-    /** Create a new order â€” deducts money, persists, caches, announces. */
     public boolean createOrder(Player player, ItemStack item, int amount, double pricePerItem) {
+        if (hasContainerContents(item)) {
+            player.sendMessage(ColorUtil.color(plugin.getLangManager().get("prefix") +
+                    plugin.getLangManager().get("cannot-order-filled-container")));
+            return false;
+        }
+
         double totalCost = amount * pricePerItem;
 
         // Check balance
@@ -359,12 +369,75 @@ public class OrderManager {
 
     private boolean matches(ItemStack stack, ItemStack template, boolean ignoreLore) {
         if (stack.getType() != template.getType()) return false;
+
+        // Container safety: ensure both or neither have contents
+        boolean stackHasContents = hasContainerContents(stack);
+        boolean templateHasContents = hasContainerContents(template);
+        if (stackHasContents != templateHasContents) {
+            return false;
+        }
+
+        // If it's a container with contents, require exact meta match
+        if (stackHasContents && isContainer(stack)) {
+            return Objects.equals(stack.getItemMeta(), template.getItemMeta());
+        }
+
+        // Enchantment safety: deliverer must match all enchantments (both regular and book stored enchants)
+        Map<Enchantment, Integer> stackEnchants = getEnchantments(stack);
+        Map<Enchantment, Integer> templateEnchants = getEnchantments(template);
+        if (!stackEnchants.equals(templateEnchants)) {
+            return false;
+        }
+
         if (ignoreLore) return true;
         // Strict: also check display name and lore
         if (!Objects.equals(
                 stack.hasItemMeta() ? stack.getItemMeta().getDisplayName() : "",
                 template.hasItemMeta() ? template.getItemMeta().getDisplayName() : "")) return false;
         return true;
+    }
+
+    public static Map<Enchantment, Integer> getEnchantments(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return Collections.emptyMap();
+        Map<Enchantment, Integer> enchants = new HashMap<>(item.getEnchantments());
+        if (item.getItemMeta() instanceof EnchantmentStorageMeta esm) {
+            enchants.putAll(esm.getStoredEnchants());
+        }
+        return enchants;
+    }
+
+    public static boolean isContainer(ItemStack item) {
+        if (item == null || item.getType().isAir()) return false;
+        String name = item.getType().name();
+        return name.contains("SHULKER_BOX") || name.equals("BUNDLE");
+    }
+
+    public static boolean hasContainerContents(ItemStack item) {
+        if (item == null || item.getType().isAir()) return false;
+        String name = item.getType().name();
+
+        if (name.contains("SHULKER_BOX")) {
+            if (item.hasItemMeta() && item.getItemMeta() instanceof BlockStateMeta bsm) {
+                try {
+                    if (bsm.getBlockState() instanceof ShulkerBox shulker) {
+                        for (ItemStack content : shulker.getInventory().getContents()) {
+                            if (content != null && !content.getType().isAir()) {
+                                return true;
+                            }
+                        }
+                    }
+                } catch (Exception ignored) {}
+            }
+        } else if (name.equals("BUNDLE")) {
+            if (item.hasItemMeta() && item.getItemMeta() instanceof BundleMeta bundleMeta) {
+                for (ItemStack content : bundleMeta.getItems()) {
+                    if (content != null && !content.getType().isAir()) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     public static String formatItemName(ItemStack item) {

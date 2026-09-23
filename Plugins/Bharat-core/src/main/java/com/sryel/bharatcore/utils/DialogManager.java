@@ -80,23 +80,7 @@ public class DialogManager implements Listener {
 
     public static void showButtonList(Player player, String title, String body, List<ButtonData> buttons, Consumer<String> onResult, Runnable onCancel) {
         if (FloodgateUtil.isBedrockPlayer(player.getUniqueId())) {
-            org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-                .title(title)
-                .content(body);
-            for (ButtonData btn : buttons) {
-                form.button(btn.label);
-            }
-            form.validResultHandler(response -> {
-                int index = response.clickedButtonId();
-                if (index >= 0 && index < buttons.size()) {
-                    String clickedId = buttons.get(index).id;
-                    com.sryel.bharatcore.utils.SchedulerUtil.runGlobalTask(() -> onResult.accept(clickedId));
-                }
-            });
-            form.closedOrInvalidResultHandler(response -> {
-                if (onCancel != null) com.sryel.bharatcore.utils.SchedulerUtil.runGlobalTask(onCancel);
-            });
-            FloodgateUtil.sendForm(player, form.build());
+            BedrockFormHelper.showSimpleForm(player, title, body, buttons, onResult, onCancel);
             return;
         }
 

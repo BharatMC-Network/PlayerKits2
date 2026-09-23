@@ -418,6 +418,23 @@ public class ConfigManager {
         if (plugin.getCombatManager() != null) {
             plugin.getCombatManager().reload();
         }
+
+        if (plugin.getStoreMessageManager() != null) {
+            plugin.getStoreMessageManager().load();
+        }
+
+        if (plugin.getStoreModule() != null) {
+            plugin.getStoreModule().reload();
+        }
+
+        if (plugin.getVoteModule() != null) {
+            plugin.getVoteModule().reload();
+        }
+
+        if (plugin.getPinataManager() != null) {
+            plugin.getPinataManager().getConfigManager().reloadConfig();
+            plugin.getPinataManager().precacheItems();
+        }
         
         plugin.getLogger().info("All configs reloaded.");
         return null;

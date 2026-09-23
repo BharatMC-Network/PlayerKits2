@@ -52,10 +52,9 @@ public class PlayerTrackingListener {
         sendPlayerUpdate(player, serverName, action, playerType, null, previousServerName);
     }
 
-    @Subscribe
+    // Note: Disconnect tracking is handled and routed via BharatLogin's onPlayerDisconnect
     public void onDisconnect(DisconnectEvent event) {
         String eventUsername = (event != null && event.getPlayer() != null) ? event.getPlayer().getUsername() : "unknown";
-        System.out.println("[RawDebug] PlayerTrackingListener caught DisconnectEvent for " + eventUsername);
         try {
             Player player = event.getPlayer();
             if (player == null) return;
@@ -123,9 +122,11 @@ public class PlayerTrackingListener {
 
             sendPlayerUpdate(player, serverName, "disconnect", getPlayerType(player), reason, null);
         } catch (Throwable e) {
-            plugin.getLogger().error("[RawDebug] FATAL in PlayerTrackingListener onDisconnect for " + eventUsername, e);
+            plugin.getLogger().error("[PlayerTracking] Error in onDisconnect for " + eventUsername, e);
         }
     }
+
+
 
     public String getPlayerType(Player player) {
         if (player == null) return "Cracked";

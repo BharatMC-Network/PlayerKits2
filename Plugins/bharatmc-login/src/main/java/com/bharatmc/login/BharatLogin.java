@@ -55,6 +55,8 @@ import com.google.gson.JsonObject;
         description = "Custom High-Performance Auth system for BharatMC",
         authors = {"brdshado"},
         dependencies = {
+                @Dependency(id = "geyser", optional = true),
+                @Dependency(id = "floodgate", optional = true),
                 @Dependency(id = "limboapi", optional = true)
         }
 )
@@ -79,6 +81,43 @@ public class BharatLogin {
 
     @Getter private static BharatLogin instance;
     @Getter private volatile boolean shuttingDown = false;
+    private String cachedProxyId = null;
+
+    /**
+     * Resolves the canonical proxy identity.
+     * Velocity-CTD is the single authoritative source: server.getClusterProxyService().getSelfProxyId()
+     * which reads `redis.proxy-id` from velocity.toml.
+     * Falls back to JVM property or "proxy-1" only if CTD service is not yet initialized.
+     */
+    public String getProxyId() {
+        if (cachedProxyId != null && !cachedProxyId.isBlank() && !cachedProxyId.equals("single_proxy")) {
+            return cachedProxyId;
+        }
+        try {
+            if (server != null && server.getClusterProxyService() != null) {
+                String ctdId = server.getClusterProxyService().getSelfProxyId();
+                if (ctdId != null && !ctdId.isBlank()) {
+                    this.cachedProxyId = ctdId;
+                    return ctdId;
+                }
+            }
+        } catch (Throwable ignored) {}
+
+        String sysProp = System.getProperty("bharatmc.proxy_id");
+        if (sysProp != null && !sysProp.isBlank()) {
+            this.cachedProxyId = sysProp.trim();
+            return this.cachedProxyId;
+        }
+
+        return "proxy-1";
+    }
+
+    // Global connection generation counter and per-connection tracking map
+    private final java.util.concurrent.atomic.AtomicLong globalGeneration = new java.util.concurrent.atomic.AtomicLong(1);
+    private final ConcurrentHashMap<UUID, ConnectionContext> connectionContexts = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, ConnectionContext> preloginContexts = new ConcurrentHashMap<>();
+
+    public record ConnectionContext(String connId, long generation, String ip, UUID uuid, long connectTime) {}
 
     // In-memory locks to prevent Mojang API dog-piling from simultaneous logins
     private final ConcurrentHashMap<String, Object> mojangLocks = new ConcurrentHashMap<>();
@@ -100,6 +139,9 @@ public class BharatLogin {
             } catch (ClassNotFoundException ignored) {}
 
             loadConfig();
+
+            // Resolve canonical proxy identifier from Velocity-CTD
+            logger.info("[BharatLogin] Using canonical proxy identity from Velocity-CTD: '{}'", getProxyId());
 
             DatabaseManager.setLogger(this.logger);
             Map<String, Object> dbSection = getMap(config, "database");
@@ -143,9 +185,14 @@ public class BharatLogin {
             // Admin Commands (/force...)
             this.adminCommands = new AuthCommand(this);
             String[] forceCmds = {
-                "forceauthhelp", "forceviewip", "forceinfo", "force2faoff", "forcelogin", 
-                "forceunregister", "forcechangepassword", "forceregister", "forcepremium", 
-                "forcecracked", "forceemail", "forcestartsession", "forcedestroysession", "forcepurge", "forcehistory", "forcealts"
+                "forceauthhelp", "forceviewip", "forceinfo", "force2faoff", "forcelogin",
+                "forceunregister", "forcechangepassword", "forceregister", "forcepremium",
+                "forcecracked", "forceemail", "forcestartsession", "forcedestroysession", "forcepurge", "forcehistory", "forcealts",
+                "forcekick", "forceblacklist", "forceunblacklist",
+                "forcewhitelist", "forceunwhitelist", "forcewhitelistinfo", "forcewhitelistlist",
+                "forcedebug",
+                // Master help command — /bharatmclogin help, /bharatmc-login help, /bl help
+                "bharatmclogin", "bharatmc-login", "bl"
             };
             com.velocitypowered.api.command.CommandMeta[] adminMetas = new com.velocitypowered.api.command.CommandMeta[forceCmds.length];
             for (int i = 0; i < forceCmds.length; i++) {
@@ -198,10 +245,6 @@ public class BharatLogin {
             // Register Player Tracking Listener
             this.playerTrackingListener = new com.bharatmc.login.listeners.PlayerTrackingListener(this);
             server.getEventManager().register(this, this.playerTrackingListener);
-
-            // Register Diagnostic Disconnect Listener (Phase 24)
-            this.diagnosticDisconnectListener = new com.bharatmc.login.listeners.DiagnosticDisconnectListener(this);
-            server.getEventManager().register(this, this.diagnosticDisconnectListener);
 
             logger.info("=========================================");
             logger.info("🟢 BHARAT-LOGIN v5.0.0 - PHASE 24 ACTIVE 🟢");
@@ -281,6 +324,11 @@ public class BharatLogin {
             }
         }
 
+        // 7. Shut down crypto pool
+        try {
+            AuthUtils.shutdownCryptoPool();
+        } catch (Exception ignored) {}
+
         logger.info("[BharatLogin] Proxy background tasks and connection pools shut down cleanly.");
     }
 
@@ -312,6 +360,68 @@ public class BharatLogin {
         }
     }
 
+    public synchronized void reloadConfig() {
+        try {
+            Path configFile = dataDirectory.resolve("config.yml");
+            if (Files.exists(configFile)) {
+                Yaml yaml = new Yaml();
+                try (InputStream in = Files.newInputStream(configFile)) {
+                    this.config = yaml.load(in);
+                }
+                logger.info("[BharatLogin] Configuration reloaded successfully from disk.");
+            }
+        } catch (Exception e) {
+            logger.error("[BharatLogin] Failed to reload configuration!", e);
+        }
+    }
+
+    /**
+     * Updates debug state in memory and persists the change directly into config.yml on disk.
+     * Preserves comments and other settings cleanly.
+     *
+     * @param enabled whether debug logging should be turned on or off
+     * @return true if successfully persisted to disk
+     */
+    public synchronized boolean setDebugMode(boolean enabled) {
+        // 1. Update in-memory state
+        if (this.config == null) {
+            this.config = new java.util.HashMap<>();
+        }
+        this.config.put("debug", enabled);
+
+        // 2. Persist to config.yml on disk preserving comments
+        try {
+            if (!Files.exists(dataDirectory)) {
+                Files.createDirectories(dataDirectory);
+            }
+            Path configFile = dataDirectory.resolve("config.yml");
+            if (!Files.exists(configFile)) {
+                loadConfig(); // creates default file if absent
+            }
+
+            if (Files.exists(configFile)) {
+                String content = Files.readString(configFile, java.nio.charset.StandardCharsets.UTF_8);
+                java.util.regex.Pattern debugPattern = java.util.regex.Pattern.compile("(?m)^debug:.*$");
+                java.util.regex.Matcher matcher = debugPattern.matcher(content);
+
+                String updatedContent;
+                if (matcher.find()) {
+                    updatedContent = matcher.replaceFirst("debug: " + enabled);
+                } else {
+                    // If not found at top level, prepend or append
+                    updatedContent = "debug: " + enabled + System.lineSeparator() + content;
+                }
+
+                Files.writeString(configFile, updatedContent, java.nio.charset.StandardCharsets.UTF_8);
+                logger.info("[BharatLogin] Debug mode toggled to {} and saved to config.yml.", enabled);
+                return true;
+            }
+        } catch (Exception e) {
+            logger.error("[BharatLogin] Failed to write debug setting to config.yml!", e);
+        }
+        return false;
+    }
+
     /**
      * IMPORTANT: This event MUST be handled asynchronously because it makes
      * blocking HTTP calls to the Mojang API. Running it on Velocity's netty
@@ -331,8 +441,25 @@ public class BharatLogin {
         String username = event.getUsername();
         String ip = event.getConnection().getRemoteAddress().getAddress().getHostAddress();
 
-        // 0. Aggressive Ghost Session Eviction: Purge any lingering stale session matching username, clean name, or XUID
-        evictGhostSession(username, event.getConnection());
+        // Assign short connection ID & generation for structured connection lifecycle trace
+        String connId = AuthUtils.generateConnectionId();
+        long generation = globalGeneration.incrementAndGet();
+        ConnectionContext preCtx = new ConnectionContext(connId, generation, ip, null, System.currentTimeMillis());
+        preloginContexts.put(username.toLowerCase(), preCtx);
+
+        debug("[DEBUG][conn={}] PRELOGIN username={} ip={} generation={}", connId, username, ip, generation);
+
+        // 0. Duplicate Active Connection Protection:
+        // An actively connected player must NEVER be kicked because a second connection appears.
+        // The existing player remains online; the new incoming connection is rejected.
+        if (checkAlreadyOnline(username, event.getConnection(), connId)) {
+            event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
+                AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ THIS USERNAME IS ALREADY ONLINE</gradient>\n\n"
+                    + "<gray>This username is already connected to BharatMC.</gray>\n"
+                    + "<gray>If this is you, please disconnect your existing session first.</gray>")
+            ));
+            return;
+        }
 
         // 1. IP Blacklist Check
         if (redisManager.isIPBlocked(ip)) {
@@ -350,13 +477,31 @@ public class BharatLogin {
             return;
         }
 
-        // 1.1. Anti-Bot / Join Throttling (Per-IP localized rate limiting)
+        // 1.1. Anti-Bot / Join Throttling (Per-IP and Global max-joins-per-second rate limiting)
         long currentSecond = System.currentTimeMillis() / 1000L;
-        String throttleKey = "auth:joins:" + ip + ":" + currentSecond;
-        Long joinsThisSecond = redisManager.withCommands(cmd -> cmd.incr(throttleKey));
-        if (joinsThisSecond != null && joinsThisSecond == 1) {
-            redisManager.execute(cmd -> cmd.expire(throttleKey, 5));
+        String throttleScript = 
+            "local c = redis.call('INCR', KEYS[1]) " +
+            "if c == 1 then redis.call('EXPIRE', KEYS[1], 5) end " +
+            "return c";
+
+        // Global joins per second enforcement from config
+        Map<String, Object> botProtCfg = getMap(config, "bot-protection");
+        int maxGlobalJoins = botProtCfg != null ? ((Number) botProtCfg.getOrDefault("max-joins-per-second", 10)).intValue() : 10;
+        String globalThrottleKey = "auth:joins:global:" + currentSecond;
+        Long globalJoins = redisManager.withCommands(cmd -> cmd.eval(throttleScript, io.lettuce.core.ScriptOutputType.INTEGER, new String[]{globalThrottleKey}));
+        if (globalJoins != null && globalJoins > maxGlobalJoins) {
+            logger.warn("Anti-Bot: Blocked connection from {} due to global proxy join spike (> {} joins/sec)", ip, maxGlobalJoins);
+            if (redisManager != null) {
+                redisManager.execute(cmd -> cmd.hincrby("analytics:security_events", "global_join_throttles", 1));
+            }
+            event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
+                    com.bharatmc.login.util.AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ NETWORK BUSY</gradient>\n\n<gray>The network is receiving too many connections right now.</gray>\n<dark_gray>Please try connecting again in a few seconds.</dark_gray>")));
+            return;
         }
+
+        // Per-IP throttle (max 5 joins per second from single IP)
+        String throttleKey = "auth:joins:" + ip + ":" + currentSecond;
+        Long joinsThisSecond = redisManager.withCommands(cmd -> cmd.eval(throttleScript, io.lettuce.core.ScriptOutputType.INTEGER, new String[]{throttleKey}));
         if (joinsThisSecond != null && joinsThisSecond > 5) {
             logger.warn("Anti-Bot: Blocked connection from {} due to per-IP throttling (> 5 joins/sec)", ip);
             if (redisManager != null) {
@@ -368,7 +513,6 @@ public class BharatLogin {
         }
 
         // 1.2. Anti-Bot / Java Require-Ping Verification (Bedrock clients bypass)
-        Map<String, Object> botProtCfg = getMap(config, "bot-protection");
         boolean requirePing = botProtCfg != null && (boolean) botProtCfg.getOrDefault("require-ping", false);
         if (requirePing && !isBedrock) {
             String pingKey = "auth:ping:" + ip;
@@ -428,7 +572,10 @@ public class BharatLogin {
         if (blockLogins) {
             java.util.List<String> accountsOnIp = databaseManager.getActivePlayersByIP(ip);
             boolean containsPlayer = accountsOnIp.stream().anyMatch(name -> name.equalsIgnoreCase(username));
-            if (accountsOnIp.size() >= maxAccounts && !containsPlayer) {
+            // Whitelisted players (verified family/shared-router) bypass the account-count limit.
+            // Alt detection is NOT affected — they still appear as alts in /forcealts.
+            boolean isIpWhitelisted = databaseManager.getIpWhitelistInfo(username) != null;
+            if (accountsOnIp.size() >= maxAccounts && !containsPlayer && !isIpWhitelisted) {
                 event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
                     AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ ACCOUNT LIMIT REACHED</gradient>\n\n<gray>Too many accounts have been registered on your connection (Maximum: " + maxAccounts + ").</gray>\n<dark_gray>Please join using your existing registered accounts or contact support.</dark_gray>")
                 ));
@@ -541,9 +688,16 @@ public class BharatLogin {
                                 }
                             }
                         } catch (Exception e) {
-                            logger.warn("Mojang verification timed out/failed for {}: {}. Falling back to offline limbo to avoid false-kicking player.", username, e.getMessage());
-                            // Graceful fallback: Do not kick the player! Allow them through to Limbo in offline mode.
-                            isPremium = false;
+                            logger.warn("Mojang verification timed out/failed for unknown account {}: {}. Denying connection to prevent account takeover during Mojang outage.", username, e.getMessage());
+                            // Fail-closed policy: If Mojang API is unreachable for an unregistered/unknown account,
+                            // do NOT allow offline mode /register. Deny connection with a temporary retry message.
+                            event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
+                                com.bharatmc.login.util.AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTHENTICATION SERVICE TEMPORARILY UNAVAILABLE</gradient>\n\n"
+                                        + "<gray>Mojang session and profile servers are currently unreachable.</gray>\n"
+                                        + "<gray>To protect accounts from unauthorized registration, please reconnect in a moment.</gray>\n\n"
+                                        + "<gradient:#00C9FF:#92FE9D>discord.gg/bharatmc</gradient>")
+                            ));
+                            return;
                         }
                     }
                 }
@@ -554,12 +708,53 @@ public class BharatLogin {
         }
 
         if (isPremium) {
-            logger.info("Player {} is PREMIUM. Enabling Online Mode encryption.", username);
+            debug("[DEBUG][conn={}] PRELOGIN_RESULT username={} type=PREMIUM (Enabling Online Mode)", connId, username);
             event.setResult(PreLoginEvent.PreLoginComponentResult.forceOnlineMode());
         } else {
-            logger.info("Player {} is CRACKED. Forcing Offline Mode.", username);
+            debug("[DEBUG][conn={}] PRELOGIN_RESULT username={} type=CRACKED (Forcing Offline Mode)", connId, username);
             event.setResult(PreLoginEvent.PreLoginComponentResult.forceOfflineMode());
         }
+    }
+
+
+    /**
+     * Authoritative check for whether a player is authenticated.
+     * A player is authenticated if:
+     * 1. They are online-mode (authenticated with Mojang), OR
+     * 2. They are verified Bedrock via Floodgate, OR
+     * 3. They have a valid active Redis session matching their current IP and bound UUID.
+     *
+     * NOTE: Limbo state is intentionally NOT a disqualifier here.
+     * A player can be simultaneously authenticated=true AND inLimbo=true immediately
+     * after a successful /register or /login, before releaseAndRedirect() removes them
+     * from Limbo. Using isInLimbo() as an auth gate would cause a race-condition kick
+     * of a legitimately authenticated player (confirmed production bug: yaxh_w).
+     * Authentication is determined exclusively from the Redis session, not routing state.
+     */
+    public boolean isAuthenticated(Player player) {
+        if (player == null || !player.isActive()) {
+            return false;
+        }
+        if (player.isOnlineMode()) {
+            return true;
+        }
+        if (AuthUtils.isBedrockPlayer(server, player)) {
+            return true;
+        }
+        if (redisManager == null) {
+            return false;
+        }
+        if (player.getRemoteAddress() == null || player.getRemoteAddress().getAddress() == null) {
+            return false;
+        }
+        String currentIp = player.getRemoteAddress().getAddress().getHostAddress();
+        boolean sessionValid = redisManager.validateSession(player.getUsername(), player.getUniqueId(), currentIp);
+        debug("[AuthDebug] isAuthenticated player={} inLimbo={} sessionValid={} result={}",
+                player.getUsername(),
+                limboHandler != null && limboHandler.isInLimbo(player.getUniqueId()),
+                sessionValid,
+                sessionValid);
+        return sessionValid;
     }
 
     public UUID fetchPremiumUUID(String username) throws Exception {
@@ -701,15 +896,31 @@ public class BharatLogin {
         Player player = event.getPlayer();
         boolean isPremium = player.isOnlineMode();
         boolean isBedrock = com.bharatmc.login.util.AuthUtils.isBedrockPlayer(server, player);
-        
+        String ip = player.getRemoteAddress().getAddress().getHostAddress();
+
+        // Retrieve or generate connection context
+        ConnectionContext preCtx = preloginContexts.remove(player.getUsername().toLowerCase());
+        String connId = preCtx != null ? preCtx.connId() : AuthUtils.generateConnectionId();
+        long generation = preCtx != null ? preCtx.generation() : globalGeneration.incrementAndGet();
+        ConnectionContext ctx = new ConnectionContext(connId, generation, ip, player.getUniqueId(), System.currentTimeMillis());
+        connectionContexts.put(player.getUniqueId(), ctx);
+
+        debug("[DEBUG][conn={}] LOGIN username={} uuid={} isPremium={} isBedrock={} ip={}",
+                connId, player.getUsername(), player.getUniqueId(), isPremium, isBedrock, ip);
+
+        // Claim cluster-wide ownership lease (60 seconds TTL)
+        String canonicalProxy = getProxyId();
+        redisManager.claimOwnership(player.getUsername(), canonicalProxy, connId, player.getUniqueId(), generation, 60L);
+        debug("[DEBUG][SESSION][conn={}] SESSION_OWNER_CLAIM username={} uuid={} proxy={} generation={}",
+                connId, player.getUsername(), player.getUniqueId(), canonicalProxy, generation);
+
         if (isPremium || isBedrock) {
             // Premium and Bedrock players are already authenticated by Mojang/Xbox.
-            String ip = player.getRemoteAddress().getAddress().getHostAddress();
             String accType = isBedrock ? "bedrock" : "premium";
 
             // Immediately store active session in Redis so PlayerChooseInitialServerEvent / ServerPreConnectEvent
             // never encounters a missing session race condition
-            redisManager.setSession(player.getUsername(), ip);
+            redisManager.setSession(player.getUsername(), ip, player.getUniqueId());
 
             server.getScheduler().buildTask(this, () -> {
                 if (shuttingDown) return;
@@ -726,7 +937,8 @@ public class BharatLogin {
                         databaseManager.updateLogin(player.getUsername(), player.getUniqueId(), ip);
                         databaseManager.setAccountType(player.getUniqueId(), accType); // Ensure type is updated if they switched
                     }
-                    logger.info("{} player {} logged in seamlessly.", accType.toUpperCase(), player.getUsername());
+                    debug("[DEBUG][conn={}] AUTH_SEAMLESS_SUCCESS username={} type={}", connId, player.getUsername(), accType);
+                    logger.info("Player {} connected [conn={}, type={}]", player.getUsername(), connId, accType);
                 } catch (Throwable t) {
                     if (!shuttingDown) {
                         System.err.println("[BharatLogin] Error during automatic seamless login registration for " + player.getUsername());
@@ -738,13 +950,32 @@ public class BharatLogin {
                 }
             }).schedule();
             return;
+        } else {
+            logger.info("Player {} connected [conn={}, type=CRACKED]", player.getUsername(), connId);
         }
 
-        // Session Type Guard: If player is NOT Bedrock, ensure they never inherit a stale Bedrock designation in DB
-        if (!isBedrock) {
+        // Session Type Guard: Only heal true Java players if they are positively NOT Bedrock in any shape or form.
+        // Guards use layered checks — all three must agree the player is Java before we touch the DB type.
+        if (!isBedrock && !AuthUtils.isFloodgateId(player.getUniqueId()) && !player.getUsername().startsWith(".")) {
+            final UUID playerUuid = player.getUniqueId();
             server.getScheduler().buildTask(this, () -> {
                 if (shuttingDown) return;
                 try {
+                    // Hard mathematical guard: Floodgate UUIDs always have MSB == 0.
+                    // If this fires, APIs lied — the player IS Bedrock. Abort immediately.
+                    if (playerUuid.getMostSignificantBits() == 0L) {
+                        logger.warn("[SessionTypeGuard] Aborting guard for '{}' — UUID {} is a Floodgate UUID (MSB=0). APIs were unreliable at login time.",
+                                player.getUsername(), playerUuid);
+                        return;
+                    }
+                    // Re-verify Floodgate and Geyser one more time inside the task to guard against registration race condition
+                    if (AuthUtils.isBedrockPlayer(server, player)) {
+                        return;
+                    }
+                    // Username prefix is the final safety net — never flip a dot-prefixed player
+                    if (player.getUsername().startsWith(".")) {
+                        return;
+                    }
                     String currentDbAccType = databaseManager.getAccountType(player.getUsername());
                     if ("bedrock".equalsIgnoreCase(currentDbAccType)) {
                         String correctedType = isPremium ? "premium" : "cracked";
@@ -755,11 +986,18 @@ public class BharatLogin {
                 } catch (Throwable ignored) {}
             }).schedule();
         }
+
+        // Trigger immediate analytics update to refresh network player count
+        if (serverAnalyticsTask != null) {
+            serverAnalyticsTask.triggerImmediate();
+        }
     }
 
     @Subscribe
     public void onProxyPing(ProxyPingEvent event) {
         if (shuttingDown || redisManager == null || redisManager.isClosed()) return;
+        debug("[PlayerCountDebug] PING_RESPONSE | online={} | max={}",
+                server.getPlayerCount(), server.getConfiguration().getShowMaxPlayers());
         server.getScheduler().buildTask(this, () -> {
             if (shuttingDown || redisManager == null || redisManager.isClosed()) return;
             try {
@@ -774,12 +1012,18 @@ public class BharatLogin {
     @Subscribe
     public void onPlayerDisconnect(DisconnectEvent event) {
         if (shuttingDown) return;
-        String eventUsername = (event != null && event.getPlayer() != null) ? event.getPlayer().getUsername() : "unknown";
-        System.out.println("[RawDebug] MAIN CLASS caught DisconnectEvent for " + eventUsername);
-        try {
-            Player player = event.getPlayer();
-            if (player == null) return;
+        Player player = (event != null) ? event.getPlayer() : null;
+        if (player == null) return;
 
+        String username = player.getUsername();
+        ConnectionContext ctx = connectionContexts.remove(player.getUniqueId());
+        String connId = ctx != null ? ctx.connId() : "unknown";
+        long generation = ctx != null ? ctx.generation() : 0L;
+
+        debug("[DEBUG][conn={}] DISCONNECT username={} uuid={} generation={}",
+                connId, username, player.getUniqueId(), generation);
+
+        try {
             // Immediately cancel any pending async database operations for this player
             com.bharatmc.login.util.CancellableTask.cancelTask(player.getUniqueId());
 
@@ -795,6 +1039,7 @@ public class BharatLogin {
                 payloadObj.addProperty("action", "auth_quit");
                 payloadObj.addProperty("username", player.getUsername());
                 payloadObj.addProperty("uuid", player.getUniqueId().toString());
+                payloadObj.addProperty("connId", connId);
                 String payload = payloadObj.toString();
 
                 server.getScheduler().buildTask(this, () -> {
@@ -806,8 +1051,7 @@ public class BharatLogin {
                         });
                     } catch (Throwable t) {
                         if (!shuttingDown) {
-                            System.err.println("[BharatLogin] Failed to publish auth_quit event to Redis for " + player.getUsername());
-                            t.printStackTrace();
+                            debug("[BharatLogin] Failed to publish auth_quit event to Redis for {}", player.getUsername());
                         }
                     }
                 }).schedule();
@@ -826,16 +1070,20 @@ public class BharatLogin {
                         redisManager.saveGracePeriod(player.getUsername(), lastServer, graceSecs);
                     }
                 }
-                // Preserve cracked sessions for 24h as per the new continuous session policy.
+
                 boolean isBedrock = AuthUtils.isBedrockPlayer(server, player);
                 if (isBedrock) {
-                    redisManager.deleteSession(player.getUsername());
+                    // Identity-Safe Cleanup: Only delete session & owner if this disconnecting connection is the owner!
+                    boolean deleted = redisManager.deleteSessionIfOwner(player.getUsername(), connId);
+                    debug("[DEBUG][SESSION][conn={}] SESSION_OWNER_RELEASE username={} result={}", connId, username, deleted);
                     String cleanName = AuthUtils.stripBedrockPrefix(player.getUsername());
-                    redisManager.deleteSession(cleanName);
-                    redisManager.deleteSession("." + cleanName);
+                    redisManager.deleteSessionIfOwner(cleanName, connId);
+                    redisManager.deleteSessionIfOwner("." + cleanName, connId);
                 } else {
-                    // For cracked players: start the 24h continuous session clock from disconnect
+                    // For cracked players: start the 24h continuous session clock from disconnect, and release owner lease
                     redisManager.refreshSessionExpiry(player.getUsername());
+                    boolean released = redisManager.releaseOwnership(player.getUsername(), connId);
+                    debug("[DEBUG][SESSION][conn={}] SESSION_OWNER_RELEASE username={} released={}", connId, username, released);
                 }
             }
 
@@ -897,13 +1145,21 @@ public class BharatLogin {
                 reason = "User Cancelled / Quit";
             }
 
+            // Concise production log
+            logger.info("Player {} disconnected [conn={}, reason={}]", username, connId, reason);
+
             // Call tracking listener update method to publish telemetry & churn
             if (playerTrackingListener != null) {
                 playerTrackingListener.sendPlayerUpdate(player, serverName, "disconnect", playerTrackingListener.getPlayerType(player), reason);
             }
 
+            // Trigger immediate analytics update to refresh network player count
+            if (serverAnalyticsTask != null) {
+                serverAnalyticsTask.triggerImmediate();
+            }
+
         } catch (Exception e) {
-            getLogger().error("FATAL ERROR in Main DisconnectEvent for " + eventUsername, e);
+            getLogger().error("FATAL ERROR in Main DisconnectEvent for " + username, e);
         }
     }
 
@@ -925,30 +1181,25 @@ public class BharatLogin {
         // Check authentication state
         boolean isOnlineMode = player.isOnlineMode();
         boolean isBedrock = AuthUtils.isBedrockPlayer(server, player);
-        String sessionIp = redisManager.getSessionIp(player.getUsername());
         String currentIp = player.getRemoteAddress().getAddress().getHostAddress();
-        boolean hasActiveSession = false;
+        boolean hasActiveSession = redisManager.validateSession(player.getUsername(), player.getUniqueId(), currentIp);
         
-        if (sessionIp != null) {
-            if (currentIp.equals(sessionIp)) {
-                hasActiveSession = true;
-            } else {
-                // SECURITY: IP Change Invalidation
-                redisManager.deleteSession(player.getUsername());
-                debug("[Security] IP mismatch for {} (Old: {}, New: {}). Invalidating session.", player.getUsername(), sessionIp, currentIp);
-            }
+        if (!hasActiveSession && redisManager.getSessionData(player.getUsername()) != null) {
+            // SECURITY: Mismatched session (IP or UUID collision/change)
+            redisManager.deleteSession(player.getUsername());
+            debug("[Security] Session invalid for {} (UUID or IP mismatch). Invalidating session.", player.getUsername());
         }
 
         boolean isAuthenticated = isOnlineMode || isBedrock || hasActiveSession;
-        logger.info("[AuthCheck] player={} sessionIp={} currentIp={} isOnlineMode={} isBedrock={} hasActiveSession={} isAuthenticated={}",
-                player.getUsername(), sessionIp, currentIp, isOnlineMode, isBedrock, hasActiveSession, isAuthenticated);
+        debug("[DEBUG][AuthCheck] player={} uuid={} currentIp={} isOnlineMode={} isBedrock={} hasActiveSession={} isAuthenticated={}",
+                player.getUsername(), player.getUniqueId(), currentIp, isOnlineMode, isBedrock, hasActiveSession, isAuthenticated);
 
         if (isAuthenticated) {
             // Player is authenticated! First check if Velocity has already assigned a valid backend server
             com.velocitypowered.api.proxy.server.RegisteredServer chosenServer = event.getInitialServer().orElse(null);
             if (chosenServer != null && !chosenServer.getServerInfo().getName().equals("auth-limbo-dummy") && isServerOnline(chosenServer)) {
                 // Initial server already assigned by ServerGroupManager / Velocity configuration!
-                logger.info("[LimboFlow] Player {} is authenticated. Proceeding to chosen server '{}'.", player.getUsername(), chosenServer.getServerInfo().getName());
+                debug("[DEBUG][LimboFlow] Player {} is authenticated. Proceeding to chosen server '{}'.", player.getUsername(), chosenServer.getServerInfo().getName());
                 return;
             }
 
@@ -956,12 +1207,12 @@ public class BharatLogin {
             com.velocitypowered.api.proxy.server.RegisteredServer initialServer = findInitialServer();
             if (initialServer != null) {
                 event.setInitialServer(initialServer);
-                debug("[LimboFlow] Player {} is authenticated. Routed to initial server '{}'.", player.getUsername(), initialServer.getServerInfo().getName());
+                debug("[DEBUG][LimboFlow] Player {} is authenticated. Routed to initial server '{}'.", player.getUsername(), initialServer.getServerInfo().getName());
                 return; // Let normal connection proceed
             }
 
             // All backend lobbies are OFFLINE! Route authenticated player into Limbo WAITING ROOM
-            debug("[LimboFlow] No backend servers online for authenticated player {}. Routing to Waiting Limbo.", player.getUsername());
+            debug("[DEBUG][LimboFlow] No backend servers online for authenticated player {}. Routing to Waiting Limbo.", player.getUsername());
             if (!limboHandler.isInLimbo(player.getUniqueId())) {
                 limboHandler.capture(player, true);
             } else if (!limboHandler.isWaiting(player.getUniqueId())) {
@@ -999,19 +1250,17 @@ public class BharatLogin {
         }
 
         // 3. Active session check (Redis)
-        String sessionIp = redisManager.getSessionIp(player.getUsername());
         String currentIp = player.getRemoteAddress().getAddress().getHostAddress();
+        boolean hasActiveSession = redisManager.validateSession(player.getUsername(), player.getUniqueId(), currentIp);
         
-        if (sessionIp != null) {
-            if (currentIp.equals(sessionIp)) {
-                // Authenticated — check grace period before routing normally
-                applyGracePeriodIfEligible(event, player);
-                return;
-            } else {
-                // SECURITY: IP Change Invalidation
-                redisManager.deleteSession(player.getUsername());
-                debug("[Security] IP mismatch in PreConnect for {} (Old: {}, New: {}). Session deleted.", player.getUsername(), sessionIp, currentIp);
-            }
+        if (hasActiveSession) {
+            // Authenticated — check grace period before routing normally
+            applyGracePeriodIfEligible(event, player);
+            return;
+        } else if (redisManager.getSessionData(player.getUsername()) != null) {
+            // SECURITY: Mismatched session
+            redisManager.deleteSession(player.getUsername());
+            debug("[Security] IP or UUID mismatch in PreConnect for {}. Session deleted.", player.getUsername());
         }
 
 
@@ -1045,8 +1294,23 @@ public class BharatLogin {
         Player player = event.getPlayer();
         if (limboHandler == null || !player.isActive()) return;
 
-        logger.info("[LimboFlow] Intercepted FallbackPlayerEvent for {} (inLimbo={}) - routing to Waiting Limbo.", 
-            player.getUsername(), limboHandler.isInLimbo(player.getUniqueId()));
+        boolean authenticated = isAuthenticated(player);
+        debug("[DEBUG][LimboFlow] Intercepted FallbackPlayerEvent for {} (inLimbo={}, authenticated={})", 
+            player.getUsername(), limboHandler.isInLimbo(player.getUniqueId()), authenticated);
+
+        // SECURITY INVARIANT: Unauthenticated players must NEVER transition into waiting room or backend routing!
+        if (!authenticated) {
+            if (limboHandler.isInLimbo(player.getUniqueId())) {
+                debug("[DEBUG][LimboSecurity] Player {} is in Auth Limbo. Retaining in Auth Limbo on fallback.", player.getUsername());
+                event.setResult(ResultedEvent.GenericResult.allowed());
+                return;
+            } else {
+                logger.warn("[LimboSecurity] Unauthenticated player {} triggered fallback outside limbo. Capturing into Auth Limbo.", player.getUsername());
+                limboHandler.capture(player, false);
+                event.setResult(ResultedEvent.GenericResult.allowed());
+                return;
+            }
+        }
 
         // Proactively clear titles and action bar immediately
         try {
@@ -1305,7 +1569,7 @@ public class BharatLogin {
                     }
                 }).schedule();
             }
-            logger.info("Online-mode player {} keeps real Mojang UUID {} (no override)", username, event.getGameProfile().getId());
+            debug("[DEBUG] Online-mode player {} keeps real Mojang UUID {} (no override)", username, event.getGameProfile().getId());
             return;
         }
 
@@ -1332,7 +1596,7 @@ public class BharatLogin {
                 try {
                     premiumUuid = fetchPremiumUUID(username);
                 } catch (Exception e) {
-                    logger.warn("Failed to fetch premium UUID for {} during profile request: {}", username, e.getMessage());
+                    debug("[BharatLogin] Failed to fetch premium UUID for {} during profile request: {}", username, e.getMessage());
                 }
             }
             
@@ -1351,11 +1615,12 @@ public class BharatLogin {
         event.setGameProfile(event.getGameProfile().withId(offlineUuid));
 
         if (premiumUuid != null) {
-            logger.info("Assigned OFFLINE UUID {} to connection for premium player {}", offlineUuid, username);
+            debug("[DEBUG] Assigned OFFLINE UUID {} to connection for premium player {}", offlineUuid, username);
         } else {
-            logger.info("Assigned OFFLINE UUID {} to connection for cracked player {}", offlineUuid, username);
+            debug("[DEBUG] Assigned OFFLINE UUID {} to connection for cracked player {}", offlineUuid, username);
         }
     }
+
 
 
 
@@ -1439,6 +1704,11 @@ public class BharatLogin {
      *   debug: true              (scalar boolean)
      *   debug:\n    enabled: true  (map with 'enabled' key)
      */
+    public ConnectionContext getConnectionContext(UUID uuid) {
+        if (uuid == null) return null;
+        return connectionContexts.get(uuid);
+    }
+
     public boolean isDebugEnabled() {
         if (config == null) return false;
         Object raw = config.get("debug");
@@ -1467,25 +1737,33 @@ public class BharatLogin {
         return (java.util.Optional<Player>) (Object) server.getPlayer(username);
     }
 
-    private void evictGhostSession(String incomingUsername, com.velocitypowered.api.proxy.InboundConnection connection) {
-        if (incomingUsername == null || incomingUsername.isEmpty()) return;
+    private boolean checkAlreadyOnline(String incomingUsername, com.velocitypowered.api.proxy.InboundConnection connection, String connId) {
+        if (incomingUsername == null || incomingUsername.isEmpty()) return false;
 
         String rawName = incomingUsername.trim();
         String cleanName = AuthUtils.stripBedrockPrefix(rawName);
         String dotName = "." + cleanName;
 
-        // Check if incoming connection is from Floodgate
         org.geysermc.floodgate.api.player.FloodgatePlayer fIncoming = AuthUtils.getFloodgatePlayer(connection);
         String incomingXuid = fIncoming != null ? fIncoming.getXuid() : null;
         UUID incomingJavaUuid = fIncoming != null ? fIncoming.getJavaUniqueId() : null;
         String incomingBedrockName = fIncoming != null ? fIncoming.getUsername() : null;
+        boolean incomingIsBedrock = (fIncoming != null) || AuthUtils.isBedrockUsername(rawName) || AuthUtils.isFloodgateConnection(connection);
 
+        debug("[DEBUG][SESSION][conn={}] OWNER_LOOKUP username={} isBedrock={} ip={}",
+                connId, rawName, incomingIsBedrock, connection.getRemoteAddress().getAddress().getHostAddress());
+
+        // 1. Check local players online on THIS proxy
         for (Player onlinePlayer : server.getAllPlayers()) {
             String onlineName = onlinePlayer.getUsername();
-            boolean nameMatch = onlineName.equalsIgnoreCase(rawName)
-                    || onlineName.equalsIgnoreCase(cleanName)
-                    || onlineName.equalsIgnoreCase(dotName)
-                    || (incomingBedrockName != null && onlineName.equalsIgnoreCase(incomingBedrockName));
+            boolean onlineIsBedrock = AuthUtils.isBedrockPlayer(server, onlinePlayer);
+
+            boolean nameMatch = onlineName.equalsIgnoreCase(rawName);
+            if (!nameMatch && incomingIsBedrock && onlineIsBedrock) {
+                nameMatch = onlineName.equalsIgnoreCase(cleanName)
+                        || onlineName.equalsIgnoreCase(dotName)
+                        || (incomingBedrockName != null && onlineName.equalsIgnoreCase(incomingBedrockName));
+            }
 
             boolean xuidMatch = false;
             boolean uuidMatch = (incomingJavaUuid != null && incomingJavaUuid.equals(onlinePlayer.getUniqueId()));
@@ -1502,25 +1780,47 @@ public class BharatLogin {
                 } catch (Throwable ignored) {}
             }
 
-            if (nameMatch || xuidMatch || uuidMatch) {
-                logger.warn("[GhostEviction] Stale ghost session found for '{}' (uuid={}, xuidMatch={}, uuidMatch={}). Force-evicting for fresh connection '{}'!",
-                        onlineName, onlinePlayer.getUniqueId(), xuidMatch, uuidMatch, rawName);
+            if ((nameMatch || xuidMatch || uuidMatch) && (incomingIsBedrock == onlineIsBedrock || xuidMatch || uuidMatch || onlineName.equalsIgnoreCase(rawName))) {
+                if (onlinePlayer.isActive()) {
+                    ConnectionContext ctx = connectionContexts.get(onlinePlayer.getUniqueId());
+                    String existingConn = ctx != null ? ctx.connId() : "local_unknown";
+                    String existingBackend = onlinePlayer.getCurrentServer().map(s -> s.getServerInfo().getName()).orElse("limbo/auth");
 
-                // 1. Immediately disconnect ghost player
-                onlinePlayer.disconnect(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ DISCONNECTED</gradient>\n\n<gray>Logged in from another location or reconnected.</gray>"));
-
-                // 2. Release from Limbo if captured
-                if (limboHandler != null) {
-                    limboHandler.release(onlinePlayer);
+                    debug("[DEBUG][SESSION][conn={}] OWNER_CONFLICT username={} newConn={} existingConn={} existingUuid={} existingProxy={} existingBackend={} action=REJECT_NEW_CONNECTION",
+                            connId, rawName, connId, existingConn, onlinePlayer.getUniqueId(), getProxyId(), existingBackend);
+                    logger.warn("[BharatLogin] Duplicate active connection rejected for '{}' [newConn={}, existingConn={}] - existing player remains online.",
+                            rawName, connId, existingConn);
+                    return true; // Already online!
+                } else {
+                    debug("[DEBUG][SESSION][conn={}] STALE_WRAPPER_FOUND for '{}' (isActive=false). Cleaning up dead wrapper without kicking active player.",
+                            connId, onlineName);
+                    try {
+                        if (limboHandler != null) limboHandler.release(onlinePlayer);
+                    } catch (Throwable ignored) {}
                 }
-
-                // 3. Do NOT delete persistent Redis session on ghost eviction!
-                // The incoming reconnecting player needs this token to authenticate without re-entering password.
-
-                // 4. Force-notify backend via Redis so player_sessions table closes the ghost session immediately
-                publishImmediateDisconnect(onlinePlayer, "Ghost session evicted by reconnect");
             }
         }
+
+        // 2. Check cluster-wide active ownership in Redis (multi-proxy protection)
+        if (redisManager != null && !redisManager.isClosed()) {
+            RedisManager.OwnerData owner = redisManager.getOwner(rawName);
+            if (owner != null && !owner.connId().equalsIgnoreCase(connId)) {
+                long now = System.currentTimeMillis();
+                // Lease TTL in Redis is 60s. If the record was written within last 60s, owner is actively connected on another proxy.
+                if ((now - owner.timestamp()) < 60_000L) {
+                    debug("[DEBUG][SESSION][conn={}] OWNER_CONFLICT_REMOTE username={} newConn={} existingConn={} existingProxy={} existingUuid={} action=REJECT_NEW_CONNECTION",
+                            connId, rawName, connId, owner.connId(), owner.proxyId(), owner.uuid());
+                    logger.warn("[BharatLogin] Duplicate cross-proxy active connection rejected for '{}' [newConn={}, existingOwner={}:{}]",
+                            rawName, connId, owner.proxyId(), owner.connId());
+                    return true; // Active on another proxy!
+                }
+            }
+        } else {
+            debug("[DEBUG][SESSION][conn={}] Redis unavailable - skipping cross-proxy ownership check (local check already passed).", connId);
+        }
+
+        debug("[DEBUG][SESSION][conn={}] OWNER_NOT_FOUND username={} (Available to connect)", connId, rawName);
+        return false;
     }
 
     private void publishImmediateDisconnect(Player player, String reason) {
@@ -1543,7 +1843,7 @@ public class BharatLogin {
                 cmd.publish("bharatsync:login:events", payload);
             });
         } catch (Throwable t) {
-            logger.error("[GhostEviction] Failed to publish immediate ghost disconnect for {}", player.getUsername(), t);
+            debug("[BharatLogin] Failed to publish immediate disconnect for {}", player.getUsername());
         }
     }
 }

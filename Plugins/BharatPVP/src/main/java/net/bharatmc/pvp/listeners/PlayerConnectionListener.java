@@ -27,17 +27,50 @@ public class PlayerConnectionListener implements Listener {
         
         plugin.getServer().getAsyncScheduler().runNow(plugin, task -> {
             String session = null;
+            boolean redisError = false;
             try {
                 session = plugin.getRedisManager().syncConnection().sync().get("auth:session:" + player.getName().toLowerCase());
-            } catch (Exception ignored) {}
-            
-            if (session != null) {
-                plugin.getServer().getGlobalRegionScheduler().run(plugin, t -> {
-                    if (player.isOnline()) {
-                        handleAuthenticatedJoin(player);
-                    }
-                });
+            } catch (Exception e) {
+                redisError = true;
+                plugin.getLogger().warning("Failed to verify Redis session for " + player.getName() + ": " + e.getMessage());
             }
+            
+            final String finalSession = session;
+            final boolean finalRedisError = redisError;
+
+            plugin.getServer().getGlobalRegionScheduler().run(plugin, t -> {
+                if (!player.isOnline()) {
+                    return;
+                }
+
+                if (finalRedisError) {
+                    player.kick(net.kyori.adventure.text.Component.text(
+                        "§c[BharatMC Security]\n\n§eAuthentication service temporarily unreachable.\n§7Please rejoin via the proxy in a moment."));
+                    return;
+                }
+
+                if (finalSession == null) {
+                    plugin.getLogger().warning("[ZeroTrust] Kicking unauthenticated player " + player.getName() + " (no valid Redis session)");
+                    player.kick(net.kyori.adventure.text.Component.text(
+                        "§c[BharatMC Security]\n\n§eUnauthenticated session detected.\n§7Please log in through the proxy."));
+                    return;
+                }
+
+                // If session contains bound UUID (format ip:uuid), verify that it matches this player's exact UUID
+                int colonIndex = finalSession.indexOf(':');
+                if (colonIndex != -1) {
+                    String boundUuid = finalSession.substring(colonIndex + 1);
+                    if (!boundUuid.equalsIgnoreCase(player.getUniqueId().toString())) {
+                        plugin.getLogger().warning("[ZeroTrust] Kicking identity-spoofing player " + player.getName() + 
+                            " (UUID mismatch: expected " + boundUuid + ", got " + player.getUniqueId() + ")");
+                        player.kick(net.kyori.adventure.text.Component.text(
+                            "§c[BharatMC Security]\n\n§eIdentity verification failed.\n§7Session does not match player UUID."));
+                        return;
+                    }
+                }
+
+                handleAuthenticatedJoin(player);
+            });
         });
     }
 

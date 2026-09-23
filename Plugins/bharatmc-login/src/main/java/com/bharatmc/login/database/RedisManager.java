@@ -37,10 +37,11 @@ public class RedisManager {
     private final GenericObjectPool<StatefulRedisConnection<String, String>> pool;
     private volatile boolean closed = false;
     
-    // In-memory fallback cache (Caffeine) in case Redis goes offline
+    // In-memory short-lived fallback cache (Caffeine) in case Redis experiences transient network blips.
+    // BOUNDED to 60 seconds (not 24 hours!) to ensure stale authenticated states cannot be reused across proxy reconnects.
     private final Cache<String, String> fallbackCache = Caffeine.newBuilder()
-            .expireAfterWrite(Duration.ofHours(24))
-            .maximumSize(100_000)
+            .expireAfterWrite(Duration.ofSeconds(60))
+            .maximumSize(10_000)
             .build();
 
     public boolean isClosed() {
@@ -250,9 +251,11 @@ public class RedisManager {
         });
     }
 
-    /** Stores a session in Redis with a configurable expiry. */
-    public void setSession(String username, String ip) {
-        setWithFallback("auth:session:" + username.toLowerCase(), ip, sessionExpirySeconds);
+    /** Stores a session in Redis with a configurable expiry, strictly bound to player UUID and IP. */
+    public void setSession(String username, String ip, UUID uuid) {
+        if (username == null || ip == null || uuid == null) return;
+        String val = ip + ":" + uuid;
+        execute(cmd -> cmd.setex("auth:session:" + username.toLowerCase(), sessionExpirySeconds, val));
         
         // Fire Auth Success Event for other plugins
         try {
@@ -267,16 +270,221 @@ public class RedisManager {
         }
     }
 
+    /** Overload that resolves UUID from online player or database. */
+    public void setSession(String username, String ip) {
+        if (username == null || ip == null) return;
+        UUID uuid = null;
+        try {
+            BharatLogin plugin = BharatLogin.getInstance();
+            if (plugin != null && plugin.getServer() != null) {
+                var p = plugin.getServer().getPlayer(username);
+                if (p.isPresent()) {
+                    uuid = p.get().getUniqueId();
+                } else if (plugin.getDatabaseManager() != null) {
+                    uuid = plugin.getDatabaseManager().getUUIDByUsername(username);
+                }
+            }
+        } catch (Exception ignored) {}
+        if (uuid != null) {
+            setSession(username, ip, uuid);
+        }
+    }
+
+    /**
+     * Session data record containing IP and optional bound UUID.
+     */
+    public record SessionData(String ip, UUID uuid) {}
+
+    /**
+     * Gets session data (IP and bound UUID) for a player directly from Redis.
+     * ZERO-TRUST GUARANTEE: Never falls back to local Caffeine cache for authentication sessions.
+     * If Redis is unreachable or key does not exist, returns null (fails closed).
+     */
+    public SessionData getSessionData(String username) {
+        if (username == null) return null;
+        String val = withCommands(cmd -> cmd.get("auth:session:" + username.toLowerCase()));
+        if (val == null || val.isEmpty()) return null;
+
+        int colon = val.indexOf(':');
+        if (colon != -1) {
+            String ip = val.substring(0, colon);
+            String uuidStr = val.substring(colon + 1);
+            try {
+                return new SessionData(ip, UUID.fromString(uuidStr));
+            } catch (IllegalArgumentException e) {
+                return new SessionData(ip, null);
+            }
+        }
+        return new SessionData(val, null);
+    }
+
+    /** Validates that an active session exists for username and matches both IP and bound UUID. Fail-closed: missing/null UUID is rejected. */
+    public boolean validateSession(String username, UUID uuid, String currentIp) {
+        if (username == null || currentIp == null || uuid == null) return false;
+        SessionData data = getSessionData(username);
+        if (data == null || data.ip() == null || data.uuid() == null) return false;
+
+        // IP must match exactly
+        if (!currentIp.equals(data.ip())) {
+            return false;
+        }
+
+        // UUID must match exactly
+        return data.uuid().equals(uuid);
+    }
+
     /** Gets the IP of the last session for a player. Returns null if no session. */
     public String getSessionIp(String username) {
-        return getWithFallback("auth:session:" + username.toLowerCase());
+        SessionData data = getSessionData(username);
+        return data != null ? data.ip() : null;
     }
 
     public void deleteSession(String username) {
+        if (username == null) return;
         delWithFallback("auth:session:" + username.toLowerCase());
     }
 
+    /**
+     * Authoritative Connection Ownership Data:
+     * Represents the unique connection holding the active ownership lease for a username.
+     */
+    public record OwnerData(String proxyId, String connId, UUID uuid, long generation, long timestamp) {
+        public static OwnerData parse(String raw) {
+            if (raw == null || raw.isBlank()) return null;
+            String[] parts = raw.split(":");
+            if (parts.length < 5) return null;
+            try {
+                String proxyId = parts[0];
+                String connId = parts[1];
+                UUID uuid = UUID.fromString(parts[2]);
+                long generation = Long.parseLong(parts[3]);
+                long timestamp = Long.parseLong(parts[4]);
+                return new OwnerData(proxyId, connId, uuid, generation, timestamp);
+            } catch (Exception e) {
+                return null;
+            }
+        }
+
+        public String serialize() {
+            return proxyId + ":" + connId + ":" + uuid + ":" + generation + ":" + timestamp;
+        }
+    }
+
+    /**
+     * Claims connection ownership in Redis atomically.
+     * Succeeds if no owner exists, or if the key already matches the same connId (re-claim/extension).
+     * Returns true if claimed, false if held by an active different connection (conflict).
+     */
+    public boolean claimOwnership(String username, String proxyId, String connId, UUID uuid, long generation, long ttlSeconds) {
+        if (username == null || connId == null || isClosed()) return false;
+        String key = "auth:owner:" + username.toLowerCase();
+        long now = System.currentTimeMillis();
+        OwnerData owner = new OwnerData(proxyId, connId, uuid, generation, now);
+        String ownerVal = owner.serialize();
+
+        String lua = 
+            "local cur = redis.call('GET', KEYS[1]) " +
+            "if not cur then " +
+            "  redis.call('SETEX', KEYS[1], ARGV[1], ARGV[2]) " +
+            "  return 1 " +
+            "end " +
+            "local curConn = string.match(cur, '^[^:]+:([^:]+):') " +
+            "if curConn == ARGV[3] then " +
+            "  redis.call('SETEX', KEYS[1], ARGV[1], ARGV[2]) " +
+            "  return 1 " +
+            "end " +
+            "return 0";
+
+        Long result = withCommands(cmd -> cmd.eval(lua, io.lettuce.core.ScriptOutputType.INTEGER, 
+            new String[]{key}, String.valueOf(ttlSeconds), ownerVal, connId));
+        return result != null && result == 1L;
+    }
+
+    /**
+     * Retrieves current active owner from Redis.
+     */
+    public OwnerData getOwner(String username) {
+        if (username == null || isClosed()) return null;
+        String key = "auth:owner:" + username.toLowerCase();
+        String val = withCommands(cmd -> cmd.get(key));
+        return OwnerData.parse(val);
+    }
+
+    /**
+     * Releases ownership only if current owner matches connId.
+     */
+    public boolean releaseOwnership(String username, String connId) {
+        if (username == null || connId == null || isClosed()) return false;
+        String key = "auth:owner:" + username.toLowerCase();
+        String lua = 
+            "local cur = redis.call('GET', KEYS[1]) " +
+            "if cur then " +
+            "  local curConn = string.match(cur, '^[^:]+:([^:]+):') " +
+            "  if curConn == ARGV[1] then " +
+            "    redis.call('DEL', KEYS[1]) " +
+            "    return 1 " +
+            "  end " +
+            "end " +
+            "return 0";
+
+        Long result = withCommands(cmd -> cmd.eval(lua, io.lettuce.core.ScriptOutputType.INTEGER, 
+            new String[]{key}, connId));
+        return result != null && result == 1L;
+    }
+
+    /**
+     * Generation-safe session and ownership cleanup.
+     * Only deletes auth:session and auth:owner if the current owner matches connId!
+     * If another connection has taken over ownership, this disconnect cleanup does nothing.
+     */
+    public boolean deleteSessionIfOwner(String username, String connId) {
+        if (username == null || connId == null || isClosed()) return false;
+        String ownerKey = "auth:owner:" + username.toLowerCase();
+        String sessionKey = "auth:session:" + username.toLowerCase();
+        String lua = 
+            "local cur = redis.call('GET', KEYS[1]) " +
+            "if cur then " +
+            "  local curConn = string.match(cur, '^[^:]+:([^:]+):') " +
+            "  if curConn == ARGV[1] then " +
+            "    redis.call('DEL', KEYS[1]) " +
+            "    redis.call('DEL', KEYS[2]) " +
+            "    return 1 " +
+            "  end " +
+            "  return 0 " +
+            "else " +
+            "  redis.call('DEL', KEYS[2]) " +
+            "  return 1 " +
+            "end";
+
+        Long result = withCommands(cmd -> cmd.eval(lua, io.lettuce.core.ScriptOutputType.INTEGER, 
+            new String[]{ownerKey, sessionKey}, connId));
+        return result != null && result == 1L;
+    }
+
+    /**
+     * Heartbeat extension for active connection ownership.
+     */
+    public boolean refreshOwnerHeartbeat(String username, String connId, long ttlSeconds) {
+        if (username == null || connId == null || isClosed()) return false;
+        String key = "auth:owner:" + username.toLowerCase();
+        String lua = 
+            "local cur = redis.call('GET', KEYS[1]) " +
+            "if cur then " +
+            "  local curConn = string.match(cur, '^[^:]+:([^:]+):') " +
+            "  if curConn == ARGV[1] then " +
+            "    redis.call('EXPIRE', KEYS[1], ARGV[2]) " +
+            "    return 1 " +
+            "  end " +
+            "end " +
+            "return 0";
+
+        Long result = withCommands(cmd -> cmd.eval(lua, io.lettuce.core.ScriptOutputType.INTEGER, 
+            new String[]{key}, connId, String.valueOf(ttlSeconds)));
+        return result != null && result == 1L;
+    }
+
     public void clear2FAPending(UUID uuid) {
+
         execute(cmd -> cmd.del("auth:2fa_pending:" + uuid));
     }
 
@@ -397,18 +605,24 @@ public class RedisManager {
     // ─────────────────────────────────────────────────────────────
 
     /**
-     * Increments the login attempt count for an IP.
+     * Increments the login attempt count for an IP atomically.
+     * Uses a Lua script to ensure key expiry is always set, preventing permanent counter keys.
      * @return true if the IP is now blocked (too many attempts).
      */
     public boolean incrementLoginAttempts(String ip) {
         String key = "auth:limit:" + ip;
-        Long attempts = withCommands(cmd -> cmd.incr(key));
+        // Lua script: INCR key. If count == 1, set EXPIRE to 600s. If count >= 4, set EXPIRE to 900s.
+        String script = 
+            "local c = redis.call('INCR', KEYS[1]) " +
+            "if c == 1 then " +
+            "  redis.call('EXPIRE', KEYS[1], 600) " +
+            "elseif c >= 4 then " +
+            "  redis.call('EXPIRE', KEYS[1], 900) " +
+            "end " +
+            "return c";
+
+        Long attempts = withCommands(cmd -> cmd.eval(script, io.lettuce.core.ScriptOutputType.INTEGER, new String[]{key}));
         if (attempts == null) return false; // If Redis is offline, fallback to not blocking
-        if (attempts == 1) {
-            execute(cmd -> cmd.expire(key, 600L)); // 10 minute window
-        } else if (attempts >= 4) {
-            execute(cmd -> cmd.expire(key, 900L)); // 15 minute block
-        }
         return attempts >= 4; // Block if 4 or more failed attempts
     }
 
@@ -424,17 +638,22 @@ public class RedisManager {
     // ─────────────────────────────────────────────────────────────
 
     /**
-     * Checks and applies a cooldown for /premium or /cracked switching.
+     * Checks and applies a cooldown for /premium or /cracked switching atomically.
      * Allows up to 3 switches per 12 hours per player.
      * @return true if the switch is allowed, false if on cooldown.
      */
     public boolean canSwitchMode(String username) {
         String key = "auth:mode_switch_cooldown:" + username.toLowerCase();
-        Long attempts = withCommands(cmd -> cmd.incr(key));
+        // Lua script: INCR key. If count == 1, set EXPIRE to 43200s (12 hours).
+        String script = 
+            "local c = redis.call('INCR', KEYS[1]) " +
+            "if c == 1 then " +
+            "  redis.call('EXPIRE', KEYS[1], 43200) " +
+            "end " +
+            "return c";
+
+        Long attempts = withCommands(cmd -> cmd.eval(script, io.lettuce.core.ScriptOutputType.INTEGER, new String[]{key}));
         if (attempts == null) return false; // If Redis is offline, block mode switches for security
-        if (attempts == 1) {
-            execute(cmd -> cmd.expire(key, 43200L)); // 12-hour cooldown
-        }
         return attempts <= 3;
     }
 

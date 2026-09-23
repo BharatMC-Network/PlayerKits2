@@ -1,7 +1,9 @@
 package com.sryel.bharatcore.commands;
 
 import com.sryel.bharatcore.BharatCore;
+import com.sryel.bharatcore.model.PlayerResolution;
 import com.sryel.bharatcore.utils.CC;
+import com.sryel.bharatcore.utils.SchedulerUtil;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -539,53 +541,50 @@ public class StaffCommands {
     @CommandPermission("bharatcore.staff.whois")
     @Description("Check information about a player")
     public void whois(CommandSender sender, @Suggest("@players") String targetName) {
-        Player target = Bukkit.getPlayer(targetName);
-        
-        // If not found by exact name, try finding by their active nickname
-        if (target == null) {
-            for (Player p : Bukkit.getOnlinePlayers()) {
-                String nick = plugin.getNickManager().getNick(p.getUniqueId());
-                if (nick != null && nick.equalsIgnoreCase(targetName)) {
-                    target = p;
-                    break;
+        plugin.getNickManager().resolvePlayer(targetName).thenAccept(resolution -> {
+            SchedulerUtil.runSync(() -> {
+                if (!resolution.isFound()) {
+                    CC.send(sender, "<error>Player not found (neither by real name nor nickname): " + targetName);
+                    return;
                 }
-            }
-        }
 
-        org.bukkit.OfflinePlayer offlineTarget = target != null ? target : Bukkit.getOfflinePlayer(targetName);
-        
-        if (target == null && (!offlineTarget.hasPlayedBefore() && !offlineTarget.isOnline())) {
-            CC.send(sender, "<error>Player not found (neither by real name nor nickname).");
-            return;
-        }
+                CC.send(sender, "<neutral>&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+                CC.send(sender, "  &b&lWHOIS <neutral>&l» <highlight>" + resolution.getRealName());
+                CC.send(sender, "");
 
-        CC.send(sender, "<neutral>&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-        CC.send(sender, "  &b&lWHOIS <neutral>&l» <highlight>" + (target != null ? target.getName() : targetName));
-        CC.send(sender, "");
-
-        if (target != null) {
-            CC.send(sender, "  <neutral>Status: <success>Online");
-            CC.send(sender, "  <neutral>Real Name: <highlight>" + target.getName());
-            CC.send(sender, "  <neutral>UUID: <highlight>" + target.getUniqueId());
-            CC.send(sender, "  <neutral>IP: <highlight>" + target.getAddress().getAddress().getHostAddress());
-            CC.send(sender, "  <neutral>Gamemode: <highlight>" + target.getGameMode().name());
-            CC.send(sender, "  <neutral>Health: <highlight>" + Math.round(target.getHealth()) + "<neutral>/<highlight>" + Math.round(target.getMaxHealth()));
-            CC.send(sender, "  <neutral>Location: <highlight>" + target.getWorld().getName() + " <neutral>(<highlight>" + target.getLocation().getBlockX() + "<neutral>, <highlight>" + target.getLocation().getBlockY() + "<neutral>, <highlight>" + target.getLocation().getBlockZ() + "<neutral>)");
-            String nick = plugin.getNickManager().getNick(target.getUniqueId());
-            if (nick != null) {
-                CC.send(sender, "  <neutral>Nickname: &r" + nick);
-            }
-        } else {
-            CC.send(sender, "  <neutral>Status: <error>Offline");
-            CC.send(sender, "  <neutral>Real Name: <highlight>" + offlineTarget.getName());
-            CC.send(sender, "  <neutral>UUID: <highlight>" + offlineTarget.getUniqueId());
-            long lastPlayed = offlineTarget.getLastPlayed();
-            if (lastPlayed > 0) {
-                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("MMM dd, yyyy HH:mm:ss");
-                CC.send(sender, "  <neutral>Last Seen: <highlight>" + sdf.format(new java.util.Date(lastPlayed)));
-            }
-        }
-        CC.send(sender, "<neutral>&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+                if (resolution.isOnline() && resolution.getOnlinePlayer() != null) {
+                    Player target = resolution.getOnlinePlayer();
+                    CC.send(sender, "  <neutral>Status: <success>Online");
+                    CC.send(sender, "  <neutral>Real Name: <highlight>" + resolution.getRealName());
+                    CC.send(sender, "  <neutral>UUID: <highlight>" + resolution.getUuid());
+                    CC.send(sender, "  <neutral>IP: <highlight>" + target.getAddress().getAddress().getHostAddress());
+                    CC.send(sender, "  <neutral>Gamemode: <highlight>" + target.getGameMode().name());
+                    CC.send(sender, "  <neutral>Health: <highlight>" + Math.round(target.getHealth()) + "<neutral>/<highlight>" + Math.round(target.getMaxHealth()));
+                    CC.send(sender, "  <neutral>Location: <highlight>" + target.getWorld().getName() + " <neutral>(<highlight>" + target.getLocation().getBlockX() + "<neutral>, <highlight>" + target.getLocation().getBlockY() + "<neutral>, <highlight>" + target.getLocation().getBlockZ() + "<neutral>)");
+                    if (resolution.getNickname() != null) {
+                        CC.send(sender, "  <neutral>Nickname: &r" + resolution.getNickname());
+                    }
+                } else {
+                    CC.send(sender, "  <neutral>Status: <error>Offline");
+                    CC.send(sender, "  <neutral>Real Name: <highlight>" + resolution.getRealName());
+                    CC.send(sender, "  <neutral>UUID: <highlight>" + resolution.getUuid());
+                    if (resolution.getNickname() != null) {
+                        CC.send(sender, "  <neutral>Nickname: &r" + resolution.getNickname());
+                    }
+                    if (resolution.getOfflinePlayer() != null) {
+                        long lastPlayed = resolution.getOfflinePlayer().getLastPlayed();
+                        if (lastPlayed > 0) {
+                            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("MMM dd, yyyy HH:mm:ss");
+                            CC.send(sender, "  <neutral>Last Seen: <highlight>" + sdf.format(new java.util.Date(lastPlayed)));
+                        }
+                    }
+                }
+                CC.send(sender, "<neutral>&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+            });
+        }).exceptionally(err -> {
+            SchedulerUtil.runSync(() -> CC.send(sender, "<error>Error looking up player: " + err.getMessage()));
+            return null;
+        });
     }
 
     @Command("sudo")

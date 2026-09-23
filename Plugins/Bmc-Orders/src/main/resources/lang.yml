@@ -33,3 +33,5 @@ messages:
   invalid-number: '&cInvalid number: &e{input}'
   invalid-item: '&cUnknown item: &e{input}'
   items-collected: '&fYou collected &a{amount}x {item}&f from the order!'
+  cannot-order-filled-container: '&cYou cannot create an order for a container with items inside! Empty it first.'
+  container-not-empty: '&cYou cannot deliver a filled container for an empty container order!'

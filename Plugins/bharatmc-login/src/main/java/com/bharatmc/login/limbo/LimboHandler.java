@@ -31,10 +31,29 @@ public class LimboHandler {
   private LimboFactory factory;
   private Limbo virtualServer;
 
-  /** UUID → LimboPlayer object (presence = player is in limbo) */
-  private final Map<UUID, net.elytrium.limboapi.api.player.LimboPlayer> activeSessions = new HashMap<>();
-  private final Map<UUID, BossBar> activeBossBars = new HashMap<>();
-  private final Map<UUID, ScheduledTask> activeTimers = new HashMap<>();
+  /**
+   * Wrapper for LimboPlayer to allow storage in ConcurrentHashMap where null values are prohibited.
+   */
+  public static class LimboSessionEntry {
+    private volatile net.elytrium.limboapi.api.player.LimboPlayer playerInstance;
+
+    public LimboSessionEntry(net.elytrium.limboapi.api.player.LimboPlayer playerInstance) {
+      this.playerInstance = playerInstance;
+    }
+
+    public net.elytrium.limboapi.api.player.LimboPlayer getPlayerInstance() {
+      return playerInstance;
+    }
+
+    public void setPlayerInstance(net.elytrium.limboapi.api.player.LimboPlayer playerInstance) {
+      this.playerInstance = playerInstance;
+    }
+  }
+
+  /** UUID → LimboSessionEntry (presence = player is in limbo, playerInstance may be null prior to physical spawn) */
+  private final Map<UUID, LimboSessionEntry> activeSessions = new java.util.concurrent.ConcurrentHashMap<>();
+  private final Map<UUID, BossBar> activeBossBars = new java.util.concurrent.ConcurrentHashMap<>();
+  private final Map<UUID, ScheduledTask> activeTimers = new java.util.concurrent.ConcurrentHashMap<>();
   private final Map<UUID, ScheduledTask> activeKeepaliveTasks = new java.util.concurrent.ConcurrentHashMap<>();
   private final Map<String, Player> playersByName = new java.util.concurrent.ConcurrentHashMap<>();
   private final java.util.Set<UUID> waitingPlayers = java.util.concurrent.ConcurrentHashMap.newKeySet();
@@ -106,10 +125,10 @@ public class LimboHandler {
     }
     waitingTasks.clear();
 
-    for (BossBar bar : activeBossBars.values()) {
-      for (Player player : activeSessions.values().stream().map(s -> s.getProxyPlayer()).toList()) {
-        try { player.hideBossBar(bar); } catch (Exception ignored) {}
-      }
+    for (Map.Entry<UUID, BossBar> entry : activeBossBars.entrySet()) {
+      plugin.getServer().getPlayer(entry.getKey()).ifPresent(p -> {
+        try { p.hideBossBar(entry.getValue()); } catch (Exception ignored) {}
+      });
     }
     activeBossBars.clear();
     activeSessions.clear();
@@ -145,10 +164,9 @@ public class LimboHandler {
     boolean waiting = isWaiting;
     // Safety: If player has an active session or is online mode, never put them into Auth mode
     if (!waiting && plugin.getRedisManager() != null) {
-      String sessionIp = plugin.getRedisManager().getSessionIp(player.getUsername());
       String currentIp = player.getRemoteAddress() != null && player.getRemoteAddress().getAddress() != null ?
           player.getRemoteAddress().getAddress().getHostAddress() : null;
-      if (player.isOnlineMode() || (sessionIp != null && sessionIp.equals(currentIp))) {
+      if (player.isOnlineMode() || plugin.getRedisManager().validateSession(player.getUsername(), player.getUniqueId(), currentIp)) {
         waiting = true;
       }
     }
@@ -175,7 +193,7 @@ public class LimboHandler {
     // KickedFromServerEvent
     // in case the backend server instantly kicks the player (e.g. for outdated
     // client)
-    activeSessions.put(player.getUniqueId(), null);
+    activeSessions.put(player.getUniqueId(), new LimboSessionEntry(null));
 
 
     virtualServer.spawnPlayer(player, new net.elytrium.limboapi.api.LimboSessionHandler() {
@@ -186,12 +204,13 @@ public class LimboHandler {
         plugin.debug("[LimboFlow] Player {} physically spawned in Limbo (isWaiting={})", player.getUsername(), waitingMode);
         // If the key is missing, it means release() was already called via
         // DisconnectEvent
-        if (!activeSessions.containsKey(player.getUniqueId()) || !player.isActive()) {
+        LimboSessionEntry entry = activeSessions.get(player.getUniqueId());
+        if (entry == null || !player.isActive()) {
           limboPlayer.disconnect();
           return;
         }
         this.playerInstance = limboPlayer;
-        activeSessions.put(player.getUniqueId(), limboPlayer);
+        entry.setPlayerInstance(limboPlayer);
         playersByName.put(player.getUsername().toLowerCase(java.util.Locale.ROOT), player);
         limboPlayer.disableFalling(); // Stop player from falling
 
@@ -403,6 +422,26 @@ public class LimboHandler {
   }
 
   public void releaseAndRedirect(Player player, RegisteredServer targetServer) {
+    if (player == null || !player.isActive()) {
+      return;
+    }
+
+    // SECURITY INVARIANT 1: Zero backend redirect without confirmed authentication!
+    boolean _authResult = plugin.isAuthenticated(player);
+    plugin.debug("[AuthDebug] releaseAndRedirect player={} inLimbo={} isAuthenticated={} target={}",
+        player.getUsername(),
+        isInLimbo(player.getUniqueId()),
+        _authResult,
+        targetServer != null ? targetServer.getServerInfo().getName() : "null");
+    if (!_authResult) {
+      plugin.getLogger().warn("[LimboSecurity] Blocked unauthorized releaseAndRedirect attempt for unauthenticated player {}", player.getUsername());
+      pendingRedirects.remove(player.getUniqueId());
+      cleanup(player);
+      player.disconnect(com.bharatmc.login.util.AuthUtils.color(
+          "<gradient:#FF416C:#FF4B2B>✕ AUTHENTICATION REQUIRED</gradient>\n\n<gray>You must authenticate before connecting to backend servers.</gray>"));
+      return;
+    }
+
     if (pendingRedirects.contains(player.getUniqueId())) {
       return;
     }
@@ -416,7 +455,8 @@ public class LimboHandler {
 
     sendTitle(player, "§a§lWelcome!", "§e" + player.getUsername() + ", redirecting you...", 5000);
 
-    net.elytrium.limboapi.api.player.LimboPlayer limboPlayer = activeSessions.remove(player.getUniqueId());
+    LimboSessionEntry entry = activeSessions.remove(player.getUniqueId());
+    net.elytrium.limboapi.api.player.LimboPlayer limboPlayer = entry != null ? entry.getPlayerInstance() : null;
 
     if (limboPlayer != null) {
       if (targetServer != null) {
@@ -459,9 +499,10 @@ public class LimboHandler {
           Long lastPing = lastServerPingAttempt.get(srvName);
           if (lastPing != null && (now - lastPing) < 3500L) {
             // Ping cooldown active for this target server: retain in waiting room and retry after 3s
-            plugin.getLogger().info("[LimboFlow] Ping cooldown active for {} (tested {}ms ago). Retaining {} in Limbo.",
+            plugin.debug("[LimboFlow] Ping cooldown active for {} (tested {}ms ago). Retaining {} in Limbo.",
                 srvName, (now - lastPing), player.getUsername());
-            activeSessions.put(player.getUniqueId(), limboPlayer);
+            activeSessions.put(player.getUniqueId(), entry);
+
             if (!waitingPlayers.contains(player.getUniqueId())) {
               startWaitingLoop(player);
             }
@@ -480,7 +521,7 @@ public class LimboHandler {
               plugin.getLogger().warn("[LimboFlow] Target server {} ping failed for {}. Retaining in Limbo waiting room.",
                   srvName, player.getUsername());
               pendingRedirects.remove(player.getUniqueId());
-              activeSessions.put(player.getUniqueId(), limboPlayer);
+              activeSessions.put(player.getUniqueId(), entry);
               if (!waitingPlayers.contains(player.getUniqueId())) {
                 plugin.getServer().getScheduler()
                     .buildTask(plugin, () -> startWaitingLoop(player))
@@ -509,9 +550,10 @@ public class LimboHandler {
           long now = System.currentTimeMillis();
           Long lastPing = lastServerPingAttempt.get(srvName);
           if (lastPing != null && (now - lastPing) < 3500L) {
-            plugin.getLogger().info("[LimboFlow] Ping cooldown active for {} (tested {}ms ago). Retaining {} in Limbo.",
+            plugin.debug("[LimboFlow] Ping cooldown active for {} (tested {}ms ago). Retaining {} in Limbo.",
                 srvName, (now - lastPing), player.getUsername());
             if (!waitingPlayers.contains(player.getUniqueId())) {
+
               startWaitingLoop(player);
             }
             plugin.getServer().getScheduler().buildTask(plugin, () -> {
@@ -543,9 +585,9 @@ public class LimboHandler {
   }
 
   public void release(Player player) {
-    net.elytrium.limboapi.api.player.LimboPlayer limboPlayer = activeSessions.remove(player.getUniqueId());
-    if (limboPlayer != null) {
-      limboPlayer.disconnect();
+    LimboSessionEntry entry = activeSessions.remove(player.getUniqueId());
+    if (entry != null && entry.getPlayerInstance() != null) {
+      entry.getPlayerInstance().disconnect();
     }
     cleanup(player);
   }
@@ -557,6 +599,19 @@ public class LimboHandler {
 
   public void transitionToWaiting(Player player) {
     if (!player.isActive() || !activeSessions.containsKey(player.getUniqueId())) return;
+    
+    // SECURITY INVARIANT: Unauthenticated players must NOT be transitioned to waiting room
+    // where periodic lobby ping loops redirect them to backend servers!
+    boolean _authResult = plugin.isAuthenticated(player);
+    plugin.debug("[AuthDebug] transitionToWaiting player={} inLimbo={} isAuthenticated={}",
+        player.getUsername(),
+        isInLimbo(player.getUniqueId()),
+        _authResult);
+    if (!_authResult) {
+      plugin.getLogger().warn("[LimboSecurity] Prevented unauthenticated player {} from transitioning to Limbo waiting room.", player.getUsername());
+      return;
+    }
+
     cleanupTimer(player);
     cleanupBossBar(player);
     player.clearTitle();

@@ -32,6 +32,13 @@ public class LobbyHotbarManager implements Listener {
             } catch (Exception ignored) {}
             
             if (session != null) {
+                int colonIndex = session.indexOf(':');
+                if (colonIndex != -1) {
+                    String boundUuid = session.substring(colonIndex + 1);
+                    if (!boundUuid.equalsIgnoreCase(player.getUniqueId().toString())) {
+                        return; // UUID mismatch, do not initialize hotbar
+                    }
+                }
                 plugin.getServer().getGlobalRegionScheduler().run(plugin, t -> {
                     if (player.isOnline()) {
                         handleAuthenticatedJoin(player);

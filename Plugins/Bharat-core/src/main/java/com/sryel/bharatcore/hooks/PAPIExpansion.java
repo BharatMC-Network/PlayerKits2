@@ -4,6 +4,7 @@ import com.sryel.bharatcore.BharatCore;
 import com.sryel.bharatcore.model.PlayerProfile;
 import com.sryel.bharatcore.model.Team;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
+import me.clip.placeholderapi.expansion.Relational;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -13,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 import java.util.List;
 
-public class PAPIExpansion extends PlaceholderExpansion {
+public class PAPIExpansion extends PlaceholderExpansion implements Relational {
 
     private String formatShortTime(long sec) {
         long m = sec / 60;
@@ -325,7 +326,7 @@ public class PAPIExpansion extends PlaceholderExpansion {
                 return String.format("%.2f", kd);
             }
 
-                        // --- JAIL ---
+            // --- JAIL ---
             if (identifier.startsWith("jail_recent_") && plugin.isModuleEnabled("jail")) {
                 try {
                     int num = Integer.parseInt(identifier.replace("jail_recent_", ""));
@@ -357,7 +358,7 @@ public class PAPIExpansion extends PlaceholderExpansion {
             }
             if (identifier.equalsIgnoreCase("jail_title") && plugin.isModuleEnabled("jail")) {
                 int count = plugin.getJailManager().getJailCount(uuid);
-                if (count >= 10) return "&4[Most Wanted]";
+                if (count >= 10) return "\u00264[Most Wanted]";
                 if (count >= 6) return "<error>[Mob Boss]";
                 if (count >= 3) return "<primary>[Thief]";
                 if (count >= 1) return "<warning>[Pickpocket]";
@@ -450,6 +451,47 @@ public class PAPIExpansion extends PlaceholderExpansion {
 
         return null;
     }
+
+    // -------------------------------------------------------------------------
+    // Relational placeholder: %rel_bharatcore_display_name%
+    //
+    // TAB plugin calls this with:
+    //   one = the player being shown in the tablist (subject)
+    //   two = the viewer (player looking at the tab)
+    //
+    // Staff viewers (bharatcore.staff / .admin / .staff.whois) see:
+    //   Shadow (RealName)
+    // All other viewers see:
+    //   Shadow    (or RealName if not nicked)
+    //
+    // Configure TAB's tablist-name format to use this placeholder:
+    //   tablist-name: "%rel_bharatcore_display_name%"
+    // -------------------------------------------------------------------------
+    @Override
+    public String onPlaceholderRequest(Player one, Player two, @NotNull String identifier) {
+        if (!identifier.equalsIgnoreCase("display_name")) return null;
+        if (one == null || two == null) return null;
+
+        // TAB convention: one = subject (shown in tab), two = viewer
+        Player subject = one;
+        Player viewer  = two;
+
+        boolean isNicked = plugin.getNickManager().isNicked(subject.getUniqueId());
+        String nick      = plugin.getNickManager().getNick(subject.getUniqueId());
+        String realName  = subject.getName();
+
+        boolean viewerIsStaff = viewer.hasPermission("bharatcore.staff")
+                || viewer.hasPermission("bharatcore.admin")
+                || viewer.hasPermission("bharatcore.staff.whois");
+
+        if (isNicked && nick != null) {
+            if (viewerIsStaff) {
+                // Staff see: Shadow (RealName)
+                return "<gray>" + nick + " <dark_gray>(<white>" + realName + "<dark_gray>)";
+            } else {
+                return "<gray>" + nick;
+            }
+        }
+        return "<gray>" + realName;
+    }
 }
-
-

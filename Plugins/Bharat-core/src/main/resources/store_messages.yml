@@ -1,0 +1,173 @@
+# ================================================
+# BharatMC Store & Sync - Messages Configuration
+# ================================================
+# Supports MiniMessage (<#rrggbb>, <bold>, etc.) and Legacy/Hex (&a, &#rrggbb)
+#
+
+prefix: "<gradient:#FF9100:#FFBA00><bold>BHARATMC</bold></gradient> <dark_gray>➥</dark_gray> "
+
+store:
+  separator: "<dark_gray>----------------------------------------</dark_gray>"
+  url: "https://store.bharatmc.net"
+  info:
+    - ""
+    - "<#ffaa00><bold>🛒 Visit Our Store</bold></#ffaa00>"
+    - ""
+    - "<white>Purchase <#ffd580>ranks</#ffd580>, coins, keys, and crate bundles."
+    - "<white>Support the server and unlock <#ffd580>premium rewards</#ffd580>."
+    - ""
+    - "<click:open_url:\"https://store.bharatmc.net\"><hover:show_text:\"<gray>Click to visit our store!\"><#ffaa00>♦ <white>store.bharatmc.net</hover></click>"
+    - ""
+
+# ================================================
+# PURCHASE & DELIVERY MESSAGES
+# ================================================
+purchase:
+  success:
+    - "<green><bold>✅ PURCHASE SUCCESSFUL!</bold></green>"
+    - "<gray>Thank you for your purchase, <yellow>%player%</yellow>!<gray>"
+    - "<gray>Package: <aqua>%bmc_package%</aqua></gray>"
+    - "<gray>Amount: <green>₹%amount%</green></gray>"
+    - "<gray>Server: <light_purple>%server%</light_purple></gray>"
+    - "<gray>Time: <white>%time%</white></gray>"
+    - "<gray>Your items have been delivered. Enjoy your purchase!</gray>"
+
+  processing:
+    - "<yellow><bold>⏳ PROCESSING PURCHASE...</bold></yellow>"
+    - "<gray>Your purchase is being processed.</gray>"
+    - "<gray>Package: <aqua>%bmc_package%</aqua></gray>"
+    - "<gray>Please wait a moment...</gray>"
+
+  failed:
+    - "<red><bold>❌ PURCHASE FAILED!</bold></red>"
+    - "<gray>Sorry, your purchase could not be completed.</gray>"
+    - "<gray>Reason: <red>%bmc_reason%</red></gray>"
+    - "<gray>Please try again or contact support.</gray>"
+
+  inventory_full:
+    - "<red><bold>⚠️ INVENTORY FULL!</bold></red>"
+    - "<gray>We couldn't deliver your items because your inventory is full.</gray>"
+    - "<gray>Please clear some space! We will retry automatically when space is available.</gray>"
+
+# ================================================
+# BROADCAST & DONATIONS
+# ================================================
+broadcast:
+  donor_announcement:
+    - "<gold><bold>🎉 NEW DONATION!</bold></gold>"
+    - "<gray><yellow>%donor_name%</yellow> just purchased <aqua>%package%</aqua>!<gray>"
+    - "<gray>Amount: <green>%amount% %currency%</green></gray>"
+    - "<gray>Thank you for supporting BharatMC!</gray>"
+    - "<gray><italic>Visit our store: <aqua>https://store.bharatmc.net</aqua></italic></gray>"
+
+# ================================================
+# BMC COIN & WALLET MESSAGES (/bmc, /coins, /wallet)
+# ================================================
+bmc:
+  no_permission: "<red>You don't have permission to use this command!</red>"
+  player_only: "<red>This command can only be used by players!</red>"
+  invalid_amount: "<red>Invalid amount! Please enter a valid number.</red>"
+  amount_positive: "<red>Amount must be positive!</red>"
+
+  balance:
+    checking: "<yellow>Fetching your BMC coin balance...</yellow>"
+    display:
+      - "<gold><bold>=== Your BMC Coin Balance ===</bold></gold>"
+      - "<yellow>Balance: <green><bold>%bmc_balance%</bold> BMC Coins</green></yellow>"
+    error: "<red>Failed to fetch coin balance: %bmc_error%</red>"
+
+  pay:
+    usage: "<red>Usage: /bmc pay <player> <amount></red>"
+    cannot_pay_self: "<red>You cannot pay yourself!</red>"
+    insufficient_funds: "<red>You do not have enough BMC coins! Balance: %bmc_balance%</red>"
+    target_not_found: "<red>Target player '%bmc_player%' not found or not registered!</red>"
+    processing: "<yellow>Processing payment of %bmc_amount% BMC coins to %bmc_player%...</yellow>"
+    success:
+      - "<gold><bold>✅ PAYMENT SENT!</bold></gold>"
+      - "<green>You sent <yellow>%bmc_amount% BMC coins</yellow> to <yellow>%bmc_player%</yellow></green>"
+      - "<gray>New balance: <green>%bmc_balance% coins</green></gray>"
+    received:
+      - "<gold><bold>💰 PAYMENT RECEIVED!</bold></gold>"
+      - "<green>You received <yellow>%bmc_amount% BMC coins</yellow> from <yellow>%bmc_player%</yellow></green>"
+      - "<gray>New balance: <green>%bmc_balance% coins</green></gray>"
+    failed: "<red>Payment failed! Please try again later.</red>"
+
+  give:
+    usage: "<red>Usage: /bmc give <player> <amount></red>"
+    processing: "<yellow>Giving %bmc_amount% BMC coins to %bmc_player%...</yellow>"
+    success: "<green>Successfully gave <yellow>%bmc_amount% BMC coins</yellow> to <yellow>%bmc_player%</yellow>!</green>"
+    failed: "<red>Failed to give coins! Player may not be registered.</red>"
+
+  take:
+    usage: "<red>Usage: /bmc take <player> <amount></red>"
+    processing: "<yellow>Taking %bmc_amount% BMC coins from %bmc_player%...</yellow>"
+    success: "<green>Successfully took <yellow>%bmc_amount% BMC coins</yellow> from <yellow>%bmc_player%</yellow>!</green>"
+    failed: "<red>Failed to take coins! Player may not have enough balance.</red>"
+
+  set:
+    usage: "<red>Usage: /bmc set <player> <amount></red>"
+    processing: "<yellow>Setting %bmc_player%'s balance to %bmc_amount%...</yellow>"
+    success: "<green>Successfully set <yellow>%bmc_player%</yellow>'s balance to <yellow>%bmc_amount% BMC coins</yellow>!</green>"
+    failed: "<red>Failed to set coins! Player may not be registered.</red>"
+
+  check:
+    usage: "<red>Usage: /bmc check <player></red>"
+    processing: "<yellow>Checking %bmc_player%'s balance...</yellow>"
+    success:
+      - "<gold><bold>=== Player Balance Check ===</bold></gold>"
+      - "<yellow>Player: <white>%bmc_player%</white></yellow>"
+      - "<yellow>Balance: <green>%bmc_balance% BMC Coins</green></yellow>"
+    player_not_found: "<red>Player '%bmc_player%' not found or not registered!</red>"
+
+  help:
+    - "<gold><bold>=== BharatMC Store Commands ===</bold></gold>"
+    - "<yellow>/bmc bal <gray>- Check your BMC coin balance</gray></yellow>"
+    - "<yellow>/bmc pay <player> <amount> <gray>- Pay coins to another player</gray></yellow>"
+    - "<yellow>/store <gray>- Open webstore link</gray></yellow>"
+    - "<yellow>/vote <gray>- Access voting sites and rewards</gray></yellow>"
+    - "<red><bold>=== Admin Commands ===</bold></red>"
+    - "<yellow>/bmc give <player> <amount> <gray>- Give coins to player</gray></yellow>"
+    - "<yellow>/bmc take <player> <amount> <gray>- Take coins from player</gray></yellow>"
+    - "<yellow>/bmc set <player> <amount> <gray>- Set player coins</gray></yellow>"
+    - "<yellow>/bmc check <player> <gray>- Check another player's balance</gray></yellow>"
+
+# ================================================
+# VOTING & VOTE PARTY MESSAGES
+# ================================================
+vote:
+  link:
+    - ""
+    - "<#0EFF4F><bold>BHARATMC VOTE REWARDS</bold></#0EFF4F>"
+    - ""
+    - "<#0EFF4F>⬇ <bold>VOTE TODAY</bold> ⬇</#0EFF4F>"
+    - "<click:open_url:\"https://bharatmc.net/vote\"><#FFF914><u>https://bharatmc.net/vote</u></click>"
+    - ""
+
+  rewards:
+    success:
+      - "<green><bold>✅ VOTE REWARDS DELIVERED!</bold></green>"
+      - "<gray>Thank you for voting on <yellow>%site%</yellow>!</gray>"
+      - "<gray>Your rewards have been delivered successfully.</gray>"
+      - "<gray>Vote daily to earn more keys, coins, and perks!</gray>"
+    title: "<aqua><bold>VOTE REWARDS</bold></aqua>"
+    subtitle: "<green>Thank you for voting on {site}!</green>"
+    broadcast: "<gold><bold>[VOTE]</bold></gold> <yellow>{player}</yellow> <gray>claimed their vote reward! Vote daily via <gold>/vote</gold>!</gray>"
+
+  voteparty:
+    reached:
+      broadcast:
+        - ""
+        - "<gold><bold>🎉 VOTE PARTY GOAL REACHED! 🎉</bold></gold>"
+        - "<yellow>The community reached <aqua><bold>%voteparty_target%</bold></aqua> votes!</yellow>"
+        - "<gray>Rewards are being distributed to all online players!</gray>"
+        - "<gray>Use <green>/vote</green> to contribute to the next party!</gray>"
+        - ""
+      title: "<gold><bold>VOTE PARTY!</bold></gold>"
+      subtitle: "<green>Goal Reached! Rewards Distributed 🎁</green>"
+      actionbar: "<yellow><bold>🎉 VOTE PARTY GOAL REACHED!</bold> Check your inventory for rewards!</yellow>"
+
+    reminder:
+      - "<gold><bold>🎈 VOTE PARTY PROGRESS</bold></gold>"
+      - "<gray>Current Votes: <yellow>%voteparty_votes%</yellow>/<aqua>%voteparty_target%</aqua></gray>"
+      - "<gray>Votes Needed: <green>%voteparty_needed%</green></gray>"
+      - "<gray>Vote now at <aqua>https://bharatmc.net/vote</aqua> to help!</gray>"

@@ -238,8 +238,12 @@ public class ServerAnalyticsTask {
             if (stopped || (plugin != null && plugin.isShuttingDown())) return;
             if (plugin.getRedisManager() == null || plugin.getRedisManager().isClosed()) return;
 
-            plugin.debug("[BharatLogin-Analytics] Heartbeat sent | players={} | servers={} | anomalies={} | time={}",
-                plugin.getServer().getPlayerCount(),
+            int totalOnline = plugin.getServer().getPlayerCount();
+            int maxPlayers = plugin.getServer().getConfiguration().getShowMaxPlayers();
+
+            plugin.debug("[BharatLogin-Analytics] Heartbeat sent | players={} | max={} | servers={} | anomalies={} | time={}",
+                totalOnline,
+                maxPlayers,
                 serversArray.size(),
                 anomaliesArray.size(),
                 istTimestamp
@@ -247,6 +251,8 @@ public class ServerAnalyticsTask {
 
             plugin.getRedisManager().execute(cmd -> {
                 cmd.publish("bharatsync:server_analytics", payload.toString());
+                cmd.setex("bharatmc:network:online", 15, String.valueOf(totalOnline));
+                cmd.setex("bharatmc:network:max", 15, String.valueOf(maxPlayers));
             });
         } catch (Throwable t) {
             if (stopped || (plugin != null && plugin.isShuttingDown())) {

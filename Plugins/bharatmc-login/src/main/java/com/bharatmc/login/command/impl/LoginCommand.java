@@ -88,10 +88,22 @@ public class LoginCommand extends BaseAuthCommand {
                 }
 
 
-                // All checks passed — create session
+                // Ensure player did not disconnect while password hash was computing
+                if (!player.isActive()) {
+                    return;
+                }
+
+                // All checks passed — create session & claim ownership
                 plugin.getDatabaseManager().updateLogin(player.getUsername(), player.getUniqueId(), ip);
-                plugin.getRedisManager().setSession(player.getUsername(), ip);
+                plugin.getRedisManager().setSession(player.getUsername(), ip, player.getUniqueId());
                 plugin.getRedisManager().clear2FAPending(player.getUniqueId());
+
+                BharatLogin.ConnectionContext ctx = plugin.getConnectionContext(player.getUniqueId());
+                if (ctx != null) {
+                    plugin.getRedisManager().claimOwnership(player.getUsername(), plugin.getProxyId(), ctx.connId(), player.getUniqueId(), ctx.generation(), 60L);
+                    plugin.debug("[DEBUG][SESSION][conn={}] SESSION_OWNER_CLAIM username={} uuid={} proxy={} generation={}",
+                            ctx.connId(), player.getUsername(), player.getUniqueId(), plugin.getProxyId(), ctx.generation());
+                }
 
                 // Auto-upgrade legacy JPremium SHA256 password hashes to Argon2id
                 if (hash.startsWith("SHA256$")) {

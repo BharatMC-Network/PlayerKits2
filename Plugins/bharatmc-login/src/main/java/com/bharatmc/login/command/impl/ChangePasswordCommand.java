@@ -85,6 +85,13 @@ public class ChangePasswordCommand extends BaseAuthCommand {
                 plugin.getDatabaseManager().setPassword(player.getUniqueId(), AuthUtils.hashPassword(newPass));
                 player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <green>Password changed successfully!</green>"));
 
+                // Invalidate any existing/stale session tokens and issue fresh session bound to current player
+                plugin.getRedisManager().deleteSession(player.getUsername());
+                if (player.isActive() && player.getRemoteAddress() != null && player.getRemoteAddress().getAddress() != null) {
+                    String currentIp = player.getRemoteAddress().getAddress().getHostAddress();
+                    plugin.getRedisManager().setSession(player.getUsername(), currentIp, player.getUniqueId());
+                }
+
                 plugin.getRedisManager().execute(cmd -> {
                     cmd.publish("bharatmc:auth:events", "{\"type\":\"PASSWORD_CHANGED\",\"username\":\"" + player.getUsername() + "\"}");
                 });

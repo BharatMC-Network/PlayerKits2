@@ -18,9 +18,7 @@ public class StoreSyncManager {
 
     private final BharatLogin plugin;
     private StatefulRedisPubSubConnection<String, String> pubSubConn;
-    private static final String CHANNEL = "bharatsync:command_updates";
     private static final String AUTH_EVENTS_CHANNEL = "bharatmc:auth:events";
-    private static final String PLUGIN_MESSAGE_CHANNEL = "bharatmc:store";
 
     public StoreSyncManager(BharatLogin plugin) {
         this.plugin = plugin;
@@ -37,19 +35,17 @@ public class StoreSyncManager {
             this.pubSubConn.addListener(new RedisPubSubAdapter<String, String>() {
                 @Override
                 public void message(String channel, String message) {
-                    if (CHANNEL.equals(channel)) {
-                        handleCommandUpdate(message);
-                    } else if (AUTH_EVENTS_CHANNEL.equals(channel)) {
+                    if (AUTH_EVENTS_CHANNEL.equals(channel)) {
                         handleAuthEvent(message);
                     }
                 }
             });
 
             RedisPubSubAsyncCommands<String, String> async = pubSubConn.async();
-            async.subscribe(CHANNEL, AUTH_EVENTS_CHANNEL);
-            plugin.getLogger().info("Subscribed to Redis channels: " + CHANNEL + ", " + AUTH_EVENTS_CHANNEL);
+            async.subscribe(AUTH_EVENTS_CHANNEL);
+            plugin.getLogger().info("Subscribed to Redis auth events channel: " + AUTH_EVENTS_CHANNEL);
 
-            // Register event listener for incoming plugin messages
+            // Register event listener for incoming plugin messages if needed
             plugin.getServer().getEventManager().register(plugin, this);
 
         } catch (Exception e) {
@@ -81,64 +77,12 @@ public class StoreSyncManager {
                 payload.addProperty("id", commandId);
                 payload.addProperty("success", success);
                 
-                plugin.getRedisManager().getRedisClient().connect().async().publish("bharatsync:command_results", payload.toString());
+                if (plugin.getRedisManager() != null) {
+                    plugin.getRedisManager().execute(cmd -> cmd.publish("bharatsync:command_results", payload.toString()));
+                }
             }
         } catch (Exception e) {
             plugin.getLogger().error("Failed to parse store plugin message", e);
-        }
-    }
-
-    private void handleCommandUpdate(String message) {
-        try {
-            JsonObject json = JsonParser.parseString(message).getAsJsonObject();
-            int id = json.has("id") ? json.get("id").getAsInt() : 0;
-            String command = json.has("command") ? json.get("command").getAsString() : null;
-            String serverName = json.has("server") ? json.get("server").getAsString() : null;
-            String playerName = json.has("player") ? json.get("player").getAsString() : null;
-
-            if (command == null || id == 0) return;
-
-            plugin.getLogger().info("Received Store Command [ID: " + id + "] for " + playerName + " on " + serverName + ": " + command);
-
-            // Forward to spigot via Plugin Messaging
-            if (serverName != null && !serverName.isEmpty() && !serverName.equalsIgnoreCase("global")) {
-                sendPluginMessageToServer(serverName, "EXECUTE_COMMAND", id, command);
-            } else {
-                // If global, route to all servers
-                for (RegisteredServer server : plugin.getServer().getAllServers()) {
-                    sendPluginMessageToServer(server.getServerInfo().getName(), "EXECUTE_COMMAND", id, command);
-                }
-            }
-
-        } catch (Exception e) {
-            plugin.getLogger().error("Error parsing StoreSync command update: " + message, e);
-        }
-    }
-
-    private void sendPluginMessageToServer(String serverName, String type, int id, String data) {
-        var targetServer = plugin.getServer().getServer(serverName);
-        if (!targetServer.isPresent()) {
-            plugin.getLogger().warn("Target server not found for store command: " + serverName);
-            return;
-        }
-
-        var players = targetServer.get().getPlayersConnected();
-        if (players.isEmpty()) {
-            plugin.getLogger().warn("No players online on " + serverName + " to carry plugin message.");
-            return; // Backend plugin can fetch from redis/api or wait until a player joins.
-        }
-
-        try {
-            ByteArrayDataOutput out = ByteStreams.newDataOutput();
-            out.writeUTF(type);
-            out.writeInt(id);
-            out.writeUTF(data);
-
-            Player carrier = players.iterator().next();
-            carrier.sendPluginMessage(plugin.getStoreChannelIdentifier(), out.toByteArray());
-            plugin.getLogger().info("Routed store command to " + serverName + " via player " + carrier.getUsername());
-        } catch (Exception e) {
-            plugin.getLogger().error("Failed to send plugin message to " + serverName, e);
         }
     }
 

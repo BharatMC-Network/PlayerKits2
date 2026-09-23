@@ -28,9 +28,9 @@ public class AuthCommand implements SimpleCommand {
         String cmd = invocation.alias().toLowerCase();
         String[] args = invocation.arguments();
 
-        if (cmd.equals("bharatlogin") || cmd.equals("bl")) {
+        if (cmd.equals("bharatlogin") || cmd.equals("bharatmc-login") || cmd.equals("bl") || cmd.equals("bharatmclogin")) {
             if (args.length <= 1) {
-                java.util.List<String> subs = java.util.Collections.singletonList("reload");
+                java.util.List<String> subs = java.util.Arrays.asList("help", "debug", "reload");
                 String current = args.length == 1 ? args[0].toLowerCase() : "";
                 java.util.List<String> suggestions = new java.util.ArrayList<>();
                 for (String sub : subs) {
@@ -39,7 +39,29 @@ public class AuthCommand implements SimpleCommand {
                     }
                 }
                 return suggestions;
+            } else if (args.length == 2 && args[0].equalsIgnoreCase("debug")) {
+                java.util.List<String> debugSubs = java.util.Arrays.asList("on", "off", "toggle", "status");
+                String current = args[1].toLowerCase();
+                java.util.List<String> suggestions = new java.util.ArrayList<>();
+                for (String sub : debugSubs) {
+                    if (sub.startsWith(current)) {
+                        suggestions.add(sub);
+                    }
+                }
+                return suggestions;
             }
+        }
+
+        if (cmd.equals("forcedebug") && args.length <= 1) {
+            java.util.List<String> debugSubs = java.util.Arrays.asList("on", "off", "toggle", "status");
+            String current = args.length == 1 ? args[0].toLowerCase() : "";
+            java.util.List<String> suggestions = new java.util.ArrayList<>();
+            for (String sub : debugSubs) {
+                if (sub.startsWith(current)) {
+                    suggestions.add(sub);
+                }
+            }
+            return suggestions;
         }
         
         if (cmd.startsWith("force") && args.length <= 1) {
@@ -74,40 +96,124 @@ public class AuthCommand implements SimpleCommand {
         String[] args = invocation.arguments();
         String alias = invocation.alias().toLowerCase();
 
-        if (alias.equals("forceauthhelp") || alias.equals("bharatmclogin") || alias.equals("bl")) {
-            if (!alias.equals("forceauthhelp") && (args.length == 0 || !args[0].equalsIgnoreCase("help"))) {
-                invocation.source().sendMessage(AuthUtils.color("§cUsage: /" + alias + " help"));
+        if (alias.equals("forceauthhelp") || alias.equals("bharatmclogin") || alias.equals("bharatmc-login") || alias.equals("bl")) {
+            if (!alias.equals("forceauthhelp") && args.length > 0) {
+                if (args[0].equalsIgnoreCase("reload")) {
+                    plugin.reloadConfig();
+                    invocation.source().sendMessage(AuthUtils.color("§a[BharatLogin] Configuration reloaded successfully from config.yml. (Debug mode: " + (plugin.isDebugEnabled() ? "§aENABLED" : "§cDISABLED") + "§a)"));
+                    return;
+                } else if (args[0].equalsIgnoreCase("debug")) {
+                    handleDebugToggle(invocation, args);
+                    return;
+                } else if (!args[0].equalsIgnoreCase("help")) {
+                    invocation.source().sendMessage(AuthUtils.color("§cUsage: §e/" + alias + " <help|debug|reload>"));
+                    return;
+                }
+            } else if (!alias.equals("forceauthhelp") && args.length == 0) {
+                invocation.source().sendMessage(AuthUtils.color("§cUsage: §e/" + alias + " <help|debug|reload>"));
                 return;
             }
-            invocation.source().sendMessage(AuthUtils.color("§b§lBharatMC Admin Auth Help"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forceinfo <player> §7- View player details"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forcelogin <player> §7- Bypass login/2FA"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forceregister <player> <pass> §7- Register player"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forceunregister <player> §7- Delete account"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forcechangepassword <player> <pass> §7- Change password"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forcepremium <player> §7- Force Premium status"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forcecracked <player> §7- Force Cracked status"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forceemail <player> <email> §7- Set player email"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forcestartsession <player> §7- Force Start Session"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forcedestroysession <player> §7- Force Destroy Session"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forceviewip <ip> §7- See accounts on IP"));
-            invocation.source().sendMessage(AuthUtils.color("§e/force2faoff <player> §7- Disable 2FA"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forcealts <player> §7- View alternate accounts"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forcepurge <player> §7- Hard delete an account"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forcehistory <player> §7- View player lifecycle history"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forcekick <player> [reason] §7- Instantly kick player out of proxy"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forceblacklist <player|ip> [reason] §7- Permanently blacklist target"));
-            invocation.source().sendMessage(AuthUtils.color("§e/forceunblacklist <player|ip> §7- Unblacklist target"));
+
+            // ─── HEADER ───────────────────────────────────────────────────────
+            invocation.source().sendMessage(AuthUtils.color("§f"));
+            invocation.source().sendMessage(AuthUtils.color("§8§m══════════════════════════════════════════════════"));
+            invocation.source().sendMessage(AuthUtils.color("     §b§lBharatMC Login §8— §7Complete Command Reference"));
+            invocation.source().sendMessage(AuthUtils.color("§8§m══════════════════════════════════════════════════"));
+            invocation.source().sendMessage(AuthUtils.color("§8  Aliases: §7/bharatmclogin help §8· §7/bharatmc-login help §8· §7/bl help"));
+            invocation.source().sendMessage(AuthUtils.color("§f"));
+
+            // ─── PLAYER (USER) COMMANDS ───────────────────────────────────────
+            invocation.source().sendMessage(AuthUtils.color("§a§l▌ §7PLAYER COMMANDS"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /login §8[alias: /l] §7<password>          §8— §7Log in with your password"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /register §8[alias: /reg] §7<pass> <pass> §8— §7Register a new account"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /changepassword §8[alias: /changepass]    §8— §7Change your password"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /logout §8[alias: /destroysession]       §8— §7Destroy your current session"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /premium                                 §8— §7Switch your account to Premium"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /cracked                                 §8— §7Switch your account to Cracked"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /unregister §7<password>                 §8— §7Delete your account"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /2fa §7<enable|disable|code>             §8— §7Manage two-factor authentication"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /glist §8[alias: /alist, /findlist]       §8— §7List all online players across network"));
+            invocation.source().sendMessage(AuthUtils.color("§f"));
+
+            // ─── SYSTEM & CONFIG MANAGEMENT ───────────────────────────────────
+            invocation.source().sendMessage(AuthUtils.color("§3§l▌ §7SYSTEM & CONFIG §8(requires §7bharatmc.admin.auth§8)"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /bl debug §8[on|off|toggle|status]       §8— §7Toggle debug logging & sync to config.yml"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /bl reload                               §8— §7Reload config.yml settings into memory"));
+            invocation.source().sendMessage(AuthUtils.color("§f"));
+
+            // ─── ADMIN — ACCOUNT MANAGEMENT ──────────────────────────────────
+            invocation.source().sendMessage(AuthUtils.color("§c§l▌ §7ADMIN — ACCOUNT MANAGEMENT §8(requires §7bharatmc.admin.auth§8)"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forceinfo §7<player>                    §8— §7View full account details"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forcehistory §7<player>                 §8— §7View player lifecycle history"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forceregister §7<player> <pass>         §8— §7Register an account for a player"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forceunregister §7<player>              §8— §7Soft-delete a player's account"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forcepurge §7<player>                   §8— §7Hard-delete an account (permanent)"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forcechangepassword §7<player> <pass>   §8— §7Change a player's password"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forceemail §7<player> <email>           §8— §7Set or update a player's email"));
+            invocation.source().sendMessage(AuthUtils.color("§f"));
+
+            // ─── ADMIN — AUTH & SESSION ───────────────────────────────────────
+            invocation.source().sendMessage(AuthUtils.color("§6§l▌ §7ADMIN — AUTH & SESSION"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forcelogin §7<player>                   §8— §7Bypass login/2FA for a player"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forcestartsession §7<player>            §8— §7Force-create a session"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forcedestroysession §7<player>          §8— §7Destroy a player's session"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /force2faoff §7<player>                  §8— §7Disable 2FA for a player"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forcekick §7<player> [reason]           §8— §7Instantly kick a player from proxy"));
+            invocation.source().sendMessage(AuthUtils.color("§f"));
+
+            // ─── ADMIN — ACCOUNT TYPE ─────────────────────────────────────────
+            invocation.source().sendMessage(AuthUtils.color("§d§l▌ §7ADMIN — ACCOUNT TYPE"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forcepremium §7<player>                 §8— §7Set account to Premium (Mojang auth)"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forcecracked §7<player>                 §8— §7Set account to Cracked (password auth)"));
+            invocation.source().sendMessage(AuthUtils.color("§f"));
+
+            // ─── ADMIN — IP & ALT DETECTION ──────────────────────────────────
+            invocation.source().sendMessage(AuthUtils.color("§b§l▌ §7ADMIN — IP & ALT DETECTION"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forceviewip §7<ip>                      §8— §7List accounts registered from an IP"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forcealts §7<player>                    §8— §7Show alt account network (recursive)"));
+            invocation.source().sendMessage(AuthUtils.color("§f"));
+
+            // ─── ADMIN — BLACKLIST ────────────────────────────────────────────
+            invocation.source().sendMessage(AuthUtils.color("§4§l▌ §7ADMIN — BLACKLIST"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forceblacklist §7<player|ip> [reason]   §8— §7Permanently blacklist a player or IP"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forceunblacklist §7<player|ip>          §8— §7Remove from blacklist"));
+            invocation.source().sendMessage(AuthUtils.color("§f"));
+
+            // ─── ADMIN — IP WHITELIST (FAMILY EXEMPTIONS) ─────────────────────
+            invocation.source().sendMessage(AuthUtils.color("§2§l▌ §7ADMIN — IP WHITELIST §8(family/shared-router exemptions)"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forcewhitelist §7<player> [linked:<other>] [reason]"));
+            invocation.source().sendMessage(AuthUtils.color("§8      └ §7Exempt a player from the IP account limit. Alts still detected."));
+            invocation.source().sendMessage(AuthUtils.color("§8         Optional §elinked:<username> §8to record who they share a router with."));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forceunwhitelist §7<player>             §8— §7Remove IP limit exemption"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forcewhitelistinfo §7<player>           §8— §7View whitelist audit (who, when, why, linked)"));
+            invocation.source().sendMessage(AuthUtils.color("§e  /forcewhitelistlist                     §8— §7List all whitelisted players + audit data"));
+            invocation.source().sendMessage(AuthUtils.color("§f"));
+
+            // ─── FOOTER ───────────────────────────────────────────────────────
+            invocation.source().sendMessage(AuthUtils.color("§8§m══════════════════════════════════════════════════"));
+            invocation.source().sendMessage(AuthUtils.color("§8  Plugin: §7BharatMC-Login v5.0.0 §8· §7by §bbrdshado"));
+            invocation.source().sendMessage(AuthUtils.color("§8§m══════════════════════════════════════════════════"));
+            invocation.source().sendMessage(AuthUtils.color("§f"));
             return;
         }
 
-        // Handle IP search separately as it doesn't need a target player name
+        // Handle commands that don't require a player name argument
         if (alias.equals("forceviewip")) {
             if (args.length < 1) {
                 invocation.source().sendMessage(AuthUtils.color("§cUsage: /forceviewip <ip>"));
                 return;
             }
             handleViewIP(invocation, args[0]);
+            return;
+        }
+
+        if (alias.equals("forcedebug")) {
+            handleDebugToggle(invocation, args);
+            return;
+        }
+
+        if (alias.equals("forcewhitelistlist")) {
+            handleForceWhitelistList(invocation);
             return;
         }
 
@@ -175,6 +281,15 @@ public class AuthCommand implements SimpleCommand {
                 break;
             case "forceunblacklist":
                 handleForceUnblacklist(invocation, targetName);
+                break;
+            case "forcewhitelist":
+                handleForceWhitelist(invocation, targetName, args);
+                break;
+            case "forceunwhitelist":
+                handleForceUnwhitelist(invocation, targetName);
+                break;
+            case "forcewhitelistinfo":
+                handleForceWhitelistInfo(invocation, targetName);
                 break;
             default:
                 invocation.source().sendMessage(AuthUtils.color("§cUnknown subcommand."));
@@ -254,7 +369,7 @@ public class AuthCommand implements SimpleCommand {
         Optional<Player> target = (Optional<Player>) (Object) plugin.getPlayer(targetName);
         if (target.isPresent()) {
             Player player = target.get();
-            plugin.getRedisManager().setSession(player.getUsername(), player.getRemoteAddress().getAddress().getHostAddress());
+            plugin.getRedisManager().setSession(player.getUsername(), player.getRemoteAddress().getAddress().getHostAddress(), player.getUniqueId());
             plugin.getRedisManager().execute(cmd -> cmd.del("auth:2fa_pending:" + player.getUniqueId()));
             
             releaseAndRedirect(player);
@@ -319,7 +434,7 @@ public class AuthCommand implements SimpleCommand {
             
             plugin.getDatabaseManager().register(player.getUniqueId(), player.getUsername(), hash, ip, "cracked");
             plugin.getDatabaseManager().setAccountType(player.getUniqueId(), "cracked");
-            plugin.getRedisManager().setSession(player.getUsername(), ip);
+            plugin.getRedisManager().setSession(player.getUsername(), ip, player.getUniqueId());
             plugin.getRedisManager().execute(cmd -> {
                 cmd.del("auth:premium:" + player.getUsername().toLowerCase());
                 cmd.del("auth:uuid:" + player.getUsername().toLowerCase());
@@ -361,9 +476,17 @@ public class AuthCommand implements SimpleCommand {
         }
         String hash = AuthUtils.hashPassword(args[1]);
         plugin.getDatabaseManager().setPassword(targetUUID, hash);
+        
+        // Invalidate any active session so the user or any unauthorized holder must authenticate again
+        plugin.getRedisManager().deleteSession(targetName);
+
         invocation.source().sendMessage(AuthUtils.color("§aSuccessfully changed password for " + targetName));
-        plugin.getPlayer(targetName).ifPresent(p ->
-            p.sendMessage(AuthUtils.color("§6[Auth] §eYour password has been changed by an administrator.")));
+        plugin.getPlayer(targetName).ifPresent(p -> {
+            p.sendMessage(AuthUtils.color("§6[Auth] §eYour password has been changed by an administrator. Please re-authenticate."));
+            if (!plugin.getLimboHandler().isInLimbo(p.getUniqueId())) {
+                plugin.getLimboHandler().capture(p);
+            }
+        });
     }
 
     private void handleForceAccountType(Invocation invocation, String targetName, String type) {
@@ -567,7 +690,8 @@ public class AuthCommand implements SimpleCommand {
     private void handleForceStartSession(Invocation invocation, String targetName) {
         Optional<Player> target = (Optional<Player>) (Object) plugin.getPlayer(targetName);
         if (target.isPresent()) {
-            plugin.getRedisManager().setSession(targetName, target.get().getRemoteAddress().getAddress().getHostAddress());
+            Player p = target.get();
+            plugin.getRedisManager().setSession(targetName, p.getRemoteAddress().getAddress().getHostAddress(), p.getUniqueId());
             invocation.source().sendMessage(AuthUtils.color("§aForcefully started session for " + targetName));
         } else {
             invocation.source().sendMessage(AuthUtils.color("§cPlayer must be online to start an IP session."));
@@ -640,6 +764,93 @@ public class AuthCommand implements SimpleCommand {
         }
     }
 
+    private void handleForceWhitelist(Invocation invocation, String targetName, String[] args) {
+        // Parse optional linked:<player> token and remaining words as reason
+        // Example: /forcewhitelist exterminator000 linked:master074200 Cousins sharing same router
+        String linkedWith = null;
+        java.util.List<String> reasonParts = new java.util.ArrayList<>();
+        for (int i = 1; i < args.length; i++) {
+            if (args[i].toLowerCase().startsWith("linked:") && linkedWith == null) {
+                String val = args[i].substring(7).trim();
+                if (!val.isEmpty()) linkedWith = val;
+            } else {
+                reasonParts.add(args[i]);
+            }
+        }
+        String reason = reasonParts.isEmpty() ? null : String.join(" ", reasonParts);
+
+        // Determine admin name — player or CONSOLE
+        String adminName = invocation.source() instanceof Player
+            ? ((Player) invocation.source()).getUsername()
+            : "CONSOLE";
+
+        plugin.getDatabaseManager().addIpWhitelist(targetName, adminName, linkedWith, reason);
+
+        invocation.source().sendMessage(AuthUtils.color("§f"));
+        invocation.source().sendMessage(AuthUtils.color("§8[§a§l»§8] §m══════════════════════════════ §8[§a§l«§8]"));
+        invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7IP Whitelist §a§l» §aADDED"));
+        invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Player       §a§l» §f" + targetName));
+        invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Linked With  §a§l» " + (linkedWith != null ? "§b" + linkedWith : "§8§o[not specified]")));
+        invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7By           §a§l» §e" + adminName));
+        invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Reason       §a§l» §f" + (reason != null ? reason : "§7No reason provided")));
+        invocation.source().sendMessage(AuthUtils.color("§8[§a§l»§8] §m══════════════════════════════ §8[§a§l«§8]"));
+        invocation.source().sendMessage(AuthUtils.color("§7§o" + targetName + " can now join even if the IP account limit is reached."));
+        invocation.source().sendMessage(AuthUtils.color("§7§oAlt detection is unchanged — they will still appear in /forcealts."));
+    }
+
+    private void handleForceUnwhitelist(Invocation invocation, String targetName) {
+        boolean removed = plugin.getDatabaseManager().removeIpWhitelist(targetName);
+        if (removed) {
+            invocation.source().sendMessage(AuthUtils.color("§a[Whitelist] Removed IP limit exemption for §f" + targetName + "§a."));
+        } else {
+            invocation.source().sendMessage(AuthUtils.color("§c[Whitelist] §f" + targetName + "§c is not in the IP whitelist."));
+        }
+    }
+
+    private void handleForceWhitelistInfo(Invocation invocation, String targetName) {
+        java.util.Map<String, Object> info = plugin.getDatabaseManager().getIpWhitelistInfo(targetName);
+        if (info == null) {
+            invocation.source().sendMessage(AuthUtils.color("§c[Whitelist] §f" + targetName + "§c is not on the IP whitelist."));
+            return;
+        }
+        String linkedWith = (String) info.get("linked_with");
+        invocation.source().sendMessage(AuthUtils.color("§f"));
+        invocation.source().sendMessage(AuthUtils.color("§8[§a§l»§8] §m══════════════════════════════ §8[§a§l«§8]"));
+        invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7IP Whitelist Record"));
+        invocation.source().sendMessage(AuthUtils.color("§f  §8§m---------------------------------"));
+        invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Player          §a§l» §f" + targetName));
+        invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Linked With     §a§l» " + (linkedWith != null ? "§b" + linkedWith : "§8§o[not specified]")));
+        invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Whitelisted By  §a§l» §e" + info.get("whitelisted_by")));
+        invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Reason          §a§l» §f" + info.get("reason")));
+        invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7Date            §a§l» §7" + info.get("whitelisted_at")));
+        invocation.source().sendMessage(AuthUtils.color("§8[§a§l»§8] §m══════════════════════════════ §8[§a§l«§8]"));
+        invocation.source().sendMessage(AuthUtils.color("§f"));
+    }
+
+    private void handleForceWhitelistList(Invocation invocation) {
+        java.util.List<java.util.Map<String, Object>> all = plugin.getDatabaseManager().getAllIpWhitelisted();
+        if (all.isEmpty()) {
+            invocation.source().sendMessage(AuthUtils.color("§7[Whitelist] No players are currently on the IP whitelist."));
+            return;
+        }
+        invocation.source().sendMessage(AuthUtils.color("§f"));
+        invocation.source().sendMessage(AuthUtils.color("§8[§a§l»§8] §m══════════════════════════════ §8[§a§l«§8]"));
+        invocation.source().sendMessage(AuthUtils.color("§f  §a§l» §7IP Whitelist — §e" + all.size() + " §7player(s)"));
+        invocation.source().sendMessage(AuthUtils.color("§f  §8§m---------------------------------"));
+        for (java.util.Map<String, Object> entry : all) {
+            String linked = (String) entry.get("linked_with");
+            invocation.source().sendMessage(AuthUtils.color(
+                "§f  §a" + entry.get("username") +
+                (linked != null ? "§7 ↔ §b" + linked : "") +
+                "§7 — by §e" + entry.get("whitelisted_by") +
+                "§7 on §7" + entry.get("whitelisted_at") +
+                (entry.get("reason") != null ? "§7 [§f" + entry.get("reason") + "§7]" : "")
+            ));
+        }
+        invocation.source().sendMessage(AuthUtils.color("§8[§a§l»§8] §m══════════════════════════════ §8[§a§l«§8]"));
+        invocation.source().sendMessage(AuthUtils.color("§f"));
+    }
+
     private void releaseAndRedirect(Player player) {
         com.bharatmc.login.util.RedirectUtil.releaseAndRedirect(player, plugin);
     }
@@ -706,6 +917,43 @@ public class AuthCommand implements SimpleCommand {
             String target = com.bharatmc.login.util.AuthUtils.getMaskedIP(targetName);
             plugin.getDatabaseManager().removeBlacklist(target);
             invocation.source().sendMessage(AuthUtils.color("§aUnblacklisted target " + target));
+        }
+    }
+
+    private void handleDebugToggle(Invocation invocation, String[] args) {
+        // args might be:
+        // /forcedebug [on|off|toggle|status]
+        // /bl debug [on|off|toggle|status]
+        String sub = null;
+        if (invocation.alias().equalsIgnoreCase("forcedebug")) {
+            if (args.length > 0) sub = args[0].toLowerCase();
+        } else {
+            // alias is /bl, /bharatlogin, etc. where args[0] is "debug"
+            if (args.length > 1) sub = args[1].toLowerCase();
+        }
+
+        boolean current = plugin.isDebugEnabled();
+        boolean target;
+
+        if (sub == null || sub.equals("toggle")) {
+            target = !current;
+        } else if (sub.equals("on") || sub.equals("true") || sub.equals("enable") || sub.equals("1")) {
+            target = true;
+        } else if (sub.equals("off") || sub.equals("false") || sub.equals("disable") || sub.equals("0")) {
+            target = false;
+        } else if (sub.equals("status") || sub.equals("check")) {
+            invocation.source().sendMessage(AuthUtils.color("§b[BharatLogin] Debug mode is currently " + (current ? "§aENABLED" : "§cDISABLED") + "§b."));
+            return;
+        } else {
+            invocation.source().sendMessage(AuthUtils.color("§cUsage: §e/" + invocation.alias() + " " + (invocation.alias().equalsIgnoreCase("forcedebug") ? "" : "debug ") + "[on|off|toggle|status]"));
+            return;
+        }
+
+        boolean saved = plugin.setDebugMode(target);
+        if (saved) {
+            invocation.source().sendMessage(AuthUtils.color("§a[BharatLogin] Debug mode has been " + (target ? "§2§lENABLED" : "§c§lDISABLED") + " §aand updated in §econfig.yml§a."));
+        } else {
+            invocation.source().sendMessage(AuthUtils.color("§6[BharatLogin] Debug mode set to " + (target ? "§aENABLED" : "§cDISABLED") + " §6in memory, but failed to write to §econfig.yml§6!"));
         }
     }
 

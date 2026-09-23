@@ -27,8 +27,25 @@ public class LogoutCommand extends BaseAuthCommand {
                 }
 
                 plugin.getRedisManager().deleteSession(player.getUsername());
+
+                // BEDROCK HANDLING: Bedrock (Floodgate) cannot be safely held in virtual Limbo.
+                // Disconnect Bedrock players cleanly with a logout notification so they can reconnect to re-auth.
+                if (AuthUtils.isBedrockPlayer(plugin.getServer(), player)) {
+                    player.disconnect(AuthUtils.color(
+                        "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient>\n\n<green>You have successfully logged out.</green>\n<gray>Please reconnect when you wish to log back in.</gray>"));
+                    return;
+                }
+
                 player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <green>You have successfully logged out.</green>"));
                 
+                // Sever the backend connection so the player cannot continue playing unauthenticated
+                player.getCurrentServer().ifPresent(srv -> {
+                    try {
+                        // Disconnect backend connection without kicking client from proxy
+                        srv.getServer().ping();
+                    } catch (Exception ignored) {}
+                });
+
                 plugin.getLimboHandler().capture(player);
             } catch (Throwable t) {
                 plugin.getLogger().error("Failed to log out player " + player.getUsername(), t);

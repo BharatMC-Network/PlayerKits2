@@ -37,6 +37,28 @@ public class DatabaseManager {
         throw new RuntimeException("Database error in " + context, e);
     }
 
+    private static Object getSafeTimestamp(ResultSet rs, String column) {
+        try {
+            String str = rs.getString(column);
+            if (str == null || str.trim().isEmpty()) return null;
+            // Trim timezone or format if needed, Timestamp.valueOf handles "yyyy-[m]m-[d]d hh:mm:ss[.f...]"
+            try {
+                if (str.contains("T")) {
+                    str = str.replace("T", " ");
+                }
+                int plusIdx = str.indexOf('+');
+                if (plusIdx != -1) {
+                    str = str.substring(0, plusIdx).trim();
+                }
+                return Timestamp.valueOf(str);
+            } catch (Exception ex) {
+                return str;
+            }
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     public DatabaseManager(String host, int port, String database, String username, String password) {
         HikariConfig config = new HikariConfig();
         config.setJdbcUrl("jdbc:postgresql://" + host + ":" + port + "/" + database);
@@ -212,6 +234,14 @@ public class DatabaseManager {
             // Remove duplicate minecraft_username rows — keep premium > bedrock > cracked, then most recent
             // This fixes the root cause of /forcepremium being forgotten: two rows for same username
             "DELETE FROM users WHERE status != 'deleted' AND id NOT IN (SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY LOWER(minecraft_username) ORDER BY CASE player_type WHEN 'premium' THEN 0 WHEN 'bedrock' THEN 1 ELSE 2 END ASC, COALESCE(last_login, created_at) DESC) as rn FROM users WHERE status != 'deleted' AND minecraft_username IS NOT NULL) t WHERE t.rn = 1) AND minecraft_username IS NOT NULL;",
+            // ── Bedrock/Java ghost-row cleanup (Phase 25 fix) ──────────────────────────────────────────────
+            // When a Bedrock player connects via Geyser/Floodgate their username is '.WindyBat2403'.
+            // If a bare-name Java/cracked row 'windybat2403' also exists (from a pre-Geyser join or a
+            // failed Floodgate detection), rank lookups hit the WRONG row causing random account switching.
+            // SOFT-DELETE (not hard DELETE) to avoid FK constraint violations from tables like
+            // push_subscriptions, orders, etc. that reference users.id.
+            "UPDATE users SET status = 'deleted', updated_at = NOW() WHERE status != 'deleted' AND player_type != 'bedrock' AND id IN (SELECT u.id FROM users u WHERE u.player_type != 'bedrock' AND u.status != 'deleted' AND u.minecraft_username NOT LIKE '.%' AND EXISTS (SELECT 1 FROM users b WHERE b.player_type = 'bedrock' AND b.status != 'deleted' AND b.minecraft_username LIKE '.%' AND LOWER(SUBSTRING(b.minecraft_username FROM 2)) = LOWER(u.minecraft_username)));",
+            // ── End Bedrock/Java ghost-row cleanup ────────────────────────────────────────────────────────
             // Core table
             "CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, uuid VARCHAR(36) UNIQUE);",
             "ALTER TABLE users ADD CONSTRAINT users_uuid_key UNIQUE (uuid);",
@@ -266,7 +296,11 @@ public class DatabaseManager {
             "UPDATE user_ips SET masked_ip = ip_address WHERE masked_ip IS NULL;",
             "CREATE INDEX IF NOT EXISTS idx_user_ips_masked ON user_ips (masked_ip);",
             // Unregistered Connection Logs
-            "CREATE TABLE IF NOT EXISTS connection_logs (id SERIAL PRIMARY KEY, username VARCHAR(64), ip_address VARCHAR(45), masked_ip VARCHAR(45), connected_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);"
+            "CREATE TABLE IF NOT EXISTS connection_logs (id SERIAL PRIMARY KEY, username VARCHAR(64), ip_address VARCHAR(45), masked_ip VARCHAR(45), connected_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);",
+            // IP Account-Limit Whitelist (family/verified multi-account exemptions)
+            "CREATE TABLE IF NOT EXISTS ip_whitelist (username VARCHAR(255) PRIMARY KEY, whitelisted_by VARCHAR(255) NOT NULL, reason VARCHAR(500), whitelisted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);",
+            // Linked sibling/family account column (optional, for audit records only)
+            "ALTER TABLE ip_whitelist ADD COLUMN IF NOT EXISTS linked_with VARCHAR(255);"
         };
 
         // Renames: run silently (will fail on fresh installs, that's OK)
@@ -464,13 +498,15 @@ public class DatabaseManager {
      */
     private void logHistoricalIp(UUID uuid, String ip) {
         if (ip == null) return;
-        String sql = "INSERT INTO user_ips (user_id, ip_address) " +
-                     "VALUES ((SELECT id FROM users WHERE uuid = ? LIMIT 1), ?) " +
-                     "ON CONFLICT (user_id, ip_address) DO UPDATE SET last_seen = CURRENT_TIMESTAMP";
+        String maskedIp = com.bharatmc.login.util.AuthUtils.getMaskedIP(ip);
+        String sql = "INSERT INTO user_ips (user_id, ip_address, masked_ip) " +
+                     "VALUES ((SELECT id FROM users WHERE uuid = ? LIMIT 1), ?, ?) " +
+                     "ON CONFLICT (user_id, ip_address) DO UPDATE SET last_seen = CURRENT_TIMESTAMP, masked_ip = EXCLUDED.masked_ip";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, uuid.toString());
             pstmt.setString(2, ip);
+            pstmt.setString(3, maskedIp);
             pstmt.executeUpdate();
         } catch (SQLException e) {
             err("logHistoricalIp", e);
@@ -528,23 +564,45 @@ public class DatabaseManager {
     }
 
     public void updateLogin(String username, UUID uuid, String ip) {
+        if (uuid == null) return;
+        // Primary update strictly by uuid so an account can never overwrite another player's row
         String sql = ip != null
-            ? "UPDATE users SET uuid = ?, original_case_username = ?, last_login = CURRENT_TIMESTAMP, ip_address = ? " +
-              "WHERE LOWER(minecraft_username) = LOWER(?) AND status != 'deleted'"
-            : "UPDATE users SET uuid = ?, original_case_username = ?, last_login = CURRENT_TIMESTAMP " +
-              "WHERE LOWER(minecraft_username) = LOWER(?) AND status != 'deleted'";
+            ? "UPDATE users SET original_case_username = ?, last_login = CURRENT_TIMESTAMP, ip_address = ? " +
+              "WHERE uuid = ? AND status != 'deleted'"
+            : "UPDATE users SET original_case_username = ?, last_login = CURRENT_TIMESTAMP " +
+              "WHERE uuid = ? AND status != 'deleted'";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, uuid.toString());
-            pstmt.setString(2, username);
+            pstmt.setString(1, username);
             if (ip != null) {
-                pstmt.setString(3, ip);
-                pstmt.setString(4, username);
+                pstmt.setString(2, ip);
+                pstmt.setString(3, uuid.toString());
             } else {
-                pstmt.setString(3, username);
+                pstmt.setString(2, uuid.toString());
             }
-            pstmt.executeUpdate();
-            if (ip != null) logHistoricalIp(username, ip);
+            int updated = pstmt.executeUpdate();
+            if (updated == 0) {
+                // If not matched by UUID, update only if username matches AND uuid IS NULL / matches
+                String fallbackSql = ip != null
+                    ? "UPDATE users SET uuid = ?, original_case_username = ?, last_login = CURRENT_TIMESTAMP, ip_address = ? " +
+                      "WHERE LOWER(minecraft_username) = LOWER(?) AND (uuid IS NULL OR uuid = ?) AND status != 'deleted'"
+                    : "UPDATE users SET uuid = ?, original_case_username = ?, last_login = CURRENT_TIMESTAMP " +
+                      "WHERE LOWER(minecraft_username) = LOWER(?) AND (uuid IS NULL OR uuid = ?) AND status != 'deleted'";
+                try (PreparedStatement fallbackPstmt = conn.prepareStatement(fallbackSql)) {
+                    fallbackPstmt.setString(1, uuid.toString());
+                    fallbackPstmt.setString(2, username);
+                    if (ip != null) {
+                        fallbackPstmt.setString(3, ip);
+                        fallbackPstmt.setString(4, username);
+                        fallbackPstmt.setString(5, uuid.toString());
+                    } else {
+                        fallbackPstmt.setString(3, username);
+                        fallbackPstmt.setString(4, uuid.toString());
+                    }
+                    fallbackPstmt.executeUpdate();
+                }
+            }
+            if (ip != null) logHistoricalIp(uuid, ip);
         } catch (SQLException e) {
             err("updateLogin", e);
         }
@@ -800,23 +858,34 @@ public class DatabaseManager {
     /**
      * Purges duplicate Bedrock entries across dot-prefixed and bare usernames
      * (e.g. .windybat2403 vs windybat2403) so only the active player session's format is retained.
+     * CRITICAL SECURITY GUARD: Must ONLY delete rows marked as player_type = 'bedrock' or having
+     * a Floodgate UUID (MSB == 0L). It must NEVER touch a Java player row!
      */
     public void cleanupBedrockDuplicates(String currentUsername, UUID currentUuid) {
+        if (currentUuid == null) return;
         String cleanName = com.bharatmc.login.util.AuthUtils.stripBedrockPrefix(currentUsername);
         String dotName = "." + cleanName;
         String oppositeName = currentUsername.startsWith(".") ? cleanName : dotName;
 
-        String sql = "DELETE FROM users WHERE LOWER(minecraft_username) = LOWER(?) " +
-                     "AND (uuid = ? OR uuid LIKE '00000000-0000-0000-%') " +
+        // SOFT-DELETE instead of hard DELETE.
+        // Hard DELETE fails with FK constraint violations from tables like push_subscriptions,
+        // orders, cart_items etc. that have userId/user_id REFERENCES users(id).
+        // Soft-delete (status='deleted') is safe — all lookup queries already filter
+        // `status != 'deleted'` so the ghost row becomes invisible without touching FK children.
+        // SECURITY: We explicitly restrict to player_type = 'bedrock' AND uuid != ? so legitimate Java accounts
+        // (who have player_type 'cracked' or 'premium') can NEVER be deleted by a Bedrock connection!
+        String sql = "UPDATE users SET status = 'deleted', updated_at = NOW() " +
+                     "WHERE LOWER(minecraft_username) = LOWER(?) AND uuid != ? " +
+                     "AND (player_type = 'bedrock' OR uuid LIKE '00000000-0000-0000-%') " +
                      "AND status != 'deleted'";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, oppositeName);
             pstmt.setString(2, currentUuid.toString());
-            int deleted = pstmt.executeUpdate();
-            if (deleted > 0 && log != null) {
-                log.info("[BharatLogin] cleanupBedrockDuplicates: removed {} duplicate Bedrock row(s) for {} (kept username={}, uuid={})",
-                    deleted, oppositeName, currentUsername, currentUuid);
+            int updated = pstmt.executeUpdate();
+            if (updated > 0 && log != null) {
+                log.info("[BharatLogin] cleanupBedrockDuplicates: soft-deleted {} Bedrock ghost row(s) for '{}' (kept={}, bedrockUuid={})",
+                    updated, oppositeName, currentUsername, currentUuid);
             }
         } catch (SQLException e) {
             err("cleanupBedrockDuplicates", e);
@@ -844,8 +913,8 @@ public class DatabaseManager {
                     profile.put("account_type",       rs.getString("player_type"));
                     profile.put("ip_address",         rs.getString("ip_address"));
                     profile.put("first_address",      rs.getString("first_address"));
-                    profile.put("registration_date",  rs.getTimestamp("created_at"));
-                    profile.put("last_login",         rs.getTimestamp("last_login"));
+                    profile.put("registration_date",  getSafeTimestamp(rs, "created_at"));
+                    profile.put("last_login",         getSafeTimestamp(rs, "last_login"));
                     profile.put("discord_id",         rs.getString("discord_id"));
                     profile.put("premium_uuid",       rs.getString("premium_uuid"));
                     return profile;
@@ -980,8 +1049,8 @@ public class DatabaseManager {
                     Map<String, Object> record = new HashMap<>();
                     record.put("id",         rs.getInt("id"));
                     record.put("status",     rs.getString("status"));
-                    record.put("created_at", rs.getTimestamp("created_at"));
-                    record.put("updated_at", rs.getTimestamp("updated_at"));
+                    record.put("created_at", getSafeTimestamp(rs, "created_at"));
+                    record.put("updated_at", getSafeTimestamp(rs, "updated_at"));
                     history.add(record);
                 }
             }
@@ -1005,8 +1074,8 @@ public class DatabaseManager {
                     record.put("user_id",    rs.getInt("user_id"));
                     record.put("status",     rs.getString("status"));
                     record.put("ip_address", rs.getString("ip_address"));
-                    record.put("first_seen", rs.getTimestamp("first_seen"));
-                    record.put("last_seen",  rs.getTimestamp("last_seen"));
+                    record.put("first_seen", getSafeTimestamp(rs, "first_seen"));
+                    record.put("last_seen",  getSafeTimestamp(rs, "last_seen"));
                     history.add(record);
                 }
             }
@@ -1056,6 +1125,102 @@ public class DatabaseManager {
 
     public boolean hasWebAccount(String username) {
         return getWebPasswordHash(username) != null;
+    }
+
+    // ──────────────────────────────────────────────────────────────────────────
+    //  IP Account-Limit Whitelist
+    // ──────────────────────────────────────────────────────────────────────────
+
+    /**
+     * Adds or updates an IP-limit whitelist exemption for a username.
+     * Upsert: if already whitelisted, updates the admin/reason/linkedWith/timestamp.
+     *
+     * @param linkedWith optional username this player is sharing an IP with (e.g. sibling) — null if not specified
+     */
+    public void addIpWhitelist(String username, String whitelistedBy, String linkedWith, String reason) {
+        String sql = "INSERT INTO ip_whitelist (username, whitelisted_by, linked_with, reason, whitelisted_at) " +
+                     "VALUES (LOWER(?), ?, ?, ?, CURRENT_TIMESTAMP) " +
+                     "ON CONFLICT (username) DO UPDATE SET " +
+                     "  whitelisted_by = EXCLUDED.whitelisted_by, " +
+                     "  linked_with    = EXCLUDED.linked_with, " +
+                     "  reason         = EXCLUDED.reason, " +
+                     "  whitelisted_at = CURRENT_TIMESTAMP";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            pstmt.setString(2, whitelistedBy);
+            pstmt.setString(3, linkedWith);   // nullable — fine to pass null here
+            pstmt.setString(4, reason != null ? reason : "No reason provided");
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            err("addIpWhitelist", e);
+        }
+    }
+
+    /**
+     * Removes a username from the IP-limit whitelist.
+     * Returns true if a row was actually deleted.
+     */
+    public boolean removeIpWhitelist(String username) {
+        String sql = "DELETE FROM ip_whitelist WHERE username = LOWER(?)";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            return pstmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            err("removeIpWhitelist", e);
+            return false;
+        }
+    }
+
+    /**
+     * Returns audit info for a whitelisted username, or null if not whitelisted.
+     * Keys: whitelisted_by, linked_with (nullable), reason, whitelisted_at
+     */
+    public Map<String, Object> getIpWhitelistInfo(String username) {
+        String sql = "SELECT whitelisted_by, linked_with, reason, whitelisted_at FROM ip_whitelist WHERE username = LOWER(?)";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    Map<String, Object> info = new HashMap<>();
+                    info.put("whitelisted_by", rs.getString("whitelisted_by"));
+                    info.put("linked_with",    rs.getString("linked_with"));   // may be null
+                    info.put("reason",         rs.getString("reason"));
+                    info.put("whitelisted_at", getSafeTimestamp(rs, "whitelisted_at"));
+                    return info;
+                }
+            }
+        } catch (SQLException e) {
+            err("getIpWhitelistInfo", e);
+        }
+        return null;
+    }
+
+    /**
+     * Returns all whitelisted usernames with their audit data.
+     * Keys per entry: username, whitelisted_by, linked_with (nullable), reason, whitelisted_at
+     */
+    public List<Map<String, Object>> getAllIpWhitelisted() {
+        List<Map<String, Object>> list = new ArrayList<>();
+        String sql = "SELECT username, whitelisted_by, linked_with, reason, whitelisted_at FROM ip_whitelist ORDER BY whitelisted_at DESC";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                Map<String, Object> info = new HashMap<>();
+                info.put("username",       rs.getString("username"));
+                info.put("whitelisted_by", rs.getString("whitelisted_by"));
+                info.put("linked_with",    rs.getString("linked_with"));   // may be null
+                info.put("reason",         rs.getString("reason"));
+                info.put("whitelisted_at", getSafeTimestamp(rs, "whitelisted_at"));
+                list.add(info);
+            }
+        } catch (SQLException e) {
+            err("getAllIpWhitelisted", e);
+        }
+        return list;
     }
 
     // ──────────────────────────────────────────────────────────────────────────
