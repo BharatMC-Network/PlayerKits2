@@ -51,8 +51,23 @@ public class Modern26xProtocolAdapter extends AbstractProtocolAdapter {
     }
 
     @Override
+    public int getCenterChunkPacketId() {
+        return 0x5E;
+    }
+
+    @Override
+    public int getLevelChunkPacketId() {
+        return 0x2D;
+    }
+
+    @Override
     public int getPlayerPositionAndLookPacketId() {
         return 0x48;
+    }
+
+    @Override
+    public int getChangeGameStatePacketId() {
+        return 0x29;
     }
 
     @Override
@@ -71,7 +86,7 @@ public class Modern26xProtocolAdapter extends AbstractProtocolAdapter {
         writer.writeVarInt(0);               // dimension registry index
         writer.writeString("minecraft:overworld"); // levelName
         writer.writeLong(0L);                // hashedSeed
-        writer.writeByte(3);                 // gamemode (3 = spectator)
+        writer.writeByte(1);                 // gamemode (1 = creative)
         writer.writeByte(-1);                // previousGamemode (-1 = none)
         writer.writeBoolean(false);          // isDebug
         writer.writeBoolean(true);           // isFlat
@@ -86,14 +101,14 @@ public class Modern26xProtocolAdapter extends AbstractProtocolAdapter {
     public ByteBuf createPlayerPositionAndLook(int teleportId) {
         PacketWriter writer = new PacketWriter(getPlayerPositionAndLookPacketId());
         writer.writeDouble(0.5);             // X
-        writer.writeDouble(400.0);           // Y
+        writer.writeDouble(64.0);           // Y
         writer.writeDouble(0.5);             // Z
         writer.writeDouble(0.0);             // delta X
         writer.writeDouble(0.0);             // delta Y
         writer.writeDouble(0.0);             // delta Z
         writer.writeFloat(0.0f);             // Yaw
         writer.writeFloat(0.0f);             // Pitch
-        writer.writeInt(0x08);               // flags: 32-bit int (0x08 = relative Y)
+        writer.writeInt(0x00);               // flags: 32-bit int (0x00 = absolute)
         writer.writeVarInt(teleportId);
         return writer.build();
     }

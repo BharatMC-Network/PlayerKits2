@@ -30,8 +30,8 @@ public class PlayerTrackingListener {
         Player player = event.getPlayer();
         String serverName = event.getServer().getServerInfo().getName();
 
-        // Ignore virtual Limbo dummy connections so limbo state doesn't overwrite real location
-        if ("auth-limbo-dummy".equalsIgnoreCase(serverName)) {
+        // Ignore virtual Limbo connections so limbo state doesn't overwrite real location
+        if ("auth-limbo".equalsIgnoreCase(serverName)) {
             return;
         }
 
@@ -46,7 +46,7 @@ public class PlayerTrackingListener {
         String playerType = getPlayerType(player);
 
         String previousServerName = event.getPreviousServer().map(s -> s.getServerInfo().getName()).orElse(null);
-        boolean isFromLimbo = previousServerName != null && previousServerName.equalsIgnoreCase("auth-limbo-dummy");
+        boolean isFromLimbo = previousServerName != null && previousServerName.equalsIgnoreCase("auth-limbo");
         String action = (event.getPreviousServer().isPresent() && !isFromLimbo) ? "server_switch" : "login";
 
         sendPlayerUpdate(player, serverName, action, playerType, null, previousServerName);

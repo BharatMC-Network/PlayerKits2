@@ -3,6 +3,7 @@
 debug: false
 
 use-limbo: true
+embedded-auth-limbo: true
 
 api:
   url: "https://api.bharatmc.net"

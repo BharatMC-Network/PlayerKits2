@@ -10,7 +10,6 @@ and how to safely set up PostgreSQL without exposing other network databases.
 --------------------------------------------------------------------------------
 - Java 21 or Java 25 Runtime (matches Velocity 4.1.x+)
 - Velocity Proxy (Velocity-CTD recommended)
-- LimboAPI (1.1.27-SNAPSHOT or newer for Velocity 4.x)
 - PostgreSQL Server 14+
 - Redis Server 6+
 
@@ -116,13 +115,12 @@ security:
 --------------------------------------------------------------------------------
 4. FIRST BOOT & VERIFICATION
 --------------------------------------------------------------------------------
-1. Put 'limboapi-1.1.27-SNAPSHOT.jar' and 'bharatmc-login-5.0.jar' into
-   your Velocity proxy 'plugins/' folder.
+1. Put 'bharatmc-login-5.0.0-all.jar' into your Velocity proxy 'plugins/' folder.
 2. Start the proxy.
 3. Check the console logs:
    - [BharatLogin] Connected to PostgreSQL.
    - [BharatLogin] Connected to Redis.
-   - LimboHandler registered virtual Limbo server.
-4. Try joining with an unauthenticated client. You will spawn into Limbo
+   - [BharatLogin] EmbeddedAuthServer started on 127.0.0.1:25590 (registered as 'auth-limbo')
+4. Try joining with an unauthenticated client. You will spawn into embedded auth-limbo
    prompting '/register <password>' or '/login <password>'.
 ================================================================================

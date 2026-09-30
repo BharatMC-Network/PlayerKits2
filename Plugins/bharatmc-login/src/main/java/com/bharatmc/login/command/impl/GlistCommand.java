@@ -59,7 +59,7 @@ public class GlistCommand implements SimpleCommand {
                     playerNames));
         }
 
-        // 2. Handle players not yet counted (includes LimboAPI virtual-server players)
+        // 2. Handle players not yet counted (e.g. auth-limbo players)
         //    Separate into two buckets:
         //      a) Authenticated but on a virtual/limbo server  → group under server name or "In-Game"
         //      b) Genuinely authenticating (no Redis session)  → [Authenticating]
@@ -75,7 +75,6 @@ public class GlistCommand implements SimpleCommand {
 
             if (isAuthenticated) {
                 // They are authenticated — try to get their current server name
-                // (may be a LimboAPI virtual server not in getAllServers())
                 String serverName = p.getCurrentServer()
                         .map(conn -> conn.getServerInfo().getName())
                         .orElse("In-Game");

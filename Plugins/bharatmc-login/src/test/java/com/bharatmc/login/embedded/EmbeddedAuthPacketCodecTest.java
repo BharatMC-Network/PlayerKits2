@@ -578,4 +578,191 @@ public class EmbeddedAuthPacketCodecTest {
 
         channel.close();
     }
+    // ─────────────────────────────────────────────────────────────────────────────
+    // SetDefaultSpawnPosition regression tests
+    // ─────────────────────────────────────────────────────────────────────────────
+
+    /**
+     * Regression test for the live 1.21.11 DecoderException.
+     *
+     * <p><b>Root cause:</b> Pre-fix, {@code createSpawnPosition()} emitted
+     * {@code [Long packedPos][Float angle]} for all 1.17+ protocols.
+     * Minecraft 1.21.9+ changed the packet format to
+     * {@code [String dimension][Long packedPos][Float yaw][Float pitch]}.
+     * The 1.21.11 client tried to read the Long's high bits as a VarInt string
+     * length for the dimension field, got a garbage value, and threw
+     * {@code DecoderException: Failed to decode packet 'clientbound/minecraft:set_default_spawn_position'}.
+     *
+     * <p><b>Verifications:</b>
+     * <ul>
+     *   <li>Packet ID == 0x5F (resolved from Modern12111ProtocolAdapter)</li>
+     *   <li>Field 1 (String): "minecraft:overworld"</li>
+     *   <li>Field 2 (Long): packed BlockPos(0, 400, 0) = 0x0000_0190_0000_0000L</li>
+     *   <li>Field 3 (Float): yaw == 0.0f</li>
+     *   <li>Field 4 (Float): pitch == 0.0f (absent in pre-1.21.9 format!)</li>
+     *   <li>ZERO remaining bytes after reading all fields</li>
+     * </ul>
+     */
+    @Test
+    @DisplayName("SetDefaultSpawnPosition 1.21.11 (protocol 774): correct 1.21.9+ wire format [String dim][Long pos][Float yaw][Float pitch]")
+    public void testSetDefaultSpawnPosition_1_21_11() {
+        com.velocitypowered.api.network.ProtocolVersion v = com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_21_11;
+
+        ByteBuf buf = EmbeddedAuthPacketCodec.createSpawnPosition(v);
+        try {
+            PacketReader reader = new PacketReader(buf);
+
+            // 1. Verify packet ID == 0x5F (Modern12111ProtocolAdapter.getSpawnPositionPacketId)
+            int packetId = reader.readVarInt();
+            assertEquals(0x5F, packetId,
+                    "SetDefaultSpawnPosition packet ID for 1.21.11 must be 0x5F");
+
+            // 2. Read dimension String — must be "minecraft:overworld"
+            //    [VarInt strLen][UTF-8 bytes]
+            String dimension = reader.readString();
+            assertEquals("minecraft:overworld", dimension,
+                    "1.21.9+ format requires dimension identifier as first field");
+
+            // 3. Read packed BlockPos Long — X=0, Y=400, Z=0
+            //    1.14+ packing: bits 63..38 = X(26), 37..12 = Z(26), 11..0 = Y(12)
+            //    For (0,400,0): val = 0 | 0 | 400 = 0x0000_0000_0000_0190L
+            long packedPos = reader.readLong();
+            long expectedPos = ((long) 400 & 0xFFF); // X=0, Z=0 → only Y bits
+            assertEquals(expectedPos, packedPos,
+                    "PackedPos for (0,400,0) must encode Y=400 in the low 12 bits");
+
+            // 4. Read yaw Float
+            float yaw = reader.readFloat();
+            assertEquals(0.0f, yaw, 0.0001f, "Yaw must be 0.0f");
+
+            // 5. Read pitch Float — THIS IS THE NEW FIELD added in 1.21.9
+            float pitch = reader.readFloat();
+            assertEquals(0.0f, pitch, 0.0001f, "Pitch must be 0.0f (new field in 1.21.9+)");
+
+            // 6. Zero trailing bytes — a non-zero value means extra/missing fields
+            assertEquals(0, buf.readableBytes(),
+                    "ZERO trailing bytes required: any residual means a field count mismatch");
+        } finally {
+            buf.release();
+        }
+    }
+
+    /**
+     * Guards that the pre-1.21.9 two-field format [{@code Long pos}{@code Float angle}]
+     * is still correctly emitted for 1.21.1 (protocol 767) and has NOT been broken
+     * by the 1.21.9+ branch introduced to fix the live DecoderException.
+     */
+    @Test
+    @DisplayName("SetDefaultSpawnPosition 1.21.1 (protocol 767): old format [Long packedPos][Float angle] — no dimension, no pitch")
+    public void testSetDefaultSpawnPosition_pre1219() {
+        com.velocitypowered.api.network.ProtocolVersion v = com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_21;
+
+        ByteBuf buf = EmbeddedAuthPacketCodec.createSpawnPosition(v);
+        try {
+            PacketReader reader = new PacketReader(buf);
+
+            // 1. Packet ID == 0x56 for 1.21.1
+            int packetId = reader.readVarInt();
+            assertEquals(0x56, packetId,
+                    "SetDefaultSpawnPosition packet ID for 1.21.1 must be 0x56");
+
+            // 2. Packed BlockPos Long — X=0, Y=400, Z=0
+            long packedPos = reader.readLong();
+            long expectedPos = ((long) 400 & 0xFFF);
+            assertEquals(expectedPos, packedPos,
+                    "PackedPos for (0,400,0) must encode Y=400 in the low 12 bits");
+
+            // 3. Angle/yaw Float (single float, no pitch in pre-1.21.9 format)
+            float angle = reader.readFloat();
+            assertEquals(0.0f, angle, 0.0001f, "Angle must be 0.0f");
+
+            // 4. Zero trailing bytes — pitch must NOT be present for 1.21.1
+            assertEquals(0, buf.readableBytes(),
+                    "Pre-1.21.9 format must have ZERO trailing bytes — pitch must NOT be emitted");
+        } finally {
+            buf.release();
+        }
+    }
+
+    /**
+     * Guards the 1.21.9+ branch also applies correctly to 1.21.9 itself (protocol 773),
+     * the first version with the new GlobalPos format.
+     */
+    @Test
+    @DisplayName("SetDefaultSpawnPosition 1.21.9 (protocol 773): first version with [String dim][Long pos][Float yaw][Float pitch]")
+    public void testSetDefaultSpawnPosition_1_21_9_boundary() {
+        com.velocitypowered.api.network.ProtocolVersion v = com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_21_9;
+
+        ByteBuf buf = EmbeddedAuthPacketCodec.createSpawnPosition(v);
+        try {
+            PacketReader reader = new PacketReader(buf);
+
+            // Skip packet ID (we just verify the payload shape at the boundary)
+            reader.readVarInt();
+
+            // Must start with a String (dimension), not a Long
+            // If the old format were used, readString() would read garbage from the Long's bytes
+            String dimension = reader.readString();
+            assertEquals("minecraft:overworld", dimension,
+                    "1.21.9 is the first version that must include the dimension identifier");
+
+            long packedPos = reader.readLong();
+            assertEquals(((long) 400 & 0xFFF), packedPos, "Packed pos Y=400");
+
+            float yaw = reader.readFloat();
+            assertEquals(0.0f, yaw, 0.0001f);
+
+            float pitch = reader.readFloat();
+            assertEquals(0.0f, pitch, 0.0001f);
+
+            assertEquals(0, buf.readableBytes(), "Zero trailing bytes at 1.21.9 boundary");
+        } finally {
+            buf.release();
+        }
+    }
+
+    @Test
+    @DisplayName("1.21.11 SpawnEntity payload length and lpVec3 zero velocity")
+    void testSpawnEntity12111_lpVec3_zero() {
+        com.velocitypowered.api.network.ProtocolVersion version12111 = com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_21_11;
+        int packetId = 0x01;
+        ByteBuf buf = com.bharatmc.login.embedded.protocol.PresentationPacketBuilder.createItemFrameSpawnPacket(
+                version12111, packetId, 5000, 10.5, 64.0, 10.5, 2);
+
+        try {
+            PacketReader reader = new PacketReader(buf);
+            
+            // The packetId might be preceded by length in some cases, but PacketWriter doesn't write length! 
+            // Wait, PacketWriter only writes packetId, no length prefix.
+            int id = reader.readVarInt();
+            assertEquals(packetId, id);
+
+            int entityId = reader.readVarInt();
+            assertEquals(5000, entityId);
+            
+            reader.readUuid(); // objectUUID
+            int type = reader.readVarInt();
+            assertEquals(73, type); // Item Frame
+            
+            assertEquals(10.5, buf.readDouble());
+            assertEquals(64.0, buf.readDouble());
+            assertEquals(10.5, buf.readDouble());
+            
+            // lpVec3 velocity (zero should be 1 byte: 0x00)
+            byte velocityByte = buf.readByte();
+            assertEquals((byte) 0x00, velocityByte);
+            
+            // Pitch, Yaw, HeadPitch
+            buf.readByte();
+            buf.readByte();
+            buf.readByte();
+            
+            // Object Data
+            reader.readVarInt();
+            
+            assertEquals(0, buf.readableBytes(), "Zero trailing bytes in SpawnEntity 1.21.11");
+        } finally {
+            buf.release();
+        }
+    }
 }

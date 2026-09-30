@@ -20,6 +20,7 @@ import com.velocitypowered.proxy.protocol.packet.ServerboundCookieResponsePacket
 import com.velocitypowered.proxy.protocol.packet.ServerLoginSuccessPacket;
 import com.velocitypowered.proxy.protocol.packet.config.FinishedUpdatePacket;
 import com.velocitypowered.proxy.protocol.packet.config.KnownPacksPacket;
+import com.bharatmc.login.embedded.protocol.ProtocolAdapter;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandlerContext;
@@ -34,6 +35,13 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
+
+import com.mojang.brigadier.tree.RootCommandNode;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.velocitypowered.proxy.protocol.packet.AvailableCommandsPacket;
+
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
 
 /**
  * Handles a single protocol session from Velocity to the embedded limbo backend.
@@ -91,6 +99,16 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
     // -------------------------------------------------------------------------
     // Constructor + accessors
     // -------------------------------------------------------------------------
+    private static MethodHandle ROOT_NODE_FIELD;
+
+    static {
+        try {
+            ROOT_NODE_FIELD = MethodHandles.privateLookupIn(AvailableCommandsPacket.class, MethodHandles.lookup())
+                    .findSetter(AvailableCommandsPacket.class, "rootNode", RootCommandNode.class);
+        } catch (Exception e) {
+            LOGGER.error("Failed to lookup rootNode setter in AvailableCommandsPacket", e);
+        }
+    }
 
     public EmbeddedAuthSession(Channel channel, EmbeddedAuthServer server) {
         this.channel = channel;
@@ -407,19 +425,193 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
     // -------------------------------------------------------------------------
 
     private void enterPlay(ChannelHandlerContext ctx) {
-        LOGGER.debug("[EmbeddedAuth] Entering PLAY state for {} (protocol={})", username, protocolVersion);
-        // Dynamic packet generation for JoinGame, PlayerAbilities, SpawnPosition, SynchronizePlayerPosition
-        // using player's negotiated protocol version and Velocity's StateRegistry.
-        ctx.write(EmbeddedAuthPacketCodec.createJoinGame(protocolVersion));
-        ctx.write(EmbeddedAuthPacketCodec.createPlayerAbilities(protocolVersion));
-        ctx.write(EmbeddedAuthPacketCodec.createSpawnPosition(protocolVersion));
-        ctx.write(EmbeddedAuthPacketCodec.createPlayerPositionAndLook(protocolVersion, 1));
+        LOGGER.info("[EmbeddedAuth] Entering PLAY state for {} (protocol={})", username, protocolVersion);
 
+        ProtocolAdapter adapter = EmbeddedAuthPacketCodec.getAdapter(protocolVersion);
+
+        // ── 1. JoinGame ─────────────────────────────────────────────────────────
+        ByteBuf joinGameBuf = EmbeddedAuthPacketCodec.createJoinGame(protocolVersion);
+        int joinGameId = adapter.getJoinGamePacketId();
+        LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=JoinGame packetId=0x{} byteLength={}",
+                Integer.toHexString(joinGameId).toUpperCase(), joinGameBuf.readableBytes());
+        ctx.write(joinGameBuf);
+
+        // ── 2. PlayerAbilities ───────────────────────────────────────────────────
+        ByteBuf abilitiesBuf = EmbeddedAuthPacketCodec.createPlayerAbilities(protocolVersion);
+        int abilitiesId = adapter.getPlayerAbilitiesPacketId();
+        LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=PlayerAbilities packetId=0x{} byteLength={}",
+                Integer.toHexString(abilitiesId).toUpperCase(), abilitiesBuf.readableBytes());
+        ctx.write(abilitiesBuf);
+
+        // ── 3. SetDefaultSpawnPosition ──────────────────────────────────────────
+        // 1.21.9+ wire: [String dimension][Long packedPos][Float yaw][Float pitch]
+        // 1.17–1.21.8:  [Long packedPos][Float angle]
+        // 1.14–1.16.5:  [Long packedPos]  (26X|26Z|12Y packing)
+        // 1.8–1.13.2:   [Long packedPos]  (26X|12Y|26Z packing)
+        // 1.7:           [Int X][Int Y][Int Z]
+        ByteBuf spawnPosBuf = EmbeddedAuthPacketCodec.createSpawnPosition(protocolVersion);
+        int spawnPosId = adapter.getSpawnPositionPacketId();
+        // Hex dump the raw payload bytes (skip the leading VarInt packetId)
+        ByteBuf spawnForHex = spawnPosBuf.duplicate();
+        com.velocitypowered.proxy.protocol.ProtocolUtils.readVarInt(spawnForHex); // skip packet ID varint
+        StringBuilder hexDump = new StringBuilder();
+        for (int i = spawnForHex.readerIndex(); i < spawnForHex.writerIndex(); i++) {
+            hexDump.append(String.format("%02X ", spawnForHex.getByte(i)));
+        }
+        boolean is1219Plus = protocolVersion != null
+                && protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9);
+        LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=SetDefaultSpawnPosition"
+                + " packetId=0x{} byteLength={} x=0 y=400 z=0 yaw=0.0 pitch={} dimension={} payload=[{}]",
+                Integer.toHexString(spawnPosId).toUpperCase(),
+                spawnPosBuf.readableBytes(),
+                is1219Plus ? "0.0" : "n/a",
+                is1219Plus ? "minecraft:overworld" : "n/a",
+                hexDump.toString().trim());
+        ctx.write(spawnPosBuf);
+
+        // ── 4. SynchronizePlayerPosition ────────────────────────────────────────
+        ByteBuf posAndLookBuf = EmbeddedAuthPacketCodec.createPlayerPositionAndLook(protocolVersion, 1);
+        int posAndLookId = adapter.getPlayerPositionAndLookPacketId();
+        LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=SynchronizePlayerPosition"
+                + " packetId=0x{} byteLength={} x=0.5 y=400.0 z=0.5 teleportId=1",
+                Integer.toHexString(posAndLookId).toUpperCase(), posAndLookBuf.readableBytes());
+        ctx.write(posAndLookBuf);
+
+        int chunksSent = 0;
+        // ── 4.5. Chunk Packets (1.18+) ──────────────────────────────────────────
+        // Without these, modern clients get stuck on "Loading terrain..."
+        if (protocolVersion != null && protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_18)) {
+            ByteBuf gameStateBuf = adapter.createStartWaitingForLevelChunks();
+            if (gameStateBuf != null) {
+                int gameStateId = adapter.getChangeGameStatePacketId();
+                LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=ChangeGameState(13,0)"
+                        + " packetId=0x{} byteLength={}",
+                        Integer.toHexString(gameStateId).toUpperCase(), gameStateBuf.readableBytes());
+                ctx.write(gameStateBuf);
+            }
+
+            ByteBuf centerChunkBuf = adapter.createSetCenterChunk();
+            int centerChunkId = adapter.getCenterChunkPacketId();
+            LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=SetCenterChunk"
+                    + " packetId=0x{} byteLength={} chunkX=0 chunkZ=0",
+                    Integer.toHexString(centerChunkId).toUpperCase(), centerChunkBuf.readableBytes());
+            ctx.write(centerChunkBuf);
+
+            int levelChunkId = adapter.getLevelChunkPacketId();
+            for (int cx = -1; cx <= 1; cx++) {
+                for (int cz = -1; cz <= 2; cz++) { // Cover Z=16
+                    ByteBuf levelChunkBuf = adapter.createEmptyChunk(cx, cz);
+                    ctx.write(levelChunkBuf);
+                    chunksSent++;
+                }
+            }
+            LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=LevelChunk"
+                    + " packetId=0x{} totalChunksSent={}",
+                    Integer.toHexString(levelChunkId).toUpperCase(), chunksSent);
+        }
+
+        // ── 4.6. Visual Presentation ──────────────────────────────────────────
+        com.bharatmc.login.embedded.presentation.AuthPresentationManager presentationManager = 
+            this.server.getCoordinator().getPlugin().getAuthPresentationManager();
+        if (presentationManager != null) {
+            byte[][][] tiles = presentationManager.getMapTiles();
+            if (tiles != null) {
+                try {
+                    int mapDataPacketId = adapter.getMapDataPacketId();
+                    int spawnEntityPacketId = adapter.getSpawnEntityPacketId();
+                    int entityMetadataPacketId = adapter.getEntityMetadataPacketId();
+                    
+                    if (mapDataPacketId != -1 && spawnEntityPacketId != -1 && entityMetadataPacketId != -1) {
+                        int mapIdOffset = 1000;
+                        int entityIdOffset = 5000;
+                        
+                        // Center is around x=0, y=64, z=0
+                        // Since player spawns at x=0.5, y=64, z=0.5 (Yaw=0, Pitch=0 -> looking South (+Z))
+                        // We place the maps at Z=16.0 (15.5 blocks away)
+                        double baseX = 0.5 - ((tiles[0].length * 1.0) / 2.0) + 0.5;
+                        double z = 16.0;
+                        double baseY = 64.0 + (tiles.length * 1.0) / 2.0;
+                        
+                        LOGGER.info("[Presentation Tracing] Player Spawn: (0.5, 64.0, 0.5) Yaw=0 Pitch=0");
+                        LOGGER.info("[Presentation Tracing] Billboard Center: (0.5, 64.0, {})", z);
+                        LOGGER.info("[Presentation Tracing] Billboard Dimensions: {} x {} tiles", tiles[0].length, tiles.length);
+                        LOGGER.info("[Presentation Tracing] Chunk coords sent: -1 to 1 X, -1 to 2 Z. Total: {}", chunksSent);
+                        
+                        // Sanity Check for 1.21.11 protocol collision (Hurt Animation is 0x29 in 1.21.11)
+                        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) {
+                            if (mapDataPacketId == 0x29) {
+                                LOGGER.error("[EmbeddedAuth] Sanity check failed! MapData is 0x29 on 1.21.2+ which is HurtAnimation! Aborting presentation to prevent kick.");
+                                return;
+                            }
+                        }
+
+                        for (int row = 0; row < tiles.length; row++) {
+                            for (int col = 0; col < tiles[row].length; col++) {
+                                int mapId = mapIdOffset++;
+                                int entityId = entityIdOffset++;
+                                
+                                ByteBuf mapBuf = com.bharatmc.login.embedded.protocol.PresentationPacketBuilder.createMapDataPacket(
+                                    protocolVersion, mapDataPacketId, mapId, tiles[row][col]);
+                                LOGGER.info("[EmbeddedAuth][TRACE-OUT] packet=MapData id=0x{} byteLength={} mapId={}", 
+                                    Integer.toHexString(mapDataPacketId).toUpperCase(), mapBuf.readableBytes(), mapId);
+                                ctx.write(mapBuf);
+                                
+                                // Facing North (so player looking South sees it)
+                                // In Minecraft, North is 2.
+                                int facing = 2; // North
+                                // Z=4, if facing North, it's on Z=4.0 block
+                                
+                                ByteBuf spawnBuf = com.bharatmc.login.embedded.protocol.PresentationPacketBuilder.createItemFrameSpawnPacket(
+                                    protocolVersion, spawnEntityPacketId, entityId, baseX + col, baseY - row, z, facing);
+                                LOGGER.info("[EmbeddedAuth][TRACE-OUT] packet=SpawnEntity id=0x{} byteLength={} entityId={}", 
+                                    Integer.toHexString(spawnEntityPacketId).toUpperCase(), spawnBuf.readableBytes(), entityId);
+                                ctx.write(spawnBuf);
+                                
+                                ByteBuf metaBuf = com.bharatmc.login.embedded.protocol.PresentationPacketBuilder.createItemFrameMetadataPacket(
+                                    protocolVersion, entityMetadataPacketId, entityId, mapId);
+                                LOGGER.info("[EmbeddedAuth][TRACE-OUT] packet=EntityMetadata id=0x{} byteLength={} entityId={}", 
+                                    Integer.toHexString(entityMetadataPacketId).toUpperCase(), metaBuf.readableBytes(), entityId);
+                                ctx.write(metaBuf);
+                            }
+                        }
+                        LOGGER.info("[Presentation Tracing] Number of map tiles/item frames spawned: {}", (tiles.length * tiles[0].length));
+                        LOGGER.info("[EmbeddedAuth] Sent visual presentation to {}", username);
+                    }
+                } catch (Exception e) {
+                    LOGGER.warn("[EmbeddedAuth] Failed to send visual presentation to " + username, e);
+                }
+            }
+        }
+
+
+        // ── 4.75. Declare Commands (Fixes 1.19+ client command red-text) ──────
+        try {
+            RootCommandNode<Object> rootNode = new RootCommandNode<>();
+            rootNode.addChild(LiteralArgumentBuilder.literal("login").build());
+            rootNode.addChild(LiteralArgumentBuilder.literal("register").build());
+            rootNode.addChild(LiteralArgumentBuilder.literal("l").build());
+            rootNode.addChild(LiteralArgumentBuilder.literal("reg").build());
+            rootNode.addChild(LiteralArgumentBuilder.literal("support").build());
+            
+            AvailableCommandsPacket commandsPacket = new AvailableCommandsPacket();
+            if (ROOT_NODE_FIELD != null) {
+                ROOT_NODE_FIELD.invoke(commandsPacket, rootNode);
+                LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=AvailableCommands (commands registered)");
+                ctx.write(commandsPacket);
+            }
+        } catch (Throwable t) {
+            LOGGER.warn("[EmbeddedAuth] Failed to send AvailableCommandsPacket: {}", t.getMessage());
+        }
+
+        // ── 5. SystemChat ────────────────────────────────────────────────────────
         // SystemChatPacket is a Velocity typed packet registered in PLAY clientbound;
         // MinecraftEncoder encodes it automatically with correct packet ID and formatting.
-        ctx.writeAndFlush(EmbeddedAuthPacketCodec.createSystemChatPacket(
-                protocolVersion,
-                net.kyori.adventure.text.Component.text("§aConnecting you to BharatMC Authentication...")))
+        com.velocitypowered.proxy.protocol.packet.chat.SystemChatPacket chatPacket =
+                EmbeddedAuthPacketCodec.createSystemChatPacket(
+                        protocolVersion,
+                        net.kyori.adventure.text.Component.text("§aConnecting you to BharatMC Authentication..."));
+        LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=SystemChat (typed, encoded by MinecraftEncoder)");
+        ctx.writeAndFlush(chatPacket)
                 .addListener(f -> {
                     if (!f.isSuccess()) {
                         this.closeReason = "failed to send initial play packets: " + f.cause();

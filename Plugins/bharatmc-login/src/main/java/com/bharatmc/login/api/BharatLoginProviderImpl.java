@@ -3,7 +3,6 @@ package com.bharatmc.login.api;
 import com.bharatmc.login.BharatLogin;
 import com.bharatmc.login.database.DatabaseManager;
 import com.bharatmc.login.database.RedisManager;
-import com.bharatmc.login.limbo.LimboHandler;
 import com.velocitypowered.api.proxy.Player;
 
 import java.util.UUID;
@@ -19,8 +18,7 @@ public class BharatLoginProviderImpl implements BharatLoginProvider {
 
     @Override
     public boolean isAuthenticated(UUID playerUuid) {
-        LimboHandler limbo = plugin.getLimboHandler();
-        if (limbo != null && limbo.isInLimbo(playerUuid)) {
+        if (plugin.isPlayerInLimbo(playerUuid)) {
             return false;
         }
         Optional<Player> player = (Optional<Player>) (Object) plugin.getServer().getPlayer(playerUuid);
@@ -45,8 +43,8 @@ public class BharatLoginProviderImpl implements BharatLoginProvider {
             if (plugin.getRedisManager() != null) {
                 plugin.getRedisManager().setSession(player.getUsername(), ipAddress, player.getUniqueId());
             }
-            if (plugin.getLimboHandler() != null && plugin.getLimboHandler().isInLimbo(playerUuid)) {
-                plugin.getLimboHandler().release(player);
+            if (plugin.isPlayerInLimbo(playerUuid)) {
+                com.bharatmc.login.util.RedirectUtil.releaseAndRedirect(player, plugin);
             }
         }
     }
@@ -57,8 +55,8 @@ public class BharatLoginProviderImpl implements BharatLoginProvider {
             plugin.getRedisManager().deleteSession(playerName);
         }
         Optional<Player> player = (Optional<Player>) (Object) plugin.getServer().getPlayer(playerName);
-        if (player.isPresent() && plugin.getLimboHandler() != null) {
-            plugin.getLimboHandler().capture(player.get());
+        if (player.isPresent()) {
+            plugin.captureToLimbo(player.get());
         }
     }
 

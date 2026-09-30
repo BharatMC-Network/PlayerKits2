@@ -77,6 +77,17 @@ public interface ProtocolAdapter {
     int getPlayerPositionAndLookPacketId();
 
     /**
+     * Clientbound packet ID for Set Center Chunk (Update View Position) in PLAY state.
+     * Introduced in 1.14. Required to exit "Loading terrain...".
+     */
+    int getCenterChunkPacketId();
+
+    /**
+     * Clientbound packet ID for Level Chunk with Light (Chunk Data) in PLAY state.
+     */
+    int getLevelChunkPacketId();
+
+    /**
      * Encodes Clientbound Login (JoinGame) for this protocol version.
      */
     ByteBuf createJoinGame();
@@ -99,6 +110,22 @@ public interface ProtocolAdapter {
     ByteBuf createPlayerPositionAndLook(int teleportId);
 
     /**
+     * Encodes Clientbound Set Center Chunk (chunkX=0, chunkZ=0).
+     */
+    ByteBuf createSetCenterChunk();
+
+    /**
+     * Encodes a minimal all-air Level Chunk with Light at chunk position (0, 0).
+     * Sufficient to let the client exit "Loading terrain..."
+     */
+    ByteBuf createEmptyChunk();
+
+    /**
+     * Encodes a minimal all-air Level Chunk with Light at a specific chunk position.
+     */
+    ByteBuf createEmptyChunk(int chunkX, int chunkZ);
+
+    /**
      * Encodes Clientbound Open Screen / Open Window for inventory / GUI.
      *
      * @param windowId container window ID (typically 1)
@@ -106,4 +133,30 @@ public interface ProtocolAdapter {
      * @param title adventure text Component for the window title
      */
     ByteBuf createOpenScreen(int windowId, int windowType, Component title);
+
+    /**
+     * Get the Change Game State packet ID for the current protocol.
+     */
+    int getChangeGameStatePacketId();
+
+    /**
+     * Create the "Start Waiting for Level Chunks" Game Event (Reason 13).
+     * Used in 1.20.3+ before chunks are sent.
+     */
+    ByteBuf createStartWaitingForLevelChunks();
+
+    /**
+     * MapData Packet ID
+     */
+    int getMapDataPacketId();
+
+    /**
+     * SpawnEntity Packet ID
+     */
+    int getSpawnEntityPacketId();
+
+    /**
+     * EntityMetadata Packet ID
+     */
+    int getEntityMetadataPacketId();
 }

@@ -66,9 +66,26 @@ public class Modern1212ProtocolAdapter extends AbstractProtocolAdapter {
     }
 
     @Override
+    public int getCenterChunkPacketId() {
+        // 1.21.2 - 1.21.4 = 0x58; in 1.21.5 - 1.21.8 = 0x57
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x57 : 0x58;
+    }
+
+    @Override
+    public int getLevelChunkPacketId() {
+        // 1.21.2 - 1.21.4 = 0x28; in 1.21.5 - 1.21.8 = 0x27
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x27 : 0x28;
+    }
+
+    @Override
     public int getPlayerPositionAndLookPacketId() {
         // 1.21.2 - 1.21.4 = 0x42; in 1.21.5 - 1.21.8 = 0x41
         return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x41 : 0x42;
+    }
+
+    @Override
+    public int getChangeGameStatePacketId() {
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x23 : 0x24;
     }
 
     @Override
@@ -87,7 +104,7 @@ public class Modern1212ProtocolAdapter extends AbstractProtocolAdapter {
         writer.writeVarInt(0);               // dimension registry index
         writer.writeString("minecraft:overworld"); // levelName
         writer.writeLong(0L);                // hashedSeed
-        writer.writeByte(3);                 // gamemode (3 = spectator)
+        writer.writeByte(1);                 // gamemode (1 = creative)
         writer.writeByte(-1);                // previousGamemode (-1 = none)
         writer.writeBoolean(false);          // isDebug
         writer.writeBoolean(true);           // isFlat
@@ -102,14 +119,14 @@ public class Modern1212ProtocolAdapter extends AbstractProtocolAdapter {
     public ByteBuf createPlayerPositionAndLook(int teleportId) {
         PacketWriter writer = new PacketWriter(getPlayerPositionAndLookPacketId());
         writer.writeDouble(0.5);             // X
-        writer.writeDouble(400.0);           // Y
+        writer.writeDouble(64.0);           // Y
         writer.writeDouble(0.5);             // Z
         writer.writeDouble(0.0);             // delta X
         writer.writeDouble(0.0);             // delta Y
         writer.writeDouble(0.0);             // delta Z
         writer.writeFloat(0.0f);             // Yaw
         writer.writeFloat(0.0f);             // Pitch
-        writer.writeInt(0x08);               // flags: 32-bit int (0x08 = relative Y)
+        writer.writeInt(0x00);               // flags: 32-bit int (0x00 = absolute)
         writer.writeVarInt(teleportId);
         return writer.build();
     }

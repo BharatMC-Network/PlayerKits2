@@ -119,8 +119,8 @@ public class ServerAnalyticsTask {
             List<RegisteredServer> targetServers = new java.util.ArrayList<>();
             for (RegisteredServer s : plugin.getServer().getAllServers()) {
                 String sName = s.getServerInfo().getName();
-                if ("auth-limbo-dummy".equalsIgnoreCase(sName) || sName.toLowerCase().contains("dummy")) {
-                    continue; // Skip virtual dummy / limbo holding servers
+                if ("auth-limbo".equalsIgnoreCase(sName)) {
+                    continue; // Skip virtual limbo holding server
                 }
                 targetServers.add(s);
             }
@@ -258,8 +258,9 @@ public class ServerAnalyticsTask {
             if (stopped || (plugin != null && plugin.isShuttingDown())) {
                 return;
             }
-            System.err.println("[ServerAnalyticsTask] Exception in pushAnalytics:");
-            t.printStackTrace();
+            if (plugin != null && plugin.getLogger() != null) {
+                plugin.getLogger().error("[ServerAnalyticsTask] Exception in pushAnalytics", t);
+            }
         }
     }
 }

@@ -30,7 +30,12 @@ public class RedirectUtil {
                     Optional<?> target = plugin.getServer().getServer(graceServer);
                     if (target.isPresent() && plugin.isServerOnline((RegisteredServer) target.get())) {
                         plugin.getRedisManager().clearGracePeriod(player.getUsername());
-                        plugin.getLimboHandler().releaseAndRedirect(player, (RegisteredServer) target.get());
+                        RegisteredServer targetServer = (RegisteredServer) target.get();
+                        if (plugin.getEmbeddedAuthServer() != null && plugin.getEmbeddedAuthServer().getCoordinator() != null) {
+                            plugin.getEmbeddedAuthServer().getCoordinator().releaseAndRedirect(player, targetServer);
+                        } else {
+                            player.createConnectionRequest(targetServer).connect();
+                        }
                         return;
                     }
                 }
@@ -56,7 +61,7 @@ public class RedirectUtil {
         List<RegisteredServer> candidates = new ArrayList<>();
 
         for (String target : pipeline) {
-            if (target.equalsIgnoreCase("auth-limbo-dummy")) continue;
+            if (target.equalsIgnoreCase(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME)) continue;
 
             boolean explicitGroup = target.startsWith("group:");
             boolean explicitServer = target.startsWith("server:");
@@ -107,14 +112,16 @@ public class RedirectUtil {
 
         // Base case: All candidates in try order are offline or rebooting
         if (index >= candidates.size()) {
-            if (plugin.getLimboHandler().isInLimbo(player.getUniqueId())) {
+            if (plugin.isPlayerInLimbo(player.getUniqueId())) {
                 plugin.debug("[LimboFlow] No backend servers available for {}. Transitioning to Waiting Room.", player.getUsername());
-                plugin.getLimboHandler().transitionToWaiting(player);
+                if (plugin.getEmbeddedAuthServer() != null && plugin.getEmbeddedAuthServer().getCoordinator() != null) {
+                    plugin.getEmbeddedAuthServer().getCoordinator().transitionToWaiting(player);
+                }
                 return;
             }
 
             plugin.debug("[LimboFlow] No backend servers available for {}. Capturing into Waiting Room.", player.getUsername());
-            plugin.getLimboHandler().capture(player, true);
+            plugin.captureToLimbo(player);
             return;
         }
 
@@ -125,7 +132,11 @@ public class RedirectUtil {
             if (throwable == null && pingResult != null) {
                 // Server is alive & accepting connections!
                 plugin.debug("[LimboFlow] Target '{}' ping succeeded for {}. Redirecting...", target.getServerInfo().getName(), player.getUsername());
-                plugin.getLimboHandler().releaseAndRedirect(player, target);
+                if (plugin.getEmbeddedAuthServer() != null && plugin.getEmbeddedAuthServer().getCoordinator() != null) {
+                    plugin.getEmbeddedAuthServer().getCoordinator().releaseAndRedirect(player, target);
+                } else {
+                    player.createConnectionRequest(target).connect();
+                }
             } else {
                 // Server is offline or restarting! Wait 3 seconds before trying the next candidate to prevent ping DDoS / NPE
                 plugin.debug("[LimboFlow] Target '{}' is offline/unreachable for {}. Waiting 3s before next attempt...", target.getServerInfo().getName(), player.getUsername());

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bharatmc.login.embedded.presentation.EmbeddedPresentationGeometryTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-09-30T18:49:52.430Z" hostname="SRYEL" time="0.035">
+  <properties/>
+  <testcase name="testBillboardGeometry()" classname="com.bharatmc.login.embedded.presentation.EmbeddedPresentationGeometryTest" time="0.016"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

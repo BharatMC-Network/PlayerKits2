@@ -58,6 +58,10 @@ public class EmbeddedAuthCoordinator {
         this.server = server;
     }
 
+    public BharatLogin getPlugin() {
+        return plugin;
+    }
+
     public EmbeddedAuthServer getServer() {
         return server;
     }

@@ -87,7 +87,7 @@ public class AuthCommand implements SimpleCommand {
 
         if (invocation.source() instanceof Player) {
             Player player = (Player) invocation.source();
-            if (plugin.getLimboHandler().isInLimbo(player.getUniqueId())) {
+            if (plugin.isPlayerInLimbo(player.getUniqueId())) {
                 player.sendMessage(AuthUtils.color("§cYou must authenticate before using admin commands!"));
                 return;
             }
@@ -483,8 +483,8 @@ public class AuthCommand implements SimpleCommand {
         invocation.source().sendMessage(AuthUtils.color("§aSuccessfully changed password for " + targetName));
         plugin.getPlayer(targetName).ifPresent(p -> {
             p.sendMessage(AuthUtils.color("§6[Auth] §eYour password has been changed by an administrator. Please re-authenticate."));
-            if (!plugin.getLimboHandler().isInLimbo(p.getUniqueId())) {
-                plugin.getLimboHandler().capture(p);
+            if (!plugin.isPlayerInLimbo(p.getUniqueId())) {
+                plugin.captureToLimbo(p);
             }
         });
     }
@@ -705,8 +705,8 @@ public class AuthCommand implements SimpleCommand {
         plugin.getPlayer(targetName).ifPresent(p -> {
             p.sendMessage(AuthUtils.color("§6[Auth] §eYour session has been terminated by an administrator."));
             // Force capture back into limbo if not already there
-            if (!plugin.getLimboHandler().isInLimbo(p.getUniqueId())) {
-                plugin.getLimboHandler().capture(p);
+            if (!plugin.isPlayerInLimbo(p.getUniqueId())) {
+                plugin.captureToLimbo(p);
             }
         });
     }

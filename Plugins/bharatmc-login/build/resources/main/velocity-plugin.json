@@ -15,10 +15,6 @@
     {
       "id": "floodgate",
       "optional": true
-    },
-    {
-      "id": "limboapi",
-      "optional": true
     }
   ]
 }

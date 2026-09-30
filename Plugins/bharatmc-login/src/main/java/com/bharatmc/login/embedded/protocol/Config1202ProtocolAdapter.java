@@ -45,8 +45,24 @@ public class Config1202ProtocolAdapter extends AbstractProtocolAdapter {
     }
 
     @Override
+    public int getCenterChunkPacketId() {
+        // 1.20.2 = 0x50, 1.20.3 = 0x52
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3) ? 0x52 : 0x50;
+    }
+
+    @Override
+    public int getLevelChunkPacketId() {
+        return 0x25; // same for 1.20.2 and 1.20.3+
+    }
+
+    @Override
     public int getPlayerPositionAndLookPacketId() {
         return 0x3E;
+    }
+
+    @Override
+    public int getChangeGameStatePacketId() {
+        return 0x21;
     }
 
     @Override

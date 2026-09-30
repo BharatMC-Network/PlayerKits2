@@ -137,6 +137,50 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
     }
 
     @Override
+    public int getCenterChunkPacketId() {
+        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 0x40;
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x41;
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x40;
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x49;
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_1)) {
+            return 0x48;
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x4B;
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
+            return 0x4A;
+        } else {
+            return 0x4E;
+        }
+    }
+
+    @Override
+    public int getLevelChunkPacketId() {
+        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 0x21;
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x22;
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
+            return 0x21;
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x20;
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x22;
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_1)) {
+            return 0x1F;
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x21;
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
+            return 0x20;
+        } else {
+            return 0x24;
+        }
+    }
+
+    @Override
     public int getPlayerPositionAndLookPacketId() {
         if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_15)) {
             return 0x35;

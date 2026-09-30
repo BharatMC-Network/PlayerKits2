@@ -74,6 +74,22 @@ public class ClassicProtocolAdapter extends AbstractProtocolAdapter {
     }
 
     @Override
+    public int getCenterChunkPacketId() {
+        return 0; // Not used before 1.14
+    }
+
+    @Override
+    public int getLevelChunkPacketId() {
+        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_9)) {
+            return 0x21; // 1.8
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_13)) {
+            return 0x20; // 1.9 - 1.12.2
+        } else {
+            return 0x22; // 1.13
+        }
+    }
+
+    @Override
     public int getPlayerPositionAndLookPacketId() {
         if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_9)) {
             return 0x08;

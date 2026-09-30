@@ -51,8 +51,23 @@ public class Config1205ProtocolAdapter extends AbstractProtocolAdapter {
     }
 
     @Override
+    public int getCenterChunkPacketId() {
+        return 0x54;
+    }
+
+    @Override
+    public int getLevelChunkPacketId() {
+        return 0x27;
+    }
+
+    @Override
     public int getPlayerPositionAndLookPacketId() {
         return 0x40;
+    }
+
+    @Override
+    public int getChangeGameStatePacketId() {
+        return 0x23;
     }
 
     @Override

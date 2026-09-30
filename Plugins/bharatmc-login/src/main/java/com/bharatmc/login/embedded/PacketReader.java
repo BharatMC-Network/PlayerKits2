@@ -57,6 +57,10 @@ public class PacketReader {
         return buf.readLong();
     }
 
+    public float readFloat() {
+        return buf.readFloat();
+    }
+
     public boolean readBoolean() {
         return buf.readBoolean();
     }

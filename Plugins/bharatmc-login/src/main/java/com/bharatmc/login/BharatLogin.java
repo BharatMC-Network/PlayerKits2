@@ -3,7 +3,6 @@ package com.bharatmc.login;
 import com.bharatmc.login.command.AuthCommand;
 import com.bharatmc.login.database.DatabaseManager;
 import com.bharatmc.login.database.RedisManager;
-import com.bharatmc.login.limbo.LimboHandler;
 import com.bharatmc.login.util.AuthUtils;
 import com.google.inject.Inject;
 import com.velocitypowered.api.event.Subscribe;
@@ -18,7 +17,6 @@ import com.velocitypowered.api.command.SimpleCommand;
 import com.velocitypowered.api.command.CommandSource;
 import net.kyori.adventure.text.Component;
 import com.velocitypowered.api.event.ResultedEvent;
-import com.velocitypowered.api.event.player.FallbackPlayerEvent;
 import com.velocitypowered.api.event.player.KickedFromServerEvent;
 import com.velocitypowered.api.event.player.PlayerChatEvent;
 import com.velocitypowered.api.event.player.PlayerSettingsChangedEvent;
@@ -56,8 +54,7 @@ import com.google.gson.JsonObject;
         authors = {"brdshado"},
         dependencies = {
                 @Dependency(id = "geyser", optional = true),
-                @Dependency(id = "floodgate", optional = true),
-                @Dependency(id = "limboapi", optional = true)
+                @Dependency(id = "floodgate", optional = true)
         }
 )
 public class BharatLogin {
@@ -68,7 +65,6 @@ public class BharatLogin {
 
     @Getter private DatabaseManager databaseManager;
     @Getter private RedisManager redisManager;
-    @Getter private LimboHandler limboHandler;
     @Getter private Map<String, Object> config;
     @Getter private com.bharatmc.login.command.UserCommandRouter authCommands;
     @Getter private AuthCommand adminCommands;
@@ -78,6 +74,7 @@ public class BharatLogin {
     @Getter private com.bharatmc.login.listeners.PlayerTrackingListener playerTrackingListener;
     @Getter private com.bharatmc.login.listeners.DiagnosticDisconnectListener diagnosticDisconnectListener;
     @Getter private com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier storeChannelIdentifier;
+    @Getter private com.bharatmc.login.embedded.EmbeddedAuthServer embeddedAuthServer;
 
     @Getter private static BharatLogin instance;
     @Getter private volatile boolean shuttingDown = false;
@@ -121,6 +118,8 @@ public class BharatLogin {
 
     // In-memory locks to prevent Mojang API dog-piling from simultaneous logins
     private final ConcurrentHashMap<String, Object> mojangLocks = new ConcurrentHashMap<>();
+
+    private com.bharatmc.login.embedded.presentation.AuthPresentationManager authPresentationManager;
 
     @Inject
     public BharatLogin(ProxyServer server, Logger logger, @DataDirectory Path dataDirectory) {
@@ -166,7 +165,20 @@ public class BharatLogin {
             long sessionExpiryHours = securityConfig != null ? ((Number) securityConfig.getOrDefault("session-expiry-hours", 24)).longValue() : 24;
             this.redisManager.setSessionExpirySeconds(sessionExpiryHours * 3600L);
 
-            this.limboHandler = new LimboHandler(this);
+            // Start embedded auth Netty server when configured
+            if (isEmbeddedAuthEnabled()) {
+                try {
+                    this.embeddedAuthServer = new com.bharatmc.login.embedded.EmbeddedAuthServer(server);
+                    com.bharatmc.login.embedded.EmbeddedAuthCoordinator coordinator =
+                            new com.bharatmc.login.embedded.EmbeddedAuthCoordinator(this, embeddedAuthServer);
+                    embeddedAuthServer.setCoordinator(coordinator);
+                    int port = embeddedAuthServer.start();
+                    logger.info("[BharatLogin] EmbeddedAuthServer started on 127.0.0.1:{} (registered as 'auth-limbo')", port);
+                } catch (Exception e) {
+                    logger.error("[BharatLogin] Failed to start EmbeddedAuthServer — embedded auth disabled!", e);
+                    this.embeddedAuthServer = null;
+                }
+            }
 
             // Initialize public API
             try {
@@ -209,6 +221,12 @@ public class BharatLogin {
                     .build();
             server.getCommandManager().register(glistMeta, glistCmd);
 
+            com.bharatmc.login.command.impl.SupportCommand supportCmd = new com.bharatmc.login.command.impl.SupportCommand();
+            com.velocitypowered.api.command.CommandMeta supportMeta = server.getCommandManager().metaBuilder("support")
+                    .plugin(this)
+                    .build();
+            server.getCommandManager().register(supportMeta, supportCmd);
+
             com.velocitypowered.api.command.CommandMeta[] userMetas = new com.velocitypowered.api.command.CommandMeta[] {
                 server.getCommandManager().metaBuilder("login").aliases("l").plugin(this).build(),
                 server.getCommandManager().metaBuilder("register").aliases("reg").plugin(this).build(),
@@ -226,10 +244,6 @@ public class BharatLogin {
                     server.getCommandManager().register(meta, this.authCommands);
                 }
             }
-
-            // Register user commands directly to LimboAPI so the virtual world client knows about them
-            limboHandler.registerCommands(userMetas, this.authCommands);
-            limboHandler.registerCommands(new com.velocitypowered.api.command.CommandMeta[]{ glistMeta }, glistCmd);
             
             // Register plugin messaging channel for Store Sync
             this.storeChannelIdentifier = com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier.create("bharatmc", "store");
@@ -242,12 +256,15 @@ public class BharatLogin {
             this.storeSyncManager = new com.bharatmc.login.sync.StoreSyncManager(this);
             this.storeSyncManager.start();
 
+            this.authPresentationManager = new com.bharatmc.login.embedded.presentation.AuthPresentationManager(this);
+            this.authPresentationManager.initialize();
+
             // Register Player Tracking Listener
             this.playerTrackingListener = new com.bharatmc.login.listeners.PlayerTrackingListener(this);
             server.getEventManager().register(this, this.playerTrackingListener);
 
             logger.info("=========================================");
-            logger.info("🟢 BHARAT-LOGIN v5.0.0 - PHASE 24 ACTIVE 🟢");
+            logger.info("🟢 BHARAT-LOGIN v5.0.0 - PRODUCTION READY 🟢");
             logger.info("=========================================");
 
             logger.info("BharatMC-Login: Ready.");
@@ -288,12 +305,12 @@ public class BharatLogin {
             com.bharatmc.login.util.CancellableTask.cancelAll();
         } catch (Exception ignored) {}
 
-        // 3. Terminate all limbo tasks, bossbars, and sessions
-        if (limboHandler != null) {
+        // 3. Stop embedded auth Netty server if running
+        if (embeddedAuthServer != null) {
             try {
-                limboHandler.shutdown();
+                embeddedAuthServer.stop();
             } catch (Exception e) {
-                logger.warn("[BharatLogin] Exception while shutting down LimboHandler: {}", e.getMessage());
+                logger.warn("[BharatLogin] Exception while stopping EmbeddedAuthServer: {}", e.getMessage());
             }
         }
 
@@ -749,9 +766,9 @@ public class BharatLogin {
         }
         String currentIp = player.getRemoteAddress().getAddress().getHostAddress();
         boolean sessionValid = redisManager.validateSession(player.getUsername(), player.getUniqueId(), currentIp);
-        debug("[AuthDebug] isAuthenticated player={} inLimbo={} sessionValid={} result={}",
+        debug("[Session] isAuthenticated player={} inLimbo={} sessionValid={} result={}",
                 player.getUsername(),
-                limboHandler != null && limboHandler.isInLimbo(player.getUniqueId()),
+                isPlayerInLimbo(player.getUniqueId()),
                 sessionValid,
                 sessionValid);
         return sessionValid;
@@ -941,8 +958,6 @@ public class BharatLogin {
                     logger.info("Player {} connected [conn={}, type={}]", player.getUsername(), connId, accType);
                 } catch (Throwable t) {
                     if (!shuttingDown) {
-                        System.err.println("[BharatLogin] Error during automatic seamless login registration for " + player.getUsername());
-                        t.printStackTrace();
                         try {
                             logger.error("Error during automatic seamless login registration for " + player.getUsername(), t);
                         } catch (Throwable ignored) {}
@@ -1027,8 +1042,10 @@ public class BharatLogin {
             // Immediately cancel any pending async database operations for this player
             com.bharatmc.login.util.CancellableTask.cancelTask(player.getUniqueId());
 
-            boolean wasInLimbo = limboHandler != null && limboHandler.isInLimbo(player.getUniqueId());
-            boolean wasWaiting = limboHandler != null && limboHandler.isWaiting(player.getUniqueId());
+            boolean wasInLimbo = isPlayerInLimbo(player.getUniqueId());
+            boolean wasWaiting = embeddedAuthServer != null
+                    && embeddedAuthServer.getCoordinator() != null
+                    && embeddedAuthServer.getCoordinator().isWaiting(player.getUniqueId());
 
             // Fire Logout Event if they were fully authenticated
             if (!shuttingDown && (!wasInLimbo || wasWaiting) && redisManager != null && !redisManager.isClosed() && redisManager.getSessionIp(player.getUsername()) != null) {
@@ -1057,7 +1074,9 @@ public class BharatLogin {
                 }).schedule();
             }
 
-            if (limboHandler != null) limboHandler.release(player);
+            if (embeddedAuthServer != null && embeddedAuthServer.getCoordinator() != null) {
+                embeddedAuthServer.getCoordinator().cleanup(player);
+            }
             if (redisManager != null) {
                 // Save grace period: remember last server so player can fast-reconnect
                 Map<String, Object> graceCfg = getMap(config, "grace-period");
@@ -1165,41 +1184,42 @@ public class BharatLogin {
 
     @Subscribe(order = com.velocitypowered.api.event.PostOrder.LAST)
     public void onPlayerChooseInitialServer(com.velocitypowered.api.event.player.PlayerChooseInitialServerEvent event) {
-        if (databaseManager == null || redisManager == null || limboHandler == null) return;
         Player player = event.getPlayer();
 
         boolean useLimbo = (boolean) config.getOrDefault("use-limbo", true);
         if (!useLimbo) return;
 
-        // Ensure dummy server is registered so background TCP failover keeps player in Limbo
-        if (server.getServer("auth-limbo-dummy").isEmpty()) {
-            server.registerServer(new com.velocitypowered.api.proxy.server.ServerInfo(
-                "auth-limbo-dummy", new java.net.InetSocketAddress("127.0.0.1", 1)
-            ));
-        }
+        // When embedded a        // The in-process EmbeddedAuthServer already registered itself as "auth-limbo".
+        boolean useEmbedded = isEmbeddedAuthEnabled()
+                && embeddedAuthServer != null
+                && embeddedAuthServer.isActive();
 
         // Check authentication state
         boolean isOnlineMode = player.isOnlineMode();
         boolean isBedrock = AuthUtils.isBedrockPlayer(server, player);
-        String currentIp = player.getRemoteAddress().getAddress().getHostAddress();
-        boolean hasActiveSession = redisManager.validateSession(player.getUsername(), player.getUniqueId(), currentIp);
-        
-        if (!hasActiveSession && redisManager.getSessionData(player.getUsername()) != null) {
-            // SECURITY: Mismatched session (IP or UUID collision/change)
-            redisManager.deleteSession(player.getUsername());
-            debug("[Security] Session invalid for {} (UUID or IP mismatch). Invalidating session.", player.getUsername());
+        String currentIp = player.getRemoteAddress() != null && player.getRemoteAddress().getAddress() != null
+                ? player.getRemoteAddress().getAddress().getHostAddress() : "";
+        boolean hasActiveSession = false;
+        if (redisManager != null) {
+            hasActiveSession = redisManager.validateSession(player.getUsername(), player.getUniqueId(), currentIp);
+            if (!hasActiveSession && redisManager.getSessionData(player.getUsername()) != null) {
+                // SECURITY: Mismatched session (IP or UUID collision/change)
+                redisManager.deleteSession(player.getUsername());
+                debug("[Security] Session invalid for {} (UUID or IP mismatch). Invalidating session.", player.getUsername());
+            }
         }
 
         boolean isAuthenticated = isOnlineMode || isBedrock || hasActiveSession;
-        debug("[DEBUG][AuthCheck] player={} uuid={} currentIp={} isOnlineMode={} isBedrock={} hasActiveSession={} isAuthenticated={}",
-                player.getUsername(), player.getUniqueId(), currentIp, isOnlineMode, isBedrock, hasActiveSession, isAuthenticated);
+        debug("[DEBUG][AuthCheck] player={} uuid={} currentIp={} isOnlineMode={} isBedrock={} hasActiveSession={} isAuthenticated={} useEmbedded={}",
+                player.getUsername(), player.getUniqueId(), currentIp, isOnlineMode, isBedrock, hasActiveSession, isAuthenticated, useEmbedded);
 
         if (isAuthenticated) {
-            // Player is authenticated! First check if Velocity has already assigned a valid backend server
+            // Player is authenticated — check if Velocity already assigned a valid backend
             com.velocitypowered.api.proxy.server.RegisteredServer chosenServer = event.getInitialServer().orElse(null);
-            if (chosenServer != null && !chosenServer.getServerInfo().getName().equals("auth-limbo-dummy") && isServerOnline(chosenServer)) {
-                // Initial server already assigned by ServerGroupManager / Velocity configuration!
-                debug("[DEBUG][LimboFlow] Player {} is authenticated. Proceeding to chosen server '{}'.", player.getUsername(), chosenServer.getServerInfo().getName());
+            String chosenName = chosenServer != null ? chosenServer.getServerInfo().getName() : null;
+            boolean chosenIsLimbo = com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME.equals(chosenName);
+            if (chosenServer != null && !chosenIsLimbo && isServerOnline(chosenServer)) {
+                debug("[DEBUG][LimboFlow] Player {} is authenticated. Proceeding to chosen server '{}'.", player.getUsername(), chosenName);
                 return;
             }
 
@@ -1208,32 +1228,25 @@ public class BharatLogin {
             if (initialServer != null) {
                 event.setInitialServer(initialServer);
                 debug("[DEBUG][LimboFlow] Player {} is authenticated. Routed to initial server '{}'.", player.getUsername(), initialServer.getServerInfo().getName());
-                return; // Let normal connection proceed
+                return;
             }
 
-            // All backend lobbies are OFFLINE! Route authenticated player into Limbo WAITING ROOM
+            // All backend lobbies are OFFLINE — route authenticated player to waiting limbo
             debug("[DEBUG][LimboFlow] No backend servers online for authenticated player {}. Routing to Waiting Limbo.", player.getUsername());
-            if (!limboHandler.isInLimbo(player.getUniqueId())) {
-                limboHandler.capture(player, true);
-            } else if (!limboHandler.isWaiting(player.getUniqueId())) {
-                limboHandler.transitionToWaiting(player);
-            }
-            server.getServer("auth-limbo-dummy").ifPresent(event::setInitialServer);
+            server.getServer(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME).ifPresent(event::setInitialServer);
             return;
         }
 
-        // Unauthenticated cracked player -> Route to AUTH Limbo
-        if (!limboHandler.isInLimbo(player.getUniqueId())) {
-            limboHandler.capture(player, false);
-        }
-        // Set initial server to the dummy server to force a background TCP failure
-        server.getServer("auth-limbo-dummy").ifPresent(event::setInitialServer);
+        // ── Unauthenticated cracked player ──────────────────────────────────────────
+        // Route directly into the in-process EmbeddedAuthServer
+        server.getServer(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME).ifPresent(authServer -> {
+            event.setInitialServer(authServer);
+            debug("[DEBUG][EmbeddedAuth] Unauthenticated player {} routed to EmbeddedAuthServer 'auth-limbo'.", player.getUsername());
+        });
     }
 
     @Subscribe
     public void onServerPreConnect(ServerPreConnectEvent event) {
-        if (databaseManager == null || redisManager == null || limboHandler == null) return;
-
         Player player = event.getPlayer();
 
         // 1. Premium players bypass — already authenticated by Mojang
@@ -1250,89 +1263,102 @@ public class BharatLogin {
         }
 
         // 3. Active session check (Redis)
-        String currentIp = player.getRemoteAddress().getAddress().getHostAddress();
-        boolean hasActiveSession = redisManager.validateSession(player.getUsername(), player.getUniqueId(), currentIp);
-        
-        if (hasActiveSession) {
-            // Authenticated — check grace period before routing normally
-            applyGracePeriodIfEligible(event, player);
-            return;
-        } else if (redisManager.getSessionData(player.getUsername()) != null) {
-            // SECURITY: Mismatched session
-            redisManager.deleteSession(player.getUsername());
-            debug("[Security] IP or UUID mismatch in PreConnect for {}. Session deleted.", player.getUsername());
+        boolean hasActiveSession = false;
+        if (redisManager != null) {
+            String currentIp = player.getRemoteAddress() != null && player.getRemoteAddress().getAddress() != null
+                    ? player.getRemoteAddress().getAddress().getHostAddress() : "";
+            hasActiveSession = redisManager.validateSession(player.getUsername(), player.getUniqueId(), currentIp);
+
+            if (hasActiveSession) {
+                // Authenticated — check grace period before routing normally
+                applyGracePeriodIfEligible(event, player);
+                return;
+            } else if (redisManager.getSessionData(player.getUsername()) != null) {
+                // SECURITY: Mismatched session
+                redisManager.deleteSession(player.getUsername());
+                debug("[Security] IP or UUID mismatch in PreConnect for {}. Session deleted.", player.getUsername());
+            }
         }
 
-
-
-        // If the player is in Limbo, ensure they are ONLY routing to the dummy server!
-        // We explicitly DO NOT return denied() here. If we return denied(), Velocity will think
-        // the initial connection was rejected and drop the player entirely!
-        // By allowing the event to the dummy server, we let the TCP connection fail in the background, 
-        // which safely triggers FallbackPlayerEvent where they remain securely in Limbo.
-        if (limboHandler != null && limboHandler.isInLimbo(player.getUniqueId())) {
-            if (!event.getOriginalServer().getServerInfo().getName().equals("auth-limbo-dummy")) {
-                server.getServer("auth-limbo-dummy").ifPresent(dummy -> 
-                    event.setResult(ServerPreConnectEvent.ServerResult.allowed(dummy))
-                );
-            }
+        // ── Embedded auth fail-closed gate ─────────────────────────────────────────
+        // When embedded authentication is enabled, unauthenticated players are ONLY
+        // permitted to connect to auth-limbo. Any attempt to reach lobby, practice,
+        // survival, or any other backend must be blocked fail-closed.
+        String destName = event.getResult().getServer()
+                .map(s -> s.getServerInfo().getName()).orElse("");
+        if (!com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME.equals(destName)) {
+            logger.warn("[BharatLogin][FailClosed] Unauthenticated player {} blocked from reaching '{}' while embedded auth is enabled. Denying.",
+                    player.getUsername(), destName);
+            event.setResult(ServerPreConnectEvent.ServerResult.denied());
         }
     }
 
-    @Subscribe
-    public void onLimboRegister(net.elytrium.limboapi.api.event.LoginLimboRegisterEvent event) {
-        event.setOnKickCallback(kickEvent -> {
-            if (kickEvent.getServer() != null && kickEvent.getServer().getServerInfo().getName().equals("auth-limbo-dummy")) {
-                return true; // Break the event chain so Velocity doesn't disconnect the player
-            }
-            return false;
+    /**
+     * Checks if a player currently has an active session in embedded limbo.
+     */
+    public boolean isPlayerInLimbo(UUID uuid) {
+        return embeddedAuthServer != null
+                && embeddedAuthServer.getCoordinator() != null
+                && embeddedAuthServer.getCoordinator().isInLimbo(uuid);
+    }
+
+    /**
+     * Directs a player connection to the embedded auth server.
+     */
+    public void captureToLimbo(Player player) {
+        if (player == null || !player.isActive()) return;
+        server.getServer(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME).ifPresent(authServer -> {
+            player.createConnectionRequest(authServer).connect();
         });
     }
 
-    @Subscribe(order = com.velocitypowered.api.event.PostOrder.EARLY)
-    public void onFallbackPlayer(FallbackPlayerEvent event) {
+
+    /**
+     * Fail-closed gate for the EmbeddedAuthServer path.
+     *
+     * <p>When auth-limbo encounters an error (pipeline exception, timeout, etc.),
+     * Velocity fires {@link KickedFromServerEvent} and — absent any override — will follow
+     * its configured fallback list, routing the unauthenticated player straight to lobby.
+     * This handler intercepts that redirect and replaces it with a clean disconnect so that
+     * auth failures can NEVER grant unauthenticated access to backend servers.</p>
+     *
+     * <p>Only intercepts kicks from {@value com.bharatmc.login.embedded.EmbeddedAuthServer#SERVER_NAME};
+     * kicks from real backend servers are unaffected.</p>
+     */
+    @Subscribe(order = com.velocitypowered.api.event.PostOrder.FIRST)
+    public void onKickedFromAuthLimbo(KickedFromServerEvent event) {
+        // Only relevant when embedded auth is active
+        if (!isEmbeddedAuthEnabled()) return;
+
+        // Only intercept kicks that originated from auth-limbo
+        if (!com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME
+                .equals(event.getServer().getServerInfo().getName())) {
+            return;
+        }
+
         Player player = event.getPlayer();
-        if (limboHandler == null || !player.isActive()) return;
 
-        boolean authenticated = isAuthenticated(player);
-        debug("[DEBUG][LimboFlow] Intercepted FallbackPlayerEvent for {} (inLimbo={}, authenticated={})", 
-            player.getUsername(), limboHandler.isInLimbo(player.getUniqueId()), authenticated);
-
-        // SECURITY INVARIANT: Unauthenticated players must NEVER transition into waiting room or backend routing!
-        if (!authenticated) {
-            if (limboHandler.isInLimbo(player.getUniqueId())) {
-                debug("[DEBUG][LimboSecurity] Player {} is in Auth Limbo. Retaining in Auth Limbo on fallback.", player.getUsername());
-                event.setResult(ResultedEvent.GenericResult.allowed());
-                return;
-            } else {
-                logger.warn("[LimboSecurity] Unauthenticated player {} triggered fallback outside limbo. Capturing into Auth Limbo.", player.getUsername());
-                limboHandler.capture(player, false);
-                event.setResult(ResultedEvent.GenericResult.allowed());
-                return;
-            }
+        // Authenticated players (e.g. a premium player that was briefly in auth-limbo
+        // due to a lobby-offline fallback) may follow normal Velocity fallback logic.
+        if (isAuthenticated(player)) {
+            debug("[BharatLogin][KickFromAuthLimbo] Authenticated player {} kicked from auth-limbo — allowing normal fallback.",
+                    player.getUsername());
+            return;
         }
 
-        // Proactively clear titles and action bar immediately
-        try {
-            player.clearTitle();
-            player.clearPlayerListHeaderAndFooter();
-            player.sendActionBar(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Server is restarting or unavailable. Finding a lobby for you...</gray>"));
-        } catch (Exception ignored) {}
+        // Unauthenticated player kicked from auth-limbo: FAIL-CLOSED — disconnect, never lobby.
+        logger.warn("[BharatLogin][FailClosed] Unauthenticated player {} kicked from auth-limbo. " +
+                "Disconnecting to prevent lobby bypass (kick reason: {}).",
+                player.getUsername(),
+                event.getServerKickReason().map(r ->
+                    net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
+                        .plainText().serialize(r)).orElse("<none>"));
 
-        if (limboHandler.isInLimbo(player.getUniqueId())) {
-            if (!limboHandler.isWaiting(player.getUniqueId())) {
-                limboHandler.transitionToWaiting(player);
-            }
-        } else {
-            // Delay capture by 100ms (2 ticks) to allow the previous backend TCP channel to close cleanly
-            // and prevent 1.21.x packet collisions (Packet 85 / 87 desync)
-            server.getScheduler().buildTask(this, () -> {
-                if (player.isActive() && !limboHandler.isInLimbo(player.getUniqueId())) {
-                    limboHandler.capture(player, true);
-                }
-            }).delay(100, java.util.concurrent.TimeUnit.MILLISECONDS).schedule();
-        }
-        event.setResult(ResultedEvent.GenericResult.allowed());
+        event.setResult(KickedFromServerEvent.DisconnectPlayer.create(
+            AuthUtils.color("<gradient:#FF416C:#FF4B2B>\u2715 AUTHENTICATION ERROR</gradient>\n\n"
+                + "<gray>An error occurred during authentication.</gray>\n"
+                + "<dark_gray>Please reconnect to try again.</dark_gray>")
+        ));
     }
 
 
@@ -1344,6 +1370,7 @@ public class BharatLogin {
      * Only applies to servers listed in grace-period.servers in config.
      */
     private boolean applyGracePeriodIfEligible(ServerPreConnectEvent event, Player player) {
+        if (redisManager == null) return false;
         Map<String, Object> graceCfg = getMap(config, "grace-period");
         if (!(boolean) graceCfg.getOrDefault("enabled", true)) return false;
 
@@ -1398,7 +1425,7 @@ public class BharatLogin {
     public void onServerConnected(ServerConnectedEvent event) {
         if (shuttingDown || redisManager == null || redisManager.isClosed()) return;
         String serverName = event.getServer().getServerInfo().getName();
-        if ("auth-limbo-dummy".equalsIgnoreCase(serverName)) return;
+        if (com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME.equalsIgnoreCase(serverName)) return;
 
         // Persist real-time player location in Redis
         redisManager.setPlayerServer(event.getPlayer().getUsername(), event.getPlayer().getUniqueId(), serverName);
@@ -1407,9 +1434,9 @@ public class BharatLogin {
             if (shuttingDown || redisManager == null || redisManager.isClosed()) return;
             
             // If player just transitioned out of limbo into a real game server, publish auth_join for backend sync
-            boolean inLimbo = limboHandler != null && limboHandler.isInLimbo(event.getPlayer().getUniqueId());
+            boolean inLimbo = isPlayerInLimbo(event.getPlayer().getUniqueId());
             boolean isInitialJoin = event.getPreviousServer().isEmpty() 
-                || event.getPreviousServer().get().getServerInfo().getName().equalsIgnoreCase("auth-limbo-dummy");
+                || event.getPreviousServer().get().getServerInfo().getName().equalsIgnoreCase(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME);
 
             if (!inLimbo && isInitialJoin && redisManager.getSessionIp(event.getPlayer().getUsername()) != null) {
                 JsonObject payloadObj = new JsonObject();
@@ -1438,7 +1465,7 @@ public class BharatLogin {
     @Subscribe
     public void onChat(PlayerChatEvent event) {
         // Block raw chat while in Limbo — players should use /login or /register
-        if (limboHandler != null && limboHandler.isInLimbo(event.getPlayer().getUniqueId())) {
+        if (isPlayerInLimbo(event.getPlayer().getUniqueId())) {
             event.setResult(PlayerChatEvent.ChatResult.denied());
         }
     }
@@ -1446,7 +1473,7 @@ public class BharatLogin {
     @Subscribe
     public void onTabComplete(com.velocitypowered.api.event.player.TabCompleteEvent event) {
         // Prevent tab completion while in Limbo to prevent leaking server commands, plugins, or player list
-        if (limboHandler != null && limboHandler.isInLimbo(event.getPlayer().getUniqueId())) {
+        if (isPlayerInLimbo(event.getPlayer().getUniqueId())) {
             event.getSuggestions().clear();
         }
     }
@@ -1472,6 +1499,8 @@ public class BharatLogin {
                              || alias.equals("unregister") || alias.equals("changepassword") || alias.equals("changepass")
                              || alias.equals("premium") || alias.equals("cracked");
 
+        boolean isSupportCommand = alias.equals("support");
+
         boolean isAdminAuthCommand = alias.equals("forceregister") || alias.equals("forcechangepassword")
                              || alias.equals("forcepremium") || alias.equals("forcecracked") || alias.equals("forceemail");
 
@@ -1480,7 +1509,7 @@ public class BharatLogin {
                           alias.equals("regisetr") || alias.equals("rgeister") || alias.equals("regester") || 
                           alias.equals("changepasswrod") || alias.equals("changpass"));
 
-        boolean inLimbo = limboHandler != null && limboHandler.isInLimbo(player.getUniqueId());
+        boolean inLimbo = isPlayerInLimbo(player.getUniqueId());
 
         if (isAuthCommand || isAdminAuthCommand) {
             // Cancel the event so Velocity never executes it natively and never logs it
@@ -1523,8 +1552,8 @@ public class BharatLogin {
 
         // If it's a non-auth command, block it entirely for Limbo players
         if (inLimbo) {
-            if (alias.equals("recovery") || alias.equals("glist") || alias.equals("alist") || alias.equals("findlist")) {
-                return; // Allow recovery and glist inspection commands to pass through natively
+            if (alias.equals("recovery") || alias.equals("glist") || alias.equals("alist") || alias.equals("findlist") || isSupportCommand) {
+                return; // Allow recovery, glist, and support commands to pass through natively
             }
             event.setResult(CommandExecuteEvent.CommandResult.denied());
             player.sendMessage(AuthUtils.color("§cYou must authenticate before using commands!"));
@@ -1668,7 +1697,7 @@ public class BharatLogin {
 
         // 2. Fall back: name-prefix match (for static servers in velocity.toml)
         return server.getAllServers().stream()
-                .filter(s -> !s.getServerInfo().getName().equals("auth-limbo-dummy"))
+                .filter(s -> !s.getServerInfo().getName().equals(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME))
                 .filter(s -> s.getServerInfo().getName().startsWith(groupName))
                 .filter(this::isServerOnline)
                 .findFirst()
@@ -1679,7 +1708,7 @@ public class BharatLogin {
         // 1. Follow velocity attempt-connection-order first
         java.util.List<String> pipeline = server.getConfiguration().getAttemptConnectionOrder();
         for (String alias : pipeline) {
-            if (alias.equalsIgnoreCase("auth-limbo-dummy")) continue;
+            if (alias.equalsIgnoreCase(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME)) continue;
             com.velocitypowered.api.proxy.server.RegisteredServer target = findServer(alias);
             if (target != null && isServerOnline(target)) {
                 return target;
@@ -1697,6 +1726,50 @@ public class BharatLogin {
         if (target != null && isServerOnline(target)) return target;
 
         // If no lobby server is online, return null so players wait in Limbo Waiting Room
+        return null;
+    }
+
+    public boolean isEmbeddedAuthEnabled() {
+        if (config == null) return false;
+        boolean useLimbo = (boolean) config.getOrDefault("use-limbo", true);
+        if (!useLimbo) return false;
+
+        Object val = config.get("embedded-auth-limbo");
+        if (val instanceof Boolean b) return b;
+        if (val instanceof Map<?, ?> m) {
+            Object enabled = m.get("enabled");
+            if (enabled instanceof Boolean b) return b;
+        }
+        // Default to true when use-limbo is enabled (EmbeddedAuthServer is the canonical limbo server)
+        return true;
+    }
+
+    public boolean isAuthFallbackEnabled() {
+        if (config == null) return false;
+        Map<String, Object> fallbackCfg = getMap(config, "auth-fallback");
+        Object enabled = fallbackCfg.get("enabled");
+        return enabled instanceof Boolean b && b;
+    }
+
+    @SuppressWarnings("unchecked")
+    public List<String> getAuthFallbackServers() {
+        if (config == null) return List.of();
+        Map<String, Object> fallbackCfg = getMap(config, "auth-fallback");
+        Object servers = fallbackCfg.get("servers");
+        if (servers instanceof List<?> list) {
+            return (List<String>) list;
+        }
+        return List.of();
+    }
+
+    public com.velocitypowered.api.proxy.server.RegisteredServer findAuthFallbackServer() {
+        if (!isAuthFallbackEnabled()) return null;
+        for (String serverName : getAuthFallbackServers()) {
+            com.velocitypowered.api.proxy.server.RegisteredServer s = findServer(serverName);
+            if (s != null && isServerOnline(s)) {
+                return s;
+            }
+        }
         return null;
     }
     /**
@@ -1795,7 +1868,9 @@ public class BharatLogin {
                     debug("[DEBUG][SESSION][conn={}] STALE_WRAPPER_FOUND for '{}' (isActive=false). Cleaning up dead wrapper without kicking active player.",
                             connId, onlineName);
                     try {
-                        if (limboHandler != null) limboHandler.release(onlinePlayer);
+                        if (embeddedAuthServer != null && embeddedAuthServer.getCoordinator() != null) {
+                            embeddedAuthServer.getCoordinator().cleanup(onlinePlayer);
+                        }
                     } catch (Throwable ignored) {}
                 }
             }
@@ -1845,5 +1920,9 @@ public class BharatLogin {
         } catch (Throwable t) {
             debug("[BharatLogin] Failed to publish immediate disconnect for {}", player.getUsername());
         }
+    }
+
+    public com.bharatmc.login.embedded.presentation.AuthPresentationManager getAuthPresentationManager() {
+        return this.authPresentationManager;
     }
 }

@@ -13,7 +13,7 @@ public class LogoutCommand extends BaseAuthCommand {
 
     @Override
     protected void executeCommand(Player player, String[] args) {
-        if (plugin.getLimboHandler().isInLimbo(player.getUniqueId())) {
+        if (plugin.isPlayerInLimbo(player.getUniqueId())) {
             player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>You are already in Limbo.</gray>"));
             return;
         }
@@ -38,15 +38,8 @@ public class LogoutCommand extends BaseAuthCommand {
 
                 player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <green>You have successfully logged out.</green>"));
                 
-                // Sever the backend connection so the player cannot continue playing unauthenticated
-                player.getCurrentServer().ifPresent(srv -> {
-                    try {
-                        // Disconnect backend connection without kicking client from proxy
-                        srv.getServer().ping();
-                    } catch (Exception ignored) {}
-                });
-
-                plugin.getLimboHandler().capture(player);
+                // Route unauthenticated player to auth-limbo
+                plugin.captureToLimbo(player);
             } catch (Throwable t) {
                 plugin.getLogger().error("Failed to log out player " + player.getUsername(), t);
                 player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Authentication server is syncing. Please hold on and try again in a moment.</gray>"));

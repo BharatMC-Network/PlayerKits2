@@ -44,6 +44,16 @@ public class LegacyProtocolAdapter extends AbstractProtocolAdapter {
     }
 
     @Override
+    public int getCenterChunkPacketId() {
+        return 0; // Not used
+    }
+
+    @Override
+    public int getLevelChunkPacketId() {
+        return 0x21; // 1.7.2 chunk data
+    }
+
+    @Override
     public int getPlayerPositionAndLookPacketId() {
         return 0x08;
     }

@@ -271,5 +271,39 @@ public class AuthUtils {
     public static String generateConnectionId() {
         return String.format("%06X", java.util.concurrent.ThreadLocalRandom.current().nextInt(0x1000000));
     }
+
+    public static boolean isFloodgateUuid(UUID uuid) {
+        return isFloodgateId(uuid);
+    }
+
+    public static boolean isOfflineUuid(String username, UUID uuid) {
+        if (username == null || uuid == null) return false;
+        UUID expected = UUID.nameUUIDFromBytes(("OfflinePlayer:" + username).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        return expected.equals(uuid);
+    }
+
+    public static boolean isBedrockConnection(com.velocitypowered.api.proxy.InboundConnection connection, String username, UUID uuid) {
+        if (connection != null && isFloodgateConnection(connection)) return true;
+        if (isFloodgateId(uuid)) return true;
+        return isBedrockUsername(username);
+    }
+
+    public record BedrockDetectionResult(boolean isBedrock, String detectionSource, boolean usernameLooksBedrock,
+                                         boolean nettyFloodgateAttributePresent, boolean uuidLooksFloodgate) {}
+
+    public static BedrockDetectionResult checkBedrockDetailed(com.velocitypowered.api.proxy.InboundConnection connection,
+                                                              String username, UUID uuid, ProxyServer proxyServer) {
+        boolean nettyAttr = connection != null && isFloodgateConnection(connection);
+        boolean uuidFloodgate = isFloodgateId(uuid);
+        boolean usernameBedrock = isBedrockUsername(username);
+
+        boolean isBedrock = nettyAttr || uuidFloodgate;
+        String source = "NONE";
+        if (nettyAttr) source = "FLOODGATE_NETTY";
+        else if (uuidFloodgate) source = "FLOODGATE_UUID";
+        else if (usernameBedrock) source = "USERNAME_PREFIX";
+
+        return new BedrockDetectionResult(isBedrock, source, usernameBedrock, nettyAttr, uuidFloodgate);
+    }
 }
 
