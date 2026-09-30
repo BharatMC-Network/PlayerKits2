@@ -1,0 +1,116 @@
+package com.bharatmc.login.embedded.protocol;
+
+import com.bharatmc.login.embedded.PacketWriter;
+import com.velocitypowered.api.network.ProtocolVersion;
+import io.netty.buffer.ByteBuf;
+
+/**
+ * Protocol adapter for Minecraft 1.21.2 - 1.21.8 (protocols 768 - 772).
+ * seaLevel VarInt in JoinGame, delta velocity doubles in PlayerPositionAndLook.
+ */
+public class Modern1212ProtocolAdapter extends AbstractProtocolAdapter {
+
+    public Modern1212ProtocolAdapter(ProtocolVersion protocolVersion) {
+        super(protocolVersion);
+    }
+
+    @Override
+    public String getCodecResource() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_7)) {
+            return "/dimension/codec_1_21_7.nbt";
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_6)) {
+            return "/dimension/codec_1_21_6.nbt";
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) {
+            return "/dimension/codec_1_21_5.nbt";
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) {
+            return "/dimension/codec_1_21_4.nbt";
+        }
+        return "/dimension/codec_1_21_2.nbt";
+    }
+
+    @Override
+    public String getTagsResource() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_7)) {
+            return "/dimension/tags_1_21_7.nbt";
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_6)) {
+            return "/dimension/tags_1_21_6.nbt";
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) {
+            return "/dimension/tags_1_21_5.nbt";
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) {
+            return "/dimension/tags_1_21_4.nbt";
+        }
+        return "/dimension/tags_1_21_2.nbt";
+    }
+
+    @Override
+    protected int fallbackJoinGamePacketId() {
+        return 0x2C;
+    }
+
+    @Override
+    public int getOpenScreenPacketId() {
+        // 1.21.2 - 1.21.4 = 0x32; in 1.21.5 - 1.21.8 = 0x31
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x31 : 0x32;
+    }
+
+    @Override
+    public int getPlayerAbilitiesPacketId() {
+        // 1.21.2 - 1.21.4 = 0x3A; in 1.21.5 - 1.21.8 = 0x39
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x39 : 0x3A;
+    }
+
+    @Override
+    public int getSpawnPositionPacketId() {
+        // 1.21.2 - 1.21.4 = 0x5B; in 1.21.5 - 1.21.8 = 0x5A
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x5A : 0x5B;
+    }
+
+    @Override
+    public int getPlayerPositionAndLookPacketId() {
+        // 1.21.2 - 1.21.4 = 0x42; in 1.21.5 - 1.21.8 = 0x41
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x41 : 0x42;
+    }
+
+    @Override
+    public ByteBuf createJoinGame() {
+        PacketWriter writer = new PacketWriter(getJoinGamePacketId());
+        writer.writeInt(1);                  // Entity ID
+        writer.writeBoolean(false);          // isHardcore
+        writer.writeVarInt(1);               // dimension-names array length
+        writer.writeString("minecraft:overworld");
+        writer.writeVarInt(20);              // maxPlayers
+        writer.writeVarInt(2);               // viewDistance
+        writer.writeVarInt(2);               // simulationDistance
+        writer.writeBoolean(true);           // reducedDebugInfo
+        writer.writeBoolean(true);           // showRespawnScreen
+        writer.writeBoolean(false);          // doLimitedCrafting
+        writer.writeVarInt(0);               // dimension registry index
+        writer.writeString("minecraft:overworld"); // levelName
+        writer.writeLong(0L);                // hashedSeed
+        writer.writeByte(3);                 // gamemode (3 = spectator)
+        writer.writeByte(-1);                // previousGamemode (-1 = none)
+        writer.writeBoolean(false);          // isDebug
+        writer.writeBoolean(true);           // isFlat
+        writer.writeBoolean(false);          // has death location
+        writer.writeVarInt(0);               // portal cooldown
+        writer.writeVarInt(63);              // seaLevel
+        writer.writeBoolean(false);          // enforcesSecureChat
+        return writer.build();
+    }
+
+    @Override
+    public ByteBuf createPlayerPositionAndLook(int teleportId) {
+        PacketWriter writer = new PacketWriter(getPlayerPositionAndLookPacketId());
+        writer.writeDouble(0.5);             // X
+        writer.writeDouble(400.0);           // Y
+        writer.writeDouble(0.5);             // Z
+        writer.writeDouble(0.0);             // delta X
+        writer.writeDouble(0.0);             // delta Y
+        writer.writeDouble(0.0);             // delta Z
+        writer.writeFloat(0.0f);             // Yaw
+        writer.writeFloat(0.0f);             // Pitch
+        writer.writeInt(0x08);               // flags: 32-bit int (0x08 = relative Y)
+        writer.writeVarInt(teleportId);
+        return writer.build();
+    }
+}
