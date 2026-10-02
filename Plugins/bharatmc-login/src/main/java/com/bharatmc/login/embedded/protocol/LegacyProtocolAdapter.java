@@ -69,4 +69,29 @@ public class LegacyProtocolAdapter extends AbstractProtocolAdapter {
         writer.writeString("flat"); // Level type
         return writer.build();
     }
+
+    @Override
+    public int getChangeGameStatePacketId() {
+        return 0x2B;
+    }
+
+    @Override
+    public int getMapDataPacketId() {
+        return 0x34;
+    }
+
+    @Override
+    public int getSpawnEntityPacketId() {
+        return 0x0E;
+    }
+
+    @Override
+    public int getEntityMetadataPacketId() {
+        return 0x1C;
+    }
+
+    @Override
+    public int getUpdateTimePacketId() {
+        return 0x03;
+    }
 }

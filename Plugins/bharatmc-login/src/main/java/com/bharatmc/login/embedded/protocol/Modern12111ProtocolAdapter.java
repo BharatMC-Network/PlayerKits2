@@ -6,7 +6,7 @@ import io.netty.buffer.ByteBuf;
 
 /**
  * Protocol adapter for Minecraft 1.21.9 - 1.21.11 (protocols 773 - 774).
- * Shifted packet IDs: JoinGame 0x30, OpenScreen 0x36, PlayerAbilities 0x3E, Position 0x46, Spawn 0x5F.
+ * Shifted packet IDs: JoinGame 0x30, OpenScreen 0x39, PlayerAbilities 0x3E, Position 0x46, Spawn 0x5F.
  */
 public class Modern12111ProtocolAdapter extends AbstractProtocolAdapter {
 
@@ -37,7 +37,12 @@ public class Modern12111ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getOpenScreenPacketId() {
-        return 0x39; // open_window
+        return 0x39; // open_window in 1.21.9 - 1.21.11 is 0x39
+    }
+
+    @Override
+    public int getOpenBookPacketId() {
+        return 0x38; // open_book for 1.21.9 - 1.21.11
     }
 
     @Override
@@ -57,7 +62,7 @@ public class Modern12111ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getLevelChunkPacketId() {
-        return 0x2C; // Level Chunk with Light — 1.21.9–1.21.11 (LimboAPI-verified)
+        return 0x2C; // Level Chunk with Light — 1.21.9–1.21.11
     }
 
     @Override
@@ -67,7 +72,7 @@ public class Modern12111ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getChangeGameStatePacketId() {
-        return 0x26;
+        return 0x26; // game_event (ChangeGameState) in 1.21.9 - 1.21.11
     }
 
     @Override
@@ -86,7 +91,7 @@ public class Modern12111ProtocolAdapter extends AbstractProtocolAdapter {
         writer.writeVarInt(0);               // dimension registry index
         writer.writeString("minecraft:overworld"); // levelName
         writer.writeLong(0L);                // hashedSeed
-        writer.writeByte(1);                 // gamemode (1 = creative)
+        writer.writeByte(3);                 // gamemode (3 = spectator)
         writer.writeByte(-1);                // previousGamemode (-1 = none)
         writer.writeBoolean(false);          // isDebug
         writer.writeBoolean(true);           // isFlat
@@ -100,16 +105,16 @@ public class Modern12111ProtocolAdapter extends AbstractProtocolAdapter {
     @Override
     public ByteBuf createPlayerPositionAndLook(int teleportId) {
         PacketWriter writer = new PacketWriter(getPlayerPositionAndLookPacketId());
+        writer.writeVarInt(teleportId);      // In 1.21.2+, teleportId comes FIRST!
         writer.writeDouble(0.5);             // X
-        writer.writeDouble(64.0);           // Y
+        writer.writeDouble(64.0);            // Y
         writer.writeDouble(0.5);             // Z
         writer.writeDouble(0.0);             // delta X
         writer.writeDouble(0.0);             // delta Y
         writer.writeDouble(0.0);             // delta Z
-        writer.writeFloat(0.0f);             // Yaw
-        writer.writeFloat(0.0f);             // Pitch
-        writer.writeInt(0x00);               // flags: 32-bit int (0x00 = absolute)
-        writer.writeVarInt(teleportId);
+        writer.writeFloat(0.0f);             // Yaw (0.0 = looking South towards Z=6.0 presentation)
+        writer.writeFloat(0.0f);             // Pitch (0.0 = horizontal)
+        writer.writeInt(0x00);               // flags: 32-bit int (0x00 = absolute coordinates and angles)
         return writer.build();
     }
 
@@ -121,4 +126,13 @@ public class Modern12111ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getEntityMetadataPacketId() { return 0x61; }
+
+    @Override
+    public int getItemFrameEntityTypeId() { return 73; }
+
+    @Override
+    public int getInitializeWorldBorderPacketId() { return 0x2A; } // initialize_world_border
+
+    @Override
+    public int getUpdateTimePacketId() { return 0x6F; } // update_time
 }

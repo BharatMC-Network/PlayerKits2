@@ -61,8 +61,8 @@ public class RegisterCommand extends BaseAuthCommand {
                 if (!player.isOnlineMode() && !AuthUtils.isBedrockPlayer(plugin.getServer(), player)) {
                     Map<String, Object> security = (Map<String, Object>) plugin.getConfig().get("security");
                     boolean blockRegistrations = security != null && (boolean) security.getOrDefault("block-registrations-over-ip-limit", true);
-                    int maxAccounts = security != null ? (int) security.getOrDefault("max-accounts-per-ip", 1) : 1;
-                    List<String> existing = plugin.getDatabaseManager().getActivePlayersByIP(ip);
+                    int maxAccounts = security != null ? (int) security.getOrDefault("max-accounts-per-ip", 3) : 3;
+                    List<String> existing = plugin.getDatabaseManager().getActiveCrackedPlayersByIP(ip);
                     boolean isWhitelisted = plugin.getDatabaseManager().getIpWhitelistInfo(player.getUsername()) != null;
                     if (blockRegistrations && existing.size() >= maxAccounts && !isWhitelisted) {
                         if (plugin.getRedisManager() != null) {

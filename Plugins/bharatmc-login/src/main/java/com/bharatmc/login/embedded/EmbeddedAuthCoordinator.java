@@ -49,6 +49,7 @@ public class EmbeddedAuthCoordinator {
     private final Map<UUID, EmbeddedAuthSession> sessionsByUuid = new ConcurrentHashMap<>();
     private final Set<UUID> waitingPlayers = ConcurrentHashMap.newKeySet();
     private final Map<UUID, ScheduledTask> waitingTasks = new ConcurrentHashMap<>();
+    private final Map<UUID, ScheduledTask> authTimeoutTasks = new ConcurrentHashMap<>();
     private final Set<UUID> pendingRedirects = ConcurrentHashMap.newKeySet();
     private final Map<UUID, AtomicInteger> waitingAttempts = new ConcurrentHashMap<>();
     private final Map<UUID, Long> sessionGenerations = new ConcurrentHashMap<>();
@@ -179,6 +180,50 @@ public class EmbeddedAuthCoordinator {
         if (authenticated) {
             transitionToWaiting(player);
         } else {
+            // Schedule auth timeout countdown & kick task according to config
+            int authTimeoutSeconds = 60;
+            try {
+                java.util.Map<String, Object> sec = plugin.getMap(plugin.getConfig(), "security");
+                if (sec != null && sec.containsKey("auth-timeout")) {
+                    authTimeoutSeconds = ((Number) sec.get("auth-timeout")).intValue();
+                }
+            } catch (Exception ignored) {}
+
+            final int finalTimeout = Math.max(authTimeoutSeconds, 10);
+
+            // Schedule per-second auth countdown with on-screen actionbar timer
+            java.util.concurrent.atomic.AtomicInteger remainingSeconds = new java.util.concurrent.atomic.AtomicInteger(finalTimeout);
+            ScheduledTask timeoutTask = plugin.getServer().getScheduler().buildTask(plugin, () -> {
+                if (!player.isActive() || !isInLimbo(uuid)) {
+                    cancelAuthTimeout(uuid);
+                    return;
+                }
+                if (isAuthenticated(player)) {
+                    cancelAuthTimeout(uuid);
+                    sendActionBar(player, "<gradient:#00C9FF:#92FE9D>✔ Authenticated! Connecting...</gradient>");
+                    return;
+                }
+                int left = remainingSeconds.getAndDecrement();
+                if (left <= 0) {
+                    LOGGER.info("[EmbeddedAuthCoordinator] Player {} timed out waiting to authenticate ({}s). Disconnecting.", player.getUsername(), finalTimeout);
+                    cancelAuthTimeout(uuid);
+                    player.disconnect(com.bharatmc.login.util.AuthUtils.color(
+                            "<gradient:#FF416C:#FF4B2B>✕ AUTHENTICATION TIMED OUT</gradient>\n\n"
+                                    + "<gray>You failed to log in or register within " + finalTimeout + " seconds.</gray>\n"
+                                    + "<dark_gray>Please reconnect and try again.</dark_gray>"));
+                    return;
+                }
+
+                // Send live on-screen actionbar timer
+                String timerColor = left <= 10 ? "#FF4B2B" : (left <= 25 ? "#FFAA00" : "#00E5FF");
+                sendActionBar(player, "<dark_gray>⌛</dark_gray> <gray>Time Remaining:</gray> <" + timerColor + "><bold>" + left + "s</bold></" + timerColor + "> <dark_gray>•</dark_gray> <gray>Please authenticate</gray>");
+            }).repeat(1, TimeUnit.SECONDS).schedule();
+
+            ScheduledTask oldTimeout = authTimeoutTasks.put(uuid, timeoutTask);
+            if (oldTimeout != null) {
+                oldTimeout.cancel();
+            }
+
             // Unauthenticated: prompt for /login or /register asynchronously
             plugin.getServer().getScheduler().buildTask(plugin, () -> {
                 if (!player.isActive() || !isInLimbo(uuid)) return;
@@ -186,15 +231,18 @@ public class EmbeddedAuthCoordinator {
                     boolean registered = plugin.getDatabaseManager().isRegistered(player.getUsername());
                     boolean has2fa = plugin.getDatabaseManager().has2FA(player.getUsername());
 
+                    session.setCachedRegistered(registered);
+
                     if (registered) {
                         if (has2fa) {
-                            sendMessage(player, "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>2FA is enabled. Type</gray> <gradient:#00C9FF:#92FE9D>/login <password> <2fa-code></gradient> <gray>to continue.</gray>");
+                            sendMessage(player, "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>2FA is enabled. Type</gray> <gradient:#00C9FF:#92FE9D>/login <password> <2fa-code></gradient> <gray>to continue (" + finalTimeout + "s remaining).</gray>");
                         } else {
-                            sendMessage(player, "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Welcome back! Type</gray> <gradient:#00C9FF:#92FE9D>/login <password></gradient> <gray>to continue.</gray>");
+                            sendMessage(player, "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Welcome back! Type</gray> <gradient:#00C9FF:#92FE9D>/login <password></gradient> <gray>to continue (" + finalTimeout + "s remaining).</gray>");
                         }
                     } else {
-                        sendMessage(player, "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>First time here! Type</gray> <gradient:#00C9FF:#92FE9D>/register <password> <password></gradient> <gray>to create an account.</gray>");
+                        sendMessage(player, "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>First time here! Type</gray> <gradient:#00C9FF:#92FE9D>/register <password> <password></gradient> <gray>to create an account (" + finalTimeout + "s remaining).</gray>");
                     }
+                    sendMessage(player, "<dark_gray>⚡</dark_gray> <gray>Shortcuts:</gray> <yellow><bold>[Q]</bold> Website</yellow> <dark_gray>•</dark_gray> <blue><bold>[F]</bold> Discord</blue> <dark_gray>•</dark_gray> <aqua><bold>[Shift]</bold> Help Book</aqua>");
                 } catch (Exception e) {
                     LOGGER.warn("[EmbeddedAuthCoordinator] Error displaying auth prompt: {}", e.getMessage());
                 }
@@ -232,11 +280,30 @@ public class EmbeddedAuthCoordinator {
         EmbeddedAuthSession session = sessionsByUuid.get(player.getUniqueId());
         net.kyori.adventure.text.Component component = com.bharatmc.login.util.AuthUtils.color(miniMessageText);
         if (session != null && session.getChannel().isActive() && session.getState() == EmbeddedAuthSession.State.PLAY) {
-            com.velocitypowered.proxy.protocol.packet.chat.SystemChatPacket packet =
+            com.velocitypowered.proxy.protocol.MinecraftPacket packet =
                     EmbeddedAuthPacketCodec.createSystemChatPacket(session.getProtocolVersion(), component);
             session.getChannel().writeAndFlush(packet);
         } else {
             player.sendMessage(component);
+        }
+    }
+
+    /**
+     * Sends an action bar packet to the player via the embedded Netty channel.
+     *
+     * @param player the target player
+     * @param miniMessageText formatted text (rendered via AuthUtils)
+     */
+    public void sendActionBar(Player player, String miniMessageText) {
+        if (player == null) return;
+        EmbeddedAuthSession session = sessionsByUuid.get(player.getUniqueId());
+        net.kyori.adventure.text.Component component = com.bharatmc.login.util.AuthUtils.color(miniMessageText);
+        if (session != null && session.getChannel().isActive() && session.getState() == EmbeddedAuthSession.State.PLAY) {
+            com.velocitypowered.proxy.protocol.MinecraftPacket packet =
+                    EmbeddedAuthPacketCodec.createActionBarPacket(session.getProtocolVersion(), component);
+            session.getChannel().writeAndFlush(packet);
+        } else {
+            player.sendActionBar(component);
         }
     }
 
@@ -257,6 +324,7 @@ public class EmbeddedAuthCoordinator {
     public void transitionToWaiting(Player player) {
         if (player == null || !player.isActive()) return;
         UUID uuid = player.getUniqueId();
+        cancelAuthTimeout(uuid);
 
         AtomicReference<PlayerLifecycleState> stateRef = playerStates.computeIfAbsent(
                 uuid, k -> new AtomicReference<>(PlayerLifecycleState.AUTHENTICATING));
@@ -463,6 +531,14 @@ public class EmbeddedAuthCoordinator {
     // G: Cleanup & Teardown
     // ─────────────────────────────────────────────────────────────────────────────
 
+    public void cancelAuthTimeout(UUID uuid) {
+        if (uuid == null) return;
+        ScheduledTask task = authTimeoutTasks.remove(uuid);
+        if (task != null) {
+            task.cancel();
+        }
+    }
+
     public void cleanup(Player player) {
         if (player == null) return;
         UUID uuid = player.getUniqueId();
@@ -470,6 +546,7 @@ public class EmbeddedAuthCoordinator {
         if (stateRef != null) {
             stateRef.set(PlayerLifecycleState.DISCONNECTED);
         }
+        cancelAuthTimeout(uuid);
         cleanupWaiting(uuid);
         waitingAttempts.remove(uuid);
         sessionGenerations.remove(uuid);
@@ -486,6 +563,7 @@ public class EmbeddedAuthCoordinator {
 
     public void cleanupWaiting(UUID uuid) {
         if (uuid == null) return;
+        cancelAuthTimeout(uuid);
         waitingPlayers.remove(uuid);
         ScheduledTask task = waitingTasks.remove(uuid);
         if (task != null) {
@@ -494,6 +572,12 @@ public class EmbeddedAuthCoordinator {
     }
 
     public void shutdown() {
+        for (ScheduledTask task : authTimeoutTasks.values()) {
+            if (task != null) {
+                try { task.cancel(); } catch (Exception ignored) {}
+            }
+        }
+        authTimeoutTasks.clear();
         for (ScheduledTask task : waitingTasks.values()) {
             if (task != null) {
                 try { task.cancel(); } catch (Exception ignored) {}

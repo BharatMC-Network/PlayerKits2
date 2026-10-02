@@ -44,13 +44,19 @@ public class Modern1212ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     protected int fallbackJoinGamePacketId() {
-        return 0x2C;
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x2B : 0x2C;
     }
 
     @Override
     public int getOpenScreenPacketId() {
-        // 1.21.2 - 1.21.4 = 0x32; in 1.21.5 - 1.21.8 = 0x31
-        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x31 : 0x32;
+        // 1.21.2 - 1.21.4 = 0x35; in 1.21.5 - 1.21.8 = 0x34
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x34 : 0x35;
+    }
+
+    @Override
+    public int getOpenBookPacketId() {
+        // 1.21.2 - 1.21.4 = 0x34; in 1.21.5 - 1.21.8 = 0x33
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x33 : 0x34;
     }
 
     @Override
@@ -85,7 +91,8 @@ public class Modern1212ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getChangeGameStatePacketId() {
-        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x23 : 0x24;
+        // 1.21.2 - 1.21.4 = 0x23 (0x22 is unload_chunk!); 1.21.5 - 1.21.8 = 0x22
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x22 : 0x23;
     }
 
     @Override
@@ -104,7 +111,7 @@ public class Modern1212ProtocolAdapter extends AbstractProtocolAdapter {
         writer.writeVarInt(0);               // dimension registry index
         writer.writeString("minecraft:overworld"); // levelName
         writer.writeLong(0L);                // hashedSeed
-        writer.writeByte(1);                 // gamemode (1 = creative)
+        writer.writeByte(3);                 // gamemode (3 = spectator)
         writer.writeByte(-1);                // previousGamemode (-1 = none)
         writer.writeBoolean(false);          // isDebug
         writer.writeBoolean(true);           // isFlat
@@ -118,16 +125,48 @@ public class Modern1212ProtocolAdapter extends AbstractProtocolAdapter {
     @Override
     public ByteBuf createPlayerPositionAndLook(int teleportId) {
         PacketWriter writer = new PacketWriter(getPlayerPositionAndLookPacketId());
+        writer.writeVarInt(teleportId);      // In 1.21.2+, teleportId comes FIRST!
         writer.writeDouble(0.5);             // X
-        writer.writeDouble(64.0);           // Y
+        writer.writeDouble(64.0);            // Y
         writer.writeDouble(0.5);             // Z
         writer.writeDouble(0.0);             // delta X
         writer.writeDouble(0.0);             // delta Y
         writer.writeDouble(0.0);             // delta Z
-        writer.writeFloat(0.0f);             // Yaw
-        writer.writeFloat(0.0f);             // Pitch
-        writer.writeInt(0x00);               // flags: 32-bit int (0x00 = absolute)
-        writer.writeVarInt(teleportId);
+        writer.writeFloat(0.0f);             // Yaw (0.0 = looking South towards Z=6.0 presentation)
+        writer.writeFloat(0.0f);             // Pitch (0.0 = horizontal)
+        writer.writeInt(0x00);               // flags: 32-bit int (0x00 = absolute coordinates and angles)
         return writer.build();
+    }
+
+    @Override
+    public int getMapDataPacketId() {
+        // 1.21.2 - 1.21.4 = 0x2D; in 1.21.5 - 1.21.8 = 0x2C
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x2C : 0x2D;
+    }
+
+    @Override
+    public int getSpawnEntityPacketId() {
+        return 0x01; // 1.21.2 - 1.21.8 Spawn Entity
+    }
+
+    @Override
+    public int getEntityMetadataPacketId() {
+        // 1.21.2 - 1.21.4 = 0x5D; in 1.21.5 - 1.21.8 = 0x5C
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x5C : 0x5D;
+    }
+
+    @Override
+    public int getItemFrameEntityTypeId() {
+        return 73; // 1.21.2 - 1.21.8 Item Frame Entity ID
+    }
+
+    @Override
+    public int getInitializeWorldBorderPacketId() {
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x25 : 0x26;
+    }
+
+    @Override
+    public int getUpdateTimePacketId() {
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x6A : 0x6B;
     }
 }

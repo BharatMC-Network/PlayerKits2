@@ -31,7 +31,12 @@ public class Config1202ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getOpenScreenPacketId() {
-        return 0x2E;
+        return 0x31; // open_window in 1.20.2 - 1.20.4 is 0x31
+    }
+
+    @Override
+    public int getOpenBookPacketId() {
+        return 0x30; // open_book in 1.20.2 - 1.20.4 is 0x30
     }
 
     @Override
@@ -41,18 +46,17 @@ public class Config1202ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getSpawnPositionPacketId() {
-        return 0x54;
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3) ? 0x54 : 0x52;
     }
 
     @Override
     public int getCenterChunkPacketId() {
-        // 1.20.2 = 0x50, 1.20.3 = 0x52
         return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3) ? 0x52 : 0x50;
     }
 
     @Override
     public int getLevelChunkPacketId() {
-        return 0x25; // same for 1.20.2 and 1.20.3+
+        return 0x25;
     }
 
     @Override
@@ -62,7 +66,7 @@ public class Config1202ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getChangeGameStatePacketId() {
-        return 0x21;
+        return 0x20; // game_state_change in 1.20.2 - 1.20.4 is 0x20
     }
 
     @Override
@@ -88,5 +92,35 @@ public class Config1202ProtocolAdapter extends AbstractProtocolAdapter {
         writer.writeBoolean(false);          // has death location
         writer.writeVarInt(0);               // portal cooldown
         return writer.build();
+    }
+
+    @Override
+    public int getMapDataPacketId() {
+        return 0x2A; // 1.20.2 - 1.20.4 MapData is 0x2A
+    }
+
+    @Override
+    public int getSpawnEntityPacketId() {
+        return 0x01; // 1.20.2 - 1.20.4 Spawn Entity
+    }
+
+    @Override
+    public int getEntityMetadataPacketId() {
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3) ? 0x56 : 0x54;
+    }
+
+    @Override
+    public int getItemFrameEntityTypeId() {
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3) ? 68 : 67;
+    }
+
+    @Override
+    public int getInitializeWorldBorderPacketId() {
+        return 0x23;
+    }
+
+    @Override
+    public int getUpdateTimePacketId() {
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3) ? 0x62 : 0x60;
     }
 }

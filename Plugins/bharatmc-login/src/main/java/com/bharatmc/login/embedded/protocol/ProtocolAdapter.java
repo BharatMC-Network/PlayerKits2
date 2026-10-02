@@ -159,4 +159,101 @@ public interface ProtocolAdapter {
      * EntityMetadata Packet ID
      */
     int getEntityMetadataPacketId();
+
+    /**
+     * Entity Type ID for Item Frame in this protocol era.
+     */
+    int getItemFrameEntityTypeId();
+
+    // ── Written Book / OpenBook feature ─────────────────────────────────────
+
+    /**
+     * Clientbound Set Container Slot (SetSlot) packet ID.
+     * Used to place the written book into the player's main hand slot.
+     * Returns -1 if the version does not support this packet.
+     */
+    default int getSetSlotPacketId() { return -1; }
+
+    /**
+     * Clientbound Open Book packet ID.
+     * Sent after SetSlot to make the client open the book GUI.
+     * Returns -1 if the version does not support this (e.g. 1.13 uses custom_payload).
+     */
+    default int getOpenBookPacketId() { return -1; }
+
+    /**
+     * Clientbound Set Held Item (Held Item Slot) packet ID.
+     * Tells the client which hotbar slot is selected (slot 0).
+     */
+    default int getHeldItemSlotPacketId() { return -1; }
+
+    /**
+     * Serverbound Use Entity packet ID in PLAY state.
+     * Sent when the player left-clicks, right-clicks, or interacts with an entity (such as an item frame).
+     */
+    default int getUseEntityPacketId() { return -1; }
+
+    /**
+     * Serverbound Use Item packet ID in PLAY state.
+     * Sent when the player right-clicks while holding an item (e.g. holding the written book).
+     */
+    default int getUseItemPacketId() { return -1; }
+
+    /**
+     * Serverbound Player Command (Entity Action) packet ID in PLAY state.
+     * Sent when the player sneaks (Shift), stops sneaking, starts/stops sprinting.
+     */
+    default int getPlayerCommandPacketId() { return -1; }
+
+    /**
+     * Serverbound Player Input packet ID in PLAY state (1.21.2+).
+     * Sent when movement input changes (e.g. Shift / Sneak bitflag).
+     */
+    default int getPlayerInputPacketId() { return -1; }
+
+    /**
+     * Serverbound Player Digging (block_dig) packet ID in PLAY state.
+     * Sent when player presses Q (status 4 = drop item, status 3 = drop item stack) or finishes digging.
+     */
+    default int getPlayerDiggingPacketId() { return -1; }
+
+    /**
+     * Encodes a complete written book in the player's main-hand slot (slot 36).
+     * Handles NBT (1.13-1.20.4) and Data Components (1.20.5+) formats.
+     *
+     * @param pages  JSON text component strings for each page
+     * @param title  book title string
+     * @param author book author string
+     * @return encoded SetSlot ByteBuf, or null if unsupported for this version
+     */
+    default ByteBuf createSetSlotWrittenBook(java.util.List<String> pages, String title, String author) { return null; }
+
+    /**
+     * Encodes the OpenBook packet (hand = 0, main hand).
+     * For 1.13/1.13.2 returns a custom_payload via the minecraft:book_open channel.
+     *
+     * @return encoded ByteBuf, or null if unsupported
+     */
+    default ByteBuf createOpenBook() { return null; }
+
+    /**
+     * Encodes a HeldItemSlot packet selecting hotbar slot 0 (main hand).
+     *
+     * @return encoded ByteBuf, or null if unsupported
+     */
+    default ByteBuf createHeldItemSlot() { return null; }
+
+    /**
+     * Clientbound Initialize World Border packet ID.
+     * Sending this with a huge border removes the red vignette effect.
+     * Returns -1 if unsupported for this version.
+     */
+    default int getInitializeWorldBorderPacketId() { return -1; }
+
+    /**
+     * Clientbound Update Time packet ID.
+     * Used to set the world time of day (e.g. midnight = 18000) in the auth limbo.
+     * Returns -1 if unsupported for this version.
+     */
+    default int getUpdateTimePacketId() { return -1; }
 }

@@ -22,9 +22,14 @@ public class AuthPresentationManager {
     private final Path instructionsPath;
     
     private boolean enabled;
+    private boolean debugSingleTile;
+    private String debugStage = "D"; // Default to all
+    private int debugDelayMs = 500;
     
     // Cached map tiles: tiles[y][x] contains exactly 16384 bytes (128x128)
-    private byte[][][] mapTiles;
+    private byte[][][] mapTilesLogin;
+    private byte[][][] mapTilesRegister;
+    private byte[][][] defaultMapTiles;
     private int tilesX;
     private int tilesY;
 
@@ -35,8 +40,39 @@ public class AuthPresentationManager {
         this.instructionsPath = this.presentationDir.resolve("instructions.md");
     }
 
+    @SuppressWarnings("unchecked")
     public void initialize() {
         this.enabled = true;
+        this.debugSingleTile = false;
+        this.debugStage = "D";
+        this.debugDelayMs = 500;
+        
+        java.util.Map<String, Object> config = plugin.getConfig();
+        if (config != null && config.containsKey("auth-limbo")) {
+            Object authLimboObj = config.get("auth-limbo");
+            if (authLimboObj instanceof java.util.Map) {
+                java.util.Map<String, Object> authLimbo = (java.util.Map<String, Object>) authLimboObj;
+                if (authLimbo.containsKey("presentation")) {
+                    Object presObj = authLimbo.get("presentation");
+                    if (presObj instanceof java.util.Map) {
+                        java.util.Map<String, Object> pres = (java.util.Map<String, Object>) presObj;
+                        if (pres.containsKey("enabled")) {
+                            this.enabled = (Boolean) pres.get("enabled");
+                        }
+                        if (pres.containsKey("debug-single-tile")) {
+                            this.debugSingleTile = (Boolean) pres.get("debug-single-tile");
+                        }
+                        if (pres.containsKey("debug-stage")) {
+                            this.debugStage = (String) pres.get("debug-stage");
+                        }
+                        if (pres.containsKey("debug-delay-ms")) {
+                            this.debugDelayMs = ((Number) pres.get("debug-delay-ms")).intValue();
+                        }
+                    }
+                }
+            }
+        }
+        
         if (!enabled) {
             return;
         }
@@ -48,16 +84,28 @@ public class AuthPresentationManager {
             if (!Files.exists(instructionsPath)) {
                 createInstructions();
             }
+            // Copy default bundled presentation images from jar resources if not already present
+            copyDefaultResourceIfMissing("login.png");
+            copyDefaultResourceIfMissing("register.png");
+            copyDefaultResourceIfMissing("image.png");
         } catch (IOException e) {
             plugin.getLogger().warn("[AuthPresentation] Failed to create directories or instructions.", e);
         }
 
-        if (Files.exists(imagePath)) {
-            loadAndProcessImage();
-        } else {
-            plugin.getLogger().warn("[AuthPresentation] Image not found at {}. Continuing with text-only auth.", imagePath);
-            plugin.getLogger().warn("[AuthPresentation] Please read {} for setup instructions.", instructionsPath);
-            this.mapTiles = null;
+        loadAllImages();
+    }
+
+    private void copyDefaultResourceIfMissing(String filename) {
+        Path target = presentationDir.resolve(filename);
+        if (!Files.exists(target)) {
+            try (java.io.InputStream in = getClass().getResourceAsStream("/auth-presentation/" + filename)) {
+                if (in != null) {
+                    Files.copy(in, target);
+                    plugin.getLogger().info("[AuthPresentation] Extracted default {} to presentation folder.", filename);
+                }
+            } catch (Exception e) {
+                plugin.getLogger().debug("[AuthPresentation] Could not copy default resource: {}", filename);
+            }
         }
     }
 
@@ -65,51 +113,76 @@ public class AuthPresentationManager {
         String content = "# BharatMC Auth-Limbo Presentation\n\n" +
                 "This folder controls the visual branding shown to players when they log in.\n\n" +
                 "## How to use\n" +
-                "1. Place your branding image here and name it `image.png`.\n" +
-                "2. The image will be sliced into 128x128 map tiles and rendered in the auth-limbo.\n" +
-                "3. Re-login to the server to see changes (hot reload may be supported depending on caching).\n\n" +
-                "## Supported Format\n" +
-                "- **Format**: PNG\n" +
-                "- **Recommended Dimensions**: 512 x 256 (4 tiles wide, 2 tiles high).\n" +
-                "- **Supported Dimensions**: Any reasonable multiple of 128 (e.g., 256x256, 512x256, 640x384).\n" +
-                "- **Transparency**: Partially supported (mapped to closest Minecraft color, or transparent map color if available).\n" +
-                "- **Animation**: Not supported (only static images).\n" +
-                "- **Maximum Practical Size**: Avoid huge images (e.g., > 1024x1024), as they will spawn too many map items and cause client lag.\n\n" +
-                "## How it works\n" +
-                "The image is loaded, converted to the Minecraft color palette, and sliced into 128x128 byte arrays.\n" +
-                "When a player enters auth-limbo, invisible item frames are spawned and positioned perfectly to display the image seamlessly.\n";
+                "1. Place your separate images here: `login.png` (for returning players) and `register.png` (for new players).\n" +
+                "2. Alternatively, place a single fallback `image.png`.\n" +
+                "3. Recommended resolution: 512 x 256 (4 tiles wide, 2 tiles high).\n" +
+                "4. Re-login to the server to see changes.\n";
         Files.writeString(instructionsPath, content, StandardOpenOption.CREATE);
     }
 
-    private void loadAndProcessImage() {
+    private void loadAllImages() {
+        Path loginPath = presentationDir.resolve("login.png");
+        Path registerPath = presentationDir.resolve("register.png");
+
+        if (Files.exists(imagePath)) {
+            this.defaultMapTiles = loadTilesFromFile(imagePath.toFile(), "image.png");
+        }
+        if (Files.exists(loginPath)) {
+            this.mapTilesLogin = loadTilesFromFile(loginPath.toFile(), "login.png");
+        }
+        if (Files.exists(registerPath)) {
+            this.mapTilesRegister = loadTilesFromFile(registerPath.toFile(), "register.png");
+        }
+
+        // Establish fallbacks
+        if (this.mapTilesLogin == null) {
+            this.mapTilesLogin = this.defaultMapTiles;
+        }
+        if (this.mapTilesRegister == null) {
+            this.mapTilesRegister = this.defaultMapTiles;
+        }
+        if (this.defaultMapTiles == null) {
+            this.defaultMapTiles = this.mapTilesLogin != null ? this.mapTilesLogin : this.mapTilesRegister;
+        }
+
+        if (this.defaultMapTiles != null) {
+            plugin.getLogger().info("[AuthPresentation] Ready with visual presentation scenes. (Login: {}, Register: {})",
+                    mapTilesLogin != null ? "Loaded" : "None",
+                    mapTilesRegister != null ? "Loaded" : "None");
+        } else {
+            plugin.getLogger().warn("[AuthPresentation] No presentation images found. Running in text-only auth mode.");
+        }
+    }
+
+    private byte[][][] loadTilesFromFile(File file, String debugName) {
         try {
-            BufferedImage image = ImageIO.read(imagePath.toFile());
+            BufferedImage image = ImageIO.read(file);
             if (image == null) {
-                plugin.getLogger().warn("[AuthPresentation] Failed to read image.png. It might be corrupt or an unsupported format.");
-                return;
+                plugin.getLogger().warn("[AuthPresentation] Failed to read {}.", debugName);
+                return null;
             }
 
             int width = image.getWidth();
             int height = image.getHeight();
             
-            // Round up to nearest 128
-            this.tilesX = (int) Math.ceil((double) width / 128.0);
-            this.tilesY = (int) Math.ceil((double) height / 128.0);
+            int curTilesX = (int) Math.ceil((double) width / 128.0);
+            int curTilesY = (int) Math.ceil((double) height / 128.0);
+            this.tilesX = curTilesX;
+            this.tilesY = curTilesY;
             
-            // Scale image if it's not exactly a multiple of 128 to fill the tiles
-            int targetWidth = tilesX * 128;
-            int targetHeight = tilesY * 128;
+            int targetWidth = curTilesX * 128;
+            int targetHeight = curTilesY * 128;
             
             BufferedImage scaledImage = new BufferedImage(targetWidth, targetHeight, BufferedImage.TYPE_INT_ARGB);
             Graphics2D g2d = scaledImage.createGraphics();
             g2d.drawImage(image.getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH), 0, 0, null);
             g2d.dispose();
             
-            this.mapTiles = new byte[tilesY][tilesX][16384];
+            byte[][][] tiles = new byte[curTilesY][curTilesX][16384];
 
-            for (int ty = 0; ty < tilesY; ty++) {
-                for (int tx = 0; tx < tilesX; tx++) {
-                    byte[] tileData = this.mapTiles[ty][tx];
+            for (int ty = 0; ty < curTilesY; ty++) {
+                for (int tx = 0; tx < curTilesX; tx++) {
+                    byte[] tileData = tiles[ty][tx];
                     for (int y = 0; y < 128; y++) {
                         for (int x = 0; x < 128; x++) {
                             int argb = scaledImage.getRGB(tx * 128 + x, ty * 128 + y);
@@ -118,19 +191,41 @@ public class AuthPresentationManager {
                     }
                 }
             }
-            plugin.getLogger().info("[AuthPresentation] Successfully cached {}x{} map tiles from image.png.", tilesX, tilesY);
+            plugin.getLogger().info("[AuthPresentation] Successfully cached {}x{} map tiles from {}.", curTilesX, curTilesY, debugName);
+            return tiles;
 
         } catch (Exception e) {
-            plugin.getLogger().warn("[AuthPresentation] Error processing image.png", e);
+            plugin.getLogger().warn("[AuthPresentation] Error processing " + debugName, e);
+            return null;
         }
     }
     
     public boolean hasPresentation() {
-        return enabled && mapTiles != null;
+        return enabled && (mapTilesLogin != null || mapTilesRegister != null || defaultMapTiles != null);
+    }
+    
+    public boolean isDebugSingleTile() {
+        return debugSingleTile;
+    }
+    
+    public String getDebugStage() {
+        return debugStage;
+    }
+    
+    public int getDebugDelayMs() {
+        return debugDelayMs;
     }
     
     public byte[][][] getMapTiles() {
-        return mapTiles;
+        return defaultMapTiles;
+    }
+
+    public byte[][][] getMapTiles(boolean isRegistered) {
+        if (isRegistered) {
+            return mapTilesLogin != null ? mapTilesLogin : defaultMapTiles;
+        } else {
+            return mapTilesRegister != null ? mapTilesRegister : defaultMapTiles;
+        }
     }
     
     public int getTilesX() {

@@ -36,6 +36,18 @@ public class PacketWriter {
         }
     }
 
+    public PacketWriter writeVarLong(long value) {
+        while (true) {
+            if ((value & ~0x7FL) == 0) {
+                buf.writeByte((int) value);
+                return this;
+            } else {
+                buf.writeByte((int) ((value & 0x7FL) | 0x80L));
+                value >>>= 7;
+            }
+        }
+    }
+
     public PacketWriter writeString(String str) {
         byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
         writeVarInt(bytes.length);

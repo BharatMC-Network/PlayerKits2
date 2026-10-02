@@ -8,9 +8,8 @@ import com.velocitypowered.proxy.protocol.packet.JoinGamePacket;
 import com.velocitypowered.proxy.protocol.packet.chat.ChatType;
 import com.velocitypowered.proxy.protocol.packet.chat.ComponentHolder;
 import com.velocitypowered.proxy.protocol.packet.chat.SystemChatPacket;
-import com.velocitypowered.proxy.protocol.packet.config.KnownPacksPacket;
-import com.velocitypowered.proxy.protocol.packet.config.RegistrySyncPacket;
-import com.velocitypowered.proxy.protocol.packet.config.TagsUpdatePacket;
+import com.velocitypowered.proxy.protocol.MinecraftPacket;
+import com.velocitypowered.proxy.protocol.packet.chat.legacy.LegacyChatPacket;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufOutputStream;
 import net.kyori.adventure.nbt.BinaryTag;
@@ -244,9 +243,26 @@ public class EmbeddedAuthPacketCodec {
     }
 
     /**
-     * Constructs a Velocity typed {@link SystemChatPacket} for the given protocol version and component.
+     * Constructs a Velocity typed {@link MinecraftPacket} for chat messages across all protocol versions.
+     * Uses {@link LegacyChatPacket} for < 1.19 and {@link SystemChatPacket} for 1.19+.
      */
-    public static SystemChatPacket createSystemChatPacket(ProtocolVersion protocolVersion, Component component) {
+    public static MinecraftPacket createSystemChatPacket(ProtocolVersion protocolVersion, Component component) {
+        if (protocolVersion != null && protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            String json = net.kyori.adventure.text.serializer.gson.GsonComponentSerializer.gson().serialize(component);
+            return new LegacyChatPacket(json, LegacyChatPacket.SYSTEM_TYPE, LegacyChatPacket.EMPTY_SENDER);
+        }
         return new SystemChatPacket(new ComponentHolder(protocolVersion, component), ChatType.SYSTEM);
+    }
+
+    /**
+     * Constructs an action bar {@link MinecraftPacket} for the on-screen actionbar timer across all versions.
+     * Uses {@link LegacyChatPacket} for < 1.19 and {@link SystemChatPacket} for 1.19+.
+     */
+    public static MinecraftPacket createActionBarPacket(ProtocolVersion protocolVersion, Component component) {
+        if (protocolVersion != null && protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            String json = net.kyori.adventure.text.serializer.gson.GsonComponentSerializer.gson().serialize(component);
+            return new LegacyChatPacket(json, LegacyChatPacket.GAME_INFO_TYPE, LegacyChatPacket.EMPTY_SENDER);
+        }
+        return new SystemChatPacket(new ComponentHolder(protocolVersion, component), ChatType.GAME_INFO);
     }
 }

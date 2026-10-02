@@ -118,4 +118,62 @@ public class ClassicProtocolAdapter extends AbstractProtocolAdapter {
         writer.writeBoolean(true);          // Reduced debug info
         return writer.build();
     }
+
+    @Override
+    public int getChangeGameStatePacketId() {
+        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_9)) {
+            return 0x2B; // 1.8
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_13)) {
+            return 0x1E; // 1.9 - 1.12.2
+        } else {
+            return 0x20; // 1.13 - 1.13.2
+        }
+    }
+
+    @Override
+    public int getMapDataPacketId() {
+        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_9)) {
+            return 0x34; // 1.8
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_13)) {
+            return 0x24; // 1.9 - 1.12.2
+        } else {
+            return 0x26; // 1.13 - 1.13.2
+        }
+    }
+
+    @Override
+    public int getSpawnEntityPacketId() {
+        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_9)) {
+            return 0x0E; // 1.8 Spawn Object
+        } else {
+            return 0x00; // 1.9 - 1.13.2
+        }
+    }
+
+    @Override
+    public int getEntityMetadataPacketId() {
+        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_9)) {
+            return 0x1C; // 1.8
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_13)) {
+            return 0x3C; // 1.9 - 1.12.2
+        } else {
+            return 0x3F; // 1.13 - 1.13.2
+        }
+    }
+
+    @Override
+    public int getUpdateTimePacketId() {
+        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_9)) {
+            return 0x03; // 1.8
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_13)) {
+            return 0x44; // 1.9 - 1.12.2
+        } else {
+            return 0x46; // 1.13 - 1.13.2
+        }
+    }
+
+    @Override
+    public int getItemFrameEntityTypeId() {
+        return 71; // 1.8 - 1.13.2 Object type 71
+    }
 }

@@ -71,135 +71,159 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getOpenScreenPacketId() {
-        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_15)) {
-            return 0x15;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16)) {
-            return 0x16;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
-            return 0x15;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_17)) {
-            return 0x14;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19)) {
-            return 0x16;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_1)) {
-            return 0x13;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
-            return 0x15;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
-            return 0x14;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
+            return 0x30;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x2C;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x2D;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x2E;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
+            return 0x2D;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x2E;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 0x2F;
         } else {
-            return 0x17;
+            return 0x2E;
+        }
+    }
+
+    @Override
+    public int getOpenBookPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
+            return 0x2F;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x2B;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x2C;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x2D;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
+            return 0x2C;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x2D;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 0x2E;
+        } else {
+            return 0x2D;
         }
     }
 
     @Override
     public int getPlayerAbilitiesPacketId() {
-        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_15)) {
-            return 0x31;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16)) {
-            return 0x32;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
-            return 0x31;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_17)) {
-            return 0x30;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19)) {
-            return 0x32;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_1)) {
-            return 0x2F;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
-            return 0x31;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
-            return 0x30;
-        } else {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
             return 0x34;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x30;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x31;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x32;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
+            return 0x30;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x31;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 0x32;
+        } else {
+            return 0x31;
         }
     }
 
     @Override
     public int getSpawnPositionPacketId() {
-        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_15)) {
-            return 0x4D;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16)) {
-            return 0x4E;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_17)) {
-            return 0x42;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19)) {
-            return 0x4B;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_1)) {
-            return 0x4A;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
-            return 0x4D;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
-            return 0x4C;
-        } else {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
             return 0x50;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x4C;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x4D;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x4B;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x42;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 0x4E;
+        } else {
+            return 0x4D;
         }
     }
 
     @Override
     public int getCenterChunkPacketId() {
-        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_15)) {
-            return 0x40;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16)) {
-            return 0x41;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_17)) {
-            return 0x40;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19)) {
-            return 0x49;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_1)) {
-            return 0x48;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
-            return 0x4B;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
-            return 0x4A;
-        } else {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
             return 0x4E;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x4A;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x4B;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x49;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x40;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 0x41;
+        } else {
+            return 0x40;
         }
     }
 
     @Override
     public int getLevelChunkPacketId() {
-        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_15)) {
-            return 0x21;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16)) {
-            return 0x22;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
-            return 0x21;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_17)) {
-            return 0x20;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19)) {
-            return 0x22;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_1)) {
-            return 0x1F;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
-            return 0x21;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
-            return 0x20;
-        } else {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
             return 0x24;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x20;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x21;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x22;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x20;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 0x22;
+        } else {
+            return 0x21;
         }
     }
 
     @Override
     public int getPlayerPositionAndLookPacketId() {
-        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_15)) {
-            return 0x35;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16)) {
-            return 0x36;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
-            return 0x35;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_17)) {
-            return 0x34;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19)) {
-            return 0x38;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_1)) {
-            return 0x36;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
-            return 0x39;
-        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
-            return 0x38;
-        } else {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
             return 0x3C;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x38;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x39;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x38;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x34;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 0x36;
+        } else {
+            return 0x35;
+        }
+    }
+
+    @Override
+    public int getChangeGameStatePacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
+            return 0x1F;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x1C;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x1D;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x1E;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x1D;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 0x1F;
+        } else {
+            return 0x1E;
         }
     }
 
@@ -212,61 +236,46 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
             // 1.14 - 1.15.2: gamemode, dimension int, hashedSeed long, maxPlayers ubyte, levelType string, viewDist varint, reducedDebug boolean
             writer.writeByte(3);            // Gamemode (spectator = 3)
             writer.writeInt(0);             // Dimension (0 = overworld)
-            writer.writeLong(0L);           // Hashed seed
+            if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+                writer.writeLong(0L);       // Hashed seed (introduced in 1.15)
+            }
             writer.writeByte(20);           // Max players
             writer.writeString("flat");     // Level type
             writer.writeVarInt(2);          // View distance
             writer.writeBoolean(true);      // Reduced debug info
             if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
-                writer.writeBoolean(true);  // Show respawn screen
+                writer.writeBoolean(true);  // showRespawnScreen
             }
         } else {
             // 1.16 - 1.20.1: includes dimension codec in JoinGame packet!
-            if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
+                writer.writeByte(3);        // gamemode
+            } else {
                 writer.writeBoolean(false); // isHardcore
+                writer.writeByte(3);        // gamemode
             }
-            writer.writeByte(3);            // gamemode (3 = spectator)
             writer.writeByte(-1);           // previousGamemode (-1 = none)
-            writer.writeVarInt(1);          // dimension count
+
+            // Dimension names
+            writer.writeVarInt(1);
             writer.writeString("minecraft:overworld");
 
-            // Write dimension codec compound tag
-            String codecRes = getCodecResource();
-            try {
-                if (codecRes != null) {
-                    try (InputStream in = getClass().getResourceAsStream(codecRes)) {
-                        if (in != null) {
-                            CompoundBinaryTag tag = BinaryTagIO.unlimitedReader().read(in, BinaryTagIO.Compression.GZIP);
-                            try (ByteBufOutputStream bbos = new ByteBufOutputStream(writer.getBuf())) {
-                                BinaryTagIO.writer().write(tag, (java.io.OutputStream) bbos);
-                            }
-                        } else {
-                            writeEmptyCodec(writer);
-                        }
-                    }
-                } else {
-                    writeEmptyCodec(writer);
-                }
-            } catch (Exception e) {
-                writeEmptyCodec(writer);
-            }
+            // Dimension codec
+            writeCodecNbt(writer);
 
             if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
-                writer.writeString("minecraft:overworld"); // dimension type string
+                writer.writeString("minecraft:overworld"); // dimension name
+                writer.writeString("minecraft:overworld"); // level name
             } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19)) {
-                // In 1.16.2 - 1.18.2, dimension type is written as an NBT compound tag
-                CompoundBinaryTag dimTag = CompoundBinaryTag.builder()
-                        .putString("name", "minecraft:overworld")
-                        .build();
-                try (ByteBufOutputStream bbos = new ByteBufOutputStream(writer.getBuf())) {
-                    BinaryTagIO.writer().write(dimTag, (java.io.OutputStream) bbos);
-                } catch (Exception ignored) {}
+                // In 1.16.2 - 1.18.2, full dimension type NBT tag is written directly
+                writeEmptyCodec(writer);
+                writer.writeString("minecraft:overworld"); // dimension name
             } else {
-                // In 1.19 - 1.20.1, dimension type is string identifier
+                // 1.19 - 1.20.1: String dimension type identifier, String levelName
+                writer.writeString("minecraft:overworld");
                 writer.writeString("minecraft:overworld");
             }
 
-            writer.writeString("minecraft:overworld"); // dimension name
             writer.writeLong(0L);                     // hashedSeed
             if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
                 writer.writeByte(20);                 // maxPlayers
@@ -298,5 +307,112 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
         try (ByteBufOutputStream bbos = new ByteBufOutputStream(writer.getBuf())) {
             BinaryTagIO.writer().write(tag, (java.io.OutputStream) bbos);
         } catch (Exception ignored) {}
+    }
+
+    private void writeCodecNbt(PacketWriter writer) {
+        String codecFile = getCodecResource();
+        if (codecFile != null) {
+            try (java.io.InputStream in = getClass().getResourceAsStream(codecFile)) {
+                if (in != null) {
+                    CompoundBinaryTag tag = BinaryTagIO.unlimitedReader().read(in, BinaryTagIO.Compression.GZIP);
+                    try (ByteBufOutputStream bbos = new ByteBufOutputStream(writer.getBuf())) {
+                        BinaryTagIO.writer().write(tag, (java.io.OutputStream) bbos);
+                        return;
+                    }
+                }
+            } catch (Exception ignored) {}
+        }
+        writeEmptyCodec(writer);
+    }
+
+    @Override
+    public int getMapDataPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
+            return 0x29; // 1.19.4 - 1.20.1
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x25; // 1.19.3
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x26; // 1.19.0 - 1.19.2
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x27; // 1.17 - 1.18.2
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 0x27; // 1.15 - 1.16.5
+        } else {
+            return 0x26; // 1.14 - 1.14.4
+        }
+    }
+
+    @Override
+    public int getSpawnEntityPacketId() {
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4) ? 0x01 : 0x00;
+    }
+
+    @Override
+    public int getEntityMetadataPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
+            return 0x52; // 1.19.4 - 1.20.1
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x4E; // 1.19.3
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x50; // 1.19 - 1.19.2
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x4D; // 1.17 - 1.18.2
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 0x44; // 1.15 - 1.16.5
+        } else {
+            return 0x43; // 1.14
+        }
+    }
+
+    @Override
+    public int getItemFrameEntityTypeId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
+            return 50; // 1.19.4 - 1.20.1
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 48; // 1.19.3
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 47; // 1.19 - 1.19.2
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 44; // 1.17 - 1.18.2
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 40; // 1.15 - 1.16.5
+        } else {
+            return 39; // 1.14
+        }
+    }
+
+    @Override
+    public int getInitializeWorldBorderPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
+            return 0x22;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x1E;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x1F;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x20;
+        }
+        return -1;
+    }
+
+    @Override
+    public int getUpdateTimePacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
+            return 0x5E;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x5A;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x5C;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_18)) {
+            return 0x59;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+            return 0x58;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+            return 0x4E;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14_4)) {
+            return 0x4F;
+        } else {
+            return 0x4E;
+        }
     }
 }

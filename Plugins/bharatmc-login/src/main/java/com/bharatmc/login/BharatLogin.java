@@ -466,7 +466,19 @@ public class BharatLogin {
 
         debug("[DEBUG][conn={}] PRELOGIN username={} ip={} generation={}", connId, username, ip, generation);
 
-        // 0. Duplicate Active Connection Protection:
+        // 0. Minimum Version Requirement (>= 1.13)
+        // Disallow versions below 1.13 (removing legacy/ViaRewind era support)
+        com.velocitypowered.api.network.ProtocolVersion clientVer = event.getConnection().getProtocolVersion();
+        if (clientVer != null && clientVer.lessThan(com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_13)) {
+            event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
+                AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ OUTDATED CLIENT</gradient>\n\n"
+                    + "<gray>Please connect using at least Minecraft <gradient:#00C9FF:#92FE9D><b>1.13+</b></gradient> or newer.</gray>\n"
+                    + "<dark_gray>Legacy versions below 1.13 are not supported.</dark_gray>")
+            ));
+            return;
+        }
+
+        // 0.1. Duplicate Active Connection Protection:
         // An actively connected player must NEVER be kicked because a second connection appears.
         // The existing player remains online; the new incoming connection is rejected.
         if (checkAlreadyOnline(username, event.getConnection(), connId)) {
@@ -516,11 +528,11 @@ public class BharatLogin {
             return;
         }
 
-        // Per-IP throttle (max 5 joins per second from single IP)
+        // Per-IP throttle (max 10 joins per second from single IP to accommodate siblings/LAN players)
         String throttleKey = "auth:joins:" + ip + ":" + currentSecond;
         Long joinsThisSecond = redisManager.withCommands(cmd -> cmd.eval(throttleScript, io.lettuce.core.ScriptOutputType.INTEGER, new String[]{throttleKey}));
-        if (joinsThisSecond != null && joinsThisSecond > 5) {
-            logger.warn("Anti-Bot: Blocked connection from {} due to per-IP throttling (> 5 joins/sec)", ip);
+        if (joinsThisSecond != null && joinsThisSecond > 10) {
+            logger.warn("Anti-Bot: Blocked connection from {} due to per-IP throttling (> 10 joins/sec)", ip);
             if (redisManager != null) {
                 redisManager.execute(cmd -> cmd.hincrby("analytics:security_events", "rate_limited_ips", 1));
             }
@@ -1654,7 +1666,7 @@ public class BharatLogin {
 
 
     @SuppressWarnings("unchecked")
-    private Map<String, Object> getMap(Map<String, Object> parent, String key) {
+    public Map<String, Object> getMap(Map<String, Object> parent, String key) {
         if (parent == null) return Map.of();
         Object val = parent.get(key);
         if (val instanceof Map) {

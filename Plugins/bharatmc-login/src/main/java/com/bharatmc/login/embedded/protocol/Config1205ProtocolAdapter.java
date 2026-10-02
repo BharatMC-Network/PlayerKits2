@@ -37,7 +37,12 @@ public class Config1205ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getOpenScreenPacketId() {
-        return 0x31;
+        return 0x33; // open_window in 1.20.5 - 1.21.1 is 0x33
+    }
+
+    @Override
+    public int getOpenBookPacketId() {
+        return 0x32; // open_book in 1.20.5 - 1.21.1 is 0x32
     }
 
     @Override
@@ -67,7 +72,7 @@ public class Config1205ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getChangeGameStatePacketId() {
-        return 0x23;
+        return 0x22; // game_state_change in 1.20.5 - 1.21.1 is 0x22
     }
 
     @Override
@@ -94,5 +99,35 @@ public class Config1205ProtocolAdapter extends AbstractProtocolAdapter {
         writer.writeVarInt(0);               // portal cooldown
         writer.writeBoolean(false);          // enforcesSecureChat
         return writer.build();
+    }
+
+    @Override
+    public int getMapDataPacketId() {
+        return 0x2C; // 1.20.5 - 1.21.1 MapData (0x2C)
+    }
+
+    @Override
+    public int getSpawnEntityPacketId() {
+        return 0x01; // 1.20.5 - 1.21.1 Spawn Entity
+    }
+
+    @Override
+    public int getEntityMetadataPacketId() {
+        return 0x58; // 1.20.5 - 1.21.1 Entity Metadata
+    }
+
+    @Override
+    public int getItemFrameEntityTypeId() {
+        return 71; // 1.20.5 - 1.21.1 Item Frame Entity ID
+    }
+
+    @Override
+    public int getInitializeWorldBorderPacketId() {
+        return 0x25;
+    }
+
+    @Override
+    public int getUpdateTimePacketId() {
+        return 0x64;
     }
 }

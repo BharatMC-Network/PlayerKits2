@@ -5,6 +5,12 @@ debug: false
 use-limbo: true
 embedded-auth-limbo: true
 
+auth-limbo:
+  presentation:
+    enabled: true
+    debug-single-tile: false
+
+
 api:
   url: "https://api.bharatmc.net"
   key: "KbTC1cfjm6OvSRtRGTzqPVQtttNLroRm4TaDPOpO"
@@ -23,7 +29,7 @@ database:
 
 security:
   # Max cracked accounts allowed per IP address (registration cap)
-  max-accounts-per-ip: 1
+  max-accounts-per-ip: 3
   # Whether to block players from REGISTERING if they exceed the IP limit
   block-registrations-over-ip-limit: true
   # Whether to block players from LOGGING IN if their IP is over the account limit
@@ -32,6 +38,8 @@ security:
   sticky-ip-session: true
   # Session duration in seconds (default: 86400 = 24 hours)
   session-expiry-hours: 24
+  # Authentication timeout in seconds (kicks player if they do not login/register in time)
+  auth-timeout: 60
   # Automatic Premium Username Hijack Protection
   hijack-protection: true
   # Cosmetic/Skin UUID support (Lunar Client fix)
@@ -112,3 +120,4 @@ messages:
   max-accounts-reached: "<gradient:#FF416C:#FF4B2B>✕ REGISTRATION CAP</gradient>\n\n<gray>You have reached the maximum allowed accounts for this IP.</gray>"
   login-success: "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <white>Welcome back to <gradient:#00C9FF:#92FE9D>BharatMC</gradient>!</white>"
   already-connected: "<gradient:#FF416C:#FF4B2B>✕ SESSION ACTIVE</gradient>\n\n<gray>You are already connected to this proxy network.</gray>\n<dark_gray>Terminating stale session...</dark_gray>"
+

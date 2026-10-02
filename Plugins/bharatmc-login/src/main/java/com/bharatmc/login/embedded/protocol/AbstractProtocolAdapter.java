@@ -398,7 +398,17 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
 
     @Override
     public int getChangeGameStatePacketId() {
-        return 0; // Default override
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x26;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x26;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x22;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x23;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x22;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x20;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x1f;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x1e;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 0x1f;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x1e;
+        return 0x2b; // 1.8 - 1.13.2
     }
 
     @Override
@@ -413,11 +423,364 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
     }
 
     @Override
-    public int getMapDataPacketId() { return -1; }
+    public int getMapDataPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x32;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x31;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x2C;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x2D;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x2C;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x27;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x26;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x22;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x27;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 0x26;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x25;
+        return 0x24; // 1.8 - 1.13.2
+    }
 
     @Override
-    public int getSpawnEntityPacketId() { return -1; }
+    public int getSpawnEntityPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) return 0x01;
+        return 0x00; // 1.8 - 1.18.2
+    }
 
     @Override
-    public int getEntityMetadataPacketId() { return -1; }
+    public int getEntityMetadataPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x63;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x61;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x5C;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x5D;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x58;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x52;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x50;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) return 0x4E;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x4D;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 0x44;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x43;
+        return 0x1C; // 1.8 - 1.13.2
+    }
+
+    @Override
+    public int getItemFrameEntityTypeId() {
+        // Dynamic protocol evaluation for item frame entity type IDs across all Minecraft eras
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 73; // 1.21.2 through 1.21.11 & 26.x
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 71; // 1.20.5 - 1.21.1
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3)) return 68; // 1.20.3 - 1.20.4
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 67; // 1.20.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 65; // 1.19.4
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 48; // 1.19 - 1.19.3
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 44; // 1.17 - 1.18.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 40; // 1.14 - 1.16.5
+        return 71; // Legacy 1.8 - 1.13.2 object ID
+    }
+
+    // ── Written Book / OpenBook ──────────────────────────────────────────────
+
+    /**
+     * Returns the numeric item registry ID for minecraft:written_book for this protocol version.
+     * Values sourced from PrismarineJS minecraft-data items.json per version.
+     */
+    protected int writtenBookItemId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 1222;
+        if (protocolVersion.getProtocol() >= 774)                        return 1221;
+        if (protocolVersion.getProtocol() >= 773)                        return 1171;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_6)) return 1171;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 1153;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 1142;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 1133;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 1092;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3)) return 1086;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20))   return 1047;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 1043;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) return 1019;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 986;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 943;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16_2)) return 826;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 825;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 759;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 758;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13_2)) return 693;
+        return 688; // 1.13–1.13.1
+    }
+
+    @Override
+    public int getSetSlotPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x14;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x15;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x14;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x13;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x16;
+        return 0x17; // 1.13–1.13.2
+    }
+
+    @Override
+    public int getOpenBookPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x3a;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x38;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x33; // 1.21.5-1.21.8: open_book is 0x33
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 0x34;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x32;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x30;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x2f;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x2a;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x2d;
+        return -1; // 1.13: use custom_payload
+    }
+
+    @Override
+    public int getHeldItemSlotPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x69;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x67;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x62;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 0x63;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x53;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x4f;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x4d;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x47;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x48;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x3f;
+        return 0x3d; // 1.13–1.13.2
+    }
+
+    @Override
+    public int getUseEntityPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x1a;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x19;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x18;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x16;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x13;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x12;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x10;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x0f;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x10;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x0e;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_9))    return 0x0a;
+        return 0x02; // 1.7 - 1.8
+    }
+
+    @Override
+    public int getUseItemPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x43;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x40;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x3f;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 0x3d;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x3b;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x39;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x36;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x35;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x32;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x2f;
+        return 0x20; // 1.9 - 1.13
+    }
+
+    @Override
+    public int getPlayerCommandPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x2a;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x29;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x28;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x27;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x25;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x22;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x21;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x1f;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x1c;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x1d;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x1b;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13))   return 0x15;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_9))    return 0x14;
+        return 0x0b; // 1.7 - 1.8
+    }
+
+    @Override
+    public int getPlayerInputPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x2b;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x2a;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x29;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x28;
+        return -1; // Not present before 1.21.2
+    }
+
+    @Override
+    public int getPlayerDiggingPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x29;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x28;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x27;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x26;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x24;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x21;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x20;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x1e;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x1b;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x1c;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x1a;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13))   return 0x14;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_9))    return 0x13;
+        return 0x07; // 1.7 - 1.8
+    }
+
+    @Override
+    public ByteBuf createHeldItemSlot() {
+        int id = getHeldItemSlotPacketId();
+        if (id < 0) return null;
+        PacketWriter writer = new PacketWriter(id);
+        writer.writeByte(0); // hotbar slot 0 (main hand)
+        return writer.build();
+    }
+
+    @Override
+    public ByteBuf createSetSlotWrittenBook(java.util.List<String> pages, String title, String author) {
+        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_13)) return null;
+
+        PacketWriter writer = new PacketWriter(getSetSlotPacketId());
+        writer.writeByte(0); // window ID = player inventory
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) writer.writeVarInt(0); // stateId
+        writer.writeShort(36); // hotbar slot 0 = main hand
+
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) {
+            writer.writeVarInt(1); writer.writeVarInt(writtenBookItemId());
+            writer.writeVarInt(1); writer.writeVarInt(0); // 1 added, 0 removed components
+            writer.writeVarInt(writtenBookContentComponentTypeId());
+            writeWrittenBookContentComponent(writer, pages, title, author);
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) {
+            writer.writeBoolean(true); writer.writeVarInt(writtenBookItemId()); writer.writeVarInt(1);
+            writer.writeVarInt(1); writer.writeVarInt(0); // 1 added, 0 removed components
+            writer.writeVarInt(writtenBookContentComponentTypeId());
+            writeWrittenBookContentComponent(writer, pages, title, author);
+        } else {
+            writer.writeBoolean(true); writer.writeVarInt(writtenBookItemId()); writer.writeByte(1);
+            writeWrittenBookNbt(writer, pages, title, author);
+        }
+        return writer.build();
+    }
+
+    private int writtenBookContentComponentTypeId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 55;
+        if (protocolVersion.getProtocol() >= 774)                        return 53;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 46;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 44;
+        return 34; // 1.20.5 - 1.21.3
+    }
+
+    private void writeWrittenBookContentComponent(PacketWriter writer, java.util.List<String> pages,
+                                                   String title, String author) {
+        writer.writeString(title);
+        writer.writeBoolean(false); // filteredTitle present: false
+        writer.writeString(author);
+        writer.writeVarInt(0); // generation: ORIGINAL
+        writer.writeVarInt(pages.size());
+        for (String page : pages) {
+            // In 1.20.5+, each page is a RawFilteredPair<Component> where Component is an anonymous NBT tag.
+            // The page strings are JSON text components - we must parse them as Adventure Components
+            // and then convert to NBT compound so the client renders formatting correctly.
+            // Storing the JSON string inside {text: <json>} causes the client to display raw JSON as text.
+            net.kyori.adventure.nbt.CompoundBinaryTag pageTag;
+            try {
+                net.kyori.adventure.text.Component component =
+                        net.kyori.adventure.text.serializer.gson.GsonComponentSerializer.gson().deserialize(page);
+                pageTag = componentToNbt(component);
+            } catch (Exception e) {
+                // Fallback: plain text page
+                pageTag = net.kyori.adventure.nbt.CompoundBinaryTag.builder()
+                        .putString("text", page)
+                        .build();
+            }
+            try (io.netty.buffer.ByteBufOutputStream bbos = new io.netty.buffer.ByteBufOutputStream(writer.getBuf())) {
+                net.kyori.adventure.nbt.BinaryTagIO.writer().writeNameless(pageTag, bbos, net.kyori.adventure.nbt.BinaryTagIO.Compression.NONE);
+            } catch (Exception e) {
+                writer.writeByte(0);
+            }
+            writer.writeBoolean(false); // filteredContent present: false
+        }
+        writer.writeBoolean(true); // resolved
+    }
+
+    /**
+     * Converts an Adventure Component's JSON representation into a Minecraft-compatible
+     * NBT CompoundBinaryTag for use as a book page in 1.20.5+ protocol.
+     *
+     * <p>Minecraft text components in NBT mirror their JSON structure exactly:
+     * string fields like "text", "color", "insertion", formatting booleans as bytes (1b/0b),
+     * and "extra" as a ListBinaryTag of nested component compounds. We manually convert
+     * the Gson JSON tree into this NBT tree so the client renders formatting correctly.
+     * We cannot use Adventure's NBTComponentSerializer as it is not published to Maven Central
+     * (it is part of Velocity's internal Adventure fork).</p>
+     */
+    private net.kyori.adventure.nbt.CompoundBinaryTag componentToNbt(net.kyori.adventure.text.Component component) {
+        // Serialize to JSON, then parse as a Gson JsonObject and convert to NBT
+        String json = net.kyori.adventure.text.serializer.gson.GsonComponentSerializer.gson().serialize(component);
+        com.google.gson.JsonObject obj = com.google.gson.JsonParser.parseString(json).getAsJsonObject();
+        return jsonObjectToNbt(obj);
+    }
+
+    private net.kyori.adventure.nbt.CompoundBinaryTag jsonObjectToNbt(com.google.gson.JsonObject obj) {
+        net.kyori.adventure.nbt.CompoundBinaryTag.Builder builder = net.kyori.adventure.nbt.CompoundBinaryTag.builder();
+        for (java.util.Map.Entry<String, com.google.gson.JsonElement> entry : obj.entrySet()) {
+            String key = entry.getKey();
+            // Minecraft NBT component format allows clickEvent or click_event depending on version
+            com.google.gson.JsonElement value = entry.getValue();
+            if (value.isJsonPrimitive()) {
+                com.google.gson.JsonPrimitive prim = value.getAsJsonPrimitive();
+                if (prim.isBoolean()) {
+                    // bold, italic, underlined, strikethrough, obfuscated → byte 1b / 0b
+                    builder.putByte(key, prim.getAsBoolean() ? (byte) 1 : (byte) 0);
+                } else if (prim.isNumber()) {
+                    builder.putInt(key, prim.getAsInt());
+                } else {
+                    builder.putString(key, prim.getAsString());
+                }
+            } else if (value.isJsonArray()) {
+                com.google.gson.JsonArray arr = value.getAsJsonArray();
+                if ("extra".equals(key) || "with".equals(key)) {
+                    net.kyori.adventure.nbt.ListBinaryTag.Builder<net.kyori.adventure.nbt.CompoundBinaryTag> listBuilder =
+                            net.kyori.adventure.nbt.ListBinaryTag.builder(net.kyori.adventure.nbt.BinaryTagTypes.COMPOUND);
+                    for (com.google.gson.JsonElement elem : arr) {
+                        if (elem.isJsonObject()) {
+                            listBuilder.add(jsonObjectToNbt(elem.getAsJsonObject()));
+                        } else if (elem.isJsonPrimitive()) {
+                            // plain string shorthand — wrap in {text: ...}
+                            listBuilder.add(net.kyori.adventure.nbt.CompoundBinaryTag.builder()
+                                    .putString("text", elem.getAsString()).build());
+                        }
+                    }
+                    builder.put(key, listBuilder.build());
+                }
+            } else if (value.isJsonObject()) {
+                builder.put(key, jsonObjectToNbt(value.getAsJsonObject()));
+            }
+        }
+        return builder.build();
+    }
+
+    private void writeWrittenBookNbt(PacketWriter writer, java.util.List<String> pages,
+                                      String title, String author) {
+        net.kyori.adventure.nbt.ListBinaryTag.Builder<net.kyori.adventure.nbt.StringBinaryTag> builder =
+                net.kyori.adventure.nbt.ListBinaryTag.builder(net.kyori.adventure.nbt.BinaryTagTypes.STRING);
+        for (String page : pages) {
+            builder.add(net.kyori.adventure.nbt.StringBinaryTag.stringBinaryTag(page));
+        }
+        net.kyori.adventure.nbt.ListBinaryTag pagesTag = builder.build();
+        net.kyori.adventure.nbt.CompoundBinaryTag bookTag =
+                net.kyori.adventure.nbt.CompoundBinaryTag.builder()
+                        .putString("title", title).putString("author", author)
+                        .put("pages", pagesTag).putByte("resolved", (byte) 1).build();
+        try (io.netty.buffer.ByteBufOutputStream bbos = new io.netty.buffer.ByteBufOutputStream(writer.getBuf())) {
+            net.kyori.adventure.nbt.BinaryTagIO.writer().writeNameless(bookTag, bbos,
+                    net.kyori.adventure.nbt.BinaryTagIO.Compression.NONE);
+        } catch (java.io.IOException e) { throw new RuntimeException("Failed to write written_book NBT", e); }
+    }
+
+    @Override
+    public ByteBuf createOpenBook() {
+        int openBookId = getOpenBookPacketId();
+        if (openBookId >= 0) {
+            PacketWriter writer = new PacketWriter(openBookId);
+            writer.writeVarInt(0); // hand = MAIN_HAND
+            return writer.build();
+        }
+        // 1.13/1.13.2: custom_payload minecraft:book_open
+        PacketWriter writer = new PacketWriter(0x19);
+        writer.writeString("minecraft:book_open");
+        writer.writeVarInt(0); // hand = MAIN_HAND
+        return writer.build();
+    }
 }
