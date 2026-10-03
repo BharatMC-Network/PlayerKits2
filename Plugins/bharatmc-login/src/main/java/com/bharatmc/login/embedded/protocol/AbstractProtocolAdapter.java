@@ -401,7 +401,10 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x22;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x20;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x1f;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) return 0x1c;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x1d;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x1e;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x1d;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 0x1f;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x1e;
         return 0x2b; // 1.8 - 1.13.2
@@ -516,21 +519,31 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x14;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x15;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x14;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) return 0x12;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x13;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x16;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x15;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 0x17;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x16;
-        return 0x17; // 1.13–1.13.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13))   return 0x17;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_9))    return 0x16;
+        return 0x2F; // 1.8 - 1.8.9
     }
 
     @Override
     public int getOpenBookPacketId() {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x3a;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x38;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x33; // 1.21.5-1.21.8: open_book is 0x33
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x33;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 0x34;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x32;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x30;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x2f;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x2a;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) return 0x2b;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x2c;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x2d;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x2c;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 0x2e;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x2d;
         return -1; // 1.13: use custom_payload
     }
@@ -542,12 +555,19 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x62;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 0x63;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x53;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3)) return 0x51;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x4f;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x4d;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x47;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) return 0x49;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x4a;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x48;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x3f;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 0x40;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x3f;
-        return 0x3d; // 1.13–1.13.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13))   return 0x3d;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_12))   return 0x3a;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_9))    return 0x37;
+        return 0x09; // 1.8.x
     }
 
     @Override

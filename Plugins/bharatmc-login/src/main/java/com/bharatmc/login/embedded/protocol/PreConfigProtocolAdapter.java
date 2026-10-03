@@ -4,8 +4,10 @@ import com.bharatmc.login.embedded.PacketWriter;
 import com.velocitypowered.api.network.ProtocolVersion;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufOutputStream;
+import net.kyori.adventure.nbt.BinaryTag;
 import net.kyori.adventure.nbt.BinaryTagIO;
 import net.kyori.adventure.nbt.CompoundBinaryTag;
+import net.kyori.adventure.nbt.ListBinaryTag;
 
 import java.io.InputStream;
 
@@ -268,7 +270,7 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
                 writer.writeString("minecraft:overworld"); // level name
             } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_19)) {
                 // In 1.16.2 - 1.18.2, full dimension type NBT tag is written directly
-                writeEmptyCodec(writer);
+                writeDimensionNbt(writer);
                 writer.writeString("minecraft:overworld"); // dimension name
             } else {
                 // 1.19 - 1.20.1: String dimension type identifier, String levelName
@@ -300,6 +302,42 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
         }
 
         return writer.build();
+    }
+
+    private void writeDimensionNbt(PacketWriter writer) {
+        String codecFile = getCodecResource();
+        if (codecFile != null) {
+            try (java.io.InputStream in = getClass().getResourceAsStream(codecFile)) {
+                if (in != null) {
+                    CompoundBinaryTag tag = BinaryTagIO.unlimitedReader().read(in, BinaryTagIO.Compression.GZIP);
+                    CompoundBinaryTag dimTypes = tag.getCompound("minecraft:dimension_type");
+                    ListBinaryTag values = dimTypes.getList("value");
+                    for (BinaryTag item : values) {
+                        if (item instanceof CompoundBinaryTag entry) {
+                            if ("minecraft:overworld".equals(entry.getString("name"))) {
+                                BinaryTag el = entry.get("element");
+                                if (el instanceof CompoundBinaryTag elTag) {
+                                    try (ByteBufOutputStream bbos = new ByteBufOutputStream(writer.getBuf())) {
+                                        BinaryTagIO.writer().write(elTag, (java.io.OutputStream) bbos);
+                                        return;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (!values.isEmpty() && values.get(0) instanceof CompoundBinaryTag firstEntry) {
+                        BinaryTag el = firstEntry.get("element");
+                        if (el instanceof CompoundBinaryTag elTag) {
+                            try (ByteBufOutputStream bbos = new ByteBufOutputStream(writer.getBuf())) {
+                                BinaryTagIO.writer().write(elTag, (java.io.OutputStream) bbos);
+                                return;
+                            }
+                        }
+                    }
+                }
+            } catch (Exception ignored) {}
+        }
+        writeEmptyCodec(writer);
     }
 
     private void writeEmptyCodec(PacketWriter writer) {

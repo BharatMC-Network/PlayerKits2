@@ -131,6 +131,18 @@ public class EmbeddedAuthPacketCodec {
             if (in == null) throw new IllegalStateException("Missing registry codec: " + resourcePath);
 
             CompoundBinaryTag codec = BinaryTagIO.unlimitedReader().read(in, BinaryTagIO.Compression.GZIP);
+
+            if (protocolVersion != null && protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_20_5)) {
+                // In 1.20.2 - 1.20.4 (Protocols 764 - 765):
+                // Clientbound Registry Data (Packet ID 0x05) is a SINGLE packet containing the entire codec as an anonymous NBT compound!
+                PacketWriter writer = new PacketWriter(packetId);
+                try (ByteBufOutputStream bbos = new ByteBufOutputStream(writer.getBuf())) {
+                    BinaryTagIO.writer().writeNameless(codec, bbos, BinaryTagIO.Compression.NONE);
+                }
+                packets.add(writer.build());
+                return packets;
+            }
+
             for (Map.Entry<String, ? extends BinaryTag> entry : codec) {
                 String registryType           = entry.getKey();
                 CompoundBinaryTag registryTag = (CompoundBinaryTag) entry.getValue();
