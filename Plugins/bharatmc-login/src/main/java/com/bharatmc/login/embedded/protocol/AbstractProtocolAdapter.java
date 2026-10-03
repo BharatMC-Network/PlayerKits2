@@ -535,7 +535,7 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x3a;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x38;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x33;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 0x34;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x34;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x32;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x30;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x2f;
@@ -553,7 +553,7 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x69;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x67;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x62;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 0x63;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x63;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x53;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3)) return 0x51;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x4f;
@@ -605,7 +605,7 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
     public int getPlayerCommandPacketId() {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x2a;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x29;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x28;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 0x28;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x27;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x25;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x22;
@@ -623,7 +623,7 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
     public int getPlayerInputPacketId() {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x2b;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x2a;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x29;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 0x29;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x28;
         return -1; // Not present before 1.21.2
     }
@@ -632,7 +632,7 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
     public int getPlayerDiggingPacketId() {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x29;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x28;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x27;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 0x27;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x26;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x24;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x21;
@@ -664,10 +664,10 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_13)) return null;
 
         PacketWriter writer = new PacketWriter(getSetSlotPacketId());
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) {
-            writer.writeVarInt(0); // ContainerID is VarInt in 1.21.4+
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) {
+            writer.writeVarInt(0); // ContainerID is VarInt in 1.21.2+
         } else {
-            writer.writeByte(0); // window ID = player inventory (Byte in <= 1.21.3)
+            writer.writeByte(0); // window ID = player inventory (Byte in <= 1.21.1)
         }
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) writer.writeVarInt(0); // stateId
         writer.writeShort(36); // hotbar slot 0 = main hand

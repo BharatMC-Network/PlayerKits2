@@ -163,4 +163,9 @@ public class Modern26xProtocolAdapter extends AbstractProtocolAdapter {
     public int getUpdateTimePacketId() {
         return 0x71 + shift();
     }
+
+    @Override
+    public int getHeldItemSlotPacketId() {
+        return 0x69 + shift();
+    }
 }

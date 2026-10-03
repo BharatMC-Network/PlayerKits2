@@ -171,4 +171,42 @@ public class Modern1212ProtocolAdapter extends AbstractProtocolAdapter {
     public int getUpdateTimePacketId() {
         return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x6A : 0x6B;
     }
+
+    @Override
+    public int getHeldItemSlotPacketId() {
+        // 1.21.2 - 1.21.4 = 0x63; in 1.21.5 - 1.21.8 = 0x62
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x62 : 0x63;
+    }
+
+    @Override
+    public int getSetSlotPacketId() {
+        // 1.21.2 - 1.21.4 = 0x15; in 1.21.5 - 1.21.8 = 0x14
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x14 : 0x15;
+    }
+
+    @Override
+    public int getPlayerCommandPacketId() {
+        // 1.21.2 - 1.21.3 = 0x27; in 1.21.4 - 1.21.8 = 0x28
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4) ? 0x28 : 0x27;
+    }
+
+    @Override
+    public int getPlayerInputPacketId() {
+        // 1.21.2 - 1.21.3 = 0x28; in 1.21.4 - 1.21.8 = 0x29
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4) ? 0x29 : 0x28;
+    }
+
+    @Override
+    public int getPlayerDiggingPacketId() {
+        // 1.21.2 - 1.21.3 = 0x26; in 1.21.4 - 1.21.8 = 0x27
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4) ? 0x27 : 0x26;
+    }
+
+    @Override
+    public int getUseItemPacketId() {
+        // 1.21.2 - 1.21.3 = 0x3B; 1.21.4 = 0x3D; in 1.21.5 - 1.21.8 = 0x3F
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x3F;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 0x3D;
+        return 0x3B;
+    }
 }
