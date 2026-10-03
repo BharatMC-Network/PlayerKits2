@@ -44,9 +44,13 @@ public class LoginCommand extends BaseAuthCommand {
                     if (plugin.getRedisManager() != null) {
                         plugin.getRedisManager().execute(cmd -> cmd.hincrby("analytics:security_events", "wrong_passwords", 1));
                     }
+                    com.bharatmc.login.embedded.EmbeddedAuthSession session = plugin.getEmbeddedAuthServer() != null
+                            ? plugin.getEmbeddedAuthServer().getSession(player.getUniqueId()) : null;
                     if (plugin.getRedisManager().incrementLoginAttempts(ip)) {
+                        if (session != null) session.updatePresentation(com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.LOCKED);
                         player.disconnect(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ LOGIN ATTEMPTS EXCEEDED</gradient>\n\n<gray>Too many incorrect password attempts.</gray>\n<dark_gray>Please wait 5 minutes before trying again or join our Discord for account recovery.</dark_gray>"));
                     } else {
+                        if (session != null) session.updatePresentation(com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.WRONG_PASSWORD);
                         player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>Incorrect password! Please double-check caps lock and try again.</gray>"));
                     }
                     return;
@@ -55,7 +59,10 @@ public class LoginCommand extends BaseAuthCommand {
                 // Password OK — check 2FA
                 String secret = plugin.getDatabaseManager().get2FASecret(player.getUsername());
                 if (secret != null) {
+                    com.bharatmc.login.embedded.EmbeddedAuthSession session = plugin.getEmbeddedAuthServer() != null
+                            ? plugin.getEmbeddedAuthServer().getSession(player.getUniqueId()) : null;
                     if (codeInput == null) {
+                        if (session != null) session.updatePresentation(com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.TWO_FACTOR);
                         player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ 2FA</gradient> <dark_gray>»</dark_gray> <yellow>Two-Factor Authentication is enabled on this account.</yellow>"));
                         player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ 2FA</gradient> <dark_gray>»</dark_gray> <gray>Please use:</gray> <gradient:#00C9FF:#92FE9D>/login <password> <6-digit-code></gradient>"));
                         return;
@@ -123,6 +130,12 @@ public class LoginCommand extends BaseAuthCommand {
                             p.sendMessage(AuthUtils.color("§8[§c!§8] §c§lSuspicious Login: §e" + player.getUsername() + " §7is logging in from IP §f" + ip + " §7which has §c" + loggedAccounts + " distinct accounts §7in the last 12h."));
                         }
                     }
+                }
+
+                com.bharatmc.login.embedded.EmbeddedAuthSession session = plugin.getEmbeddedAuthServer() != null
+                        ? plugin.getEmbeddedAuthServer().getSession(player.getUniqueId()) : null;
+                if (session != null) {
+                    session.updatePresentation(com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.SUCCESS);
                 }
 
                 player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <green>Login successful! Sending you to the lobby...</green>"));

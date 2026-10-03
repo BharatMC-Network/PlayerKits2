@@ -283,12 +283,8 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
             writeVarInt(writer.getBuf(), LONG_ARRAY_LEN);
             for (int i = 0; i < LONG_ARRAY_LEN; i++) writer.getBuf().writeLong(0L);
         } else {
-            // pre-1.21.5 format: Nameful NBT Compound
-            try (io.netty.buffer.ByteBufOutputStream bbos = new io.netty.buffer.ByteBufOutputStream(writer.getBuf())) {
-                net.kyori.adventure.nbt.BinaryTagIO.writer().write(heightmaps, bbos, net.kyori.adventure.nbt.BinaryTagIO.Compression.NONE);
-            } catch (java.io.IOException e) {
-                throw new RuntimeException("Failed to write heightmap NBT for empty chunk", e);
-            }
+            // pre-1.21.5 format: Network NBT (nameless compound in 1.20.2+, named with 0-len string in <1.20.2)
+            ProtocolUtils.writeBinaryTag(writer.getBuf(), protocolVersion, heightmaps);
         }
 
         // Data length + sections

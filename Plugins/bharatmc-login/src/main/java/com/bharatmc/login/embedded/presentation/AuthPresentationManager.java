@@ -12,9 +12,28 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
-import java.util.logging.Level;
+import java.util.EnumMap;
+import java.util.Map;
 
 public class AuthPresentationManager {
+
+    public enum AuthState {
+        LOGIN("login.png"),
+        REGISTER("register.png"),
+        TWO_FACTOR("2fa.png"),
+        WRONG_PASSWORD("wrong_password.png"),
+        SUCCESS("success.png"),
+        LOCKED("locked.png"),
+        PREMIUM("premium.png");
+
+        private final String filename;
+        AuthState(String filename) {
+            this.filename = filename;
+        }
+        public String getFilename() {
+            return filename;
+        }
+    }
 
     private final BharatLogin plugin;
     private final Path presentationDir;
@@ -27,8 +46,7 @@ public class AuthPresentationManager {
     private int debugDelayMs = 500;
     
     // Cached map tiles: tiles[y][x] contains exactly 16384 bytes (128x128)
-    private byte[][][] mapTilesLogin;
-    private byte[][][] mapTilesRegister;
+    private final Map<AuthState, byte[][][]> stateTiles = new EnumMap<>(AuthState.class);
     private byte[][][] defaultMapTiles;
     private int tilesX;
     private int tilesY;
@@ -85,8 +103,9 @@ public class AuthPresentationManager {
                 createInstructions();
             }
             // Copy default bundled presentation images from jar resources if not already present
-            copyDefaultResourceIfMissing("login.png");
-            copyDefaultResourceIfMissing("register.png");
+            for (AuthState state : AuthState.values()) {
+                copyDefaultResourceIfMissing(state.getFilename());
+            }
             copyDefaultResourceIfMissing("image.png");
         } catch (IOException e) {
             plugin.getLogger().warn("[AuthPresentation] Failed to create directories or instructions.", e);
@@ -111,44 +130,46 @@ public class AuthPresentationManager {
 
     private void createInstructions() throws IOException {
         String content = "# BharatMC Auth-Limbo Presentation\n\n" +
-                "This folder controls the visual branding shown to players when they log in.\n\n" +
-                "## How to use\n" +
-                "1. Place your separate images here: `login.png` (for returning players) and `register.png` (for new players).\n" +
-                "2. Alternatively, place a single fallback `image.png`.\n" +
-                "3. Recommended resolution: 512 x 256 (4 tiles wide, 2 tiles high).\n" +
-                "4. Re-login to the server to see changes.\n";
+                "This folder controls the visual branding shown to players when they authenticate.\n\n" +
+                "## Supported State Images\n" +
+                "1. `login.png` - Returning players (/login <password>)\n" +
+                "2. `register.png` - New players (/register <password> <confirm>)\n" +
+                "3. `2fa.png` - Accounts with Two-Factor Authentication enabled\n" +
+                "4. `wrong_password.png` - Shown when an incorrect password is typed\n" +
+                "5. `success.png` - Shown upon successful authentication while redirecting to lobby\n" +
+                "6. `locked.png` - Shown when maximum login attempts are exceeded\n" +
+                "7. `premium.png` - Shown for fast-pass auto-authenticating accounts\n" +
+                "8. `image.png` - Global fallback image\n\n" +
+                "Recommended resolution: 768 x 384 (6 tiles wide, 3 tiles high, 128x128 per tile).\n";
         Files.writeString(instructionsPath, content, StandardOpenOption.CREATE);
     }
 
     private void loadAllImages() {
-        Path loginPath = presentationDir.resolve("login.png");
-        Path registerPath = presentationDir.resolve("register.png");
+        stateTiles.clear();
+
+        for (AuthState state : AuthState.values()) {
+            Path p = presentationDir.resolve(state.getFilename());
+            if (Files.exists(p)) {
+                byte[][][] t = loadTilesFromFile(p.toFile(), state.getFilename());
+                if (t != null) {
+                    stateTiles.put(state, t);
+                }
+            }
+        }
 
         if (Files.exists(imagePath)) {
             this.defaultMapTiles = loadTilesFromFile(imagePath.toFile(), "image.png");
         }
-        if (Files.exists(loginPath)) {
-            this.mapTilesLogin = loadTilesFromFile(loginPath.toFile(), "login.png");
-        }
-        if (Files.exists(registerPath)) {
-            this.mapTilesRegister = loadTilesFromFile(registerPath.toFile(), "register.png");
-        }
-
-        // Establish fallbacks
-        if (this.mapTilesLogin == null) {
-            this.mapTilesLogin = this.defaultMapTiles;
-        }
-        if (this.mapTilesRegister == null) {
-            this.mapTilesRegister = this.defaultMapTiles;
+        if (this.defaultMapTiles == null) {
+            this.defaultMapTiles = stateTiles.get(AuthState.LOGIN);
         }
         if (this.defaultMapTiles == null) {
-            this.defaultMapTiles = this.mapTilesLogin != null ? this.mapTilesLogin : this.mapTilesRegister;
+            this.defaultMapTiles = stateTiles.get(AuthState.REGISTER);
         }
 
         if (this.defaultMapTiles != null) {
-            plugin.getLogger().info("[AuthPresentation] Ready with visual presentation scenes. (Login: {}, Register: {})",
-                    mapTilesLogin != null ? "Loaded" : "None",
-                    mapTilesRegister != null ? "Loaded" : "None");
+            plugin.getLogger().info("[AuthPresentation] Ready with visual presentation scenes. (Loaded {} states)",
+                    stateTiles.size());
         } else {
             plugin.getLogger().warn("[AuthPresentation] No presentation images found. Running in text-only auth mode.");
         }
@@ -201,7 +222,7 @@ public class AuthPresentationManager {
     }
     
     public boolean hasPresentation() {
-        return enabled && (mapTilesLogin != null || mapTilesRegister != null || defaultMapTiles != null);
+        return enabled && (!stateTiles.isEmpty() || defaultMapTiles != null);
     }
     
     public boolean isDebugSingleTile() {
@@ -220,12 +241,16 @@ public class AuthPresentationManager {
         return defaultMapTiles;
     }
 
-    public byte[][][] getMapTiles(boolean isRegistered) {
-        if (isRegistered) {
-            return mapTilesLogin != null ? mapTilesLogin : defaultMapTiles;
-        } else {
-            return mapTilesRegister != null ? mapTilesRegister : defaultMapTiles;
+    public byte[][][] getMapTiles(AuthState state) {
+        if (state != null) {
+            byte[][][] t = stateTiles.get(state);
+            if (t != null) return t;
         }
+        return defaultMapTiles;
+    }
+
+    public byte[][][] getMapTiles(boolean isRegistered) {
+        return getMapTiles(isRegistered ? AuthState.LOGIN : AuthState.REGISTER);
     }
     
     public int getTilesX() {

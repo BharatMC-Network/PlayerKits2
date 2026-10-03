@@ -231,15 +231,18 @@ public class EmbeddedAuthCoordinator {
                     boolean registered = plugin.getDatabaseManager().isRegistered(player.getUsername());
                     boolean has2fa = plugin.getDatabaseManager().has2FA(player.getUsername());
 
-                    session.setCachedRegistered(registered);
+                    session.setCachedAuthDetails(registered, has2fa);
 
                     if (registered) {
                         if (has2fa) {
+                            session.updatePresentation(com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.TWO_FACTOR);
                             sendMessage(player, "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>2FA is enabled. Type</gray> <gradient:#00C9FF:#92FE9D>/login <password> <2fa-code></gradient> <gray>to continue (" + finalTimeout + "s remaining).</gray>");
                         } else {
+                            session.updatePresentation(com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.LOGIN);
                             sendMessage(player, "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Welcome back! Type</gray> <gradient:#00C9FF:#92FE9D>/login <password></gradient> <gray>to continue (" + finalTimeout + "s remaining).</gray>");
                         }
                     } else {
+                        session.updatePresentation(com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.REGISTER);
                         sendMessage(player, "<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>First time here! Type</gray> <gradient:#00C9FF:#92FE9D>/register <password> <password></gradient> <gray>to create an account (" + finalTimeout + "s remaining).</gray>");
                     }
                     sendMessage(player, "<dark_gray>⚡</dark_gray> <gray>Shortcuts:</gray> <yellow><bold>[Q]</bold> Website</yellow> <dark_gray>•</dark_gray> <blue><bold>[F]</bold> Discord</blue> <dark_gray>•</dark_gray> <aqua><bold>[Shift]</bold> Help Book</aqua>");

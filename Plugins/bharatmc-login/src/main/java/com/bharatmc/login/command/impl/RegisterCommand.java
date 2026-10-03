@@ -48,6 +48,11 @@ public class RegisterCommand extends BaseAuthCommand {
         boolean started = com.bharatmc.login.util.CancellableTask.runAsync(plugin, player.getUniqueId(), () -> {
             try {
                 if (plugin.getDatabaseManager().isRegistered(player.getUsername())) {
+                    com.bharatmc.login.embedded.EmbeddedAuthSession session = plugin.getEmbeddedAuthServer() != null
+                            ? plugin.getEmbeddedAuthServer().getSession(player.getUniqueId()) : null;
+                    if (session != null) {
+                        session.updatePresentation(com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.LOGIN);
+                    }
                     player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>You are already registered! Use</gray> <gradient:#00C9FF:#92FE9D>/login <password></gradient>"));
                     return;
                 }
@@ -100,6 +105,12 @@ public class RegisterCommand extends BaseAuthCommand {
                             p.sendMessage(AuthUtils.color("§8[§c!§8] §c§lSuspicious Registration: §e" + player.getUsername() + " §7just registered from IP §f" + ip + " §7which has §c" + loggedAccounts + " distinct accounts §7in the last 12h."));
                         }
                     }
+                }
+
+                com.bharatmc.login.embedded.EmbeddedAuthSession session = plugin.getEmbeddedAuthServer() != null
+                        ? plugin.getEmbeddedAuthServer().getSession(player.getUniqueId()) : null;
+                if (session != null) {
+                    session.updatePresentation(com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.SUCCESS);
                 }
 
                 player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <green>Successfully registered! Sending you to the lobby...</green>"));

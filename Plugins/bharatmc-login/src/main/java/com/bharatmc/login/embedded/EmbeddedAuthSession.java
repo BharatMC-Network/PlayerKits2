@@ -105,6 +105,8 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
     private int presentationMaxEntityId          = -1;
     private long lastBookOpenMs                  = 0L;
     private volatile boolean cachedRegistered    = false;
+    private volatile boolean cachedHas2fa        = false;
+    private volatile com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState currentAuthState = null;
 
     // -------------------------------------------------------------------------
     // Constructor + accessors
@@ -136,6 +138,15 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
     public String getCloseReason()               { return closeReason; }
     public boolean isCachedRegistered()          { return cachedRegistered; }
     public void setCachedRegistered(boolean r)   { this.cachedRegistered = r; }
+    public boolean isCachedHas2fa()              { return cachedHas2fa; }
+    public void setCachedHas2fa(boolean has2fa)  { this.cachedHas2fa = has2fa; }
+    public void setCachedAuthDetails(boolean r, boolean has2fa) {
+        this.cachedRegistered = r;
+        this.cachedHas2fa = has2fa;
+    }
+    public com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState getCurrentAuthState() {
+        return currentAuthState;
+    }
 
     // -------------------------------------------------------------------------
     // Netty lifecycle
@@ -719,8 +730,17 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
             if (this.server != null) {
                 presentationManager = this.server.getCoordinator().getPlugin().getAuthPresentationManager();
             }
-        if (presentationManager != null) {
-            byte[][][] tiles = presentationManager.getMapTiles(this.cachedRegistered);
+            if (presentationManager != null) {
+                com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState initialState;
+                if (!this.cachedRegistered) {
+                    initialState = com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.REGISTER;
+                } else if (this.cachedHas2fa) {
+                    initialState = com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.TWO_FACTOR;
+                } else {
+                    initialState = com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.LOGIN;
+                }
+                this.currentAuthState = initialState;
+                byte[][][] tiles = presentationManager.getMapTiles(initialState);
             if (tiles != null) {
                 try {
                     int mapDataPacketId = adapter.getMapDataPacketId();
@@ -1216,6 +1236,46 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
         } catch (Throwable t) {
             LOGGER.warn("[EmbeddedAuth] Failed to send discord book for {}: {}", username, t.getMessage());
         }
+    }
+
+    /**
+     * Dynamically updates the presentation billboard on the player's screen
+     * to a new authentication state (e.g. WRONG_PASSWORD, SUCCESS, 2FA, LOCKED).
+     */
+    public void updatePresentation(com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState state) {
+        if (state == null || state == this.currentAuthState) return;
+        this.currentAuthState = state;
+
+        if (channel == null || !channel.isActive()) return;
+        if (protocolVersion == null || protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_13)) return;
+
+        com.bharatmc.login.embedded.protocol.ProtocolAdapter adapter =
+                EmbeddedAuthPacketCodec.getAdapter(protocolVersion);
+        if (presentationMinEntityId == -1 || adapter == null) return;
+
+        com.bharatmc.login.embedded.presentation.AuthPresentationManager presentationManager = (server != null && server.getCoordinator() != null)
+                ? server.getCoordinator().getPlugin().getAuthPresentationManager() : null;
+        if (presentationManager == null) return;
+
+        byte[][][] tiles = presentationManager.getMapTiles(state);
+        if (tiles == null) return;
+
+        int mapDataPacketId = adapter.getMapDataPacketId();
+        if (mapDataPacketId == -1) return;
+
+        int totalRows = tiles.length;
+        int totalCols = tiles[0].length;
+        int mapIdOffset = 1000;
+
+        for (int row = 0; row < totalRows; row++) {
+            for (int col = 0; col < totalCols; col++) {
+                int mapId = mapIdOffset++;
+                ByteBuf mapBuf = com.bharatmc.login.embedded.protocol.PresentationPacketBuilder.createMapDataPacket(
+                        protocolVersion, mapDataPacketId, mapId, tiles[row][col]);
+                channel.writeAndFlush(mapBuf);
+            }
+        }
+        LOGGER.info("[EmbeddedAuth] Updated visual presentation to state {} for {}", state, username);
     }
 
     // -------------------------------------------------------------------------
