@@ -377,8 +377,15 @@ public class FlyManager implements Listener {
         if (canFlyAt(p)) {
             cancelCountdown(p, false);
             enableFly(p);
-        } else if (p.getAllowFlight() && !countdowns.containsKey(p.getUniqueId())) {
-            startGracePeriod(p);
+        } else if (p.getAllowFlight()) {
+            if (p.isFlying()) {
+                if (!countdowns.containsKey(p.getUniqueId())) {
+                    startGracePeriod(p);
+                }
+            } else {
+                cancelCountdown(p, true);
+                disableFly(p);
+            }
         }
     }
 
@@ -396,7 +403,7 @@ public class FlyManager implements Listener {
             int left = graceSeconds;
 
             public void run() {
-                if (!p.isOnline()) {
+                if (!p.isOnline() || !p.getAllowFlight() || !p.isFlying()) {
                     cancelCountdown(p, true);
                     return;
                 }
@@ -517,7 +524,8 @@ public class FlyManager implements Listener {
         Player p = event.getPlayer();
         if (p.getGameMode() == org.bukkit.GameMode.CREATIVE || p.getGameMode() == org.bukkit.GameMode.SPECTATOR) return;
 
-        if (p.getAllowFlight() || flyingPlayers.contains(p.getUniqueId())) {
+        // Only perform zone/flight checks when the player is actively flying
+        if (p.isFlying()) {
             if (!canFlyAt(p)) {
                 checkFly(p);
             }
