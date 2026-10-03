@@ -335,8 +335,10 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
             return 0x26; // 1.19.0 - 1.19.2
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
             return 0x27; // 1.17 - 1.18.2
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x25; // 1.16 - 1.16.5
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
-            return 0x27; // 1.15 - 1.16.5
+            return 0x27; // 1.15 - 1.15.2
         } else {
             return 0x26; // 1.14 - 1.14.4
         }
@@ -367,17 +369,19 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
     @Override
     public int getItemFrameEntityTypeId() {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
-            return 50; // 1.19.4 - 1.20.1
+            return 56; // 1.19.4 - 1.20.1
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
-            return 48; // 1.19.3
+            return 46; // 1.19.3
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
-            return 47; // 1.19 - 1.19.2
+            return 45; // 1.19 - 1.19.2
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
-            return 44; // 1.17 - 1.18.2
+            return 42; // 1.17 - 1.18.2
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 38; // 1.16 - 1.16.5
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
-            return 40; // 1.15 - 1.16.5
+            return 36; // 1.15 - 1.15.2
         } else {
-            return 39; // 1.14
+            return 35; // 1.14 - 1.14.4
         }
     }
 

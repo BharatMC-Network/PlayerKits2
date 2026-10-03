@@ -128,7 +128,9 @@ public class Modern12111ProtocolAdapter extends AbstractProtocolAdapter {
     public int getEntityMetadataPacketId() { return 0x61; }
 
     @Override
-    public int getItemFrameEntityTypeId() { return 73; }
+    public int getItemFrameEntityTypeId() {
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_11) ? 73 : 72;
+    }
 
     @Override
     public int getInitializeWorldBorderPacketId() { return 0x2A; } // initialize_world_border

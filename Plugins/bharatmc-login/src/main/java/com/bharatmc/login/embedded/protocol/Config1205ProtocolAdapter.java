@@ -118,7 +118,7 @@ public class Config1205ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getItemFrameEntityTypeId() {
-        return 71; // 1.20.5 - 1.21.1 Item Frame Entity ID
+        return 60; // 1.20.5 - 1.21.1 Item Frame Entity ID
     }
 
     @Override

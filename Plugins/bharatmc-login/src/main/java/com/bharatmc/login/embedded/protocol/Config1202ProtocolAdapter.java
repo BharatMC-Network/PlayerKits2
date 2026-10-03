@@ -111,7 +111,7 @@ public class Config1202ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getItemFrameEntityTypeId() {
-        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3) ? 68 : 67;
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3) ? 57 : 56;
     }
 
     @Override

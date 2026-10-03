@@ -420,24 +420,26 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
 
     @Override
     public int getMapDataPacketId() {
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x32;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x33;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x31;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x2C;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x2D;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x2C;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x27;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x26;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x22;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x2A;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x29;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) return 0x25;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x26;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x27;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 0x26;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x25;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x25;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 0x27;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x26;
         return 0x24; // 1.8 - 1.13.2
     }
 
     @Override
     public int getSpawnEntityPacketId() {
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) return 0x01;
-        return 0x00; // 1.8 - 1.18.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x01;
+        return 0x00; // 1.8 - 1.19.3
     }
 
     @Override
@@ -447,10 +449,12 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x5C;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x5D;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x58;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x52;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x50;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3)) return 0x56;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x54;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x52;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) return 0x4E;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x4D;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x50;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x4D;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 0x44;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x43;
         return 0x1C; // 1.8 - 1.13.2
@@ -459,15 +463,23 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
     @Override
     public int getItemFrameEntityTypeId() {
         // Dynamic protocol evaluation for item frame entity type IDs across all Minecraft eras
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 73; // 1.21.2 through 1.21.11 & 26.x
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 71; // 1.20.5 - 1.21.1
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3)) return 68; // 1.20.3 - 1.20.4
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 67; // 1.20.2
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 65; // 1.19.4
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 48; // 1.19 - 1.19.3
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 44; // 1.17 - 1.18.2
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 40; // 1.14 - 1.16.5
-        return 71; // Legacy 1.8 - 1.13.2 object ID
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))   return 73; // 26.x
+        if (protocolVersion.getProtocol() >= 774)                         return 73; // 1.21.11
+        if (protocolVersion.getProtocol() >= 773)                         return 72; // 1.21.9 - 1.21.10
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_6)) return 71; // 1.21.6 - 1.21.8
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 70; // 1.21.4 - 1.21.5
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 71; // 1.21.2 - 1.21.3
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 60; // 1.20.5 - 1.21.1
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3)) return 57; // 1.20.3 - 1.20.4
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 56; // 1.19.4 - 1.20.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) return 46; // 1.19.3
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 45; // 1.19 - 1.19.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 42; // 1.17 - 1.18.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 38; // 1.16 - 1.16.5
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 36; // 1.15 - 1.15.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 35; // 1.14 - 1.14.4
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13))   return 33; // 1.13 - 1.13.2
+        return 71; // Legacy 1.8 - 1.12.2 object ID
     }
 
     // ── Written Book / OpenBook ──────────────────────────────────────────────
@@ -479,7 +491,7 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
     protected int writtenBookItemId() {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 1222;
         if (protocolVersion.getProtocol() >= 774)                        return 1221;
-        if (protocolVersion.getProtocol() >= 773)                        return 1171;
+        if (protocolVersion.getProtocol() >= 773)                        return 1217;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_6)) return 1171;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 1153;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 1142;
@@ -619,7 +631,11 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         int id = getHeldItemSlotPacketId();
         if (id < 0) return null;
         PacketWriter writer = new PacketWriter(id);
-        writer.writeByte(0); // hotbar slot 0 (main hand)
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) {
+            writer.writeVarInt(0); // hotbar slot 0 (main hand) is VarInt in 1.21.4+
+        } else {
+            writer.writeByte(0); // hotbar slot 0 is Byte (i8) in <= 1.21.3
+        }
         return writer.build();
     }
 
@@ -628,22 +644,35 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_13)) return null;
 
         PacketWriter writer = new PacketWriter(getSetSlotPacketId());
-        writer.writeByte(0); // window ID = player inventory
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) {
+            writer.writeVarInt(0); // ContainerID is VarInt in 1.21.4+
+        } else {
+            writer.writeByte(0); // window ID = player inventory (Byte in <= 1.21.3)
+        }
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) writer.writeVarInt(0); // stateId
         writer.writeShort(36); // hotbar slot 0 = main hand
 
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) {
-            writer.writeVarInt(1); writer.writeVarInt(writtenBookItemId());
-            writer.writeVarInt(1); writer.writeVarInt(0); // 1 added, 0 removed components
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21)) {
+            // 1.21+ (VarInt itemCount, VarInt itemId, VarInt added, VarInt removed, components...)
+            writer.writeVarInt(1);
+            writer.writeVarInt(writtenBookItemId());
+            writer.writeVarInt(1); // 1 added component
+            writer.writeVarInt(0); // 0 removed components
             writer.writeVarInt(writtenBookContentComponentTypeId());
             writeWrittenBookContentComponent(writer, pages, title, author);
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) {
-            writer.writeBoolean(true); writer.writeVarInt(writtenBookItemId()); writer.writeVarInt(1);
-            writer.writeVarInt(1); writer.writeVarInt(0); // 1 added, 0 removed components
+            // 1.20.5 - 1.20.6 (Byte itemCount, VarInt itemId, VarInt added, VarInt removed, components...)
+            writer.writeByte(1); // itemCount is i8
+            writer.writeVarInt(writtenBookItemId());
+            writer.writeVarInt(1); // 1 added component
+            writer.writeVarInt(0); // 0 removed components
             writer.writeVarInt(writtenBookContentComponentTypeId());
             writeWrittenBookContentComponent(writer, pages, title, author);
         } else {
-            writer.writeBoolean(true); writer.writeVarInt(writtenBookItemId()); writer.writeByte(1);
+            // 1.13 - 1.20.4 (Boolean present, VarInt itemId, Byte count, NBT tag)
+            writer.writeBoolean(true);
+            writer.writeVarInt(writtenBookItemId());
+            writer.writeByte(1);
             writeWrittenBookNbt(writer, pages, title, author);
         }
         return writer.build();
@@ -651,10 +680,10 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
 
     private int writtenBookContentComponentTypeId() {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 55;
-        if (protocolVersion.getProtocol() >= 774)                        return 53;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 46;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 44;
-        return 34; // 1.20.5 - 1.21.3
+        if (protocolVersion.getProtocol() >= 774)                        return 53; // 1.21.11
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 46; // 1.21.5 - 1.21.10
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 44; // 1.21.2 - 1.21.4
+        return 34; // 1.20.5 - 1.21.1
     }
 
     private void writeWrittenBookContentComponent(PacketWriter writer, java.util.List<String> pages,

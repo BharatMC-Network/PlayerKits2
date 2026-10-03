@@ -157,7 +157,9 @@ public class Modern1212ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getItemFrameEntityTypeId() {
-        return 73; // 1.21.2 - 1.21.8 Item Frame Entity ID
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_6)) return 71; // 1.21.6 - 1.21.8
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 70; // 1.21.4 - 1.21.5
+        return 71; // 1.21.2 - 1.21.3
     }
 
     @Override
