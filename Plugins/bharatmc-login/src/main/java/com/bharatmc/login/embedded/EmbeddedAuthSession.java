@@ -352,6 +352,16 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
+        // Velocity's MinecraftDecoder throws QuietDecoderException("Unknown packet") when a client
+        // sends an unmapped packet (e.g. cookie response, custom client packet) during LOGIN or CONFIG.
+        // We must NOT disconnect the player for unknown optional packets.
+        String msg = cause.getMessage();
+        if (cause.getClass().getSimpleName().contains("QuietDecoderException") || (msg != null && msg.contains("Unknown packet"))) {
+            LOGGER.warn("[EmbeddedAuth] Ignored non-fatal decoder exception for {} in state={} protocol={}: {}",
+                    username, state, protocolVersion, msg);
+            return;
+        }
+
         this.closeReason = "exception: " + cause.getClass().getSimpleName() + ": " + cause.getMessage();
         LOGGER.error("[EmbeddedAuth] Pipeline exception for {} in state={} protocol={}: {}",
                 username, state, protocolVersion, cause.getMessage(), cause);
