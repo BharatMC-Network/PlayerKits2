@@ -1457,15 +1457,23 @@ public class BharatLogin {
                 }
 
                 // No backend lobby/fallback server is online!
-                // Disconnect player cleanly with a helpful message instead of bounce-looping into auth-limbo.
-                debug("[BharatLogin][KickFallback] No online fallback server available for {}. Disconnecting player cleanly.",
-                        player.getUsername());
-                event.setResult(KickedFromServerEvent.DisconnectPlayer.create(
-                        AuthUtils.color("<gradient:#FF512F:#DD2476><b>✦ BHARATMC NETWORK</b></gradient>\n\n"
-                                + "<white>All lobbies are currently <red>offline</red> or <gold>rebooting</gold>.</white>\n"
-                                + "<gray>Please try reconnecting in a few moments.</gray>\n\n"
-                                + "<dark_gray>discord.gg/bharatmc</dark_gray>")
-                ));
+                // Pass-through the ACTUAL kick reason sent by the backend server (e.g. Outdated server, Banned, Whitelisted)
+                // rather than masking it with a generic "offline" message.
+                net.kyori.adventure.text.Component actualReason = event.getServerKickReason().orElse(null);
+                if (actualReason != null) {
+                    debug("[BharatLogin][KickFallback] Disconnecting {} with actual backend kick reason.",
+                            player.getUsername());
+                    event.setResult(KickedFromServerEvent.DisconnectPlayer.create(actualReason));
+                } else {
+                    debug("[BharatLogin][KickFallback] No online fallback server or kick reason for {}. Disconnecting cleanly.",
+                            player.getUsername());
+                    event.setResult(KickedFromServerEvent.DisconnectPlayer.create(
+                            AuthUtils.color("<gradient:#FF512F:#DD2476><b>✦ BHARATMC NETWORK</b></gradient>\n\n"
+                                    + "<white>Unable to connect to <gold>" + serverKickedFrom + "</gold>: Server is offline.</white>\n"
+                                    + "<gray>Please try reconnecting in a few moments.</gray>\n\n"
+                                    + "<dark_gray>discord.gg/bharatmc</dark_gray>")
+                    ));
+                }
             }
         }
     }
