@@ -1435,16 +1435,21 @@ public class BharatLogin {
         }
 
         // ── Backend server kick handling ─────────────────────────────────────────
-        // If an authenticated player was kicked from a backend server (e.g. lobby restarted, crashed, or was stopped)
+        // If an authenticated player was kicked from a backend server (e.g. lobby restarted, crashed, or was offline)
         if (isAuthenticated(player)) {
             // Check if Velocity found a valid fallback redirect
             boolean hasFallback = event.getResult() instanceof KickedFromServerEvent.RedirectPlayer redirect
-                    && isServerOnline(redirect.getServer());
+                    && isServerOnline(redirect.getServer())
+                    && !redirect.getServer().getServerInfo().getName().equalsIgnoreCase(serverKickedFrom)
+                    && !redirect.getServer().getServerInfo().getName().equalsIgnoreCase(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME);
 
             if (!hasFallback) {
                 // Check if any other backend server is available
                 com.velocitypowered.api.proxy.server.RegisteredServer alternateServer = findInitialServer();
-                if (alternateServer != null && !alternateServer.getServerInfo().getName().equalsIgnoreCase(serverKickedFrom)) {
+                if (alternateServer != null 
+                        && !alternateServer.getServerInfo().getName().equalsIgnoreCase(serverKickedFrom)
+                        && !alternateServer.getServerInfo().getName().equalsIgnoreCase(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME)
+                        && isServerOnline(alternateServer)) {
                     debug("[BharatLogin][KickFallback] Redirecting authenticated player {} from '{}' to alternate server '{}'",
                             player.getUsername(), serverKickedFrom, alternateServer.getServerInfo().getName());
                     event.setResult(KickedFromServerEvent.RedirectPlayer.create(alternateServer));
@@ -1452,15 +1457,15 @@ public class BharatLogin {
                 }
 
                 // No backend lobby/fallback server is online!
-                // Redirect into auth-limbo Waiting Room instead of disconnecting from network.
-                server.getServer(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME).ifPresent(limboServer -> {
-                    debug("[BharatLogin][KickFallback] No fallback server available for {}. Redirecting to Waiting Limbo.",
-                            player.getUsername());
-                    event.setResult(KickedFromServerEvent.RedirectPlayer.create(
-                            limboServer,
-                            AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Server rebooting. Moving to waiting room...</gray>")
-                    ));
-                });
+                // Disconnect player cleanly with a helpful message instead of bounce-looping into auth-limbo.
+                debug("[BharatLogin][KickFallback] No online fallback server available for {}. Disconnecting player cleanly.",
+                        player.getUsername());
+                event.setResult(KickedFromServerEvent.DisconnectPlayer.create(
+                        AuthUtils.color("<gradient:#FF512F:#DD2476><b>✦ BHARATMC NETWORK</b></gradient>\n\n"
+                                + "<white>All lobbies are currently <red>offline</red> or <gold>rebooting</gold>.</white>\n"
+                                + "<gray>Please try reconnecting in a few moments.</gray>\n\n"
+                                + "<dark_gray>discord.gg/bharatmc</dark_gray>")
+                ));
             }
         }
     }
