@@ -1270,7 +1270,24 @@ public class BharatLogin {
 
         // ── Unauthenticated cracked player ──────────────────────────────────────────
         // Route directly into the in-process EmbeddedAuthServer
-        server.getServer(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME).ifPresent(authServer -> {
+        var authLimboOpt = server.getServer(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME);
+        if (authLimboOpt.isEmpty() && embeddedAuthServer != null && embeddedAuthServer.isActive()) {
+            try {
+                com.velocitypowered.api.proxy.server.ServerInfo info = embeddedAuthServer.getServerInfo();
+                if (info == null && embeddedAuthServer.getBoundPort() > 0) {
+                    info = new com.velocitypowered.api.proxy.server.ServerInfo(
+                            com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME,
+                            new java.net.InetSocketAddress("127.0.0.1", embeddedAuthServer.getBoundPort()));
+                }
+                if (info != null) {
+                    server.registerServer(info);
+                    authLimboOpt = server.getServer(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME);
+                }
+            } catch (Exception e) {
+                logger.warn("[BharatLogin] Error self-registering auth-limbo in InitialServer: {}", e.getMessage());
+            }
+        }
+        authLimboOpt.ifPresent(authServer -> {
             event.setInitialServer(authServer);
             debug("[DEBUG][EmbeddedAuth] Unauthenticated player {} routed to EmbeddedAuthServer 'auth-limbo'.", player.getUsername());
         });
@@ -1320,6 +1337,24 @@ public class BharatLogin {
                 .map(s -> s.getServerInfo().getName()).orElse("");
         if (!com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME.equals(destName)) {
             var authLimboOpt = server.getServer(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME);
+            if (authLimboOpt.isEmpty() && embeddedAuthServer != null && embeddedAuthServer.isActive()) {
+                // Ensure auth-limbo ServerInfo is re-registered in Velocity if missing
+                try {
+                    com.velocitypowered.api.proxy.server.ServerInfo info = embeddedAuthServer.getServerInfo();
+                    if (info == null && embeddedAuthServer.getBoundPort() > 0) {
+                        info = new com.velocitypowered.api.proxy.server.ServerInfo(
+                                com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME,
+                                new java.net.InetSocketAddress("127.0.0.1", embeddedAuthServer.getBoundPort()));
+                    }
+                    if (info != null) {
+                        server.registerServer(info);
+                        authLimboOpt = server.getServer(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME);
+                    }
+                } catch (Exception e) {
+                    logger.warn("[BharatLogin] Error self-registering auth-limbo in PreConnect: {}", e.getMessage());
+                }
+            }
+
             if (authLimboOpt.isPresent()) {
                 logger.info("[BharatLogin][FailClosed] Redirecting unauthenticated player {} from '{}' to '{}'.",
                         player.getUsername(), destName, com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME);

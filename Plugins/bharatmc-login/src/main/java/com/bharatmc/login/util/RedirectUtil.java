@@ -112,16 +112,9 @@ public class RedirectUtil {
 
         // Base case: All candidates in try order are offline or rebooting
         if (index >= candidates.size()) {
-            if (plugin.isPlayerInLimbo(player.getUniqueId())) {
-                plugin.debug("[LimboFlow] No backend servers available for {}. Transitioning to Waiting Room.", player.getUsername());
-                if (plugin.getEmbeddedAuthServer() != null && plugin.getEmbeddedAuthServer().getCoordinator() != null) {
-                    plugin.getEmbeddedAuthServer().getCoordinator().transitionToWaiting(player);
-                }
-                return;
-            }
-
-            plugin.debug("[LimboFlow] No backend servers available for {}. Capturing into Waiting Room.", player.getUsername());
-            plugin.captureToLimbo(player);
+            plugin.debug("[LimboFlow] No backend servers available for {}.", player.getUsername());
+            player.disconnect(com.bharatmc.login.util.AuthUtils.color(
+                    "<gradient:#FF416C:#FF4B2B>✕ LOBBIES OFFLINE</gradient>\n\n<gray>No lobby server is currently available.</gray>"));
             return;
         }
 

@@ -178,7 +178,13 @@ public class EmbeddedAuthCoordinator {
         boolean authenticated = isAuthenticated(player);
 
         if (authenticated) {
-            transitionToWaiting(player);
+            RegisteredServer initialServer = plugin.findInitialServer();
+            if (initialServer != null) {
+                releaseAndRedirect(player, initialServer);
+            } else {
+                player.disconnect(com.bharatmc.login.util.AuthUtils.color(
+                        "<gradient:#FF416C:#FF4B2B>✕ LOBBIES OFFLINE</gradient>\n\n<gray>No lobby server is currently available.</gray>"));
+            }
         } else {
             // Schedule auth timeout countdown & kick task according to config
             int authTimeoutSeconds = 60;
@@ -486,19 +492,13 @@ public class EmbeddedAuthCoordinator {
                     // Embedded session channel will close naturally via Velocity backend switch
                 } else {
                     LOGGER.warn("[EmbeddedAuthCoordinator] Failed to transfer {} to '{}': {}", player.getUsername(), targetServer.getServerInfo().getName(), result.getReasonComponent().orElse(null));
-                    if (player.isActive() && stateRef.get() != PlayerLifecycleState.DISCONNECTED) {
-                        stateRef.compareAndSet(PlayerLifecycleState.CONNECTING, PlayerLifecycleState.WAITING);
-                        AtomicInteger att = waitingAttempts.get(uuid);
-                        if (att != null && att.get() >= 18) {
-                            cleanupWaiting(uuid);
-                            stateRef.set(PlayerLifecycleState.DISCONNECTED);
-                            player.disconnect(com.bharatmc.login.util.AuthUtils.color(
-                                    "<gradient:#FF416C:#FF4B2B>✕ BACKEND UNAVAILABLE</gradient>\n\n"
-                                            + "<gray>No lobby or game server became available after waiting.</gray>\n"
-                                            + "<dark_gray>Please try reconnecting later.</dark_gray>"));
-                            return;
-                        }
-                        transitionToWaiting(player);
+                    if (player.isActive()) {
+                        cleanupWaiting(uuid);
+                        stateRef.set(PlayerLifecycleState.DISCONNECTED);
+                        player.disconnect(result.getReasonComponent().orElse(com.bharatmc.login.util.AuthUtils.color(
+                                "<gradient:#FF416C:#FF4B2B>✕ CONNECTION FAILED</gradient>\n\n"
+                                        + "<gray>Could not connect to target server: " + targetServer.getServerInfo().getName() + "</gray>\n"
+                                        + "<dark_gray>Please try reconnecting.</dark_gray>")));
                     }
                 }
             }).exceptionally(ex -> {
@@ -511,19 +511,13 @@ public class EmbeddedAuthCoordinator {
                 }
 
                 LOGGER.error("[EmbeddedAuthCoordinator] Exception transferring {} to '{}': {}", player.getUsername(), targetServer.getServerInfo().getName(), ex.getMessage());
-                if (player.isActive() && stateRef.get() != PlayerLifecycleState.DISCONNECTED) {
-                    stateRef.compareAndSet(PlayerLifecycleState.CONNECTING, PlayerLifecycleState.WAITING);
-                    AtomicInteger att = waitingAttempts.get(uuid);
-                    if (att != null && att.get() >= 18) {
-                        cleanupWaiting(uuid);
-                        stateRef.set(PlayerLifecycleState.DISCONNECTED);
-                        player.disconnect(com.bharatmc.login.util.AuthUtils.color(
-                                "<gradient:#FF416C:#FF4B2B>✕ BACKEND UNAVAILABLE</gradient>\n\n"
-                                        + "<gray>No lobby or game server became available after waiting.</gray>\n"
-                                        + "<dark_gray>Please try reconnecting later.</dark_gray>"));
-                        return null;
-                    }
-                    transitionToWaiting(player);
+                if (player.isActive()) {
+                    cleanupWaiting(uuid);
+                    stateRef.set(PlayerLifecycleState.DISCONNECTED);
+                    player.disconnect(com.bharatmc.login.util.AuthUtils.color(
+                            "<gradient:#FF416C:#FF4B2B>✕ CONNECTION FAILED</gradient>\n\n"
+                                    + "<gray>Could not establish connection to target server.</gray>\n"
+                                    + "<dark_gray>Please try reconnecting later.</dark_gray>"));
                 }
                 return null;
             });
