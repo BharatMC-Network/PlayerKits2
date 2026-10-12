@@ -202,6 +202,159 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
 
     @Override
     public ByteBuf createEmptyChunk(int chunkX, int chunkZ) {
+        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_18)) {
+            PacketWriter writer = new PacketWriter(getLevelChunkPacketId());
+            writer.writeInt(chunkX);
+            writer.writeInt(chunkZ);
+            writer.writeBoolean(true); // full chunk = true
+
+            if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
+                // ── 1.17 - 1.17.1 (ChunkType1_17) ──
+                // BitSet chunkMask (VarInt len of longs, long[])
+                writeVarInt(writer.getBuf(), 1);
+                writer.getBuf().writeLong(0L); // 0 sections
+
+                // Heightmap NBT (named compound)
+                long[] zeroLongs = new long[37];
+                net.kyori.adventure.nbt.CompoundBinaryTag heightmaps = net.kyori.adventure.nbt.CompoundBinaryTag.builder()
+                        .putLongArray("MOTION_BLOCKING", zeroLongs)
+                        .putLongArray("WORLD_SURFACE", zeroLongs)
+                        .build();
+                com.velocitypowered.proxy.protocol.ProtocolUtils.writeBinaryTag(writer.getBuf(), protocolVersion, heightmaps);
+
+                // Biomes: VarInt array (VarInt count, then VarInt biome IDs)
+                writeVarInt(writer.getBuf(), 1024);
+                for (int b = 0; b < 1024; b++) {
+                    writeVarInt(writer.getBuf(), 1); // plains (biome 1)
+                }
+
+                // Section data size: VarInt 0
+                writeVarInt(writer.getBuf(), 0);
+
+                // Block entities: VarInt 0
+                writeVarInt(writer.getBuf(), 0);
+
+                return writer.build();
+            } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
+                // ── 1.16.2 - 1.16.5 (ChunkType1_16_2) ──
+                // VarInt primaryBitMask
+                writer.writeVarInt(0);
+
+                // Heightmap NBT (named compound)
+                long[] zeroLongs = new long[37];
+                net.kyori.adventure.nbt.CompoundBinaryTag heightmaps = net.kyori.adventure.nbt.CompoundBinaryTag.builder()
+                        .putLongArray("MOTION_BLOCKING", zeroLongs)
+                        .putLongArray("WORLD_SURFACE", zeroLongs)
+                        .build();
+                com.velocitypowered.proxy.protocol.ProtocolUtils.writeBinaryTag(writer.getBuf(), protocolVersion, heightmaps);
+
+                // Biomes: VarInt array (VarInt count, then VarInt biome IDs)
+                writeVarInt(writer.getBuf(), 1024);
+                for (int b = 0; b < 1024; b++) {
+                    writeVarInt(writer.getBuf(), 1); // plains
+                }
+
+                // Section data size: VarInt 0
+                writeVarInt(writer.getBuf(), 0);
+
+                // Block entities: VarInt 0
+                writeVarInt(writer.getBuf(), 0);
+
+                return writer.build();
+            } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+                // ── 1.16 - 1.16.1 (ChunkType1_16) ──
+                // Boolean ignoreOldLightData = true
+                writer.writeBoolean(true);
+
+                // VarInt primaryBitMask
+                writer.writeVarInt(0);
+
+                // Heightmap NBT (named compound)
+                long[] zeroLongs = new long[37];
+                net.kyori.adventure.nbt.CompoundBinaryTag heightmaps = net.kyori.adventure.nbt.CompoundBinaryTag.builder()
+                        .putLongArray("MOTION_BLOCKING", zeroLongs)
+                        .putLongArray("WORLD_SURFACE", zeroLongs)
+                        .build();
+                com.velocitypowered.proxy.protocol.ProtocolUtils.writeBinaryTag(writer.getBuf(), protocolVersion, heightmaps);
+
+                // Biomes: 1024 raw Ints (NO VarInt length prefix!)
+                for (int b = 0; b < 1024; b++) {
+                    writer.writeInt(1); // plains
+                }
+
+                // Section data size: VarInt 0
+                writeVarInt(writer.getBuf(), 0);
+
+                // Block entities: VarInt 0
+                writeVarInt(writer.getBuf(), 0);
+
+                return writer.build();
+            } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+                // ── 1.15 - 1.15.2 (ChunkType1_15) ──
+                // VarInt primaryBitMask
+                writer.writeVarInt(0);
+
+                // Heightmap NBT (named compound)
+                long[] zeroLongs = new long[37];
+                net.kyori.adventure.nbt.CompoundBinaryTag heightmaps = net.kyori.adventure.nbt.CompoundBinaryTag.builder()
+                        .putLongArray("MOTION_BLOCKING", zeroLongs)
+                        .putLongArray("WORLD_SURFACE", zeroLongs)
+                        .build();
+                com.velocitypowered.proxy.protocol.ProtocolUtils.writeBinaryTag(writer.getBuf(), protocolVersion, heightmaps);
+
+                // Biomes: 1024 raw Ints (NO VarInt length prefix!)
+                for (int b = 0; b < 1024; b++) {
+                    writer.writeInt(1); // plains
+                }
+
+                // Section data size: VarInt 0
+                writeVarInt(writer.getBuf(), 0);
+
+                // Block entities: VarInt 0
+                writeVarInt(writer.getBuf(), 0);
+
+                return writer.build();
+            } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14)) {
+                // ── 1.14 - 1.14.4 (ChunkType1_14) ──
+                // VarInt primaryBitMask
+                writer.writeVarInt(0);
+
+                // Heightmap NBT (named compound)
+                long[] zeroLongs = new long[37];
+                net.kyori.adventure.nbt.CompoundBinaryTag heightmaps = net.kyori.adventure.nbt.CompoundBinaryTag.builder()
+                        .putLongArray("MOTION_BLOCKING", zeroLongs)
+                        .putLongArray("WORLD_SURFACE", zeroLongs)
+                        .build();
+                com.velocitypowered.proxy.protocol.ProtocolUtils.writeBinaryTag(writer.getBuf(), protocolVersion, heightmaps);
+
+                // Section data size: VarInt 1024 (contains the 256 biome ints!)
+                writeVarInt(writer.getBuf(), 256 * 4);
+                for (int b = 0; b < 256; b++) {
+                    writer.writeInt(1); // plains (inside the data buffer)
+                }
+
+                // Block entities: VarInt 0
+                writeVarInt(writer.getBuf(), 0);
+
+                return writer.build();
+            } else {
+                // ── 1.13 - 1.13.2 (ChunkType1_13) ──
+                // VarInt primaryBitMask = 0
+                writer.writeVarInt(0);
+
+                // Section data size: VarInt 1024 (contains the 256 biome ints!)
+                writeVarInt(writer.getBuf(), 256 * 4);
+                for (int b = 0; b < 256; b++) {
+                    writer.writeInt(1); // plains
+                }
+
+                // Block entities: VarInt 0
+                writeVarInt(writer.getBuf(), 0);
+
+                return writer.build();
+            }
+        }
+
         // ── For 1.18+ (the only era we're targeting for the auth limbo) ─────────
         // Wire layout of Level Chunk with Light (a.k.a. Chunk Data and Update Light):
         //
@@ -433,7 +586,8 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) return 0x25;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x26;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x27;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x25;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16_2)) return 0x25;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x26;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 0x27;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x26;
         return 0x24; // 1.8 - 1.13.2
@@ -518,11 +672,13 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
     public int getSetSlotPacketId() {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x14;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) return 0x15;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20))   return 0x14; // 1.20 - 1.20.1
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x14;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) return 0x12;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x13;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x16;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x15;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x16; // 1.17 - 1.18.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16_2)) return 0x15; // 1.16.2 - 1.16.5
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x16; // 1.16 - 1.16.1
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15))   return 0x17;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x16;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13))   return 0x17;
@@ -582,7 +738,10 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x0f;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x10;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x0e;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_9))    return 0x0a;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13))   return 0x0d; // 1.13 - 1.13.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_12_1)) return 0x0a; // 1.12.1 - 1.12.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_12))   return 0x0b; // 1.12
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_9))    return 0x0a; // 1.9 - 1.11.2
         return 0x02; // 1.7 - 1.8
     }
 
@@ -598,7 +757,8 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) return 0x35;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19))   return 0x32;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x2f;
-        return 0x20; // 1.9 - 1.13
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13))   return 0x2a; // 1.13 - 1.13.2
+        return 0x20; // 1.9 - 1.12.2
     }
 
     @Override
@@ -614,8 +774,9 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x1c;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x1d;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x1b;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13))   return 0x15;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_9))    return 0x14;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13))   return 0x19; // 1.13 - 1.13.2 entity_action
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_12))   return 0x15; // 1.12 - 1.12.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_9))    return 0x14; // 1.9 - 1.11.2
         return 0x0b; // 1.7 - 1.8
     }
 
@@ -641,8 +802,9 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17))   return 0x1b;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16))   return 0x1c;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_14))   return 0x1a;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13))   return 0x14;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_9))    return 0x13;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13))   return 0x18; // 1.13 - 1.13.2 block_dig
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_12))   return 0x14; // 1.12 - 1.12.2
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_9))    return 0x13; // 1.9 - 1.11.2
         return 0x07; // 1.7 - 1.8
     }
 
@@ -669,7 +831,7 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
         } else {
             writer.writeByte(0); // window ID = player inventory (Byte in <= 1.21.1)
         }
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) writer.writeVarInt(0); // stateId
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17_1)) writer.writeVarInt(0); // stateId introduced in 1.17.1 (not 1.17.0)
         writer.writeShort(36); // hotbar slot 0 = main hand
 
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21)) {
@@ -688,8 +850,13 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
             writer.writeVarInt(0); // 0 removed components
             writer.writeVarInt(writtenBookContentComponentTypeId());
             writeWrittenBookContentComponent(writer, pages, title, author);
+        } else if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_13_2)) {
+            // 1.13 - 1.13.1: Short itemId, Byte count, Named NBT (NO boolean present)
+            writer.writeShort(writtenBookItemId());
+            writer.writeByte(1);
+            writeWrittenBookNbt(writer, pages, title, author);
         } else {
-            // 1.13 - 1.20.4 (Boolean present, VarInt itemId, Byte count, NBT tag)
+            // 1.13.2 - 1.20.4 (Boolean present, VarInt itemId, Byte count, NBT tag)
             writer.writeBoolean(true);
             writer.writeVarInt(writtenBookItemId());
             writer.writeByte(1);
@@ -809,8 +976,14 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
                         .putString("title", title).putString("author", author)
                         .put("pages", pagesTag).putByte("resolved", (byte) 1).build();
         try (io.netty.buffer.ByteBufOutputStream bbos = new io.netty.buffer.ByteBufOutputStream(writer.getBuf())) {
-            net.kyori.adventure.nbt.BinaryTagIO.writer().writeNameless(bookTag, bbos,
-                    net.kyori.adventure.nbt.BinaryTagIO.Compression.NONE);
+            if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) {
+                net.kyori.adventure.nbt.BinaryTagIO.writer().writeNameless(bookTag, bbos,
+                        net.kyori.adventure.nbt.BinaryTagIO.Compression.NONE);
+            } else {
+                // <= 1.20.1: root compound is named (empty name)
+                net.kyori.adventure.nbt.BinaryTagIO.writer().write(bookTag, bbos,
+                        net.kyori.adventure.nbt.BinaryTagIO.Compression.NONE);
+            }
         } catch (java.io.IOException e) { throw new RuntimeException("Failed to write written_book NBT", e); }
     }
 
@@ -823,9 +996,76 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
             return writer.build();
         }
         // 1.13/1.13.2: custom_payload minecraft:book_open
+        // In 1.13 vanilla client, the payload for minecraft:book_open is a single byte (or enum) representing hand (0 = MAIN_HAND).
         PacketWriter writer = new PacketWriter(0x19);
         writer.writeString("minecraft:book_open");
-        writer.writeVarInt(0); // hand = MAIN_HAND
+        writer.writeByte(0); // hand = MAIN_HAND (Byte)
+        return writer.build();
+    }
+
+    @Override
+    public int getServerDataPacketId() {
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) {
+            // In 1.20.5+, enforcesSecureChat was moved directly into JoinGame (and ServerLinks in config).
+            // ServerData is not used for chat security in 1.20.5+.
+            return -1;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3)) {
+            return 0x49; // 1.20.3 - 1.20.4
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) {
+            return 0x47; // 1.20.2
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
+            return 0x45; // 1.19.4 - 1.20.1
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            return 0x41; // 1.19.3
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_1)) {
+            return 0x42; // 1.19.1 - 1.19.2
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            return 0x3F; // 1.19
+        }
+        return -1; // Not present before 1.19
+    }
+
+    @Override
+    public ByteBuf createServerData(boolean enforcesSecureChat) {
+        int packetId = getServerDataPacketId();
+        if (packetId < 0) return null;
+
+        PacketWriter writer = new PacketWriter(packetId);
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3)) {
+            // 1.20.3 - 1.20.4: Anonymous NBT compound for MOTD
+            // Anonymous compound: type byte 0x0A, then tags, then 0x00 (TAG_End)
+            // Empty compound: 0x00 (empty root compound) or empty text component
+            CompoundBinaryTag emptyNbt = CompoundBinaryTag.empty();
+            try (io.netty.buffer.ByteBufOutputStream bbos = new io.netty.buffer.ByteBufOutputStream(writer.getBuf())) {
+                net.kyori.adventure.nbt.BinaryTagIO.writer().writeNameless(emptyNbt, bbos,
+                        net.kyori.adventure.nbt.BinaryTagIO.Compression.NONE);
+            } catch (java.io.IOException e) {
+                writer.writeByte(0x00);
+            }
+            writer.writeBoolean(false); // has icon
+            writer.writeBoolean(enforcesSecureChat);
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_4)) {
+            // 1.19.4 - 1.20.2: String motd, Optional<ByteArray> iconBytes, Boolean enforcesSecureChat
+            writer.writeString("{\"text\":\"\"}"); // empty text component
+            writer.writeBoolean(false);            // has icon
+            writer.writeBoolean(enforcesSecureChat);
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_3)) {
+            // 1.19.3: Optional<String> motd, Optional<String> icon, Boolean enforcesSecureChat
+            writer.writeBoolean(false); // has motd
+            writer.writeBoolean(false); // has icon
+            writer.writeBoolean(enforcesSecureChat);
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19_1)) {
+            // 1.19.1 - 1.19.2: Optional<String> motd, Optional<String> icon, Boolean previewsChat, Boolean enforcesSecureChat
+            writer.writeBoolean(false); // has motd
+            writer.writeBoolean(false); // has icon
+            writer.writeBoolean(false); // previewsChat
+            writer.writeBoolean(enforcesSecureChat);
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            // 1.19: Optional<String> motd, Optional<String> icon, Boolean previewsChat
+            writer.writeBoolean(false); // has motd
+            writer.writeBoolean(false); // has icon
+            writer.writeBoolean(false); // previewsChat
+        }
         return writer.build();
     }
 }

@@ -256,4 +256,19 @@ public interface ProtocolAdapter {
      * Returns -1 if unsupported for this version.
      */
     default int getUpdateTimePacketId() { return -1; }
+
+    /**
+     * Clientbound ServerData packet ID (introduced in 1.19).
+     * Used to broadcast server metadata and secure chat enforcement settings.
+     * Returns -1 if unsupported for this version.
+     */
+    default int getServerDataPacketId() { return -1; }
+
+    /**
+     * Encodes Clientbound ServerData packet to enforce or disable secure chat.
+     *
+     * @param enforcesSecureChat whether the server enforces cryptographic chat signing
+     * @return encoded ByteBuf, or null if unsupported
+     */
+    default ByteBuf createServerData(boolean enforcesSecureChat) { return null; }
 }

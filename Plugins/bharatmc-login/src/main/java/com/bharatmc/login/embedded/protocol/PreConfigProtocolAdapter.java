@@ -182,8 +182,10 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
             return 0x21;
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
             return 0x22;
-        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
             return 0x20;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x21;
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
             return 0x22;
         } else {
@@ -201,8 +203,10 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
             return 0x39;
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
             return 0x38;
-        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
             return 0x34;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x35;
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
             return 0x36;
         } else {
@@ -220,8 +224,10 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
             return 0x1D;
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
             return 0x1E;
-        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
             return 0x1D;
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
+            return 0x1E;
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
             return 0x1F;
         } else {
@@ -317,10 +323,8 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
                             if ("minecraft:overworld".equals(entry.getString("name"))) {
                                 BinaryTag el = entry.get("element");
                                 if (el instanceof CompoundBinaryTag elTag) {
-                                    try (ByteBufOutputStream bbos = new ByteBufOutputStream(writer.getBuf())) {
-                                        BinaryTagIO.writer().write(elTag, (java.io.OutputStream) bbos);
-                                        return;
-                                    }
+                                    com.velocitypowered.proxy.protocol.ProtocolUtils.writeBinaryTag(writer.getBuf(), protocolVersion, elTag);
+                                    return;
                                 }
                             }
                         }
@@ -328,10 +332,8 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
                     if (!values.isEmpty() && values.get(0) instanceof CompoundBinaryTag firstEntry) {
                         BinaryTag el = firstEntry.get("element");
                         if (el instanceof CompoundBinaryTag elTag) {
-                            try (ByteBufOutputStream bbos = new ByteBufOutputStream(writer.getBuf())) {
-                                BinaryTagIO.writer().write(elTag, (java.io.OutputStream) bbos);
-                                return;
-                            }
+                            com.velocitypowered.proxy.protocol.ProtocolUtils.writeBinaryTag(writer.getBuf(), protocolVersion, elTag);
+                            return;
                         }
                     }
                 }
@@ -342,9 +344,7 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
 
     private void writeEmptyCodec(PacketWriter writer) {
         CompoundBinaryTag tag = CompoundBinaryTag.empty();
-        try (ByteBufOutputStream bbos = new ByteBufOutputStream(writer.getBuf())) {
-            BinaryTagIO.writer().write(tag, (java.io.OutputStream) bbos);
-        } catch (Exception ignored) {}
+        com.velocitypowered.proxy.protocol.ProtocolUtils.writeBinaryTag(writer.getBuf(), protocolVersion, tag);
     }
 
     private void writeCodecNbt(PacketWriter writer) {
@@ -353,10 +353,8 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
             try (java.io.InputStream in = getClass().getResourceAsStream(codecFile)) {
                 if (in != null) {
                     CompoundBinaryTag tag = BinaryTagIO.unlimitedReader().read(in, BinaryTagIO.Compression.GZIP);
-                    try (ByteBufOutputStream bbos = new ByteBufOutputStream(writer.getBuf())) {
-                        BinaryTagIO.writer().write(tag, (java.io.OutputStream) bbos);
-                        return;
-                    }
+                    com.velocitypowered.proxy.protocol.ProtocolUtils.writeBinaryTag(writer.getBuf(), protocolVersion, tag);
+                    return;
                 }
             } catch (Exception ignored) {}
         }
@@ -373,8 +371,10 @@ public class PreConfigProtocolAdapter extends AbstractProtocolAdapter {
             return 0x26; // 1.19.0 - 1.19.2
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_17)) {
             return 0x27; // 1.17 - 1.18.2
+        } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16_2)) {
+            return 0x25; // 1.16.2 - 1.16.5
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
-            return 0x25; // 1.16 - 1.16.5
+            return 0x26; // 1.16 - 1.16.1
         } else if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
             return 0x27; // 1.15 - 1.15.2
         } else {

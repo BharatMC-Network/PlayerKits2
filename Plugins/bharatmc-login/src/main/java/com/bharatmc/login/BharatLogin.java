@@ -54,7 +54,8 @@ import com.google.gson.JsonObject;
         authors = {"brdshado"},
         dependencies = {
                 @Dependency(id = "geyser", optional = true),
-                @Dependency(id = "floodgate", optional = true)
+                @Dependency(id = "floodgate", optional = true),
+                @Dependency(id = "luckperms", optional = true)
         }
 )
 public class BharatLogin {
@@ -466,8 +467,17 @@ public class BharatLogin {
 
         debug("[DEBUG][conn={}] PRELOGIN username={} ip={} generation={}", connId, username, ip, generation);
 
-        // 0. Minimum Version Requirement (>= 1.13)
-        // Disallow versions below 1.13 (removing legacy/ViaRewind era support)
+        // 0. Bedrock / Floodgate Bypass at PreLogin (Highest Priority)
+        // Bedrock clients connect via Geyser/RakNet/UDP, have prefix (e.g. .), and must bypass Java-specific version & ping checks
+        boolean isBedrock = AuthUtils.isBedrockUsername(username) || AuthUtils.isFloodgateConnection(event.getConnection());
+        if (isBedrock) {
+            debug("[DEBUG][conn={}] PRELOGIN Bedrock/Floodgate detected for '{}' -> forceOfflineMode", connId, username);
+            event.setResult(PreLoginEvent.PreLoginComponentResult.forceOfflineMode());
+            return;
+        }
+
+        // 0.1. Minimum Version Requirement (>= 1.13 for Java Edition)
+        // Disallow versions below 1.13 for Java players (removing legacy/ViaRewind era support)
         com.velocitypowered.api.network.ProtocolVersion clientVer = event.getConnection().getProtocolVersion();
         if (clientVer != null && clientVer.lessThan(com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_13)) {
             event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
@@ -478,7 +488,7 @@ public class BharatLogin {
             return;
         }
 
-        // 0.1. Duplicate Active Connection Protection:
+        // 0.2. Duplicate Active Connection Protection:
         // An actively connected player must NEVER be kicked because a second connection appears.
         // The existing player remains online; the new incoming connection is rejected.
         if (checkAlreadyOnline(username, event.getConnection(), connId)) {
@@ -495,14 +505,6 @@ public class BharatLogin {
             Map<String, Object> msgs = getMap(config, "messages");
             String msg = (String) msgs.getOrDefault("ip-blocked", "&cYour IP is temporarily blocked due to too many failed login attempts.");
             event.setResult(PreLoginEvent.PreLoginComponentResult.denied(com.bharatmc.login.util.AuthUtils.color(msg)));
-            return;
-        }
-
-        // 1. Bedrock / Floodgate Bypass at PreLogin
-        // Bedrock clients connect via RakNet/UDP, have prefix (e.g. .), and must bypass Java-specific ping checks
-        boolean isBedrock = AuthUtils.isBedrockUsername(username) || AuthUtils.isFloodgateConnection(event.getConnection());
-        if (isBedrock) {
-            event.setResult(PreLoginEvent.PreLoginComponentResult.forceOfflineMode());
             return;
         }
 
@@ -615,12 +617,20 @@ public class BharatLogin {
         // 2. Prevent Another Case Check
         // If the player is registered, ensure they join with the EXACT same casing they registered with
         // Otherwise they get a different UUID which ruins their player data on the backend servers.
-        String originalCase = databaseManager.getOriginalCaseUsername(username);
-        if (originalCase != null && !originalCase.equals(username)) {
-            event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
-                    AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ USERNAME CASING MISMATCH</gradient>\n\n<gray>Please connect using the exact uppercase/lowercase spelling you registered with:</gray>\n\n<gradient:#00C9FF:#92FE9D><b>" + originalCase + "</b></gradient>\n\n<dark_gray>This prevents player data corruption across our servers.</dark_gray>")
-            ));
-            return;
+        // NOTE: Bedrock / Floodgate players derive their UUID from their Xbox XUID, so casing differences
+        // never alter their backend UUID. They are exempt from this check.
+        boolean isBedrockJoin = isBedrock 
+                || AuthUtils.isBedrockUsername(username) 
+                || AuthUtils.isFloodgateConnection(event.getConnection());
+
+        if (!isBedrockJoin) {
+            String originalCase = databaseManager.getOriginalCaseUsername(username);
+            if (originalCase != null && !originalCase.equals(username)) {
+                event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
+                        AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ USERNAME CASING MISMATCH</gradient>\n\n<gray>Please connect using the exact uppercase/lowercase spelling you registered with:</gray>\n\n<gradient:#00C9FF:#92FE9D><b>" + originalCase + "</b></gradient>\n\n<dark_gray>This prevents player data corruption across our servers.</dark_gray>")
+                ));
+                return;
+            }
         }
 
         // 3. Premium Seamless Logic (Auto-OnlineMode) & Hijack Protection
@@ -982,7 +992,7 @@ public class BharatLogin {
         }
 
         // Session Type Guard: Only heal true Java players if they are positively NOT Bedrock in any shape or form.
-        // Guards use layered checks — all three must agree the player is Java before we touch the DB type.
+        // Guards use layered checks — all checks must agree the player is Java before we touch the DB type.
         if (!isBedrock && !AuthUtils.isFloodgateId(player.getUniqueId()) && !player.getUsername().startsWith(".")) {
             final UUID playerUuid = player.getUniqueId();
             server.getScheduler().buildTask(this, () -> {
@@ -990,7 +1000,7 @@ public class BharatLogin {
                 try {
                     // Hard mathematical guard: Floodgate UUIDs always have MSB == 0.
                     // If this fires, APIs lied — the player IS Bedrock. Abort immediately.
-                    if (playerUuid.getMostSignificantBits() == 0L) {
+                    if (playerUuid.getMostSignificantBits() == 0L || AuthUtils.isFloodgateId(playerUuid)) {
                         logger.warn("[SessionTypeGuard] Aborting guard for '{}' — UUID {} is a Floodgate UUID (MSB=0). APIs were unreliable at login time.",
                                 player.getUsername(), playerUuid);
                         return;
@@ -1003,12 +1013,18 @@ public class BharatLogin {
                     if (player.getUsername().startsWith(".")) {
                         return;
                     }
-                    String currentDbAccType = databaseManager.getAccountType(player.getUsername());
+                    // Check if an existing bedrock row exists with this exact UUID. If so, never overwrite!
+                    String currentDbAccType = databaseManager.getAccountTypeByUUID(player.getUniqueId());
                     if ("bedrock".equalsIgnoreCase(currentDbAccType)) {
+                        return; // This UUID belongs to Bedrock, never mutate!
+                    }
+                    String nameType = databaseManager.getAccountType(player.getUsername());
+                    if ("bedrock".equalsIgnoreCase(nameType)) {
+                        // The name in DB is marked bedrock, but this is a separate Java player connecting with non-bedrock UUID
                         String correctedType = isPremium ? "premium" : "cracked";
                         databaseManager.setAccountType(player.getUniqueId(), correctedType);
-                        logger.warn("[SessionTypeGuard] Healed misidentified Java player '{}' from 'bedrock' to '{}'",
-                                player.getUsername(), correctedType);
+                        logger.info("[SessionTypeGuard] Recorded Java identity for '{}' with UUID {} as '{}'",
+                                player.getUsername(), player.getUniqueId(), correctedType);
                     }
                 } catch (Throwable ignored) {}
             }).schedule();
@@ -1295,13 +1311,21 @@ public class BharatLogin {
         // ── Embedded auth fail-closed gate ─────────────────────────────────────────
         // When embedded authentication is enabled, unauthenticated players are ONLY
         // permitted to connect to auth-limbo. Any attempt to reach lobby, practice,
-        // survival, or any other backend must be blocked fail-closed.
+        // survival, or any other backend must be redirected to auth-limbo so they can
+        // log in, without crashing or dropping their connection.
         String destName = event.getResult().getServer()
                 .map(s -> s.getServerInfo().getName()).orElse("");
         if (!com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME.equals(destName)) {
-            logger.warn("[BharatLogin][FailClosed] Unauthenticated player {} blocked from reaching '{}' while embedded auth is enabled. Denying.",
-                    player.getUsername(), destName);
-            event.setResult(ServerPreConnectEvent.ServerResult.denied());
+            var authLimboOpt = server.getServer(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME);
+            if (authLimboOpt.isPresent()) {
+                logger.info("[BharatLogin][FailClosed] Redirecting unauthenticated player {} from '{}' to '{}'.",
+                        player.getUsername(), destName, com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME);
+                event.setResult(ServerPreConnectEvent.ServerResult.allowed(authLimboOpt.get()));
+            } else {
+                logger.warn("[BharatLogin][FailClosed] Unauthenticated player {} blocked from reaching '{}' while embedded auth is enabled (auth-limbo not found). Denying.",
+                        player.getUsername(), destName);
+                event.setResult(ServerPreConnectEvent.ServerResult.denied());
+            }
         }
     }
 
@@ -1326,51 +1350,81 @@ public class BharatLogin {
 
 
     /**
-     * Fail-closed gate for the EmbeddedAuthServer path.
+     * Handles kicks from servers.
      *
-     * <p>When auth-limbo encounters an error (pipeline exception, timeout, etc.),
-     * Velocity fires {@link KickedFromServerEvent} and — absent any override — will follow
-     * its configured fallback list, routing the unauthenticated player straight to lobby.
-     * This handler intercepts that redirect and replaces it with a clean disconnect so that
-     * auth failures can NEVER grant unauthenticated access to backend servers.</p>
+     * <p>1. Auth-limbo kicks:
+     * When auth-limbo encounters an error (pipeline exception, timeout, etc.),
+     * Velocity fires {@link KickedFromServerEvent}. If unauthenticated, this intercepts
+     * that redirect and replaces it with a clean disconnect so that auth failures can NEVER
+     * grant unauthenticated access to backend servers (FAIL-CLOSED).</p>
      *
-     * <p>Only intercepts kicks from {@value com.bharatmc.login.embedded.EmbeddedAuthServer#SERVER_NAME};
-     * kicks from real backend servers are unaffected.</p>
+     * <p>2. Backend server kicks (e.g. Lobby restarts or goes offline):
+     * If an authenticated player is kicked from a backend server and Velocity cannot find
+     * an alternate fallback server (or the kick would disconnect them), redirect them cleanly
+     * into the in-process Waiting Limbo room instead of disconnecting them from BharatMC Network.</p>
      */
     @Subscribe(order = com.velocitypowered.api.event.PostOrder.FIRST)
-    public void onKickedFromAuthLimbo(KickedFromServerEvent event) {
+    public void onKickedFromServer(KickedFromServerEvent event) {
         // Only relevant when embedded auth is active
         if (!isEmbeddedAuthEnabled()) return;
 
-        // Only intercept kicks that originated from auth-limbo
-        if (!com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME
-                .equals(event.getServer().getServerInfo().getName())) {
-            return;
-        }
-
         Player player = event.getPlayer();
+        String serverKickedFrom = event.getServer().getServerInfo().getName();
+        boolean isAuthLimbo = com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME.equals(serverKickedFrom);
 
-        // Authenticated players (e.g. a premium player that was briefly in auth-limbo
-        // due to a lobby-offline fallback) may follow normal Velocity fallback logic.
-        if (isAuthenticated(player)) {
-            debug("[BharatLogin][KickFromAuthLimbo] Authenticated player {} kicked from auth-limbo — allowing normal fallback.",
-                    player.getUsername());
+        if (isAuthLimbo) {
+            // Authenticated players kicked from auth-limbo follow normal fallback logic
+            if (isAuthenticated(player)) {
+                debug("[BharatLogin][KickFromAuthLimbo] Authenticated player {} kicked from auth-limbo — allowing normal fallback.",
+                        player.getUsername());
+                return;
+            }
+
+            // Unauthenticated player kicked from auth-limbo: FAIL-CLOSED — disconnect, never lobby.
+            logger.warn("[BharatLogin][FailClosed] Unauthenticated player {} kicked from auth-limbo. " +
+                    "Disconnecting to prevent lobby bypass (kick reason: {}).",
+                    player.getUsername(),
+                    event.getServerKickReason().map(r ->
+                        net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
+                            .plainText().serialize(r)).orElse("<none>"));
+
+            event.setResult(KickedFromServerEvent.DisconnectPlayer.create(
+                AuthUtils.color("<gradient:#FF416C:#FF4B2B>\u2715 AUTHENTICATION ERROR</gradient>\n\n"
+                    + "<gray>An error occurred during authentication.</gray>\n"
+                    + "<dark_gray>Please reconnect to try again.</dark_gray>")
+            ));
             return;
         }
 
-        // Unauthenticated player kicked from auth-limbo: FAIL-CLOSED — disconnect, never lobby.
-        logger.warn("[BharatLogin][FailClosed] Unauthenticated player {} kicked from auth-limbo. " +
-                "Disconnecting to prevent lobby bypass (kick reason: {}).",
-                player.getUsername(),
-                event.getServerKickReason().map(r ->
-                    net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
-                        .plainText().serialize(r)).orElse("<none>"));
+        // ── Backend server kick handling ─────────────────────────────────────────
+        // If an authenticated player was kicked from a backend server (e.g. lobby restarted, crashed, or was stopped)
+        if (isAuthenticated(player)) {
+            // Check if Velocity found a valid fallback redirect
+            boolean hasFallback = event.getResult() instanceof KickedFromServerEvent.RedirectPlayer redirect
+                    && isServerOnline(redirect.getServer());
 
-        event.setResult(KickedFromServerEvent.DisconnectPlayer.create(
-            AuthUtils.color("<gradient:#FF416C:#FF4B2B>\u2715 AUTHENTICATION ERROR</gradient>\n\n"
-                + "<gray>An error occurred during authentication.</gray>\n"
-                + "<dark_gray>Please reconnect to try again.</dark_gray>")
-        ));
+            if (!hasFallback) {
+                // Check if any other backend server is available
+                com.velocitypowered.api.proxy.server.RegisteredServer alternateServer = findInitialServer();
+                if (alternateServer != null && !alternateServer.getServerInfo().getName().equalsIgnoreCase(serverKickedFrom)) {
+                    debug("[BharatLogin][KickFallback] Redirecting authenticated player {} from '{}' to alternate server '{}'",
+                            player.getUsername(), serverKickedFrom, alternateServer.getServerInfo().getName());
+                    event.setResult(KickedFromServerEvent.RedirectPlayer.create(alternateServer));
+                    return;
+                }
+
+                // No backend lobby/fallback server is online!
+                // Redirect into auth-limbo Waiting Room instead of disconnecting from network.
+                server.getServer(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME).ifPresent(limboServer -> {
+                    debug("[BharatLogin][KickFallback] No fallback server available for {}. Redirecting to Waiting Limbo.",
+                            player.getUsername());
+                    event.setResult(KickedFromServerEvent.RedirectPlayer.create(
+                            limboServer,
+                            AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <gray>Server rebooting. Moving to waiting room...</gray>")
+                    ));
+                });
+            }
+        }
     }
 
 
@@ -1578,10 +1632,30 @@ public class BharatLogin {
         UUID currentUuid = event.getGameProfile().getId();
 
         // 1. Bedrock / Floodgate players: NEVER override their UUID!
-        if (AuthUtils.isBedrockUsername(username)
+        boolean isBedrock = AuthUtils.isBedrockUsername(username)
                 || (currentUuid != null && AuthUtils.isFloodgateId(currentUuid))
-                || AuthUtils.isFloodgateConnection(event.getConnection())) {
-            return; // Skip Bedrock players
+                || AuthUtils.isFloodgateConnection(event.getConnection());
+        if (!isBedrock && currentUuid != null) {
+            try {
+                if (org.geysermc.floodgate.api.FloodgateApi.getInstance() != null) {
+                    isBedrock = org.geysermc.floodgate.api.FloodgateApi.getInstance().isFloodgateId(currentUuid);
+                }
+            } catch (Throwable ignored) {}
+        }
+        if (!isBedrock && currentUuid != null) {
+            try {
+                isBedrock = org.geysermc.geyser.api.GeyserApi.api().isBedrockPlayer(currentUuid);
+            } catch (Throwable ignored) {}
+        }
+        if (!isBedrock) {
+            String dbType = databaseManager != null ? databaseManager.getAccountType(username) : null;
+            if ("bedrock".equalsIgnoreCase(dbType)) {
+                isBedrock = true;
+            }
+        }
+        if (isBedrock) {
+            debug("[DEBUG] Bedrock player '{}' keeps intact profile UUID {}", username, currentUuid);
+            return; // Skip Bedrock players completely
         }
 
         // ── CRITICAL FIX: Never override UUID for online-mode (premium) players ──
@@ -1843,9 +1917,10 @@ public class BharatLogin {
             String onlineName = onlinePlayer.getUsername();
             boolean onlineIsBedrock = AuthUtils.isBedrockPlayer(server, onlinePlayer);
 
-            boolean nameMatch = onlineName.equalsIgnoreCase(rawName);
-            if (!nameMatch && incomingIsBedrock && onlineIsBedrock) {
-                nameMatch = onlineName.equalsIgnoreCase(cleanName)
+            boolean isExactNameMatch = onlineName.equalsIgnoreCase(rawName);
+            boolean isBedrockEquivMatch = false;
+            if (incomingIsBedrock && onlineIsBedrock) {
+                isBedrockEquivMatch = onlineName.equalsIgnoreCase(cleanName)
                         || onlineName.equalsIgnoreCase(dotName)
                         || (incomingBedrockName != null && onlineName.equalsIgnoreCase(incomingBedrockName));
             }
@@ -1865,7 +1940,22 @@ public class BharatLogin {
                 } catch (Throwable ignored) {}
             }
 
-            if ((nameMatch || xuidMatch || uuidMatch) && (incomingIsBedrock == onlineIsBedrock || xuidMatch || uuidMatch || onlineName.equalsIgnoreCase(rawName))) {
+            // Only consider already-online if:
+            // 1) Both are Bedrock and share Bedrock identity/xuid/uuid
+            // 2) Both are Java and share the exact Java username or UUID
+            // NEVER collide a Bedrock player (.Steve) with a Java player (Steve) unless exact raw name matches
+            boolean isConflict = false;
+            if (xuidMatch || uuidMatch) {
+                isConflict = true;
+            } else if (incomingIsBedrock && onlineIsBedrock && (isExactNameMatch || isBedrockEquivMatch)) {
+                isConflict = true;
+            } else if (!incomingIsBedrock && !onlineIsBedrock && isExactNameMatch) {
+                isConflict = true;
+            } else if (isExactNameMatch && (incomingIsBedrock == onlineIsBedrock)) {
+                isConflict = true;
+            }
+
+            if (isConflict) {
                 if (onlinePlayer.isActive()) {
                     ConnectionContext ctx = connectionContexts.get(onlinePlayer.getUniqueId());
                     String existingConn = ctx != null ? ctx.connId() : "local_unknown";

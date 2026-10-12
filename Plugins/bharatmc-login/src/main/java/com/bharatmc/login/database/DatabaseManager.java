@@ -811,12 +811,16 @@ public class DatabaseManager {
     }
 
     public String getAccountType(String username) {
-        // ORDER BY ensures premium > bedrock > cracked when duplicate username rows exist.
-        // This prevents a stale cracked row from shadowing a forcepremium'd row after restarts.
-        String sql = "SELECT player_type FROM users " +
-                     "WHERE LOWER(minecraft_username) = LOWER(?) AND status = 'active' " +
-                     "ORDER BY CASE player_type WHEN 'premium' THEN 0 WHEN 'bedrock' THEN 1 ELSE 2 END ASC " +
-                     "LIMIT 1";
+        if (username == null) return null;
+        boolean isBedrockName = username.startsWith(".");
+        // If username starts with '.', prioritize 'bedrock'. Otherwise prioritize 'premium' > 'cracked' > 'bedrock'
+        String sql = isBedrockName
+            ? "SELECT player_type FROM users " +
+              "WHERE LOWER(minecraft_username) = LOWER(?) AND status = 'active' " +
+              "ORDER BY CASE player_type WHEN 'bedrock' THEN 0 WHEN 'premium' THEN 1 ELSE 2 END ASC LIMIT 1"
+            : "SELECT player_type FROM users " +
+              "WHERE LOWER(minecraft_username) = LOWER(?) AND status = 'active' " +
+              "ORDER BY CASE player_type WHEN 'premium' THEN 0 WHEN 'cracked' THEN 1 ELSE 2 END ASC LIMIT 1";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, username);
@@ -833,6 +837,27 @@ public class DatabaseManager {
             err("getAccountType", e);
         }
         return null; // Not registered
+    }
+
+    public String getAccountTypeByUUID(UUID uuid) {
+        if (uuid == null) return null;
+        String sql = "SELECT player_type FROM users WHERE uuid = ? AND status = 'active' LIMIT 1";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, uuid.toString());
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    String playerType = rs.getString("player_type");
+                    if (playerType != null) {
+                        return playerType.toLowerCase();
+                    }
+                    return "cracked";
+                }
+            }
+        } catch (SQLException e) {
+            err("getAccountTypeByUUID", e);
+        }
+        return null;
     }
 
     /**

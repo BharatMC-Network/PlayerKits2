@@ -619,6 +619,30 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
                 Integer.toHexString(joinGameId).toUpperCase(), joinGameBuf.readableBytes());
         ctx.write(joinGameBuf);
 
+        // ── 1.1. ServerData (1.19 - 1.20.4) ───────────────────────────────────────
+        // Informs modern clients whether secure chat is enforced.
+        // Reading config auth-limbo.enforces-secure-chat (default: false).
+        boolean enforcesSecureChat = false;
+        try {
+            if (server != null && server.getCoordinator() != null && server.getCoordinator().getPlugin() != null) {
+                java.util.Map<String, Object> cfg = server.getCoordinator().getPlugin().getConfig();
+                if (cfg != null) {
+                    java.util.Map<String, Object> limboCfg = server.getCoordinator().getPlugin().getMap(cfg, "auth-limbo");
+                    if (limboCfg != null && limboCfg.containsKey("enforces-secure-chat")) {
+                        enforcesSecureChat = Boolean.TRUE.equals(limboCfg.get("enforces-secure-chat"));
+                    }
+                }
+            }
+        } catch (Exception ignored) {}
+
+        ByteBuf serverDataBuf = adapter.createServerData(enforcesSecureChat);
+        if (serverDataBuf != null) {
+            int serverDataId = adapter.getServerDataPacketId();
+            LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=ServerData packetId=0x{} byteLength={} enforcesSecureChat={}",
+                    Integer.toHexString(serverDataId).toUpperCase(), serverDataBuf.readableBytes(), enforcesSecureChat);
+            ctx.write(serverDataBuf);
+        }
+
         // ── 2. PlayerAbilities ───────────────────────────────────────────────────
         ByteBuf abilitiesBuf = EmbeddedAuthPacketCodec.createPlayerAbilities(protocolVersion);
         int abilitiesId = adapter.getPlayerAbilitiesPacketId();
@@ -684,9 +708,9 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
 
 
         int chunksSent = 0;
-        // ── 4.5. Chunk Packets (1.18+) ──────────────────────────────────────────
-        // Without these, modern clients get stuck on "Loading terrain..."
-        if (protocolVersion != null && protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_18)) {
+        // ── 4.5. Chunk Packets (1.13+) ──────────────────────────────────────────
+        // Without these, clients either get stuck on "Loading terrain..." or cull entity/item frame billboards
+        if (protocolVersion != null && protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13)) {
             // CRITICAL (1.20.3+): Game Event reason 13 "Start Waiting For Level Chunks"
             // was introduced in 1.20.3 (Protocol 765). Sending it to older clients (1.18 - 1.20.2)
             // or sending invalid Game Event packet IDs causes client decoder crashes.
@@ -701,17 +725,17 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
                 }
             }
 
-            ByteBuf centerChunkBuf = adapter.createSetCenterChunk();
-            int centerChunkId = adapter.getCenterChunkPacketId();
-            LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=SetCenterChunk"
-                    + " packetId=0x{} byteLength={} chunkX=0 chunkZ=0",
-                    Integer.toHexString(centerChunkId).toUpperCase(), centerChunkBuf.readableBytes());
-            ctx.write(centerChunkBuf);
+            if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
+                ByteBuf centerChunkBuf = adapter.createSetCenterChunk();
+                int centerChunkId = adapter.getCenterChunkPacketId();
+                LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=SetCenterChunk"
+                        + " packetId=0x{} byteLength={} chunkX=0 chunkZ=0",
+                        Integer.toHexString(centerChunkId).toUpperCase(), centerChunkBuf.readableBytes());
+                ctx.write(centerChunkBuf);
+            }
 
             int levelChunkId = adapter.getLevelChunkPacketId();
             // viewDistance=2 → client expects chunks from (-2,-2) to (2,2) = 25 chunks total.
-            // Previously cz=-1..2 (20 chunks) was missing the bottom row and caused
-            // clients to wait indefinitely for terrain to load.
             for (int cx = -2; cx <= 2; cx++) {
                 for (int cz = -2; cz <= 2; cz++) { // Full 5×5 grid for view distance 2
                     ByteBuf levelChunkBuf = adapter.createEmptyChunk(cx, cz);

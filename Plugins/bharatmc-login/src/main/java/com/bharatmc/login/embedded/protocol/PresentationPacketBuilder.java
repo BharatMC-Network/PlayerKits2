@@ -18,8 +18,8 @@ public class PresentationPacketBuilder {
             writer.writeBoolean(true); // locked
             writer.writeBoolean(false); // has icons
         } else if (version.noLessThan(ProtocolVersion.MINECRAFT_1_14)) {
-            writer.writeBoolean(true); // locked
             writer.writeBoolean(false); // tracking position
+            writer.writeBoolean(true); // locked
             writer.writeVarInt(0); // icons count
         } else if (version.noLessThan(ProtocolVersion.MINECRAFT_1_9)) {
             writer.writeBoolean(false); // tracking position
@@ -240,8 +240,22 @@ public class PresentationPacketBuilder {
             writer.writeVarInt(0); // removed components
             writer.writeVarInt(mapIdComponentType); // component type: map_id
             writer.writeVarInt(mapId); // component value: map_id (VarInt)
+        } else if (version.lessThan(ProtocolVersion.MINECRAFT_1_13_2)) {
+            // 1.13 - 1.13.1: (item id Short, byte count, named NBT compound — NO present boolean)
+            writer.writeShort(mapItemId); // item id is Short in 1.13 - 1.13.1
+            writer.writeByte(1); // count
+
+            // Write NBT compound tag: {map: (int) mapId}
+            net.kyori.adventure.nbt.CompoundBinaryTag mapTag = net.kyori.adventure.nbt.CompoundBinaryTag.builder()
+                    .putInt("map", mapId)
+                    .build();
+            try (io.netty.buffer.ByteBufOutputStream bbos = new io.netty.buffer.ByteBufOutputStream(writer.getBuf())) {
+                net.kyori.adventure.nbt.BinaryTagIO.writer().write(mapTag, bbos, net.kyori.adventure.nbt.BinaryTagIO.Compression.NONE);
+            } catch (Exception e) {
+                writer.writeByte(0); // TAG_End fallback
+            }
         } else {
-            // 1.13 - 1.20.4 (boolean present, item id VarInt, byte count, nameless NBT compound)
+            // 1.13.2 - 1.20.4 (boolean present, item id VarInt, byte count, nameless/named NBT compound)
             writer.writeBoolean(true); // present
             writer.writeVarInt(mapItemId); // item id
             writer.writeByte(1); // count

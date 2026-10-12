@@ -20,3 +20,5 @@ playtime/
 proxy
 *.bak*
 *.log
+build/
+*.zip

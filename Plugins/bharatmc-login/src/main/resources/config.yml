@@ -6,6 +6,9 @@ use-limbo: true
 embedded-auth-limbo: true
 
 auth-limbo:
+  # Enforces cryptographic secure chat signing (1.19+).
+  # Set to false to allow offline/cracked and unverified clients without chat errors.
+  enforces-secure-chat: false
   presentation:
     enabled: true
     debug-single-tile: false

@@ -1,0 +1,50 @@
+name: Build & Release Plugins
+
+on:
+  push:
+    branches:
+      - '**'
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-bharatmc-login:
+    name: Build bharatmc-login
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Grant Execute Permission for Gradlew
+        run: chmod +x Plugins/bharatmc-login/gradlew
+
+      - name: Build with Gradle
+        working-directory: Plugins/bharatmc-login
+        run: ./gradlew shadowJar --no-daemon -x test
+
+      - name: Upload JAR to Artifacts (Cloud)
+        uses: actions/upload-artifact@v4
+        with:
+          name: bharatmc-login-build
+          path: |
+            Plugins/bharatmc-login/build/libs/*.jar
+          retention-days: 14
+
+      - name: Create GitHub Release (On Tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Plugins/bharatmc-login/build/libs/*.jar
+          generate_release_notes: true

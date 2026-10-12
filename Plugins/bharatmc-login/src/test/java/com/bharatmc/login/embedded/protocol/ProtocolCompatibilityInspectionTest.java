@@ -156,6 +156,27 @@ public class ProtocolCompatibilityInspectionTest {
                 testPacket(version, "OpenBook", openBook);
             }
         }
+
+        // 15. Presentation Map and Item Frame packets (>= 1.13)
+        if (version.noLessThan(ProtocolVersion.MINECRAFT_1_13)) {
+            byte[] dummyMapData = new byte[128 * 128];
+            ByteBuf mapPacket = PresentationPacketBuilder.createMapDataPacket(version, adapter.getMapDataPacketId(), 1000, dummyMapData);
+            testPacket(version, "MapData", mapPacket);
+
+            ByteBuf spawnFrame = PresentationPacketBuilder.createItemFrameSpawnPacket(version, adapter.getSpawnEntityPacketId(), 5000, adapter.getItemFrameEntityTypeId(), 0.0, 64.0, 0.0, 2);
+            testPacket(version, "SpawnEntity(ItemFrame)", spawnFrame);
+
+            ByteBuf frameMeta = PresentationPacketBuilder.createItemFrameMetadataPacket(version, adapter.getEntityMetadataPacketId(), 5000, 1000, 2);
+            testPacket(version, "EntityMetadata(ItemFrame)", frameMeta);
+        }
+
+        // 16. ServerData packet (>= 1.19)
+        if (version.noLessThan(ProtocolVersion.MINECRAFT_1_19)) {
+            ByteBuf serverData = adapter.createServerData(false);
+            if (serverData != null) {
+                testPacket(version, "ServerData", serverData);
+            }
+        }
     }
 
     private void testTypedPacketEncoding(StateRegistry state, ProtocolVersion version, String name, MinecraftPacket packet) {
@@ -261,6 +282,32 @@ public class ProtocolCompatibilityInspectionTest {
             org.junit.jupiter.api.Assertions.assertEquals(0x5C, adapter.getEntityMetadataPacketId(), "EntityMetadata for " + v.getName());
             org.junit.jupiter.api.Assertions.assertEquals(0x25, adapter.getInitializeWorldBorderPacketId(), "WorldBorder for " + v.getName());
             org.junit.jupiter.api.Assertions.assertEquals(0x6A, adapter.getUpdateTimePacketId(), "UpdateTime for " + v.getName());
+        }
+    }
+
+    @Test
+    public void inspect113PacketMappings() {
+        for (ProtocolVersion v : new ProtocolVersion[]{ProtocolVersion.MINECRAFT_1_13, ProtocolVersion.MINECRAFT_1_13_1, ProtocolVersion.MINECRAFT_1_13_2}) {
+            System.out.println("=== 1.13 INSPECT " + v.getName() + " ===");
+            var serverbound = StateRegistry.PLAY.getProtocolRegistry(ProtocolUtils.Direction.SERVERBOUND, v);
+            var clientbound = StateRegistry.PLAY.getProtocolRegistry(ProtocolUtils.Direction.CLIENTBOUND, v);
+
+            ProtocolAdapter adapter = ProtocolAdapterRegistry.get(v);
+            System.out.println("  PlayerCommand packet ID: 0x" + Integer.toHexString(adapter.getPlayerCommandPacketId()));
+            System.out.println("  PlayerDigging packet ID: 0x" + Integer.toHexString(adapter.getPlayerDiggingPacketId()));
+            System.out.println("  UseEntity packet ID: 0x" + Integer.toHexString(adapter.getUseEntityPacketId()));
+            System.out.println("  SpawnEntity packet ID: 0x" + Integer.toHexString(adapter.getSpawnEntityPacketId()));
+            System.out.println("  EntityMetadata packet ID: 0x" + Integer.toHexString(adapter.getEntityMetadataPacketId()));
+            System.out.println("  MapData packet ID: 0x" + Integer.toHexString(adapter.getMapDataPacketId()));
+            System.out.println("  LevelChunk packet ID: 0x" + Integer.toHexString(adapter.getLevelChunkPacketId()));
+            System.out.println("  SetSlot packet ID: 0x" + Integer.toHexString(adapter.getSetSlotPacketId()));
+            System.out.println("  OpenBook packet ID: 0x" + Integer.toHexString(adapter.getOpenBookPacketId()));
+            System.out.println("  HeldItemSlot packet ID: 0x" + Integer.toHexString(adapter.getHeldItemSlotPacketId()));
+
+            for (int id : new int[]{2, 4, 5, 10, 14, 29}) {
+                MinecraftPacket p = serverbound.createPacket(id);
+                System.out.println("  Serverbound ID " + id + " (0x" + Integer.toHexString(id) + ") -> " + (p != null ? p.getClass().getName() : "null"));
+            }
         }
     }
 }

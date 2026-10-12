@@ -205,12 +205,12 @@ public class AuthUtils {
     public static boolean isBedrockPlayer(ProxyServer server, Player player) {
         if (player == null) return false;
 
-        // Premium online-mode players authenticated by Mojang can NEVER be Bedrock
-        if (player.isOnlineMode()) {
-            return false;
+        // 1. Mathematical Floodgate UUID check (MSB == 0 is guaranteed for Floodgate Bedrock players)
+        if (isFloodgateId(player.getUniqueId())) {
+            return true;
         }
 
-        // 1. Official Floodgate API check by UUID
+        // 2. Official Floodgate API check by UUID
         try {
             org.geysermc.floodgate.api.FloodgateApi floodgate = org.geysermc.floodgate.api.FloodgateApi.getInstance();
             if (floodgate != null) {
@@ -220,19 +220,19 @@ public class AuthUtils {
             }
         } catch (Throwable ignored) {}
 
-        // 2. Official Geyser API check by UUID
+        // 3. Official Geyser API check by UUID
         try {
             if (org.geysermc.geyser.api.GeyserApi.api().isBedrockPlayer(player.getUniqueId())) {
                 return true;
             }
         } catch (Throwable ignored) {}
 
-        // 3. Mathematical Floodgate UUID check
-        if (isFloodgateId(player.getUniqueId())) {
+        // 4. Netty connection attribute check
+        if (isFloodgateConnection(player)) {
             return true;
         }
 
-        // 4. Fallback only if Floodgate API failed to initialize
+        // 5. Username prefix check (.prefix)
         return isBedrockUsername(player.getUsername());
     }
 
