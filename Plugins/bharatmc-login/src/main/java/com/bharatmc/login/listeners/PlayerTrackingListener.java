@@ -84,15 +84,18 @@ public class PlayerTrackingListener {
                 } else {
                     Throwable ex = null;
                     try {
-                        if (event.getLastConnectionException().isPresent()) {
-                            ex = event.getLastConnectionException().get();
+                        java.lang.reflect.Method mEx = event.getClass().getMethod("getLastConnectionException");
+                        Object opt = mEx.invoke(event);
+                        if (opt instanceof java.util.Optional<?> o && o.isPresent() && o.get() instanceof Throwable t) {
+                            ex = t;
                         }
                     } catch (Throwable ignored) {}
 
                     String strReason = "";
                     try {
-                        if (event.getReason().isPresent()) {
-                            net.kyori.adventure.text.Component comp = event.getReason().get();
+                        java.lang.reflect.Method mReason = event.getClass().getMethod("getReason");
+                        Object opt = mReason.invoke(event);
+                        if (opt instanceof java.util.Optional<?> o && o.isPresent() && o.get() instanceof net.kyori.adventure.text.Component comp) {
                             strReason = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(comp);
                         }
                     } catch (Throwable ignored) {}
