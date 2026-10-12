@@ -12,15 +12,17 @@ repositories {
     mavenLocal()
     mavenCentral()
     maven { url "https://repo.papermc.io/repository/maven-public/" }
+    maven { url "https://repo.velocityctd.com/snapshots" }
+    maven { url "https://repo.velocityctd.com/releases" }
     maven { url "https://repo.opencollab.dev/maven-snapshots/" }
     maven { url "https://repo.opencollab.dev/maven-releases/" }
 }
 
 dependencies {
-    compileOnly "com.velocityctd:velocity-api:4.1.2"
-    annotationProcessor "com.velocityctd:velocity-api:4.1.2"
+    compileOnly "com.velocityctd:velocity-api:4.1.2-SNAPSHOT"
+    annotationProcessor "com.velocityctd:velocity-api:4.1.2-SNAPSHOT"
     // Internal protocol machinery: MinecraftDecoder/Encoder, StateRegistry, packet classes
-    compileOnly "com.velocityctd:velocity-proxy:4.1.2"
+    compileOnly "com.velocityctd:velocity-proxy:4.1.2-SNAPSHOT"
     compileOnly "net.luckperms:api:5.4"
     // Official Geyser & Floodgate APIs
     compileOnly("org.geysermc.geyser:api:2.4.2-SNAPSHOT") {
@@ -53,8 +55,8 @@ dependencies {
     testImplementation "it.unimi.dsi:fastutil:8.5.15"
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'
-    testImplementation "com.velocityctd:velocity-api:4.1.2"
-    testImplementation("com.velocityctd:velocity-proxy:4.1.2") {
+    testImplementation "com.velocityctd:velocity-api:4.1.2-SNAPSHOT"
+    testImplementation("com.velocityctd:velocity-proxy:4.1.2-SNAPSHOT") {
         transitive = false
     }
     testImplementation "net.kyori:adventure-text-serializer-json-legacy-impl:5.2.0"
