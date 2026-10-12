@@ -5,6 +5,8 @@ node_modules/
 strings*.txt
 cfr_output/
 *.jar
+!gradle-wrapper.jar
+!**/gradle/wrapper/gradle-wrapper.jar
 *.sql
 *.class
 .server_credentials
