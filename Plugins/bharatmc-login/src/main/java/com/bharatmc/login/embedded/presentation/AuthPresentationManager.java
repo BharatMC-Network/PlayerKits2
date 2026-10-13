@@ -58,60 +58,9 @@ public class AuthPresentationManager {
         this.instructionsPath = this.presentationDir.resolve("instructions.md");
     }
 
-    @SuppressWarnings("unchecked")
     public void initialize() {
-        this.enabled = true;
-        this.debugSingleTile = false;
-        this.debugStage = "D";
-        this.debugDelayMs = 500;
-        
-        java.util.Map<String, Object> config = plugin.getConfig();
-        if (config != null && config.containsKey("auth-limbo")) {
-            Object authLimboObj = config.get("auth-limbo");
-            if (authLimboObj instanceof java.util.Map) {
-                java.util.Map<String, Object> authLimbo = (java.util.Map<String, Object>) authLimboObj;
-                if (authLimbo.containsKey("presentation")) {
-                    Object presObj = authLimbo.get("presentation");
-                    if (presObj instanceof java.util.Map) {
-                        java.util.Map<String, Object> pres = (java.util.Map<String, Object>) presObj;
-                        if (pres.containsKey("enabled")) {
-                            this.enabled = (Boolean) pres.get("enabled");
-                        }
-                        if (pres.containsKey("debug-single-tile")) {
-                            this.debugSingleTile = (Boolean) pres.get("debug-single-tile");
-                        }
-                        if (pres.containsKey("debug-stage")) {
-                            this.debugStage = (String) pres.get("debug-stage");
-                        }
-                        if (pres.containsKey("debug-delay-ms")) {
-                            this.debugDelayMs = ((Number) pres.get("debug-delay-ms")).intValue();
-                        }
-                    }
-                }
-            }
-        }
-        
-        if (!enabled) {
-            return;
-        }
-
-        try {
-            if (!Files.exists(presentationDir)) {
-                Files.createDirectories(presentationDir);
-            }
-            if (!Files.exists(instructionsPath)) {
-                createInstructions();
-            }
-            // Copy default bundled presentation images from jar resources if not already present
-            for (AuthState state : AuthState.values()) {
-                copyDefaultResourceIfMissing(state.getFilename());
-            }
-            copyDefaultResourceIfMissing("image.png");
-        } catch (IOException e) {
-            plugin.getLogger().warn("[AuthPresentation] Failed to create directories or instructions.", e);
-        }
-
-        loadAllImages();
+        this.enabled = false;
+        // Visual presentation has been completely decommissioned
     }
 
     private void copyDefaultResourceIfMissing(String filename) {

@@ -509,21 +509,6 @@ public class BharatLogin {
             return;
         }
 
-        // 1.2. Anti-Bot / Java Require-Ping Verification (Bedrock clients bypass)
-        boolean requirePing = botProtCfg != null && (boolean) botProtCfg.getOrDefault("require-ping", false);
-        if (requirePing && !isBedrock) {
-            String pingKey = "auth:ping:" + ip;
-            String pinged = redisManager.withCommands(cmd -> cmd.get(pingKey));
-            if (pinged == null) {
-                logger.warn("Anti-Bot: Blocked Java connection from {} (no ping received)", ip);
-                Map<String, Object> msgs = getMap(config, "messages");
-                String kickMsg = (String) msgs.getOrDefault("require-ping-kick",
-                        "<gradient:#FF416C:#FF4B2B>✕ VERIFICATION REQUIRED</gradient>\n\n<gray>Please refresh your server list to authenticate your connection.</gray>\n<dark_gray>Reason: Anti-Bot Handshake Required</dark_gray>");
-                event.setResult(PreLoginEvent.PreLoginComponentResult.denied(AuthUtils.color(kickMsg)));
-                return;
-            }
-        }
-
         // 1.2. Anti-VPN / Proxy Blocking
         Map<String, Object> antiVpnConfig = getMap(config, "anti-vpn");
         boolean antiVpnEnabled = antiVpnConfig == null || (boolean) antiVpnConfig.getOrDefault("enabled", true);

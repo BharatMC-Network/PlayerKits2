@@ -9,9 +9,6 @@ auth-limbo:
   # Enforces cryptographic secure chat signing (1.19+).
   # Set to false to allow offline/cracked and unverified clients without chat errors.
   enforces-secure-chat: false
-  presentation:
-    enabled: false
-    debug-single-tile: false
 
 
 api:
@@ -108,9 +105,6 @@ grace-period:
     - proxy
 
 bot-protection:
-  # Block connections if the player didn't ping the server list first (anti-bot)
-  # Set to false to avoid kicking mobile (Geyser/Bedrock) or direct IP connect players
-  require-ping: false
   # Global join rate limit (per second) across all proxies
   max-joins-per-second: 10
 
