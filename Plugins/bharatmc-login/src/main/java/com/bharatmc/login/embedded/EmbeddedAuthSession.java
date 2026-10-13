@@ -430,7 +430,7 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
         // Ask Velocity for its modern-forwarding player-info payload.
         this.velocityMessageId = ThreadLocalRandom.current().nextInt(1, 999_999);
         ByteBuf versionByte = ctx.alloc().buffer(1).writeByte(1); // max forwarding version we support
-        ctx.writeAndFlush(new LoginPluginMessagePacket(velocityMessageId, VELOCITY_INFO_CHANNEL, versionByte))
+        ctx.channel().writeAndFlush(new LoginPluginMessagePacket(velocityMessageId, VELOCITY_INFO_CHANNEL, versionByte))
                 .addListener(f -> {
                     if (!f.isSuccess()) {
                         this.closeReason = "failed to send LoginPluginMessage: " + f.cause();

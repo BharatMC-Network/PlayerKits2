@@ -70,11 +70,13 @@ public class EmbeddedAuthChannelInitializer extends ChannelInitializer<Channel> 
                                     // Wire format: VarInt packetId (already read), String username (max 16 chars).
                                     // For 1.20.2+, a UUID is optionally appended, but username is ALWAYS first.
                                     try {
+                                        readVarInt(buf); // skip packetId (0x00)
                                         String extractedUsername = readString(buf);
                                         org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").info(
                                                 "[EmbeddedAuth][DIRECT-LOGIN] Intercepted LoginStart for user={} protocol={}",
                                                 extractedUsername, pv != null ? pv.getName() : "unknown");
-                                        session.handleLoginStartDirect(ctx, extractedUsername);
+                                        ChannelHandlerContext sessionCtx = ctx.pipeline().context("session-handler");
+                                        session.handleLoginStartDirect(sessionCtx != null ? sessionCtx : ctx, extractedUsername);
                                     } catch (Exception e) {
                                         org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").error(
                                                 "[EmbeddedAuth][DIRECT-LOGIN] Failed to parse LoginStart directly: {}", e.getMessage(), e);
