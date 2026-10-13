@@ -188,13 +188,6 @@ public class BharatLogin {
                 // Ignore if reloaded
             }
             
-            // Load Forbidden Passwords Dictionary into memory for O(1) checks
-            com.bharatmc.login.util.ForbiddenPasswords.load(this);
-
-
-
-
-
             // Admin Commands (/force...)
             this.adminCommands = new AuthCommand(this);
             String[] forceCmds = {
@@ -215,19 +208,6 @@ public class BharatLogin {
 
             // User Commands
             this.authCommands = new com.bharatmc.login.command.UserCommandRouter(this);
-            com.bharatmc.login.command.impl.GlistCommand glistCmd = new com.bharatmc.login.command.impl.GlistCommand(this);
-            com.velocitypowered.api.command.CommandMeta glistMeta = server.getCommandManager().metaBuilder("glist")
-                    .aliases("alist", "findlist")
-                    .plugin(this)
-                    .build();
-            server.getCommandManager().register(glistMeta, glistCmd);
-
-            com.bharatmc.login.command.impl.SupportCommand supportCmd = new com.bharatmc.login.command.impl.SupportCommand();
-            com.velocitypowered.api.command.CommandMeta supportMeta = server.getCommandManager().metaBuilder("support")
-                    .plugin(this)
-                    .build();
-            server.getCommandManager().register(supportMeta, supportCmd);
-
             com.velocitypowered.api.command.CommandMeta[] userMetas = new com.velocitypowered.api.command.CommandMeta[] {
                 server.getCommandManager().metaBuilder("login").aliases("l").plugin(this).build(),
                 server.getCommandManager().metaBuilder("register").aliases("reg").plugin(this).build(),
@@ -236,14 +216,11 @@ public class BharatLogin {
                 server.getCommandManager().metaBuilder("premium").plugin(this).build(),
                 server.getCommandManager().metaBuilder("cracked").plugin(this).build(),
                 server.getCommandManager().metaBuilder("unregister").plugin(this).build(),
-                server.getCommandManager().metaBuilder("logout").aliases("destroysession").plugin(this).build(),
-                glistMeta
+                server.getCommandManager().metaBuilder("logout").aliases("destroysession").plugin(this).build()
             };
 
             for (com.velocitypowered.api.command.CommandMeta meta : userMetas) {
-                if (meta != glistMeta) {
-                    server.getCommandManager().register(meta, this.authCommands);
-                }
+                server.getCommandManager().register(meta, this.authCommands);
             }
             
             // Register plugin messaging channel for Store Sync
@@ -476,17 +453,6 @@ public class BharatLogin {
             return;
         }
 
-        // 0.1. Minimum Version Requirement (>= 1.13 for Java Edition)
-        // Disallow versions below 1.13 for Java players (removing legacy/ViaRewind era support)
-        com.velocitypowered.api.network.ProtocolVersion clientVer = event.getConnection().getProtocolVersion();
-        if (clientVer != null && clientVer.lessThan(com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_13)) {
-            event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
-                AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ OUTDATED CLIENT</gradient>\n\n"
-                    + "<gray>Please connect using at least Minecraft <gradient:#00C9FF:#92FE9D><b>1.13+</b></gradient> or newer.</gray>\n"
-                    + "<dark_gray>Legacy versions below 1.13 are not supported.</dark_gray>")
-            ));
-            return;
-        }
 
         // 0.2. Duplicate Active Connection Protection:
         // An actively connected player must NEVER be kicked because a second connection appears.
@@ -1616,8 +1582,6 @@ public class BharatLogin {
                              || alias.equals("unregister") || alias.equals("changepassword") || alias.equals("changepass")
                              || alias.equals("premium") || alias.equals("cracked");
 
-        boolean isSupportCommand = alias.equals("support");
-
         boolean isAdminAuthCommand = alias.equals("forceregister") || alias.equals("forcechangepassword")
                              || alias.equals("forcepremium") || alias.equals("forcecracked") || alias.equals("forceemail");
 
@@ -1669,8 +1633,8 @@ public class BharatLogin {
 
         // If it's a non-auth command, block it entirely for Limbo players
         if (inLimbo) {
-            if (alias.equals("recovery") || alias.equals("glist") || alias.equals("alist") || alias.equals("findlist") || isSupportCommand) {
-                return; // Allow recovery, glist, and support commands to pass through natively
+            if (alias.equals("recovery")) {
+                return; // Allow recovery command to pass through natively
             }
             event.setResult(CommandExecuteEvent.CommandResult.denied());
             player.sendMessage(AuthUtils.color("§cYou must authenticate before using commands!"));

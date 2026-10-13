@@ -767,7 +767,7 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
             if (this.server != null) {
                 presentationManager = this.server.getCoordinator().getPlugin().getAuthPresentationManager();
             }
-            if (presentationManager != null) {
+            if (presentationManager != null && presentationManager.hasPresentation()) {
                 com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState initialState;
                 if (!this.cachedRegistered) {
                     initialState = com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.REGISTER;

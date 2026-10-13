@@ -10,7 +10,7 @@ auth-limbo:
   # Set to false to allow offline/cracked and unverified clients without chat errors.
   enforces-secure-chat: false
   presentation:
-    enabled: true
+    enabled: false
     debug-single-tile: false
 
 
@@ -56,8 +56,8 @@ analytics:
   # Uses Java ZoneId format. Examples: Asia/Kolkata, UTC, America/New_York, Europe/London
   timezone: "Asia/Kolkata"
   # How often (in seconds) the proxy sends a server analytics heartbeat to Redis.
-  # Lower = more real-time dashboard, higher = less load. Min: 5s, Recommended: 10s
-  heartbeat-interval: 5
+  # Lower = more real-time dashboard, higher = less load. Min: 5s, Recommended: 30s
+  heartbeat-interval: 30
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Queue System
@@ -109,7 +109,8 @@ grace-period:
 
 bot-protection:
   # Block connections if the player didn't ping the server list first (anti-bot)
-  require-ping: true
+  # Set to false to avoid kicking mobile (Geyser/Bedrock) or direct IP connect players
+  require-ping: false
   # Global join rate limit (per second) across all proxies
   max-joins-per-second: 10
 
