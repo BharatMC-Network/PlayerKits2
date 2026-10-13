@@ -62,8 +62,28 @@ public class EmbeddedAuthChannelInitializer extends ChannelInitializer<Channel> 
                                         session.getUsername(), pv != null ? pv.getName() : "unknown",
                                         Integer.toHexString(packetId).toUpperCase(), buf.readableBytes());
 
+                                if (packetId == 0x00) {
+                                    // 0x00 is LoginStart (ServerLoginPacket).
+                                    // Velocity's internal MinecraftDecoder can fail or throw QuietDecoderException
+                                    // on modern versions (1.20.2 - 1.21.2+) due to registry or packet layout differences.
+                                    // We decode the username directly:
+                                    // Wire format: VarInt packetId (already read), String username (max 16 chars).
+                                    // For 1.20.2+, a UUID is optionally appended, but username is ALWAYS first.
+                                    try {
+                                        String extractedUsername = readString(buf);
+                                        org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").info(
+                                                "[EmbeddedAuth][DIRECT-LOGIN] Intercepted LoginStart for user={} protocol={}",
+                                                extractedUsername, pv != null ? pv.getName() : "unknown");
+                                        session.handleLoginStartDirect(ctx, extractedUsername);
+                                    } catch (Exception e) {
+                                        org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").error(
+                                                "[EmbeddedAuth][DIRECT-LOGIN] Failed to parse LoginStart directly: {}", e.getMessage(), e);
+                                    }
+                                    io.netty.util.ReferenceCountUtil.release(buf);
+                                    return; // Consumed directly! Do NOT pass to minecraft-decoder
+                                }
+
                                 // Serverbound LOGIN packets known in Minecraft protocol:
-                                // 0x00: LoginStart (ServerLoginPacket)
                                 // 0x01: EncryptionResponse
                                 // 0x02: LoginPluginResponse (Velocity forwarding info)
                                 // 0x03: LoginAcknowledged (>= 1.20.2)
@@ -96,6 +116,13 @@ public class EmbeddedAuthChannelInitializer extends ChannelInitializer<Channel> 
                         shift += 7;
                     } while ((b & 0x80) != 0 && shift < 35);
                     return value;
+                }
+
+                private String readString(ByteBuf buf) {
+                    int len = readVarInt(buf);
+                    byte[] bytes = new byte[len];
+                    buf.readBytes(bytes);
+                    return new String(bytes, java.nio.charset.StandardCharsets.UTF_8);
                 }
             })
             // Inbound: decode the packet-id + payload into a typed MinecraftPacket

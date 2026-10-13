@@ -423,9 +423,9 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
     // LOGIN
     // -------------------------------------------------------------------------
 
-    private void handleLoginStart(ChannelHandlerContext ctx, ServerLoginPacket pkt) {
-        this.username = pkt.getUsername();
-        LOGGER.debug("[EmbeddedAuth] LoginStart: user={}", username);
+    public void handleLoginStartDirect(ChannelHandlerContext ctx, String username) {
+        this.username = username;
+        LOGGER.info("[EmbeddedAuth] LoginStart direct: user={}", username);
 
         // Ask Velocity for its modern-forwarding player-info payload.
         this.velocityMessageId = ThreadLocalRandom.current().nextInt(1, 999_999);
@@ -437,7 +437,10 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
                         LOGGER.error("[EmbeddedAuth] Failed to send LoginPluginMessage for {}", username, f.cause());
                     }
                 });
-        // MinecraftEncoder(CLIENTBOUND) in LOGIN state encodes this as packet 0x04.
+    }
+
+    private void handleLoginStart(ChannelHandlerContext ctx, ServerLoginPacket pkt) {
+        handleLoginStartDirect(ctx, pkt.getUsername());
     }
 
     private void handleLoginPluginResponse(ChannelHandlerContext ctx, LoginPluginResponsePacket pkt) {
