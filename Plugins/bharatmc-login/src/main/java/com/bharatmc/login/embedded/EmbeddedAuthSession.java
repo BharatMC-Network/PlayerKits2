@@ -724,19 +724,6 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
         // ── 4.5. Chunk Packets (1.13+) ──────────────────────────────────────────
         // Without these, clients either get stuck on "Loading terrain..." or cull entity/item frame billboards
         if (protocolVersion != null && protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_13)) {
-            // CRITICAL (1.20.3+): Game Event reason 13 "Start Waiting For Level Chunks"
-            // was introduced in 1.20.3 (Protocol 765). Sending it to older clients (1.18 - 1.20.2)
-            // or sending invalid Game Event packet IDs causes client decoder crashes.
-            if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3)) {
-                ByteBuf gameStateBuf = adapter.createStartWaitingForLevelChunks();
-                if (gameStateBuf != null) {
-                    int gameStateId = adapter.getChangeGameStatePacketId();
-                    LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=ChangeGameState(reason=13,StartWaitingForLevelChunks)"
-                            + " packetId=0x{} byteLength={}",
-                            Integer.toHexString(gameStateId).toUpperCase(), gameStateBuf.readableBytes());
-                    ctx.write(gameStateBuf);
-                }
-            }
 
             if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_15)) {
                 ByteBuf centerChunkBuf = adapter.createSetCenterChunk();
@@ -817,22 +804,6 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
             }
         }, 3, 5, TimeUnit.SECONDS);
 
-        // ── Position & Rotation Lock ────────────────────────────────────
-        // Players are locked in place at (0.5, 64.0, 0.5) with yaw=0, pitch=0
-        // (facing south — directly toward the image billboard at Z=6.0).
-        // Tight 250ms schedule prevents free-flying and locks yaw & pitch.
-        this.positionLockTask = ctx.executor().scheduleAtFixedRate(() -> {
-            if (!ctx.channel().isActive()) return;
-            try {
-                // Cycle teleportId in range [100, 9999] to avoid colliding with
-                // the initial teleport (ID=1) or book packets.
-                int tid = (positionLockTeleportId++ % 9900) + 100;
-                ByteBuf lockBuf = EmbeddedAuthPacketCodec.createPlayerPositionAndLook(protocolVersion, tid);
-                ctx.writeAndFlush(lockBuf);
-            } catch (Exception e) {
-                LOGGER.debug("[EmbeddedAuth] Position lock tick error for {}: {}", username, e.getMessage());
-            }
-        }, 500, 250, TimeUnit.MILLISECONDS);
 
         if (server != null && server.getCoordinator() != null) {
             server.getCoordinator().onPlayReady(this);

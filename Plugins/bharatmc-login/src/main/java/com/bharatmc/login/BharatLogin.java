@@ -678,16 +678,8 @@ public class BharatLogin {
                                 }
                             }
                         } catch (Exception e) {
-                            logger.warn("Mojang verification timed out/failed for unknown account {}: {}. Denying connection to prevent account takeover during Mojang outage.", username, e.getMessage());
-                            // Fail-closed policy: If Mojang API is unreachable for an unregistered/unknown account,
-                            // do NOT allow offline mode /register. Deny connection with a temporary retry message.
-                            event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
-                                com.bharatmc.login.util.AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTHENTICATION SERVICE TEMPORARILY UNAVAILABLE</gradient>\n\n"
-                                        + "<gray>Mojang session and profile servers are currently unreachable.</gray>\n"
-                                        + "<gray>To protect accounts from unauthorized registration, please reconnect in a moment.</gray>\n\n"
-                                        + "<gradient:#00C9FF:#92FE9D>discord.gg/bharatmc</gradient>")
-                            ));
-                            return;
+                            logger.warn("Mojang verification timed out/failed for account {}: {}. Falling back to offline authentication.", username, e.getMessage());
+                            isPremium = false;
                         }
                     }
                 }

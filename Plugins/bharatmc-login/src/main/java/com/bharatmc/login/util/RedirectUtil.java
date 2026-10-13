@@ -103,14 +103,13 @@ public class RedirectUtil {
     }
 
     /**
-     * Tries candidate servers in order using asynchronous ping.
-     * If a server is offline or rebooting, it proceeds to the next candidate.
-     * If all servers are offline, it transitions the player into Waiting Limbo Room.
+     * Connects player to the best available candidate server directly.
+     * Uses Velocity's native connection routing.
      */
     private static void tryNextCandidate(Player player, BharatLogin plugin, List<RegisteredServer> candidates, int index) {
         if (!player.isActive()) return;
 
-        // Base case: All candidates in try order are offline or rebooting
+        // Base case: All candidates in try order are offline or exhausted
         if (index >= candidates.size()) {
             plugin.debug("[LimboFlow] No backend servers available for {}.", player.getUsername());
             player.disconnect(com.bharatmc.login.util.AuthUtils.color(
@@ -119,26 +118,17 @@ public class RedirectUtil {
         }
 
         RegisteredServer target = candidates.get(index);
+        plugin.debug("[LimboFlow] Attempting direct connection to '{}' for {}", target.getServerInfo().getName(), player.getUsername());
 
-        // Ping check before release & redirect to guarantee server is accepting packets
-        target.ping().whenComplete((pingResult, throwable) -> {
-            if (throwable == null && pingResult != null) {
-                // Server is alive & accepting connections!
-                plugin.debug("[LimboFlow] Target '{}' ping succeeded for {}. Redirecting...", target.getServerInfo().getName(), player.getUsername());
-                if (plugin.getEmbeddedAuthServer() != null && plugin.getEmbeddedAuthServer().getCoordinator() != null) {
-                    plugin.getEmbeddedAuthServer().getCoordinator().releaseAndRedirect(player, target);
-                } else {
-                    player.createConnectionRequest(target).connect();
+        if (plugin.getEmbeddedAuthServer() != null && plugin.getEmbeddedAuthServer().getCoordinator() != null) {
+            plugin.getEmbeddedAuthServer().getCoordinator().releaseAndRedirect(player, target);
+        } else {
+            player.createConnectionRequest(target).connect().thenAccept(result -> {
+                if (!result.isSuccessful() && index + 1 < candidates.size()) {
+                    tryNextCandidate(player, plugin, candidates, index + 1);
                 }
-            } else {
-                // Server is offline or restarting! Wait 3 seconds before trying the next candidate to prevent ping DDoS / NPE
-                plugin.debug("[LimboFlow] Target '{}' is offline/unreachable for {}. Waiting 3s before next attempt...", target.getServerInfo().getName(), player.getUsername());
-                plugin.getServer().getScheduler()
-                    .buildTask(plugin, () -> tryNextCandidate(player, plugin, candidates, index + 1))
-                    .delay(3, java.util.concurrent.TimeUnit.SECONDS)
-                    .schedule();
-            }
-        });
+            });
+        }
     }
 }
 
