@@ -49,17 +49,36 @@ public class EmbeddedAuthChannelInitializer extends ChannelInitializer<Channel> 
                 public void channelRead(io.netty.channel.ChannelHandlerContext ctx, Object msg) throws Exception {
                     if (msg instanceof ByteBuf buf) {
                         EmbeddedAuthSession session = (EmbeddedAuthSession) ctx.pipeline().get("session-handler");
-                        if (session != null) {
+                        if (session != null && buf.isReadable()) {
                             EmbeddedAuthSession.State state = session.getState();
                             ProtocolVersion pv = session.getProtocolVersion();
-                            if ((state == EmbeddedAuthSession.State.LOGIN || state == EmbeddedAuthSession.State.CONFIGURATION) && buf.isReadable()) {
-                                int readerIndex = buf.readerIndex();
-                                int packetId = readVarInt(buf);
-                                buf.readerIndex(readerIndex); // Reset reader index
-                                
+                            int readerIndex = buf.readerIndex();
+                            int packetId = readVarInt(buf);
+                            buf.readerIndex(readerIndex); // Reset reader index
+
+                            if (state == EmbeddedAuthSession.State.LOGIN) {
+                                org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").info(
+                                        "[EmbeddedAuth][RAW-IN] user={} state=LOGIN protocol={} packetId=0x{} bytes={}",
+                                        session.getUsername(), pv != null ? pv.getName() : "unknown",
+                                        Integer.toHexString(packetId).toUpperCase(), buf.readableBytes());
+
+                                // Serverbound LOGIN packets known in Minecraft protocol:
+                                // 0x00: LoginStart (ServerLoginPacket)
+                                // 0x01: EncryptionResponse
+                                // 0x02: LoginPluginResponse (Velocity forwarding info)
+                                // 0x03: LoginAcknowledged (>= 1.20.2)
+                                // 0x04: CookieResponse (>= 1.20.5) - not registered in Velocity's LOGIN registry!
+                                if (packetId > 0x03 || packetId < 0x00) {
+                                    org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").info(
+                                            "[EmbeddedAuth][DROP-UNKNOWN-LOGIN] Dropping unmapped LOGIN packetId=0x{} ({} bytes) for user={}",
+                                            Integer.toHexString(packetId).toUpperCase(), buf.readableBytes(), session.getUsername());
+                                    io.netty.util.ReferenceCountUtil.release(buf);
+                                    return; // Silently consume so MinecraftDecoder doesn't throw QuietDecoderException
+                                }
+                            } else if (state == EmbeddedAuthSession.State.CONFIGURATION) {
                                 org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").debug(
-                                        "[EmbeddedAuth][RAW-IN] user={} state={} protocol={} packetId=0x{} bytes={}",
-                                        session.getUsername(), state, pv != null ? pv.getName() : "unknown",
+                                        "[EmbeddedAuth][RAW-IN] user={} state=CONFIGURATION protocol={} packetId=0x{} bytes={}",
+                                        session.getUsername(), pv != null ? pv.getName() : "unknown",
                                         Integer.toHexString(packetId).toUpperCase(), buf.readableBytes());
                             }
                         }
