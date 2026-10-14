@@ -97,6 +97,7 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
     private int velocityMessageId                = -1;
     private ScheduledFuture<?> keepAliveTask;
     private ScheduledFuture<?> positionLockTask;
+    private ScheduledFuture<?> loginFallbackTask;
     private volatile int positionLockTeleportId  = 0;
     private String closeReason                   = "normal / client disconnect";
 
@@ -163,6 +164,10 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
                 username, uuid, state, protocolVersion != null ? protocolVersion.getName() : "unknown", closeReason);
         cancelKeepAlive();
         cancelPositionLock();
+        if (loginFallbackTask != null) {
+            loginFallbackTask.cancel(false);
+            loginFallbackTask = null;
+        }
         if (server != null) server.unregisterSession(this);
     }
 
@@ -437,6 +442,18 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
                         LOGGER.error("[EmbeddedAuth] Failed to send LoginPluginMessage for {}", username, f.cause());
                     }
                 });
+
+        // Fail-safe: If Velocity forwarding does not respond within 400ms (e.g. proxy packet drop or lag),
+        // proceed directly with offline fallback so the player NEVER stays stuck on "Joining world..."!
+        if (loginFallbackTask != null) {
+            loginFallbackTask.cancel(false);
+        }
+        loginFallbackTask = ctx.channel().eventLoop().schedule(() -> {
+            if (this.state == State.LOGIN && ctx.channel().isActive()) {
+                LOGGER.warn("[EmbeddedAuth] Velocity forwarding query timed out for {} after 400ms — triggering immediate login success fallback", username);
+                handleLoginPluginResponseDirect(ctx, this.velocityMessageId, false, null);
+            }
+        }, 400, TimeUnit.MILLISECONDS);
     }
 
     private void handleLoginStart(ChannelHandlerContext ctx, ServerLoginPacket pkt) {
@@ -444,6 +461,11 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
     }
 
     public void handleLoginPluginResponseDirect(ChannelHandlerContext ctx, int messageId, boolean success, ByteBuf content) {
+        if (loginFallbackTask != null) {
+            loginFallbackTask.cancel(false);
+            loginFallbackTask = null;
+        }
+
         if (this.state != State.LOGIN) {
             if (content != null) ReferenceCountUtil.release(content);
             return;
