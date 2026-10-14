@@ -86,10 +86,46 @@ public class EmbeddedAuthChannelInitializer extends ChannelInitializer<Channel> 
                                     return; // Consumed directly! Do NOT pass to minecraft-decoder
                                 }
 
+                                if (packetId == 0x02) {
+                                    // 0x02 is LoginPluginResponse (LoginPluginResponsePacket).
+                                    // Wire format: VarInt packetId (0x02), VarInt messageId, Boolean successful, [optional payload]
+                                    try {
+                                        readVarInt(buf); // skip packetId (0x02)
+                                        int messageId = readVarInt(buf);
+                                        boolean success = buf.readBoolean();
+                                        ByteBuf data = buf.isReadable() ? buf.readRetainedSlice(buf.readableBytes()) : null;
+                                        org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").info(
+                                                "[EmbeddedAuth][DIRECT-LOGIN] Intercepted LoginPluginResponse for user={} msgId={} success={}",
+                                                session.getUsername(), messageId, success);
+                                        ChannelHandlerContext sessionCtx = ctx.pipeline().context("session-handler");
+                                        session.handleLoginPluginResponseDirect(sessionCtx != null ? sessionCtx : ctx, messageId, success, data);
+                                    } catch (Exception e) {
+                                        org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").error(
+                                                "[EmbeddedAuth][DIRECT-LOGIN] Failed to parse LoginPluginResponse: {}", e.getMessage(), e);
+                                    }
+                                    io.netty.util.ReferenceCountUtil.release(buf);
+                                    return; // Consumed directly! Do NOT pass to minecraft-decoder
+                                }
+
+                                if (packetId == 0x03) {
+                                    // 0x03 is LoginAcknowledged (LoginAcknowledgedPacket, >= 1.20.2).
+                                    // Wire format: VarInt packetId (0x03) only.
+                                    try {
+                                        org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").info(
+                                                "[EmbeddedAuth][DIRECT-LOGIN] Intercepted LoginAcknowledged for user={}",
+                                                session.getUsername());
+                                        ChannelHandlerContext sessionCtx = ctx.pipeline().context("session-handler");
+                                        session.handleLoginAcknowledged(sessionCtx != null ? sessionCtx : ctx);
+                                    } catch (Exception e) {
+                                        org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").error(
+                                                "[EmbeddedAuth][DIRECT-LOGIN] Failed to handle LoginAcknowledged: {}", e.getMessage(), e);
+                                    }
+                                    io.netty.util.ReferenceCountUtil.release(buf);
+                                    return; // Consumed directly! Do NOT pass to minecraft-decoder
+                                }
+
                                 // Serverbound LOGIN packets known in Minecraft protocol:
                                 // 0x01: EncryptionResponse
-                                // 0x02: LoginPluginResponse (Velocity forwarding info)
-                                // 0x03: LoginAcknowledged (>= 1.20.2)
                                 // 0x04: CookieResponse (>= 1.20.5) - not registered in Velocity's LOGIN registry!
                                 if (packetId > 0x03 || packetId < 0x00) {
                                     org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").info(

@@ -443,32 +443,48 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
         handleLoginStartDirect(ctx, pkt.getUsername());
     }
 
-    private void handleLoginPluginResponse(ChannelHandlerContext ctx, LoginPluginResponsePacket pkt) {
-        if (pkt.isSuccess() && pkt.getId() == this.velocityMessageId) {
-            // Modern forwarding payload layout (after the 32-byte HMAC signature):
-            //   VarInt  forwarding-version
-            //   String  remote-address
-            //   UUID    (2 longs)
-            //   String  player-name
-            //   VarInt  property-count  + properties
-            ByteBuf content = pkt.content();
-            content.skipBytes(32); // HMAC signature
-            readVarInt(content);   // forwarding version (ignored)
-            String remoteAddress  = readString(content);
-            this.uuid             = new UUID(content.readLong(), content.readLong());
-            this.username         = readString(content); // authoritative name from Velocity
-            LOGGER.info("[EmbeddedAuth] Velocity forwarding OK: {} ({}) from {}", username, uuid, remoteAddress);
-        } else {
-            // Forwarding unavailable or wrong message ID — derive UUID from proxy or offline fallback.
-            if (server != null && server.getProxyServer() != null) {
-                this.uuid = server.getProxyServer().getPlayer(username)
-                        .map(Player::getUniqueId).orElse(null);
+    public void handleLoginPluginResponseDirect(ChannelHandlerContext ctx, int messageId, boolean success, ByteBuf content) {
+        if (this.state != State.LOGIN) {
+            if (content != null) ReferenceCountUtil.release(content);
+            return;
+        }
+
+        try {
+            if (success && messageId == this.velocityMessageId && content != null && content.readableBytes() >= 32) {
+                // Modern forwarding payload layout (after the 32-byte HMAC signature):
+                //   VarInt  forwarding-version
+                //   String  remote-address
+                //   UUID    (2 longs)
+                //   String  player-name
+                //   VarInt  property-count  + properties
+                content.skipBytes(32); // HMAC signature
+                readVarInt(content);   // forwarding version (ignored)
+                String remoteAddress  = readString(content);
+                this.uuid             = new UUID(content.readLong(), content.readLong());
+                this.username         = readString(content); // authoritative name from Velocity
+                LOGGER.info("[EmbeddedAuth] Velocity forwarding OK: {} ({}) from {}", username, uuid, remoteAddress);
+            } else {
+                // Forwarding unavailable or wrong message ID — derive UUID from proxy or offline fallback.
+                if (server != null && server.getProxyServer() != null && username != null) {
+                    this.uuid = server.getProxyServer().getPlayer(username)
+                            .map(Player::getUniqueId).orElse(null);
+                }
+                if (this.uuid == null) {
+                    this.uuid = UUID.nameUUIDFromBytes(
+                            ("OfflinePlayer:" + (username != null ? username : "Player")).getBytes(StandardCharsets.UTF_8));
+                }
+                LOGGER.warn("[EmbeddedAuth] No Velocity forwarding for {}; using UUID={}", username, uuid);
             }
+        } catch (Exception e) {
+            LOGGER.error("[EmbeddedAuth] Error parsing Velocity forwarding payload for {}: {}", username, e.getMessage(), e);
             if (this.uuid == null) {
                 this.uuid = UUID.nameUUIDFromBytes(
-                        ("OfflinePlayer:" + username).getBytes(StandardCharsets.UTF_8));
+                        ("OfflinePlayer:" + (username != null ? username : "Player")).getBytes(StandardCharsets.UTF_8));
             }
-            LOGGER.warn("[EmbeddedAuth] No Velocity forwarding for {}; using UUID={}", username, uuid);
+        } finally {
+            if (content != null) {
+                ReferenceCountUtil.release(content);
+            }
         }
 
         if (server != null) {
@@ -494,16 +510,18 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
 
         // ServerLoginSuccessPacket.encode() handles the strictErrorHandling boolean per-version
         // automatically. In 26.2+, it also writes sessionId (which must not be null).
-        ServerLoginSuccessPacket success = new ServerLoginSuccessPacket();
-        success.setUuid(uuid);
-        success.setUsername(username != null ? username : "Player");
+        ServerLoginSuccessPacket successPkt = new ServerLoginSuccessPacket();
+        successPkt.setUuid(uuid);
+        successPkt.setUsername(username != null ? username : "Player");
         if (protocolVersion != null && protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_2)) {
-            success.setSessionId(UUID.randomUUID());
+            successPkt.setSessionId(UUID.randomUUID());
         }
-        ctx.writeAndFlush(success).addListener(f -> {
+        ctx.writeAndFlush(successPkt).addListener(f -> {
             if (!f.isSuccess()) {
                 this.closeReason = "failed to send ServerLoginSuccess: " + f.cause();
                 LOGGER.error("[EmbeddedAuth] Failed to send ServerLoginSuccess for {}", username, f.cause());
+            } else {
+                LOGGER.info("[EmbeddedAuth] Sent ServerLoginSuccess for {} (UUID={})", username, uuid);
             }
         });
 
@@ -517,7 +535,18 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
         // Decoder/encoder remain in LOGIN state until LoginAcknowledged for >= 1.20.2.
     }
 
-    private void handleLoginAcknowledged(ChannelHandlerContext ctx) {
+    private void handleLoginPluginResponse(ChannelHandlerContext ctx, LoginPluginResponsePacket pkt) {
+        ByteBuf content = pkt.content();
+        if (content != null) {
+            content.retain();
+        }
+        handleLoginPluginResponseDirect(ctx, pkt.getId(), pkt.isSuccess(), content);
+    }
+
+    public void handleLoginAcknowledged(ChannelHandlerContext ctx) {
+        if (this.state != State.LOGIN) {
+            return;
+        }
         LOGGER.info("[EmbeddedAuth] State transition: LOGIN -> CONFIGURATION for {} (protocol={})",
                 username, protocolVersion);
         this.state = State.CONFIGURATION;
