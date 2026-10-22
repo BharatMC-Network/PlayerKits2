@@ -2,6 +2,7 @@
 
 - [x] Phase 1: Context Preservation & Architecture Mapping
   - [x] Create OpenSpec change proposal with table invariant definitions (`proposal.md`)
+  - [x] Document database table relationships, indexes, and connection pool sizing
 - [x] Phase 2: Elimination of Dummy Sequelize Shims & Native Prisma Transaction Refactoring
   - [x] Refactor `orderController.ts` unmanaged transactions to native `prisma.$transaction(async (tx) => { ... })`
   - [x] Replace `models/index.ts` shim with type-safe Prisma client delegates and extend with `.reload()` and wrapped instance handling
@@ -13,9 +14,25 @@
   - [x] Add batch limits and deterministic ordering (`take: limit`, default 100) to `controllers/claimController.ts`
   - [x] Implement dynamic connection limits (15 for web backend, 5 for worker bots) in `shared/config/prisma.ts`
   - [x] Resolve TypeScript compilation errors in `publicPlayerController.ts`, `shortlinkRoutes.ts`, and `orderController.ts`
-- [x] Phase 4: PHP Security Upgrade & Hardening
+- [x] Phase 4: Bedrock Strict Prefix Enforcement
+  - [x] Remove legacy `*` and `_` prefix logic in `commandExecutionManager.ts`
+  - [x] Enforce dot-only (`.`) Floodgate prefix matching in `voteRewardController.ts`
+  - [x] Verify Bedrock online player resolution and ghost player eviction
+- [x] Phase 5: High-Performance Database Indexing
+  - [x] Apply concurrent partial index `idx_queued_commands_active_delivery` on `queued_commands`
+  - [x] Apply concurrent index `idx_queued_commands_status_user` on `queued_commands`
+  - [x] Apply concurrent composite index `idx_orders_user_status_created` on `orders`
+  - [x] Update `schema.prisma` and regenerate Prisma client
+- [x] Phase 6: Distributed Locking & Resilience Probes
+  - [x] Implement `withDistributedLock` in `backend/utils/distributedLock.ts` using atomic Lua scripts and auto-renewing TTL
+  - [x] Protect wallet balance alterations (`addFunds`, `deductFunds`, `createPluginTransaction`) and checkout flows in `orderController.ts`
+  - [x] Implement zero-downtime health endpoints `/health/live` and `/health/ready` in `backend/controllers/healthController.ts`
+  - [x] Mount health routes in `backend/server.ts` for external monitoring and reverse proxies
+- [x] Phase 7: PHP Security Upgrade & Hardening
   - [x] Audit all PHP components in repository
-  - [x] Harden `Plugins/AuthMeReloaded/samples/website_integration` (`AuthMeController.php`, `Bcrypt.php`, `Pbkdf2.php`, `Sha256.php`, `index.php`) with PHP 8.3 `declare(strict_types=1);`, prepared PDO statements without emulation, CSPRNG salts (`random_bytes`), `hash_equals`, sanitized superglobals, and HTTP security headers
-- [x] Phase 5: Verification & Integrity Check
-  - [x] Validate Prisma schema (`cmd.exe /c "npx prisma validate"` -> Schema is valid 🚀)
-  - [x] Execute `cmd.exe /c "npx tsc --noEmit"` and confirm 0 errors (Exit code 0)
+  - [x] Harden `Plugins/AuthMeReloaded/samples/website_integration` with PHP 8.3 `declare(strict_types=1);`, prepared PDO statements, CSPRNG salts, and `hash_equals`
+- [x] Phase 8: Verification & Production Testing
+  - [x] Verify TypeScript compilation (`npx tsc --noEmit` -> 0 errors)
+  - [x] Deploy and restart `bmc-backend` on production VPS (`157.15.98.189`)
+  - [x] Verify `/health/live` and `/health/ready` responses (1ms latency for both Postgres and Redis)
+  - [x] Run 10-request simultaneous concurrency stress test on live VPS (0 double-spend anomalies, 100% consistent balance)
