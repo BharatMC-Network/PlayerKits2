@@ -61,7 +61,7 @@ public class RedirectUtil {
         List<RegisteredServer> candidates = new ArrayList<>();
 
         for (String target : pipeline) {
-            if (target.equalsIgnoreCase(com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME)) continue;
+            if (target.equalsIgnoreCase(plugin.getLimboServerName())) continue;
 
             boolean explicitGroup = target.startsWith("group:");
             boolean explicitServer = target.startsWith("server:");

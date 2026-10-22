@@ -20,9 +20,11 @@ public class ProtocolCompatibilityInspectionTest {
                 .filter(v -> v != null && v != ProtocolVersion.UNKNOWN && v != ProtocolVersion.LEGACY);
     }
 
+
     @ParameterizedTest(name = "Inspect PLAY packets for {0}")
     @MethodSource("supportedVersions")
     public void testPlayPacketsAgainstVelocityDecoder(ProtocolVersion version) {
+
         System.out.println("=== Testing ProtocolVersion: " + version.getName() + " (" + version.getProtocol() + ") ===");
         ProtocolAdapter adapter = ProtocolAdapterRegistry.get(version);
 

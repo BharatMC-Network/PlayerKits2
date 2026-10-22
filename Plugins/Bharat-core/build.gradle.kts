@@ -21,7 +21,7 @@ version = "5.0"
 description = "A dedicated, heavily optimized core plugin for BharatMC."
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
 repositories {
@@ -71,6 +71,7 @@ dependencies {
     // Lamp command library
     val lampVersion = "4.0.0-rc.1"
     implementation("io.github.revxrsal:lamp.common:$lampVersion")
+    implementation("io.github.revxrsal:lamp.brigadier:$lampVersion")
     implementation("io.github.revxrsal:lamp.bukkit:$lampVersion")
     
     // implementation("com.github.retrooper:packetevents-spigot:2.7.0")

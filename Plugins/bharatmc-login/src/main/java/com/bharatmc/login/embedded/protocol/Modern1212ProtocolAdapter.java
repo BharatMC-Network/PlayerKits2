@@ -209,4 +209,24 @@ public class Modern1212ProtocolAdapter extends AbstractProtocolAdapter {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_4)) return 0x3D;
         return 0x3B;
     }
+
+    @Override
+    public int getChunkBatchStartPacketId() {
+        return 0x0D; // 1.21.2 - 1.21.8 ChunkBatchStart (0x0D)
+    }
+
+    @Override
+    public int getChunkBatchFinishedPacketId() {
+        return 0x0C; // 1.21.2 - 1.21.8 ChunkBatchFinished (0x0C)
+    }
+
+    @Override
+    public int getConfirmTeleportationPacketId() {
+        return 0x00;
+    }
+
+    @Override
+    public int getChunkBatchReceivedPacketId() {
+        return 0x09; // 1.21.2 - 1.21.8 ChunkBatchReceived (0x09)
+    }
 }

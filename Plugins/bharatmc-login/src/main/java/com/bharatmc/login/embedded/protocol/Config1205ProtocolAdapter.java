@@ -130,4 +130,24 @@ public class Config1205ProtocolAdapter extends AbstractProtocolAdapter {
     public int getUpdateTimePacketId() {
         return 0x64;
     }
+
+    @Override
+    public int getChunkBatchStartPacketId() {
+        return 0x0D; // 1.20.5 - 1.21.1 ChunkBatchStart (0x0D)
+    }
+
+    @Override
+    public int getChunkBatchFinishedPacketId() {
+        return 0x0C; // 1.20.5 - 1.21.1 ChunkBatchFinished (0x0C)
+    }
+
+    @Override
+    public int getConfirmTeleportationPacketId() {
+        return 0x00;
+    }
+
+    @Override
+    public int getChunkBatchReceivedPacketId() {
+        return 0x08; // 1.20.5 - 1.21.1 ChunkBatchReceived (0x08)
+    }
 }

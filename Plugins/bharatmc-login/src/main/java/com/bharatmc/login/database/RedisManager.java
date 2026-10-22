@@ -60,11 +60,12 @@ public class RedisManager {
 
         this.redisClient = RedisClient.create(uri);
 
-        // Connection pool: up to 16 connections, keeps 2 idle, validates on borrow
+        // Connection pool: up to 16 connections, keeps 2 idle, validates on borrow, bounded borrow wait
         GenericObjectPoolConfig<StatefulRedisConnection<String, String>> poolConfig = new GenericObjectPoolConfig<>();
         poolConfig.setMaxTotal(16);
         poolConfig.setMinIdle(2);
         poolConfig.setMaxIdle(8);
+        poolConfig.setMaxWait(Duration.ofSeconds(5));
         poolConfig.setTestOnBorrow(true);
         poolConfig.setTestWhileIdle(true);
 
@@ -80,40 +81,52 @@ public class RedisManager {
         if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
             return null;
         }
-        long start = System.currentTimeMillis();
-        try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
-            T result = fn.apply(conn.sync());
-            long elapsed = System.currentTimeMillis() - start;
-            if (elapsed > 1500) {
-                if (BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+        for (int attempt = 0; attempt < 2; attempt++) {
+            long start = System.currentTimeMillis();
+            try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
+                T result = fn.apply(conn.sync());
+                long elapsed = System.currentTimeMillis() - start;
+                if (elapsed > 1500) {
+                    if (BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+                        com.google.gson.JsonObject details = new com.google.gson.JsonObject();
+                        details.addProperty("subsystem", "Redis (withCommands)");
+                        details.addProperty("latency_ms", elapsed);
+                        details.addProperty("active_connections", pool.getNumActive());
+                        details.addProperty("max_connections", pool.getMaxTotal());
+
+                        BharatLogin.getInstance().getServerAnalyticsTask().recordAlert("LATENCY_SPIKE", "WARNING", details);
+                    }
+                }
+                return result;
+            } catch (io.lettuce.core.RedisCommandInterruptedException ie) {
+                if (attempt == 0 && !isClosed() && !(BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+                    Thread.interrupted(); // clear interrupted status and retry once
+                    continue;
+                }
+                if (!isClosed() && !(BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+                    BharatLogin.getInstance().getLogger().warn("[BharatLogin] Redis command interrupted. Using fallback cache.");
+                }
+                return null;
+            } catch (Exception e) {
+                if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+                    return null;
+                }
+                long elapsed = System.currentTimeMillis() - start;
+                if (elapsed > 1500 && BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
                     com.google.gson.JsonObject details = new com.google.gson.JsonObject();
-                    details.addProperty("subsystem", "Redis (withCommands)");
+                    details.addProperty("subsystem", "Redis Exception (withCommands)");
                     details.addProperty("latency_ms", elapsed);
                     details.addProperty("active_connections", pool.getNumActive());
                     details.addProperty("max_connections", pool.getMaxTotal());
+                    details.addProperty("error", e.getMessage());
 
                     BharatLogin.getInstance().getServerAnalyticsTask().recordAlert("LATENCY_SPIKE", "WARNING", details);
                 }
-            }
-            return result;
-        } catch (Exception e) {
-            if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error: " + e.getMessage() + ". Using fallback cache.");
                 return null;
             }
-            long elapsed = System.currentTimeMillis() - start;
-            if (elapsed > 1500 && BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
-                com.google.gson.JsonObject details = new com.google.gson.JsonObject();
-                details.addProperty("subsystem", "Redis Exception (withCommands)");
-                details.addProperty("latency_ms", elapsed);
-                details.addProperty("active_connections", pool.getNumActive());
-                details.addProperty("max_connections", pool.getMaxTotal());
-                details.addProperty("error", e.getMessage());
-
-                BharatLogin.getInstance().getServerAnalyticsTask().recordAlert("LATENCY_SPIKE", "WARNING", details);
-            }
-            BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error: " + e.getMessage() + ". Using fallback cache.");
-            return null;
         }
+        return null;
     }
 
     /**
@@ -154,26 +167,36 @@ public class RedisManager {
         if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
             return;
         }
-        long start = System.currentTimeMillis();
-        try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
-            fn.accept(conn.sync());
-            long elapsed = System.currentTimeMillis() - start;
-            if (elapsed > 1500) {
-                if (BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
-                    com.google.gson.JsonObject details = new com.google.gson.JsonObject();
-                    details.addProperty("subsystem", "Redis (execute)");
-                    details.addProperty("latency_ms", elapsed);
-                    details.addProperty("active_connections", pool.getNumActive());
-                    details.addProperty("max_connections", pool.getMaxTotal());
+        for (int attempt = 0; attempt < 2; attempt++) {
+            long start = System.currentTimeMillis();
+            try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
+                fn.accept(conn.sync());
+                long elapsed = System.currentTimeMillis() - start;
+                if (elapsed > 1500) {
+                    if (BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+                        com.google.gson.JsonObject details = new com.google.gson.JsonObject();
+                        details.addProperty("subsystem", "Redis (execute)");
+                        details.addProperty("latency_ms", elapsed);
+                        details.addProperty("active_connections", pool.getNumActive());
+                        details.addProperty("max_connections", pool.getMaxTotal());
 
-                    BharatLogin.getInstance().getServerAnalyticsTask().recordAlert("LATENCY_SPIKE", "WARNING", details);
+                        BharatLogin.getInstance().getServerAnalyticsTask().recordAlert("LATENCY_SPIKE", "WARNING", details);
+                    }
                 }
-            }
-        } catch (Exception e) {
-            if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+                return;
+            } catch (io.lettuce.core.RedisCommandInterruptedException ie) {
+                if (attempt == 0 && !isClosed() && !(BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+                    Thread.interrupted(); // clear interrupted status and retry once
+                    continue;
+                }
+                return;
+            } catch (Exception e) {
+                if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
+                    return;
+                }
+                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (execute): " + e.getMessage() + ". Ignoring or falling back.");
                 return;
             }
-            BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (execute): " + e.getMessage() + ". Ignoring or falling back.");
         }
     }
 
@@ -370,13 +393,25 @@ public class RedisManager {
         }
     }
 
+    public enum OwnershipClaimResult {
+        SUCCESS,
+        CONFLICT,
+        ERROR
+    }
+
+    public enum HeartbeatResult {
+        CONFIRMED_SUCCESS,
+        CONFIRMED_REJECTION,
+        UNKNOWN_FAILURE
+    }
+
     /**
      * Claims connection ownership in Redis atomically.
      * Succeeds if no owner exists, or if the key already matches the same connId (re-claim/extension).
-     * Returns true if claimed, false if held by an active different connection (conflict).
+     * Returns SUCCESS if claimed, CONFLICT if held by an active different connection, or ERROR on Redis failure.
      */
-    public boolean claimOwnership(String username, String proxyId, String connId, UUID uuid, long generation, long ttlSeconds) {
-        if (username == null || connId == null || isClosed()) return false;
+    public OwnershipClaimResult claimOwnership(String username, String proxyId, String connId, UUID uuid, long generation, long ttlSeconds) {
+        if (username == null || connId == null || isClosed()) return OwnershipClaimResult.ERROR;
         String key = "auth:owner:" + username.toLowerCase();
         long now = System.currentTimeMillis();
         OwnerData owner = new OwnerData(proxyId, connId, uuid, generation, now);
@@ -395,9 +430,16 @@ public class RedisManager {
             "end " +
             "return 0";
 
-        Long result = withCommands(cmd -> cmd.eval(lua, io.lettuce.core.ScriptOutputType.INTEGER, 
-            new String[]{key}, String.valueOf(ttlSeconds), ownerVal, connId));
-        return result != null && result == 1L;
+        try {
+            Long result = withCommands(cmd -> cmd.eval(lua, io.lettuce.core.ScriptOutputType.INTEGER,
+                new String[]{key}, String.valueOf(ttlSeconds), ownerVal, connId));
+            if (result == null) {
+                return OwnershipClaimResult.ERROR;
+            }
+            return result == 1L ? OwnershipClaimResult.SUCCESS : OwnershipClaimResult.CONFLICT;
+        } catch (Exception e) {
+            return OwnershipClaimResult.ERROR;
+        }
     }
 
     /**
@@ -463,9 +505,13 @@ public class RedisManager {
 
     /**
      * Heartbeat extension for active connection ownership.
+     * Distinctly returns:
+     * - CONFIRMED_SUCCESS: Key exists and matching connId refreshed.
+     * - CONFIRMED_REJECTION: Key missing or overtaken by another connId.
+     * - UNKNOWN_FAILURE: Redis exception, connection pool error, or timeout.
      */
-    public boolean refreshOwnerHeartbeat(String username, String connId, long ttlSeconds) {
-        if (username == null || connId == null || isClosed()) return false;
+    public HeartbeatResult refreshOwnerHeartbeat(String username, String connId, long ttlSeconds) {
+        if (username == null || connId == null || isClosed()) return HeartbeatResult.UNKNOWN_FAILURE;
         String key = "auth:owner:" + username.toLowerCase();
         String lua = 
             "local cur = redis.call('GET', KEYS[1]) " +
@@ -478,9 +524,16 @@ public class RedisManager {
             "end " +
             "return 0";
 
-        Long result = withCommands(cmd -> cmd.eval(lua, io.lettuce.core.ScriptOutputType.INTEGER, 
-            new String[]{key}, connId, String.valueOf(ttlSeconds)));
-        return result != null && result == 1L;
+        try {
+            Long result = withCommands(cmd -> cmd.eval(lua, io.lettuce.core.ScriptOutputType.INTEGER,
+                new String[]{key}, connId, String.valueOf(ttlSeconds)));
+            if (result == null) {
+                return HeartbeatResult.UNKNOWN_FAILURE;
+            }
+            return result == 1L ? HeartbeatResult.CONFIRMED_SUCCESS : HeartbeatResult.CONFIRMED_REJECTION;
+        } catch (Exception e) {
+            return HeartbeatResult.UNKNOWN_FAILURE;
+        }
     }
 
     public void clear2FAPending(UUID uuid) {

@@ -1,0 +1,21 @@
+# Implementation Tasks: Native Prisma Migration & Resilience
+
+- [x] Phase 1: Context Preservation & Architecture Mapping
+  - [x] Create OpenSpec change proposal with table invariant definitions (`proposal.md`)
+- [x] Phase 2: Elimination of Dummy Sequelize Shims & Native Prisma Transaction Refactoring
+  - [x] Refactor `orderController.ts` unmanaged transactions to native `prisma.$transaction(async (tx) => { ... })`
+  - [x] Replace `models/index.ts` shim with type-safe Prisma client delegates and extend with `.reload()` and wrapped instance handling
+- [x] Phase 3: Remediate Database, Redis, and Pool Concurrency
+  - [x] Implement atomic `upsert` in `controllers/statusController.ts` for `player_sessions` (eliminates duplicate key crashes)
+  - [x] Implement atomic balance decrements (`{ decrement: amount }`, `{ gte: amount }`) in `controllers/walletController.ts` and `controllers/orderController.ts`
+  - [x] Replace O(N) `KEYS` with `SCAN` and atomic `pipeline()` in `routes/adminSessionRoutes.ts`
+  - [x] Add readiness checks (`isReady()`) and fallback execution wrapper (`safeExecute()`) in `services/RedisService.ts`
+  - [x] Add batch limits and deterministic ordering (`take: limit`, default 100) to `controllers/claimController.ts`
+  - [x] Implement dynamic connection limits (15 for web backend, 5 for worker bots) in `shared/config/prisma.ts`
+  - [x] Resolve TypeScript compilation errors in `publicPlayerController.ts`, `shortlinkRoutes.ts`, and `orderController.ts`
+- [x] Phase 4: PHP Security Upgrade & Hardening
+  - [x] Audit all PHP components in repository
+  - [x] Harden `Plugins/AuthMeReloaded/samples/website_integration` (`AuthMeController.php`, `Bcrypt.php`, `Pbkdf2.php`, `Sha256.php`, `index.php`) with PHP 8.3 `declare(strict_types=1);`, prepared PDO statements without emulation, CSPRNG salts (`random_bytes`), `hash_equals`, sanitized superglobals, and HTTP security headers
+- [x] Phase 5: Verification & Integrity Check
+  - [x] Validate Prisma schema (`cmd.exe /c "npx prisma validate"` -> Schema is valid 🚀)
+  - [x] Execute `cmd.exe /c "npx tsc --noEmit"` and confirm 0 errors (Exit code 0)

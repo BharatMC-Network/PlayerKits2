@@ -106,14 +106,15 @@ public class EmbeddedAuthPacketCodec {
 
     /**
      * Clientbound Select Known Packs (CONFIG).
+     * <p>Sending an empty list (count = 0) tells the client that the server is not caching
+     * pre-known core data packs, instructing the client to dynamically synchronize the full
+     * registry codec and tags. This avoids client disconnects caused by game version string
+     * mismatches (e.g. 1.21 vs 1.21.1).</p>
      */
     public static ByteBuf createKnownPacks(ProtocolVersion protocolVersion, String gameVersion) {
         int packetId = getKnownPacksPacketId(protocolVersion);
         PacketWriter writer = new PacketWriter(packetId);
-        writer.writeVarInt(1); // 1 pack entry
-        writer.writeString("minecraft");
-        writer.writeString("core");
-        writer.writeString(gameVersion);
+        writer.writeVarInt(0); // 0 pack entries: forces dynamic full registry sync across all versions
         return writer.build();
     }
 
@@ -240,6 +241,18 @@ public class EmbeddedAuthPacketCodec {
 
     public static ByteBuf createPlayerPositionAndLook(int teleportId) {
         return createPlayerPositionAndLook(ProtocolVersion.MINECRAFT_1_21, teleportId);
+    }
+
+    public static ByteBuf createStartWaitingForLevelChunks(ProtocolVersion protocolVersion) {
+        return getAdapter(protocolVersion).createStartWaitingForLevelChunks();
+    }
+
+    public static ByteBuf createChunkBatchStart(ProtocolVersion protocolVersion) {
+        return getAdapter(protocolVersion).createChunkBatchStart();
+    }
+
+    public static ByteBuf createChunkBatchFinished(ProtocolVersion protocolVersion, int batchSize) {
+        return getAdapter(protocolVersion).createChunkBatchFinished(batchSize);
     }
 
     /**

@@ -75,19 +75,20 @@ public class DatabaseManager {
 
         // ── Timeouts ───────────────────────────────────────────────────────────
         // connectionTimeout: how long to wait for a connection from the pool
-        config.setConnectionTimeout(5_000);      // 5 s (fail fast on DB down)
+        config.setConnectionTimeout(4_000);      // 4 s (fail fast on DB down)
         // idleTimeout: how long an idle connection stays in pool before eviction
-        config.setIdleTimeout(300_000);          // 5 min
-        // maxLifetime: hard limit on a connection's age; recycles before PG kills it
-        config.setMaxLifetime(1_800_000);        // 30 min (PG default is ~1 hr)
-        // keepaliveTime: send a dummy query to prevent connections from going stale
-        config.setKeepaliveTime(60_000);         // every 60 s
+        config.setIdleTimeout(120_000);          // 2 min
+        // maxLifetime: recycle before remote PostgreSQL kills idle TCP sockets (prevents "This connection has been closed")
+        config.setMaxLifetime(600_000);          // 10 min
+        // keepaliveTime: send heartbeats frequently to keep firewall/stateful NAT socket alive
+        config.setKeepaliveTime(30_000);         // every 30 s
         // validationTimeout: max time to check if a borrowed connection is alive
-        config.setValidationTimeout(3_000);
+        config.setValidationTimeout(2_500);
         // leakDetectionThreshold: log a warning if a thread holds a connection > 10 seconds
         config.setLeakDetectionThreshold(10_000);
 
-        // ── Statement cache (PgSQL driver) ─────────────────────────────────────
+        // ── Statement cache & TCP settings (PgSQL driver) ─────────────────────
+        config.addDataSourceProperty("tcpKeepAlive", "true");
         config.addDataSourceProperty("cachePrepStmts", "true");
         config.addDataSourceProperty("prepStmtCacheSize", "250");
         config.addDataSourceProperty("prepStmtCacheSqlLimit", "2048");
@@ -234,14 +235,6 @@ public class DatabaseManager {
             // Remove duplicate minecraft_username rows — keep premium > bedrock > cracked, then most recent
             // This fixes the root cause of /forcepremium being forgotten: two rows for same username
             "DELETE FROM users WHERE status != 'deleted' AND id NOT IN (SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY LOWER(minecraft_username) ORDER BY CASE player_type WHEN 'premium' THEN 0 WHEN 'bedrock' THEN 1 ELSE 2 END ASC, COALESCE(last_login, created_at) DESC) as rn FROM users WHERE status != 'deleted' AND minecraft_username IS NOT NULL) t WHERE t.rn = 1) AND minecraft_username IS NOT NULL;",
-            // ── Bedrock/Java ghost-row cleanup (Phase 25 fix) ──────────────────────────────────────────────
-            // When a Bedrock player connects via Geyser/Floodgate their username is '.WindyBat2403'.
-            // If a bare-name Java/cracked row 'windybat2403' also exists (from a pre-Geyser join or a
-            // failed Floodgate detection), rank lookups hit the WRONG row causing random account switching.
-            // SOFT-DELETE (not hard DELETE) to avoid FK constraint violations from tables like
-            // push_subscriptions, orders, etc. that reference users.id.
-            "UPDATE users SET status = 'deleted', updated_at = NOW() WHERE status != 'deleted' AND player_type != 'bedrock' AND id IN (SELECT u.id FROM users u WHERE u.player_type != 'bedrock' AND u.status != 'deleted' AND u.minecraft_username NOT LIKE '.%' AND EXISTS (SELECT 1 FROM users b WHERE b.player_type = 'bedrock' AND b.status != 'deleted' AND b.minecraft_username LIKE '.%' AND LOWER(SUBSTRING(b.minecraft_username FROM 2)) = LOWER(u.minecraft_username)));",
-            // ── End Bedrock/Java ghost-row cleanup ────────────────────────────────────────────────────────
             // Core table
             "CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, uuid VARCHAR(36) UNIQUE);",
             "ALTER TABLE users ADD CONSTRAINT users_uuid_key UNIQUE (uuid);",
@@ -249,8 +242,6 @@ public class DatabaseManager {
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS original_case_username VARCHAR(255);",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS web_password VARCHAR(255);",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS ingame_password VARCHAR(255);",
-            // Backfill: older rows may only have 'web_password' set
-            "UPDATE users SET ingame_password = web_password WHERE ingame_password IS NULL AND web_password IS NOT NULL;",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_secret VARCHAR(255);",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS discord_id VARCHAR(255);",
             "ALTER TABLE users ADD COLUMN IF NOT EXISTS email VARCHAR(255);",
@@ -432,6 +423,74 @@ public class DatabaseManager {
             err("getPremiumUUID", e);
         }
         return null;
+    }
+
+    // ──────────────────────────────────────────────────────────────────────────
+    //  Web Account Credential Initialization (AUTH-001 Scoped Row Update)
+    // ──────────────────────────────────────────────────────────────────────────
+
+    public record WebAccountRecord(long id, String uuid, String webPassword, String ingamePassword) {}
+
+    /**
+     * Retrieves an active web account row for credential verification during /login.
+     * Rejects ambiguous states if multiple active rows match the lowercase username.
+     */
+    public WebAccountRecord getWebAccountForInitialization(String username) {
+        String sql = "SELECT id, uuid, web_password, ingame_password FROM users " +
+                     "WHERE LOWER(minecraft_username) = LOWER(?) AND status != 'deleted' " +
+                     "LIMIT 2";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    long id = rs.getLong("id");
+                    String uuid = rs.getString("uuid");
+                    String webPass = rs.getString("web_password");
+                    String ingamePass = rs.getString("ingame_password");
+                    // Guard against ambiguous duplicate username rows: if a 2nd row exists, reject
+                    if (rs.next()) {
+                        if (log != null) log.error("[Security] Multiple active rows detected for username '{}'. Rejecting initialization.", username);
+                        return null;
+                    }
+                    return new WebAccountRecord(id, uuid, webPass, ingamePass);
+                }
+            }
+        } catch (SQLException e) {
+            err("getWebAccountForInitialization", e);
+        }
+        return null;
+    }
+
+    /**
+     * Atomically sets the in-game Argon2id password for an existing web account by exact row ID.
+     * Binds the offline UUID if the row has uuid IS NULL, but refuses to silently overwrite a different non-null UUID.
+     * Fails if ingame_password was already set concurrently.
+     */
+    public boolean initializeWebAccountPassword(long id, UUID playerUuid, String newArgonHash, String ip) {
+        String sql = "UPDATE users SET " +
+                     "  uuid = COALESCE(uuid, ?), " +
+                     "  ingame_password = ?, " +
+                     "  ip_address = ?, " +
+                     "  updated_at = CURRENT_TIMESTAMP, " +
+                     "  last_login = CURRENT_TIMESTAMP " +
+                     "WHERE id = ? AND ingame_password IS NULL AND (uuid IS NULL OR uuid = ?)";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, playerUuid.toString());
+            pstmt.setString(2, newArgonHash);
+            pstmt.setString(3, ip);
+            pstmt.setLong(4, id);
+            pstmt.setString(5, playerUuid.toString());
+            int affected = pstmt.executeUpdate();
+            if (affected == 1) {
+                if (ip != null) logHistoricalIp(playerUuid, ip);
+                return true;
+            }
+        } catch (SQLException e) {
+            err("initializeWebAccountPassword", e);
+        }
+        return false;
     }
 
     // ──────────────────────────────────────────────────────────────────────────

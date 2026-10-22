@@ -137,4 +137,24 @@ public class Modern12111ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getUpdateTimePacketId() { return 0x6F; } // update_time
+
+    @Override
+    public int getChunkBatchStartPacketId() {
+        return 0x0D; // 1.21.9 - 1.21.11 ChunkBatchStart (0x0D)
+    }
+
+    @Override
+    public int getChunkBatchFinishedPacketId() {
+        return 0x0C; // 1.21.9 - 1.21.11 ChunkBatchFinished (0x0C)
+    }
+
+    @Override
+    public int getConfirmTeleportationPacketId() {
+        return 0x00;
+    }
+
+    @Override
+    public int getChunkBatchReceivedPacketId() {
+        return 0x09; // 1.21.9 - 1.21.11 ChunkBatchReceived (0x09)
+    }
 }

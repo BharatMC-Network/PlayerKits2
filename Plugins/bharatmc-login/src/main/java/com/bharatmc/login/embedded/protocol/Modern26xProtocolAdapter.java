@@ -99,13 +99,8 @@ public class Modern26xProtocolAdapter extends AbstractProtocolAdapter {
         writer.writeVarInt(0);               // dimension registry index
         writer.writeString("minecraft:overworld"); // levelName
         writer.writeLong(0L);                // hashedSeed
-        if (protocolVersion.getProtocol() >= 777) {
-            writer.writeVarInt(3);           // gamemode (3 = spectator)
-            writer.writeVarInt(0);           // previousGamemode (0 = none)
-        } else {
-            writer.writeByte(3);             // gamemode (3 = spectator)
-            writer.writeByte(-1);            // previousGamemode (-1 = none)
-        }
+        writer.writeByte(3);                 // gamemode (3 = spectator)
+        writer.writeByte(-1);                // previousGamemode (-1 = none)
         writer.writeBoolean(false);          // isDebug
         writer.writeBoolean(true);           // isFlat
         writer.writeBoolean(false);          // has death location
@@ -167,5 +162,25 @@ public class Modern26xProtocolAdapter extends AbstractProtocolAdapter {
     @Override
     public int getHeldItemSlotPacketId() {
         return 0x69 + shift();
+    }
+
+    @Override
+    public int getChunkBatchStartPacketId() {
+        return 0x0D; // 26.x ChunkBatchStart (0x0D)
+    }
+
+    @Override
+    public int getChunkBatchFinishedPacketId() {
+        return 0x0C; // 26.x ChunkBatchFinished (0x0C)
+    }
+
+    @Override
+    public int getConfirmTeleportationPacketId() {
+        return 0x00;
+    }
+
+    @Override
+    public int getChunkBatchReceivedPacketId() {
+        return 0x09; // 26.x ChunkBatchReceived (0x09)
     }
 }

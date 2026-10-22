@@ -117,9 +117,10 @@ public class ServerAnalyticsTask {
             JsonArray serversArray = new JsonArray();
 
             List<RegisteredServer> targetServers = new java.util.ArrayList<>();
+            String limboName = plugin.getLimboServerName();
             for (RegisteredServer s : plugin.getServer().getAllServers()) {
                 String sName = s.getServerInfo().getName();
-                if ("auth-limbo".equalsIgnoreCase(sName)) {
+                if (limboName.equalsIgnoreCase(sName)) {
                     continue; // Skip virtual limbo holding server
                 }
                 targetServers.add(s);

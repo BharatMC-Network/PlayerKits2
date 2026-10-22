@@ -3,9 +3,13 @@
 debug: false
 
 use-limbo: true
+# In-process Netty high-performance auth server running directly inside the Velocity proxy.
+# Zero external dependencies, zero latency, seamless routing.
 embedded-auth-limbo: true
 
 auth-limbo:
+  # Name of the Limbo server registered in velocity.toml [servers]
+  server-name: "auth-limbo"
   # Enforces cryptographic secure chat signing (1.19+).
   # Set to false to allow offline/cracked and unverified clients without chat errors.
   enforces-secure-chat: false

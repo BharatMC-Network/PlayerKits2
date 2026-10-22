@@ -575,6 +575,52 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
     }
 
     @Override
+    public int getChunkBatchStartPacketId() {
+        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_20_2)) {
+            return -1;
+        }
+        return 0x0D; // 1.20.2+ ChunkBatchStart is 0x0D
+    }
+
+    @Override
+    public int getChunkBatchFinishedPacketId() {
+        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_20_2)) {
+            return -1;
+        }
+        return 0x0C; // 1.20.2+ ChunkBatchFinished is 0x0C
+    }
+
+    @Override
+    public ByteBuf createChunkBatchStart() {
+        int id = getChunkBatchStartPacketId();
+        if (id < 0) return null;
+        return new PacketWriter(id).build();
+    }
+
+    @Override
+    public ByteBuf createChunkBatchFinished(int batchSize) {
+        int id = getChunkBatchFinishedPacketId();
+        if (id < 0) return null;
+        PacketWriter writer = new PacketWriter(id);
+        writer.writeVarInt(batchSize);
+        return writer.build();
+    }
+
+    @Override
+    public int getChunkBatchReceivedPacketId() {
+        if (protocolVersion.lessThan(ProtocolVersion.MINECRAFT_1_20_2)) {
+            return -1;
+        }
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) {
+            return 0x09; // 1.21.2+ serverbound chunk_batch_received is 0x09
+        }
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) {
+            return 0x08; // 1.20.5 - 1.21.1 serverbound chunk_batch_received is 0x08
+        }
+        return 0x07; // 1.20.2 - 1.20.4 serverbound chunk_batch_received is 0x07
+    }
+
+    @Override
     public int getMapDataPacketId() {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x33;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x31;

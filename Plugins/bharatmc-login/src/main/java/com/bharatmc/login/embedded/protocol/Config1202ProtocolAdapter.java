@@ -123,4 +123,24 @@ public class Config1202ProtocolAdapter extends AbstractProtocolAdapter {
     public int getUpdateTimePacketId() {
         return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3) ? 0x62 : 0x60;
     }
+
+    @Override
+    public int getChunkBatchStartPacketId() {
+        return 0x0D; // 1.20.2 - 1.20.4 ChunkBatchStart (0x0D)
+    }
+
+    @Override
+    public int getChunkBatchFinishedPacketId() {
+        return 0x0C; // 1.20.2 - 1.20.4 ChunkBatchFinished (0x0C)
+    }
+
+    @Override
+    public int getConfirmTeleportationPacketId() {
+        return 0x00;
+    }
+
+    @Override
+    public int getChunkBatchReceivedPacketId() {
+        return 0x07; // 1.20.2 - 1.20.4 ChunkBatchReceived (0x07)
+    }
 }

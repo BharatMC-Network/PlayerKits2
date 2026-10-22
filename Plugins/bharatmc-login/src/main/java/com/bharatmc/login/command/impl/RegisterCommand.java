@@ -57,6 +57,14 @@ public class RegisterCommand extends BaseAuthCommand {
                     return;
                 }
 
+                // Check if account was created on web dashboard awaiting initial login
+                com.bharatmc.login.database.DatabaseManager.WebAccountRecord webAcc =
+                        plugin.getDatabaseManager().getWebAccountForInitialization(player.getUsername());
+                if (webAcc != null) {
+                    player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>This account was created on the website. Please use</gray> <gradient:#00C9FF:#92FE9D>/login <web-password></gradient>"));
+                    return;
+                }
+
                 String accType = plugin.getDatabaseManager().getAccountType(player.getUsername());
                 if ("premium".equalsIgnoreCase(accType)) {
                     player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SECURITY</gradient> <dark_gray>»</dark_gray> <gray>This account is registered as a Premium Minecraft account. Registration with password is not permitted.</gray>"));
@@ -85,14 +93,27 @@ public class RegisterCommand extends BaseAuthCommand {
                 }
                 plugin.getDatabaseManager().register(player.getUniqueId(), player.getUsername(), hash, ip, "cracked");
                 plugin.getDatabaseManager().setAccountType(player.getUniqueId(), "cracked");
-                plugin.getRedisManager().setSession(player.getUsername(), ip, player.getUniqueId());
-
                 BharatLogin.ConnectionContext ctx = plugin.getConnectionContext(player.getUniqueId());
-                if (ctx != null) {
-                    plugin.getRedisManager().claimOwnership(player.getUsername(), plugin.getProxyId(), ctx.connId(), player.getUniqueId(), ctx.generation(), 60L);
-                    plugin.debug("[DEBUG][SESSION][conn={}] SESSION_OWNER_CLAIM username={} uuid={} proxy={} generation={}",
-                            ctx.connId(), player.getUsername(), player.getUniqueId(), plugin.getProxyId(), ctx.generation());
+                if (ctx == null) {
+                    plugin.getLogger().warn("[RegisterCommand] Missing ConnectionContext for {}. Aborting redirection and failing closed.", player.getUsername());
+                    player.disconnect(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SESSION ERROR</gradient>\n\n<gray>Connection context lost. Please reconnect.</gray>"));
+                    return;
                 }
+
+                // Verify and extend ownership lease before creating session and redirecting
+                com.bharatmc.login.database.RedisManager.OwnershipClaimResult claimRes =
+                        plugin.getRedisManager().claimOwnership(player.getUsername(), plugin.getProxyId(), ctx.connId(), player.getUniqueId(), ctx.generation(), 60L);
+                plugin.debug("[DEBUG][SESSION][conn={}] SESSION_OWNER_CLAIM username={} uuid={} proxy={} generation={} result={}",
+                        ctx.connId(), player.getUsername(), player.getUniqueId(), plugin.getProxyId(), ctx.generation(), claimRes);
+                if (claimRes != com.bharatmc.login.database.RedisManager.OwnershipClaimResult.SUCCESS) {
+                    plugin.getLogger().warn("[RegisterCommand] Ownership claim failed ({}) for {} (conn={}). Aborting redirection.",
+                            claimRes, player.getUsername(), ctx.connId());
+                    plugin.stopOwnerHeartbeat(player.getUniqueId(), ctx.connId(), ctx.generation());
+                    player.disconnect(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SESSION CONFLICT</gradient>\n\n<gray>Session ownership could not be verified. Please reconnect.</gray>"));
+                    return;
+                }
+
+                plugin.getRedisManager().setSession(player.getUsername(), ip, player.getUniqueId());
 
                 if (plugin.getRedisManager() != null) {
                     plugin.getRedisManager().execute(cmd -> cmd.hincrby("analytics:auth_funnel", "successful_registers", 1));
@@ -112,6 +133,8 @@ public class RegisterCommand extends BaseAuthCommand {
                 if (session != null) {
                     session.updatePresentation(com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.SUCCESS);
                 }
+
+                plugin.cancelExternalLimboTimeout(player.getUniqueId());
 
                 player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <green>Successfully registered! Sending you to the lobby...</green>"));
                 com.bharatmc.login.util.RedirectUtil.releaseAndRedirect(player, plugin);

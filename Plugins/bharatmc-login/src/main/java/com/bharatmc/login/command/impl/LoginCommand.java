@@ -30,17 +30,55 @@ public class LoginCommand extends BaseAuthCommand {
         boolean started = com.bharatmc.login.util.CancellableTask.runAsync(plugin, player.getUniqueId(), () -> {
             try {
                 String hash = plugin.getDatabaseManager().getPasswordHash(player.getUsername());
+                boolean webAccountJustInitialized = false;
+
                 if (hash == null) {
-                    if (plugin.getDatabaseManager().isRegistered(player.getUsername())) {
+                    // Check if an existing website account row exists awaiting password initialization
+                    com.bharatmc.login.database.DatabaseManager.WebAccountRecord webAcc =
+                            plugin.getDatabaseManager().getWebAccountForInitialization(player.getUsername());
+
+                    if (webAcc != null && webAcc.ingamePassword() == null) {
+                        String webPass = webAcc.webPassword();
+                        if (webPass == null) {
+                            // Account exists on website but has no password set anywhere: fail-closed.
+                            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>Your web account requires password setup on the dashboard. Please contact support.</gray>"));
+                            return;
+                        }
+
+                        // Verify input password against web_password
+                        if (!AuthUtils.verifyPassword(webPass, passwordInput)) {
+                            if (plugin.getRedisManager() != null) {
+                                plugin.getRedisManager().execute(cmd -> cmd.hincrby("analytics:security_events", "wrong_passwords", 1));
+                            }
+                            if (plugin.getRedisManager().incrementLoginAttempts(ip)) {
+                                player.disconnect(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ LOGIN ATTEMPTS EXCEEDED</gradient>\n\n<gray>Too many incorrect password attempts.</gray>\n<dark_gray>Please wait 5 minutes before trying again.</dark_gray>"));
+                            } else {
+                                player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>Incorrect website password! Please use the password from your web dashboard account.</gray>"));
+                            }
+                            return;
+                        }
+
+                        // Web password verified! Initialize ingame_password to Argon2id
+                        String newArgonHash = AuthUtils.hashPassword(passwordInput);
+                        boolean initialized = plugin.getDatabaseManager().initializeWebAccountPassword(
+                                webAcc.id(), player.getUniqueId(), newArgonHash, ip);
+                        if (!initialized) {
+                            player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH ERROR</gradient> <dark_gray>»</dark_gray> <gray>Failed to initialize account credentials. Please retry in a few moments.</gray>"));
+                            return;
+                        }
+                        hash = newArgonHash;
+                        webAccountJustInitialized = true;
+                    } else if (plugin.getDatabaseManager().isRegistered(player.getUsername())) {
                         player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>Your account is set to Premium/Bedrock automatic login. Please join using your verified account.</gray>"));
+                        return;
                     } else {
                         player.sendMessage(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ AUTH</gradient> <dark_gray>»</dark_gray> <gray>You are not registered yet! Use</gray> <gradient:#00C9FF:#92FE9D>/register <password> <password></gradient>"));
+                        return;
                     }
-                    return;
                 }
 
-                // Wrong password
-                if (!AuthUtils.verifyPassword(hash, passwordInput)) {
+                // Normal password verification if not just initialized
+                if (!webAccountJustInitialized && !AuthUtils.verifyPassword(hash, passwordInput)) {
                     if (plugin.getRedisManager() != null) {
                         plugin.getRedisManager().execute(cmd -> cmd.hincrby("analytics:security_events", "wrong_passwords", 1));
                     }
@@ -100,17 +138,30 @@ public class LoginCommand extends BaseAuthCommand {
                     return;
                 }
 
-                // All checks passed — create session & claim ownership
+                BharatLogin.ConnectionContext ctx = plugin.getConnectionContext(player.getUniqueId());
+                if (ctx == null) {
+                    plugin.getLogger().warn("[LoginCommand] Missing ConnectionContext for {}. Aborting redirection and failing closed.", player.getUsername());
+                    player.disconnect(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SESSION ERROR</gradient>\n\n<gray>Connection context lost. Please reconnect.</gray>"));
+                    return;
+                }
+
+                // Verify and extend ownership lease before creating session and redirecting
+                com.bharatmc.login.database.RedisManager.OwnershipClaimResult claimRes =
+                        plugin.getRedisManager().claimOwnership(player.getUsername(), plugin.getProxyId(), ctx.connId(), player.getUniqueId(), ctx.generation(), 60L);
+                plugin.debug("[DEBUG][SESSION][conn={}] SESSION_OWNER_CLAIM username={} uuid={} proxy={} generation={} result={}",
+                        ctx.connId(), player.getUsername(), player.getUniqueId(), plugin.getProxyId(), ctx.generation(), claimRes);
+                if (claimRes != com.bharatmc.login.database.RedisManager.OwnershipClaimResult.SUCCESS) {
+                    plugin.getLogger().warn("[LoginCommand] Ownership re-claim failed ({}) for {} (conn={}). Aborting redirection.",
+                            claimRes, player.getUsername(), ctx.connId());
+                    plugin.stopOwnerHeartbeat(player.getUniqueId(), ctx.connId(), ctx.generation());
+                    player.disconnect(AuthUtils.color("<gradient:#FF416C:#FF4B2B>✕ SESSION CONFLICT</gradient>\n\n<gray>Session ownership could not be verified. Please reconnect.</gray>"));
+                    return;
+                }
+
+                // Ownership confirmed — create session & clear 2FA
                 plugin.getDatabaseManager().updateLogin(player.getUsername(), player.getUniqueId(), ip);
                 plugin.getRedisManager().setSession(player.getUsername(), ip, player.getUniqueId());
                 plugin.getRedisManager().clear2FAPending(player.getUniqueId());
-
-                BharatLogin.ConnectionContext ctx = plugin.getConnectionContext(player.getUniqueId());
-                if (ctx != null) {
-                    plugin.getRedisManager().claimOwnership(player.getUsername(), plugin.getProxyId(), ctx.connId(), player.getUniqueId(), ctx.generation(), 60L);
-                    plugin.debug("[DEBUG][SESSION][conn={}] SESSION_OWNER_CLAIM username={} uuid={} proxy={} generation={}",
-                            ctx.connId(), player.getUsername(), player.getUniqueId(), plugin.getProxyId(), ctx.generation());
-                }
 
                 // Auto-upgrade legacy JPremium SHA256 password hashes to Argon2id
                 if (hash.startsWith("SHA256$")) {
@@ -137,6 +188,8 @@ public class LoginCommand extends BaseAuthCommand {
                 if (session != null) {
                     session.updatePresentation(com.bharatmc.login.embedded.presentation.AuthPresentationManager.AuthState.SUCCESS);
                 }
+
+                plugin.cancelExternalLimboTimeout(player.getUniqueId());
 
                 player.sendMessage(AuthUtils.color("<gradient:#00C9FF:#92FE9D>✦ BHARAT</gradient> <dark_gray>»</dark_gray> <green>Login successful! Sending you to the lobby...</green>"));
                 com.bharatmc.login.util.RedirectUtil.releaseAndRedirect(player, plugin);

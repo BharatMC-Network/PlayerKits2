@@ -98,6 +98,8 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
     private ScheduledFuture<?> keepAliveTask;
     private ScheduledFuture<?> positionLockTask;
     private ScheduledFuture<?> loginFallbackTask;
+    private ScheduledFuture<?> configFallbackTask;
+    private volatile boolean configDataSent      = false;
     private volatile int positionLockTeleportId  = 0;
     private String closeReason                   = "normal / client disconnect";
 
@@ -167,6 +169,10 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
         if (loginFallbackTask != null) {
             loginFallbackTask.cancel(false);
             loginFallbackTask = null;
+        }
+        if (configFallbackTask != null) {
+            configFallbackTask.cancel(false);
+            configFallbackTask = null;
         }
         if (server != null) server.unregisterSession(this);
     }
@@ -253,6 +259,24 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
             int playerCmdId = adapter.getPlayerCommandPacketId();
             int playerInputId = adapter.getPlayerInputPacketId();
             int playerDigId = adapter.getPlayerDiggingPacketId();
+
+            int confirmTeleportId = adapter.getConfirmTeleportationPacketId();
+            int chunkBatchReceivedId = adapter.getChunkBatchReceivedPacketId();
+
+            // 0. Accept Teleportation (Confirm Teleport, all versions with teleportId >= 1.9)
+            if (confirmTeleportId >= 0 && packetId == confirmTeleportId) {
+                if (rawBuf.isReadable()) {
+                    int teleportId = readVarIntFromBuf(rawBuf);
+                    LOGGER.debug("[EmbeddedAuth] Received AcceptTeleportation for {} (teleportId={})", username, teleportId);
+                }
+                return;
+            }
+
+            // 0.1 Chunk Batch Received (1.20.2+)
+            if (chunkBatchReceivedId >= 0 && packetId == chunkBatchReceivedId) {
+                LOGGER.debug("[EmbeddedAuth] Received ChunkBatchReceived from {}", username);
+                return;
+            }
 
             // 1. Right-click on Presentation Item Frames (Use Entity) -> Tutorial Book
             if (useEntityId >= 0 && packetId == useEntityId) {
@@ -584,6 +608,18 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
             LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=CONFIGURATION packet=KnownPacks packetId=0x{} byteLength={}",
                     Integer.toHexString(packetId).toUpperCase(), byteLength);
             ctx.writeAndFlush(knownPacksBuf);
+
+            // Fail-safe: If client does not respond with KnownPacks acknowledgement within 300ms,
+            // proceed directly with configuration data sync so the player never hangs.
+            if (configFallbackTask != null) {
+                configFallbackTask.cancel(false);
+            }
+            configFallbackTask = ctx.channel().eventLoop().schedule(() -> {
+                if (this.state == State.CONFIGURATION && ctx.channel().isActive()) {
+                    LOGGER.warn("[EmbeddedAuth] KnownPacks response timed out for {} after 300ms — advancing configuration data", username);
+                    sendConfigurationData(ctx);
+                }
+            }, 300, TimeUnit.MILLISECONDS);
         } else {
             sendConfigurationData(ctx);
         }
@@ -594,10 +630,22 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
     // -------------------------------------------------------------------------
 
     private void handleKnownPacks(ChannelHandlerContext ctx) {
+        if (configFallbackTask != null) {
+            configFallbackTask.cancel(false);
+            configFallbackTask = null;
+        }
         sendConfigurationData(ctx);
     }
 
     private void sendConfigurationData(ChannelHandlerContext ctx) {
+        if (this.configDataSent) {
+            return;
+        }
+        this.configDataSent = true;
+        if (configFallbackTask != null) {
+            configFallbackTask.cancel(false);
+            configFallbackTask = null;
+        }
         LOGGER.debug("[EmbeddedAuth] Sending configuration data (codec, tags, finish) to {} for protocol {}",
                 username, protocolVersion);
         // 1. Registry-sync packets — raw ByteBuf (complex NBT encoding, bypass MinecraftEncoder)
@@ -659,7 +707,7 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
         return EmbeddedAuthPacketCodec.getAdapter(version).getTagsResource();
     }
 
-    private void handleFinishedUpdate(ChannelHandlerContext ctx) {
+    public void handleFinishedUpdate(ChannelHandlerContext ctx) {
         LOGGER.info("[EmbeddedAuth] State transition: CONFIGURATION -> PLAY for {} (protocol={})",
                 username, protocolVersion);
         this.state = State.PLAY;
@@ -771,6 +819,17 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
         }
 
 
+        // ── 4.3. Game Event: Start Waiting for Level Chunks (1.20.3+) ──────────
+        if (protocolVersion != null && protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_3)) {
+            ByteBuf waitChunksBuf = adapter.createStartWaitingForLevelChunks();
+            if (waitChunksBuf != null) {
+                int gameEventId = adapter.getChangeGameStatePacketId();
+                LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=GameEvent(13:StartWaitingForChunks) packetId=0x{} byteLength={}",
+                        Integer.toHexString(gameEventId).toUpperCase(), waitChunksBuf.readableBytes());
+                ctx.write(waitChunksBuf);
+            }
+        }
+
         int chunksSent = 0;
         // ── 4.5. Chunk Packets (1.13+) ──────────────────────────────────────────
         // Without these, clients either get stuck on "Loading terrain..." or cull entity/item frame billboards
@@ -785,6 +844,17 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
                 ctx.write(centerChunkBuf);
             }
 
+            // ChunkBatchStart for 1.20.2+
+            if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) {
+                ByteBuf batchStartBuf = adapter.createChunkBatchStart();
+                if (batchStartBuf != null) {
+                    int batchStartId = adapter.getChunkBatchStartPacketId();
+                    LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=ChunkBatchStart packetId=0x{}",
+                            Integer.toHexString(batchStartId).toUpperCase());
+                    ctx.write(batchStartBuf);
+                }
+            }
+
             int levelChunkId = adapter.getLevelChunkPacketId();
             // viewDistance=2 → client expects chunks from (-2,-2) to (2,2) = 25 chunks total.
             for (int cx = -2; cx <= 2; cx++) {
@@ -797,6 +867,17 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
             LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=LevelChunk"
                     + " packetId=0x{} totalChunksSent={}",
                     Integer.toHexString(levelChunkId).toUpperCase(), chunksSent);
+
+            // ChunkBatchFinished for 1.20.2+
+            if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_2)) {
+                ByteBuf batchFinishedBuf = adapter.createChunkBatchFinished(chunksSent);
+                if (batchFinishedBuf != null) {
+                    int batchFinishedId = adapter.getChunkBatchFinishedPacketId();
+                    LOGGER.info("[EmbeddedAuth][TRACE-OUT] state=PLAY packet=ChunkBatchFinished packetId=0x{} batchSize={}",
+                            Integer.toHexString(batchFinishedId).toUpperCase(), chunksSent);
+                    ctx.write(batchFinishedBuf);
+                }
+            }
         }
 
 

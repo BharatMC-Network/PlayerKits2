@@ -146,6 +146,48 @@ public interface ProtocolAdapter {
     ByteBuf createStartWaitingForLevelChunks();
 
     /**
+     * Chunk Batch Start Packet ID (0x0C for 1.20.2+). Returns -1 for < 1.20.2.
+     */
+    default int getChunkBatchStartPacketId() {
+        return -1;
+    }
+
+    /**
+     * Chunk Batch Finished Packet ID (0x0B for 1.20.2+). Returns -1 for < 1.20.2.
+     */
+    default int getChunkBatchFinishedPacketId() {
+        return -1;
+    }
+
+    /**
+     * Creates Chunk Batch Start packet (empty payload) for 1.20.2+. Returns null for < 1.20.2.
+     */
+    default ByteBuf createChunkBatchStart() {
+        return null;
+    }
+
+    /**
+     * Creates Chunk Batch Finished packet (batchSize VarInt) for 1.20.2+. Returns null for < 1.20.2.
+     */
+    default ByteBuf createChunkBatchFinished(int batchSize) {
+        return null;
+    }
+
+    /**
+     * Serverbound Confirm Teleportation / Accept Teleportation packet ID in PLAY state.
+     */
+    default int getConfirmTeleportationPacketId() {
+        return 0x00;
+    }
+
+    /**
+     * Serverbound Chunk Batch Received packet ID in PLAY state (1.20.2+).
+     */
+    default int getChunkBatchReceivedPacketId() {
+        return -1;
+    }
+
+    /**
      * MapData Packet ID
      */
     int getMapDataPacketId();

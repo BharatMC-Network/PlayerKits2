@@ -135,10 +135,33 @@ public class EmbeddedAuthChannelInitializer extends ChannelInitializer<Channel> 
                                     return; // Silently consume so MinecraftDecoder doesn't throw QuietDecoderException
                                 }
                             } else if (state == EmbeddedAuthSession.State.CONFIGURATION) {
-                                org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").debug(
+                                org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").info(
                                         "[EmbeddedAuth][RAW-IN] user={} state=CONFIGURATION protocol={} packetId=0x{} bytes={}",
                                         session.getUsername(), pv != null ? pv.getName() : "unknown",
                                         Integer.toHexString(packetId).toUpperCase(), buf.readableBytes());
+
+                                // Serverbound FinishedUpdatePacket (Clientbound Finish Configuration acknowledgement)
+                                // In 1.20.2+: client acknowledges FinishConfiguration with FinishedUpdatePacket (packetId 0x02, or 0x03 in 1.21.2+)
+                                boolean isFinishAck = (packetId == 0x02 || (pv != null && pv.noLessThan(ProtocolVersion.MINECRAFT_1_21_2) && packetId == 0x03));
+                                if (isFinishAck && buf.readableBytes() <= 5) {
+                                    try {
+                                        org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").info(
+                                                "[EmbeddedAuth][DIRECT-CONFIG] Intercepted FinishedUpdatePacket for user={} (packetId=0x{})",
+                                                session.getUsername(), Integer.toHexString(packetId).toUpperCase());
+                                        ChannelHandlerContext sessionCtx = ctx.pipeline().context("session-handler");
+                                        session.handleFinishedUpdate(sessionCtx != null ? sessionCtx : ctx);
+                                    } catch (Exception e) {
+                                        org.slf4j.LoggerFactory.getLogger("EmbeddedAuthPreFilter").error(
+                                                "[EmbeddedAuth][DIRECT-CONFIG] Failed to handle FinishedUpdate: {}", e.getMessage(), e);
+                                    }
+                                    io.netty.util.ReferenceCountUtil.release(buf);
+                                    return; // Consumed directly! Do NOT pass to minecraft-decoder
+                                }
+
+                                // In CONFIGURATION state, modern clients (1.20.5 - 1.21.x) also send:
+                                // ClientSettings (0x00), CookieResponse (0x01), PluginMessage/Brand (0x01/0x02), ResourcePackResponse (0x04/0x05)
+                                // If MinecraftDecoder doesn't recognize or errors on unmapped packet IDs in CONFIG state:
+                                // We safely allow recognized ones or drop unknown packets so QuietDecoderException doesn't abort login.
                             }
                         }
                     }
