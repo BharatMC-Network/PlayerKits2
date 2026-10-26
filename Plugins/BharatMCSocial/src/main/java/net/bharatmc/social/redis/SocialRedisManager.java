@@ -34,6 +34,7 @@ public class SocialRedisManager {
 
     // Dedicated single connection for the stream consumer thread (not pooled)
     private StatefulRedisConnection<String, String> consumerConnection;
+    private io.lettuce.core.pubsub.StatefulRedisPubSubConnection<String, String> pubSubConnection;
 
     private volatile boolean closed = false;
 
@@ -79,6 +80,42 @@ public class SocialRedisManager {
 
         // Dedicated connection for the stream consumer thread
         this.consumerConnection = redisClient.connect();
+
+        // Dedicated Pub/Sub connection for instant events (account link notifications, etc.)
+        try {
+            this.pubSubConnection = redisClient.connectPubSub();
+            pubSubConnection.addListener(new io.lettuce.core.pubsub.RedisPubSubAdapter<>() {
+                @Override
+                public void message(String channel, String message) {
+                    if ("bmc:discord:linked".equals(channel)) {
+                        try {
+                            com.google.gson.JsonObject json = com.google.gson.JsonParser.parseString(message).getAsJsonObject();
+                            String username = json.has("username") ? json.get("username").getAsString() : null;
+                            String discordTag = json.has("discordUsername") ? json.get("discordUsername").getAsString() : "Discord";
+                            if (username != null) {
+                                // Find player on velocity and notify them
+                                net.bharatmc.social.BharatMCSocial.getInstance().getServer().getPlayer(username).ifPresent(p -> {
+                                    p.sendMessage(net.kyori.adventure.text.Component.text()
+                                        .append(net.kyori.adventure.text.Component.text("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n", net.kyori.adventure.text.format.NamedTextColor.DARK_GRAY))
+                                        .append(net.kyori.adventure.text.Component.text("🎉 Account Successfully Linked!\n", net.kyori.adventure.text.format.NamedTextColor.GREEN, net.kyori.adventure.text.format.TextDecoration.BOLD))
+                                        .append(net.kyori.adventure.text.Component.text("Your account is now linked with Discord: ", net.kyori.adventure.text.format.NamedTextColor.WHITE))
+                                        .append(net.kyori.adventure.text.Component.text(discordTag, net.kyori.adventure.text.format.NamedTextColor.AQUA, net.kyori.adventure.text.format.TextDecoration.BOLD))
+                                        .append(net.kyori.adventure.text.Component.text("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n", net.kyori.adventure.text.format.NamedTextColor.DARK_GRAY))
+                                        .build()
+                                    );
+                                });
+                            }
+                        } catch (Exception e) {
+                            logger.warn("[SocialRedisManager] Failed to parse PubSub message: {}", e.getMessage());
+                        }
+                    }
+                }
+            });
+            pubSubConnection.sync().subscribe("bmc:discord:linked");
+            logger.info("[SocialRedisManager] 📡 Subscribed to PubSub channel: bmc:discord:linked");
+        } catch (Exception e) {
+            logger.warn("[SocialRedisManager] Failed to initialize PubSub: {}", e.getMessage());
+        }
 
         logger.info("[SocialRedisManager] ✅ Connected to Redis {}:{} (proxy-id: {})",
                 config.getRedisHost(), config.getRedisPort(), config.getRedisProxyId());
@@ -145,6 +182,11 @@ public class SocialRedisManager {
     public void shutdown() {
         closed = true;
         logger.info("[SocialRedisManager] Shutting down...");
+        try {
+            if (pubSubConnection != null) pubSubConnection.close();
+        } catch (Exception e) {
+            logger.warn("[SocialRedisManager] Error closing pubSubConnection: {}", e.getMessage());
+        }
         try {
             if (consumerConnection != null) consumerConnection.close();
         } catch (Exception e) {

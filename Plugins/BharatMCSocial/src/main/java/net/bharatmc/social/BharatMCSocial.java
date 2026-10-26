@@ -8,7 +8,6 @@ import com.velocitypowered.api.plugin.Plugin;
 import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.ProxyServer;
 import net.bharatmc.social.api.SocialApiClient;
-import net.bharatmc.social.api.SocialWebSocketClient;
 import net.bharatmc.social.commands.*;
 import net.bharatmc.social.config.SocialConfig;
 import net.bharatmc.social.crypto.ECDHKeyManager;
@@ -54,7 +53,6 @@ public class BharatMCSocial {
 
     private SocialConfig config;
     private SocialApiClient apiClient;
-    private SocialWebSocketClient webSocketClient;
     private ECDHKeyManager keyManager;
     private FriendManager friendManager;
     private IgnoreManager ignoreManager;
@@ -68,11 +66,18 @@ public class BharatMCSocial {
     private SocialRedisManager redisManager;
     private SocialStreamConsumer streamConsumer;
 
+    private static BharatMCSocial instance;
+
     @Inject
     public BharatMCSocial(ProxyServer server, Logger logger, @DataDirectory Path dataDirectory) {
+        instance = this;
         this.server = server;
         this.logger = logger;
         this.dataDirectory = dataDirectory;
+    }
+
+    public static BharatMCSocial getInstance() {
+        return instance;
     }
 
     @Subscribe
@@ -103,7 +108,7 @@ public class BharatMCSocial {
                 redisManager.connect();
                 redisManager.ensureConsumerGroupExists();
 
-                streamConsumer = new SocialStreamConsumer(config, redisManager, logger);
+                streamConsumer = new SocialStreamConsumer(this, config, redisManager, logger);
                 streamConsumer.start();
                 logger.info("✅ Phase 2A Redis Stream infrastructure initialized (proxy-id: {})",
                         config.getRedisProxyId());
@@ -145,10 +150,8 @@ public class BharatMCSocial {
             registerCommands();
             logger.info("✅ Commands registered");
 
-            // 7. Initialize WebSocket bridge (website ↔ game real-time sync)
-            webSocketClient = new SocialWebSocketClient(this, config, messageRouter, httpClient, logger);
-            webSocketClient.connect();
-            logger.info("✅ WebSocket bridge initialized");
+            // 7. WebSocket completely removed in favor of Redis Streams & PubSub
+            logger.info("✅ Redis-based sync architecture active (Zero-WebSocket mode)");
 
             // 8. Schedule periodic key rotation check (every 6 hours)
             server.getScheduler()
@@ -177,7 +180,6 @@ public class BharatMCSocial {
                 logger.warn("Error shutting down Redis manager: {}", e.getMessage());
             }
         }
-        if (webSocketClient != null) webSocketClient.shutdown();
         logger.info("✅ BharatMC Social disabled.");
     }
 
@@ -265,6 +267,12 @@ public class BharatMCSocial {
             commandManager.metaBuilder("social").build(),
             new SocialCommand(this)
         );
+
+        // /link — Discord Account Linking
+        commandManager.register(
+            commandManager.metaBuilder("link").aliases("discordlink", "dclink").build(),
+            new LinkCommand(this)
+        );
     }
 
     // ── Getters ──────────────────────────────────────────────
@@ -274,7 +282,6 @@ public class BharatMCSocial {
     public Path getDataDirectory() { return dataDirectory; }
     public SocialConfig getConfig() { return config; }
     public SocialApiClient getApiClient() { return apiClient; }
-    public SocialWebSocketClient getWebSocketClient() { return webSocketClient; }
     public ECDHKeyManager getKeyManager() { return keyManager; }
     public FriendManager getFriendManager() { return friendManager; }
     public IgnoreManager getIgnoreManager() { return ignoreManager; }
@@ -282,7 +289,6 @@ public class BharatMCSocial {
     public MessageRouter getMessageRouter() { return messageRouter; }
     public PlayerCacheManager getPlayerCacheManager() { return playerCacheManager; }
     public LangManager getLang() { return langManager; }
-    public SocialWebSocketClient getWebSocket() { return webSocketClient; }
     // Phase 2A: Redis getters
     public SocialRedisManager getRedisManager()       { return redisManager; }
     public SocialStreamConsumer getStreamConsumer()   { return streamConsumer; }

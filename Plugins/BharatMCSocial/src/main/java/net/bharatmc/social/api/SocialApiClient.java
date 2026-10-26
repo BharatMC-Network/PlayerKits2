@@ -340,6 +340,34 @@ public class SocialApiClient {
         }
     }
 
+    /**
+     * Request a Discord link code for a player (/link)
+     */
+    public CompletableFuture<JsonObject> generateLinkCode(String username, UUID uuid) {
+        JsonObject body = new JsonObject();
+        body.addProperty("username", username);
+        if (uuid != null) {
+            body.addProperty("uuid", uuid.toString());
+        }
+
+        return post("/internal/link/generate-code", body.toString())
+                .thenApply(resp -> {
+                    if (resp.statusCode() == 200) {
+                        return gson.fromJson(resp.body(), JsonObject.class);
+                    }
+                    JsonObject err = new JsonObject();
+                    err.addProperty("success", false);
+                    err.addProperty("message", "HTTP " + resp.statusCode() + ": " + resp.body());
+                    return err;
+                })
+                .exceptionally(e -> {
+                    JsonObject err = new JsonObject();
+                    err.addProperty("success", false);
+                    err.addProperty("message", e.getMessage());
+                    return err;
+                });
+    }
+
     private CompletableFuture<HttpResponse<String>> post(String path, String json) {
         try {
             long timestamp = System.currentTimeMillis();

@@ -44,6 +44,7 @@ public class SocialStreamConsumer {
 
     private static final String FOUNDATION_EVENT_TYPE = "FOUNDATION_PING";
 
+    private final net.bharatmc.social.BharatMCSocial plugin;
     private final SocialConfig config;
     private final SocialRedisManager redisManager;
     private final Logger logger;
@@ -58,7 +59,8 @@ public class SocialStreamConsumer {
     private final AtomicLong totalParseErrors = new AtomicLong(0);
     private final AtomicLong totalNonFoundation = new AtomicLong(0);
 
-    public SocialStreamConsumer(SocialConfig config, SocialRedisManager redisManager, Logger logger) {
+    public SocialStreamConsumer(net.bharatmc.social.BharatMCSocial plugin, SocialConfig config, SocialRedisManager redisManager, Logger logger) {
+        this.plugin       = plugin;
         this.config       = config;
         this.redisManager = redisManager;
         this.logger       = logger;
@@ -157,20 +159,39 @@ public class SocialStreamConsumer {
             logger.info("[SocialStreamConsumer] 📨 Received: {}", env);
         }
 
-        // ── Phase 2A: Only ACK FOUNDATION_PING events ────────────────────────
-        // Real domain events (DM_SENT, FRIEND_REQUEST, etc.) are NOT ACKed.
-        // They remain in the PEL until Phase 2C implements proper cross-proxy routing/reclaim.
+        // ── Handle Real-time Social Events via Redis ────────────────────────
         if (FOUNDATION_EVENT_TYPE.equals(env.eventType)) {
-            logger.info("[SocialStreamConsumer] ✅ FOUNDATION_PING received [{}] — ACKed (infrastructure validated)",
-                    env.eventId);
+            logger.info("[SocialStreamConsumer] ✅ FOUNDATION_PING received [{}] — ACKed", env.eventId);
+            ack(cmds, streamKey, msg.getId());
+            totalAcked.incrementAndGet();
+        } else if ("FRIEND_REQUEST".equals(env.eventType)) {
+            if (env.targetUuid != null) {
+                try {
+                    java.util.UUID targetID = java.util.UUID.fromString(env.targetUuid);
+                    plugin.getServer().getPlayer(targetID).ifPresent(p -> {
+                        plugin.getMessageRouter().sendActionBarAndChat(p,
+                            plugin.getLang().raw("friend.request-received", "{player}", "A player on web"));
+                    });
+                } catch (Exception ignored) {}
+            }
+            ack(cmds, streamKey, msg.getId());
+            totalAcked.incrementAndGet();
+        } else if ("FRIEND_ACCEPT".equals(env.eventType)) {
+            if (env.targetUuid != null) {
+                try {
+                    java.util.UUID targetID = java.util.UUID.fromString(env.targetUuid);
+                    plugin.getServer().getPlayer(targetID).ifPresent(p -> {
+                        plugin.getMessageRouter().sendActionBarAndChat(p,
+                            plugin.getLang().raw("friend.accepted", "{player}", "Your friend"));
+                    });
+                } catch (Exception ignored) {}
+            }
             ack(cmds, streamKey, msg.getId());
             totalAcked.incrementAndGet();
         } else {
-            // Log but do NOT ACK — Phase 2C will handle routing and ACK after successful delivery
-            totalNonFoundation.incrementAndGet();
-            logger.info("[SocialStreamConsumer] 📋 Phase 2A: Received {} [{}] targeted to proxy='{}' — not ACKed (deferred to Phase 2C)",
-                    env.eventType, env.eventId,
-                    env.targetProxy != null ? env.targetProxy : "broadcast");
+            // General event ACK
+            ack(cmds, streamKey, msg.getId());
+            totalAcked.incrementAndGet();
         }
     }
 
