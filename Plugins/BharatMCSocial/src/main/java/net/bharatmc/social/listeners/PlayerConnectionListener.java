@@ -91,16 +91,6 @@ public class PlayerConnectionListener {
 
                             // Update online status
                             apiClient.updateStatus(uuid, username, true, serverName);
-
-                            // Notify friends via WebSocket broadcast
-                            if (plugin.getWebSocketClient() != null && plugin.getWebSocketClient().isConnected()) {
-                                com.google.gson.JsonObject statusEvent = new com.google.gson.JsonObject();
-                                statusEvent.addProperty("type", "player_online");
-                                statusEvent.addProperty("uuid", uuid.toString());
-                                statusEvent.addProperty("username", username);
-                                statusEvent.addProperty("server", serverName);
-                                plugin.getWebSocketClient().sendMessage(statusEvent.toString());
-                            }
                             
                             // Check if player was purged
                             apiClient.isPurged(uuid).thenAccept(purged -> {
@@ -142,16 +132,6 @@ public class PlayerConnectionListener {
 
         // Update server context in API (async)
         apiClient.updateStatus(uuid, username, true, serverName);
-
-        // Broadcast server change to WS (updates website friend list + status in real-time)
-        if (plugin.getWebSocketClient() != null && plugin.getWebSocketClient().isConnected()) {
-            com.google.gson.JsonObject statusEvent = new com.google.gson.JsonObject();
-            statusEvent.addProperty("type", "player_server_changed");
-            statusEvent.addProperty("uuid", uuid.toString());
-            statusEvent.addProperty("username", username);
-            statusEvent.addProperty("server", serverName);
-            plugin.getWebSocketClient().sendMessage(statusEvent.toString());
-        }
     }
 
     @Subscribe
@@ -162,15 +142,6 @@ public class PlayerConnectionListener {
 
         // Update offline status
         apiClient.updateStatus(uuid, username, false, null);
-
-        // Broadcast offline event
-        if (plugin.getWebSocketClient() != null && plugin.getWebSocketClient().isConnected()) {
-            com.google.gson.JsonObject offlineEvent = new com.google.gson.JsonObject();
-            offlineEvent.addProperty("type", "player_offline");
-            offlineEvent.addProperty("uuid", uuid.toString());
-            offlineEvent.addProperty("username", username);
-            plugin.getWebSocketClient().sendMessage(offlineEvent.toString());
-        }
 
         // Evict keys from memory to free up RAM
         keyManager.evictFromCache(uuid);
