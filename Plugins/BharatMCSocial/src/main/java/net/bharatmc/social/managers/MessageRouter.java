@@ -169,7 +169,7 @@ public class MessageRouter {
             );
 
             // Show message to sender
-            Component toSenderMsg = plugin.getLang().raw("msg.sent-format",
+            Component toSenderMsg = plugin.getLang().raw("msg.format-sent",
                 "{receiver}", recipientName,
                 "{message}", plaintext);
             sendChat(sender, toSenderMsg);
@@ -187,8 +187,9 @@ public class MessageRouter {
                     gameEncrypted.ciphertext, gameEncrypted.iv, gameEncrypted.authTag
                 );
 
-                Component displayMsg = plugin.getLang().raw("msg.format",
+                Component displayMsg = plugin.getLang().raw("msg.format-receive",
                     "{sender}", senderName,
+                    "{receiver}", recipientName,
                     "{message}", decrypted != null ? decrypted : "(encrypted)");
 
                 sendChat(finalRecipient, displayMsg);
@@ -320,10 +321,10 @@ public class MessageRouter {
 
     private void deliverUnencryptedMessage(Player sender, Player recipient,
                                            String senderName, String recipientName, String plaintext) {
-        Component toSender = plugin.getLang().raw("msg.sent-format",
+        Component toSender = plugin.getLang().raw("msg.format-sent",
             "{receiver}", recipientName, "{message}", plaintext);
-        Component toRecipient = plugin.getLang().raw("msg.format",
-            "{sender}", senderName, "{message}", plaintext);
+        Component toRecipient = plugin.getLang().raw("msg.format-receive",
+            "{sender}", senderName, "{receiver}", recipientName, "{message}", plaintext);
         sendChat(sender, toSender);
         sendChat(recipient, toRecipient);
         if (isPurged(sender.getUniqueId())) {
