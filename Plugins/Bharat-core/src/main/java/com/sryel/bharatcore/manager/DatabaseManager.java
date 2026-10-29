@@ -199,6 +199,7 @@ public class DatabaseManager {
             executeAlter(stmt, "bharat_stats", "ADD COLUMN fly_time_elapsed BIGINT DEFAULT 0");
             executeAlter(stmt, "bharat_stats", "ADD COLUMN fly_time_bank BIGINT DEFAULT 0");
             executeAlter(stmt, "bharat_stats", "ADD COLUMN team_cooldown_expiry BIGINT DEFAULT 0");
+            executeAlter(stmt, "bharat_stats", "ADD COLUMN auto_vanish_enabled BOOLEAN DEFAULT TRUE");
 
             // Shard Shop Table
             stmt.execute("CREATE TABLE IF NOT EXISTS bharat_shard_shop (" +

@@ -265,6 +265,31 @@ public class SettingsMenu implements BaseMenu {
                 .build());
         }
 
+        // Auto-Vanish Setting (Staff Only)
+        if (owner.hasPermission("bharatcore.staff.vanish") && cfg.contains("settings.autovanish")) {
+            String avPath = "settings.autovanish";
+            Material avMat = Material.matchMaterial(cfg.getString(avPath + ".material", "ENDER_EYE"));
+            String name = cfg.getString(avPath + ".name", "<#22DEFF><bold>Auto-Vanish on Join");
+            List<String> lore = cfg.getStringList(avPath + ".lore");
+
+            boolean avEnabled = BharatCore.getInstance().getStaffManager().isAutoVanishEnabled(owner);
+            String status = avEnabled
+                ? cfg.getString(avPath + ".status-enabled", "<success>ENABLED")
+                : cfg.getString(avPath + ".status-disabled", "<error>DISABLED");
+
+            List<String> finalLore = new ArrayList<>();
+            for (String line : lore) {
+                finalLore.add(line.replace("{status}", status));
+            }
+
+            inventory.setItem(cfg.getInt(avPath + ".slot", 18),
+                new ItemBuilder(avMat != null ? avMat : Material.ENDER_EYE)
+                .name(name)
+                .lore(finalLore.toArray(new String[0]))
+                .glow(avEnabled)
+                .build());
+        }
+
         // --- Dynamic settings with condition.plugin ---
         org.bukkit.configuration.ConfigurationSection settingsSection = cfg.getConfigurationSection("settings");
         if (settingsSection != null) {
@@ -469,6 +494,11 @@ public class SettingsMenu implements BaseMenu {
             }
         }
 
+        if (slot == cfg.getInt("settings.autovanish.slot", 18) && owner.hasPermission("bharatcore.staff.vanish")) {
+            BharatCore.getInstance().getStaffManager().toggleAutoVanishPreference(owner);
+            populate();
+        }
+
         // --- Dynamic condition.plugin settings click handler ---
         org.bukkit.configuration.ConfigurationSection dynSection = cfg.getConfigurationSection("settings");
         if (dynSection != null) {
@@ -543,8 +573,8 @@ public class SettingsMenu implements BaseMenu {
 
     private void openBedrockForm() {
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Settings")
-            .content("Manage your personal settings:");
+            .title(CC.toBedrock("Settings"))
+            .content(CC.toBedrock("Manage your personal settings:"));
 
         java.util.List<Runnable> actions = new ArrayList<>();
         YamlConfiguration cfg = BharatCore.getInstance().getConfigManager().settingsMenuConfig;
@@ -552,7 +582,7 @@ public class SettingsMenu implements BaseMenu {
 
         if (profile != null) {
             if (BharatCore.getInstance().isModuleEnabled("mentions")) {
-                form.button("Mentions: " + (profile.isMentionsEnabled() ? "<success>ENABLED" : "<error>DISABLED"));
+                form.button(CC.toBedrock("Mentions: " + (profile.isMentionsEnabled() ? "<success>ENABLED" : "<error>DISABLED")));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                     profile.setMentionsEnabled(!profile.isMentionsEnabled());
                     new SettingsMenu(owner).open();
@@ -560,46 +590,46 @@ public class SettingsMenu implements BaseMenu {
             }
 
             if (BharatCore.getInstance().isModuleEnabled("tpa")) {
-                form.button("Teleport Requests: " + (profile.isTpaEnabled() ? "<success>ENABLED" : "<error>DISABLED"));
+                form.button(CC.toBedrock("Teleport Requests: " + (profile.isTpaEnabled() ? "<success>ENABLED" : "<error>DISABLED")));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                     profile.setTpaEnabled(!profile.isTpaEnabled());
                     new SettingsMenu(owner).open();
                 }));
             }
 
-            form.button("Public Chat Visibility: " + (profile.isPublicChatVisible() ? "<success>VISIBLE" : "<error>HIDDEN"));
+            form.button(CC.toBedrock("Public Chat Visibility: " + (profile.isPublicChatVisible() ? "<success>VISIBLE" : "<error>HIDDEN")));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                 profile.setPublicChatVisible(!profile.isPublicChatVisible());
                 new SettingsMenu(owner).open();
             }));
 
-            form.button("Private Messages: " + (profile.isDmsEnabled() ? "<success>ENABLED" : "<error>DISABLED"));
+            form.button(CC.toBedrock("Private Messages: " + (profile.isDmsEnabled() ? "<success>ENABLED" : "<error>DISABLED")));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                 profile.setDmsEnabled(!profile.isDmsEnabled());
                 new SettingsMenu(owner).open();
             }));
 
             if (BharatCore.getInstance().isModuleEnabled("social")) {
-                form.button("Manage Ignored Players");
+                form.button(CC.toBedrock("Manage Ignored Players"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                     new IgnoreListMenu(owner).open();
                 }));
             }
 
-            form.button("Death Messages: " + (profile.isDeathMessagesEnabled() ? "<success>ENABLED" : "<error>DISABLED"));
+            form.button(CC.toBedrock("Death Messages: " + (profile.isDeathMessagesEnabled() ? "<success>ENABLED" : "<error>DISABLED")));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                 profile.setDeathMessagesEnabled(!profile.isDeathMessagesEnabled());
                 new SettingsMenu(owner).open();
             }));
 
-            form.button("Incoming Payments: " + (profile.isPaymentsEnabled() ? "<success>ENABLED" : "<error>DISABLED"));
+            form.button(CC.toBedrock("Incoming Payments: " + (profile.isPaymentsEnabled() ? "<success>ENABLED" : "<error>DISABLED")));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                 profile.setPaymentsEnabled(!profile.isPaymentsEnabled());
                 new SettingsMenu(owner).open();
             }));
 
             if (BharatCore.getInstance().isModuleEnabled("nightvision")) {
-                form.button("Night Vision: " + (profile.isNightVisionEnabled() ? "<success>ENABLED" : "<error>DISABLED"));
+                form.button(CC.toBedrock("Night Vision: " + (profile.isNightVisionEnabled() ? "<success>ENABLED" : "<error>DISABLED")));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                     BharatCore.getInstance().getNightVisionManager().toggleNightVision(owner);
                     new SettingsMenu(owner).open();
@@ -607,7 +637,7 @@ public class SettingsMenu implements BaseMenu {
             }
 
             boolean fmEnabled = !"false".equals(profile.getMetadata("fastmechanics"));
-            form.button("Fast Mechanics: " + (fmEnabled ? "<success>ENABLED" : "<error>DISABLED"));
+            form.button(CC.toBedrock("Fast Mechanics: " + (fmEnabled ? "<success>ENABLED" : "<error>DISABLED")));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                 profile.setMetadata("fastmechanics", String.valueOf(!fmEnabled));
                 new SettingsMenu(owner).open();
@@ -627,7 +657,7 @@ public class SettingsMenu implements BaseMenu {
                     boolean current = Boolean.parseBoolean(profile.getMetadata(metaKey));
                     String settingName = CC.stripAll(sec.getString("name", key));
 
-                    form.button(settingName + ": " + (current ? "<success>ENABLED" : "<error>DISABLED"));
+                    form.button(CC.toBedrock(settingName + ": " + (current ? "<success>ENABLED" : "<error>DISABLED")));
                     actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                         profile.setMetadata(metaKey, String.valueOf(!current));
                         new SettingsMenu(owner).open();

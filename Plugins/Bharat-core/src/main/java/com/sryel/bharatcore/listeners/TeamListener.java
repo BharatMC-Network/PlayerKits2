@@ -599,7 +599,7 @@ public class TeamListener implements Listener {
         
         if (event.getInventory().equals(team.getEnderchest())) {
             team.setDirty(true);
-            SchedulerUtil.runAsync(() -> manager.saveTeamSync(team));
+            manager.saveTeam(team);
         }
     }
 }

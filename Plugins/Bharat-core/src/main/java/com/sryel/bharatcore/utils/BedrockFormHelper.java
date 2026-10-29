@@ -16,11 +16,11 @@ public class BedrockFormHelper {
                                       Consumer<String> onResult, Runnable onCancel) {
         try {
             org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-                    .title(title)
-                    .content(body);
+                    .title(CC.toBedrock(title))
+                    .content(CC.toBedrock(body));
 
             for (DialogManager.ButtonData btn : buttons) {
-                form.button(btn.label);
+                form.button(CC.toBedrock(btn.label));
             }
 
             form.validResultHandler(response -> {

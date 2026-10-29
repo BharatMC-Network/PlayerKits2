@@ -239,8 +239,8 @@ public class PlaytimeMenu implements BaseMenu {
         long playtimeHours = profile.getPlaytimeSeconds() / 3600;
 
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Playtime Rewards")
-            .content("Your Playtime: " + playtimeHours + " Hours\nSelect a reward to claim:");
+            .title(CC.toBedrock("Playtime Rewards"))
+            .content(CC.toBedrock("Your Playtime: <highlight>" + playtimeHours + " Hours</highlight>\nSelect a reward to claim:"));
 
         java.util.List<Runnable> actions = new ArrayList<>();
 
@@ -264,7 +264,7 @@ public class PlaytimeMenu implements BaseMenu {
             String statusColor = isClaimed ? "<success>" : (isAvailable ? "<warning>" : "<error>");
             String statusText = isClaimed ? "Claimed" : (isAvailable ? "Click to Claim" : "Locked");
 
-            form.button(statusColor + "Level " + level + "\n<neutral>" + requiredHours + " Hours - " + statusText);
+            form.button(CC.toBedrock(statusColor + "Level " + level + "\n<neutral>" + requiredHours + " Hours - " + statusText));
 
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
                 if (isClaimed) {

@@ -48,34 +48,47 @@ public class DeathListener implements Listener {
         }
         
         // Update Team Deaths
-        Team victimTeam = plugin.getTeamManager().getTeam(victim.getUniqueId());
-        if (victimTeam != null) {
-            victimTeam.addDeath();
-        }
+        if (plugin.getTeamManager() != null) {
+            Team victimTeam = plugin.getTeamManager().getTeam(victim.getUniqueId());
+            if (victimTeam != null) {
+                victimTeam.addDeath();
+            }
 
-        // Update Killer Kills
-        if (killer != null) {
+            // Update Killer Kills
+            if (killer != null) {
+                PlayerProfile killerProfile = plugin.getProfileManager().getProfile(killer.getUniqueId());
+                if (killerProfile != null) {
+                    killerProfile.addKill();
+
+                    // 1.21.11 Spear detection
+                    try {
+                        String item = killer.getInventory().getItemInMainHand().getType().name();
+                        if (item.contains("SPEAR")) {
+                            killerProfile.addSpearKill();
+                        }
+                    } catch (Exception ignored) {}
+                }
+                
+                // Update Team Kills
+                Team killerTeam = plugin.getTeamManager().getTeam(killer.getUniqueId());
+                if (killerTeam != null) {
+                    // Prevent boosting if killing own teammate
+                    if (victimTeam == null || !victimTeam.getLeader().equals(killerTeam.getLeader())) {
+                        killerTeam.addKill();
+                        // XP handled by member stats
+                    }
+                }
+            }
+        } else if (killer != null) {
             PlayerProfile killerProfile = plugin.getProfileManager().getProfile(killer.getUniqueId());
             if (killerProfile != null) {
                 killerProfile.addKill();
-
-                // 1.21.11 Spear detection
                 try {
                     String item = killer.getInventory().getItemInMainHand().getType().name();
                     if (item.contains("SPEAR")) {
                         killerProfile.addSpearKill();
                     }
                 } catch (Exception ignored) {}
-            }
-            
-            // Update Team Kills
-            Team killerTeam = plugin.getTeamManager().getTeam(killer.getUniqueId());
-            if (killerTeam != null) {
-                // Prevent boosting if killing own teammate
-                if (victimTeam == null || !victimTeam.getLeader().equals(killerTeam.getLeader())) {
-                    killerTeam.addKill();
-                    // XP handled by member stats
-                }
             }
         }
     }

@@ -88,12 +88,59 @@ public class StaffManager {
         }
     }
 
+    public boolean isAutoVanishEnabled(Player player) {
+        UUID uuid = player.getUniqueId();
+        // 1. Check Caffeine Cache
+        Boolean cached = plugin.getCacheManager().getCachedAutoVanishPref(uuid);
+        if (cached != null) {
+            return cached;
+        }
+        // 2. Fallback to loaded PlayerProfile (from Database)
+        com.sryel.bharatcore.model.PlayerProfile profile = plugin.getProfileManager().getProfile(uuid);
+        if (profile != null) {
+            boolean enabled = profile.isAutoVanishEnabled();
+            plugin.getCacheManager().cacheAutoVanishPref(uuid, enabled);
+            return enabled;
+        }
+        return true;
+    }
+
+    public void setAutoVanishPreference(Player player, boolean enabled) {
+        UUID uuid = player.getUniqueId();
+
+        // 1. Update Caffeine Cache
+        plugin.getCacheManager().cacheAutoVanishPref(uuid, enabled);
+
+        // 2. Persist to Database via PlayerProfile
+        com.sryel.bharatcore.model.PlayerProfile profile = plugin.getProfileManager().getProfile(uuid);
+        if (profile != null) {
+            profile.setAutoVanishEnabled(enabled);
+            plugin.getProfileManager().saveProfile(profile);
+        }
+
+        if (enabled) {
+            CC.send(player, "<secondary>STAFF <color:#666666>• <gray>Auto-Vanish on join: <success>ENABLED");
+        } else {
+            CC.send(player, "<secondary>STAFF <color:#666666>• <gray>Auto-Vanish on join: <error>DISABLED");
+        }
+    }
+
+    public void toggleAutoVanishPreference(Player player) {
+        boolean newState = !isAutoVanishEnabled(player);
+        setAutoVanishPreference(player, newState);
+    }
+
     public void setVanishState(UUID uuid, boolean vanish) {
+        Player player = Bukkit.getPlayer(uuid);
         if (vanish) {
             vanishedPlayers.add(uuid);
-            Player player = Bukkit.getPlayer(uuid);
             if (player != null && player.isOnline()) {
                 player.setMetadata("vanished", new org.bukkit.metadata.FixedMetadataValue(plugin, true));
+                
+                // Flight activation for vanished staff
+                player.setAllowFlight(true);
+                player.setFlying(true);
+
                 for (Player online : Bukkit.getOnlinePlayers()) {
                     if (!online.hasPermission(seeVanishPerm) && !online.equals(player)) {
                         online.hidePlayer(plugin, player);
@@ -102,9 +149,17 @@ public class StaffManager {
             }
         } else {
             vanishedPlayers.remove(uuid);
-            Player player = Bukkit.getPlayer(uuid);
             if (player != null && player.isOnline()) {
                 player.removeMetadata("vanished", plugin);
+                
+                // Reset flight only if not in creative/spectator or possessing flight perm
+                if (player.getGameMode() != org.bukkit.GameMode.CREATIVE 
+                        && player.getGameMode() != org.bukkit.GameMode.SPECTATOR 
+                        && !player.hasPermission("bharatcore.fly")) {
+                    player.setAllowFlight(false);
+                    player.setFlying(false);
+                }
+
                 for (Player online : Bukkit.getOnlinePlayers()) {
                     online.showPlayer(plugin, player);
                 }
@@ -130,17 +185,22 @@ public class StaffManager {
         }
 
         // 2. Handle persistent vanish or Auto-Vanish for the joiner
-        // "before pushing everyone or old staff to vanish clear this everytime on ijoin"
-        // This means we should only vanish them if they actually have permissions now.
         boolean autoVanish = plugin.getConfig().getBoolean("staff-settings.auto-vanish", true);
         boolean isStaff = joiner.hasPermission("bharatcore.staff.vanish") || joiner.hasPermission("bharatcore.admin");
 
         if (isStaff) {
-            // Player is staff, ensure they are vanished if auto-vanish is on or they were already vanished
-            if (autoVanish || vanishedPlayers.contains(joiner.getUniqueId())) {
+            // Check if player enabled auto-vanish in their database/Caffeine preferences
+            boolean userWantsVanish = isAutoVanishEnabled(joiner);
+
+            if (userWantsVanish && (autoVanish || vanishedPlayers.contains(joiner.getUniqueId()))) {
                 setVanish(joiner, true);
                 String msg = plugin.getConfig().getString("staff-settings.vanish-enabled", "&bVANISH <primary>• <neutral>Vanish <success>Enabled <neutral>(Auto)");
                 CC.send(joiner, msg);
+            } else {
+                // Ensure they are unvanished if they disabled auto-vanish and weren't vanished
+                if (vanishedPlayers.contains(joiner.getUniqueId()) && !userWantsVanish) {
+                    setVanish(joiner, false);
+                }
             }
         } else {
             // Player is NOT staff, clear their vanish state if it was accidentally persisted

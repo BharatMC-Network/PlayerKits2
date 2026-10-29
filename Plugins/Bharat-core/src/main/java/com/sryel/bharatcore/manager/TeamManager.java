@@ -287,6 +287,18 @@ public class TeamManager {
         saveHomes(con, snapshot);
     }
 
+    public void saveTeam(Team team) {
+        if (!Bukkit.isPrimaryThread() && !BharatCore.isFolia()) {
+            SchedulerUtil.runSync(() -> saveTeam(team));
+            return;
+        }
+        TeamSnapshot snapshot = new TeamSnapshot(team);
+        team.setDirty(false);
+        java.util.concurrent.CompletableFuture.runAsync(() -> {
+            saveSnapshotSync(snapshot);
+        }, plugin.getDatabaseManager().getExecutor());
+    }
+
     public void saveTeamSync(Team team) {
         saveSnapshotSync(new TeamSnapshot(team));
     }

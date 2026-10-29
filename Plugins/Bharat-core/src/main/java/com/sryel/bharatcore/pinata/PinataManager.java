@@ -2,6 +2,7 @@ package com.sryel.bharatcore.pinata;
 
 import com.sryel.bharatcore.BharatCore;
 import com.sryel.bharatcore.utils.BCTask;
+import com.sryel.bharatcore.utils.CC;
 import com.sryel.bharatcore.utils.SchedulerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -265,7 +266,7 @@ public class PinataManager implements Listener {
             int cash = ThreadLocalRandom.current().nextInt(configManager.getLootCashMin(), configManager.getLootCashMax() + 1);
             if (plugin.getEconomyManager() != null) {
                 plugin.getEconomyManager().deposit(attacker.getUniqueId(), cash);
-                attacker.sendMessage(ChatColor.GREEN + "+ ₹" + cash + " from Party Piñata!");
+                CC.send(attacker, "<green>+ ₹" + cash + " from Party Piñata!");
             }
             return;
         }
@@ -275,7 +276,7 @@ public class PinataManager implements Listener {
         if (!shards.isEmpty() && plugin.getShardsManager() != null) {
             int amount = shards.get(ThreadLocalRandom.current().nextInt(shards.size()));
             plugin.getShardsManager().addShards(attacker.getUniqueId(), amount);
-            attacker.sendMessage(ChatColor.AQUA + "+ " + amount + " Shards from Party Piñata!");
+            CC.send(attacker, "<aqua>+ " + amount + " Shards from Party Piñata!");
         }
     }
 
@@ -293,18 +294,18 @@ public class PinataManager implements Listener {
             if (clicked != null) {
                 if (event.getAction().name().contains("LEFT")) {
                     configManager.setPos1(clicked.getLocation());
-                    event.getPlayer().sendMessage("§aPiñata Arena Pos1 (Center) set to " + clicked.getX() + ", " + clicked.getY() + ", " + clicked.getZ());
+                    CC.send(event.getPlayer(), "<green>Piñata Arena Pos1 (Center) set to " + clicked.getX() + ", " + clicked.getY() + ", " + clicked.getZ());
                 } else if (event.getAction().name().contains("RIGHT")) {
                     configManager.setPos2(clicked.getLocation());
-                    event.getPlayer().sendMessage("§aPiñata Arena Pos2 set to " + clicked.getX() + ", " + clicked.getY() + ", " + clicked.getZ());
+                    CC.send(event.getPlayer(), "<green>Piñata Arena Pos2 set to " + clicked.getX() + ", " + clicked.getY() + ", " + clicked.getZ());
                 }
             } else {
                 if (event.getAction().name().contains("LEFT")) {
                     configManager.setPos1(event.getPlayer().getLocation());
-                    event.getPlayer().sendMessage("§aPiñata Arena Pos1 (Center) set to your location.");
+                    CC.send(event.getPlayer(), "<green>Piñata Arena Pos1 (Center) set to your location.");
                 } else if (event.getAction().name().contains("RIGHT")) {
                     configManager.setPos2(event.getPlayer().getLocation());
-                    event.getPlayer().sendMessage("§aPiñata Arena Pos2 set to your location.");
+                    CC.send(event.getPlayer(), "<green>Piñata Arena Pos2 set to your location.");
                 }
             }
             return;
@@ -316,7 +317,7 @@ public class PinataManager implements Listener {
             Player p = event.getPlayer();
             item.setAmount(item.getAmount() - 1);
             p.performCommand("quests start " + questId);
-            p.sendMessage(ChatColor.GREEN + "You have started the " + questId + " quest!");
+            CC.send(p, "<green>You have started the " + questId + " quest!");
             event.setCancelled(true);
         }
     }

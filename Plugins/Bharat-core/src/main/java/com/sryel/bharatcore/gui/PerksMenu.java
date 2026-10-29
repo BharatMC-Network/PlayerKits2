@@ -324,11 +324,11 @@ public class PerksMenu implements BaseMenu {
             }
         }
 
-        form.content("Equip or purchase player perks." + (showAll ? "\nShowing all perks." : "\nShowing unlocked perks."));
+        form.content(CC.toBedrock("Equip or purchase player perks." + (showAll ? "\nShowing all perks." : "\nShowing unlocked perks.")));
 
         java.util.List<Runnable> actions = new java.util.ArrayList<>();
 
-        form.button(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Perks");
+        form.button(CC.toBedrock(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Perks"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> new PerksMenu(player, 1, !showAll).open()));
 
         for (String perkId : filteredPerks) {
@@ -339,10 +339,10 @@ public class PerksMenu implements BaseMenu {
             String displayName = CC.stripAll(perkNode.getString("name", perkId + " Perk"));
 
             if (hasPerm) {
-                form.button("<success>[✔] " + displayName + "\n<neutral>Unlocked");
+                form.button(CC.toBedrock("<success>[✔] " + displayName + "\n<neutral>Unlocked"));
             } else {
                 int price = perkNode.getInt("price", 0);
-                form.button(displayName + "\n<primary>Price: " + price + " Coins");
+                form.button(CC.toBedrock(displayName + "\n<primary>Price: " + price + " Coins"));
             }
 
             actions.add(() -> {

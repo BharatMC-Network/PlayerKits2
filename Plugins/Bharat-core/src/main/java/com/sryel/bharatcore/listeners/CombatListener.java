@@ -162,6 +162,11 @@ public class CombatListener implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onTeleport(PlayerTeleportEvent event) {
         Player player = event.getPlayer();
+        if (event.getCause() == PlayerTeleportEvent.TeleportCause.ENDER_PEARL) {
+            // Centralized custom sound when landing with ender pearl
+            com.sryel.bharatcore.manager.SoundManager.play(player, "teleportation.enderpearl-land");
+        }
+
         if (plugin.getCombatManager().isInCombat(player.getUniqueId())) {
             // If they are enderpearling into a safezone
             if (event.getCause() == PlayerTeleportEvent.TeleportCause.ENDER_PEARL || event.getCause().name().equals("CHORUS_FRUIT")) {

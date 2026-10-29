@@ -24,12 +24,12 @@ public class ThemeManager {
         themeVariables.clear();
         FileConfiguration config = plugin.getConfig();
         
-        // Defaults
-        String primary = config.getString("theme.primary", "<primary>");
-        String secondary = config.getString("theme.secondary", "<secondary>");
-        String success = config.getString("theme.success", "<success>");
-        String error = config.getString("theme.error", "<error>");
-        String warning = config.getString("theme.warning", "<warning>");
+        // Defaults: If not configured, use BharatMC standard color palette so MiniMessage parses them
+        String primary = config.getString("theme.primary", "<gold>");
+        String secondary = config.getString("theme.secondary", "<yellow>");
+        String success = config.getString("theme.success", "<green>");
+        String error = config.getString("theme.error", "<red>");
+        String warning = config.getString("theme.warning", "<yellow>");
         String neutral = config.getString("theme.neutral", "<gray>");
         String highlight = config.getString("theme.highlight", "<white>");
 

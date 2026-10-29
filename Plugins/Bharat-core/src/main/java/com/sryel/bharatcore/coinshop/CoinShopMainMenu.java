@@ -151,7 +151,7 @@ public class CoinShopMainMenu implements BaseMenu {
 
     private void openBedrockForm() {
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Coinshop");
+            .title(CC.toBedrock("Coinshop"));
 
         String balStr = "0";
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
@@ -161,12 +161,12 @@ public class CoinShopMainMenu implements BaseMenu {
             }
         }
         
-        form.content("Balance: " + balStr + " Coins\n\nSelect a category to browse items:");
+        form.content(CC.toBedrock("Balance: " + balStr + " Coins\n\nSelect a category to browse items:"));
         
-        form.button("§l<primary>✦ TOP-UP COINS ✦");
+        form.button(CC.toBedrock("<bold><primary>✦ TOP-UP COINS ✦"));
 
         for (CoinShopCategory cat : categories) {
-            form.button(CC.stripAll(cat.name()));
+            form.button(CC.toBedrock(cat.name()));
         }
 
         form.validResultHandler((f, response) -> {

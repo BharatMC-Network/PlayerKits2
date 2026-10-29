@@ -118,18 +118,18 @@ public class IgnoreListMenu implements BaseMenu {
         java.util.List<Runnable> actions = new ArrayList<>();
         
         if (ignores == null || ignores.isEmpty()) {
-            form.content("You have no ignored players.");
-            form.button("<warning>Back to Settings");
+            form.content(CC.toBedrock("You have no ignored players."));
+            form.button(CC.toBedrock("<warning>Back to Settings"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> new SettingsMenu(owner).open()));
         } else {
-            form.content("Click a player to unignore them.");
-            form.button("<warning>Back to Settings");
+            form.content(CC.toBedrock("Click a player to unignore them."));
+            form.button(CC.toBedrock("<warning>Back to Settings"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> new SettingsMenu(owner).open()));
 
             for (UUID uuid : ignores) {
                 OfflinePlayer op = Bukkit.getOfflinePlayer(uuid);
                 String name = op.getName() != null ? op.getName() : "Unknown";
-                form.button("<error>" + name + "\n<neutral>Ignored");
+                form.button(CC.toBedrock("<error>" + name + "\n<neutral>Ignored"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                     BharatCore.getInstance().getSocialManager().toggleIgnore(owner.getUniqueId(), uuid);
                     CC.send(owner, "<success>You have unignored <warning>" + name + "<success>.");

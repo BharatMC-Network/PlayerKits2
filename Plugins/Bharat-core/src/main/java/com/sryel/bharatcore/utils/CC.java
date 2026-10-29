@@ -41,6 +41,18 @@ public class CC {
     public static String translate(String text) {
         if (text == null || text.isEmpty()) return "";
 
+        if (themeManager != null) {
+            text = themeManager.applyTheme(text);
+        } else {
+            text = text.replace("<primary>", "<gold>")
+                       .replace("<secondary>", "<yellow>")
+                       .replace("<success>", "<green>")
+                       .replace("<error>", "<red>")
+                       .replace("<warning>", "<yellow>")
+                       .replace("<neutral>", "<gray>")
+                       .replace("<highlight>", "<white>");
+        }
+
         // 1. Handle Bungee/Spigot style hex: &x&r&r&g&g&b&b -> <#rrggbb>
         java.util.regex.Matcher bungeeHexMatcher = java.util.regex.Pattern.compile("(?i)[&§]x[&§]([A-Fa-f0-9])[&§]([A-Fa-f0-9])[&§]([A-Fa-f0-9])[&§]([A-Fa-f0-9])[&§]([A-Fa-f0-9])[&§]([A-Fa-f0-9])").matcher(text);
         StringBuilder sb1 = new StringBuilder();
@@ -63,10 +75,10 @@ public class CC {
         text = text.replaceAll("(?i)<##([A-Fa-f0-9]{6})>", "<#$1>");
 
         // 3. Map standard legacy codes to MiniMessage tags
-        String[] legacy = {"&0", "&1", "&2", "&3", "&4", "&5", "<primary>", "<neutral>", "<neutral>", "&9", "<success>", "&b", "<error>", "&d", "<warning>", "<highlight>", "&l", "&m", "&n", "&o", "&k", "&r",
-                           "§0", "§1", "§2", "§3", "§4", "§5", "<primary>", "<neutral>", "<neutral>", "§9", "<success>", "§b", "<error>", "§d", "<warning>", "<highlight>", "§l", "§m", "§n", "§o", "§k", "§r"};
-        String[] mm = {"<black>", "<dark_blue>", "<dark_green>", "<dark_aqua>", "<dark_red>", "<dark_purple>", "<primary>", "<gray>", "<dark_gray>", "<blue>", "<success>", "<aqua>", "<error>", "<light_purple>", "<warning>", "<white>", "<bold>", "<strikethrough>", "<underlined>", "<italic>", "<obfuscated>", "<reset>",
-                       "<black>", "<dark_blue>", "<dark_green>", "<dark_aqua>", "<dark_red>", "<dark_purple>", "<primary>", "<gray>", "<dark_gray>", "<blue>", "<success>", "<aqua>", "<error>", "<light_purple>", "<warning>", "<white>", "<bold>", "<strikethrough>", "<underlined>", "<italic>", "<obfuscated>", "<reset>"};
+        String[] legacy = {"&0", "&1", "&2", "&3", "&4", "&5", "&6", "&7", "&8", "&9", "&a", "&b", "&c", "&d", "&e", "&f", "&l", "&m", "&n", "&o", "&k", "&r",
+                           "§0", "§1", "§2", "§3", "§4", "§5", "§6", "§7", "§8", "§9", "§a", "§b", "§c", "§d", "§e", "§f", "§l", "§m", "§n", "§o", "§k", "§r"};
+        String[] mm = {"<black>", "<dark_blue>", "<dark_green>", "<dark_aqua>", "<dark_red>", "<dark_purple>", "<gold>", "<gray>", "<dark_gray>", "<blue>", "<green>", "<aqua>", "<red>", "<light_purple>", "<yellow>", "<white>", "<bold>", "<strikethrough>", "<underlined>", "<italic>", "<obfuscated>", "<reset>",
+                       "<black>", "<dark_blue>", "<dark_green>", "<dark_aqua>", "<dark_red>", "<dark_purple>", "<gold>", "<gray>", "<dark_gray>", "<blue>", "<green>", "<aqua>", "<red>", "<light_purple>", "<yellow>", "<white>", "<bold>", "<strikethrough>", "<underlined>", "<italic>", "<obfuscated>", "<reset>"};
 
         for (int i = 0; i < legacy.length; i++) {
             text = text.replace(legacy[i], mm[i]);
@@ -122,6 +134,15 @@ public class CC {
         return SECTION.serialize(component);
     }
 
+    /**
+     * Converts any string (with theme tags, MiniMessage, or legacy codes)
+     * into a legacy section (§) formatted string suitable for Bedrock/Cumulus forms.
+     */
+    public static String toBedrock(String text) {
+        if (text == null || text.isEmpty()) return "";
+        return toLegacy(parseMixed(text));
+    }
+
     public static java.util.List<Component> parseMMLines(java.util.List<String> lines) {
         java.util.List<Component> out = new java.util.ArrayList<>();
         if (lines == null) return out;
@@ -171,13 +192,25 @@ public class CC {
     public static String stripAll(String text) {
         if (text == null) return "";
         
-        // 1. Strip MiniMessage tags
+        // 1. Resolve semantic theme tags first so they don't leak raw names if stripped or parsed
+        if (themeManager != null) {
+            text = themeManager.applyTheme(text);
+        } else {
+            text = text.replace("<primary>", "")
+                       .replace("<secondary>", "")
+                       .replace("<success>", "")
+                       .replace("<error>", "")
+                       .replace("<warning>", "")
+                       .replace("<neutral>", "")
+                       .replace("<highlight>", "");
+        }
+
+        // 2. Strip MiniMessage tags
         String plain = text.replaceAll("<[^>]*>", "");
         
-        // 2. Strip Legacy codes (&7, §c) and Bungee Hex
+        // 3. Strip Legacy codes (&7, §c) and Bungee Hex
         plain = plain.replaceAll("(?i)[&§][0-9a-fk-orx]", "");
         plain = plain.replaceAll("(?i)[&§]#[A-Fa-f0-9]{6}", "");
-        
         
         return plain;
     }

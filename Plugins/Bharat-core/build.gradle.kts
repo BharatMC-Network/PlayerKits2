@@ -54,10 +54,8 @@ dependencies {
     compileOnly("dev.aurelium:auraskills-api-bukkit:2.3.12")
     compileOnly("com.comphenix.protocol:ProtocolLib:5.3.0")
 
-    // High performance primitive collections
-    implementation("it.unimi.dsi:fastutil:8.5.15")
-    
-    implementation("com.github.ben-manes.caffeine:caffeine:3.1.8")
+    // Caching (Paper bundles Caffeine natively on classpath)
+    compileOnly("com.github.ben-manes.caffeine:caffeine:3.1.8")
     
     // High performance database connection pool
     implementation("com.zaxxer:HikariCP:6.2.1")
@@ -94,8 +92,6 @@ tasks {
         archiveFileName.set("BharatCore-Production.jar")
 
         // Relocate all dependencies to prevent conflicts with other plugins
-        relocate("it.unimi.dsi.fastutil", "com.sryel.bharatcore.lib.fastutil")
-        relocate("com.github.benmanes.caffeine", "com.sryel.bharatcore.lib.caffeine")
         relocate("com.zaxxer.hikari", "com.sryel.bharatcore.lib.hikari")
         relocate("revxrsal.commands", "com.sryel.bharatcore.lib.lamp")
         relocate("org.h2", "com.sryel.bharatcore.lib.h2")

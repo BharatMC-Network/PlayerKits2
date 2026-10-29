@@ -228,7 +228,7 @@ public class TagsMenu implements BaseMenu {
             BharatCore.getInstance().getTagsManager().unequip(player.getUniqueId());
             com.sryel.bharatcore.listeners.JoinLeaveListener.updateTabName(player);
             CC.send(player, "<error>You have unequipped your tag!");
-            player.playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
+            com.sryel.bharatcore.manager.SoundManager.play(player, "gui.close");
             com.sryel.bharatcore.utils.SchedulerUtil.runSync(this::open);
             return;
         }
@@ -237,7 +237,7 @@ public class TagsMenu implements BaseMenu {
             com.sryel.bharatcore.utils.SchedulerUtil.runSync(() -> {
                 new TagsMenu(player, 1, !showAll).open();
             });
-            player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
+            com.sryel.bharatcore.manager.SoundManager.play(player, "gui.click");
             return;
         }
 
@@ -246,7 +246,7 @@ public class TagsMenu implements BaseMenu {
                 com.sryel.bharatcore.utils.SchedulerUtil.runSync(() -> {
                     new TagsMenu(player, page - 1, showAll).open();
                 });
-                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
+                com.sryel.bharatcore.manager.SoundManager.play(player, "gui.page-change");
             }
             return;
         }
@@ -271,7 +271,7 @@ public class TagsMenu implements BaseMenu {
                 com.sryel.bharatcore.utils.SchedulerUtil.runSync(() -> {
                     new TagsMenu(player, page + 1, showAll).open();
                 });
-                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
+                com.sryel.bharatcore.manager.SoundManager.play(player, "gui.page-change");
             }
             return;
         }
@@ -289,7 +289,7 @@ public class TagsMenu implements BaseMenu {
             BharatCore.getInstance().getTagsManager().equip(player.getUniqueId(), tagId);
             com.sryel.bharatcore.listeners.JoinLeaveListener.updateTabName(player);
             CC.send(player, "<success>You have successfully equipped a new tag!");
-            player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 2f);
+            com.sryel.bharatcore.manager.SoundManager.play(player, "gui.success");
             com.sryel.bharatcore.utils.SchedulerUtil.runSync(this::open);
         } else {
             if (tagNode.contains("price") && BharatCore.getInstance().isModuleEnabled("coinshop")) {
@@ -319,32 +319,32 @@ public class TagsMenu implements BaseMenu {
                 });
             } else {
                 CC.send(player, "<error>You do not have permission to equip this tag!");
-                player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                com.sryel.bharatcore.manager.SoundManager.play(player, "gui.denied");
             }
         }
     }
 
     private void openBedrockForm() {
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Tags Selector");
+            .title(CC.toBedrock("Tags Selector"));
 
         ConfigurationSection tagsSection = config.getConfigurationSection("tags");
         List<String> rawTags = tagsSection != null ? new ArrayList<>(tagsSection.getKeys(false)) : new ArrayList<>();
         List<String> filteredTags = new ArrayList<>();
 
         for (String tagId : rawTags) {
-            ConfigurationSection tagNode = tagsSection.getConfigurationSection(tagId);
-            if (tagNode == null) continue;
-            if (showAll || hasPermission(player, tagId, tagNode)) {
+            ConfigurationSection internTag = tagsSection.getConfigurationSection(tagId);
+            if (internTag == null) continue;
+            if (showAll || hasPermission(player, tagId, internTag)) {
                 filteredTags.add(tagId);
             }
         }
 
-        form.content("Equip or purchase chat tags." + (showAll ? "\nShowing all tags." : "\nShowing unlocked tags."));
+        form.content(CC.toBedrock("Equip or purchase chat tags." + (showAll ? "\nShowing all tags." : "\nShowing unlocked tags.")));
         
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("<error>[x] Clear Tag");
+        form.button(CC.toBedrock("<error>[x] Clear Tag"));
         actions.add(() -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
                 BharatCore.getInstance().getTagsManager().unequip(player.getUniqueId());
@@ -354,7 +354,7 @@ public class TagsMenu implements BaseMenu {
             });
         });
 
-        form.button(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Tags");
+        form.button(CC.toBedrock(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Tags"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> new TagsMenu(player, 1, !showAll).open()));
 
         String equippedTagId = BharatCore.getInstance().getTagsManager().getEquipped(player.getUniqueId());
@@ -367,12 +367,12 @@ public class TagsMenu implements BaseMenu {
             String displayName = CC.stripAll(tagNode.getString("name", tagId + " Tag"));
             
             if (isEquipped) {
-                form.button("<success>[E] " + displayName + "\n<neutral>Equipped");
+                form.button(CC.toBedrock("<success>[E] " + displayName + "\n<neutral>Equipped"));
             } else if (hasPerm) {
-                form.button("<success>[✔] " + displayName + "\n<neutral>Unlocked");
+                form.button(CC.toBedrock("<success>[✔] " + displayName + "\n<neutral>Unlocked"));
             } else {
                 int price = tagNode.getInt("price", 0);
-                form.button(displayName + "\n<primary>Price: " + price + " Coins");
+                form.button(CC.toBedrock(displayName + "\n<primary>Price: " + price + " Coins"));
             }
 
             actions.add(() -> {

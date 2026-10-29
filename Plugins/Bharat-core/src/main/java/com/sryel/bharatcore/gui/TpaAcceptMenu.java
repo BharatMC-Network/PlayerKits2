@@ -46,10 +46,10 @@ public class TpaAcceptMenu implements BaseMenu {
         String msg = (req != null && req.type == TpaManager.Type.HERE) ? "wants YOU to teleport to THEM" : "wants to teleport to YOU";
 
         org.geysermc.cumulus.form.ModalForm.Builder form = org.geysermc.cumulus.form.ModalForm.builder()
-            .title("Teleport Request")
-            .content("<warning>" + requester.getName() + " §r" + msg + "\n\nThey are currently " + (requester.isFlying() ? "Flying" : "Walking") + ".")
-            .button1("<success>ACCEPT")
-            .button2("<error>DENY");
+            .title(CC.toBedrock("Teleport Request"))
+            .content(CC.toBedrock("<warning>" + requester.getName() + "</warning> " + msg + "\n\nThey are currently " + (requester.isFlying() ? "Flying" : "Walking") + "."))
+            .button1(CC.toBedrock("<success>ACCEPT"))
+            .button2(CC.toBedrock("<error>DENY"));
 
         form.validResultHandler((f, response) -> {
             if (response.clickedFirst()) {

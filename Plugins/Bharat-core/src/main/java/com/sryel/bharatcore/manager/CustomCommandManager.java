@@ -54,7 +54,7 @@ public class CustomCommandManager {
             // Register the command
             plugin.registerCommand(commandName, (sender, command, label, args) -> {
                 if (!(sender instanceof Player)) {
-                    sender.sendMessage("This command can only be executed by players.");
+                    CC.send(sender, "<error>This command can only be executed by players.");
                     return true;
                 }
 

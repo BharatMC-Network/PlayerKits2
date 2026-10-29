@@ -26,7 +26,13 @@ public class PinataConfigManager {
 
     public void reloadConfig() {
         if (configFile == null) {
-            configFile = new File(plugin.getDataFolder(), "pinata.yml");
+            configFile = new File(plugin.getDataFolder(), "vote.yml");
+            if (!configFile.exists()) {
+                File legacy = new File(plugin.getDataFolder(), "pinata.yml");
+                if (legacy.exists()) {
+                    configFile = legacy;
+                }
+            }
         }
         config = YamlConfiguration.loadConfiguration(configFile);
     }
@@ -40,10 +46,15 @@ public class PinataConfigManager {
 
     public void saveDefaultConfig() {
         if (configFile == null) {
-            configFile = new File(plugin.getDataFolder(), "pinata.yml");
-        }
-        if (!configFile.exists()) {
-            plugin.saveResource("pinata.yml", false);
+            configFile = new File(plugin.getDataFolder(), "vote.yml");
+            if (!configFile.exists()) {
+                File legacy = new File(plugin.getDataFolder(), "pinata.yml");
+                if (legacy.exists()) {
+                    configFile = legacy;
+                } else {
+                    plugin.saveResource("vote.yml", false);
+                }
+            }
         }
     }
 

@@ -504,7 +504,7 @@ public class PerkCommands implements Listener {
             
             if (repairedAny) {
                 CC.send(p, "<success>All your items have been repaired!");
-                p.playSound(p.getLocation(), Sound.BLOCK_ANVIL_USE, 1.0f, 1.0f);
+                com.sryel.bharatcore.manager.SoundManager.play(p, "perks.repair");
             } else {
                 CC.send(p, "<error>You don't have any items that need repairing.");
             }
@@ -533,7 +533,7 @@ public class PerkCommands implements Listener {
         damageable.setDamage(0);
         item.setItemMeta(meta);
         CC.send(p, plugin.getConfig().getString("perk-settings.repair-success", "&bPERKS <primary>• <neutral>Your item has been <success>repaired<neutral>."));
-        p.playSound(p.getLocation(), Sound.BLOCK_ANVIL_USE, 1.0f, 1.0f);
+        com.sryel.bharatcore.manager.SoundManager.play(p, "perks.repair");
     }
 
     // ──────────────────────────────────────────────────────────────────────────

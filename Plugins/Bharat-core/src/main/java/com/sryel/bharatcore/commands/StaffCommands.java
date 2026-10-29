@@ -68,6 +68,21 @@ public class StaffCommands {
         CC.send(sender, "<secondary>STAFF <color:#666666>• <gray>Vanish " + status + " <gray>for <secondary>" + p.getName());
     }
 
+    @Command("vanish auto")
+    @CommandPermission("bharatcore.staff.vanish")
+    @Description("Toggle whether you automatically vanish when joining the server")
+    public void autoVanish(Player sender, @Optional String state) {
+        if (state == null) {
+            plugin.getStaffManager().toggleAutoVanishPreference(sender);
+        } else if (state.equalsIgnoreCase("enable") || state.equalsIgnoreCase("on") || state.equalsIgnoreCase("true")) {
+            plugin.getStaffManager().setAutoVanishPreference(sender, true);
+        } else if (state.equalsIgnoreCase("disable") || state.equalsIgnoreCase("off") || state.equalsIgnoreCase("false")) {
+            plugin.getStaffManager().setAutoVanishPreference(sender, false);
+        } else {
+            CC.send(sender, "<error>Usage: /vanish auto [enable|disable]");
+        }
+    }
+
 
 
     @Command("flyspeed")

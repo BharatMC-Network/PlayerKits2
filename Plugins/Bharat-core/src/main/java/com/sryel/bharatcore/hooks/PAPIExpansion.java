@@ -449,6 +449,15 @@ public class PAPIExpansion extends PlaceholderExpansion implements Relational {
             }
         }
 
+        // Support %bharatcore_coins%, %bharatcore_balance%, %bharatcore_bmc_coins%
+        String lowerId = identifier.toLowerCase();
+        if (lowerId.equals("coins") || lowerId.equals("balance") || lowerId.equals("amount")
+                || lowerId.equals("bmc_coins") || lowerId.equals("bmc_balance")
+                || lowerId.equals("coins_formatted") || lowerId.equals("balance_formatted")) {
+            String param = lowerId.startsWith("bmc_") ? lowerId.substring(4) : lowerId;
+            return new com.sryel.bharatcore.hooks.BMCPlaceholderExpansion(plugin, "bmc").onRequest(offlinePlayer, param);
+        }
+
         return null;
     }
 

@@ -26,6 +26,9 @@ import java.util.List;
 public class VoteModule implements Listener, CommandExecutor, TabCompleter {
 
     private final BharatCore plugin;
+    private org.bukkit.configuration.file.FileConfiguration voteConfig;
+    private java.io.File voteFile;
+
     private boolean enabled;
     private boolean commandsEnabled;
     private boolean remindersEnabled;
@@ -37,10 +40,16 @@ public class VoteModule implements Listener, CommandExecutor, TabCompleter {
     }
 
     public void reload() {
-        this.enabled = plugin.getConfig().getBoolean("modules.vote.enabled", true);
-        this.commandsEnabled = plugin.getConfig().getBoolean("modules.vote.submodules.commands", true);
-        this.remindersEnabled = plugin.getConfig().getBoolean("modules.vote.submodules.reminders", true);
-        this.partyEnabled = plugin.getConfig().getBoolean("modules.vote.submodules.party", true);
+        this.voteFile = new java.io.File(plugin.getDataFolder(), "vote.yml");
+        if (!voteFile.exists()) {
+            plugin.saveResource("vote.yml", false);
+        }
+        this.voteConfig = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(voteFile);
+
+        this.enabled = voteConfig.getBoolean("vote.enabled", plugin.getConfig().getBoolean("modules.vote.enabled", true));
+        this.commandsEnabled = voteConfig.getBoolean("vote.submodules.commands", plugin.getConfig().getBoolean("modules.vote.submodules.commands", true));
+        this.remindersEnabled = voteConfig.getBoolean("vote.submodules.reminders", plugin.getConfig().getBoolean("modules.vote.submodules.reminders", true));
+        this.partyEnabled = voteConfig.getBoolean("vote.submodules.party", plugin.getConfig().getBoolean("modules.vote.submodules.party", true));
     }
 
     public void enable() {
@@ -98,8 +107,13 @@ public class VoteModule implements Listener, CommandExecutor, TabCompleter {
 
         // Player /vote command
         List<String> links = null;
-        if (plugin.getStoreMessageManager() != null) {
-            links = plugin.getStoreMessageManager().getStringList("vote.link");
+        if (voteConfig != null) {
+            links = voteConfig.getStringList("vote.links");
+        }
+        if (links == null || links.isEmpty()) {
+            if (plugin.getStoreMessageManager() != null) {
+                links = plugin.getStoreMessageManager().getStringList("vote.link");
+            }
         }
         if (links == null || links.isEmpty()) {
             links = plugin.getConfig().getStringList("modules.vote.links");
@@ -126,10 +140,13 @@ public class VoteModule implements Listener, CommandExecutor, TabCompleter {
 
         Player player = event.getPlayer();
         String playerName = player.getName();
-        long delaySeconds = plugin.getConfig().getLong("modules.vote.reminders.delay-seconds", 15L);
+        long delaySeconds = voteConfig != null ? voteConfig.getLong("vote.reminders.delay-seconds", 15L) : plugin.getConfig().getLong("modules.vote.reminders.delay-seconds", 15L);
 
         // Schedule async query via Redis or internal HTTP
-        plugin.getServer().getScheduler().runTaskLaterAsynchronously(plugin, () -> {
+        com.sryel.bharatcore.utils.SchedulerUtil.runAsync(() -> {
+            try {
+                Thread.sleep(Math.max(1, delaySeconds) * 1000L);
+            } catch (InterruptedException ignored) {}
             if (!player.isOnline()) return;
 
             // Query vote status via Redis (compatible with existing backend)
@@ -140,7 +157,7 @@ public class VoteModule implements Listener, CommandExecutor, TabCompleter {
                 query.addProperty("server", plugin.getConfig().getString("server-name", "unknown"));
                 plugin.getRedisManager().publishRaw("bharatmc:vote:query", query.toString());
             }
-        }, delaySeconds * 20L);
+        });
     }
 
     public void handleVoteStatusResponse(String playerName, JsonObject data) {
@@ -157,8 +174,14 @@ public class VoteModule implements Listener, CommandExecutor, TabCompleter {
 
         if (sitesLeft <= 0) return; // Already voted on all sites today!
 
-        List<String> messages = plugin.getConfig().getStringList("modules.vote.reminders.message");
-        if (messages.isEmpty()) {
+        List<String> messages = null;
+        if (voteConfig != null) {
+            messages = voteConfig.getStringList("vote.reminders.message");
+        }
+        if (messages == null || messages.isEmpty()) {
+            messages = plugin.getConfig().getStringList("modules.vote.reminders.message");
+        }
+        if (messages == null || messages.isEmpty()) {
             CC.send(player, "");
             CC.send(player, "<#00d2ff><bold>VOTE REMINDER</bold>");
             CC.send(player, "<white>You have voted <#00d2ff>" + votedToday + "/" + totalSites + "<white> times today!");

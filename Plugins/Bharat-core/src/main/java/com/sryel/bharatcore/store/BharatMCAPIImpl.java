@@ -37,8 +37,19 @@ public class BharatMCAPIImpl implements BharatMCAPI {
     @Override
     public CompletableFuture<Double> getBalance(String username) {
         return apiClient.getPlayerBalance(username).thenApply(json -> {
-            if (json != null && json.has("coins")) {
-                return json.get("coins").getAsDouble();
+            if (json != null) {
+                if (json.has("coins")) {
+                    return json.get("coins").getAsDouble();
+                } else if (json.has("balance")) {
+                    return json.get("balance").getAsDouble();
+                } else if (json.has("data") && json.get("data").isJsonObject()) {
+                    com.google.gson.JsonObject data = json.getAsJsonObject("data");
+                    if (data.has("balance")) {
+                        return data.get("balance").getAsDouble();
+                    } else if (data.has("coins")) {
+                        return data.get("coins").getAsDouble();
+                    }
+                }
             }
             return 0.0;
         });
@@ -53,7 +64,14 @@ public class BharatMCAPIImpl implements BharatMCAPI {
     public CompletableFuture<TransactionResult> giveCoins(String username, double amount, String description) {
         return apiClient.modifyCoins("give", username, amount, description).thenApply(res -> {
             if (res != null && res.has("success") && res.get("success").getAsBoolean()) {
-                double newBal = res.has("newBalance") ? res.get("newBalance").getAsDouble() : 0.0;
+                double newBal = 0.0;
+                if (res.has("newBalance")) {
+                    newBal = res.get("newBalance").getAsDouble();
+                } else if (res.has("balance")) {
+                    newBal = res.get("balance").getAsDouble();
+                } else if (res.has("data") && res.get("data").isJsonObject() && res.getAsJsonObject("data").has("balanceAfter")) {
+                    newBal = res.getAsJsonObject("data").get("balanceAfter").getAsDouble();
+                }
                 return new TransactionResult(true, "Success", newBal, amount, UUID.randomUUID().toString());
             }
             return new TransactionResult(false, res != null && res.has("message") ? res.get("message").getAsString() : "Failed", 0.0, amount, null);
@@ -69,7 +87,14 @@ public class BharatMCAPIImpl implements BharatMCAPI {
     public CompletableFuture<TransactionResult> takeCoins(String username, double amount, String description) {
         return apiClient.modifyCoins("take", username, amount, description).thenApply(res -> {
             if (res != null && res.has("success") && res.get("success").getAsBoolean()) {
-                double newBal = res.has("newBalance") ? res.get("newBalance").getAsDouble() : 0.0;
+                double newBal = 0.0;
+                if (res.has("newBalance")) {
+                    newBal = res.get("newBalance").getAsDouble();
+                } else if (res.has("balance")) {
+                    newBal = res.get("balance").getAsDouble();
+                } else if (res.has("data") && res.get("data").isJsonObject() && res.getAsJsonObject("data").has("balanceAfter")) {
+                    newBal = res.getAsJsonObject("data").get("balanceAfter").getAsDouble();
+                }
                 return new TransactionResult(true, "Success", newBal, amount, UUID.randomUUID().toString());
             }
             return new TransactionResult(false, res != null && res.has("message") ? res.get("message").getAsString() : "Failed", 0.0, amount, null);

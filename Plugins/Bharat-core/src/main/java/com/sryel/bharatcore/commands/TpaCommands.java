@@ -157,16 +157,16 @@ public class TpaCommands {
             }
         } else {
             // Check Database for cross-server
-            plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
+            com.sryel.bharatcore.utils.SchedulerUtil.runAsync(() -> {
                 java.util.UUID targetUuid = plugin.getDatabaseManager().getUUIDFromName(targetName);
                 if (targetUuid == null) {
-                    plugin.getServer().getScheduler().runTask(plugin, () -> {
+                    com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(sender, () -> {
                         CC.send(sender, "<error>Player not found.");
                     });
                     return;
                 }
 
-                plugin.getServer().getScheduler().runTask(plugin, () -> {
+                com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(sender, () -> {
                     if (tpaManager.isOnCooldown(sender.getUniqueId())) {
                         CC.send(sender, "<error>Please wait a moment before sending another request.");
                         return;

@@ -154,11 +154,26 @@ public class StoreModule implements CommandExecutor, TabCompleter {
         }
 
         coinApiClient.getPlayerBalance(targetName).thenAccept(json -> {
-            if (json == null || !json.has("coins")) {
+            Double coins = null;
+            if (json != null) {
+                if (json.has("coins")) {
+                    coins = json.get("coins").getAsDouble();
+                } else if (json.has("balance")) {
+                    coins = json.get("balance").getAsDouble();
+                } else if (json.has("data") && json.get("data").isJsonObject()) {
+                    com.google.gson.JsonObject data = json.getAsJsonObject("data");
+                    if (data.has("balance")) {
+                        coins = data.get("balance").getAsDouble();
+                    } else if (data.has("coins")) {
+                        coins = data.get("coins").getAsDouble();
+                    }
+                }
+            }
+
+            if (coins == null) {
                 CC.send(sender, "<error>Could not retrieve balance. Player may not be registered on the web store.");
                 return;
             }
-            double coins = json.get("coins").getAsDouble();
             if (plugin.getStoreMessageManager() != null) {
                 java.util.Map<String, String> ph = new java.util.HashMap<>();
                 ph.put("%bmc_balance%", String.valueOf((int) Math.round(coins)));

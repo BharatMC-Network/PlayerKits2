@@ -1,0 +1,217 @@
+# ==============================================================================
+#                  BharatCore Unified Sounds Configuration
+# ==============================================================================
+# Master control to toggle ALL sounds in BharatCore at once:
+#   enabled: true / false
+#
+# Sound Structure for each trigger:
+#   enabled: true / false     - Whether this specific sound will trigger
+#   sound: "SOUND_NAME"       - Bukkit Sound Enum or Minecraft 1.21 Resource Key
+#   volume: 1.0               - Float between 0.0 and 2.0 (Sound loudness/distance)
+#   pitch: 1.0                - Float between 0.5 and 2.0 (Pitch/Frequency of sound)
+#
+# 🔗 Complete Reference for all 1.21 Sound Names:
+#    Official Paper/Bukkit Sound Javadocs:
+#    https://jd.papermc.io/paper/1.21/org/bukkit/Sound.html
+#
+#    Official Minecraft Wiki Sound List:
+#    https://minecraft.wiki/w/Sounds.json
+# ==============================================================================
+
+# Global Master Toggle: Set to false to disable ALL sounds dispatched by BharatCore
+enabled: true
+
+# ------------------------------------------------------------------------------
+# 💬 Chat & Social Sounds
+# ------------------------------------------------------------------------------
+chat:
+  # Trigger: When a player is tagged in chat with @Player
+  mention:
+    enabled: true
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    volume: 1.0
+    pitch: 1.5
+
+  # Trigger: When a player receives a private message (/msg, /tell, /r)
+  direct-message-received:
+    enabled: true
+    sound: "BLOCK_NOTE_BLOCK_CHIME"
+    volume: 1.0
+    pitch: 1.2
+
+  # Trigger: When a player sends a private message
+  direct-message-sent:
+    enabled: true
+    sound: "UI_BUTTON_CLICK"
+    volume: 0.8
+    pitch: 1.0
+
+# ------------------------------------------------------------------------------
+# 🖥️ GUI & Menu Interactions
+# ------------------------------------------------------------------------------
+gui:
+  # Trigger: Standard button click in any BharatCore GUI menu
+  click:
+    enabled: true
+    sound: "UI_BUTTON_CLICK"
+    volume: 1.0
+    pitch: 1.0
+
+  # Trigger: Successfully purchasing, unlocking, or equipping a cosmetic / item
+  success:
+    enabled: true
+    sound: "ENTITY_PLAYER_LEVELUP"
+    volume: 1.0
+    pitch: 2.0
+
+  # Trigger: Action denied, insufficient funds, or locked item clicked
+  denied:
+    enabled: true
+    sound: "ENTITY_VILLAGER_NO"
+    volume: 1.0
+    pitch: 1.0
+
+  # Trigger: Flipping between menu pages or opening submenus
+  page-change:
+    enabled: true
+    sound: "ITEM_BOOK_PAGE_TURN"
+    volume: 0.9
+    pitch: 1.0
+
+  # Trigger: Closing a menu or returning to previous screen
+  close:
+    enabled: true
+    sound: "ENTITY_ENDERMAN_TELEPORT"
+    volume: 0.7
+    pitch: 1.2
+
+# ------------------------------------------------------------------------------
+# 🚀 Teleportation & Movement
+# ------------------------------------------------------------------------------
+teleportation:
+  # Trigger: Successfully arriving at Home, Warp, Spawn, or TPA location
+  success:
+    enabled: true
+    sound: "ENTITY_ENDERMAN_TELEPORT"
+    volume: 1.0
+    pitch: 1.0
+
+  # Trigger: Teleport warmup countdown tick (per-second sound)
+  warmup-tick:
+    enabled: true
+    sound: "UI_BUTTON_CLICK"
+    volume: 0.6
+    pitch: 1.3
+
+  # Trigger: Teleport cancelled due to movement or damage
+  warmup-cancelled:
+    enabled: true
+    sound: "ENTITY_VILLAGER_NO"
+    volume: 1.0
+    pitch: 0.8
+
+  # Trigger: Falling into void in safe world and recovered to spawn
+  void-recovery:
+    enabled: true
+    sound: "ENTITY_ENDERMAN_TELEPORT"
+    volume: 1.0
+    pitch: 1.0
+
+  # Trigger: Player throws an Ender Pearl
+  enderpearl-throw:
+    enabled: true
+    sound: "ENTITY_ENDER_PEARL_THROW"
+    volume: 0.7
+    pitch: 1.0
+
+  # Trigger: Player lands/teleports with an Ender Pearl
+  enderpearl-land:
+    enabled: true
+    sound: "ENTITY_ENDERMAN_TELEPORT"
+    volume: 1.0
+    pitch: 1.2
+
+# ------------------------------------------------------------------------------
+# 🛡️ Moderation & Administrative Alerts
+# ------------------------------------------------------------------------------
+moderation:
+  # Trigger: Staff alert received (swear/spam filter triggered, or new /report)
+  staff-alert:
+    enabled: true
+    sound: "BLOCK_NOTE_BLOCK_BELL"
+    volume: 1.0
+    pitch: 1.0
+
+  # Trigger: Player submits a /report successfully
+  report-submitted:
+    enabled: true
+    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    volume: 1.0
+    pitch: 1.0
+
+  # Trigger: Player frozen by staff with /freeze
+  player-frozen:
+    enabled: true
+    sound: "BLOCK_ANVIL_LAND"
+    volume: 1.0
+    pitch: 0.8
+
+  # Trigger: Player imprisoned with /jail
+  player-jailed:
+    enabled: true
+    sound: "ENTITY_LIGHTNING_BOLT_THUNDER"
+    volume: 1.0
+    pitch: 1.0
+
+  # Trigger: Targeted staff alert message to a specific player (/alert)
+  direct-alert:
+    enabled: true
+    sound: "BLOCK_NOTE_BLOCK_BELL"
+    volume: 1.0
+    pitch: 1.0
+
+  # Trigger: Global broadcast to the whole server (/broadcast)
+  broadcast:
+    enabled: true
+    sound: "ENTITY_PLAYER_LEVELUP"
+    volume: 1.0
+    pitch: 2.0
+
+# ------------------------------------------------------------------------------
+# 🎮 Perks & Player Utilities
+# ------------------------------------------------------------------------------
+perks:
+  # Trigger: Executing /repair or /repair all
+  repair:
+    enabled: true
+    sound: "BLOCK_ANVIL_USE"
+    volume: 1.0
+    pitch: 1.0
+
+  # Trigger: Executing /heal or /feed
+  heal:
+    enabled: true
+    sound: "ENTITY_PLAYER_LEVELUP"
+    volume: 0.8
+    pitch: 1.8
+
+  # Trigger: Toggling /nv (Night Vision)
+  night-vision:
+    enabled: true
+    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    volume: 1.0
+    pitch: 1.0
+
+  # Trigger: Running /ping
+  ping:
+    enabled: true
+    sound: "ENTITY_PLAYER_LEVELUP"
+    volume: 0.6
+    pitch: 1.5
+
+  # Trigger: Opening virtual utility menus (/trash, /craft, /ec, etc.)
+  virtual-inventory:
+    enabled: true
+    sound: "BLOCK_CHEST_OPEN"
+    volume: 0.8
+    pitch: 1.0

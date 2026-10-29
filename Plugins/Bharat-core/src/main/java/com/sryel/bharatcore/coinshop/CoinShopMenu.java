@@ -491,23 +491,23 @@ public class CoinShopMenu implements BaseMenu {
             .replace("{page}/{max_page}", "");
             
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title(CC.stripAll(formTitle).trim());
+            .title(CC.toBedrock(formTitle).trim());
 
         String balStr = Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null
             ? PlaceholderAPI.setPlaceholders(player, "%bmc_coins%") : "?";
 
-        form.content("Balance: <warning>" + balStr + " Coins§r\n\nSelect an item to purchase:");
+        form.content(CC.toBedrock("Balance: <warning>" + balStr + " Coins\n\nSelect an item to purchase:"));
         
-        form.button("<error>[<] BACK TO CATEGORIES");
+        form.button(CC.toBedrock("<error>[<] BACK TO CATEGORIES"));
 
         for (CoinShopItem ci : items) {
             boolean owned = isOwned(ci);
-            String coloredName = CC.toLegacy(CC.parseMixed(ci.name()));
+            String coloredName = CC.toBedrock(ci.name());
             
             if (owned) {
-                form.button(coloredName + " <success>[✔]\n<neutral>Owned");
+                form.button(CC.toBedrock(coloredName + " <success>[✔]\n<neutral>Owned"));
             } else {
-                form.button(coloredName + "\n<primary>Price: " + ci.price() + " Coins");
+                form.button(CC.toBedrock(coloredName + "\n<primary>Price: " + ci.price() + " Coins"));
             }
         }
 

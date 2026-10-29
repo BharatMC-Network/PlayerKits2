@@ -56,7 +56,7 @@ public class ReportManager {
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (p.hasPermission("bharatcore.reports.view")) {
                 p.sendMessage(notifyComp);
-                p.playSound(p.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1f);
+                com.sryel.bharatcore.manager.SoundManager.play(p, "moderation.staff-alert");
             }
         }
 
@@ -100,7 +100,7 @@ public class ReportManager {
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (p.hasPermission("bharatcore.helpop.view")) {
                 p.sendMessage(notifyComp);
-                p.playSound(p.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 0.5f, 2f);
+                com.sryel.bharatcore.manager.SoundManager.play(p, "moderation.staff-alert");
             }
         }
 

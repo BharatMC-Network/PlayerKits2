@@ -213,7 +213,7 @@ public class NameColorMenu implements BaseMenu {
             BharatCore.getInstance().getNameColorManager().unequip(player.getUniqueId());
             com.sryel.bharatcore.listeners.JoinLeaveListener.updateTabName(player);
             CC.send(player, "<error>You have unequipped your Name Color!");
-            player.playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
+            com.sryel.bharatcore.manager.SoundManager.play(player, "gui.close");
             com.sryel.bharatcore.utils.SchedulerUtil.runSync(this::open);
             return;
         }
@@ -222,7 +222,7 @@ public class NameColorMenu implements BaseMenu {
             com.sryel.bharatcore.utils.SchedulerUtil.runSync(() -> {
                 new NameColorMenu(player, 1, !showAll).open();
             });
-            player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
+            com.sryel.bharatcore.manager.SoundManager.play(player, "gui.click");
             return;
         }
 
@@ -231,7 +231,7 @@ public class NameColorMenu implements BaseMenu {
                 com.sryel.bharatcore.utils.SchedulerUtil.runSync(() -> {
                     new NameColorMenu(player, page - 1, showAll).open();
                 });
-                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
+                com.sryel.bharatcore.manager.SoundManager.play(player, "gui.page-change");
             }
             return;
         }
@@ -253,7 +253,7 @@ public class NameColorMenu implements BaseMenu {
                 com.sryel.bharatcore.utils.SchedulerUtil.runSync(() -> {
                     new NameColorMenu(player, page + 1, showAll).open();
                 });
-                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
+                com.sryel.bharatcore.manager.SoundManager.play(player, "gui.page-change");
             }
             return;
         }
@@ -268,7 +268,7 @@ public class NameColorMenu implements BaseMenu {
             BharatCore.getInstance().getNameColorManager().equip(player.getUniqueId(), colorId);
             com.sryel.bharatcore.listeners.JoinLeaveListener.updateTabName(player);
             CC.send(player, "<success>You have successfully equipped a new name color!");
-            player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 2f);
+            com.sryel.bharatcore.manager.SoundManager.play(player, "gui.success");
             com.sryel.bharatcore.utils.SchedulerUtil.runSync(this::open);
         } else {
             ConfigurationSection colorsSection = config.getConfigurationSection("name-colors");
@@ -297,7 +297,7 @@ public class NameColorMenu implements BaseMenu {
                 });
             } else {
                 CC.send(player, "<error>You do not have permission to equip this name color!");
-                player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                com.sryel.bharatcore.manager.SoundManager.play(player, "gui.denied");
             }
         }
     }
@@ -316,11 +316,11 @@ public class NameColorMenu implements BaseMenu {
             }
         }
 
-        form.content("Equip or purchase name colors." + (showAll ? "\nShowing all colors." : "\nShowing unlocked colors."));
+        form.content(CC.toBedrock("Equip or purchase name colors." + (showAll ? "\nShowing all colors." : "\nShowing unlocked colors.")));
         
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("<error>[x] Clear Name Color");
+        form.button(CC.toBedrock("<error>[x] Clear Name Color"));
         actions.add(() -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
                 BharatCore.getInstance().getNameColorManager().unequip(player.getUniqueId());
@@ -330,7 +330,7 @@ public class NameColorMenu implements BaseMenu {
             });
         });
 
-        form.button(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Colors");
+        form.button(CC.toBedrock(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Colors"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> new NameColorMenu(player, 1, !showAll).open()));
 
         String equippedId = BharatCore.getInstance().getNameColorManager().getEquipped(player.getUniqueId());
@@ -346,12 +346,12 @@ public class NameColorMenu implements BaseMenu {
             String displayName = CC.stripAll(colorNode.getString("name", tagString + player.getName()));
             
             if (isEquipped) {
-                form.button("<success>[E] " + displayName + "\n<neutral>Equipped");
+                form.button(CC.toBedrock("<success>[E] " + displayName + "\n<neutral>Equipped"));
             } else if (hasPerm) {
-                form.button("<success>[✔] " + displayName + "\n<neutral>Unlocked");
+                form.button(CC.toBedrock("<success>[✔] " + displayName + "\n<neutral>Unlocked"));
             } else {
                 int price = colorNode.getInt("price", 0);
-                form.button(displayName + "\n<primary>Price: " + price + " Coins");
+                form.button(CC.toBedrock(displayName + "\n<primary>Price: " + price + " Coins"));
             }
 
             actions.add(() -> {

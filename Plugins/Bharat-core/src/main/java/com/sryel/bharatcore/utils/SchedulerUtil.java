@@ -182,7 +182,7 @@ public class SchedulerUtil {
             runEntityTask(player, () -> {
                 player.teleport(target);
                 player.sendActionBar(CC.parseMixed("<#00fbff>✔ Teleported to team home!"));
-                player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
+                com.sryel.bharatcore.manager.SoundManager.play(player, "teleportation.success");
             });
         }
 

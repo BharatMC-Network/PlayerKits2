@@ -207,8 +207,8 @@ public class WarpsMenu implements BaseMenu {
 
     private void openBedrockForm() {
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Server Warps")
-            .content("Select a warp to teleport.");
+            .title(CC.toBedrock("Server Warps"))
+            .content(CC.toBedrock("Select a warp to teleport."));
 
         List<String> warpNames = new ArrayList<>(BharatCore.getInstance().getWarpsManager().getWarpNames());
         java.util.List<Runnable> actions = new java.util.ArrayList<>();
@@ -236,7 +236,7 @@ public class WarpsMenu implements BaseMenu {
                 displayName = CC.stripAll(cfg.getString("default-warp-item.display_name", cfg.getString("default-warp-item.name", warpName)).replace("{name}", warpName));
             }
 
-            form.button("<warning>" + displayName);
+            form.button(CC.toBedrock("<warning>" + displayName));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                 Location loc = BharatCore.getInstance().getWarpsManager().getWarp(warpName);
                 if (loc != null) {

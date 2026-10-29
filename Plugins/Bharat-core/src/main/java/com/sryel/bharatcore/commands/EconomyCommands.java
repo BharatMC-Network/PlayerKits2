@@ -154,10 +154,10 @@ public class EconomyCommands {
             target.playSound(target.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
         } else {
             // Check Database for cross-server
-            plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
+            com.sryel.bharatcore.utils.SchedulerUtil.runAsync(() -> {
                 java.util.UUID targetUuid = plugin.getDatabaseManager().getUUIDFromName(targetName);
                 if (targetUuid == null) {
-                    plugin.getServer().getScheduler().runTask(plugin, () -> {
+                    com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(sender, () -> {
                         CC.send(sender, "<error>Player not found.");
                         sender.playSound(sender.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
                     });

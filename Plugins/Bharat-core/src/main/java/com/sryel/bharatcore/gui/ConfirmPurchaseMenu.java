@@ -90,7 +90,7 @@ public class ConfirmPurchaseMenu implements BaseMenu {
                 String label = itemCfg.getString("name");
                 String rawMsg = cfg.getString("bought-text", "Bought {label}").replace("{label}", label).replace("{price}", String.valueOf(price));
                 CC.send(owner, rawMsg);
-                owner.sendActionBar(CC.translate(rawMsg));
+                CC.sendActionBar(owner, rawMsg);
                 
                 // Sound
                 float successVol = (float) cfg.getDouble("sounds.success-volume", 0.5);
@@ -100,7 +100,7 @@ public class ConfirmPurchaseMenu implements BaseMenu {
                 new ShardShopMenu(owner).open();
             } else {
                 CC.send(owner, cfg.getString("not-enough-shards", "<error>Not enough shards."));
-                owner.sendActionBar(CC.translate(cfg.getString("not-enough-shards", "<error>Not enough shards.")));
+                CC.sendActionBar(owner, cfg.getString("not-enough-shards", "<error>Not enough shards."));
                 float failVol = (float) cfg.getDouble("sounds.failure-volume", 0.5);
                 owner.playSound(owner.getLocation(), CC.getSound(cfg.getString("sounds.failure", "ENTITY_VILLAGER_NO"), null), failVol, 1f);
                 new ShardShopMenu(owner).open();
@@ -125,10 +125,10 @@ public class ConfirmPurchaseMenu implements BaseMenu {
         double price = itemCfg.getDouble("price");
 
         org.geysermc.cumulus.form.ModalForm.Builder form = org.geysermc.cumulus.form.ModalForm.builder()
-            .title("Confirm Purchase")
-            .content("Are you sure you want to buy " + itemName + " for " + price + " Shards?")
-            .button1("<success>CONFIRM")
-            .button2("<error>CANCEL");
+            .title(CC.toBedrock("Confirm Purchase"))
+            .content(CC.toBedrock("Are you sure you want to buy " + itemName + " for " + price + " Shards?"))
+            .button1(CC.toBedrock("<success>CONFIRM"))
+            .button2(CC.toBedrock("<error>CANCEL"));
 
         form.validResultHandler((f, response) -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
@@ -143,7 +143,7 @@ public class ConfirmPurchaseMenu implements BaseMenu {
 
                         String rawMsg = cfg.getString("bought-text", "Bought {label}").replace("{label}", itemCfg.getString("name")).replace("{price}", String.valueOf(price));
                         CC.send(owner, rawMsg);
-                        owner.sendActionBar(CC.translate(rawMsg));
+                        CC.sendActionBar(owner, rawMsg);
                         
                         float successVol = (float) cfg.getDouble("sounds.success-volume", 0.5);
                         owner.playSound(owner.getLocation(), CC.getSound(cfg.getString("sounds.success", "ENTITY_EXPERIENCE_ORB_PICKUP"), null), successVol, 1f);
@@ -151,7 +151,7 @@ public class ConfirmPurchaseMenu implements BaseMenu {
                         new ShardShopMenu(owner).open();
                     } else {
                         CC.send(owner, cfg.getString("not-enough-shards", "<error>Not enough shards."));
-                        owner.sendActionBar(CC.translate(cfg.getString("not-enough-shards", "<error>Not enough shards.")));
+                        CC.sendActionBar(owner, cfg.getString("not-enough-shards", "<error>Not enough shards."));
                         float failVol = (float) cfg.getDouble("sounds.failure-volume", 0.5);
                         owner.playSound(owner.getLocation(), CC.getSound(cfg.getString("sounds.failure", "ENTITY_VILLAGER_NO"), null), failVol, 1f);
                         new ShardShopMenu(owner).open();

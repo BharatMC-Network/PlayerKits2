@@ -50,6 +50,13 @@ public class PAPIShortExpansion extends PlaceholderExpansion {
             return !tag.isEmpty() ? tag + offlinePlayer.getName() : offlinePlayer.getName();
         }
 
+        // %bc_coins%, %bc_balance%
+        String lowerId = identifier.toLowerCase();
+        if (lowerId.equals("coins") || lowerId.equals("balance") || lowerId.equals("amount")
+                || lowerId.equals("coins_formatted") || lowerId.equals("balance_formatted")) {
+            return new com.sryel.bharatcore.hooks.BMCPlaceholderExpansion(plugin, "bmc").onRequest(offlinePlayer, lowerId);
+        }
+
         return null;
     }
 }

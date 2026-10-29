@@ -166,11 +166,11 @@ public class ShardShopMenu implements BaseMenu {
         YamlConfiguration cfg = BharatCore.getInstance().getConfigManager().shardShopMenuConfig;
         
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title(CC.stripAll(cfg.getString("menu-title", "Shards Shop")));
+            .title(CC.toBedrock(cfg.getString("menu-title", "Shards Shop")));
 
         double balance = BharatCore.getInstance().getShardsManager().getShards(owner.getUniqueId());
         String formattedBalance = BharatCore.getInstance().getShardsManager().format(balance);
-        form.content("Your Balance: " + formattedBalance + " Shards\nSelect an item to purchase:");
+        form.content(CC.toBedrock("Your Balance: <warning>" + formattedBalance + " Shards</warning>\nSelect an item to purchase:"));
 
         java.util.List<Runnable> actions = new java.util.ArrayList<>();
         ConfigurationSection itemsSection = cfg.getConfigurationSection("items");
@@ -183,7 +183,7 @@ public class ShardShopMenu implements BaseMenu {
                 String name = CC.stripAll(itemCfg.getString("name", key));
                 double price = itemCfg.getDouble("price");
                 
-                form.button(name + "\n<neutral>" + price + " Shards");
+                form.button(CC.toBedrock(name + "\n<neutral>" + price + " Shards"));
                 
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(owner, () -> {
                     float volume = (float) cfg.getDouble("sounds.click-volume", 0.5);

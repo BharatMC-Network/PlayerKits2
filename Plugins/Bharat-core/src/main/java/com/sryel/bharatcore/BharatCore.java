@@ -141,37 +141,38 @@ public class BharatCore extends JavaPlugin {
         com.sryel.bharatcore.utils.FloodgateUtil.init();
 
         // --- Premium Startup Banner ---
-        getServer().getConsoleSender().sendMessage(
-                "<neutral>§m                                                                                ");
-        getServer().getConsoleSender().sendMessage(
-                "§4 ██████╗ ██╗  ██╗ █████╗ ██████╗  █████╗ ████████╗      ██████╗  ██████╗ ██████╗ ███████╗");
-        getServer().getConsoleSender().sendMessage(
-                "§4 ██╔══██╗██║  ██║██╔══██╗██╔══██╗██╔══██╗╚══██╔══╝     ██╔════╝ ██╔═══██╗██╔══██╗██╔════╝");
-        getServer().getConsoleSender().sendMessage(
-                "§4 ██████╔╝███████║███████║██████╔╝███████║   ██║        ██║      ██║   ██║██████╔╝█████╗  ");
-        getServer().getConsoleSender().sendMessage(
-                "§4 ██╔══██╗██╔══██║██╔══██║██╔══██║██╔══██║   ██║        ██║      ██║   ██║██╔══██╗██╔══╝  ");
-        getServer().getConsoleSender().sendMessage(
-                "§4 ██████╔╝██║  ██║██║  ██║██║  ██║██║  ██║   ██║        ╚██████╗ ╚██████╔╝██║  ██║███████╗");
-        getServer().getConsoleSender().sendMessage(
-                "§4 ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝         ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝");
-        getServer().getConsoleSender().sendMessage("<highlight>                   Bharat Core Infrastructure <neutral>v"
-                + getPluginMeta().getVersion() + " <neutral>by <highlight>brdshado");
-        getServer().getConsoleSender().sendMessage(
-                "<neutral>§m                                                                                ");
+        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.parseMixed(
+                "<neutral>&m                                                                                "));
+        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.parseMixed(
+                "&4 ██████╗ ██╗  ██╗ █████╗ ██████╗  █████╗ ████████╗      ██████╗  ██████╗ ██████╗ ███████╗"));
+        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.parseMixed(
+                "&4 ██╔══██╗██║  ██║██╔══██╗██╔══██╗██╔══██╗╚══██╔══╝     ██╔════╝ ██╔═══██╗██╔══██╗██╔════╝"));
+        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.parseMixed(
+                "&4 ██████╔╝███████║███████║██████╔╝███████║   ██║        ██║      ██║   ██║██████╔╝█████╗  "));
+        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.parseMixed(
+                "&4 ██╔══██╗██╔══██║██╔══██║██╔══██║██╔══██║   ██║        ██║      ██║   ██║██╔══██╗██╔══╝  "));
+        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.parseMixed(
+                "&4 ██████╔╝██║  ██║██║  ██║██║  ██║██║  ██║   ██║        ╚██████╗ ╚██████╔╝██║  ██║███████╗"));
+        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.parseMixed(
+                "&4 ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝         ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝"));
+        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.parseMixed("<highlight>                   Bharat Core Infrastructure <neutral>v"
+                + getPluginMeta().getVersion() + " <neutral>by <highlight>brdshado"));
+        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.parseMixed(
+                "<neutral>&m                                                                                "));
         getServer().getConsoleSender()
-                .sendMessage(com.sryel.bharatcore.utils.CC.translate("&4  Status: <highlight>Production Ready"));
+                .sendMessage(com.sryel.bharatcore.utils.CC.parseMixed("&4  Status: <highlight>Production Ready"));
         getServer().getConsoleSender()
                 .sendMessage(
                         com.sryel.bharatcore.utils.CC
-                                .translate(
+                                .parseMixed(
                                         "&4  Modules: <highlight>"
                                                 + (getConfig().getConfigurationSection("modules") != null ? getConfig()
                                                         .getConfigurationSection("modules").getKeys(false).size() : 0)
                                                 + " Active"));
-        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.translate(""));
+        getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.parseMixed(""));
 
-        // --- Load Configs ---
+        // --- Load Configs & Sounds ---
+        SoundManager.init(this);
         configManager = new com.sryel.bharatcore.manager.ConfigManager(this);
         themeManager = new com.sryel.bharatcore.manager.ThemeManager(this);
         storeMessageManager = new com.sryel.bharatcore.store.StoreMessageManager(this);
@@ -191,7 +192,9 @@ public class BharatCore extends JavaPlugin {
         commandGuardManager = new com.sryel.bharatcore.manager.CommandGuardManager(this);
         staffManager = new com.sryel.bharatcore.manager.StaffManager(this);
         glowManager = new com.sryel.bharatcore.manager.GlowManager(this);
-        teamManager = new com.sryel.bharatcore.manager.TeamManager(this);
+        if (isModuleEnabled("teams")) {
+            teamManager = new com.sryel.bharatcore.manager.TeamManager(this);
+        }
         afkManager = new com.sryel.bharatcore.manager.AFKManager(this);
         socialManager = new com.sryel.bharatcore.manager.SocialManager(this);
         freezeManager = new com.sryel.bharatcore.manager.FreezeManager(this);
@@ -230,7 +233,6 @@ public class BharatCore extends JavaPlugin {
         this.chatColorManager = new ChatColorManager(this);
         this.shardShopManager = new ShardShopManager(this);
         this.dailyRewardManager = new DailyRewardManager(this);
-        this.economyManager = new EconomyManager(this);
         tpaManager = new com.sryel.bharatcore.manager.TpaManager(this);
         homesManager = new com.sryel.bharatcore.manager.HomesManager(this);
 
@@ -448,9 +450,10 @@ public class BharatCore extends JavaPlugin {
             new com.sryel.bharatcore.hooks.PAPIShardsExpansion(this).register();
             // Override %server_online% to exclude vanished players from count
             new com.sryel.bharatcore.hooks.PAPIServerExpansion(this).register();
-            // Store & Coin placeholders (%bmc_*% and %bharatsync_*%)
+            // Store & Coin placeholders (%bmc_*%, %bharatsync_*%, %coins_*%)
             new com.sryel.bharatcore.hooks.BMCPlaceholderExpansion(this, "bmc").register();
             new com.sryel.bharatcore.hooks.BMCPlaceholderExpansion(this, "bharatsync").register();
+            new com.sryel.bharatcore.hooks.BMCPlaceholderExpansion(this, "coins").register();
         }
 
         // --- LuckPerms Security ---
@@ -1232,8 +1235,8 @@ public class BharatCore extends JavaPlugin {
             if (name.equals("processCallback") || name.equals("processEvent")) {
                 getServer().getConsoleSender()
                         .sendMessage("§4§l[SECURITY FAILURE] Critical class tampering detected in BharatCore!");
-                getServer().getConsoleSender().sendMessage("<error>Injected malicious method: " + name);
-                getServer().getConsoleSender().sendMessage("<error>Shutting down JVM to prevent backdoor execution...");
+                getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.parseMixed("<error>Injected malicious method: " + name));
+                getServer().getConsoleSender().sendMessage(com.sryel.bharatcore.utils.CC.parseMixed("<error>Shutting down JVM to prevent backdoor execution..."));
                 System.exit(1); // Hard crash to protect the host
             }
         }
@@ -1248,7 +1251,7 @@ public class BharatCore extends JavaPlugin {
                 player.getWorld().dropItem(player.getLocation(), drop);
             }
             player.sendMessage(com.sryel.bharatcore.utils.CC
-                    .translate("<error>Your inventory was full! <highlight>Item dropped on the ground."));
+                    .parseMixed("<error>Your inventory was full! <highlight>Item dropped on the ground."));
         }
     }
 }

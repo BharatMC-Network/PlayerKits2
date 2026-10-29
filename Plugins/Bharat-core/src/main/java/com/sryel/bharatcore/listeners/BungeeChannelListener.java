@@ -54,7 +54,7 @@ public class BungeeChannelListener implements Listener {
         Location pendingLoc = pendingTeleports.remove(p.getUniqueId());
         if (pendingLoc != null) {
             // Teleport them slightly after they join so they don't get stuck
-            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            com.sryel.bharatcore.utils.SchedulerUtil.runEntityDelayed(p, () -> {
                 if (p.isOnline()) {
                     p.teleport(pendingLoc);
                     com.sryel.bharatcore.utils.CC.send(p, "<success>Cross-server teleport completed!");

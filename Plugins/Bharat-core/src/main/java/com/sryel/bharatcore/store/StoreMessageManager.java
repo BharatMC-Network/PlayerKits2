@@ -29,9 +29,15 @@ public class StoreMessageManager {
     }
 
     public void load() {
-        this.messagesFile = new File(plugin.getDataFolder(), "store_messages.yml");
+        this.messagesFile = new File(plugin.getDataFolder(), "store.yml");
         if (!messagesFile.exists()) {
-            plugin.saveResource("store_messages.yml", false);
+            // Check legacy store_messages.yml fallback or save store.yml
+            File legacy = new File(plugin.getDataFolder(), "store_messages.yml");
+            if (legacy.exists()) {
+                this.messagesFile = legacy;
+            } else {
+                plugin.saveResource("store.yml", false);
+            }
         }
         this.messagesConfig = YamlConfiguration.loadConfiguration(messagesFile);
     }

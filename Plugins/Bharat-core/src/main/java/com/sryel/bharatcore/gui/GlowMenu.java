@@ -134,13 +134,13 @@ public class GlowMenu implements BaseMenu {
 
     private void openBedrockForm() {
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Glow Selector");
+            .title(CC.toBedrock("Glow Selector"));
 
-        form.content("Equip or purchase player glow colors." + (showAll ? "\nShowing all glows." : "\nShowing unlocked glows."));
+        form.content(CC.toBedrock("Equip or purchase player glow colors." + (showAll ? "\nShowing all glows." : "\nShowing unlocked glows.")));
 
         java.util.List<Runnable> actions = new java.util.ArrayList<>();
 
-        form.button("<error>[x] Disable Glow");
+        form.button(CC.toBedrock("<error>[x] Disable Glow"));
         actions.add(() -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
                 BharatCore.getInstance().getGlowManager().disableGlow(player);
@@ -149,7 +149,7 @@ public class GlowMenu implements BaseMenu {
             });
         });
 
-        form.button(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Glows");
+        form.button(CC.toBedrock(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Glows"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> new GlowMenu(player, !showAll).open()));
 
         ConfigurationSection colorsSection = config.getConfigurationSection("colors");
@@ -169,12 +169,12 @@ public class GlowMenu implements BaseMenu {
                 boolean isCurrent = colorId.equalsIgnoreCase(currentActive);
                 
                 if (isCurrent) {
-                    form.button("<success>[E] " + displayName + "\n<neutral>Equipped");
+                    form.button(CC.toBedrock("<success>[E] " + displayName + "\n<neutral>Equipped"));
                 } else if (hasPerm) {
-                    form.button("<success>[✔] " + displayName + "\n<neutral>Unlocked");
+                    form.button(CC.toBedrock("<success>[✔] " + displayName + "\n<neutral>Unlocked"));
                 } else {
                     int price = node.getInt("price", 0);
-                    form.button(displayName + "\n<primary>Price: " + price + " Coins");
+                    form.button(CC.toBedrock(displayName + "\n<primary>Price: " + price + " Coins"));
                 }
 
                 actions.add(() -> {

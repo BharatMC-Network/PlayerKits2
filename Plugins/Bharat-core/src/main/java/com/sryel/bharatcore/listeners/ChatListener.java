@@ -74,14 +74,18 @@ public class ChatListener implements Listener {
         // --- Team Chat Toggle Support ---
         PlayerProfile senderProfile = plugin.getProfileManager().getProfile(sender.getUniqueId());
         if (senderProfile != null && senderProfile.isTeamChatEnabled()) {
-            com.sryel.bharatcore.model.Team team = plugin.getTeamManager().getTeam(sender.getUniqueId());
-            if (team != null) {
-                event.setCancelled(true);
-                team.broadcast("<#7AFB00>[Team Chat] <white>" + sender.getName() + ": <gray>" + rawMessage);
-                return;
+            if (plugin.getTeamManager() != null) {
+                com.sryel.bharatcore.model.Team team = plugin.getTeamManager().getTeam(sender.getUniqueId());
+                if (team != null) {
+                    event.setCancelled(true);
+                    team.broadcast("<#7AFB00>[Team Chat] <white>" + sender.getName() + ": <gray>" + rawMessage);
+                    return;
+                } else {
+                    senderProfile.setTeamChatEnabled(false);
+                    CC.send(sender, "<error>You are no longer in a team. Team chat disabled.");
+                }
             } else {
                 senderProfile.setTeamChatEnabled(false);
-                CC.send(sender, "<error>You are no longer in a team. Team chat disabled.");
             }
         }
 
@@ -365,11 +369,8 @@ public class ChatListener implements Listener {
             PlayerProfile profile = plugin.getProfileManager().getProfile(target.getUniqueId());
             if (profile != null && profile.isMentionsEnabled()) {
                 try {
-                    // Use Adventure Sound API for better compatibility
-                    target.playSound(net.kyori.adventure.sound.Sound.sound(
-                            net.kyori.adventure.key.Key.key(soundName),
-                            net.kyori.adventure.sound.Sound.Source.PLAYER,
-                            1f, 1f));
+                    // Use unified SoundManager
+                    com.sryel.bharatcore.manager.SoundManager.play(target, "chat.mention");
 
                     target.showTitle(Title.title(
                             Component.empty(),

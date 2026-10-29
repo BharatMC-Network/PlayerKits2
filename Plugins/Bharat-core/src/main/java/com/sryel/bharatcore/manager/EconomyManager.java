@@ -62,7 +62,7 @@ public class EconomyManager {
         }
 
         // Apply Team Eco Boost Multiplier
-        if (!"PAY".equalsIgnoreCase(type) && !"REVERT".equalsIgnoreCase(type) && !"GIVEALL".equalsIgnoreCase(type)) {
+        if (!"PAY".equalsIgnoreCase(type) && !"REVERT".equalsIgnoreCase(type) && !"GIVEALL".equalsIgnoreCase(type) && plugin.getTeamManager() != null) {
             com.sryel.bharatcore.model.Team team = plugin.getTeamManager().getTeam(uuid);
             if (team != null) {
                 com.sryel.bharatcore.model.TeamLevel tl = plugin.getConfigManager().teamLevels.get(team.getLevel());

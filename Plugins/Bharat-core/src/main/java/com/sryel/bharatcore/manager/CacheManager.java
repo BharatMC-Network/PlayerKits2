@@ -21,6 +21,8 @@ public class CacheManager {
     private final Cache<UUID, com.destroystokyo.paper.profile.PlayerProfile> playerProfileCache;
     private final Cache<String, java.awt.image.BufferedImage> skinTextureCache;
 
+    private final Cache<UUID, Boolean> autoVanishPrefCache;
+
     public CacheManager(BharatCore plugin) {
         this.plugin = plugin;
         
@@ -36,6 +38,11 @@ public class CacheManager {
                 
         this.skinTextureCache = Caffeine.newBuilder()
                 .expireAfterWrite(30, TimeUnit.MINUTES)
+                .maximumSize(500)
+                .build();
+
+        this.autoVanishPrefCache = Caffeine.newBuilder()
+                .expireAfterAccess(2, TimeUnit.HOURS)
                 .maximumSize(500)
                 .build();
                 
@@ -58,6 +65,15 @@ public class CacheManager {
         playerRankCache.invalidateAll();
         playerProfileCache.invalidateAll();
         skinTextureCache.invalidateAll();
+        autoVanishPrefCache.invalidateAll();
+    }
+
+    public void cacheAutoVanishPref(UUID uuid, boolean enabled) {
+        autoVanishPrefCache.put(uuid, enabled);
+    }
+
+    public Boolean getCachedAutoVanishPref(UUID uuid) {
+        return autoVanishPrefCache.getIfPresent(uuid);
     }
 
     // --- Skin & Profile Caching ---

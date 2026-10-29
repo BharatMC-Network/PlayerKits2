@@ -68,16 +68,16 @@ public class TeamGUI {
 
     private static void openBedrockNoTeamGUI(Player viewer, BharatCore plugin) {
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("BharatMC Teams")
-            .content("You are not currently in a team.");
+            .title(CC.toBedrock("BharatMC Teams"))
+            .content(CC.toBedrock("You are not currently in a team."));
 
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("§2Create Team\n<neutral>Enter a team name");
+        form.button(CC.toBedrock("§2Create Team\n<neutral>Enter a team name"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
             // Open a Cumulus CustomForm with text input for team name
             org.geysermc.cumulus.form.CustomForm.Builder nameForm = org.geysermc.cumulus.form.CustomForm.builder()
-                .title("Create Team")
+                .title(CC.toBedrock("Create Team"))
                 .input("Team Name", "Enter your team name...", "");
             nameForm.validResultHandler((nf, nResponse) -> {
                 String name = nResponse.asInput();
@@ -90,10 +90,10 @@ public class TeamGUI {
             com.sryel.bharatcore.utils.FloodgateUtil.sendForm(viewer, nameForm.build());
         }));
 
-        form.button("§0View Teams\n<neutral>Browse all teams");
+        form.button(CC.toBedrock("§0View Teams\n<neutral>Browse all teams"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamList(viewer, plugin, 1)));
 
-        form.button("<primary>Top Teams\n<neutral>View Leaderboard");
+        form.button(CC.toBedrock("<primary>Top Teams\n<neutral>View Leaderboard"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamTop(viewer, plugin)));
 
         form.validResultHandler((f, response) -> {
@@ -305,63 +305,62 @@ public class TeamGUI {
         String accStatus = team.isOpen() ? "<success>OPEN" : "<error>INVITE ONLY";
 
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title(team.getName() + " - Team Hub")
-            .content(
-                "Leader: " + leaderName + "\n" +
+            .title(CC.toBedrock(team.getName() + " - Team Hub"))
+            .content(CC.toBedrock("Leader: " + leaderName + "\n" +
                 "Members: " + team.getRoles().size() + " / " + BharatCore.getInstance().getTeamManager().getTotalLimit(team) + "\n" +
                 "Allies: " + team.getAllies().size() + " / " + team.getMaxAllies() + "\n" +
                 "K/D: " + String.format("%.2f", kd) + "\n\n" +
                 team.getDescription() + "\n\n" +
                 "Friendly Fire: " + ffStatus + "\n" +
                 "Access: " + accStatus + "\n\n" +
-                "Choose an action:");
+                "Choose an action:"));
 
         List<Runnable> actions = new ArrayList<>();
 
         // Team List (always)
-        form.button("§1☰ Team List");
+        form.button(CC.toBedrock("§1☰ Team List"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamList(viewer, BharatCore.getInstance(), 1)));
 
         if (isViewerMember) {
             // Homes
-            form.button("§1🏠 Team Homes  <neutral>(" + team.getHomes().size() + "/" + team.getMaxHomes() + ")");
+            form.button(CC.toBedrock("§1🏠 Team Homes  <neutral>(" + team.getHomes().size() + "/" + team.getMaxHomes() + ")"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamHomes(viewer, team)));
 
             // Warps
-            form.button("§1⚡ Team Warps  <neutral>(" + team.getWarps().size() + "/" + team.getMaxWarps() + ")");
+            form.button(CC.toBedrock("§1⚡ Team Warps  <neutral>(" + team.getWarps().size() + "/" + team.getMaxWarps() + ")"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamWarps(viewer, team)));
 
             // Members list (mod+)
             if (isViewerMod) {
-                form.button("§0👥 Members <neutral>(tap to manage)");
+                form.button(CC.toBedrock("§0👥 Members <neutral>(tap to manage)"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockMemberList(viewer, team)));
             }
 
             // Alliances
-            form.button("§2⚔ Alliances  <neutral>(" + team.getAllies().size() + ")");
+            form.button(CC.toBedrock("§2⚔ Alliances  <neutral>(" + team.getAllies().size() + ")"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamAllies(viewer, team)));
 
             // Progression
-            form.button("§1💎 Team Progression");
+            form.button(CC.toBedrock("§1💎 Team Progression"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamProgression(viewer, team)));
 
             // Enderchest
-            form.button("§5📦 Team Enderchest");
+            form.button(CC.toBedrock("§5📦 Team Enderchest"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> viewer.performCommand("team ec")));
 
             // Mailbox
-            form.button("<primary>📫 Team Mailbox");
+            form.button(CC.toBedrock("<primary>📫 Team Mailbox"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openMailbox(viewer, team)));
 
             // Logs (mod+)
             if (isViewerMod) {
-                form.button("<neutral>📜 Team Logs");
+                form.button(CC.toBedrock("<neutral>📜 Team Logs"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamLogs(viewer, team)));
             }
 
             // Invite (mod+)
             if (isViewerMod) {
-                form.button("§0📩 Invite Player");
+                form.button(CC.toBedrock("§0📩 Invite Player"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                     com.sryel.bharatcore.utils.DialogManager.showTextInput(viewer, "Invite Player", "Player Name:", "", (input) -> {
                         viewer.performCommand("team invite " + input);
@@ -371,7 +370,7 @@ public class TeamGUI {
 
             // Rename (leader)
             if (isViewerLeader) {
-                form.button("§0✏ Rename Team");
+                form.button(CC.toBedrock("§0✏ Rename Team"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                     com.sryel.bharatcore.utils.DialogManager.showTextInput(viewer, "Rename Team", "New Team Name:", "", (input) -> {
                         viewer.performCommand("team rename " + input);
@@ -381,7 +380,7 @@ public class TeamGUI {
 
             // Friendly Fire toggle (mod+ only)
             if (isViewerMod) {
-                form.button((team.isFriendlyFire() ? "§2Friendly Fire: ON" : "§4Friendly Fire: OFF") + "  <neutral>[Toggle]");
+                form.button(CC.toBedrock((team.isFriendlyFire() ? "§2Friendly Fire: ON" : "§4Friendly Fire: OFF") + "  <neutral>[Toggle]"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                     team.setFriendlyFire(!team.isFriendlyFire());
                     team.setDirty(true);
@@ -392,7 +391,7 @@ public class TeamGUI {
 
             // Team Access toggle (leader only)
             if (isViewerLeader) {
-                form.button((team.isOpen() ? "§2Access: OPEN" : "§4Access: INVITE ONLY") + "  <neutral>[Toggle]");
+                form.button(CC.toBedrock((team.isOpen() ? "§2Access: OPEN" : "§4Access: INVITE ONLY") + "  <neutral>[Toggle]"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                     team.setOpen(!team.isOpen());
                     team.setDirty(true);
@@ -403,21 +402,21 @@ public class TeamGUI {
 
             // Team Color (leader)
             if (isViewerLeader) {
-                form.button("§5🎨 Team Color");
+                form.button(CC.toBedrock("§5🎨 Team Color"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamColor(viewer, team)));
             }
 
             // Disband / Leave
             if (isViewerLeader) {
-                form.button("§4💣 Disband Team");
+                form.button(CC.toBedrock("§4💣 Disband Team"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openDisbandConfirmation(viewer, team)));
             } else {
-                form.button("§4🚪 Leave Team");
+                form.button(CC.toBedrock("§4🚪 Leave Team"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openDisbandConfirmation(viewer, team)));
             }
         } else {
             // Non-member: alliances viewer only
-            form.button("§2⚔ Alliances");
+            form.button(CC.toBedrock("§2⚔ Alliances"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamAllies(viewer, team)));
         }
 
@@ -433,11 +432,11 @@ public class TeamGUI {
 
     private static void openBedrockMemberList(Player viewer, Team team) {
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Members - " + team.getName())
-            .content("Select a member to manage:");
+            .title(CC.toBedrock("Members - " + team.getName()))
+            .content(CC.toBedrock("Select a member to manage:"));
 
         List<Runnable> actions = new ArrayList<>();
-        form.button("<error>[<] BACK TO TEAM");
+        form.button(CC.toBedrock("<error>[<] BACK TO TEAM"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         for (Map.Entry<UUID, com.sryel.bharatcore.model.TeamRole> entry : team.getRoles().entrySet()) {
@@ -452,7 +451,7 @@ public class TeamGUI {
                             role == com.sryel.bharatcore.model.TeamRole.MODERATOR ? "<warning>⛏ " : "<neutral>";
             String status = online ? "<success>●" : "<error>●";
 
-            form.button(prefix + memberName + " " + status + "\n<neutral>" + role.name());
+            form.button(CC.toBedrock(prefix + memberName + " " + status + "\n<neutral>" + role.name()));
             final UUID finalId = memberId;
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openMemberManager(viewer, team, finalId)));
         }
@@ -471,15 +470,15 @@ public class TeamGUI {
         boolean isLeader = team.getLeader().equals(viewer.getUniqueId());
 
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Allies")
-            .content(alliedLeaders.isEmpty() ? "No allied teams.\nUse '/team ally <name>' to send an ally request." : "Select an ally to view:");
+            .title(CC.toBedrock("Allies"))
+            .content(CC.toBedrock(alliedLeaders.isEmpty() ? "No allied teams.\nUse '/team ally <name>' to send an ally request." : "Select an ally to view:"));
 
         List<Runnable> actions = new ArrayList<>();
-        form.button("<error>[<] BACK TO TEAM");
+        form.button(CC.toBedrock("<error>[<] BACK TO TEAM"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         if (isLeader) {
-            form.button("<success>§lSend Ally Request\n§r<neutral>Click to open input");
+            form.button(CC.toBedrock("<success>§lSend Ally Request\n§r<neutral>Click to open input"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                 com.sryel.bharatcore.utils.DialogManager.showTextInput(viewer, "Send Ally Request", "Target Team Name:", "", (input) -> {
                     viewer.performCommand("team ally " + input);
@@ -491,7 +490,7 @@ public class TeamGUI {
             Team allied = BharatCore.getInstance().getTeamManager().getTeamByLeader(leaderUuid);
             if (allied == null) continue;
 
-            form.button("§b" + allied.getName());
+            form.button(CC.toBedrock("§b" + allied.getName()));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> viewer.performCommand("team info " + allied.getName())));
         }
 
@@ -508,10 +507,10 @@ public class TeamGUI {
         boolean isLeader = team.getLeader().equals(viewer.getUniqueId());
 
         org.geysermc.cumulus.form.ModalForm.Builder form = org.geysermc.cumulus.form.ModalForm.builder()
-            .title(isLeader ? "Confirm Disband" : "Confirm Leave")
-            .content(isLeader ? "<error>Are you SURE you want to disband your team? This cannot be undone!" : "<error>Are you sure you want to leave the team?")
-            .button1("<success>YES, do it")
-            .button2("<error>NO, cancel");
+            .title(CC.toBedrock(isLeader ? "Confirm Disband" : "Confirm Leave"))
+            .content(CC.toBedrock(isLeader ? "<error>Are you SURE you want to disband your team? This cannot be undone!" : "<error>Are you sure you want to leave the team?"))
+            .button1(CC.toBedrock("<success>YES, do it"))
+            .button2(CC.toBedrock("<error>NO, cancel"));
 
         form.validResultHandler((f, response) -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
@@ -1129,24 +1128,24 @@ public class TeamGUI {
         int end = Math.min(start + 18, totalTeams);
 
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Team List (" + finalPage + "/" + pages + ")")
-            .content("Select a team to view their info:");
+            .title(CC.toBedrock("Team List (" + finalPage + "/" + pages + ")"))
+            .content(CC.toBedrock("Select a team to view their info:"));
 
         List<Runnable> actions = new ArrayList<>();
 
         if (finalPage > 1) {
-            form.button("<warning>[<] Previous Page");
+            form.button(CC.toBedrock("<warning>[<] Previous Page"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockTeamList(viewer, plugin, finalPage - 1)));
         }
 
         for (int i = start; i < end; i++) {
             Team t = allTeams.get(i);
-            form.button("§b" + t.getName() + "\n<neutral>Lvl: " + t.getLevel() + " | Members: " + t.getAllMembers().size());
+            form.button(CC.toBedrock("§b" + t.getName() + "\n<neutral>Lvl: " + t.getLevel() + " | Members: " + t.getAllMembers().size()));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, t)));
         }
 
         if (finalPage < pages) {
-            form.button("<warning>Next Page [>]");
+            form.button(CC.toBedrock("<warning>Next Page [>]"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockTeamList(viewer, plugin, finalPage + 1)));
         }
 
@@ -1163,14 +1162,14 @@ public class TeamGUI {
         List<Team> topTeams = plugin.getTeamManager().getTopTeams();
 
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Top Teams")
-            .content("The best teams on the server:");
+            .title(CC.toBedrock("Top Teams"))
+            .content(CC.toBedrock("The best teams on the server:"));
 
         List<Runnable> actions = new ArrayList<>();
 
         int rank = 1;
         for (Team t : topTeams) {
-            form.button("<primary>#" + rank + " §b" + t.getName() + "\n<neutral>Lvl: " + t.getLevel() + " | Kills: " + t.getKills());
+            form.button(CC.toBedrock("<primary>#" + rank + " §b" + t.getName() + "\n<neutral>Lvl: " + t.getLevel() + " | Kills: " + t.getKills()));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> viewer.performCommand("team info " + t.getName())));
             rank++;
             if (rank > 10) break;
@@ -1232,18 +1231,18 @@ public class TeamGUI {
         content.append("<neutral>Homes:   <highlight>").append(team.getMaxHomes()).append("  Extra: ").append(team.getExtraHomes()).append("/").append(maxExtraHomes);
 
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Team Progression")
-            .content(content.toString());
+            .title(CC.toBedrock("Team Progression"))
+            .content(CC.toBedrock(content.toString()));
 
         List<Runnable> actions = new ArrayList<>();
 
         // Back
-        form.button("\u00a7c[<] BACK TO TEAM");
+        form.button(CC.toBedrock("\u00a7c[<] BACK TO TEAM"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         // Level Up (leader only, if not max)
         if (nextLevel != null && isLeader) {
-            form.button("\u00a7a\u00a7lLEVEL UP\n\u00a7r\u00a78Cost: " + nextLevel.getCostShards() + " Shards + $" + nextLevel.getCostEco());
+            form.button(CC.toBedrock("\u00a7a\u00a7lLEVEL UP\n\u00a7r\u00a78Cost: " + nextLevel.getCostShards() + " Shards + $" + nextLevel.getCostEco()));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
                 openBedrockConfirmPurchase(viewer, team, "LEVEL UP", nextLevel.getCostShards() + " Shards + $" + nextLevel.getCostEco(), () -> {
                     viewer.performCommand("team levelup");
@@ -1256,11 +1255,11 @@ public class TeamGUI {
         if (isLeader) {
             // +1 Member Slot
             if (team.getExtraSlots() >= maxExtraMembers) {
-                form.button("\u00a78+1 Member Slot\n\u00a7cMAX REACHED");
+                form.button(CC.toBedrock("\u00a78+1 Member Slot\n\u00a7cMAX REACHED"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
                     CC.send(viewer, "<error>Your team has reached the max extra member slots.")));
             } else {
-                form.button("\u00a7a+1 Member Slot\n\u00a7r\u00a78Cost: " + memberPrice + " Shards");
+                form.button(CC.toBedrock("\u00a7a+1 Member Slot\n\u00a7r\u00a78Cost: " + memberPrice + " Shards"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
                     openBedrockConfirmPurchase(viewer, team, "+1 Member Slot", memberPrice + " Shards from Team Bank", () -> {
                         if (team.withdraw(memberPrice)) {
@@ -1276,7 +1275,7 @@ public class TeamGUI {
             }
 
             // +1 Ally Slot
-            form.button("\u00a7a+1 Ally Slot\n\u00a7r\u00a78Cost: " + allyPrice + " Shards");
+            form.button(CC.toBedrock("\u00a7a+1 Ally Slot\n\u00a7r\u00a78Cost: " + allyPrice + " Shards"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
                 openBedrockConfirmPurchase(viewer, team, "+1 Ally Slot", allyPrice + " Shards from Team Bank", () -> {
                     if (team.withdraw(allyPrice)) {
@@ -1292,11 +1291,11 @@ public class TeamGUI {
 
             // +1 Warp Slot
             if (team.getExtraWarps() >= maxExtraWarps) {
-                form.button("\u00a78+1 Warp Slot\n\u00a7cMAX REACHED");
+                form.button(CC.toBedrock("\u00a78+1 Warp Slot\n\u00a7cMAX REACHED"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
                     CC.send(viewer, "<error>Your team has reached the max extra warps.")));
             } else {
-                form.button("\u00a7a+1 Warp Slot\n\u00a7r\u00a78Cost: " + warpPrice + " Shards");
+                form.button(CC.toBedrock("\u00a7a+1 Warp Slot\n\u00a7r\u00a78Cost: " + warpPrice + " Shards"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
                     openBedrockConfirmPurchase(viewer, team, "+1 Warp Slot", warpPrice + " Shards from Team Bank", () -> {
                         if (team.withdraw(warpPrice)) {
@@ -1313,11 +1312,11 @@ public class TeamGUI {
 
             // +1 Home Slot
             if (team.getExtraHomes() >= maxExtraHomes) {
-                form.button("\u00a78+1 Home Slot\n\u00a7cMAX REACHED");
+                form.button(CC.toBedrock("\u00a78+1 Home Slot\n\u00a7cMAX REACHED"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
                     CC.send(viewer, "<error>Your team has reached the max extra homes.")));
             } else {
-                form.button("\u00a7a+1 Home Slot\n\u00a7r\u00a78Cost: " + homePrice + " Shards");
+                form.button(CC.toBedrock("\u00a7a+1 Home Slot\n\u00a7r\u00a78Cost: " + homePrice + " Shards"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () ->
                     openBedrockConfirmPurchase(viewer, team, "+1 Home Slot", homePrice + " Shards from Team Bank", () -> {
                         if (team.withdraw(homePrice)) {
@@ -1345,10 +1344,10 @@ public class TeamGUI {
     /** Generic buy confirmation modal for Bedrock players. */
     private static void openBedrockConfirmPurchase(Player viewer, Team team, String itemName, String costDisplay, Runnable onConfirm) {
         org.geysermc.cumulus.form.ModalForm.Builder modal = org.geysermc.cumulus.form.ModalForm.builder()
-            .title("Confirm Purchase")
-            .content("Purchase: <highlight>" + itemName + "\n\nCost: <warning>" + costDisplay + "\n\n<neutral>Proceed?")
-            .button1("<success>Buy Now")
-            .button2("<error>Cancel");
+            .title(CC.toBedrock("Confirm Purchase"))
+            .content(CC.toBedrock("Purchase: <highlight>" + itemName + "\n\nCost: <warning>" + costDisplay + "\n\n<neutral>Proceed?"))
+            .button1(CC.toBedrock("<success>Buy Now"))
+            .button2(CC.toBedrock("<error>Cancel"));
 
         modal.validResultHandler((f, response) -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
@@ -1367,21 +1366,21 @@ public class TeamGUI {
         boolean isEmpty = team.getWarps().isEmpty();
 
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Team Warps")
-            .content(isEmpty ? "No warps set yet!\nAs a leader you can set one here." : "Select a warp:");
+            .title(CC.toBedrock("Team Warps"))
+            .content(CC.toBedrock(isEmpty ? "No warps set yet!\nAs a leader you can set one here." : "Select a warp:"));
 
         List<Runnable> actions = new ArrayList<>();
-        form.button("<error>[<] BACK TO TEAM");
+        form.button(CC.toBedrock("<error>[<] BACK TO TEAM"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         // If empty and leader/admin, show a quick "Set Warp Here" button
         if (isEmpty && isLeaderOrCoLeader) {
-            form.button("<success>➕ Set Warp Here");
+            form.button(CC.toBedrock("<success>➕ Set Warp Here"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockSetWarpName(viewer, team)));
         }
 
         for (String warpName : team.getWarps().keySet()) {
-            form.button("§b" + warpName);
+            form.button(CC.toBedrock("§b" + warpName));
             final String finalWarpName = warpName;
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                 if (isLeaderOrCoLeader) {
@@ -1403,14 +1402,14 @@ public class TeamGUI {
 
     private static void openBedrockSetWarpName(Player viewer, Team team) {
         org.geysermc.cumulus.form.ModalForm.Builder modal = org.geysermc.cumulus.form.ModalForm.builder()
-            .title("Set Team Warp")
-            .content("Enter a name for the warp at your current location:")
-            .button1("<success>Set Warp")
-            .button2("<error>Cancel");
+            .title(CC.toBedrock("Set Team Warp"))
+            .content(CC.toBedrock("Enter a name for the warp at your current location:"))
+            .button1(CC.toBedrock("<success>Set Warp"))
+            .button2(CC.toBedrock("<error>Cancel"));
 
         // ModalForm doesn't have text input; use CustomForm for text input
         org.geysermc.cumulus.form.CustomForm.Builder inputForm = org.geysermc.cumulus.form.CustomForm.builder()
-            .title("Set Team Warp")
+            .title(CC.toBedrock("Set Team Warp"))
             .input("Warp Name", "e.g. base, mine, farm", "");
 
         inputForm.validResultHandler((f, response) -> {
@@ -1427,12 +1426,12 @@ public class TeamGUI {
 
     private static void openBedrockManageWarp(Player viewer, Team team, String warpName) {
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Manage Warp")
-            .content("Warp: " + warpName);
+            .title(CC.toBedrock("Manage Warp"))
+            .content(CC.toBedrock("Warp: " + warpName));
 
-        form.button("Teleport");
-        form.button("<error>Delete Warp");
-        form.button("<neutral>Back");
+        form.button(CC.toBedrock("Teleport"));
+        form.button(CC.toBedrock("<error>Delete Warp"));
+        form.button(CC.toBedrock("<neutral>Back"));
 
         form.validResultHandler((f, response) -> {
             int index = response.clickedButtonId();
@@ -1454,21 +1453,21 @@ public class TeamGUI {
         boolean isEmpty = team.getHomes().isEmpty();
 
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Team Homes")
-            .content(isEmpty ? "No homes set yet!\nAs a leader you can set one here." : "Select a home:");
+            .title(CC.toBedrock("Team Homes"))
+            .content(CC.toBedrock(isEmpty ? "No homes set yet!\nAs a leader you can set one here." : "Select a home:"));
 
         List<Runnable> actions = new ArrayList<>();
-        form.button("<error>[<] BACK TO TEAM");
+        form.button(CC.toBedrock("<error>[<] BACK TO TEAM"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         // If empty and leader/admin, show a quick "Set Home Here" button
         if (isEmpty && isLeaderOrCoLeader) {
-            form.button("<success>➕ Set Home Here");
+            form.button(CC.toBedrock("<success>➕ Set Home Here"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockSetHomeName(viewer, team)));
         }
 
         for (String homeName : team.getHomes().keySet()) {
-            form.button("§b" + homeName);
+            form.button(CC.toBedrock("§b" + homeName));
             final String finalHomeName = homeName;
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                 if (isLeaderOrCoLeader) {
@@ -1490,7 +1489,7 @@ public class TeamGUI {
 
     private static void openBedrockSetHomeName(Player viewer, Team team) {
         org.geysermc.cumulus.form.CustomForm.Builder inputForm = org.geysermc.cumulus.form.CustomForm.builder()
-            .title("Set Team Home")
+            .title(CC.toBedrock("Set Team Home"))
             .input("Home Name", "e.g. main, farm, mine", "");
 
         inputForm.validResultHandler((f, response) -> {
@@ -1507,12 +1506,12 @@ public class TeamGUI {
 
     private static void openBedrockManageHome(Player viewer, Team team, String homeName) {
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Manage Home")
-            .content("Home: " + homeName);
+            .title(CC.toBedrock("Manage Home"))
+            .content(CC.toBedrock("Home: " + homeName));
 
-        form.button("Teleport");
-        form.button("<error>Delete Home");
-        form.button("<neutral>Back");
+        form.button(CC.toBedrock("Teleport"));
+        form.button(CC.toBedrock("<error>Delete Home"));
+        form.button(CC.toBedrock("<neutral>Back"));
 
         form.validResultHandler((f, response) -> {
             int index = response.clickedButtonId();
@@ -1531,8 +1530,8 @@ public class TeamGUI {
 
     private static void openBedrockTeamLogs(Player viewer, Team team) {
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Team History")
-            .content("Recent activity:\n");
+            .title(CC.toBedrock("Team History"))
+            .content(CC.toBedrock("Recent activity:\n"));
 
         List<String> logs = team.getLogs();
         int max = Math.min(20, logs.size());
@@ -1540,9 +1539,9 @@ public class TeamGUI {
         for (int i = logs.size() - 1; i >= logs.size() - max; i--) {
             sb.append(logs.get(i)).append("\n");
         }
-        form.content(sb.toString());
+        form.content(CC.toBedrock(sb.toString()));
 
-        form.button("<error>[<] BACK TO TEAM");
+        form.button(CC.toBedrock("<error>[<] BACK TO TEAM"));
 
         form.validResultHandler((f, response) -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team));
@@ -1555,16 +1554,16 @@ public class TeamGUI {
         String[]   names  = {"Red","Orange","Yellow","Lime","Cyan","Blue","Purple","Magenta","White"};
 
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Team Color")
-            .content("Select a chat color for your team:");
+            .title(CC.toBedrock("Team Color"))
+            .content(CC.toBedrock("Select a chat color for your team:"));
 
         List<Runnable> actions = new ArrayList<>();
-        form.button("<error>[<] BACK TO TEAM");
+        form.button(CC.toBedrock("<error>[<] BACK TO TEAM"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         for (int i = 0; i < colors.length; i++) {
             String hex = colors[i];
-            form.button(names[i] + "\n" + hex);
+            form.button(CC.toBedrock(names[i] + "\n" + hex));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                 viewer.performCommand("team setcolor " + hex);
                 openTeamInfo(viewer, team);
@@ -1584,17 +1583,17 @@ public class TeamGUI {
         List<com.sryel.bharatcore.manager.TeamManager.MailboxItem> items = BharatCore.getInstance().getTeamManager().getMailbox(team);
         
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Team Mailbox")
-            .content(items.isEmpty() ? "Your team mailbox is empty." : "Items in mailbox:");
+            .title(CC.toBedrock("Team Mailbox"))
+            .content(CC.toBedrock(items.isEmpty() ? "Your team mailbox is empty." : "Items in mailbox:"));
 
         List<Runnable> actions = new ArrayList<>();
-        form.button("<error>[<] BACK TO TEAM");
+        form.button(CC.toBedrock("<error>[<] BACK TO TEAM"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team)));
 
         for (int i = 0; i < items.size(); i++) {
             com.sryel.bharatcore.manager.TeamManager.MailboxItem item = items.get(i);
             String name = item.item != null && item.item.hasItemMeta() && item.item.getItemMeta().hasDisplayName() ? item.item.getItemMeta().getDisplayName() : (item.item != null ? item.item.getType().name() : "Item");
-            form.button(CC.stripAll(name) + " x" + (item.item != null ? item.item.getAmount() : 1) + "\n<neutral>From: " + item.senderName);
+            form.button(CC.toBedrock(CC.stripAll(name) + " x" + (item.item != null ? item.item.getAmount() : 1) + "\n<neutral>From: " + item.senderName));
             
             final int index = i;
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
@@ -1630,14 +1629,14 @@ public class TeamGUI {
         String memberName = member.getName() != null ? member.getName() : "Unknown";
 
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title(memberName + "'s Stats")
-            .content("§b" + memberName + "'s Statistics:\n\n" +
+            .title(CC.toBedrock(memberName + "'s Stats"))
+            .content(CC.toBedrock("§b" + memberName + "'s Statistics:\n\n" +
                      "<neutral>Mobs Killed: <highlight>" + stats.mobsKilled + "\n" +
                      "<neutral>Blocks Broken: <highlight>" + stats.blocksBroken + "\n" +
                      "<neutral>Blocks Placed: <highlight>" + stats.blocksPlaced + "\n" +
-                     "<neutral>Playtime: <highlight>" + (stats.playtimeSeconds / 3600) + "h " + ((stats.playtimeSeconds % 3600) / 60) + "m");
+                     "<neutral>Playtime: <highlight>" + (stats.playtimeSeconds / 3600) + "h " + ((stats.playtimeSeconds % 3600) / 60) + "m"));
 
-        form.button("<error>[<] BACK");
+        form.button(CC.toBedrock("<error>[<] BACK"));
         
         form.validResultHandler((f, response) -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openTeamInfo(viewer, team));
@@ -1647,21 +1646,21 @@ public class TeamGUI {
 
     private static void openBedrockAdminInspect(Player admin, Team team) {
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Admin Inspect")
-            .content("Inspecting Team: " + team.getName());
+            .title(CC.toBedrock("Admin Inspect"))
+            .content(CC.toBedrock("Inspecting Team: " + team.getName()));
 
         List<Runnable> actions = new ArrayList<>();
         
-        form.button("<error>View Main GUI");
+        form.button(CC.toBedrock("<error>View Main GUI"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(admin, () -> openTeamInfo(admin, team)));
         
-        form.button("<primary>View Mailbox");
+        form.button(CC.toBedrock("<primary>View Mailbox"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(admin, () -> openMailbox(admin, team)));
         
-        form.button("§5View Enderchest");
+        form.button(CC.toBedrock("§5View Enderchest"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(admin, () -> admin.performCommand("team admin ec " + team.getName())));
         
-        form.button("§4Force Disband");
+        form.button(CC.toBedrock("§4Force Disband"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(admin, () -> {
             admin.performCommand("team admin disband " + team.getName());
             admin.closeInventory();
@@ -1685,36 +1684,35 @@ public class TeamGUI {
         boolean online = member.isOnline();
 
         org.geysermc.cumulus.form.SimpleForm.Builder form = org.geysermc.cumulus.form.SimpleForm.builder()
-            .title("Manage " + memberName)
-            .content(
-                "Player: " + memberName + "\n" +
+            .title(CC.toBedrock("Manage " + memberName))
+            .content(CC.toBedrock("Player: " + memberName + "\n" +
                 "Role: " + tRole.name() + "\n" +
                 "Status: " + (online ? "Online" : "Offline") + "\n\n" +
-                "Choose an action:");
+                "Choose an action:"));
 
         List<Runnable> actions = new ArrayList<>();
 
         // View stats
-        form.button("§b📊 View Stats");
+        form.button(CC.toBedrock("§b📊 View Stats"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openMemberStats(viewer, team, targetId)));
 
         if (tRole != com.sryel.bharatcore.model.TeamRole.LEADER) {
             // Promote
-            form.button("<success>⬆ Promote");
+            form.button(CC.toBedrock("<success>⬆ Promote"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                 viewer.performCommand("team promote " + memberName);
                 openBedrockMemberList(viewer, team);
             }));
 
             // Demote
-            form.button("<error>⬇ Demote");
+            form.button(CC.toBedrock("<error>⬇ Demote"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                 viewer.performCommand("team demote " + memberName);
                 openBedrockMemberList(viewer, team);
             }));
 
             // Kick
-            form.button("§4🚫 Kick Member");
+            form.button(CC.toBedrock("§4🚫 Kick Member"));
             actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {
                 viewer.performCommand("team kick " + memberName);
                 openBedrockMemberList(viewer, team);
@@ -1722,13 +1720,13 @@ public class TeamGUI {
 
             // Transfer Leadership (leader only)
             if (isViewerLeader) {
-                form.button("<primary>👑 Transfer Leadership");
+                form.button(CC.toBedrock("<primary>👑 Transfer Leadership"));
                 actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockTransferConfirm(viewer, team, targetId, memberName)));
             }
         }
 
         // Back
-        form.button("<neutral>[<] Back to Members");
+        form.button(CC.toBedrock("<neutral>[<] Back to Members"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> openBedrockMemberList(viewer, team)));
 
         form.validResultHandler((f, response) -> {
@@ -1742,10 +1740,10 @@ public class TeamGUI {
 
     private static void openBedrockTransferConfirm(Player viewer, Team team, UUID targetId, String targetName) {
         org.geysermc.cumulus.form.ModalForm.Builder modal = org.geysermc.cumulus.form.ModalForm.builder()
-            .title("Transfer Leadership")
-            .content("<error>Are you sure you want to transfer leadership to <highlight>" + targetName + "<error>?\n\n<neutral>You will be demoted to Admin. This cannot be easily undone!")
-            .button1("<success>YES, Transfer")
-            .button2("<error>Cancel");
+            .title(CC.toBedrock("Transfer Leadership"))
+            .content(CC.toBedrock("<error>Are you sure you want to transfer leadership to <highlight>" + targetName + "<error>?\n\n<neutral>You will be demoted to Admin. This cannot be easily undone!"))
+            .button1(CC.toBedrock("<success>YES, Transfer"))
+            .button2(CC.toBedrock("<error>Cancel"));
 
         modal.validResultHandler((f, response) -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(viewer, () -> {

@@ -94,7 +94,7 @@ public class BroadcastCommands implements CommandExecutor, TabCompleter {
                 break;
         }
         
-        target.playSound(target.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 1f, 1f);
+        com.sryel.bharatcore.manager.SoundManager.play(target, "moderation.direct-alert");
         CC.send(sender, "<success>Sent " + subType + " alert to " + target.getName() + "!");
     }
 
@@ -134,8 +134,7 @@ public class BroadcastCommands implements CommandExecutor, TabCompleter {
 
     private void playBroadcastSounds() {
         Bukkit.getOnlinePlayers().forEach(p -> {
-            p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 2f);
-            p.playSound(p.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 1f, 1f);
+            com.sryel.bharatcore.manager.SoundManager.play(p, "moderation.broadcast");
         });
     }
 

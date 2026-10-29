@@ -354,11 +354,11 @@ public class ChatColorMenu implements BaseMenu {
             .title("ChatColor Selector");
 
         String displayType = type.equals("colors") ? "Solid Colors" : (type.equals("gradients") ? "Gradients" : "All Types");
-        form.content("Equip or purchase chat colors.\nShowing: " + displayType + (showAll ? "\n(All colors)" : "\n(Unlocked only)"));
+        form.content(CC.toBedrock("Equip or purchase chat colors.\nShowing: " + displayType + (showAll ? "\n(All colors)" : "\n(Unlocked only)")));
         
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("<error>[x] Reset Color");
+        form.button(CC.toBedrock("<error>[x] Reset Color"));
         actions.add(() -> {
             com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> {
                 BharatCore.getInstance().getChatColorManager().unequip(player.getUniqueId());
@@ -371,10 +371,10 @@ public class ChatColorMenu implements BaseMenu {
         else if (type.equals("colors")) next = "gradients";
         else next = "all";
         
-        form.button("<warning>Switch Type");
+        form.button(CC.toBedrock("<warning>Switch Type"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> new ChatColorMenu(player, next, showAll).open()));
 
-        form.button(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Colors");
+        form.button(CC.toBedrock(showAll ? "<success>Show Unlocked Only" : "<warning>Show All Colors"));
         actions.add(() -> com.sryel.bharatcore.utils.SchedulerUtil.runEntityTask(player, () -> new ChatColorMenu(player, "all", !showAll).open()));
 
         String equippedColorId = BharatCore.getInstance().getChatColorManager().getEquipped(player.getUniqueId());
@@ -399,12 +399,12 @@ public class ChatColorMenu implements BaseMenu {
                 String displayName = CC.stripAll(itemCfg.getString("name", colorId));
                 
                 if (colorId.equals(equippedColorId)) {
-                    form.button("<success>[E] " + displayName + "\n<neutral>Equipped");
+                    form.button(CC.toBedrock("<success>[E] " + displayName + "\n<neutral>Equipped"));
                 } else if (unlocked || hasPerm) {
-                    form.button("<success>[✔] " + displayName + "\n<neutral>Unlocked");
+                    form.button(CC.toBedrock("<success>[✔] " + displayName + "\n<neutral>Unlocked"));
                 } else {
                     int price = itemCfg.getInt("price", 0);
-                    form.button(displayName + "\n<primary>Price: " + price + " Coins");
+                    form.button(CC.toBedrock(displayName + "\n<primary>Price: " + price + " Coins"));
                 }
 
                 actions.add(() -> {

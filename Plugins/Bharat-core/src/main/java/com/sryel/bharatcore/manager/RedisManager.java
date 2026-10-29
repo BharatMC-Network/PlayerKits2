@@ -306,7 +306,7 @@ public class RedisManager {
     public void publishMessage(String action, String data) {
         if (!enabled || jedisPool == null) return;
         
-        plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
+        com.sryel.bharatcore.utils.SchedulerUtil.runAsync(() -> {
             try (Jedis jedis = jedisPool.getResource()) {
                 jedis.publish(channel, action + ":" + data);
             } catch (Exception e) {
@@ -318,7 +318,7 @@ public class RedisManager {
     public void publishRaw(String targetChannel, String payload) {
         if (!enabled || jedisPool == null) return;
 
-        plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
+        com.sryel.bharatcore.utils.SchedulerUtil.runAsync(() -> {
             try (Jedis jedis = jedisPool.getResource()) {
                 jedis.publish(targetChannel, payload);
             } catch (Exception e) {
@@ -504,7 +504,7 @@ public class RedisManager {
      * This tells the backend this server is online and ready to receive queued commands.
      */
     private void publishEventSyncRequest(String serverName) {
-        plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
+        com.sryel.bharatcore.utils.SchedulerUtil.runAsync(() -> {
             try (Jedis jedis = jedisPool.getResource()) {
                 com.google.gson.JsonObject obj = new com.google.gson.JsonObject();
                 obj.addProperty("type", "EVENT_SYNC_REQUEST");

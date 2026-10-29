@@ -70,7 +70,8 @@ public class StoreCommandManager {
             long now = System.currentTimeMillis();
             Long lastExec = recentlyExecutedCommands.get(id);
             if (lastExec != null && (now - lastExec) < DEDUP_WINDOW_MS) {
-                plugin.getLogger().info("⚡ [StoreCommand] Ignoring duplicate command ID " + id + " (already processed " + (now - lastExec) + "ms ago)");
+                // Acknowledge back to backend so it stops resending
+                sendResult(id, playerName, true);
                 return;
             }
             recentlyExecutedCommands.put(id, now);
@@ -170,12 +171,23 @@ public class StoreCommandManager {
                         } else if (lower.startsWith("crate give ") || lower.startsWith("crates give ")) {
                             String[] parts = finalCommand.trim().split("\\s+");
                             if (parts.length >= 4) {
-                                String crateId = parts[3];
+                                String itemId = parts[3];
                                 int amount = 1;
                                 if (parts.length >= 5) {
                                     try { amount = Integer.parseInt(parts[4]); } catch (Exception ignored) {}
                                 }
-                                int res = plugin.getExcellentCratesHook().giveCrate(onlineTarget, crateId, amount);
+
+                                // INTELLIGENT ROUTING: Check if itemId is actually a Key ID (e.g. "vote_key" or "vote")
+                                if (plugin.getExcellentCratesHook().isKey(itemId)) {
+                                    int res = plugin.getExcellentCratesHook().giveKey(onlineTarget, itemId, amount);
+                                    if (res == com.sryel.bharatcore.hooks.ExcellentCratesHook.SUCCESS) {
+                                        plugin.getLogger().info("✅ [StoreCommand] Smart-routed Key '" + itemId + "' delivered safely to " + finalPlayerName);
+                                        sendResult(commandId, finalPlayerName, true);
+                                        return;
+                                    }
+                                }
+
+                                int res = plugin.getExcellentCratesHook().giveCrate(onlineTarget, itemId, amount);
                                 if (res == com.sryel.bharatcore.hooks.ExcellentCratesHook.INVENTORY_FULL) {
                                     plugin.getLogger().warning("⚠️ [StoreCommand] Inventory full for " + finalPlayerName + ", crate delivery delayed.");
                                     long nowMs = System.currentTimeMillis();
@@ -189,7 +201,7 @@ public class StoreCommandManager {
                                     sendResult(commandId, finalPlayerName, false, true, "Inventory full - delivery delayed");
                                     return;
                                 } else if (res == com.sryel.bharatcore.hooks.ExcellentCratesHook.SUCCESS) {
-                                    plugin.getLogger().info("✅ [StoreCommand] Crate '" + crateId + "' delivered safely to " + finalPlayerName);
+                                    plugin.getLogger().info("✅ [StoreCommand] Crate '" + itemId + "' delivered safely to " + finalPlayerName);
                                     sendResult(commandId, finalPlayerName, true, false, null);
                                     return;
                                 }

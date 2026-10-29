@@ -411,6 +411,8 @@ public class ConfigManager {
         loadAntiExploitConfig();
         loadTeamLevelsConfig();
         
+        SoundManager.init(plugin);
+        
         if (plugin.getCommandGuardManager() != null) {
             plugin.getCommandGuardManager().reload();
         }

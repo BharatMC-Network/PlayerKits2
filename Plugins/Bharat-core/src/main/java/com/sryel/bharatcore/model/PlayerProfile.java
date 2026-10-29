@@ -21,6 +21,7 @@ public class PlayerProfile {
     private boolean paymentsEnabled; // New field
     private boolean nightVisionEnabled; // New field
     private boolean socialSpyEnabled; // New field
+    private boolean autoVanishEnabled = true; // Staff preference
     private String glowColor; // Persistent glow
     private String equippedTag; // Persistent tag
     private String equippedNameColor; // Persistent name color
@@ -209,6 +210,14 @@ public class PlayerProfile {
     public synchronized void setSocialSpyEnabled(boolean enabled) {
         if (this.socialSpyEnabled != enabled) {
             this.socialSpyEnabled = enabled;
+            this.dirty = true;
+        }
+    }
+
+    public boolean isAutoVanishEnabled() { return autoVanishEnabled; }
+    public synchronized void setAutoVanishEnabled(boolean enabled) {
+        if (this.autoVanishEnabled != enabled) {
+            this.autoVanishEnabled = enabled;
             this.dirty = true;
         }
     }

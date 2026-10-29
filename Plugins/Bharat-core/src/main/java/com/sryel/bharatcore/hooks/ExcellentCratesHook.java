@@ -77,6 +77,24 @@ public class ExcellentCratesHook {
     public static final int FAIL = 0;
     public static final int INVENTORY_FULL = -1;
 
+    public boolean isKey(String id) {
+        if (!enabled || id == null || keyManager == null || getKeyByIdMethod == null) return false;
+        try {
+            return getKeyByIdMethod.invoke(keyManager, id) != null;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isCrate(String id) {
+        if (!enabled || id == null || crateManager == null || getCrateByIdMethod == null) return false;
+        try {
+            return getCrateByIdMethod.invoke(crateManager, id) != null;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public int giveCrate(Player player, String crateId, int amount) {
         if (!enabled || player == null) return FAIL;
 

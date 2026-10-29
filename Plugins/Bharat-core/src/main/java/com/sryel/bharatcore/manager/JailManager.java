@@ -215,7 +215,7 @@ public class JailManager {
         
         target.teleport(jail.spawn);
         target.sendTitle("<error>§lYOU HAVE BEEN JAILED", "<highlight>Mine stone to reduce your time!", 10, 100, 20);
-        target.playSound(target.getLocation(), org.bukkit.Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 1f, 1f);
+        com.sryel.bharatcore.manager.SoundManager.play(target, "moderation.player-jailed");
     }
 
     public void unjailPlayer(UUID uuid) {

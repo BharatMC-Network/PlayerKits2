@@ -175,7 +175,7 @@ public class MessageCommands {
         } else {
             CC.send(player, "<error>Messages disabled. You will no longer receive DMs.");
         }
-        player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
+        com.sryel.bharatcore.manager.SoundManager.play(player, "gui.click");
     }
 
     private void sendPrivateMessage(Player sender, Player target, String message) {
@@ -191,8 +191,9 @@ public class MessageCommands {
         CC.send(sender, senderFormat);
         CC.send(target, receiverFormat);
 
-        // Sound alert for receiver
-        target.playSound(target.getLocation(), Sound.BLOCK_NOTE_BLOCK_CHIME, 1f, 1.5f);
+        // Sound alert for sender and receiver
+        com.sryel.bharatcore.manager.SoundManager.play(sender, "chat.direct-message-sent");
+        com.sryel.bharatcore.manager.SoundManager.play(target, "chat.direct-message-received");
 
         // Update reply channels
         plugin.getSocialManager().setReplyTarget(target.getUniqueId(), sender.getUniqueId());

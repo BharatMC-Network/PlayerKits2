@@ -162,6 +162,20 @@ settings:
       - ""
       - "&f» &lCLICK &fto manage!"
 
+  autovanish:
+    slot: 18
+    material: "ENDER_EYE"
+    name: "&#22DEFF&lAuto-Vanish on Join"
+    permission: "bharatcore.staff.vanish"
+    lore:
+      - "&8Automatically vanish upon logging in"
+      - ""
+      - "&7Status: {status}"
+      - ""
+      - "&f» &lCLICK &fto toggle!"
+    status-enabled: "<green>ENABLED"
+    status-disabled: "<red>DISABLED"
+
   # --- Cosmetic Shortcuts (New) ---
   tags_shortcut:
     slot: 21
