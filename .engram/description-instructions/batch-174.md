@@ -1,0 +1,76 @@
+# Node Description Batch 175 of 206
+
+Engram is running in assistant/skill mode (no API key). You are the host
+assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
+your JSON answer to the answer file.
+
+## Prompt
+
+You are documenting nodes in a knowledge graph.
+For each entry below, write ONE concise factual plain-language sentence
+describing what it is or does. Use only the provided context.
+For a code symbol (kind=code-symbol — a function, class, or constant),
+describe what the function/symbol does based on its name, source location
+and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+Write every description in English (en). Do not switch languages.
+No marketing language.
+Respond ONLY with a JSON object mapping each node id (as a string) to its
+one-sentence description — no prose, no markdown fences.
+
+- "model_dailymission_dailymission_getday": ".getDay()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L23 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_getplayerid": ".getPlayerId()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L19 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_getprogress": ".getProgress()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L27 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_isclaimed": ".isClaimed()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L35 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_setclaimed": ".setClaimed()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L39 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_setprogress": ".setProgress()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L31 | neighbors=[DailyMission]
+- "model_hunterstats_hunterstats_getbeststreak": ".getBestStreak()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L48 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getbiggestclaim": ".getBiggestClaim()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L64 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getearned": ".getEarned()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L56 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getkills": ".getKills()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L32 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getplayerid": ".getPlayerId()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L20 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getplayername": ".getPlayerName()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L24 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getstreak": ".getStreak()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L40 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getupdatedat": ".getUpdatedAt()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L72 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_hunterstats": ".HunterStats()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L15 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setbeststreak": ".setBestStreak()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L52 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setbiggestclaim": ".setBiggestClaim()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L68 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setearned": ".setEarned()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L60 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setkills": ".setKills()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L36 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setplayername": ".setPlayerName()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L28 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setstreak": ".setStreak()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L44 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setupdatedat": ".setUpdatedAt()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L76 | neighbors=[HunterStats]
+- "model_kit_kit_getcustompermission": ".getCustomPermission()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L152 | neighbors=[Kit]
+- "model_kit_kit_getitems": ".getItems()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L64 | neighbors=[Kit]
+- "model_kit_kit_getname": ".getName()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L39 | neighbors=[Kit]
+- "model_kit_kit_getrequirements": ".getRequirements()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L144 | neighbors=[Kit]
+- "model_kit_kit_isallowplaceholdersonoriginalitems": ".isAllowPlaceholdersOnOriginalItems()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L176 | neighbors=[Kit]
+- "model_kit_kit_issaveoriginalitems": ".isSaveOriginalItems()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L160 | neighbors=[Kit]
+- "model_kit_kit_kit": ".Kit()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L31 | neighbors=[Kit]
+- "model_kit_kit_playerhaspermission": ".playerHasPermission()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L184 | neighbors=[Kit]
+- "model_kit_kit_setallowplaceholdersonoriginalitems": ".setAllowPlaceholdersOnOriginalItems()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L180 | neighbors=[Kit]
+- "model_kit_kit_setautoarmor": ".setAutoArmor()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L100 | neighbors=[Kit]
+- "model_kit_kit_setclaimactions": ".setClaimActions()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L116 | neighbors=[Kit]
+- "model_kit_kit_setclearinventory": ".setClearInventory()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L172 | neighbors=[Kit]
+- "model_kit_kit_setcooldown": ".setCooldown()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L51 | neighbors=[Kit]
+- "model_kit_kit_setcustompermission": ".setCustomPermission()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L156 | neighbors=[Kit]
+- "model_kit_kit_setdisplayitemcooldown": ".setDisplayItemCooldown()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L92 | neighbors=[Kit]
+- "model_kit_kit_setdisplayitemdefault": ".setDisplayItemDefault()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L76 | neighbors=[Kit]
+- "model_kit_kit_setdisplayitemnopermission": ".setDisplayItemNoPermission()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L84 | neighbors=[Kit]
+- "model_kit_kit_setdisplayitemonetime": ".setDisplayItemOneTime()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L132 | neighbors=[Kit]
+
+## Instructions
+
+Write a single JSON object mapping each node id to a one-sentence description
+to: D:\BharatMC\BharatMC V5.0\.engram\description-instructions\batch-174.json
+
+Keep each description factual and concise (one sentence). No markdown, no prose
+outside the JSON object. It is acceptable to omit a node if context is
+insufficient — but include every node you can ground confidently.
+
+Example answer format:
+```json
+{
+  "node_id_1": "Resolves the configured ontology profile from graphify.yaml.",
+  "node_id_2": "Colonel James Barclay, an antagonist in The Crooked Man."
+}
+```

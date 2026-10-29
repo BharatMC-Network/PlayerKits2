@@ -1,0 +1,76 @@
+# Node Description Batch 112 of 206
+
+Engram is running in assistant/skill mode (no API key). You are the host
+assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
+your JSON answer to the answer file.
+
+## Prompt
+
+You are documenting nodes in a knowledge graph.
+For each entry below, write ONE concise factual plain-language sentence
+describing what it is or does. Use only the provided context.
+For a code symbol (kind=code-symbol — a function, class, or constant),
+describe what the function/symbol does based on its name, source location
+and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+Write every description in English (en). Do not switch languages.
+No marketing language.
+Respond ONLY with a JSON object mapping each node id (as a string) to its
+one-sentence description — no prose, no markdown fences.
+
+- "util_authutils_authutils_isfloodgateuuid": ".isFloodgateUuid()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L275 | neighbors=[AuthUtils, .isFloodgateId()]
+- "util_authutils_authutils_sha256": ".sha256()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L121 | neighbors=[AuthUtils, .verifyJPremiumSHA256()]
+- "util_authutils_authutils_verifypasswordasync": ".verifyPasswordAsync()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L39 | neighbors=[AuthUtils, .verifyPassword()]
+- "util_cooldowns": "Cooldowns.java" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L1 | neighbors=[85d4ed9 Add Data Import/Export feature, Cooldowns]
+- "util_debuglogger_debuglogger_apirequest": ".apiRequest()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L76 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_apiresponse": ".apiResponse()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L88 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_cache": ".cache()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L461 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_config": ".config()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L470 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_database": ".database()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L443 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_lifecycle": ".lifecycle()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L477 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_loganalytics": ".logAnalytics()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L262 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logbusiness": ".logBusiness()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L250 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logcache": ".logCache()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L170 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logcommand": ".logCommand()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L206 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logconfig": ".logConfig()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L276 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logdatabase": ".logDatabase()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L158 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logdebugwithcontext": ".logDebugWithContext()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L347 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_loginfowithcontext": ".logInfoWithContext()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L335 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_loglifecycle": ".logLifecycle()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L283 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logperformance": ".logPerformance()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L135 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logplayerevent": ".logPlayerEvent()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L215 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logpluginmessage": ".logPluginMessage()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L182 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logsecurity": ".logSecurity()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L123 | neighbors=[DebugLogger, .warning()]
+- "util_debuglogger_debuglogger_logsession": ".logSession()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L100 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logsuccesswithcontext": ".logSuccessWithContext()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L311 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logsystem": ".logSystem()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L238 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logtracewithcontext": ".logTraceWithContext()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L361 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logwarningwithcontext": ".logWarningWithContext()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L323 | neighbors=[DebugLogger, .warning()]
+- "util_debuglogger_debuglogger_logwebsocket": ".logWebSocket()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L194 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_performance": ".performance()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L452 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_placeholder": ".placeholder()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L418 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_proxy": ".proxy()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L217 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_security": ".security()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L484 | neighbors=[DebugLogger, .warning()]
+- "util_debuglogger_debuglogger_serverdetection": ".serverDetection()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L210 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L499 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_startup": ".startup()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L491 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_trace": ".trace()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L67 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_websocket": ".websocket()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L427 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_websocketmessage": ".websocketMessage()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L434 | neighbors=[DebugLogger, .info()]
+- "util_enchantloreformatter_enchantloreformatter_titlecase": ".titleCase()" | kind=code-symbol | source=Plugins/BMC TOOLS/BMC TOOLS/src/main/java/net/bharatmc/bmctools/util/EnchantLoreFormatter.java:L45 | neighbors=[EnchantLoreFormatter, .prettyName()]
+
+## Instructions
+
+Write a single JSON object mapping each node id to a one-sentence description
+to: D:\BharatMC\BharatMC V5.0\.engram\description-instructions\batch-111.json
+
+Keep each description factual and concise (one sentence). No markdown, no prose
+outside the JSON object. It is acceptable to omit a node if context is
+insufficient — but include every node you can ground confidently.
+
+Example answer format:
+```json
+{
+  "node_id_1": "Resolves the configured ontology profile from graphify.yaml.",
+  "node_id_2": "Colonel James Barclay, an antagonist in The Crooked Man."
+}
+```

@@ -1,0 +1,16 @@
+{
+  "requested_mode": "auto",
+  "resolved_mode": "committed",
+  "source": "default-auto",
+  "root": ".",
+  "git_root": ".",
+  "head": "3f741db58707e9ba28329b0b4a627104acc20d32",
+  "candidate_count": 1836,
+  "included_count": 930,
+  "excluded_untracked_count": 12701,
+  "excluded_ignored_count": 25977,
+  "excluded_sensitive_count": 7,
+  "missing_committed_count": 28,
+  "warnings": [],
+  "recommendation": "Use --scope all or graphify.yaml inputs.corpus for a knowledge-base folder."
+}

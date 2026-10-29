@@ -1,0 +1,76 @@
+# Node Description Batch 103 of 206
+
+Engram is running in assistant/skill mode (no API key). You are the host
+assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
+your JSON answer to the answer file.
+
+## Prompt
+
+You are documenting nodes in a knowledge graph.
+For each entry below, write ONE concise factual plain-language sentence
+describing what it is or does. Use only the provided context.
+For a code symbol (kind=code-symbol — a function, class, or constant),
+describe what the function/symbol does based on its name, source location
+and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+Write every description in English (en). Do not switch languages.
+No marketing language.
+Respond ONLY with a JSON object mapping each node id (as a string) to its
+one-sentence description — no prose, no markdown fences.
+
+- "messages_messagemanager": "MessageManager.java" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageManager.java:L1 | neighbors=[e77f6ba Permanent backup of BharatMC V5…, MessageManager]
+- "messages_messagemanager_messagemanager_clearmessages": ".clearMessages()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/messages/MessageManager.java:L149 | neighbors=[MessageManager, .initializeDefaultMessages()]
+- "messages_messagemanager_messagemanager_getmessage": ".getMessage()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/messages/MessageManager.java:L106 | neighbors=[MessageManager, .getMessages()]
+- "messages_messagemanager_messagemanager_getmessages": ".getMessages()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageManager.java:L22 | neighbors=[MessageManager, .getMessage()]
+- "messages_messagemanager_messagemanager_messagemanager": ".MessageManager()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageManager.java:L14 | neighbors=[MessageManager, .initializeDefaultMessages()]
+- "messages_messagesender": "MessageSender.java" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageSender.java:L1 | neighbors=[e77f6ba Permanent backup of BharatMC V5…, MessageSender]
+- "messages_velocitymessagesender_velocitymessagesender_broadcastmessages": ".broadcastMessages()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L166 | neighbors=[VelocityMessageSender, .broadcastMessage()]
+- "messages_velocitymessagesender_velocitymessagesender_replacedonorplaceholders": ".replaceDonorPlaceholders()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L153 | neighbors=[VelocityMessageSender, .broadcastMessage()]
+- "messages_velocitymessagesender_velocitymessagesender_senddelayedmessage": ".sendDelayedMessage()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L203 | neighbors=[VelocityMessageSender, .sendMessage()]
+- "messages_velocitymessagesender_velocitymessagesender_senddelayedmessages": ".sendDelayedMessages()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L210 | neighbors=[VelocityMessageSender, .sendMessage()]
+- "messages_velocitymessagesender_velocitymessagesender_sendmessages": ".sendMessages()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L92 | neighbors=[VelocityMessageSender, .sendMessage()]
+- "messages_velocitymessagesender_velocitymessagesender_sendmessagestoallplayersonserverdelayed": ".sendMessagesToAllPlayersOnServerDelayed()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L321 | neighbors=[VelocityMessageSender, .sendMessageToAllPlayersOnServer()]
+- "messages_velocitymessagesender_velocitymessagesender_sendmessagetoallplayersonserverdelayed": ".sendMessageToAllPlayersOnServerDelayed()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L311 | neighbors=[VelocityMessageSender, .sendMessageToAllPlayersOnServer()]
+- "messages_velocitymessagesender_velocitymessagesender_sendmessagetoplayeronserver": ".sendMessageToPlayerOnServer()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L274 | neighbors=[VelocityMessageSender, .sendMessage()]
+- "messages_velocitymessagesender_velocitymessagesender_sendtoserver": ".sendToServer()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L173 | neighbors=[VelocityMessageSender, .sendMessage()]
+- "messagesender": "MessageSender" | kind=code-symbol | neighbors=[BackendMessageSender, VelocityMessageSender]
+- "messagetobyteencoder": "MessageToByteEncoder" | kind=code-symbol | neighbors=[MinecraftFrameEncoder.java, MinecraftFrameEncoder]
+- "messageutil": "MessageUtil" | kind=code-symbol | neighbors=[BharatRTP.java, BharatRTP]
+- "model_bounty": "Bounty.java" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L1 | neighbors=[85d4ed9 Add Data Import/Export feature, Bounty]
+- "model_coinflipstatus": "CoinFlipStatus.java" | kind=code-symbol | source=Plugins/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlipStatus.java:L1 | neighbors=[85d4ed9 Add Data Import/Export feature, e77f6ba Permanent backup of BharatMC V5…]
+- "model_commonconfig_commonconfig_getconfig": ".getConfig()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L78 | neighbors=[CommonConfig, .reloadConfig()]
+- "model_commonconfig_commonconfig_getpath": ".getPath()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L30 | neighbors=[CommonConfig, .registerConfig()]
+- "model_commonconfig_commonconfig_registerconfig": ".registerConfig()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L34 | neighbors=[CommonConfig, .getPath()]
+- "model_commonconfig_commonconfig_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L85 | neighbors=[CommonConfig, .getConfig()]
+- "model_contract": "Contract.java" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L1 | neighbors=[85d4ed9 Add Data Import/Export feature, Contract]
+- "model_customcommandmeta": "CustomCommandMeta.java" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/model/CustomCommandMeta.java:L1 | neighbors=[e77f6ba Permanent backup of BharatMC V5…, CustomCommandMeta]
+- "model_dailymission": "DailyMission.java" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L1 | neighbors=[85d4ed9 Add Data Import/Export feature, DailyMission]
+- "model_hunterstats": "HunterStats.java" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L1 | neighbors=[85d4ed9 Add Data Import/Export feature, HunterStats]
+- "model_kit_kit_getclaimactions": ".getClaimActions()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L112 | neighbors=[Kit, .setDefaults()]
+- "model_kit_kit_getcooldown": ".getCooldown()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L47 | neighbors=[Kit, .setDefaults()]
+- "model_kit_kit_getdisplayitemcooldown": ".getDisplayItemCooldown()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L88 | neighbors=[Kit, .setDefaults()]
+- "model_kit_kit_getdisplayitemdefault": ".getDisplayItemDefault()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L72 | neighbors=[Kit, .setDefaults()]
+- "model_kit_kit_getdisplayitemnopermission": ".getDisplayItemNoPermission()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L80 | neighbors=[Kit, .setDefaults()]
+- "model_kit_kit_getdisplayitemonetime": ".getDisplayItemOneTime()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L128 | neighbors=[Kit, .setDefaults()]
+- "model_kit_kit_getdisplayitemonetimerequirements": ".getDisplayItemOneTimeRequirements()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L136 | neighbors=[Kit, .setDefaults()]
+- "model_kit_kit_geterroractions": ".getErrorActions()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L120 | neighbors=[Kit, .setDefaults()]
+- "model_kit_kit_isautoarmor": ".isAutoArmor()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L96 | neighbors=[Kit, .setDefaults()]
+- "model_kit_kit_isclearinventory": ".isClearInventory()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L168 | neighbors=[Kit, .setDefaults()]
+- "model_kit_kit_isonetime": ".isOneTime()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L104 | neighbors=[Kit, .setDefaults()]
+- "model_kit_kit_ispermissionrequired": ".isPermissionRequired()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L56 | neighbors=[Kit, .setDefaults()]
+
+## Instructions
+
+Write a single JSON object mapping each node id to a one-sentence description
+to: D:\BharatMC\BharatMC V5.0\.engram\description-instructions\batch-102.json
+
+Keep each description factual and concise (one sentence). No markdown, no prose
+outside the JSON object. It is acceptable to omit a node if context is
+insufficient — but include every node you can ground confidently.
+
+Example answer format:
+```json
+{
+  "node_id_1": "Resolves the configured ontology profile from graphify.yaml.",
+  "node_id_2": "Colonel James Barclay, an antagonist in The Crooked Man."
+}
+```

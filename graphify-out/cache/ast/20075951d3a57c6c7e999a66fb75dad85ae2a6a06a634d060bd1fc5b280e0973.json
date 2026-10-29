@@ -1,0 +1,1 @@
+{"nodes":[{"id":"bharat_core_fix","label":"fix.py","file_type":"code","source_file":"Plugins/Bharat-core/fix.py","source_location":"L1"}],"edges":[{"source":"bharat_core_fix","target":"re","relation":"imports","confidence":"EXTRACTED","source_file":"Plugins/Bharat-core/fix.py","source_location":"L1","weight":1}]}

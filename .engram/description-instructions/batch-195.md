@@ -1,0 +1,76 @@
+# Node Description Batch 196 of 206
+
+Engram is running in assistant/skill mode (no API key). You are the host
+assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
+your JSON answer to the answer file.
+
+## Prompt
+
+You are documenting nodes in a knowledge graph.
+For each entry below, write ONE concise factual plain-language sentence
+describing what it is or does. Use only the provided context.
+For a code symbol (kind=code-symbol — a function, class, or constant),
+describe what the function/symbol does based on its name, source location
+and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+Write every description in English (en). Do not switch languages.
+No marketing language.
+Respond ONLY with a JSON object mapping each node id (as a string) to its
+one-sentence description — no prose, no markdown fences.
+
+- "status_pluginstatus_pluginstatus_pluginstatus": ".PluginStatus()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/status/PluginStatus.java:L21 | neighbors=[PluginStatus]
+- "status_pluginstatus_pluginstatus_tostring": ".toString()" | kind=code-symbol | source=Plugins/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/status/PluginStatus.java:L78 | neighbors=[PluginStatus]
+- "store_bharatmcapiimpl_bharatmcapiimpl_bharatmcapiimpl": ".BharatMCAPIImpl()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/BharatMCAPIImpl.java:L18 | neighbors=[BharatMCAPIImpl]
+- "store_bharatmcapiimpl_bharatmcapiimpl_getbalance": ".getBalance()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/BharatMCAPIImpl.java:L23 | neighbors=[BharatMCAPIImpl]
+- "store_bharatmcapiimpl_bharatmcapiimpl_givecoins": ".giveCoins()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/BharatMCAPIImpl.java:L58 | neighbors=[BharatMCAPIImpl]
+- "store_bharatmcapiimpl_bharatmcapiimpl_takecoins": ".takeCoins()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/BharatMCAPIImpl.java:L81 | neighbors=[BharatMCAPIImpl]
+- "store_storemessagemanager_storemessagemanager_getraw": ".getRaw()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/StoreMessageManager.java:L43 | neighbors=[StoreMessageManager]
+- "store_storemodule_storemodule_disable": ".disable()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/StoreModule.java:L67 | neighbors=[StoreModule]
+- "store_storemodule_storemodule_enable": ".enable()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/StoreModule.java:L45 | neighbors=[StoreModule]
+- "store_storemodule_storemodule_getcoinapiclient": ".getCoinApiClient()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/StoreModule.java:L79 | neighbors=[StoreModule]
+- "store_storemodule_storemodule_isexecutionenabled": ".isExecutionEnabled()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/StoreModule.java:L75 | neighbors=[StoreModule]
+- "store_storemodule_storemodule_ontabcomplete": ".onTabComplete()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/StoreModule.java:L459 | neighbors=[StoreModule]
+- "storecommandmanager": "StoreCommandManager" | kind=code-symbol | neighbors=[BharatCore]
+- "storemessagemanager": "StoreMessageManager" | kind=code-symbol | neighbors=[BharatCore]
+- "storemodule": "StoreModule" | kind=code-symbol | neighbors=[BharatCore]
+- "storesyncmanager": "StoreSyncManager" | kind=code-symbol | neighbors=[BharatLogin]
+- "sync_bharatsync_bharatsync_extractdefaultmenus": ".extractDefaultMenus()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L467 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_flagratelimit": ".flagRateLimit()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L309 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getapi": ".getAPI()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L414 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getapiclient": ".getApiClient()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L359 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getasyncsaver": ".getAsyncSaver()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L432 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getbharatcorehook": ".getBharatCoreHook()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L371 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getbroadcastmanager": ".getBroadcastManager()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L370 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getcomprehensiveplaceholderexpansion": ".getComprehensivePlaceholderExpansion()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L393 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getconfigmanager": ".getConfigManager()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L353 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getdebuglogger": ".getDebugLogger()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L400 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getdonationmanager": ".getDonationManager()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L407 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getexcellentcrateshook": ".getExcellentCratesHook()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L452 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getfolialib": ".getFoliaLib()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L357 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_gethttpclient": ".getHttpClient()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L456 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getinstance": ".getInstance()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L349 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getjobmanager": ".getJobManager()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L363 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getkitintegrationmanager": ".getKitIntegrationManager()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L421 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getkitsyncmanager": ".getKitSyncManager()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L428 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getmessagemanager": ".getMessageManager()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L379 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getmessagesender": ".getMessageSender()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L372 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getpinatamanager": ".getPinataManager()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L460 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getplayerkitshook": ".getPlayerKitsHook()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L448 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getredissyncmanager": ".getRedisSyncManager()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L440 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getstarttime": ".getStartTime()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L386 | neighbors=[BharatSync]
+
+## Instructions
+
+Write a single JSON object mapping each node id to a one-sentence description
+to: D:\BharatMC\BharatMC V5.0\.engram\description-instructions\batch-195.json
+
+Keep each description factual and concise (one sentence). No markdown, no prose
+outside the JSON object. It is acceptable to omit a node if context is
+insufficient — but include every node you can ground confidently.
+
+Example answer format:
+```json
+{
+  "node_id_1": "Resolves the configured ontology profile from graphify.yaml.",
+  "node_id_2": "Colonel James Barclay, an antagonist in The Crooked Man."
+}
+```

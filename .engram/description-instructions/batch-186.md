@@ -1,0 +1,76 @@
+# Node Description Batch 187 of 206
+
+Engram is running in assistant/skill mode (no API key). You are the host
+assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
+your JSON answer to the answer file.
+
+## Prompt
+
+You are documenting nodes in a knowledge graph.
+For each entry below, write ONE concise factual plain-language sentence
+describing what it is or does. Use only the provided context.
+For a code symbol (kind=code-symbol — a function, class, or constant),
+describe what the function/symbol does based on its name, source location
+and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+Write every description in English (en). Do not switch languages.
+No marketing language.
+Respond ONLY with a JSON object mapping each node id (as a string) to its
+one-sentence description — no prose, no markdown fences.
+
+- "protocol_config1205protocoladapter_config1205protocoladapter_getitemframeentitytypeid": ".getItemFrameEntityTypeId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L119 | neighbors=[Config1205ProtocolAdapter]
+- "protocol_config1205protocoladapter_config1205protocoladapter_getlevelchunkpacketid": ".getLevelChunkPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L63 | neighbors=[Config1205ProtocolAdapter]
+- "protocol_config1205protocoladapter_config1205protocoladapter_getmapdatapacketid": ".getMapDataPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L104 | neighbors=[Config1205ProtocolAdapter]
+- "protocol_config1205protocoladapter_config1205protocoladapter_getopenbookpacketid": ".getOpenBookPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L43 | neighbors=[Config1205ProtocolAdapter]
+- "protocol_config1205protocoladapter_config1205protocoladapter_getopenscreenpacketid": ".getOpenScreenPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L38 | neighbors=[Config1205ProtocolAdapter]
+- "protocol_config1205protocoladapter_config1205protocoladapter_getplayerabilitiespacketid": ".getPlayerAbilitiesPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L48 | neighbors=[Config1205ProtocolAdapter]
+- "protocol_config1205protocoladapter_config1205protocoladapter_getplayerpositionandlookpacketid": ".getPlayerPositionAndLookPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L68 | neighbors=[Config1205ProtocolAdapter]
+- "protocol_config1205protocoladapter_config1205protocoladapter_getspawnentitypacketid": ".getSpawnEntityPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L109 | neighbors=[Config1205ProtocolAdapter]
+- "protocol_config1205protocoladapter_config1205protocoladapter_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L53 | neighbors=[Config1205ProtocolAdapter]
+- "protocol_config1205protocoladapter_config1205protocoladapter_gettagsresource": ".getTagsResource()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L25 | neighbors=[Config1205ProtocolAdapter]
+- "protocol_config1205protocoladapter_config1205protocoladapter_getupdatetimepacketid": ".getUpdateTimePacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L129 | neighbors=[Config1205ProtocolAdapter]
+- "protocol_joingamecompatibilitytest_joingamecompatibilitytest_supportedversions": ".supportedVersions()" | kind=code-symbol | source=Plugins/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/JoinGameCompatibilityTest.java:L18 | neighbors=[JoinGameCompatibilityTest]
+- "protocol_joingamecompatibilitytest_joingamecompatibilitytest_testjoingamedecodeacrossallversions": ".testJoinGameDecodeAcrossAllVersions()" | kind=code-symbol | source=Plugins/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/JoinGameCompatibilityTest.java:L23 | neighbors=[JoinGameCompatibilityTest]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_createjoingame": ".createJoinGame()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L61 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_fallbackjoingamepacketid": ".fallbackJoinGamePacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L26 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_getcenterchunkpacketid": ".getCenterChunkPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L46 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_getchangegamestatepacketid": ".getChangeGameStatePacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L73 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_getcodecresource": ".getCodecResource()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L16 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_getentitymetadatapacketid": ".getEntityMetadataPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L88 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_getlevelchunkpacketid": ".getLevelChunkPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L51 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_getmapdatapacketid": ".getMapDataPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L78 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_getopenscreenpacketid": ".getOpenScreenPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L31 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_getplayerabilitiespacketid": ".getPlayerAbilitiesPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L36 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_getplayerpositionandlookpacketid": ".getPlayerPositionAndLookPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L56 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_getspawnentitypacketid": ".getSpawnEntityPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L83 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L41 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_gettagsresource": ".getTagsResource()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L21 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_getupdatetimepacketid": ".getUpdateTimePacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L93 | neighbors=[LegacyProtocolAdapter]
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_legacyprotocoladapter": ".LegacyProtocolAdapter()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L12 | neighbors=[LegacyProtocolAdapter]
+- "protocol_modern12111protocoladapter_modern12111protocoladapter_createjoingame": ".createJoinGame()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L78 | neighbors=[Modern12111ProtocolAdapter]
+- "protocol_modern12111protocoladapter_modern12111protocoladapter_fallbackjoingamepacketid": ".fallbackJoinGamePacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L33 | neighbors=[Modern12111ProtocolAdapter]
+- "protocol_modern12111protocoladapter_modern12111protocoladapter_getcenterchunkpacketid": ".getCenterChunkPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L58 | neighbors=[Modern12111ProtocolAdapter]
+- "protocol_modern12111protocoladapter_modern12111protocoladapter_getchangegamestatepacketid": ".getChangeGameStatePacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L73 | neighbors=[Modern12111ProtocolAdapter]
+- "protocol_modern12111protocoladapter_modern12111protocoladapter_getchunkbatchfinishedpacketid": ".getChunkBatchFinishedPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L146 | neighbors=[Modern12111ProtocolAdapter]
+- "protocol_modern12111protocoladapter_modern12111protocoladapter_getchunkbatchreceivedpacketid": ".getChunkBatchReceivedPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L156 | neighbors=[Modern12111ProtocolAdapter]
+- "protocol_modern12111protocoladapter_modern12111protocoladapter_getchunkbatchstartpacketid": ".getChunkBatchStartPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L141 | neighbors=[Modern12111ProtocolAdapter]
+- "protocol_modern12111protocoladapter_modern12111protocoladapter_getcodecresource": ".getCodecResource()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L17 | neighbors=[Modern12111ProtocolAdapter]
+- "protocol_modern12111protocoladapter_modern12111protocoladapter_getconfirmteleportationpacketid": ".getConfirmTeleportationPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L151 | neighbors=[Modern12111ProtocolAdapter]
+- "protocol_modern12111protocoladapter_modern12111protocoladapter_getentitymetadatapacketid": ".getEntityMetadataPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L127 | neighbors=[Modern12111ProtocolAdapter]
+- "protocol_modern12111protocoladapter_modern12111protocoladapter_getinitializeworldborderpacketid": ".getInitializeWorldBorderPacketId()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L135 | neighbors=[Modern12111ProtocolAdapter]
+
+## Instructions
+
+Write a single JSON object mapping each node id to a one-sentence description
+to: D:\BharatMC\BharatMC V5.0\.engram\description-instructions\batch-186.json
+
+Keep each description factual and concise (one sentence). No markdown, no prose
+outside the JSON object. It is acceptable to omit a node if context is
+insufficient — but include every node you can ground confidently.
+
+Example answer format:
+```json
+{
+  "node_id_1": "Resolves the configured ontology profile from graphify.yaml.",
+  "node_id_2": "Colonel James Barclay, an antagonist in The Crooked Man."
+}
+```

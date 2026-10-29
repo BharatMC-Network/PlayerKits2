@@ -1,0 +1,76 @@
+# Node Description Batch 137 of 206
+
+Engram is running in assistant/skill mode (no API key). You are the host
+assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
+your JSON answer to the answer file.
+
+## Prompt
+
+You are documenting nodes in a knowledge graph.
+For each entry below, write ONE concise factual plain-language sentence
+describing what it is or does. Use only the provided context.
+For a code symbol (kind=code-symbol — a function, class, or constant),
+describe what the function/symbol does based on its name, source location
+and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+Write every description in English (en). Do not switch languages.
+No marketing language.
+Respond ONLY with a JSON object mapping each node id (as a string) to its
+one-sentence description — no prose, no markdown fences.
+
+- "config_settings_settings_trackingtaskticks": ".trackingTaskTicks()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L24 | neighbors=[Settings]
+- "config_settings_settings_wantedglow": ".wantedGlow()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L22 | neighbors=[Settings]
+- "config_socialconfig_socialconfig_getapibaseurl": ".getApiBaseUrl()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L190 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getapikey": ".getApiKey()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L191 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getapisecret": ".getApiSecret()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L192 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getapitimeoutseconds": ".getApiTimeoutSeconds()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L194 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getemotecooldown": ".getEmoteCooldown()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L203 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getkeyrotationdays": ".getKeyRotationDays()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L196 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getlanguage": ".getLanguage()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L198 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getmaxfriends": ".getMaxFriends()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L201 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getmaxmessagelength": ".getMaxMessageLength()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L199 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getratelimitpersecond": ".getRateLimitPerSecond()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L200 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getredisbatchsize": ".getRedisBatchSize()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L212 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getredisblockms": ".getRedisBlockMs()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L213 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getredisconsumergroup": ".getRedisConsumerGroup()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L211 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getredishost": ".getRedisHost()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L206 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getredispassword": ".getRedisPassword()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L208 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getredispoolmax": ".getRedisPoolMax()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L214 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getredispoolminidle": ".getRedisPoolMinIdle()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L215 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getredisport": ".getRedisPort()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L207 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getredisproxyid": ".getRedisProxyId()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L209 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getredisstreamkey": ".getRedisStreamKey()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L210 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getwsurl": ".getWsUrl()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L193 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_isdebug": ".isDebug()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L197 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_isemotesenabled": ".isEmotesEnabled()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L202 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_isencryptionenabled": ".isEncryptionEnabled()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L195 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_socialconfig": ".SocialConfig()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L49 | neighbors=[SocialConfig]
+- "config_version_version_parse": ".parse()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/config/Version.java:L24 | neighbors=[Version]
+- "config_version_version_tostring": ".toString()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/config/Version.java:L93 | neighbors=[Version]
+- "config_version_version_version": ".Version()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/config/Version.java:L15 | neighbors=[Version]
+- "confighandler": "ConfigHandler" | kind=code-symbol | neighbors=[ConfigManager]
+- "configmigrator": "ConfigMigrator" | kind=code-symbol | neighbors=[ConfigManager]
+- "configs_configsmanager_configsmanager_configsmanager": ".ConfigsManager()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L15 | neighbors=[ConfigsManager]
+- "configs_configsmanager_configsmanager_configure": ".configure()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L24 | neighbors=[ConfigsManager]
+- "configs_configsmanager_configsmanager_getinventoryconfigmanager": ".getInventoryConfigManager()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L50 | neighbors=[ConfigsManager]
+- "configs_configsmanager_configsmanager_getkitsconfigmanager": ".getKitsConfigManager()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L34 | neighbors=[ConfigsManager]
+- "configs_configsmanager_configsmanager_getmainconfigmanager": ".getMainConfigManager()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L42 | neighbors=[ConfigsManager]
+- "configs_configsmanager_configsmanager_getmessagesconfigmanager": ".getMessagesConfigManager()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L38 | neighbors=[ConfigsManager]
+- "configs_configsmanager_configsmanager_getplayersconfigmanager": ".getPlayersConfigManager()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L46 | neighbors=[ConfigsManager]
+- "configs_configsmanager_configsmanager_reload": ".reload()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L54 | neighbors=[ConfigsManager]
+
+## Instructions
+
+Write a single JSON object mapping each node id to a one-sentence description
+to: D:\BharatMC\BharatMC V5.0\.engram\description-instructions\batch-136.json
+
+Keep each description factual and concise (one sentence). No markdown, no prose
+outside the JSON object. It is acceptable to omit a node if context is
+insufficient — but include every node you can ground confidently.
+
+Example answer format:
+```json
+{
+  "node_id_1": "Resolves the configured ontology profile from graphify.yaml.",
+  "node_id_2": "Colonel James Barclay, an antagonist in The Crooked Man."
+}
+```

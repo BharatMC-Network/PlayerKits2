@@ -1,0 +1,1 @@
+{"nodes":[{"id":"migrations_v1_modifiers_table","label":"v1__modifiers_table.sql","file_type":"code","source_file":"Plugins/AuraSkills/common/src/main/resources/db/migrations/v1__modifiers_table.sql","source_location":"L1"}],"edges":[]}

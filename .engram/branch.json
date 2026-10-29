@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "branchName": "BharatMC",
+  "worktreePath": "D:\\BharatMC\\BharatMC V5.0",
+  "upstream": "origin/BharatMC",
+  "mergeBase": "76592c3f85d83c6ab74a4d145f4689573db97a11",
+  "firstSeenHead": "3f741db58707e9ba28329b0b4a627104acc20d32",
+  "lastSeenHead": "76592c3f85d83c6ab74a4d145f4689573db97a11",
+  "lastAnalyzedHead": "76592c3f85d83c6ab74a4d145f4689573db97a11",
+  "stale": false,
+  "staleReason": null,
+  "staleSince": null,
+  "lifecycleEvent": null,
+  "createdAt": "2026-10-22T22:21:42.218Z",
+  "updatedAt": "2026-10-28T18:15:37.733Z"
+}

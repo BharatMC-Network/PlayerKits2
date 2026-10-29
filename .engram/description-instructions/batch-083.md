@@ -1,0 +1,76 @@
+# Node Description Batch 84 of 206
+
+Engram is running in assistant/skill mode (no API key). You are the host
+assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
+your JSON answer to the answer file.
+
+## Prompt
+
+You are documenting nodes in a knowledge graph.
+For each entry below, write ONE concise factual plain-language sentence
+describing what it is or does. Use only the provided context.
+For a code symbol (kind=code-symbol — a function, class, or constant),
+describe what the function/symbol does based on its name, source location
+and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+Write every description in English (en). Do not switch languages.
+No marketing language.
+Respond ONLY with a JSON object mapping each node id (as a string) to its
+one-sentence description — no prose, no markdown fences.
+
+- "database_redismanager_redismanager_getplayerserver": ".getPlayerServer()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L602 | neighbors=[RedisManager, .getWithFallback()]
+- "database_redismanager_redismanager_getsessionip": ".getSessionIp()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L360 | neighbors=[RedisManager, .getSessionData()]
+- "database_redismanager_redismanager_incrementloginattempts": ".incrementLoginAttempts()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L665 | neighbors=[RedisManager, .withCommands()]
+- "database_redismanager_redismanager_isipblocked": ".isIPBlocked()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L683 | neighbors=[RedisManager, .withCommands()]
+- "database_redismanager_redismanager_istotpcodeused": ".isTotpCodeUsed()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L737 | neighbors=[RedisManager, .getWithFallback()]
+- "database_redismanager_redismanager_marktotpcodeused": ".markTotpCodeUsed()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L725 | neighbors=[RedisManager, .setWithFallback()]
+- "database_redismanager_redismanager_pipeline": ".pipeline()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L236 | neighbors=[RedisManager, .isClosed()]
+- "database_redismanager_redismanager_savegraceperiod": ".saveGracePeriod()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L636 | neighbors=[RedisManager, .setWithFallback()]
+- "database_redismanager_redismanager_setsession": ".setSession()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L278 | neighbors=[RedisManager, .execute()]
+- "database_redismanager_redismanager_validatesession": ".validateSession()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L345 | neighbors=[RedisManager, .getSessionData()]
+- "database_redismanager_serialize": "serialize()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L391 | neighbors=[RedisManager.java, .claimOwnership()]
+- "datafolderconfigmanager": "DataFolderConfigManager" | kind=code-symbol | neighbors=[KitsConfigManager, PlayersConfigManager]
+- "dependencies_metrics_jsonobjectbuilder_appendnull": ".appendNull()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L737 | neighbors=[JsonObjectBuilder, .appendFieldUnescaped()]
+- "dependencies_metrics_metrics_appendservicedata": ".appendServiceData()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L169 | neighbors=[Metrics, .appendField()]
+- "dependencies_metrics_metrics_getplayeramount": ".getPlayerAmount()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L173 | neighbors=[Metrics, .appendPlatformData()]
+- "dependencies_metrics_metrics_metrics": ".Metrics()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L77 | neighbors=[Metrics, .toString()]
+- "dependencies_metrics_metricsbase_checkrelocation": ".checkRelocation()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L398 | neighbors=[MetricsBase, .MetricsBase()]
+- "dependencies_metrics_metricsbase_compress": ".compress()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L423 | neighbors=[MetricsBase, .sendData()]
+- "donation_donationmanager_donationmanager_processdonationfromjson": ".processDonationFromJson()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/donation/DonationManager.java:L99 | neighbors=[DonationManager, .processDonation()]
+- "donation_donationmanager_donationmanager_processdonationfromjsonobject": ".processDonationFromJsonObject()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/donation/DonationManager.java:L138 | neighbors=[DonationManager, .processDonation()]
+- "donations_donationmanager_donationmanager_processdonation": ".processDonation()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/donations/DonationManager.java:L25 | neighbors=[DonationManager, .processDonationFromJson()]
+- "donations_donationmanager_donationmanager_processdonationfromjson": ".processDonationFromJson()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/donations/DonationManager.java:L58 | neighbors=[DonationManager, .processDonation()]
+- "duelmatch": "DuelMatch" | kind=code-symbol | neighbors=[CombatManager, ProtectionListener.java]
+- "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_editaction": ".editAction()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L154 | neighbors=[InventoryEditActionsEditManager, .openInventory()]
+- "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_clickaddaction": ".clickAddAction()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L110 | neighbors=[InventoryEditActionsManager, .clickInventory()]
+- "edit_inventoryeditkititemsmanager_inventoryeditkititemsmanager_removeitemoffhand": ".removeItemOffHand()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditKitItemsManager.java:L135 | neighbors=[InventoryEditKitItemsManager, .clickOffHand()]
+- "edit_inventoryeditkititemsmanager_inventoryeditkititemsmanager_savekititems": ".saveKitItems()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditKitItemsManager.java:L148 | neighbors=[InventoryEditKitItemsManager, .clickInventory()]
+- "edit_inventoryeditmanager_inventoryeditmanager_clickcooldown": ".clickCooldown()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L320 | neighbors=[InventoryEditManager, .clickInventory()]
+- "edit_inventoryeditmanager_inventoryeditmanager_removeinventoryplayer": ".removeInventoryPlayer()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L70 | neighbors=[InventoryEditManager, .setCooldown()]
+- "edit_inventoryeditmanager_inventoryeditmanager_setactionitemlore": ".setActionItemLore()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L259 | neighbors=[InventoryEditManager, .openInventory()]
+- "edit_inventoryeditmanager_inventoryeditmanager_writechat": ".writeChat()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L402 | neighbors=[InventoryEditManager, .setCooldown()]
+- "edit_inventoryeditpositionmanager_inventoryeditpositionmanager_closeinventory": ".closeInventory()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditPositionManager.java:L163 | neighbors=[InventoryEditPositionManager, .setPosition()]
+- "edit_inventoryeditpositionmanager_inventoryeditpositionmanager_openinventory": ".openInventory()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditPositionManager.java:L37 | neighbors=[InventoryEditPositionManager, .clickInventory()]
+- "edit_inventoryeditrequirementsmanager_inventoryeditrequirementsmanager_clickprice": ".clickPrice()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditRequirementsManager.java:L88 | neighbors=[InventoryEditRequirementsManager, .clickInventory()]
+- "edit_inventoryeditrequirementsmanager_inventoryeditrequirementsmanager_setprice": ".setPrice()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditRequirementsManager.java:L97 | neighbors=[InventoryEditRequirementsManager, .openInventory()]
+- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_detachsession": ".detachSession()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L112 | neighbors=[EmbeddedAuthCoordinator, .cleanupWaiting()]
+- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_isinlimbo": ".isInLimbo()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L155 | neighbors=[EmbeddedAuthCoordinator, .onPlayReady()]
+- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_sendactionbar": ".sendActionBar()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L316 | neighbors=[EmbeddedAuthCoordinator, .onPlayReady()]
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createchunkbatchfinished": ".createChunkBatchFinished()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L254 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createchunkbatchstart": ".createChunkBatchStart()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L250 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
+
+## Instructions
+
+Write a single JSON object mapping each node id to a one-sentence description
+to: D:\BharatMC\BharatMC V5.0\.engram\description-instructions\batch-083.json
+
+Keep each description factual and concise (one sentence). No markdown, no prose
+outside the JSON object. It is acceptable to omit a node if context is
+insufficient — but include every node you can ground confidently.
+
+Example answer format:
+```json
+{
+  "node_id_1": "Resolves the configured ontology profile from graphify.yaml.",
+  "node_id_2": "Colonel James Barclay, an antagonist in The Crooked Man."
+}
+```

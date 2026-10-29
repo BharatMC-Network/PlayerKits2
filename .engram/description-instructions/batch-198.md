@@ -1,0 +1,76 @@
+# Node Description Batch 199 of 206
+
+Engram is running in assistant/skill mode (no API key). You are the host
+assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
+your JSON answer to the answer file.
+
+## Prompt
+
+You are documenting nodes in a knowledge graph.
+For each entry below, write ONE concise factual plain-language sentence
+describing what it is or does. Use only the provided context.
+For a code symbol (kind=code-symbol — a function, class, or constant),
+describe what the function/symbol does based on its name, source location
+and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+Write every description in English (en). Do not switch languages.
+No marketing language.
+Respond ONLY with a JSON object mapping each node id (as a string) to its
+one-sentence description — no prose, no markdown fences.
+
+- "util_enchantloreformatter_enchantloreformatter_enchantloreformatter": ".EnchantLoreFormatter()" | kind=code-symbol | source=Plugins/BMC TOOLS/BMC TOOLS/src/main/java/net/bharatmc/bmctools/util/EnchantLoreFormatter.java:L22 | neighbors=[EnchantLoreFormatter]
+- "util_items_items_head": ".head()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Items.java:L31 | neighbors=[Items]
+- "util_items_items_item": ".item()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Items.java:L16 | neighbors=[Items]
+- "util_items_items_items": ".Items()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Items.java:L13 | neighbors=[Items]
+- "util_loggerutil_loggerutil_createdebuglogger": ".createDebugLogger()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/LoggerUtil.java:L10 | neighbors=[LoggerUtil]
+- "util_loggerutil_loggerutil_createerrorlogger": ".createErrorLogger()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/LoggerUtil.java:L14 | neighbors=[LoggerUtil]
+- "util_messagemanager_messagemanager_getglobalprefix": ".getGlobalPrefix()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L697 | neighbors=[MessageManager]
+- "util_minimessageutil_minimessageutil_convertlegacytominimessage": ".convertLegacyToMiniMessage()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L410 | neighbors=[MiniMessageUtil]
+- "util_minimessageutil_minimessageutil_getexamples": ".getExamples()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L1004 | neighbors=[MiniMessageUtil]
+- "util_minimessageutil_minimessageutil_initialize": ".initialize()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L27 | neighbors=[MiniMessageUtil]
+- "util_minimessageutil_minimessageutil_legacytocomponent": ".legacyToComponent()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L55 | neighbors=[MiniMessageUtil]
+- "util_minimessageutil_minimessageutil_legacytominimessage": ".legacyToMiniMessage()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L114 | neighbors=[MiniMessageUtil]
+- "util_playerutil_playerutil_getbarename": ".getBareName()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/PlayerUtil.java:L79 | neighbors=[PlayerUtil]
+- "util_playerutil_playerutil_getplayerwithvariations": ".getPlayerWithVariations()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/PlayerUtil.java:L13 | neighbors=[PlayerUtil]
+- "util_playerutil_playerutil_isplayermatching": ".isPlayerMatching()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/PlayerUtil.java:L61 | neighbors=[PlayerUtil]
+- "util_ratelimiter_ratelimiter_tryconsume": ".tryConsume()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/util/RateLimiter.java:L24 | neighbors=[RateLimiter]
+- "util_scheduler_scheduler_canceltask": ".cancelTask()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L132 | neighbors=[Scheduler]
+- "util_scheduler_scheduler_isclasspresent": ".isClassPresent()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L16 | neighbors=[Scheduler]
+- "util_scheduler_scheduler_isfolia": ".isFolia()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L25 | neighbors=[Scheduler]
+- "util_scheduler_scheduler_runtaskasync": ".runTaskAsync()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L112 | neighbors=[Scheduler]
+- "util_scheduler_scheduler_runtasklater": ".runTaskLater()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L50 | neighbors=[Scheduler]
+- "util_scheduler_scheduler_runtasktimer": ".runTaskTimer()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L71 | neighbors=[Scheduler]
+- "util_text_text_money": ".money()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L22 | neighbors=[Text]
+- "util_text_text_placeholders": ".placeholders()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L26 | neighbors=[Text]
+- "util_text_text_text": ".Text()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L11 | neighbors=[Text]
+- "util_threadmanager_threadmanager_runasync": ".runAsync()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L36 | neighbors=[ThreadManager]
+- "util_threadmanager_threadmanager_schedule": ".schedule()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L43 | neighbors=[ThreadManager]
+- "util_threadmanager_threadmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L50 | neighbors=[ThreadManager]
+- "util_threadmanager_threadmanager_threadmanager": ".ThreadManager()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L19 | neighbors=[ThreadManager]
+- "util_timeutil_timeutil_formatremaining": ".formatRemaining()" | kind=code-symbol | source=Plugins/BMC TOOLS/BMC TOOLS/src/main/java/net/bharatmc/bmctools/util/TimeUtil.java:L62 | neighbors=[TimeUtil]
+- "util_timeutil_timeutil_timeutil": ".TimeUtil()" | kind=code-symbol | source=Plugins/BMC TOOLS/BMC TOOLS/src/main/java/net/bharatmc/bmctools/util/TimeUtil.java:L10 | neighbors=[TimeUtil]
+- "utility_defaultfontinfo_defaultfontinfo": "DefaultFontInfo()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/utility/DefaultFontInfo.java:L105 | neighbors=[DefaultFontInfo.java]
+- "utility_itemstackbuilder_itemstackbuilder_addnamespacedkey": ".addNamespacedKey()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/utility/ItemStackBuilder.java:L299 | neighbors=[ItemStackBuilder]
+- "utility_itemstackbuilder_itemstackbuilder_build": ".build()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/utility/ItemStackBuilder.java:L318 | neighbors=[ItemStackBuilder]
+- "utility_itemstackbuilder_itemstackbuilder_clearenchantments": ".clearEnchantments()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/utility/ItemStackBuilder.java:L272 | neighbors=[ItemStackBuilder]
+- "utility_itemstackbuilder_itemstackbuilder_clearlore": ".clearLore()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/utility/ItemStackBuilder.java:L265 | neighbors=[ItemStackBuilder]
+- "utility_itemstackbuilder_itemstackbuilder_itemstackbuilder": ".ItemStackBuilder()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/utility/ItemStackBuilder.java:L28 | neighbors=[ItemStackBuilder]
+- "utility_itemstackbuilder_itemstackbuilder_setunbreakable": ".setUnbreakable()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/utility/ItemStackBuilder.java:L309 | neighbors=[ItemStackBuilder]
+- "utility_itemstackbuilder_itemstackbuilder_withcolor": ".withColor()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/utility/ItemStackBuilder.java:L279 | neighbors=[ItemStackBuilder]
+- "utility_itemstackbuilder_itemstackbuilder_withdata": ".withData()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/utility/ItemStackBuilder.java:L235 | neighbors=[ItemStackBuilder]
+
+## Instructions
+
+Write a single JSON object mapping each node id to a one-sentence description
+to: D:\BharatMC\BharatMC V5.0\.engram\description-instructions\batch-198.json
+
+Keep each description factual and concise (one sentence). No markdown, no prose
+outside the JSON object. It is acceptable to omit a node if context is
+insufficient — but include every node you can ground confidently.
+
+Example answer format:
+```json
+{
+  "node_id_1": "Resolves the configured ontology profile from graphify.yaml.",
+  "node_id_2": "Colonel James Barclay, an antagonist in The Crooked Man."
+}
+```

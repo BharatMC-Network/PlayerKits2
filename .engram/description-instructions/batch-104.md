@@ -1,0 +1,76 @@
+# Node Description Batch 105 of 206
+
+Engram is running in assistant/skill mode (no API key). You are the host
+assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
+your JSON answer to the answer file.
+
+## Prompt
+
+You are documenting nodes in a knowledge graph.
+For each entry below, write ONE concise factual plain-language sentence
+describing what it is or does. Use only the provided context.
+For a code symbol (kind=code-symbol — a function, class, or constant),
+describe what the function/symbol does based on its name, source location
+and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+Write every description in English (en). Do not switch languages.
+No marketing language.
+Respond ONLY with a JSON object mapping each node id (as a string) to its
+one-sentence description — no prose, no markdown fences.
+
+- "patterns_rainbowpattern": "RainbowPattern.java" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/utility/color/patterns/RainbowPattern.java:L1 | neighbors=[e77f6ba Permanent backup of BharatMC V5…, RainbowPattern]
+- "patterns_solidpattern": "SolidPattern.java" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/utility/color/patterns/SolidPattern.java:L1 | neighbors=[e77f6ba Permanent backup of BharatMC V5…, SolidPattern]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getdeathbroadcastmessage": ".getDeathBroadcastMessage()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L120 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_gethitpitch": ".getHitPitch()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L137 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_gethitsound": ".getHitSound()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L129 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_gethitvolume": ".getHitVolume()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L133 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getlootcashmax": ".getLootCashMax()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L167 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getlootcashmin": ".getLootCashMin()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L163 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getlootchance": ".getLootChance()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L157 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getlootcoinsamounts": ".getLootCoinsAmounts()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L175 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getlootshardsamounts": ".getLootShardsAmounts()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L171 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getmaxhits": ".getMaxHits()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L125 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getpinataname": ".getPinataName()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L68 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getpos1": ".getPos1()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L88 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getpos2": ".getPos2()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L98 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getquests": ".getQuests()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L153 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getradius": ".getRadius()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L59 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getscrollcolor": ".getScrollColor()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L145 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getscrollname": ".getScrollName()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L141 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getspawnbroadcastmessage": ".getSpawnBroadcastMessage()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L116 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_savedefaultconfig": ".saveDefaultConfig()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L40 | neighbors=[PinataConfigManager, .PinataConfigManager()]
+- "pinata_pinatamanager_pinatamanager_cleanup": ".cleanup()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/pinata/PinataManager.java:L324 | neighbors=[PinataManager, .despawnPinata()]
+- "pinata_pinatamanager_pinatamanager_givecash": ".giveCash()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L415 | neighbors=[PinataManager, .processHit()]
+- "pinata_pinatamanager_pinatamanager_givecoins": ".giveCoins()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L443 | neighbors=[PinataManager, .processHit()]
+- "pinata_pinatamanager_pinatamanager_giveloot": ".giveLoot()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/pinata/PinataManager.java:L258 | neighbors=[PinataManager, .onPinataDamage()]
+- "pinata_pinatamanager_pinatamanager_giveshards": ".giveShards()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L429 | neighbors=[PinataManager, .processHit()]
+- "pinata_pinatamanager_pinatamanager_injectreward": ".injectReward()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L447 | neighbors=[PinataManager, .processHit()]
+- "pinatamanager": "PinataManager" | kind=code-symbol | neighbors=[BharatCore, BharatSync]
+- "placeholder_bharatpvpexpansion_bharatpvpexpansion_checkcache": ".checkCache()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/placeholder/BharatPVPExpansion.java:L97 | neighbors=[BharatPVPExpansion, .onRequest()]
+- "placeholder_bharatpvpexpansion_bharatpvpexpansion_onrequest": ".onRequest()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/placeholder/BharatPVPExpansion.java:L39 | neighbors=[BharatPVPExpansion, .checkCache()]
+- "placeholder_bountyexpansion_bountyexpansion_rank": ".rank()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L73 | neighbors=[BountyExpansion, .onPlaceholderRequest()]
+- "placeholder_bountyexpansion_bountyexpansion_targetname": ".targetName()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L85 | neighbors=[BountyExpansion, .onPlaceholderRequest()]
+- "placeholdercache": "PlaceholderCache" | kind=code-symbol | neighbors=[PlaceholderUtil.java, PlaceholderUtil]
+- "placeholders_comprehensiveplaceholderexpansion_cacheddata": "CachedData" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1315 | neighbors=[ComprehensivePlaceholderExpansion.java, .CachedData()]
+- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_extractvotepartyfield": ".extractVotePartyField()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L850 | neighbors=[ComprehensivePlaceholderExpansion, .getVotePartyStatus()]
+- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getcacheddata": ".getCachedData()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L735 | neighbors=[ComprehensivePlaceholderExpansion, .getCacheDuration()]
+- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getplayerrank": ".getPlayerRank()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L692 | neighbors=[ComprehensivePlaceholderExpansion, .onRequest()]
+- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getrecentdonor": ".getRecentDonor()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1272 | neighbors=[ComprehensivePlaceholderExpansion, .getLeaderboardPlaceholder()]
+- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getservertotalcoins": ".getServerTotalCoins()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L708 | neighbors=[ComprehensivePlaceholderExpansion, .onRequest()]
+- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getserveruptime": ".getServerUptime()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L716 | neighbors=[ComprehensivePlaceholderExpansion, .onRequest()]
+
+## Instructions
+
+Write a single JSON object mapping each node id to a one-sentence description
+to: D:\BharatMC\BharatMC V5.0\.engram\description-instructions\batch-104.json
+
+Keep each description factual and concise (one sentence). No markdown, no prose
+outside the JSON object. It is acceptable to omit a node if context is
+insufficient — but include every node you can ground confidently.
+
+Example answer format:
+```json
+{
+  "node_id_1": "Resolves the configured ontology profile from graphify.yaml.",
+  "node_id_2": "Colonel James Barclay, an antagonist in The Crooked Man."
+}
+```

@@ -1,0 +1,8 @@
+net\bharatmc\vote\velocity\BharatMCVoteVelocity$VoteForwardConfig.class
+net\bharatmc\vote\velocity\BharatMCVoteVelocity$VotePartyCache.class
+net\bharatmc\vote\velocity\VoteReminderManager.class
+net\bharatmc\vote\velocity\VoteReminderManager$ReminderMessage.class
+net\bharatmc\vote\velocity\PluginCredentials.class
+net\bharatmc\vote\velocity\BharatMCVoteVelocity.class
+net\bharatmc\vote\velocity\VoteCommand.class
+net\bharatmc\vote\velocity\VoteRedisManager.class

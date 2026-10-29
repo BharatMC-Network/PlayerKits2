@@ -1,0 +1,76 @@
+# Node Description Batch 75 of 206
+
+Engram is running in assistant/skill mode (no API key). You are the host
+assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
+your JSON answer to the answer file.
+
+## Prompt
+
+You are documenting nodes in a knowledge graph.
+For each entry below, write ONE concise factual plain-language sentence
+describing what it is or does. Use only the provided context.
+For a code symbol (kind=code-symbol — a function, class, or constant),
+describe what the function/symbol does based on its name, source location
+and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+Write every description in English (en). Do not switch languages.
+No marketing language.
+Respond ONLY with a JSON object mapping each node id (as a string) to its
+one-sentence description — no prose, no markdown fences.
+
+- "coinshop_coinshopmenu_coinshopmenu_loadcustomitems": ".loadCustomItems()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/coinshop/CoinShopMenu.java:L264 | neighbors=[CoinShopMenu, .loadItemsForCategory()]
+- "coinshop_coinshopmenu_coinshopmenu_loadflyperks": ".loadFlyPerks()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/coinshop/CoinShopMenu.java:L116 | neighbors=[CoinShopMenu, .loadItemsForCategory()]
+- "coinshop_coinshopmenu_coinshopmenu_loadglowcolors": ".loadGlowColors()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/coinshop/CoinShopMenu.java:L238 | neighbors=[CoinShopMenu, .loadItemsForCategory()]
+- "coinshop_coinshopmenu_coinshopmenu_loadgodperks": ".loadGodPerks()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/coinshop/CoinShopMenu.java:L139 | neighbors=[CoinShopMenu, .loadItemsForCategory()]
+- "coinshop_coinshopmenu_coinshopmenu_loadnamecolors": ".loadNameColors()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/coinshop/CoinShopMenu.java:L215 | neighbors=[CoinShopMenu, .loadItemsForCategory()]
+- "coinshop_coinshopmenu_coinshopmenu_loadperks": ".loadPerks()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/coinshop/CoinShopMenu.java:L93 | neighbors=[CoinShopMenu, .loadItemsForCategory()]
+- "coinshop_coinshopmenu_coinshopmenu_loadtags": ".loadTags()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/coinshop/CoinShopMenu.java:L162 | neighbors=[CoinShopMenu, .loadItemsForCategory()]
+- "coinshop_coinshopmenu_coinshopmenu_onclick": ".onClick()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/coinshop/CoinShopMenu.java:L435 | neighbors=[CoinShopMenu, .isOwned()]
+- "coinshop_coinshopmenu_coinshopmenu_readcolorsection": ".readColorSection()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/coinshop/CoinShopMenu.java:L194 | neighbors=[CoinShopMenu, .loadChatColors()]
+- "coinshopitem": "CoinShopItem" | kind=code-symbol | neighbors=[CoinShopEditorCategoryMenu, CoinShopMenu]
+- "color_iridiumcolorapi_iridiumcolorapi_getcolor": ".getColor()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/utility/color/IridiumColorAPI.java:L149 | neighbors=[IridiumColorAPI, .getClosestColor()]
+- "color_iridiumcolorapi_iridiumcolorapi_rainbow": ".rainbow()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/utility/color/IridiumColorAPI.java:L126 | neighbors=[IridiumColorAPI, .createRainbow()]
+- "command_authcommand_authcommand_handledebugtoggle": ".handleDebugToggle()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L1087 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforceantivpn": ".handleForceAntiVpn()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L877 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforcechangeemail": ".handleForceChangeEmail()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L612 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforcedestroysession": ".handleForceDestroySession()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L720 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforcehistory": ".handleForceHistory()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L733 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforcekick": ".handleForceKick()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L769 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforcestartsession": ".handleForceStartSession()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L709 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforceunwhitelist": ".handleForceUnwhitelist()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L820 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforcevpnwhitelist": ".handleForceVpnWhitelist()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L916 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforcewhitelist": ".handleForceWhitelist()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L786 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforcewhitelistinfo": ".handleForceWhitelistInfo()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L829 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforcewhitelistlist": ".handleForceWhitelistList()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L849 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleinfo": ".handleInfo()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L319 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleviewip": ".handleViewIP()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L626 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L21 | neighbors=[AuthCommand, .execute()]
+- "command_baseauthcommand_baseauthcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/BaseAuthCommand.java:L23 | neighbors=[BaseAuthCommand, .executeCommand()]
+- "command_baseauthcommand_baseauthcommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/command/BaseAuthCommand.java:L67 | neighbors=[BaseAuthCommand, .execute()]
+- "command_bountycommand_bountycommand_admin": ".admin()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L167 | neighbors=[BountyCommand, .onCommand()]
+- "command_bountycommand_bountycommand_cooldown": ".cooldown()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L212 | neighbors=[BountyCommand, .add()]
+- "command_bountycommand_bountycommand_help": ".help()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L131 | neighbors=[BountyCommand, .onCommand()]
+- "command_bountycommand_bountycommand_ontabcomplete": ".onTabComplete()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L236 | neighbors=[BountyCommand, .add()]
+- "command_bountycommand_bountycommand_parseamount": ".parseAmount()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L223 | neighbors=[BountyCommand, .add()]
+- "command_bountycommand_bountycommand_reload": ".reload()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L133 | neighbors=[BountyCommand, .onCommand()]
+- "command_bountycommand_bountycommand_remove": ".remove()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L79 | neighbors=[BountyCommand, .onCommand()]
+- "command_bountycommand_bountycommand_top": ".top()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L92 | neighbors=[BountyCommand, .onCommand()]
+- "command_bountycommand_bountycommand_wipe": ".wipe()" | kind=code-symbol | source=Plugins/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L191 | neighbors=[BountyCommand, .onCommand()]
+- "command_coinflipcommand_coinflipcommand_handlecancel": ".handleCancel()" | kind=code-symbol | source=Plugins/coinFlip/coinFlip/src/main/java/com/example/coinflip/command/CoinFlipCommand.java:L86 | neighbors=[CoinFlipCommand, .onCommand()]
+- "command_coinflipcommand_coinflipcommand_handlehistory": ".handleHistory()" | kind=code-symbol | source=Plugins/BMCCoinFlip/src/main/java/com/sryel/bmccoinflip/command/CoinFlipCommand.java:L192 | neighbors=[CoinFlipCommand, .onCommand()]
+
+## Instructions
+
+Write a single JSON object mapping each node id to a one-sentence description
+to: D:\BharatMC\BharatMC V5.0\.engram\description-instructions\batch-074.json
+
+Keep each description factual and concise (one sentence). No markdown, no prose
+outside the JSON object. It is acceptable to omit a node if context is
+insufficient — but include every node you can ground confidently.
+
+Example answer format:
+```json
+{
+  "node_id_1": "Resolves the configured ontology profile from graphify.yaml.",
+  "node_id_2": "Colonel James Barclay, an antagonist in The Crooked Man."
+}
+```

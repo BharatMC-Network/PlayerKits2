@@ -1,1 +1,0 @@
-{ "dimension": "minecraft:overworld", "world": { "x": 0.0, "y": 64.0, "z": 0.0, "yaw": 0.0, "pitch": 0.0 }, "read-timeout": 30, "keepalive-interval": 15, "game-mode": "adventure" }

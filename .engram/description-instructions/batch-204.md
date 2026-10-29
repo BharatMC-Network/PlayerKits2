@@ -1,0 +1,76 @@
+# Node Description Batch 205 of 206
+
+Engram is running in assistant/skill mode (no API key). You are the host
+assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
+your JSON answer to the answer file.
+
+## Prompt
+
+You are documenting nodes in a knowledge graph.
+For each entry below, write ONE concise factual plain-language sentence
+describing what it is or does. Use only the provided context.
+For a code symbol (kind=code-symbol — a function, class, or constant),
+describe what the function/symbol does based on its name, source location
+and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+Write every description in English (en). Do not switch languages.
+No marketing language.
+Respond ONLY with a JSON object mapping each node id (as a string) to its
+one-sentence description — no prose, no markdown fences.
+
+- "verify_pkinventorydefaultnotexistserror_pkinventorydefaultnotexistserror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryDefaultNotExistsError.java:L18 | neighbors=[PKInventoryDefaultNotExistsError]
+- "verify_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror": ".PKInventoryInvalidKitError()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidKitError.java:L15 | neighbors=[PKInventoryInvalidKitError]
+- "verify_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidKitError.java:L22 | neighbors=[PKInventoryInvalidKitError]
+- "verify_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror": ".PKInventoryInvalidSlotError()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidSlotError.java:L15 | neighbors=[PKInventoryInvalidSlotError]
+- "verify_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidSlotError.java:L22 | neighbors=[PKInventoryInvalidSlotError]
+- "verify_pkinventorynotexistserror_pkinventorynotexistserror_pkinventorynotexistserror": ".PKInventoryNotExistsError()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryNotExistsError.java:L15 | neighbors=[PKInventoryNotExistsError]
+- "verify_pkinventorynotexistserror_pkinventorynotexistserror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryNotExistsError.java:L22 | neighbors=[PKInventoryNotExistsError]
+- "verify_pkkitactionerror_pkkitactionerror_pkkitactionerror": ".PKKitActionError()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitActionError.java:L15 | neighbors=[PKKitActionError]
+- "verify_pkkitactionerror_pkkitactionerror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitActionError.java:L22 | neighbors=[PKKitActionError]
+- "verify_pkkitdisplayitemerror_pkkitdisplayitemerror_pkkitdisplayitemerror": ".PKKitDisplayItemError()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitDisplayItemError.java:L13 | neighbors=[PKKitDisplayItemError]
+- "verify_pkkitdisplayitemerror_pkkitdisplayitemerror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitDisplayItemError.java:L18 | neighbors=[PKKitDisplayItemError]
+- "verifymanager": "VerifyManager" | kind=code-symbol | neighbors=[PlayerKits2]
+- "versionmigration": "VersionMigration" | kind=code-symbol | neighbors=[ConfigMigrator]
+- "versions_nmsmanager_nmsmanager_getattributes": ".getAttributes()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L321 | neighbors=[NMSManager]
+- "versions_nmsmanager_nmsmanager_getnbt": ".getNBT()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L217 | neighbors=[NMSManager]
+- "versions_version_version_addclass": ".addClass()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L15 | neighbors=[Version]
+- "versions_version_version_addmethod": ".addMethod()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L19 | neighbors=[Version]
+- "versions_version_version_getclassref": ".getClassRef()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L23 | neighbors=[Version]
+- "versions_version_version_getmethodref": ".getMethodRef()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L27 | neighbors=[Version]
+- "versions_version_version_version": ".Version()" | kind=code-symbol | source=Plugins/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L10 | neighbors=[Version]
+- "vote_votemodule_votemodule_disable": ".disable()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/vote/VoteModule.java:L62 | neighbors=[VoteModule]
+- "vote_votemodule_votemodule_enable": ".enable()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/vote/VoteModule.java:L46 | neighbors=[VoteModule]
+- "vote_votemodule_votemodule_isenabled": ".isEnabled()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/vote/VoteModule.java:L66 | neighbors=[VoteModule]
+- "vote_votemodule_votemodule_onplayerjoin": ".onPlayerJoin()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/vote/VoteModule.java:L123 | neighbors=[VoteModule]
+- "vote_votemodule_votemodule_ontabcomplete": ".onTabComplete()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/vote/VoteModule.java:L184 | neighbors=[VoteModule]
+- "voteforwardconfig": "VoteForwardConfig" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "votemodule": "VoteModule" | kind=code-symbol | neighbors=[BharatCore]
+- "votepartycache": "VotePartyCache" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "wallet_bmccoinapiclient_bmccoinapiclient_bmccoinapiclient": ".BMCCoinApiClient()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/wallet/BMCCoinApiClient.java:L24 | neighbors=[BMCCoinApiClient]
+- "warpsmanager": "WarpsManager" | kind=code-symbol | neighbors=[BharatCore]
+- "websocketclient": "WebSocketClient" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "world_buildmode_buildmode_addplayer": ".addPlayer()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/module/modules/world/BuildMode.java:L115 | neighbors=[BuildMode]
+- "world_buildmode_buildmode_buildmode": ".BuildMode()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/module/modules/world/BuildMode.java:L38 | neighbors=[BuildMode]
+- "world_buildmode_buildmode_disable": ".disable()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/module/modules/world/BuildMode.java:L154 | neighbors=[BuildMode]
+- "world_buildmode_buildmode_ondisable": ".onDisable()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/module/modules/world/BuildMode.java:L52 | neighbors=[BuildMode]
+- "world_buildmode_buildmode_onenable": ".onEnable()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/module/modules/world/BuildMode.java:L42 | neighbors=[BuildMode]
+- "world_launchpad_launchpad_launchpad": ".Launchpad()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/module/modules/world/Launchpad.java:L28 | neighbors=[Launchpad]
+- "world_launchpad_launchpad_ondisable": ".onDisable()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/module/modules/world/Launchpad.java:L59 | neighbors=[Launchpad]
+- "world_launchpad_launchpad_onenable": ".onEnable()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/module/modules/world/Launchpad.java:L32 | neighbors=[Launchpad]
+- "world_launchpad_launchpad_onplayermove": ".onPlayerMove()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/module/modules/world/Launchpad.java:L63 | neighbors=[Launchpad]
+
+## Instructions
+
+Write a single JSON object mapping each node id to a one-sentence description
+to: D:\BharatMC\BharatMC V5.0\.engram\description-instructions\batch-204.json
+
+Keep each description factual and concise (one sentence). No markdown, no prose
+outside the JSON object. It is acceptable to omit a node if context is
+insufficient — but include every node you can ground confidently.
+
+Example answer format:
+```json
+{
+  "node_id_1": "Resolves the configured ontology profile from graphify.yaml.",
+  "node_id_2": "Colonel James Barclay, an antagonist in The Crooked Man."
+}
+```

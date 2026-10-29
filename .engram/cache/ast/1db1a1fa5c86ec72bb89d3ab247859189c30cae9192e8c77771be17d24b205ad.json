@@ -1,0 +1,1 @@
+{"nodes":[{"id":"migrations_v2_last_updated_col","label":"v2__last_updated_col.sql","file_type":"code","source_file":"Plugins/AuraSkills/common/src/main/resources/db/migrations/v2__last_updated_col.sql","source_location":"L1"}],"edges":[]}

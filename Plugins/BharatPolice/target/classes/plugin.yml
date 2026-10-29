@@ -1,7 +1,0 @@
-name: BharatPolice
-version: 1.0.0
-main: com.sryel.bharatpolice.BharatPolice
-api-version: 1.21
-depend: [Bharatcore]
-softdepend: [Lands]
-description: The advanced Roleplay Police Module for BharatMC.

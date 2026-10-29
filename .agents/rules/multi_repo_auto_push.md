@@ -1,0 +1,47 @@
+# BharatMC Multi-Repo Auto-Sync & Push Protocol
+
+## Architecture Overview
+The BharatMC ecosystem consists of multiple independently maintained repositories linked to the root workspace and organizations:
+
+1. **Root Network / Server Configurations:**
+   - Path: `D:\BharatMC\BharatMC V5.0`
+   - Remote: `https://github.com/brdshado/BharatMC.git`
+2. **Web Portal / Backend / Discord Bot:**
+   - Path: `D:\BharatMC\BharatMC V5.0\bmc`
+   - Remote: `https://github.com/brdshado/bmc.git`
+3. **Network Documentation:**
+   - Path: `D:\BharatMC\BharatMC V5.0\bharatmc-docs`
+   - Remote: `https://github.com/BharatMC-Network/docs.git`
+4. **Paper In-House Plugins (`BharatMC-Network` Org Repositories):**
+   - `Bharat-core` -> `https://github.com/BharatMC-Network/Bharatcore.git`
+   - `BharatHub` -> `https://github.com/BharatMC-Network/BharatHub.git`
+   - `BharatKeyall` -> `https://github.com/BharatMC-Network/BharatKeyall.git`
+   - `BharatMC-Shop` -> `https://github.com/BharatMC-Network/BharatMC-Shop.git`
+   - `BharatNode` -> `https://github.com/BharatMC-Network/BharatNode.git`
+   - `BharatPolice` -> `https://github.com/BharatMC-Network/BharatPolice.git`
+   - `BharatPVP` -> `https://github.com/BharatMC-Network/BharatPVP.git`
+   - `BharatRTP` -> `https://github.com/BharatMC-Network/BharatRTP.git`
+   - `BMC-Auction` -> `https://github.com/BharatMC-Network/BMC-Auction.git`
+   - `BMC-Orders` -> `https://github.com/BharatMC-Network/BMC-Orders.git`
+   - `BMCCoinFlip` -> `https://github.com/BharatMC-Network/BMCCoinFlip.git` (coinFlip merged)
+   - `BMC TOOLS` -> `https://github.com/BharatMC-Network/BMC-Tools.git`
+
+---
+
+## Authentication & Credentials
+- All GitHub operations utilize the pre-configured global Git Credential Helper stored in `~/.git-credentials`.
+- Full admin and write permissions are authorized across `brdshado` and the `BharatMC-Network` organization.
+
+---
+
+## Autonomous Agent Mandate
+1. **Never leave completed changes uncommitted or unpushed:**
+   Whenever any task, code edit, bug fix, or documentation update is finished, verify which repositories were affected.
+2. **Trigger Ecosystem Push:**
+   Execute the automated sync runner:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File "D:\BharatMC\BharatMC V5.0\scripts\sync_all_repos.ps1" -CommitMessage "<descriptive message>"
+   ```
+   Or navigate to the respective directory and commit/push using standard semantic messages (`feat:`, `fix:`, `docs:`, `chore:`).
+3. **Rebase Before Force:**
+   Always use `git pull --rebase` if remote commits have been merged by other team members, avoiding broken history.

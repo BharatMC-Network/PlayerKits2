@@ -1,0 +1,50 @@
+# Universal Project Rules & Coding Standards
+
+## 1. Execution Protocol: GSD (Get Shit Done)
+- SPEC FIRST: Before generating code, produce the project specification using `PROJECT_SPEC_TEMPLATE.md`:
+  1. **PRD:** User stories, value prop, and acceptance criteria.
+  2. **TRD:** Tech stack matrix, performance budgets, non-functional requirements.
+  3. **App Flow:** Mermaid end-to-end user journey & routing state diagrams.
+  4. **UI/UX Design Brief:** Design archetype selection (Magic, Smooth, Retro, Unlumen), CSS variables, 8pt spacing grid, and 4 mandatory states.
+  5. **Backend Schema:** Entity-Relationship diagram and SQL/DDL table schemas.
+  6. **Implementation Plan:** Phased execution checklist with atomic file edits.
+- SELF-VERIFICATION: Run linter/build/test commands via terminal before reporting completion.
+
+## 2. Design Archetype System
+Adopt one of the design directions from the `enterprise-ui-ux` skill:
+- **Magic UI:** Dark slate, luminous border beams, glowing ambient accents, glassmorphic cards.
+- **Smooth UI:** Fluid spring physics, magnetic buttons, floating dock navigation, seamless transitions.
+- **Retro UI:** Neo-brutalism, bold 2px borders, 4px solid drop shadows, vibrant pastels, monospace accents.
+- **Unlumen UI:** Monochromatic minimalism, 1px hairline rules, generous whitespace, pristine typographic hierarchy.
+
+## 3. Mandatory Component Engineering
+- Every asynchronous component must support 4 states: Loading (skeleton shimmer), Empty, Error (with retry), and Ready.
+- WCAG AA contrast ratio compliance (4.5:1 minimum).
+- Clickable hit targets must be >= 44x44px.
+- Use semantic HTML tags with proper ARIA labels on all icon-only buttons.
+
+## 4. Installed Autonomous Tools & Agent Skills
+- **Design Intelligence & UX Skills:**
+  - `refactoring-ui`: Tactical UI fixes, constrained spacing/color scales, and visual hierarchy.
+  - `ux-heuristics`: Interface evaluation against Nielsen's 10 usability heuristics.
+  - `hooked-ux`: Habit-forming product mechanics (Trigger, Action, Variable Reward, Investment).
+  - `ios-hig-design`: Native mobile UI patterns adhering strictly to Apple's Human Interface Guidelines.
+  - `design-sprint`: 5-day design sprint ideation, rapid prototyping, and validation framework.
+  - `ui-ux-pro-max`: Multi-stack design rules and component styling engine.
+  - `enterprise-ui-ux`: Magic UI, Smooth UI, Retro UI, and Unlumen design archetypes.
+- **Autonomous Business & Execution:**
+  - `ai-employees`: Fleet of 8 autonomous business roles (GTM, SEO, Web Dev, Social, Ads, Sales, Support, Chief of Staff) with 60 scheduled routines.
+- **Workflow & Codebase Navigation:**
+  - `openspec-workflow`: Version-controlled Spec-Driven Development to lock in context.
+  - `graphify-kg`: Tree-sitter AST knowledge graph mapping for codebases.
+  - `gsd-workflow`: Spec-first execution loop (atomic edits + continuous self-verification).
+- **Execution & Security Engines:**
+  - `playwright-cui`: Token-saving browser testing via `playwright-cli`.
+  - `skillui-extractor`: Reverse-engineer design systems from live URLs or repos.
+  - `supabase-local`: 100% free local Postgres DB, Auth, and Storage.
+  - `context7-docs`: Real-time library documentation lookup.
+  - `strix-security-remediation`: Defensive fixes for SQLi, XSS, SSRF, and IDOR.
+
+## 5. Local Gateway Routing
+- Endpoint: `http://localhost:20128/v1`
+- Key: Any placeholder string (e.g., `omniroute-local`)
