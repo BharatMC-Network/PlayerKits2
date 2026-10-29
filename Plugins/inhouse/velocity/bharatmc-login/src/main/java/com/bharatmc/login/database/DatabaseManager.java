@@ -163,6 +163,9 @@ public class DatabaseManager {
     }
 
     public Connection getConnection() throws SQLException {
+        if (dataSource == null || dataSource.isClosed()) {
+            throw new SQLException("Database connection pool is closed or shutting down.");
+        }
         if (databaseOffline.get() && isDatabaseOffline()) {
             throw new SQLException("Database is marked offline (fast-fail mode)");
         }
@@ -319,6 +322,10 @@ public class DatabaseManager {
                 }
             }
         }
+    }
+
+        public boolean isAvailable() {
+        return dataSource != null && !dataSource.isClosed();
     }
 
     public void close() {

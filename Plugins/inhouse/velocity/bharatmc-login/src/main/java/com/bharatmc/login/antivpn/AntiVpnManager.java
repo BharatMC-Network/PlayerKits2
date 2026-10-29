@@ -227,7 +227,7 @@ public class AntiVpnManager {
         }
 
         // 5. Database player bypass whitelist (supports Premium and Cracked usernames)
-        if (username != null && plugin.getDatabaseManager() != null) {
+        if (username != null && plugin.getDatabaseManager() != null && plugin.getDatabaseManager().isAvailable()) {
             if (plugin.getDatabaseManager().isVpnWhitelisted(username)) {
                 return true;
             }

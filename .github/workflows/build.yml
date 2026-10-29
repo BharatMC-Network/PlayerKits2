@@ -28,10 +28,10 @@ jobs:
           cache: 'gradle'
 
       - name: Grant Execute Permission for Gradlew
-        run: chmod +x Plugins/bharatmc-login/gradlew
+        run: chmod +x Plugins/inhouse/velocity/bharatmc-login/gradlew
 
       - name: Build with Gradle
-        working-directory: Plugins/bharatmc-login
+        working-directory: Plugins/inhouse/velocity/bharatmc-login
         run: ./gradlew shadowJar --no-daemon -x test
 
       - name: Upload JAR to Artifacts (Cloud)
@@ -39,14 +39,14 @@ jobs:
         with:
           name: bharatmc-login-build
           path: |
-            Plugins/bharatmc-login/build/libs/*.jar
+            Plugins/inhouse/velocity/bharatmc-login/build/libs/*.jar
           retention-days: 14
 
       - name: Create GitHub Release (On Tag)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: Plugins/bharatmc-login/build/libs/*.jar
+          files: Plugins/inhouse/velocity/bharatmc-login/build/libs/*.jar
           generate_release_notes: true
 
   build-bharatmc-social:
