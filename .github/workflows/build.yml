@@ -65,20 +65,20 @@ jobs:
           cache: 'maven'
 
       - name: Build with Maven
-        working-directory: Plugins/BharatMCSocial
+        working-directory: Plugins/inhouse/velocity/BharatMCSocial
         run: mvn clean package -DskipTests
 
       - name: Upload BharatMCSocial JAR Artifact
         uses: actions/upload-artifact@v4
         with:
           name: bharatmc-social-build
-          path: Plugins/BharatMCSocial/target/bharatmc-social-*.jar
+          path: Plugins/inhouse/velocity/BharatMCSocial/target/bharatmc-social-*.jar
           retention-days: 14
 
       - name: Attach to Release (On Tag)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: Plugins/BharatMCSocial/target/bharatmc-social-*.jar
+          files: Plugins/inhouse/velocity/BharatMCSocial/target/bharatmc-social-*.jar
           generate_release_notes: true
 
