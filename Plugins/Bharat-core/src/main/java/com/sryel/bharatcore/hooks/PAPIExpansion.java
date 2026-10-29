@@ -243,24 +243,24 @@ public class PAPIExpansion extends PlaceholderExpansion implements Relational {
         if (plugin.isModuleEnabled("teams")) {
             Team team = plugin.getTeamManager().getTeam(uuid);
             
-            // %bharatcore_team_name%
-            if (identifier.equalsIgnoreCase("team_name")) {
+            // %bharatcore_team_name% or %bharatcore_teams_name%
+            if (identifier.equalsIgnoreCase("team_name") || identifier.equalsIgnoreCase("teams_name")) {
                 return team != null ? team.getName() : "No Team";
             }
-            // %bharatcore_team_prefix%
-            if (identifier.equalsIgnoreCase("team_prefix")) {
+            // %bharatcore_team_prefix% or %bharatcore_teams_prefix%
+            if (identifier.equalsIgnoreCase("team_prefix") || identifier.equalsIgnoreCase("teams_prefix")) {
                 return team != null ? "<neutral>[" + team.getTeamColor() + team.getName() + "<neutral>] " : "";
             }
-            // %bharatcore_team_leader%
-            if (identifier.equalsIgnoreCase("team_leader")) {
+            // %bharatcore_team_leader% or %bharatcore_teams_leader%
+            if (identifier.equalsIgnoreCase("team_leader") || identifier.equalsIgnoreCase("teams_leader")) {
                 return team != null ? Bukkit.getOfflinePlayer(team.getLeader()).getName() : "None";
             }
-            // %bharatcore_team_count%
-            if (identifier.equalsIgnoreCase("team_count")) {
+            // %bharatcore_team_count% or %bharatcore_teams_count%
+            if (identifier.equalsIgnoreCase("team_count") || identifier.equalsIgnoreCase("teams_count")) {
                 return team != null ? String.valueOf(team.getRoles().size()) : "0";
             }
-            // %bharatcore_team_level%
-            if (identifier.equalsIgnoreCase("team_level")) {
+            // %bharatcore_team_level% or %bharatcore_teams_level%
+            if (identifier.equalsIgnoreCase("team_level") || identifier.equalsIgnoreCase("teams_level")) {
                 return team != null ? String.valueOf(team.getLevel()) : "0";
             }
 
