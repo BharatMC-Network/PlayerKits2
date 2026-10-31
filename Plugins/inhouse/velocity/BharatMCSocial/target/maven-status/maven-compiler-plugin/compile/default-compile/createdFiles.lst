@@ -1,4 +1,4 @@
-net\bharatmc\social\redis\SocialStreamConsumer$StreamConsumerMetrics.class
+net\bharatmc\social\commands\LinkCommand.class
 net\bharatmc\social\managers\IgnoreManager.class
 net\bharatmc\social\redis\SocialStreamConsumer.class
 net\bharatmc\social\config\PluginCredentials.class
@@ -20,7 +20,6 @@ net\bharatmc\social\lang\LangManager.class
 net\bharatmc\social\commands\IgnoreListCommand.class
 net\bharatmc\social\managers\MessageRouter.class
 net\bharatmc\social\managers\MailManager.class
-net\bharatmc\social\api\SocialWebSocketClient.class
 net\bharatmc\social\commands\ReplyCommand.class
 net\bharatmc\social\commands\IgnoreCommand.class
 net\bharatmc\social\commands\MailCommand.class

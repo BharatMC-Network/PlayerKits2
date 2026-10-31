@@ -212,12 +212,14 @@ public class Modern1212ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getChunkBatchStartPacketId() {
-        return 0x0C; // 1.21.2 - 1.21.8 ChunkBatchStart (0x0C; 0x0D is chunks_biomes)
+        // 1.21.2 - 1.21.4: 0x0D; in 1.21.5 - 1.21.8: 0x0C (boss_bar was removed or shifted)
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x0C : 0x0D;
     }
 
     @Override
     public int getChunkBatchFinishedPacketId() {
-        return 0x0B; // 1.21.2 - 1.21.8 ChunkBatchFinished (0x0B)
+        // 1.21.2 - 1.21.4: 0x0C; in 1.21.5 - 1.21.8: 0x0B
+        return protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5) ? 0x0B : 0x0C;
     }
 
     @Override

@@ -1,5 +1,7 @@
 package net.bharatmc.social.managers;
 
+import com.bharatmc.login.api.BharatLoginAPI;
+
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
 import net.bharatmc.social.BharatMCSocial;
@@ -104,15 +106,31 @@ public class MessageRouter {
                 return;
             }
         } else {
-            // Player offline — resolve UUID from API, then send to mail
+            // Fast offline UUID resolution via shared BharatLogin API (No HTTP round-trip lag)
+            UUID offlineUuid = null;
+            if (BharatLoginAPI.isAvailable()) {
+                offlineUuid = BharatLoginAPI.get().getPlayerUUID(recipientName);
+            }
+            if (offlineUuid != null) {
+                apiClient.sendMail(senderUuid, senderName, offlineUuid, plaintext)
+                    .thenAccept(ok -> {
+                        if (ok) {
+                            sendChat(sender, plugin.getLang().raw("msg.offline-fallback", "{player}", recipientName));
+                        } else {
+                            sendChat(sender, plugin.getLang().raw("general.no-player", "{player}", recipientName));
+                        }
+                    });
+                return;
+            }
+
+            // Fallback to API if not cached locally
             apiClient.resolvePlayer(recipientName).thenAccept(playerData -> {
                 if (playerData == null || !playerData.has("uuid")) {
                     sendChat(sender, plugin.getLang().raw("general.no-player", "{player}", recipientName));
                     return;
                 }
-                UUID offlineUuid = UUID.fromString(playerData.get("uuid").getAsString());
-                // Send as mail (offline messaging)
-                apiClient.sendMail(senderUuid, senderName, offlineUuid, plaintext)
+                UUID resolvedUuid = UUID.fromString(playerData.get("uuid").getAsString());
+                apiClient.sendMail(senderUuid, senderName, resolvedUuid, plaintext)
                     .thenAccept(ok -> {
                         if (ok) {
                             sendChat(sender, plugin.getLang().raw("msg.offline-fallback", "{player}", recipientName));
@@ -129,23 +147,19 @@ public class MessageRouter {
 
         // Fetch recipient's public keys (game + web)
         apiClient.fetchPublicKeys(finalRecipientUuid).thenAccept(keys -> {
-            if (keys == null) {
-                // Fallback: send unencrypted if no keys found (first-time player)
-                deliverUnencryptedMessage(sender, finalRecipient, senderName, recipientName, plaintext);
-                return;
-            }
+            boolean hasKeys = (keys != null);
 
-            // Cache the game public key for ECDH
-            if (keys.has("game_public_key") && !keys.get("game_public_key").isJsonNull()) {
+            // Cache the game public key for ECDH if present
+            if (hasKeys && keys.has("game_public_key") && !keys.get("game_public_key").isJsonNull()) {
                 keyManager.cacheRemotePublicKey(finalRecipientUuid, keys.get("game_public_key").getAsString());
             }
 
-            // Encrypt with GAME key
-            EncryptedMessage gameEncrypted = keyManager.encrypt(senderUuid, finalRecipientUuid, plaintext);
+            // Encrypt with GAME key if available
+            EncryptedMessage gameEncrypted = hasKeys ? keyManager.encrypt(senderUuid, finalRecipientUuid, plaintext) : null;
 
             // Encrypt with WEB key (if available)
             EncryptedMessage webEncrypted = null;
-            if (keys.has("web_public_key") && !keys.get("web_public_key").isJsonNull()) {
+            if (hasKeys && keys.has("web_public_key") && !keys.get("web_public_key").isJsonNull()) {
                 // We need sender's keypair to derive shared secret with recipient's web key
                 // Cache the web key temporarily for this
                 UUID tempWebUuid = UUID.nameUUIDFromBytes(("web:" + finalRecipientUuid).getBytes());
@@ -158,13 +172,48 @@ public class MessageRouter {
                     .map(s -> s.getServerInfo().getName())
                     .orElse("Lobby");
 
-            // Store via API (async — don't block game thread)
-            final EncryptedMessage finalWebEnc = webEncrypted;
+            // Ensure we have valid payload for persistence even if keys are absent
+            EncryptedMessage effectiveGameEnc = (gameEncrypted != null) ? gameEncrypted : createFallbackEncryption(plaintext);
+            // If webEncrypted is null, supply fallback plaintext base64 so web dashboard can display it
+            EncryptedMessage effectiveWebEnc = (webEncrypted != null) ? webEncrypted : createFallbackEncryption(plaintext);
+
+            // 1. Buffer directly into Redis (Fast, in-memory, zero DB lag)
+            if (plugin.getRedisManager() != null) {
+                try {
+                    com.google.gson.JsonObject redisObj = new com.google.gson.JsonObject();
+                    redisObj.addProperty("sender_uuid", senderUuid.toString());
+                    redisObj.addProperty("sender_name", senderName);
+                    redisObj.addProperty("receiver_uuid", finalRecipientUuid.toString());
+                    redisObj.addProperty("receiver_name", recipientName);
+
+                    com.google.gson.JsonObject gPay = new com.google.gson.JsonObject();
+                    gPay.addProperty("ciphertext", effectiveGameEnc.ciphertext);
+                    gPay.addProperty("iv", effectiveGameEnc.iv);
+                    gPay.addProperty("auth_tag", effectiveGameEnc.authTag);
+                    redisObj.add("game_payload", gPay);
+
+                    com.google.gson.JsonObject wPay = new com.google.gson.JsonObject();
+                    wPay.addProperty("ciphertext", effectiveWebEnc.ciphertext);
+                    wPay.addProperty("iv", effectiveWebEnc.iv);
+                    wPay.addProperty("auth_tag", effectiveWebEnc.authTag);
+                    redisObj.add("web_payload", wPay);
+
+                    com.google.gson.JsonObject ctxObj = new com.google.gson.JsonObject();
+                    ctxObj.addProperty("server", serverContext);
+                    ctxObj.addProperty("timestamp", System.currentTimeMillis());
+                    redisObj.add("context", ctxObj);
+                    plugin.getRedisManager().bufferSocialMessage(redisObj.toString(), senderUuid, finalRecipientUuid);
+                } catch (Exception ex) {
+                    logger.warn("[MessageRouter] Redis buffering failed: {}", ex.getMessage());
+                }
+            }
+
+            // 2. Also forward to API for persistent delivery to Postgres social_messages
             apiClient.sendEncryptedMessage(
                 senderUuid, senderName,
                 finalRecipientUuid, recipientName,
-                gameEncrypted != null ? gameEncrypted : createFallbackEncryption(plaintext),
-                finalWebEnc,
+                effectiveGameEnc,
+                effectiveWebEnc,
                 serverContext
             );
 
@@ -174,7 +223,7 @@ public class MessageRouter {
                 "{message}", plaintext);
             sendChat(sender, toSenderMsg);
 
-            // Deliver to recipient in-game (decrypt immediately)
+            // Deliver to recipient in-game
             if (gameEncrypted != null) {
                 // Ensure recipient has sender's public key cached
                 String senderPubKey = keyManager.getPublicKeyBase64(senderUuid);
@@ -201,8 +250,17 @@ public class MessageRouter {
                     sendActionBar(finalRecipient, plugin.getLang().raw("msg.received-notify", "{sender}", senderName));
                 }
             } else {
-                // Fallback no encryption
-                deliverUnencryptedMessage(sender, finalRecipient, senderName, recipientName, plaintext);
+                // Fallback unencrypted in-game display
+                Component toRecipient = plugin.getLang().raw("msg.format-receive",
+                    "{sender}", senderName, "{receiver}", recipientName, "{message}", plaintext);
+                sendChat(finalRecipient, toRecipient);
+                if (isPurged(senderUuid)) {
+                    sendChat(finalRecipient, Component.text(" "));
+                    sendChat(finalRecipient, Component.text("          §c§lWARNING: §7This user (" + senderName + ") was previously purged or unregistered."));
+                    sendChat(finalRecipient, Component.text(" "));
+                } else {
+                    sendActionBar(finalRecipient, plugin.getLang().raw("msg.received-notify", "{sender}", senderName));
+                }
             }
 
             // Track for /r
@@ -247,10 +305,9 @@ public class MessageRouter {
             decrypted = keyManager.decrypt(recipient.getUniqueId(), senderUuid, ciphertext, iv, authTag);
         }
 
-        String displaySender = senderName + " " + serverContext;
-        Component msg = plugin.getLang().raw("msg.format",
-            "{sender}", displaySender,
-            "{message}", decrypted != null ? decrypted : "(encrypted)");
+        Component msg = LegacyComponentSerializer.legacyAmpersand().deserialize(
+            "&8[&eWeb&8] &7" + senderName + " &f→ &7" + recipient.getUsername() + "&8: &f" + (decrypted != null ? decrypted : "(encrypted)")
+        );
 
         sendChat(recipient, msg);
         if (senderUuid != null && isPurged(senderUuid)) {
@@ -258,7 +315,10 @@ public class MessageRouter {
             sendChat(recipient, Component.text("          §c§lWARNING: §7This user (" + senderName + ") was previously purged or unregistered."));
             sendChat(recipient, Component.text(" "));
         } else {
-            sendActionBar(recipient, plugin.getLang().raw("msg.received-notify-web", "{sender}", senderName));
+            Component notify = plugin.getLang().has("msg.received-notify")
+                ? plugin.getLang().raw("msg.received-notify", "{sender}", senderName)
+                : LegacyComponentSerializer.legacyAmpersand().deserialize("&bNew message from &f" + senderName);
+            sendActionBar(recipient, notify);
         }
 
         if (senderUuid != null) {

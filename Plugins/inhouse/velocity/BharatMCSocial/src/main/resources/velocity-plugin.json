@@ -3,9 +3,16 @@
   "name": "BharatMC Social",
   "version": "1.0.0",
   "description": "Cross-platform social plugin — /msg, /friend, /mail, emotes, E2E encryption, website sync",
-  "authors": ["BharatMC"],
+  "authors": [
+    "BharatMC"
+  ],
   "main": "net.bharatmc.social.BharatMCSocial",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "id": "bharatmc-login",
+      "optional": false
+    }
+  ],
   "permissions": {
     "bharatmc.social.msg": {
       "description": "Allows sending private messages",

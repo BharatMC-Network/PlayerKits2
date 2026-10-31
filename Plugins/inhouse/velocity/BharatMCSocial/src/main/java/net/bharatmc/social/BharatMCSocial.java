@@ -5,6 +5,7 @@ import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.event.proxy.ProxyShutdownEvent;
 import com.velocitypowered.api.plugin.Plugin;
+import com.velocitypowered.api.plugin.Dependency;
 import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.ProxyServer;
 import net.bharatmc.social.api.SocialApiClient;
@@ -43,7 +44,10 @@ import java.util.concurrent.TimeUnit;
     name = "BharatMC Social",
     version = "1.0.0",
     description = "Cross-platform social plugin with E2E encryption and website sync",
-    authors = {"BharatMC"}
+    authors = {"BharatMC"},
+    dependencies = {
+        @Dependency(id = "bharatmc-login")
+    }
 )
 public class BharatMCSocial {
 
@@ -105,8 +109,7 @@ public class BharatMCSocial {
             // 2.5 Phase 2A: Initialize Redis Stream infrastructure
             try {
                 redisManager = new SocialRedisManager(config, logger);
-                redisManager.connect();
-                redisManager.ensureConsumerGroupExists();
+                redisManager.connect(); // logs a warning if API not ready yet — that's OK, consumer handles it
 
                 streamConsumer = new SocialStreamConsumer(this, config, redisManager, logger);
                 streamConsumer.start();

@@ -1,0 +1,16 @@
+const { NodeSSH } = require('./bmc/backend/node_modules/node-ssh');
+const ssh = new NodeSSH();
+
+async function main() {
+    await ssh.connect({
+        host: '157.15.98.189',
+        username: 'root',
+        password: 'AtPWsUQvnh3cFlcjrhM3'
+    });
+    const r = await ssh.execCommand('cd /tmp/build-social/BharatMCSocial && mvn compile');
+    console.log("FULL MAVEN ERROR:\n", r.stdout);
+
+    ssh.dispose();
+}
+main().catch(console.error);
+

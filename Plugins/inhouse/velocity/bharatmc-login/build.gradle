@@ -3,6 +3,7 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'com.gradleup.shadow' version '9.4.1'
+    id 'maven-publish'
 }
 
 group = 'com.bharatmc'
@@ -21,7 +22,6 @@ repositories {
 dependencies {
     compileOnly "com.velocityctd:velocity-api:4.1.2-SNAPSHOT"
     annotationProcessor "com.velocityctd:velocity-api:4.1.2-SNAPSHOT"
-    // Internal protocol machinery: MinecraftDecoder/Encoder, StateRegistry, packet classes
     compileOnly "com.velocityctd:velocity-proxy:4.1.2-SNAPSHOT"
     compileOnly "net.luckperms:api:5.4"
     // Official Geyser & Floodgate APIs
@@ -40,8 +40,6 @@ dependencies {
     // Database and Utils
     implementation "com.zaxxer:HikariCP:5.1.0"
     implementation "io.lettuce:lettuce-core:6.3.2.RELEASE"
-    // commons-pool2 is required by Lettuce's ConnectionPoolSupport for thread-safe connection pools
-    implementation "org.apache.commons:commons-pool2:2.12.0"
     implementation "de.mkammerer:argon2-jvm:2.11"
     implementation "org.mindrot:jbcrypt:0.4"
     implementation "com.warrenstrange:googleauth:1.5.0"
@@ -89,17 +87,15 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 jar {
-    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    enabled = false
 }
 
 shadowJar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-    archiveClassifier.set('all')
+    archiveClassifier.set('')
     mergeServiceFiles()
     
     relocate 'com.zaxxer.hikari', 'com.bharatmc.login.libs.hikari'
-    relocate 'io.lettuce', 'com.bharatmc.login.libs.lettuce'
-    relocate 'org.apache.commons.pool2', 'com.bharatmc.login.libs.pool2'
     relocate 'de.mkammerer.argon2', 'com.bharatmc.login.libs.argon2'
     relocate 'com.warrenstrange.googleauth', 'com.bharatmc.login.libs.googleauth'
     relocate 'org.postgresql', 'com.bharatmc.login.libs.postgresql'
@@ -120,4 +116,12 @@ processResources {
 
 tasks.withType(Copy).configureEach {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            artifact shadowJar
+        }
+    }
 }

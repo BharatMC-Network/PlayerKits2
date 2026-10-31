@@ -30,6 +30,13 @@
     </repositories>
 
     <dependencies>
+        <!-- BharatMC Login Shared API -->
+        <dependency>
+            <groupId>com.bharatmc</groupId>
+            <artifactId>bharatmc-login</artifactId>
+            <version>5.0.0</version>
+            <scope>provided</scope>
+        </dependency>
         <!-- Velocity API -->
         <dependency>
             <groupId>com.velocitypowered</groupId>
@@ -51,6 +58,7 @@
             <groupId>com.github.ben-manes.caffeine</groupId>
             <artifactId>caffeine</artifactId>
             <version>3.1.8</version>
+            <scope>provided</scope>
         </dependency>
 
         <!-- SnakeYAML — config.yml parsing -->
@@ -65,6 +73,7 @@
             <groupId>io.lettuce</groupId>
             <artifactId>lettuce-core</artifactId>
             <version>6.3.2.RELEASE</version>
+            <scope>provided</scope>
         </dependency>
 
         <!-- commons-pool2 — required by Lettuce ConnectionPoolSupport -->
@@ -72,6 +81,7 @@
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-pool2</artifactId>
             <version>2.12.0</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 
@@ -100,27 +110,8 @@
                         <configuration>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <relocations>
-                                <!-- Relocate caffeine to avoid conflicts -->
-                                <relocation>
-                                    <pattern>com.github.benmanes.caffeine</pattern>
-                                    <shadedPattern>net.bharatmc.social.libs.caffeine</shadedPattern>
-                                </relocation>
-                                <!-- Relocate Lettuce to avoid conflict with bharatmc-login's shaded Lettuce -->
-                                <relocation>
-                                    <pattern>io.lettuce</pattern>
-                                    <shadedPattern>net.bharatmc.social.libs.lettuce</shadedPattern>
-                                </relocation>
-                                <!-- Relocate commons-pool2 (Lettuce dependency) -->
-                                <relocation>
-                                    <pattern>org.apache.commons.pool2</pattern>
-                                    <shadedPattern>net.bharatmc.social.libs.pool2</shadedPattern>
-                                </relocation>
-                                <!-- Netty is transitive through Lettuce; relocate to avoid classpath conflicts -->
-                                <relocation>
-                                    <pattern>io.netty</pattern>
-                                    <shadedPattern>net.bharatmc.social.libs.netty</shadedPattern>
-                                </relocation>
-                            </relocations>
+                    <!-- Lettuce, Netty & Caffeine provided by Velocity / bharatmc-login -->
+                </relocations>
                             <filters>
                                 <filter>
                                     <artifact>*:*</artifact>

@@ -98,13 +98,43 @@ public class BharatLoginProviderImpl implements BharatLoginProvider {
 
     @Override
     public UUID getOfflineUUID(String playerName) {
-        // Since velocity API usually doesn't store offline UUIDs without querying Mojang/DB,
-        // we can fetch the UUID from the proxy's active players or use offline mode UUID standard.
-        Optional<Player> online = (Optional<Player>) (Object) plugin.getServer().getPlayer(playerName);
+        UUID dbUuid = plugin.getDatabaseManager().getUUIDByUsername(playerName);
+        if (dbUuid != null) return dbUuid;
+        Optional<? extends Player> online = plugin.getServer().getPlayer(playerName);
         if (online.isPresent()) {
             return online.get().getUniqueId();
         }
-        // Generate a v3 UUID for offline players like proxy does
         return UUID.nameUUIDFromBytes(("OfflinePlayer:" + playerName).getBytes());
+    }
+
+    @Override
+    public String getPlayerName(UUID playerUuid) {
+        Optional<? extends Player> online = plugin.getServer().getPlayer(playerUuid);
+        if (online.isPresent()) {
+            return online.get().getUsername();
+        }
+        return plugin.getDatabaseManager().getUsernameByUUID(playerUuid);
+    }
+
+    @Override
+    public UUID getPlayerUUID(String playerName) {
+        return getOfflineUUID(playerName);
+    }
+
+    @Override
+    public boolean isOnlineNetworkWide(String playerName) {
+        return hasActiveSession(playerName);
+    }
+
+    @Override
+    public <T> T withRedis(java.util.function.Function<io.lettuce.core.api.sync.RedisCommands<String, String>, T> fn) {
+        RedisManager redis = plugin.getRedisManager();
+        if (redis == null || redis.isClosed()) throw new IllegalStateException("Redis is not available in BharatLogin");
+        return redis.withCommands(fn);
+    }
+
+    @Override
+    public void runRedis(java.util.function.Consumer<io.lettuce.core.api.sync.RedisCommands<String, String>> action) {
+        withRedis(cmds -> { action.accept(cmds); return null; });
     }
 }

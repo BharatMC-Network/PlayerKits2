@@ -338,7 +338,22 @@ public class DatabaseManager {
     //  Core read operations
     // ──────────────────────────────────────────────────────────────────────────
 
-    public UUID getUUIDByUsername(String username) {
+        public String getUsernameByUUID(UUID uuid) {
+        if (uuid == null) return null;
+        String sql = "SELECT minecraft_username FROM users WHERE uuid = ? AND status != 'deleted' LIMIT 1";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, uuid.toString());
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) return rs.getString("minecraft_username");
+            }
+        } catch (SQLException e) {
+            err("getUsernameByUUID", e);
+        }
+        return null;
+    }
+
+public UUID getUUIDByUsername(String username) {
         String sql = "SELECT uuid FROM users WHERE LOWER(minecraft_username) = LOWER(?) AND status != 'deleted'";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {

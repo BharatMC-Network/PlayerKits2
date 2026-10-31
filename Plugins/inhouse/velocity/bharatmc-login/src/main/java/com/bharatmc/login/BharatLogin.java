@@ -92,27 +92,54 @@ public class BharatLogin {
      * which reads `redis.proxy-id` from velocity.toml.
      * Falls back to JVM property or "proxy-1" only if CTD service is not yet initialized.
      */
+    @Getter private com.bharatmc.login.cluster.ClusterCoordinator clusterCoordinator;
+
+    /**
+     * Resolves the canonical proxy identity.
+     * Hierarchy:
+     * 1. JVM system property (-Dbharatmc.proxy_id=velocity-1)
+     * 2. config.yml ('proxy.id' or 'proxy-id')
+     * 3. Environment variable (BHARATMC_PROXY_ID)
+     * 4. Default: "velocity-1"
+     */
     public String getProxyId() {
-        if (cachedProxyId != null && !cachedProxyId.isBlank() && !cachedProxyId.equals("single_proxy")) {
+        if (cachedProxyId != null && !cachedProxyId.isBlank()) {
             return cachedProxyId;
         }
-        try {
-            if (server != null && server.getClusterProxyService() != null) {
-                String ctdId = server.getClusterProxyService().getSelfProxyId();
-                if (ctdId != null && !ctdId.isBlank()) {
-                    this.cachedProxyId = ctdId;
-                    return ctdId;
-                }
-            }
-        } catch (Throwable ignored) {}
 
+        // 1. JVM System Property
         String sysProp = System.getProperty("bharatmc.proxy_id");
         if (sysProp != null && !sysProp.isBlank()) {
             this.cachedProxyId = sysProp.trim();
             return this.cachedProxyId;
         }
 
-        return "proxy-1";
+        // 2. Config.yml
+        if (config != null) {
+            Object proxyCfg = config.get("proxy");
+            if (proxyCfg instanceof Map<?, ?> pMap) {
+                Object idVal = pMap.get("id");
+                if (idVal != null && !idVal.toString().isBlank()) {
+                    this.cachedProxyId = idVal.toString().trim();
+                    return this.cachedProxyId;
+                }
+            }
+            Object directId = config.get("proxy-id");
+            if (directId != null && !directId.toString().isBlank()) {
+                this.cachedProxyId = directId.toString().trim();
+                return this.cachedProxyId;
+            }
+        }
+
+        // 3. Environment Variable
+        String envId = System.getenv("BHARATMC_PROXY_ID");
+        if (envId != null && !envId.isBlank()) {
+            this.cachedProxyId = envId.trim();
+            return this.cachedProxyId;
+        }
+
+        this.cachedProxyId = "velocity-1";
+        return this.cachedProxyId;
     }
 
     // Global connection generation counter and per-connection tracking map
@@ -158,15 +185,13 @@ public class BharatLogin {
     @Subscribe
     public void onProxyInitialize(ProxyInitializeEvent event) {
         try {
-            // Eagerly load commons-pool2 classes to avoid ClassLoader errors on shutdown
-            try {
-                Class.forName("com.bharatmc.login.libs.pool2.DestroyMode");
-            } catch (ClassNotFoundException ignored) {}
+            logger.info("[BharatLogin] Initializing BharatMC-Login (pure Lettuce pool, zero commons-pool2)...");
 
             loadConfig();
 
-            // Resolve canonical proxy identifier from Velocity-CTD
-            logger.info("[BharatLogin] Using canonical proxy identity from Velocity-CTD: '{}'", getProxyId());
+            // Resolve canonical proxy identifier
+            String resolvedProxyId = getProxyId();
+            logger.info("[BharatLogin] Initializing proxy node identity: '{}'", resolvedProxyId);
 
             DatabaseManager.setLogger(this.logger);
             Map<String, Object> dbSection = getMap(config, "database");
@@ -185,6 +210,15 @@ public class BharatLogin {
                     ((Number) redisConfig.getOrDefault("port", 6379)).intValue(),
                     (String) redisConfig.getOrDefault("password", "")
             );
+
+            // Initialize Cluster Coordinator & Acquire Proxy Lease (Fail-Fast Duplicate Guard)
+            this.clusterCoordinator = new com.bharatmc.login.cluster.ClusterCoordinator(this);
+            if (!this.clusterCoordinator.acquireLease()) {
+                logger.error("[BharatLogin] ABORTING STARTUP: Duplicate or invalid proxy lease for '{}'.", resolvedProxyId);
+                server.shutdown();
+                return;
+            }
+            this.clusterCoordinator.start();
 
             // Set session expiry from config
             Map<String, Object> securityConfig = getMap(config, "security");
@@ -298,6 +332,15 @@ public class BharatLogin {
     public void onProxyShutdown(ProxyShutdownEvent event) {
         this.shuttingDown = true;
         logger.info("[BharatLogin] Proxy shutdown initiated. Gracefully terminating background services...");
+
+        // 0. Release Cluster Coordinator lease & PubSub subscriptions
+        if (clusterCoordinator != null) {
+            try {
+                clusterCoordinator.shutdown();
+            } catch (Exception e) {
+                logger.warn("[BharatLogin] Exception while shutting down ClusterCoordinator: {}", e.getMessage());
+            }
+        }
 
         // 1. Terminate analytics heartbeat and send final offline state to Redis
         if (serverAnalyticsTask != null) {
@@ -530,7 +573,7 @@ public class BharatLogin {
         Map<String, Object> botProtCfg = getMap(config, "bot-protection");
         int maxGlobalJoins = botProtCfg != null ? ((Number) botProtCfg.getOrDefault("max-joins-per-second", 10)).intValue() : 10;
         String globalThrottleKey = "auth:joins:global:" + currentSecond;
-        Long globalJoins = redisManager.withCommands(cmd -> cmd.eval(throttleScript, io.lettuce.core.ScriptOutputType.INTEGER, new String[]{globalThrottleKey}));
+        Long globalJoins = com.bharatmc.login.util.RedisNumberUtils.toLong(redisManager.withCommands(cmd -> cmd.<Object>eval(throttleScript, io.lettuce.core.ScriptOutputType.INTEGER, new String[]{globalThrottleKey})));
         if (globalJoins != null && globalJoins > maxGlobalJoins) {
             logger.warn("Anti-Bot: Blocked connection from {} due to global proxy join spike (> {} joins/sec)", ip, maxGlobalJoins);
             if (redisManager != null) {
@@ -543,7 +586,7 @@ public class BharatLogin {
 
         // Per-IP throttle (max 10 joins per second from single IP to accommodate siblings/LAN players)
         String throttleKey = "auth:joins:" + ip + ":" + currentSecond;
-        Long joinsThisSecond = redisManager.withCommands(cmd -> cmd.eval(throttleScript, io.lettuce.core.ScriptOutputType.INTEGER, new String[]{throttleKey}));
+        Long joinsThisSecond = com.bharatmc.login.util.RedisNumberUtils.toLong(redisManager.withCommands(cmd -> cmd.<Object>eval(throttleScript, io.lettuce.core.ScriptOutputType.INTEGER, new String[]{throttleKey})));
         if (joinsThisSecond != null && joinsThisSecond > 10) {
             logger.warn("Anti-Bot: Blocked connection from {} due to per-IP throttling (> 10 joins/sec)", ip);
             if (redisManager != null) {
@@ -2330,18 +2373,37 @@ public class BharatLogin {
             }
         }
 
-        // 2. Check cluster-wide active ownership in Redis (multi-proxy protection)
+        // 2. Check cluster-wide active ownership in Redis (multi-proxy protection & graceful cross-proxy kick)
         if (redisManager != null && !redisManager.isClosed()) {
             RedisManager.OwnerData owner = redisManager.getOwner(rawName);
             if (owner != null && !owner.connId().equalsIgnoreCase(connId)) {
                 long now = System.currentTimeMillis();
                 // Lease TTL in Redis is 60s. If the record was written within last 60s, owner is actively connected on another proxy.
                 if ((now - owner.timestamp()) < 60_000L) {
-                    debug("[DEBUG][SESSION][conn={}] OWNER_CONFLICT_REMOTE username={} newConn={} existingConn={} existingProxy={} existingUuid={} action=REJECT_NEW_CONNECTION",
+                    debug("[DEBUG][SESSION][conn={}] OWNER_CONFLICT_REMOTE username={} newConn={} existingConn={} existingProxy={} existingUuid={} action=CROSS_PROXY_KICK",
                             connId, rawName, connId, owner.connId(), owner.proxyId(), owner.uuid());
-                    logger.warn("[BharatLogin] Duplicate cross-proxy active connection rejected for '{}' [newConn={}, existingOwner={}:{}]",
-                            rawName, connId, owner.proxyId(), owner.connId());
-                    return true; // Active on another proxy!
+                    logger.info("[BharatLogin] Initiating cross-proxy handoff kick for '{}' on proxy '{}'", rawName, owner.proxyId());
+
+                    // Broadcast cross-proxy disconnect signal so remote proxy drops old socket
+                    if (clusterCoordinator != null) {
+                        clusterCoordinator.broadcastDisconnect(owner.proxyId(), rawName, "Connected from another proxy");
+                    }
+
+                    // Yield for 350ms to allow remote proxy to release Redis ownership cleanly
+                    try {
+                        Thread.sleep(350);
+                    } catch (InterruptedException ignored) {}
+
+                    // Re-check if ownership was successfully yielded
+                    RedisManager.OwnerData updatedOwner = redisManager.getOwner(rawName);
+                    if (updatedOwner != null && !updatedOwner.connId().equalsIgnoreCase(connId)) {
+                        logger.warn("[BharatLogin] Remote proxy failed to yield ownership in time for '{}' [newConn={}, remoteOwner={}:{}]",
+                                rawName, connId, updatedOwner.proxyId(), updatedOwner.connId());
+                        return true; // Still conflicted, reject to protect state
+                    }
+                    // Remote proxy yielded ownership! Allow new connection to proceed
+                    logger.info("[BharatLogin] Cross-proxy handoff succeeded for '{}'", rawName);
+                    return false;
                 }
             }
         } else {

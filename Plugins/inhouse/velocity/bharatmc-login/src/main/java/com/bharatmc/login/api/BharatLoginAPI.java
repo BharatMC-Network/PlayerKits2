@@ -4,7 +4,7 @@ package com.bharatmc.login.api;
  * Static accessor for the BharatMC-Login API.
  */
 public class BharatLoginAPI {
-    private static BharatLoginProvider provider;
+    private static volatile BharatLoginProvider provider;
 
     /**
      * Internal method to set the provider instance.
@@ -14,6 +14,13 @@ public class BharatLoginAPI {
             throw new IllegalStateException("BharatLoginProvider is already set!");
         }
         provider = p;
+    }
+
+    /**
+     * Checks if the BharatLoginProvider is initialized and ready.
+     */
+    public static boolean isAvailable() {
+        return provider != null;
     }
 
     /**

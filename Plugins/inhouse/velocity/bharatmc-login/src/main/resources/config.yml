@@ -1,4 +1,8 @@
 # BharatMC Auth System Configuration
+# Unique Identity for this Proxy instance in a multi-proxy cluster (e.g. velocity-1, velocity-2)
+proxy:
+  id: "velocity-1"
+
 # Debug mode — accepts both: 'debug: true' OR 'debug:\n  enabled: true'
 debug: false
 

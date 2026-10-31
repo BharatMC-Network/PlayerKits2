@@ -30,6 +30,13 @@
     </repositories>
 
     <dependencies>
+        <!-- BharatMC Login Shared API -->
+        <dependency>
+            <groupId>com.bharatmc</groupId>
+            <artifactId>bharatmc-login</artifactId>
+            <version>5.0.0</version>
+            <scope>provided</scope>
+        </dependency>
         <!-- Velocity API -->
         <dependency>
             <groupId>com.velocitypowered</groupId>
@@ -43,6 +50,7 @@
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>2.10.1</version>
+            <scope>provided</scope>
         </dependency>
 
         <!-- Lettuce for direct Redis Pub/Sub publishing -->
@@ -50,6 +58,7 @@
             <groupId>io.lettuce</groupId>
             <artifactId>lettuce-core</artifactId>
             <version>6.3.2.RELEASE</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 

@@ -207,6 +207,7 @@ public class ServerAnalyticsTask {
 
             JsonObject payload = new JsonObject();
             JsonObject proxyObj = new JsonObject();
+            proxyObj.addProperty("id", plugin.getProxyId());
             proxyObj.addProperty("isOnline", true);
             proxyObj.addProperty("playerCount", plugin.getServer().getPlayerCount());
             proxyObj.addProperty("timestamp_ist", istTimestamp);
@@ -252,8 +253,9 @@ public class ServerAnalyticsTask {
 
             plugin.getRedisManager().execute(cmd -> {
                 cmd.publish("bharatsync:server_analytics", payload.toString());
-                cmd.setex("bharatmc:network:online", 15, String.valueOf(totalOnline));
-                cmd.setex("bharatmc:network:max", 15, String.valueOf(maxPlayers));
+                cmd.hset("cluster:proxies:online", plugin.getProxyId(), String.valueOf(totalOnline));
+                cmd.hset("cluster:proxies:max", plugin.getProxyId(), String.valueOf(maxPlayers));
+                cmd.hset("cluster:proxies:heartbeat", plugin.getProxyId(), String.valueOf(System.currentTimeMillis()));
             });
         } catch (Throwable t) {
             if (stopped || (plugin != null && plugin.isShuttingDown())) {

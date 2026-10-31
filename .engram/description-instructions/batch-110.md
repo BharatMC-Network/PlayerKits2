@@ -1,4 +1,4 @@
-# Node Description Batch 111 of 206
+# Node Description Batch 111 of 115
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,46 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "store_storemodule_storemodule_sendhelp": ".sendHelp()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/StoreModule.java:L444 | neighbors=[StoreModule, .onCommand()]
-- "store_storemodule_storemodule_storemodule": ".StoreModule()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/store/StoreModule.java:L33 | neighbors=[StoreModule, .reload()]
-- "sync_bharatsync_bharatsync_registerserver": ".registerServer()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L281 | neighbors=[BharatSync, .onEnable()]
-- "sync_bharatsync_bharatsync_reloadpluginconfig": ".reloadPluginConfig()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L317 | neighbors=[BharatSync, .startScheduledTask()]
-- "table": "Table" | kind=code-symbol | neighbors=[CooldownManager.java, CooldownManager]
-- "teleportmanager": "TeleportManager" | kind=code-symbol | neighbors=[BharatCore, BharatRTP]
-- "thememanager": "ThemeManager" | kind=code-symbol | neighbors=[BharatCore, CC]
-- "threadmanager": "ThreadManager" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync]
-- "timestamp": "Timestamp" | kind=code-symbol | neighbors=[Mail.java, Mail]
-- "tracking_expirationtracker_expirationtracker_scandroppeditem": ".scanDroppedItem()" | kind=code-symbol | source=Plugins/BMC TOOLS/BMC TOOLS/src/main/java/net/bharatmc/bmctools/tracking/ExpirationTracker.java:L113 | neighbors=[ExpirationTracker, .scanDroppedItems()]
-- "tracking_expirationtracker_expirationtracker_stop": ".stop()" | kind=code-symbol | source=Plugins/BMC TOOLS/BMC TOOLS/src/main/java/net/bharatmc/bmctools/tracking/ExpirationTracker.java:L42 | neighbors=[ExpirationTracker, .start()]
-- "tracking_expirationtracker_expirationtracker_validatestack": ".validateStack()" | kind=code-symbol | source=Plugins/BMC TOOLS/BMC TOOLS/src/main/java/net/bharatmc/bmctools/tracking/ExpirationTracker.java:L53 | neighbors=[ExpirationTracker, .scanInventory()]
-- "trackingservice": "TrackingService" | kind=code-symbol | neighbors=[BmcBountyPlugin.java, BmcBountyPlugin]
-- "type": "Type" | kind=code-symbol | neighbors=[TpaRequest, ItemUtils.java]
-- "ui_arenaadmingui_arenaadmingui_open": ".open()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/ArenaAdminGui.java:L18 | neighbors=[ArenaAdminGui, .openArenaEditor()]
-- "ui_arenaadmingui_arenaadmingui_openarenaeditor": ".openArenaEditor()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/ArenaAdminGui.java:L49 | neighbors=[ArenaAdminGui, .open()]
-- "ui_leaderboardgui_leaderboardgui": "LeaderboardGui" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/LeaderboardGui.java:L16 | neighbors=[LeaderboardGui.java, .open()]
-- "ui_leaderboardmanager_leaderboardmanager_clearholograms": ".clearHolograms()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/LeaderboardManager.java:L87 | neighbors=[LeaderboardManager, .refresh()]
-- "ui_leaderboardmanager_leaderboardmanager_leaderboardmanager": ".LeaderboardManager()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/LeaderboardManager.java:L22 | neighbors=[LeaderboardManager, .startUpdateTask()]
-- "ui_leaderboardmanager_leaderboardmanager_setlocation": ".setLocation()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/LeaderboardManager.java:L31 | neighbors=[LeaderboardManager, .refresh()]
-- "ui_leaderboardmanager_leaderboardmanager_spawnline": ".spawnLine()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/LeaderboardManager.java:L76 | neighbors=[LeaderboardManager, .refresh()]
-- "ui_lobbyhotbarmanager_lobbyhotbarmanager_loaddefaulthotbar": ".loadDefaultHotbar()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/LobbyHotbarManager.java:L137 | neighbors=[LobbyHotbarManager, .refreshHotbar()]
-- "ui_lobbyhotbarmanager_lobbyhotbarmanager_oninteract": ".onInteract()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/LobbyHotbarManager.java:L228 | neighbors=[LobbyHotbarManager, .refreshHotbar()]
-- "ui_lobbyhotbarmanager_lobbyhotbarmanager_onlobbyjoin": ".onLobbyJoin()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/LobbyHotbarManager.java:L23 | neighbors=[LobbyHotbarManager, .handleAuthenticatedJoin()]
-- "ui_lobbyhotbarmanager_lobbyhotbarmanager_onplayerauthenticated": ".onPlayerAuthenticated()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/LobbyHotbarManager.java:L51 | neighbors=[LobbyHotbarManager, .handleAuthenticatedJoin()]
-- "ui_lobbyhotbarmanager_lobbyhotbarmanager_parsecolor": ".parseColor()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/LobbyHotbarManager.java:L181 | neighbors=[LobbyHotbarManager, .refreshHotbar()]
-- "ui_scoreboardmanager_scoreboardmanager_loadconfig": ".loadConfig()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/ScoreboardManager.java:L93 | neighbors=[ScoreboardManager, .ScoreboardManager()]
-- "ui_scoreboardmanager_scoreboardmanager_parselegacy": ".parseLegacy()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/ScoreboardManager.java:L88 | neighbors=[ScoreboardManager, .updateAllTablists()]
-- "ui_scoreboardmanager_scoreboardmanager_renderboard": ".renderBoard()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/ScoreboardManager.java:L172 | neighbors=[ScoreboardManager, .updateBoard()]
-- "ui_scoreboardmanager_scoreboardmanager_updatetabsorting": ".updateTabSorting()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/ScoreboardManager.java:L60 | neighbors=[ScoreboardManager, .updateAllTablists()]
-- "ui_settingsgui_settingsgui_createitem": ".createItem()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/SettingsGui.java:L59 | neighbors=[SettingsGui, .open()]
-- "ui_settingsgui_settingsgui_open": ".open()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/SettingsGui.java:L16 | neighbors=[SettingsGui, .createItem()]
-- "ui_trimeditorgui_trimeditorgui_openarmorselector": ".openArmorSelector()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/TrimEditorGui.java:L13 | neighbors=[TrimEditorGui, .openPatternSelector()]
-- "ui_trimeditorgui_trimeditorgui_openmaterialselector": ".openMaterialSelector()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/ui/TrimEditorGui.java:L61 | neighbors=[TrimEditorGui, .openPatternSelector()]
-- "util_asynchelper": "AsyncHelper.java" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L1 | neighbors=[e77f6ba Permanent backup of BharatMC V5…, AsyncHelper]
-- "util_asyncsaver_asyncsaver_flushall": ".flushAll()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L39 | neighbors=[AsyncSaver, .saveNow()]
-- "util_asyncsaver_asyncsaver_schedulesave": ".scheduleSave()" | kind=code-symbol | source=Plugins/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L31 | neighbors=[AsyncSaver, .schedule()]
-- "util_authutils_authutils_getfloodgateplayer": ".getFloodgatePlayer()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L149 | neighbors=[AuthUtils, .isFloodgateConnection()]
-- "util_authutils_authutils_hashpassword": ".hashPassword()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L76 | neighbors=[AuthUtils, .hashPasswordAsync()]
-- "util_authutils_authutils_hashpasswordasync": ".hashPasswordAsync()" | kind=code-symbol | source=Plugins/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L35 | neighbors=[AuthUtils, .hashPassword()]
+- "voteforwardconfig": "VoteForwardConfig" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "votepartycache": "VotePartyCache" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "voteredismanager": "VoteRedisManager" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "websocketclient": "WebSocketClient" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "world": "World" | kind=code-symbol | neighbors=[PinataConfigManager.java]
+- "abstractinventory": "AbstractInventory" | kind=code-symbol
+- "action": "Action" | kind=code-symbol
+- "actionmanager": "ActionManager" | kind=code-symbol
+- "activematch": "ActiveMatch" | kind=code-symbol
+- "activeprompt": "ActivePrompt" | kind=code-symbol
+- "afkmanager": "AFKManager" | kind=code-symbol
+- "afkregion": "AFKRegion" | kind=code-symbol
+- "afkzonemanager": "AFKZoneManager" | kind=code-symbol
+- "arenatemplate": "ArenaTemplate" | kind=code-symbol
+- "armorstand": "ArmorStand" | kind=code-symbol
+- "auditmanager": "AuditManager" | kind=code-symbol
+- "basecommand": "BaseCommand" | kind=code-symbol
+- "basemenu": "BaseMenu" | kind=code-symbol
+- "bharatpolice": "BharatPolice" | kind=code-symbol
+- "blackmarketitem": "BlackMarketItem" | kind=code-symbol
+- "blackmarketmanager": "BlackMarketManager" | kind=code-symbol
+- "blockface": "BlockFace" | kind=code-symbol
+- "bmcorders": "BMCOrders" | kind=code-symbol
+- "bmctoolsplugin": "BMCToolsPlugin" | kind=code-symbol
+- "bountyentry": "BountyEntry" | kind=code-symbol
+- "bountymanager": "BountyManager" | kind=code-symbol
+- "bukkitcommandactor": "BukkitCommandActor" | kind=code-symbol
+- "bungeechannellistener": "BungeeChannelListener" | kind=code-symbol
+- "cacheentry": "CacheEntry" | kind=code-symbol
+- "cachemanager": "CacheManager" | kind=code-symbol
+- "camerapath": "CameraPath" | kind=code-symbol
+- "chatcolormanager": "ChatColorManager" | kind=code-symbol
+- "clickaction": "ClickAction" | kind=code-symbol
+- "coinshopcategory": "CoinShopCategory" | kind=code-symbol
+- "coinshopitem": "CoinShopItem" | kind=code-symbol
+- "coinshopmanager": "CoinShopManager" | kind=code-symbol
+- "coinshopmessagelistener": "CoinShopMessageListener" | kind=code-symbol
+- "combatmanager": "CombatManager" | kind=code-symbol
+- "combattagmanager": "CombatTagManager" | kind=code-symbol
+- "commandguardmanager": "CommandGuardManager" | kind=code-symbol
 
 ## Instructions
 

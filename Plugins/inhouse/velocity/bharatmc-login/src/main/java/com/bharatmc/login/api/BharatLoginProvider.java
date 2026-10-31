@@ -50,4 +50,29 @@ public interface BharatLoginProvider {
      * Fetches the offline UUID for a given player name from the database.
      */
     UUID getOfflineUUID(String playerName);
+
+    /**
+     * Resolves a player UUID to their known Minecraft username from database or cache.
+     */
+    String getPlayerName(UUID playerUuid);
+
+    /**
+     * Resolves a player username to their authoritative UUID from database or cache.
+     */
+    UUID getPlayerUUID(String playerName);
+
+    /**
+     * Checks if a player is currently online on any Velocity proxy/subserver across the network.
+     */
+    boolean isOnlineNetworkWide(String playerName);
+
+    /**
+     * Directly execute commands on the central Redis connection pool.
+     */
+    <T> T withRedis(java.util.function.Function<io.lettuce.core.api.sync.RedisCommands<String, String>, T> fn);
+
+    /**
+     * Run a consumer on the central Redis connection pool.
+     */
+    void runRedis(java.util.function.Consumer<io.lettuce.core.api.sync.RedisCommands<String, String>> action);
 }

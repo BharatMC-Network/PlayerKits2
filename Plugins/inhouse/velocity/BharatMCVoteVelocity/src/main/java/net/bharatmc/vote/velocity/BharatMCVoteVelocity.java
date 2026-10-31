@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.plugin.Plugin;
+import com.velocitypowered.api.plugin.Dependency;
 import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.ProxyServer;
 import org.slf4j.Logger;
@@ -26,8 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-@Plugin(id = "bharatmcvotevelocity", name = "BharatMC Vote Velocity", version = "1.0.0", description = "Velocity plugin to forward NuVotifier votes to BharatMC backend", authors = {
-        "BharatMC" })
+@Plugin(id = "bharatmcvotevelocity", name = "BharatMC Vote Velocity", version = "1.0.0", description = "Velocity plugin to forward NuVotifier votes to BharatMC backend", authors = {"BharatMC"}, dependencies = {@Dependency(id = "bharatmc-login")})
 public class BharatMCVoteVelocity {
 
     private final ProxyServer proxy;

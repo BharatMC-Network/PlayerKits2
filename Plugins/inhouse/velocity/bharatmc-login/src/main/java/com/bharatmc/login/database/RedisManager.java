@@ -7,9 +7,6 @@ import io.lettuce.core.api.sync.RedisCommands;
 import io.lettuce.core.ScanArgs;
 import io.lettuce.core.ScanCursor;
 import io.lettuce.core.KeyScanCursor;
-import io.lettuce.core.support.ConnectionPoolSupport;
-import org.apache.commons.pool2.impl.GenericObjectPool;
-import org.apache.commons.pool2.impl.GenericObjectPoolConfig;
 import lombok.Getter;
 import com.bharatmc.login.BharatLogin;
 import com.bharatmc.login.api.events.PlayerAuthSuccessEvent;
@@ -34,7 +31,7 @@ import com.github.benmanes.caffeine.cache.Caffeine;
 public class RedisManager {
 
     @Getter private final RedisClient redisClient;
-    private final GenericObjectPool<StatefulRedisConnection<String, String>> pool;
+    private final RedisConnectionPool<StatefulRedisConnection<String, String>> pool;
     private volatile boolean closed = false;
     
     // In-memory short-lived fallback cache (Caffeine) in case Redis experiences transient network blips.
@@ -60,17 +57,8 @@ public class RedisManager {
 
         this.redisClient = RedisClient.create(uri);
 
-        // Connection pool: up to 16 connections, keeps 2 idle, validates on borrow, bounded borrow wait
-        GenericObjectPoolConfig<StatefulRedisConnection<String, String>> poolConfig = new GenericObjectPoolConfig<>();
-        poolConfig.setMaxTotal(16);
-        poolConfig.setMinIdle(2);
-        poolConfig.setMaxIdle(8);
-        poolConfig.setMaxWait(Duration.ofSeconds(5));
-        poolConfig.setTestOnBorrow(true);
-        poolConfig.setTestWhileIdle(true);
-
-        this.pool = ConnectionPoolSupport.createGenericObjectPool(
-                () -> redisClient.connect(), poolConfig);
+        // Zero-dependency thread-safe connection pool: up to 16 connections, 5s timeout
+        this.pool = new RedisConnectionPool<>(() -> redisClient.connect(), 16, Duration.ofSeconds(5));
     }
 
     /**
@@ -83,10 +71,13 @@ public class RedisManager {
         }
         for (int attempt = 0; attempt < 2; attempt++) {
             long start = System.currentTimeMillis();
-            try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
+            StatefulRedisConnection<String, String> conn = null;
+            try {
+                conn = pool.borrowObject();
                 T result = fn.apply(conn.sync());
                 long elapsed = System.currentTimeMillis() - start;
-                if (elapsed > 1500) {
+                // Only alert on genuinely slow non-blocking calls (> 5000ms), ignoring blocking operations like XREADGROUP block-ms (2000ms)
+                if (elapsed > 5000) {
                     if (BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
                         com.google.gson.JsonObject details = new com.google.gson.JsonObject();
                         details.addProperty("subsystem", "Redis (withCommands)");
@@ -107,23 +98,29 @@ public class RedisManager {
                     BharatLogin.getInstance().getLogger().warn("[BharatLogin] Redis command interrupted. Using fallback cache.");
                 }
                 return null;
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
                     return null;
                 }
                 long elapsed = System.currentTimeMillis() - start;
-                if (elapsed > 1500 && BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
+                if (elapsed > 5000 && BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
                     com.google.gson.JsonObject details = new com.google.gson.JsonObject();
                     details.addProperty("subsystem", "Redis Exception (withCommands)");
                     details.addProperty("latency_ms", elapsed);
                     details.addProperty("active_connections", pool.getNumActive());
                     details.addProperty("max_connections", pool.getMaxTotal());
-                    details.addProperty("error", e.getMessage());
+                    details.addProperty("error", e.getMessage() != null ? e.getMessage() : e.getClass().getName());
 
                     BharatLogin.getInstance().getServerAnalyticsTask().recordAlert("LATENCY_SPIKE", "WARNING", details);
                 }
-                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error: " + e.getMessage() + ". Using fallback cache.");
+                String err = e.getMessage() != null ? e.getMessage() : e.getClass().getName();
+                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error: " + err + ". Using fallback cache.");
+                e.printStackTrace(System.err);
                 return null;
+            } finally {
+                if (conn != null) {
+                    try { pool.returnObject(conn); } catch (Exception ignored) {}
+                }
             }
         }
         return null;
@@ -137,10 +134,12 @@ public class RedisManager {
             return fallbackCache.getIfPresent(key);
         }
         long start = System.currentTimeMillis();
-        try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
+        StatefulRedisConnection<String, String> conn = null;
+        try {
+            conn = pool.borrowObject();
             String value = conn.sync().get(key);
             long elapsed = System.currentTimeMillis() - start;
-            if (elapsed > 1500) {
+            if (elapsed > 5000) {
                 if (BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
                     com.google.gson.JsonObject details = new com.google.gson.JsonObject();
                     details.addProperty("subsystem", "Redis (getWithFallback)");
@@ -157,6 +156,10 @@ public class RedisManager {
             return value;
         } catch (Exception e) {
             return fallbackCache.getIfPresent(key);
+        } finally {
+            if (conn != null) {
+                try { pool.returnObject(conn); } catch (Exception ignored) {}
+            }
         }
     }
 
@@ -169,10 +172,12 @@ public class RedisManager {
         }
         for (int attempt = 0; attempt < 2; attempt++) {
             long start = System.currentTimeMillis();
-            try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
+            StatefulRedisConnection<String, String> conn = null;
+            try {
+                conn = pool.borrowObject();
                 fn.accept(conn.sync());
                 long elapsed = System.currentTimeMillis() - start;
-                if (elapsed > 1500) {
+                if (elapsed > 5000) {
                     if (BharatLogin.getInstance() != null && !BharatLogin.getInstance().isShuttingDown() && BharatLogin.getInstance().getServerAnalyticsTask() != null) {
                         com.google.gson.JsonObject details = new com.google.gson.JsonObject();
                         details.addProperty("subsystem", "Redis (execute)");
@@ -190,12 +195,17 @@ public class RedisManager {
                     continue;
                 }
                 return;
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
                     return;
                 }
-                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (execute): " + e.getMessage() + ". Ignoring or falling back.");
+                String err = e.getMessage() != null ? e.getMessage() : e.getClass().getName();
+                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (execute): " + err + ". Ignoring or falling back.");
                 return;
+            } finally {
+                if (conn != null) {
+                    try { pool.returnObject(conn); } catch (Exception ignored) {}
+                }
             }
         }
     }
@@ -205,11 +215,18 @@ public class RedisManager {
         if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
             return;
         }
-        try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
+        StatefulRedisConnection<String, String> conn = null;
+        try {
+            conn = pool.borrowObject();
             conn.sync().setex(key, ttlSeconds, value);
         } catch (Exception e) {
             if (!isClosed() && !(BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
-                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (set): " + e.getMessage() + ". Value cached locally.");
+                String err = e.getMessage() != null ? e.getMessage() : e.getClass().getName();
+                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (set): " + err + ". Value cached locally.");
+            }
+        } finally {
+            if (conn != null) {
+                try { pool.returnObject(conn); } catch (Exception ignored) {}
             }
         }
     }
@@ -219,11 +236,18 @@ public class RedisManager {
         if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
             return;
         }
-        try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
+        StatefulRedisConnection<String, String> conn = null;
+        try {
+            conn = pool.borrowObject();
             conn.sync().del(key);
         } catch (Exception e) {
             if (!isClosed() && !(BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
-                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (del): " + e.getMessage() + ". Value deleted locally.");
+                String err = e.getMessage() != null ? e.getMessage() : e.getClass().getName();
+                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (del): " + err + ". Value deleted locally.");
+            }
+        } finally {
+            if (conn != null) {
+                try { pool.returnObject(conn); } catch (Exception ignored) {}
             }
         }
     }
@@ -237,7 +261,9 @@ public class RedisManager {
         if (isClosed() || (BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
             return;
         }
-        try (StatefulRedisConnection<String, String> conn = pool.borrowObject()) {
+        StatefulRedisConnection<String, String> conn = null;
+        try {
+            conn = pool.borrowObject();
             conn.setAutoFlushCommands(false);
             try {
                 fn.accept(conn.async());
@@ -247,7 +273,12 @@ public class RedisManager {
             }
         } catch (Exception e) {
             if (!isClosed() && !(BharatLogin.getInstance() != null && BharatLogin.getInstance().isShuttingDown())) {
-                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (Pipeline): " + e.getMessage() + ".");
+                String err = e.getMessage() != null ? e.getMessage() : e.getClass().getName();
+                BharatLogin.getInstance().getLogger().error("[BharatLogin] Redis pool error (Pipeline): " + err + ".");
+            }
+        } finally {
+            if (conn != null) {
+                try { pool.returnObject(conn); } catch (Exception ignored) {}
             }
         }
     }
@@ -431,8 +462,8 @@ public class RedisManager {
             "return 0";
 
         try {
-            Long result = withCommands(cmd -> cmd.eval(lua, io.lettuce.core.ScriptOutputType.INTEGER,
-                new String[]{key}, String.valueOf(ttlSeconds), ownerVal, connId));
+            Long result = com.bharatmc.login.util.RedisNumberUtils.toLong(withCommands(cmd -> cmd.<Object>eval(lua, io.lettuce.core.ScriptOutputType.INTEGER,
+                new String[]{key}, String.valueOf(ttlSeconds), ownerVal, connId)));
             if (result == null) {
                 return OwnershipClaimResult.ERROR;
             }
@@ -469,8 +500,8 @@ public class RedisManager {
             "end " +
             "return 0";
 
-        Long result = withCommands(cmd -> cmd.eval(lua, io.lettuce.core.ScriptOutputType.INTEGER, 
-            new String[]{key}, connId));
+        Long result = com.bharatmc.login.util.RedisNumberUtils.toLong(withCommands(cmd -> cmd.<Object>eval(lua, io.lettuce.core.ScriptOutputType.INTEGER, 
+            new String[]{key}, connId)));
         return result != null && result == 1L;
     }
 
@@ -498,8 +529,8 @@ public class RedisManager {
             "  return 1 " +
             "end";
 
-        Long result = withCommands(cmd -> cmd.eval(lua, io.lettuce.core.ScriptOutputType.INTEGER, 
-            new String[]{ownerKey, sessionKey}, connId));
+        Long result = com.bharatmc.login.util.RedisNumberUtils.toLong(withCommands(cmd -> cmd.<Object>eval(lua, io.lettuce.core.ScriptOutputType.INTEGER, 
+            new String[]{ownerKey, sessionKey}, connId)));
         return result != null && result == 1L;
     }
 
@@ -525,8 +556,8 @@ public class RedisManager {
             "return 0";
 
         try {
-            Long result = withCommands(cmd -> cmd.eval(lua, io.lettuce.core.ScriptOutputType.INTEGER,
-                new String[]{key}, connId, String.valueOf(ttlSeconds)));
+            Long result = com.bharatmc.login.util.RedisNumberUtils.toLong(withCommands(cmd -> cmd.<Object>eval(lua, io.lettuce.core.ScriptOutputType.INTEGER,
+                new String[]{key}, connId, String.valueOf(ttlSeconds))));
             if (result == null) {
                 return HeartbeatResult.UNKNOWN_FAILURE;
             }
@@ -674,7 +705,7 @@ public class RedisManager {
             "end " +
             "return c";
 
-        Long attempts = withCommands(cmd -> cmd.eval(script, io.lettuce.core.ScriptOutputType.INTEGER, new String[]{key}));
+        Long attempts = com.bharatmc.login.util.RedisNumberUtils.toLong(withCommands(cmd -> cmd.<Object>eval(script, io.lettuce.core.ScriptOutputType.INTEGER, new String[]{key})));
         if (attempts == null) return false; // If Redis is offline, fallback to not blocking
         return attempts >= 4; // Block if 4 or more failed attempts
     }
@@ -705,7 +736,7 @@ public class RedisManager {
             "end " +
             "return c";
 
-        Long attempts = withCommands(cmd -> cmd.eval(script, io.lettuce.core.ScriptOutputType.INTEGER, new String[]{key}));
+        Long attempts = com.bharatmc.login.util.RedisNumberUtils.toLong(withCommands(cmd -> cmd.<Object>eval(script, io.lettuce.core.ScriptOutputType.INTEGER, new String[]{key})));
         if (attempts == null) return false; // If Redis is offline, block mode switches for security
         return attempts <= 3;
     }

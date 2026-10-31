@@ -16,29 +16,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Phase 2A — Redis Stream consumer for BharatMCSocial (Velocity plugin).
- *
- * Establishes the shared grp:velocity consumer group and validates event envelopes.
- *
- * ──────────────────────────────────────────────────────────────────────────────
- * IMPORTANT PHASE 2A CONSTRAINTS:
- *
- * 1. This consumer does NOT implement cross-proxy DM delivery.
- *    Cross-proxy routing (Phase 2C) requires a reclaim/handoff mechanism not
- *    yet built. Phase 2A only validates and logs events.
- *
- * 2. PHASE 2A ONLY ACKs FOUNDATION events (event_type = "FOUNDATION_PING").
- *    All other event types are NOT ACKed in Phase 2A — they remain in the PEL
- *    (Pending Entry List) for Phase 2C to process properly.
- *
- *    Reasoning: Redis consumer groups assign each event to exactly ONE consumer.
- *    ACKing a DM_SENT event here would permanently consume it even if the target
- *    player is on another proxy. That would be silent data loss.
- *
- *    Phase 2A tests the stream infrastructure using FOUNDATION_PING events only.
- *
- * 3. No presence, heartbeats, or friend/block sets.
- * 4. No Socket.IO or backend WebSocket bridge.
- * ──────────────────────────────────────────────────────────────────────────────
+ * Uses shared Redis connection via SocialRedisManager.
  */
 public class SocialStreamConsumer {
 
@@ -53,7 +31,7 @@ public class SocialStreamConsumer {
     private final AtomicBoolean shutdownSignaled = new AtomicBoolean(false);
     private ExecutorService consumerThread;
 
-    // ── Metrics (observable via getMetrics()) ────────────────────────────────
+    // ── Metrics ──────────────────────────────────────────────────────────────
     private final AtomicLong totalReceived   = new AtomicLong(0);
     private final AtomicLong totalAcked      = new AtomicLong(0);
     private final AtomicLong totalParseErrors = new AtomicLong(0);
@@ -65,8 +43,6 @@ public class SocialStreamConsumer {
         this.redisManager = redisManager;
         this.logger       = logger;
     }
-
-    // ── Lifecycle ────────────────────────────────────────────────────────────
 
     public void start() {
         if (running.getAndSet(true)) {
@@ -89,7 +65,6 @@ public class SocialStreamConsumer {
         if (consumerThread != null) {
             consumerThread.shutdown();
             try {
-                // Give the blocking XREADGROUP call time to unblock (block-ms + margin)
                 if (!consumerThread.awaitTermination(config.getRedisBlockMs() + 2000, TimeUnit.MILLISECONDS)) {
                     consumerThread.shutdownNow();
                 }
@@ -102,30 +77,38 @@ public class SocialStreamConsumer {
                 totalReceived.get(), totalAcked.get(), totalParseErrors.get(), totalNonFoundation.get());
     }
 
-    // ── Consumer Loop ────────────────────────────────────────────────────────
-
     private void consumeLoop() {
-        RedisCommands<String, String> cmds = redisManager.getConsumerConnection().sync();
         Consumer<String> consumer = Consumer.from(config.getRedisConsumerGroup(), config.getRedisProxyId());
         String streamKey = config.getRedisStreamKey();
 
+        // Wait quietly for BharatLoginAPI to become available (startup race with bharatmc-login).
+        // BharatMCSocial starts after bharatmc-login per @Dependency, but the API provider
+        // may not be set until bharatmc-login's onProxyInitialize fully completes.
+        waitForLoginApi();
+
+        if (shutdownSignaled.get()) return;
+
+        // Ensure consumer group exists now that the API is ready
+        redisManager.ensureConsumerGroupExists();
+
         while (!shutdownSignaled.get()) {
             try {
-                // Block up to block-ms waiting for new entries
-                List<StreamMessage<String, String>> messages = cmds.xreadgroup(
-                        consumer,
-                        XReadArgs.Builder
-                                .count(config.getRedisBatchSize())
-                                .block(config.getRedisBlockMs()),
-                        XReadArgs.StreamOffset.lastConsumed(streamKey)
-                );
+                redisManager.withConnection(cmds -> {
+                    List<StreamMessage<String, String>> messages = cmds.xreadgroup(
+                            consumer,
+                            XReadArgs.Builder
+                                    .count(config.getRedisBatchSize())
+                                    .block(config.getRedisBlockMs()),
+                            XReadArgs.StreamOffset.lastConsumed(streamKey)
+                    );
 
-                if (messages == null || messages.isEmpty()) continue;
-
-                for (StreamMessage<String, String> msg : messages) {
-                    processMessage(cmds, streamKey, msg);
-                }
-
+                    if (messages != null && !messages.isEmpty()) {
+                        for (StreamMessage<String, String> msg : messages) {
+                            processMessage(cmds, streamKey, msg);
+                        }
+                    }
+                    return null;
+                });
             } catch (Exception e) {
                 if (!shutdownSignaled.get()) {
                     logger.error("[SocialStreamConsumer] ❌ Stream read error: {}. Backing off 2s...", e.getMessage());
@@ -138,19 +121,14 @@ public class SocialStreamConsumer {
         }
     }
 
-    // ── Message Processing ────────────────────────────────────────────────────
-
     private void processMessage(RedisCommands<String, String> cmds, String streamKey,
                                  StreamMessage<String, String> msg) {
         totalReceived.incrementAndGet();
 
-        // Parse envelope — validate required fields
         SocialEventEnvelope env = SocialEventEnvelope.parse(msg.getId(), msg.getBody());
         if (env == null) {
             totalParseErrors.incrementAndGet();
-            logger.warn("[SocialStreamConsumer] ⚠️ Invalid envelope (missing required fields), entry={} — ACKing to avoid PEL leak",
-                    msg.getId());
-            // ACK malformed entries to prevent them from accumulating in PEL indefinitely
+            logger.warn("[SocialStreamConsumer] ⚠️ Invalid envelope, entry={} — ACKing to avoid PEL leak", msg.getId());
             ack(cmds, streamKey, msg.getId());
             return;
         }
@@ -159,67 +137,102 @@ public class SocialStreamConsumer {
             logger.info("[SocialStreamConsumer] 📨 Received: {}", env);
         }
 
-        // ── Handle Real-time Social Events via Redis ────────────────────────
         if (FOUNDATION_EVENT_TYPE.equals(env.eventType)) {
-            logger.info("[SocialStreamConsumer] ✅ FOUNDATION_PING received [{}] — ACKed", env.eventId);
             ack(cmds, streamKey, msg.getId());
             totalAcked.incrementAndGet();
-        } else if ("FRIEND_REQUEST".equals(env.eventType)) {
-            if (env.targetUuid != null) {
-                try {
-                    java.util.UUID targetID = java.util.UUID.fromString(env.targetUuid);
-                    plugin.getServer().getPlayer(targetID).ifPresent(p -> {
-                        plugin.getMessageRouter().sendActionBarAndChat(p,
-                            plugin.getLang().raw("friend.request-received", "{player}", "A player on web"));
-                    });
-                } catch (Exception ignored) {}
+            if (config.isDebug()) {
+                logger.info("[SocialStreamConsumer] ✅ ACKed FOUNDATION_PING entry {}", msg.getId());
             }
+        } else if ("DM_SENT".equalsIgnoreCase(env.eventType)) {
             ack(cmds, streamKey, msg.getId());
             totalAcked.incrementAndGet();
-        } else if ("FRIEND_ACCEPT".equals(env.eventType)) {
-            if (env.targetUuid != null) {
-                try {
-                    java.util.UUID targetID = java.util.UUID.fromString(env.targetUuid);
-                    plugin.getServer().getPlayer(targetID).ifPresent(p -> {
-                        plugin.getMessageRouter().sendActionBarAndChat(p,
-                            plugin.getLang().raw("friend.accepted", "{player}", "Your friend"));
-                    });
-                } catch (Exception ignored) {}
-            }
-            ack(cmds, streamKey, msg.getId());
-            totalAcked.incrementAndGet();
+            handleDmDelivery(env, msg.getBody());
         } else {
-            // General event ACK
-            ack(cmds, streamKey, msg.getId());
-            totalAcked.incrementAndGet();
+            totalNonFoundation.incrementAndGet();
         }
     }
 
-    private void ack(RedisCommands<String, String> cmds, String streamKey, String entryId) {
+    private void handleDmDelivery(SocialEventEnvelope env, java.util.Map<String, String> body) {
         try {
-            cmds.xack(streamKey, config.getRedisConsumerGroup(), entryId);
-        } catch (Exception e) {
-            logger.error("[SocialStreamConsumer] ❌ XACK failed for {}: {}", entryId, e.getMessage());
+            if (env.targetUuid == null) return;
+            java.util.UUID targetUuid = java.util.UUID.fromString(env.targetUuid);
+            java.util.Optional<com.velocitypowered.api.proxy.Player> recipientOpt = plugin.getServer().getPlayer(targetUuid);
+            if (recipientOpt.isEmpty()) return; // Player is not connected to this proxy
+
+            com.velocitypowered.api.proxy.Player recipient = recipientOpt.get();
+            java.util.UUID sourceUuid = null;
+            if (env.sourceUuid != null) {
+                try { sourceUuid = java.util.UUID.fromString(env.sourceUuid); } catch (Exception ignored) {}
+            }
+
+            String senderName = body.getOrDefault("sender_name", "Someone");
+            String ciphertext = body.get("game_ciphertext");
+            String iv = body.get("game_iv");
+            String authTag = body.get("game_auth_tag");
+
+            if (ciphertext == null && body.containsKey("payload")) {
+                try {
+                    com.google.gson.JsonObject pJson = com.google.gson.JsonParser.parseString(body.get("payload")).getAsJsonObject();
+                    if (pJson.has("sender_name")) senderName = pJson.get("sender_name").getAsString();
+                    if (pJson.has("game_payload")) {
+                        com.google.gson.JsonObject gp = pJson.getAsJsonObject("game_payload");
+                        ciphertext = gp.has("ciphertext") ? gp.get("ciphertext").getAsString() : null;
+                        iv = gp.has("iv") ? gp.get("iv").getAsString() : null;
+                        authTag = gp.has("auth_tag") ? gp.get("auth_tag").getAsString() : null;
+                    }
+                } catch (Exception ignored) {}
+            }
+
+            if (ciphertext != null && iv != null && authTag != null) {
+                plugin.getMessageRouter().deliverDecryptedMessageToPlayer(
+                        recipient, sourceUuid, senderName, ciphertext, iv, authTag, "§7[§eWeb§7]"
+                );
+                logger.info("[SocialStreamConsumer] 💬 Delivered web message to {} in-game from {}", recipient.getUsername(), senderName);
+            }
+        } catch (Exception ex) {
+            logger.error("[SocialStreamConsumer] Failed to deliver incoming DM: {}", ex.getMessage());
         }
     }
 
-    // ── Metrics ──────────────────────────────────────────────────────────────
-
-    public StreamConsumerMetrics getMetrics() {
-        return new StreamConsumerMetrics(
-                totalReceived.get(),
-                totalAcked.get(),
-                totalParseErrors.get(),
-                totalNonFoundation.get(),
-                running.get()
-        );
+    /**
+     * Waits quietly for BharatLoginAPI to become available, up to 30 seconds.
+     * This resolves the startup race where BharatMCSocial's stream consumer thread
+     * fires before BharatLogin finishes calling BharatLoginAPI.setProvider().
+     */
+    private void waitForLoginApi() {
+        long deadline = System.currentTimeMillis() + 30_000L;
+        int waited = 0;
+        while (!com.bharatmc.login.api.BharatLoginAPI.isAvailable() && !shutdownSignaled.get()) {
+            if (System.currentTimeMillis() > deadline) {
+                logger.error("[SocialStreamConsumer] ❌ BharatLoginAPI still not available after 30s — aborting consumer.");
+                shutdownSignaled.set(true);
+                running.set(false);
+                return;
+            }
+            if (waited == 0) {
+                logger.info("[SocialStreamConsumer] ⏳ Waiting for BharatLoginAPI to become ready...");
+            }
+            waited++;
+            try { Thread.sleep(250); } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
+        if (com.bharatmc.login.api.BharatLoginAPI.isAvailable()) {
+            logger.info("[SocialStreamConsumer] ✅ BharatLoginAPI ready. Starting stream consumption.");
+        }
     }
 
-    public record StreamConsumerMetrics(
-            long totalReceived,
-            long totalAcked,
-            long totalParseErrors,
-            long pendingNonFoundation,
-            boolean running
-    ) {}
+    private void ack(RedisCommands<String, String> cmds, String streamKey, String messageId) {
+        try {
+            cmds.xack(streamKey, config.getRedisConsumerGroup(), messageId);
+        } catch (Exception e) {
+            logger.error("[SocialStreamConsumer] ❌ Failed to ACK message {}: {}", messageId, e.getMessage());
+        }
+    }
+
+    public long getTotalReceived() { return totalReceived.get(); }
+    public long getTotalAcked() { return totalAcked.get(); }
+    public long getTotalParseErrors() { return totalParseErrors.get(); }
+    public long getTotalNonFoundation() { return totalNonFoundation.get(); }
 }
