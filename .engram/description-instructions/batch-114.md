@@ -1,4 +1,4 @@
-# Node Description Batch 115 of 115
+# Node Description Batch 115 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,37 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "status": "Status" | kind=code-symbol
-- "storecommandmanager": "StoreCommandManager" | kind=code-symbol
-- "storemessagemanager": "StoreMessageManager" | kind=code-symbol
-- "storemodule": "StoreModule" | kind=code-symbol
-- "table": "Table" | kind=code-symbol
-- "tagsmanager": "TagsManager" | kind=code-symbol
-- "team": "Team" | kind=code-symbol
-- "teamlevel": "TeamLevel" | kind=code-symbol
-- "teammanager": "TeamManager" | kind=code-symbol
-- "teamrole": "TeamRole" | kind=code-symbol
-- "teleportmanager": "TeleportManager" | kind=code-symbol
-- "thememanager": "ThemeManager" | kind=code-symbol
-- "ticklistener": "TickListener" | kind=code-symbol
-- "tickmanager": "TickManager" | kind=code-symbol
-- "tierprogress": "TierProgress" | kind=code-symbol
-- "tierstate": "TierState" | kind=code-symbol
-- "timestamp": "Timestamp" | kind=code-symbol
-- "tpamanager": "TpaManager" | kind=code-symbol
-- "tparequest": "TpaRequest" | kind=code-symbol
-- "versionmigration": "VersionMigration" | kind=code-symbol
-- "visualmanager": "VisualManager" | kind=code-symbol
-- "votemodule": "VoteModule" | kind=code-symbol
-- "wandmanager": "WandManager" | kind=code-symbol
-- "warpsmanager": "WarpsManager" | kind=code-symbol
-- "warrantmanager": "WarrantManager" | kind=code-symbol
-- "websocket": "WebSocket" | kind=code-symbol
-- "worldguardhook": "WorldGuardHook" | kind=code-symbol
-- "worldmanager": "WorldManager" | kind=code-symbol
-- "zone": "Zone" | kind=code-symbol
-- "zonemanager": "ZoneManager" | kind=code-symbol
-- "zoneportalmanager": "ZonePortalManager" | kind=code-symbol
+- "basemenu": "BaseMenu" | kind=code-symbol
+- "bharatpolice": "BharatPolice" | kind=code-symbol
+- "blackmarketitem": "BlackMarketItem" | kind=code-symbol
+- "blackmarketmanager": "BlackMarketManager" | kind=code-symbol
+- "blockface": "BlockFace" | kind=code-symbol
+- "bmcorders": "BMCOrders" | kind=code-symbol
+- "bmctoolsplugin": "BMCToolsPlugin" | kind=code-symbol
+- "bountyentry": "BountyEntry" | kind=code-symbol
+- "bountymanager": "BountyManager" | kind=code-symbol
+- "bukkitcommandactor": "BukkitCommandActor" | kind=code-symbol
+- "bungeechannellistener": "BungeeChannelListener" | kind=code-symbol
+- "cacheentry": "CacheEntry" | kind=code-symbol
+- "cachemanager": "CacheManager" | kind=code-symbol
+- "camerapath": "CameraPath" | kind=code-symbol
+- "chatcolormanager": "ChatColorManager" | kind=code-symbol
+- "clickaction": "ClickAction" | kind=code-symbol
+- "coinshopcategory": "CoinShopCategory" | kind=code-symbol
+- "coinshopitem": "CoinShopItem" | kind=code-symbol
+- "coinshopmanager": "CoinShopManager" | kind=code-symbol
+- "coinshopmessagelistener": "CoinShopMessageListener" | kind=code-symbol
+- "combatmanager": "CombatManager" | kind=code-symbol
+- "combattagmanager": "CombatTagManager" | kind=code-symbol
+- "commandguardmanager": "CommandGuardManager" | kind=code-symbol
+- "commandmanager": "CommandManager" | kind=code-symbol
+- "commandsmanager": "CommandsManager" | kind=code-symbol
+- "commandsmanagerregistration": "CommandsManagerRegistration" | kind=code-symbol
+- "comparable": "Comparable" | kind=code-symbol
+- "constructor": "Constructor" | kind=code-symbol
+- "cooldownmanager": "CooldownManager" | kind=code-symbol
+- "cooldowntype": "CooldownType" | kind=code-symbol
+- "cosmeticmanager": "CosmeticManager" | kind=code-symbol
+- "customcommand": "CustomCommand" | kind=code-symbol
+- "customcommandhandler": "CustomCommandHandler" | kind=code-symbol
+- "customcommandmanager": "CustomCommandManager" | kind=code-symbol
+- "customitemservice": "CustomItemService" | kind=code-symbol
+- "dailyrewardmanager": "DailyRewardManager" | kind=code-symbol
+- "duelmatch": "DuelMatch" | kind=code-symbol
+- "duelrequest": "DuelRequest" | kind=code-symbol
+- "duelrequestmanager": "DuelRequestManager" | kind=code-symbol
+- "event": "Event" | kind=code-symbol
 
 ## Instructions
 

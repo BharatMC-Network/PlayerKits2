@@ -1,4 +1,4 @@
-# Node Description Batch 13 of 115
+# Node Description Batch 13 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_friendcommand": "FriendCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L1 | neighbors=[BharatMCSocial, FriendCommand, LegacyComponentSerializer, Player, SimpleCommand, 756b8cd docs: add comprehensive documen…]
+- "commands_ignorecommand_ignorecommand": "IgnoreCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreCommand.java:L14 | neighbors=[IgnoreCommand.java, BharatMCSocial, .execute(), .hasPermission(), .IgnoreCommand(), .suggest()]
+- "commands_ignorelistcommand_ignorelistcommand": "IgnoreListCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreListCommand.java:L9 | neighbors=[IgnoreListCommand.java, BharatMCSocial, .execute(), .hasPermission(), .IgnoreListCommand(), .suggest()]
+- "commands_lastseencommand": "LastSeenCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LastSeenCommand.java:L1 | neighbors=[BharatMCSocial, LastSeenCommand, LegacyComponentSerializer, Player, SimpleCommand, 756b8cd docs: add comprehensive documen…]
+- "commands_lastseencommand_lastseencommand": "LastSeenCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LastSeenCommand.java:L12 | neighbors=[LastSeenCommand.java, BharatMCSocial, .execute(), .LastSeenCommand(), .leg(), .suggest()]
+- "commands_linkcommand": "LinkCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LinkCommand.java:L1 | neighbors=[BharatMCSocial, LinkCommand, Player, SimpleCommand, 756b8cd docs: add comprehensive documen…, NamedTextColor]
+- "commands_msgcommand_msgcommand": "MsgCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MsgCommand.java:L10 | neighbors=[MsgCommand.java, BharatMCSocial, .execute(), .hasPermission(), .MsgCommand(), .suggest()]
 - "commands_profilecommand": "ProfileCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ProfileCommand.java:L1 | neighbors=[BharatMCSocial, ProfileCommand, LegacyComponentSerializer, Player, SimpleCommand, 756b8cd docs: add comprehensive documen…]
 - "commands_profilecommand_profilecommand": "ProfileCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ProfileCommand.java:L12 | neighbors=[ProfileCommand.java, BharatMCSocial, .execute(), .leg(), .ProfileCommand(), .suggest()]
 - "commands_replycommand_replycommand": "ReplyCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReplyCommand.java:L13 | neighbors=[ReplyCommand.java, BharatMCSocial, .execute(), .hasPermission(), .ReplyCommand(), .suggest()]
@@ -57,13 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "jobs_commandjobmanager_commandjobmanager_onplayerjoin": ".onPlayerJoin()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L914 | neighbors=[CommandJobManager, .buildSuccessMessageKey(), .checkPendingCommandsForPlayer(), .isVoteCommand(), .processCommandJob(), .getJob()]
 - "jobs_commandjobmanager_offlineplayerjob": "OfflinePlayerJob" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1015 | neighbors=[CommandJobManager.java, CommandJob, .getJob(), .getQueuedTime(), .getRetryCount(), .incrementRetry()]
 - "kitinventory": "KitInventory" | kind=code-symbol | neighbors=[MainCommand.java, InventoryConfigManager.java, InventoryEditPositionManager.java, InventoryManager.java, InventoryManager, KitsManager.java]
-- "listener_combatlistener": "CombatListener.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/CombatListener.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BmcBountyPlugin, Listener, CombatListener, Player, 85d4ed9 Add Data Import/Export feature]
-- "listener_playerlistener": "PlayerListener.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/PlayerListener.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BmcBountyPlugin, Listener, PlayerListener, Player, Scheduler]
-- "listeners_inventoryeditlistener_inventoryeditlistener": "InventoryEditListener" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/InventoryEditListener.java:L18 | neighbors=[InventoryEditListener.java, Listener, .clickInventory(), .closeInventory(), .InventoryEditListener(), .onChat()]
-- "listeners_voteremindermanager": "VoteReminderManager.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/VoteReminderManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatSync, JsonObject, Listener, VoteReminderManager, Player]
-- "login_bharatlogin_bharatlogin_fetchpremiumuuid": ".fetchPremiumUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L735 | neighbors=[BharatLogin, .doPreLogin(), .debug(), .queryAshcon(), .queryMojangAPI(), .queryPlayerDB()]
-- "login_bharatlogin_bharatlogin_onplayerchooseinitialserver": ".onPlayerChooseInitialServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1260 | neighbors=[BharatLogin, .debug(), .findInitialServer(), .getLimboServerName(), .getPlayer(), .isEmbeddedAuthEnabled()]
-- "login_bharatlogin_bharatlogin_onplayerdisconnect": ".onPlayerDisconnect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1096 | neighbors=[BharatLogin, .cancelExternalLimboTimeout(), .debug(), .getMap(), .getPlayer(), .isPlayerInLimbo()]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 111 of 115
+# Node Description Batch 111 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,46 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "voteforwardconfig": "VoteForwardConfig" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
-- "votepartycache": "VotePartyCache" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
-- "voteredismanager": "VoteRedisManager" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
-- "websocketclient": "WebSocketClient" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
-- "world": "World" | kind=code-symbol | neighbors=[PinataConfigManager.java]
-- "abstractinventory": "AbstractInventory" | kind=code-symbol
-- "action": "Action" | kind=code-symbol
-- "actionmanager": "ActionManager" | kind=code-symbol
-- "activematch": "ActiveMatch" | kind=code-symbol
-- "activeprompt": "ActivePrompt" | kind=code-symbol
-- "afkmanager": "AFKManager" | kind=code-symbol
-- "afkregion": "AFKRegion" | kind=code-symbol
-- "afkzonemanager": "AFKZoneManager" | kind=code-symbol
-- "arenatemplate": "ArenaTemplate" | kind=code-symbol
-- "armorstand": "ArmorStand" | kind=code-symbol
-- "auditmanager": "AuditManager" | kind=code-symbol
-- "basecommand": "BaseCommand" | kind=code-symbol
-- "basemenu": "BaseMenu" | kind=code-symbol
-- "bharatpolice": "BharatPolice" | kind=code-symbol
-- "blackmarketitem": "BlackMarketItem" | kind=code-symbol
-- "blackmarketmanager": "BlackMarketManager" | kind=code-symbol
-- "blockface": "BlockFace" | kind=code-symbol
-- "bmcorders": "BMCOrders" | kind=code-symbol
-- "bmctoolsplugin": "BMCToolsPlugin" | kind=code-symbol
-- "bountyentry": "BountyEntry" | kind=code-symbol
-- "bountymanager": "BountyManager" | kind=code-symbol
-- "bukkitcommandactor": "BukkitCommandActor" | kind=code-symbol
-- "bungeechannellistener": "BungeeChannelListener" | kind=code-symbol
-- "cacheentry": "CacheEntry" | kind=code-symbol
-- "cachemanager": "CacheManager" | kind=code-symbol
-- "camerapath": "CameraPath" | kind=code-symbol
-- "chatcolormanager": "ChatColorManager" | kind=code-symbol
-- "clickaction": "ClickAction" | kind=code-symbol
-- "coinshopcategory": "CoinShopCategory" | kind=code-symbol
-- "coinshopitem": "CoinShopItem" | kind=code-symbol
-- "coinshopmanager": "CoinShopManager" | kind=code-symbol
-- "coinshopmessagelistener": "CoinShopMessageListener" | kind=code-symbol
-- "combatmanager": "CombatManager" | kind=code-symbol
-- "combattagmanager": "CombatTagManager" | kind=code-symbol
-- "commandguardmanager": "CommandGuardManager" | kind=code-symbol
+- "util_text_text_text": ".Text()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L11 | neighbors=[Text]
+- "util_threadmanager_threadmanager_runasync": ".runAsync()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L36 | neighbors=[ThreadManager]
+- "util_threadmanager_threadmanager_schedule": ".schedule()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L43 | neighbors=[ThreadManager]
+- "util_threadmanager_threadmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L50 | neighbors=[ThreadManager]
+- "util_threadmanager_threadmanager_threadmanager": ".ThreadManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L19 | neighbors=[ThreadManager]
+- "utils_actionutils_actionutils_actionbar": ".actionbar()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L67 | neighbors=[ActionUtils]
+- "utils_actionutils_actionutils_closeinventory": ".closeInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L142 | neighbors=[ActionUtils]
+- "utils_actionutils_actionutils_consolecommand": ".consoleCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L30 | neighbors=[ActionUtils]
+- "utils_actionutils_actionutils_firework": ".firework()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L91 | neighbors=[ActionUtils]
+- "utils_actionutils_actionutils_message": ".message()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L22 | neighbors=[ActionUtils]
+- "utils_actionutils_actionutils_playercommand": ".playerCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L35 | neighbors=[ActionUtils]
+- "utils_actionutils_actionutils_title": ".title()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L74 | neighbors=[ActionUtils]
+- "utils_bharatmcbanner_bharatmcbanner_bharatmcbanner": ".BharatMCBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L17 | neighbors=[BharatMCBanner]
+- "utils_bharatmcbanner_bharatmcbanner_displaycompletionbanner": ".displayCompletionBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L86 | neighbors=[BharatMCBanner]
+- "utils_bharatmcbanner_bharatmcbanner_displayerrorbanner": ".displayErrorBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L94 | neighbors=[BharatMCBanner]
+- "utils_bharatmcbanner_bharatmcbanner_displaymessagebanner": ".displayMessageBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L101 | neighbors=[BharatMCBanner]
+- "utils_bharatmcbanner_bharatmcbanner_displayprogressstep": ".displayProgressStep()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L108 | neighbors=[BharatMCBanner]
+- "utils_bharatmcbanner_bharatmcbanner_forbackend": ".forBackend()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L130 | neighbors=[BharatMCBanner]
+- "utils_bharatmcbanner_bharatmcbanner_forvelocity": ".forVelocity()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L123 | neighbors=[BharatMCBanner]
+- "utils_inventoryitem_inventoryitem_amount": ".amount()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L35 | neighbors=[InventoryItem]
+- "utils_inventoryitem_inventoryitem_datavalue": ".dataValue()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L29 | neighbors=[InventoryItem]
+- "utils_inventoryitem_inventoryitem_enchanted": ".enchanted()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L53 | neighbors=[InventoryItem]
+- "utils_inventoryitem_inventoryitem_inventoryitem": ".InventoryItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L22 | neighbors=[InventoryItem]
+- "utils_inventoryitem_inventoryitem_lore": ".lore()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L45 | neighbors=[InventoryItem]
+- "utils_inventoryitem_inventoryitem_name": ".name()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L40 | neighbors=[InventoryItem]
+- "utils_inventoryitem_inventoryitem_ready": ".ready()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L69 | neighbors=[InventoryItem]
+- "utils_inventoryitem_inventoryitem_setskull": ".setSkull()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L61 | neighbors=[InventoryItem]
+- "utils_inventoryutils_inventoryutils_gettopinventory": ".getTopInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryUtils.java:L21 | neighbors=[InventoryUtils]
+- "utils_itemutils_itemutils_createitemfromid": ".createItemFromID()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L46 | neighbors=[ItemUtils]
+- "utils_itemutils_itemutils_getarmortrimdata": ".getArmorTrimData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L700 | neighbors=[ItemUtils]
+- "utils_itemutils_itemutils_getbookdata": ".getBookData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L634 | neighbors=[ItemUtils]
+- "utils_itemutils_itemutils_getfireworkdata": ".getFireworkData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L409 | neighbors=[ItemUtils]
+- "utils_itemutils_itemutils_getnbt": ".getNBT()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L79 | neighbors=[ItemUtils]
+- "utils_itemutils_itemutils_getpotiondata": ".getPotionData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L225 | neighbors=[ItemUtils]
+- "utils_itemutils_itemutils_getskulldata": ".getSkullData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L87 | neighbors=[ItemUtils]
+- "utils_itemutils_itemutils_gettagstringitem": ".getTagStringItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L68 | neighbors=[ItemUtils]
+- "utils_itemutils_itemutils_removetagitem": ".removeTagItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L75 | neighbors=[ItemUtils]
+- "utils_itemutils_itemutils_setarmortrimdata": ".setArmorTrimData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L723 | neighbors=[ItemUtils]
+- "utils_itemutils_itemutils_setbookdata": ".setBookData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L667 | neighbors=[ItemUtils]
+- "utils_itemutils_itemutils_setnbt": ".setNBT()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L83 | neighbors=[ItemUtils]
 
 ## Instructions
 

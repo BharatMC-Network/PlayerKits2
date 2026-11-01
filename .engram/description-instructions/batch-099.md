@@ -1,4 +1,4 @@
-# Node Description Batch 100 of 115
+# Node Description Batch 100 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -12,60 +12,51 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
-For an entity node (any other kind — e.g. a person, place, event, object),
-describe what the entity is and its role, grounded in its type, its
-relations (neighbors) and the provided citations/evidence — e.g.
-"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
-Ground entity descriptions in the citations/evidence when present; do not
-speculate beyond the context, so a node with no supporting context may be
-left out of the reply.
-LANGUAGE: each entry has a `lang=` marker giving the language of its source.
-Write that entry's description in EXACTLY that language. Do not translate to
-a single common language — match each node's source language individually.
+Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "scripts_design_system_rationale_91": "Bucket a 1-10 dial value into its tier config. Returns None if value is None." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L91 | neighbors=[_resolve_dial()] | lang=en
-- "scripts_design_system_rationale_948": "Main entry point for design system generation.\r \r     Args:\r         query: Sear" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L948 | neighbors=[generate_design_system()] | lang=en
-- "scripts_design_system_rationale_987": "Slugify a name into a single safe path segment.\r \r     Only [a-z0-9_-] survives;" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L987 | neighbors=[safe_slug()] | lang=pt
-- "scripts_design_system_rationale_998": "Write fully to a temp file, then publish atomically." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L998 | neighbors=[_write_persisted_file()] | lang=en
-- "scripts_jq_shim_args": "args" | kind=code-symbol | source=.agents/skills/minecraft-world-generation/scripts/jq-shim.mjs:L170 | neighbors=[jq-shim.mjs] | lang=en
-- "scripts_jq_shim_flags": "flags" | kind=code-symbol | source=.agents/skills/minecraft-world-generation/scripts/jq-shim.mjs:L173 | neighbors=[jq-shim.mjs] | lang=en
-- "scripts_jq_shim_formatoutput": "formatOutput()" | kind=code-symbol | source=.agents/skills/minecraft-world-generation/scripts/jq-shim.mjs:L162 | neighbors=[jq-shim.mjs] | lang=en
-- "scripts_jq_shim_target": "target" | kind=code-symbol | source=.agents/skills/minecraft-world-generation/scripts/jq-shim.mjs:L196 | neighbors=[jq-shim.mjs] | lang=en
-- "scripts_jq_shim_usageandexit": "usageAndExit()" | kind=code-symbol | source=.agents/skills/minecraft-world-generation/scripts/jq-shim.mjs:L5 | neighbors=[jq-shim.mjs] | lang=en
-- "scripts_openspec_args": "args" | kind=code-symbol | source=scripts/openspec.js:L5 | neighbors=[openspec.js] | lang=en
-- "scripts_openspec_changesdir": "changesDir" | kind=code-symbol | source=scripts/openspec.js:L8 | neighbors=[openspec.js] | lang=en
-- "scripts_openspec_fs": "fs" | kind=code-symbol | source=scripts/openspec.js:L2 | neighbors=[openspec.js] | lang=en
-- "scripts_openspec_openspecdir": "openspecDir" | kind=code-symbol | source=scripts/openspec.js:L7 | neighbors=[openspec.js] | lang=en
-- "scripts_openspec_path": "path" | kind=code-symbol | source=scripts/openspec.js:L3 | neighbors=[openspec.js] | lang=en
-- "scripts_reasoning_contract_object_without_duplicates": "_object_without_duplicates()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py:L58 | neighbors=[reasoning_contract.py] | lang=en
-- "scripts_reasoning_contract_rationale_102": "Return deterministic mutations and an audit trail; never execute data." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py:L102 | neighbors=[apply_decision_rules()] | lang=en
-- "scripts_reasoning_contract_rationale_68": "Parse the canonical condition -> action-array representation." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py:L68 | neighbors=[parse_decision_rules()] | lang=en
-- "scripts_search_rationale_45": "Format results for Claude consumption (token-optimized)" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/search.py:L45 | neighbors=[format_output()] | lang=en
-- "scripts_validate_data_rationale_1004": "Return every semantic data problem without terminating the process." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L1004 | neighbors=[validate()] | lang=en
-- "scripts_validate_data_rationale_158": "Return WCAG contrast for two opaque six-digit sRGB colors." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L158 | neighbors=[contrast_ratio()] | lang=en
-- "scripts_validate_data_rationale_806": "Validate curated-stack applicability and official high-impact sources." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L806 | neighbors=[_check_stack_freshness_contract()] | lang=en
-- "security_securitymanager_securitymanager_clearsecuritydata": ".clearSecurityData()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L198 | neighbors=[SecurityManager] | lang=en
-- "security_securitymanager_securitymanager_generateapikey": ".generateApiKey()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L92 | neighbors=[SecurityManager] | lang=en
-- "security_securitymanager_securitymanager_getsecuritystats": ".getSecurityStats()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L190 | neighbors=[SecurityManager] | lang=en
-- "security_securitymanager_securitymanager_iscommandsecure": ".isCommandSecure()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L158 | neighbors=[SecurityManager] | lang=en
-- "security_securitymanager_securitymanager_sanitizeapikeyforlogging": ".sanitizeApiKeyForLogging()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L101 | neighbors=[SecurityManager] | lang=en
-- "security_securitymanager_securitymanager_securitymanager": ".SecurityManager()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L31 | neighbors=[SecurityManager] | lang=en
-- "serveranalyticstask": "ServerAnalyticsTask" | kind=code-symbol | neighbors=[BharatLogin] | lang=en
-- "serverdetector": "ServerDetector" | kind=code-symbol | neighbors=[ConfigManager] | lang=en
-- "service_bountyservice_bountyservice_acquireclaimlock": ".acquireClaimLock()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L45 | neighbors=[BountyService] | lang=en
-- "service_bountyservice_bountyservice_bounty": ".bounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L108 | neighbors=[BountyService] | lang=en
-- "service_bountyservice_bountyservice_bountyservice": ".BountyService()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L38 | neighbors=[BountyService] | lang=en
-- "service_bountyservice_bountyservice_newestbounties": ".newestBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L130 | neighbors=[BountyService] | lang=en
-- "service_bountyservice_bountyservice_recentclaims": ".recentClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L289 | neighbors=[BountyService] | lang=en
-- "service_bountyservice_bountyservice_removebounty": ".removeBounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L96 | neighbors=[BountyService] | lang=en
-- "service_bountyservice_bountyservice_topbounties": ".topBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L119 | neighbors=[BountyService] | lang=en
-- "service_bountyservice_bountyservice_tophunters": ".topHunters()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L141 | neighbors=[BountyService] | lang=en
-- "service_bountyservice_bountyservice_wantedlevel": ".wantedLevel()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L300 | neighbors=[BountyService] | lang=en
-- "service_coinflipmanager_coinflipmanager_clearcooldown": ".clearCooldown()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L72 | neighbors=[CoinFlipManager] | lang=en
-- "service_coinflipmanager_coinflipmanager_coinflipmanager": ".CoinFlipManager()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L45 | neighbors=[CoinFlipManager] | lang=en
+- "protocol_protocoladapter_protocoladapter_getregistrysyncpacketid": ".getRegistrySyncPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L32 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getserverdatapacketid": ".getServerDataPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L307 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getsetslotpacketid": ".getSetSlotPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L217 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getspawnentitypacketid": ".getSpawnEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L198 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L72 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_gettagsresource": ".getTagsResource()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L52 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_gettagsupdatepacketid": ".getTagsUpdatePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L37 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getupdatetimepacketid": ".getUpdateTimePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L300 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getuseentitypacketid": ".getUseEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L236 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getuseitempacketid": ".getUseItemPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L242 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_hasconfigurationphase": ".hasConfigurationPhase()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L22 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapterregistry_protocoladapterregistry_get": ".get()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapterRegistry.java:L68 | neighbors=[ProtocolAdapterRegistry]
+- "protocol_protocoladapterregistry_protocoladapterregistry_protocoladapterregistry": ".ProtocolAdapterRegistry()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapterRegistry.java:L62 | neighbors=[ProtocolAdapterRegistry]
+- "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest_inspect113packetmappings": ".inspect113PacketMappings()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L290 | neighbors=[ProtocolCompatibilityInspectionTest]
+- "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest_supportedversions": ".supportedVersions()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L18 | neighbors=[ProtocolCompatibilityInspectionTest]
+- "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest_testmodern1212packetidintegrity": ".testModern1212PacketIdIntegrity()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L228 | neighbors=[ProtocolCompatibilityInspectionTest]
+- "publickey": "PublicKey" | kind=code-symbol | neighbors=[ECDHKeyManager]
+- "redis_redissyncmanager_redissyncmanager_handlemessage": ".handleMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L176 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_processbroadcastmessage": ".processBroadcastMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/redis/RedisSyncManager.java:L69 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_processredismessage": ".processRedisMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/redis/RedisSyncManager.java:L83 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_requesteventsync": ".requestEventSync()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L143 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_requestvotestatus": ".requestVoteStatus()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L158 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_senddeliveryconfirmation": ".sendDeliveryConfirmation()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L313 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_sendglobalbroadcast": ".sendGlobalBroadcast()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L347 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_sendpersonalmessageacrossnetwork": ".sendPersonalMessageAcrossNetwork()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L363 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L381 | neighbors=[RedisSyncManager]
+- "redis_socialeventenvelope_socialeventenvelope_istargetedtoproxy": ".isTargetedToProxy()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L121 | neighbors=[SocialEventEnvelope]
+- "redis_socialeventenvelope_socialeventenvelope_parse": ".parse()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L79 | neighbors=[SocialEventEnvelope]
+- "redis_socialeventenvelope_socialeventenvelope_socialeventenvelope": ".SocialEventEnvelope()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L56 | neighbors=[SocialEventEnvelope]
+- "redis_socialeventenvelope_socialeventenvelope_tostring": ".toString()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L125 | neighbors=[SocialEventEnvelope]
+- "redis_socialredismanager_socialredismanager_connect": ".connect()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L28 | neighbors=[SocialRedisManager]
+- "redis_socialredismanager_socialredismanager_isclosed": ".isClosed()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L106 | neighbors=[SocialRedisManager]
+- "redis_socialredismanager_socialredismanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L101 | neighbors=[SocialRedisManager]
+- "redis_socialredismanager_socialredismanager_socialredismanager": ".SocialRedisManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L23 | neighbors=[SocialRedisManager]
+- "redis_socialstreamconsumer_socialstreamconsumer_gettotalacked": ".getTotalAcked()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L235 | neighbors=[SocialStreamConsumer]
+- "redis_socialstreamconsumer_socialstreamconsumer_gettotalnonfoundation": ".getTotalNonFoundation()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L237 | neighbors=[SocialStreamConsumer]
+- "redis_socialstreamconsumer_socialstreamconsumer_gettotalparseerrors": ".getTotalParseErrors()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L236 | neighbors=[SocialStreamConsumer]
+- "redis_socialstreamconsumer_socialstreamconsumer_gettotalreceived": ".getTotalReceived()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L234 | neighbors=[SocialStreamConsumer]
+- "redis_socialstreamconsumer_socialstreamconsumer_socialstreamconsumer": ".SocialStreamConsumer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L40 | neighbors=[SocialStreamConsumer]
+- "redis_socialstreamconsumer_socialstreamconsumer_start": ".start()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L47 | neighbors=[SocialStreamConsumer]
 
 ## Instructions
 

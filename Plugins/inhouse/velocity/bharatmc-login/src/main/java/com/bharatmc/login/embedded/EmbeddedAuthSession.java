@@ -739,7 +739,10 @@ public class EmbeddedAuthSession extends ChannelInboundHandlerAdapter {
             if (server != null && server.getCoordinator() != null && server.getCoordinator().getPlugin() != null) {
                 java.util.Map<String, Object> cfg = server.getCoordinator().getPlugin().getConfig();
                 if (cfg != null) {
-                    java.util.Map<String, Object> limboCfg = server.getCoordinator().getPlugin().getMap(cfg, "auth-limbo");
+                    java.util.Map<String, Object> limboCfg = server.getCoordinator().getPlugin().getMap(cfg, "limbo");
+                    if (limboCfg == null) {
+                        limboCfg = server.getCoordinator().getPlugin().getMap(cfg, "auth-limbo");
+                    }
                     if (limboCfg != null && limboCfg.containsKey("enforces-secure-chat")) {
                         enforcesSecureChat = Boolean.TRUE.equals(limboCfg.get("enforces-secure-chat"));
                     }

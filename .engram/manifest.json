@@ -6984,8 +6984,8 @@
     "hash": "0090019f50b1d9e206b0b0fe16d1239d"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java": {
-    "mtime": 1793396109516.4058,
-    "hash": "a5cbddc0d0412d7ac9e1885994465876"
+    "mtime": 1793413476833.962,
+    "hash": "69a0a4451de53502bcf82cddea2e3cc3"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/PlayerCacheManager.java": {
     "mtime": 1779664051356.9417,
@@ -7000,8 +7000,8 @@
     "hash": "ad560a575fab406e6288bd4c54f7770d"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java": {
-    "mtime": 1793385449934.9087,
-    "hash": "5454611d8aadb6603a38d9a744b88800"
+    "mtime": 1793399274283.7722,
+    "hash": "3c3aff1f84d3a04259c9a830f45daddd"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java": {
     "mtime": 1793381846005.3462,
@@ -7020,8 +7020,8 @@
     "hash": "df3b81de61e2cdb48d79a9928c8e3cd2"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/bharatmc-login/build.gradle": {
-    "mtime": 1793389369829.5415,
-    "hash": "e54623e336acd5fb652595216cefa51d"
+    "mtime": 1793416131952.9385,
+    "hash": "e35142db22eef334ec7c8f853d0fcad6"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js": {
     "mtime": 1777471969122.2617,
@@ -7032,8 +7032,8 @@
     "hash": "2499a554dff111d1e3cba902f7147dc0"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java": {
-    "mtime": 1793387376311.723,
-    "hash": "9bbbb6804179585b7043c3086a56aa6c"
+    "mtime": 1793415694541.3826,
+    "hash": "5f2def993388b018cef0f4d552b5bbc8"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java": {
     "mtime": 1793313173597.4998,
@@ -7228,8 +7228,8 @@
     "hash": "a292466a172133e2051bec50b261246e"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/ServerAnalyticsTask.java": {
-    "mtime": 1791986693384.2297,
-    "hash": "a3f01b1bc9b1d166f549a2ce3943e45e"
+    "mtime": 1793415728976.94,
+    "hash": "0842a49eec0774f72b56ca13a0274ff8"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/StoreSyncManager.java": {
     "mtime": 1790114209213.3743,
@@ -10132,467 +10132,467 @@
     "hash": "a831cf3669f1e6ab85d8a80ebe655f99"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/GRAPH_REPORT.md": {
-    "mtime": 1793395683997.9426,
-    "hash": "248c615e77d133f3e6b65606dd3a3ee5"
+    "mtime": 1793397271103.7258,
+    "hash": "0e54bdea45b9ed28bf9d50f08ba6b4b1"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-000.md": {
-    "mtime": 1793395683867.8325,
+    "mtime": 1793397270964.3733,
     "hash": "e2230b713f9da3e52df893b95f62b58d"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-001.md": {
-    "mtime": 1793395683868.8313,
+    "mtime": 1793397270965.378,
     "hash": "26dd74057c3a3023309fcd950d2b1aa6"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-002.md": {
-    "mtime": 1793395683868.8313,
+    "mtime": 1793397270965.8813,
     "hash": "2751e5db3d520b7e2456b66097803c0b"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-003.md": {
-    "mtime": 1793395683869.3328,
+    "mtime": 1793397270966.3862,
     "hash": "775c50ee695bff9b326692d104f93bbe"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-004.md": {
-    "mtime": 1793395683869.8323,
+    "mtime": 1793397270966.3862,
     "hash": "48c1764724d4a220e6335977dde6c8b1"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-005.md": {
-    "mtime": 1793395683869.8323,
+    "mtime": 1793397270966.3862,
     "hash": "14a8938b65c06167de63668c1eec1b76"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-006.md": {
-    "mtime": 1793395683870.334,
+    "mtime": 1793397270966.3862,
     "hash": "2b65deede2e1ae3e1936691bf9f2fe01"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-007.md": {
-    "mtime": 1793395683870.8315,
+    "mtime": 1793397270967.3909,
     "hash": "685eb01086ca470fc93c44d80b89a0aa"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-008.md": {
-    "mtime": 1793395683870.8315,
+    "mtime": 1793397270967.3909,
     "hash": "f08084477e01333648c8434cc31d3fad"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-009.md": {
-    "mtime": 1793395683871.3323,
+    "mtime": 1793397270967.8945,
     "hash": "2107729b1528df0e46cdd8b0f864e6f2"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-010.md": {
-    "mtime": 1793395683871.8325,
+    "mtime": 1793397270968.3958,
     "hash": "46150bbc0ae4fa1350f068b4e77dd1db"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-011.md": {
-    "mtime": 1793395683871.8325,
+    "mtime": 1793397270968.3958,
     "hash": "75ad892caefdf7dbbd9e925241bd1c7f"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-012.md": {
-    "mtime": 1793395683872.332,
+    "mtime": 1793397270968.8962,
     "hash": "b983e8e9476e645593855897a65dfa27"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-013.md": {
-    "mtime": 1793395683872.332,
+    "mtime": 1793397270969.395,
     "hash": "92dad216238092006dcb9b4256dd0fdb"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-014.md": {
-    "mtime": 1793395683872.332,
+    "mtime": 1793397270969.395,
     "hash": "b7a04d805c9c38fca1335fe2f7c56d7c"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-015.md": {
-    "mtime": 1793395683872.332,
+    "mtime": 1793397270969.395,
     "hash": "3f4b044d39c82399e4ce7c2021d1802f"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-016.md": {
-    "mtime": 1793395683873.3364,
+    "mtime": 1793397270971.3948,
     "hash": "b25f5d682fd3869463de551e0c277ef2"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-017.md": {
-    "mtime": 1793395683873.3364,
+    "mtime": 1793397270971.8943,
     "hash": "3252638fb162b240afdbb8802b68c0df"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-018.md": {
-    "mtime": 1793395683873.8413,
+    "mtime": 1793397270971.8943,
     "hash": "4746c8c1a2797bc3839ad447af582e66"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-019.md": {
-    "mtime": 1793395683874.3413,
+    "mtime": 1793397270971.8943,
     "hash": "7252a7ed80a7bec71839bac9aa97d95e"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-020.md": {
-    "mtime": 1793395683874.3413,
+    "mtime": 1793397270972.3945,
     "hash": "e091ca08fb1bb7f4a5cff3dd7b9b5519"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-021.md": {
-    "mtime": 1793395683874.3413,
+    "mtime": 1793397270972.3945,
     "hash": "f85c4b3442c911db6597942af8e5ba58"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-022.md": {
-    "mtime": 1793395683874.3413,
+    "mtime": 1793397270972.3945,
     "hash": "1f9e570dbf8a6a4dbbbd6f2fb48ff719"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-023.md": {
-    "mtime": 1793395683875.3462,
+    "mtime": 1793397270972.3945,
     "hash": "4e259a3c5d8d9b21e79180ac3ffc0665"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-024.md": {
-    "mtime": 1793395683875.3462,
+    "mtime": 1793397270972.3945,
     "hash": "66563a926cae05c023b14568ef7d6676"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-025.md": {
-    "mtime": 1793395683875.3462,
+    "mtime": 1793397270973.4,
     "hash": "9005698a71c28840325099636cab81ce"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-026.md": {
-    "mtime": 1793395683875.3462,
+    "mtime": 1793397270973.4,
     "hash": "94461338187dcf8886ca3126f3b14f68"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-027.md": {
-    "mtime": 1793395683875.3462,
+    "mtime": 1793397270973.905,
     "hash": "7aee5c9f205cca81f972b8e2bfd1e73f"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-028.md": {
-    "mtime": 1793395683876.37,
+    "mtime": 1793397270973.905,
     "hash": "5e13e1cbebd7e29b1e3f06f0d45cc93e"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-029.md": {
-    "mtime": 1793395683876.37,
+    "mtime": 1793397270974.404,
     "hash": "90bf49816fac341ce6cf026b742fec3c"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-030.md": {
-    "mtime": 1793395683876.37,
+    "mtime": 1793397270974.404,
     "hash": "f513990de350dcb249742e16673ad293"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-031.md": {
-    "mtime": 1793395683876.37,
+    "mtime": 1793397270975.4082,
     "hash": "a48643d5203f638765a37d41a89bc0bd"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-032.md": {
-    "mtime": 1793395683876.37,
+    "mtime": 1793397270975.4082,
     "hash": "ba096d83181027cddd916272151c50b1"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-033.md": {
-    "mtime": 1793395683877.3865,
+    "mtime": 1793397270975.9126,
     "hash": "ee58d6e3f47250908a58a40aeecb992b"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-034.md": {
-    "mtime": 1793395683877.3865,
+    "mtime": 1793397270976.413,
     "hash": "4afd4a829aeda02b51f7cdc91873de8d"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-035.md": {
-    "mtime": 1793395683877.3865,
+    "mtime": 1793397270976.413,
     "hash": "1929b6ea443eeeff8772d5b69cc9d323"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-036.md": {
-    "mtime": 1793395683877.3865,
+    "mtime": 1793397270976.9136,
     "hash": "343230cd5cc9a578d306684c6df2c941"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-037.md": {
-    "mtime": 1793395683877.8938,
+    "mtime": 1793397270976.9136,
     "hash": "262538419e83abdcfaa9064b509c39dc"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-038.md": {
-    "mtime": 1793395683877.8938,
+    "mtime": 1793397270976.9136,
     "hash": "ba2652d624b3bc1347a50ce57a5f5ff7"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-039.md": {
-    "mtime": 1793395683877.8938,
+    "mtime": 1793397270977.4133,
     "hash": "d598653e769f133a16ce51c9ef3baeec"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-040.md": {
-    "mtime": 1793395683878.3928,
+    "mtime": 1793397270977.4133,
     "hash": "bf796d6b327d442fe7bc8123031c921a"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-041.md": {
-    "mtime": 1793395683878.8918,
+    "mtime": 1793397270977.4133,
     "hash": "45aa4c05a9b274b773eed3e264bd6a0f"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-042.md": {
-    "mtime": 1793395683878.8918,
+    "mtime": 1793397270977.9133,
     "hash": "c1ac1a35817904a4405b0498166f82e5"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-043.md": {
-    "mtime": 1793395683878.8918,
+    "mtime": 1793397270977.9133,
     "hash": "2713400ca30c5b1e4456daa2bf14e730"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-044.md": {
-    "mtime": 1793395683878.8918,
+    "mtime": 1793397270978.416,
     "hash": "3bdfe1fcfbf92bd44b5d1fbea4485270"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-045.md": {
-    "mtime": 1793395683879.3909,
+    "mtime": 1793397270978.416,
     "hash": "2db34826bffd0d0022c1149a9bc910c0"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-046.md": {
-    "mtime": 1793395683879.3909,
+    "mtime": 1793397270978.416,
     "hash": "6f1fee197f675e939f0a7acd9c8351b5"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-047.md": {
-    "mtime": 1793395683879.3909,
+    "mtime": 1793397270978.9138,
     "hash": "9c82a9d79468057eb9dfee356272836c"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-048.md": {
-    "mtime": 1793395683879.3909,
+    "mtime": 1793397270979.413,
     "hash": "6626d276e56bf455c03f569cf3503a27"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-049.md": {
-    "mtime": 1793395683879.8904,
+    "mtime": 1793397270979.413,
     "hash": "fa59e66e3e0a669d4100e2395cea8086"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-050.md": {
-    "mtime": 1793395683879.8904,
+    "mtime": 1793397270979.9126,
     "hash": "8318cba738ec8c785971bf3cb986ad40"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-051.md": {
-    "mtime": 1793395683879.8904,
+    "mtime": 1793397270979.9126,
     "hash": "5de8e8c8fcae52ca4c830edb3b9f0817"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-052.md": {
-    "mtime": 1793395683880.3904,
+    "mtime": 1793397270979.9126,
     "hash": "a4d9a9b6c32aa23a5bc65be0bc8338e3"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-053.md": {
-    "mtime": 1793395683880.3904,
+    "mtime": 1793397270979.9126,
     "hash": "b753fd7747762425426f27d2aeffcd43"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-054.md": {
-    "mtime": 1793395683880.3904,
+    "mtime": 1793397270980.4124,
     "hash": "8622289bad9e8b3447ed7f9f47e0d139"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-055.md": {
-    "mtime": 1793395683880.8904,
+    "mtime": 1793397270980.4124,
     "hash": "2af92a60ba7f8b5ed8d68110d5debc60"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-056.md": {
-    "mtime": 1793395683880.8904,
+    "mtime": 1793397270980.9165,
     "hash": "9625b9fdc1795cd31dbb970a04c7a06c"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-057.md": {
-    "mtime": 1793395683880.8904,
+    "mtime": 1793397270980.9165,
     "hash": "a6242077cdb125ad770a97d2fd1f4f86"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-058.md": {
-    "mtime": 1793395683881.391,
+    "mtime": 1793397270980.9165,
     "hash": "77d2d9f3be9acf0b7355514f51724d3d"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-059.md": {
-    "mtime": 1793395683881.391,
+    "mtime": 1793397270980.9165,
     "hash": "250ecb81c22261a9c194a4f82a82a289"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-060.md": {
-    "mtime": 1793395683881.391,
+    "mtime": 1793397270981.4133,
     "hash": "c4b7f5b8444dd9e085165d54584d3252"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-061.md": {
-    "mtime": 1793395683881.8916,
+    "mtime": 1793397270981.4133,
     "hash": "f1c51d86134c367234f7969b0b6ea6a1"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-062.md": {
-    "mtime": 1793395683881.8916,
+    "mtime": 1793397270981.4133,
     "hash": "10cc04008893d6680949ee3352c004c9"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-063.md": {
-    "mtime": 1793395683881.8916,
+    "mtime": 1793397270981.4133,
     "hash": "8858f47d470a4c750ce333087da4ed24"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-064.md": {
-    "mtime": 1793395683882.3906,
+    "mtime": 1793397270981.9133,
     "hash": "edf08a105e45abe11bd036a5803bb8de"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-065.md": {
-    "mtime": 1793395683882.3906,
+    "mtime": 1793397270981.9133,
     "hash": "d47d5ec6a17227e068aa5abd48fa7c01"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-066.md": {
-    "mtime": 1793395683882.3906,
+    "mtime": 1793397270981.9133,
     "hash": "4d29874eb918f043ada2b15252d5e1e7"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-067.md": {
-    "mtime": 1793395683882.3906,
+    "mtime": 1793397270981.9133,
     "hash": "ae9fce429a774025bea243b2af6338a5"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-068.md": {
-    "mtime": 1793395683882.3906,
+    "mtime": 1793397270981.9133,
     "hash": "7247d5dae97527bad237b42f942e2f17"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-069.md": {
-    "mtime": 1793395683882.3906,
+    "mtime": 1793397270981.9133,
     "hash": "41faa6d068d9fdec8fc22bf07da97a7a"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-070.md": {
-    "mtime": 1793395683882.3906,
+    "mtime": 1793397270981.9133,
     "hash": "d2609bcac76a937f602aacab2a1fa332"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-071.md": {
-    "mtime": 1793395683883.3953,
+    "mtime": 1793397270981.9133,
     "hash": "6dc0830e2fb544feffbda7d428af3b37"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-072.md": {
-    "mtime": 1793395683883.3953,
+    "mtime": 1793397270982.9175,
     "hash": "b9489e00ac188ad83a877df4cf6b4e53"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-073.md": {
-    "mtime": 1793395683883.3953,
+    "mtime": 1793397270982.9175,
     "hash": "14c1d4bbe9af937178d0eb4555151b27"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-074.md": {
-    "mtime": 1793395683883.9006,
+    "mtime": 1793397270982.9175,
     "hash": "06410f75723ae10368eac8fa4cf56720"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-075.md": {
-    "mtime": 1793395683883.9006,
+    "mtime": 1793397270982.9175,
     "hash": "06c8b4c0431d4a14053bdcdb6072a093"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-076.md": {
-    "mtime": 1793395683883.9006,
+    "mtime": 1793397270983.4216,
     "hash": "ddf537c637a52f909c8b826f02ab663f"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-077.md": {
-    "mtime": 1793395683883.9006,
+    "mtime": 1793397270983.4216,
     "hash": "ff2776551b412b079abd90038c759dfd"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-078.md": {
-    "mtime": 1793395683884.907,
+    "mtime": 1793397270983.4216,
     "hash": "f8bf6e9ce4a6177f0489df308a4e40ca"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-079.md": {
-    "mtime": 1793395683884.907,
+    "mtime": 1793397270983.4216,
     "hash": "d9a73c8a4e328c13def991dbdf5873e3"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-080.md": {
-    "mtime": 1793395683884.907,
+    "mtime": 1793397270983.9214,
     "hash": "da3d405a3c84e1b2da51117620f88da1"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-081.md": {
-    "mtime": 1793395683885.4182,
+    "mtime": 1793397270983.9214,
     "hash": "2d6f79a81e33edaeba33850ea43c875f"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-082.md": {
-    "mtime": 1793395683885.4182,
+    "mtime": 1793397270983.9214,
     "hash": "9a441e652bcc3ae8542e6893d1592a1c"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-083.md": {
-    "mtime": 1793395683885.4182,
+    "mtime": 1793397270984.422,
     "hash": "d8ba261eb75585a12c5a0eb826f58d70"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-084.md": {
-    "mtime": 1793395683885.9138,
+    "mtime": 1793397270984.422,
     "hash": "2d7847b73ab83133823b93012e0d6437"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-085.md": {
-    "mtime": 1793395683885.9138,
+    "mtime": 1793397270984.422,
     "hash": "9737c0f669fca286d208aae6eb701fc5"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-086.md": {
-    "mtime": 1793395683885.9138,
+    "mtime": 1793397270984.422,
     "hash": "ddbc6cebec69bf113ad2f32309eddbf6"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-087.md": {
-    "mtime": 1793395683886.4138,
+    "mtime": 1793397270984.422,
     "hash": "187739f617f5dd8fc491198338c74522"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-088.md": {
-    "mtime": 1793395683886.4138,
+    "mtime": 1793397270985.426,
     "hash": "3b271fcfb36a2b4e9b6bc01895911d5d"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-089.md": {
-    "mtime": 1793395683886.4138,
+    "mtime": 1793397270985.426,
     "hash": "282ca08a4b426ace89582d8c629f7a4d"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-090.md": {
-    "mtime": 1793395683886.9167,
+    "mtime": 1793397270985.426,
     "hash": "c97cc319983786fcdb9d8faece77e769"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-091.md": {
-    "mtime": 1793395683886.9167,
+    "mtime": 1793397270985.426,
     "hash": "7239f451e1b742aa1b077a69e9036445"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-092.md": {
-    "mtime": 1793395683886.9167,
+    "mtime": 1793397270985.9302,
     "hash": "f52b744054345785b55b12c46623dfe3"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-093.md": {
-    "mtime": 1793395683887.4163,
+    "mtime": 1793397270985.9302,
     "hash": "4d3882df346e583ddecf4c2c5cef69da"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-094.md": {
-    "mtime": 1793395683887.4163,
+    "mtime": 1793397270985.9302,
     "hash": "5f0fac90c56a0dfd0a22f0a51fc9b830"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-095.md": {
-    "mtime": 1793395683887.4163,
+    "mtime": 1793397270985.9302,
     "hash": "9faafed612ae37525a96b2971088954c"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-096.md": {
-    "mtime": 1793395683887.9163,
+    "mtime": 1793397270986.4312,
     "hash": "a83abb270534ffb6e16fe9fff2189056"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-097.md": {
-    "mtime": 1793395683887.9163,
+    "mtime": 1793397270986.4312,
     "hash": "79394d4c7ca513e9f14ab22155e26d4e"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-098.md": {
-    "mtime": 1793395683887.9163,
+    "mtime": 1793397270986.4312,
     "hash": "376f1a7df94767a07bab7f6132906e97"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-099.md": {
-    "mtime": 1793395683887.9163,
+    "mtime": 1793397270986.4312,
     "hash": "9c4a75465c4b5e89026dac9f9f778b23"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-100.md": {
-    "mtime": 1793395683888.416,
+    "mtime": 1793397270986.4312,
     "hash": "4afae3ae0a5c0a8f5cd603b3ff885f9b"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-101.md": {
-    "mtime": 1793395683888.416,
+    "mtime": 1793397270986.4312,
     "hash": "7bf69a30d2a954a33120ff2c89728d1a"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-102.md": {
-    "mtime": 1793395683888.9172,
+    "mtime": 1793397270987.4375,
     "hash": "125c8c534acd385415626b5e353751a2"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-103.md": {
-    "mtime": 1793395683888.9172,
+    "mtime": 1793397270987.4375,
     "hash": "b89b1b75e4b810d465874003516b96d6"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-104.md": {
-    "mtime": 1793395683888.9172,
+    "mtime": 1793397270987.4375,
     "hash": "2f012e5664647a7b4be225170b2f1830"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-105.md": {
-    "mtime": 1793395683888.9172,
+    "mtime": 1793397270987.9426,
     "hash": "13ebdd27aee4e0faa363499483fdc4a0"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-106.md": {
-    "mtime": 1793395683889.4153,
+    "mtime": 1793397270987.9426,
     "hash": "10196598bc4fb96511ec3e1c68adb313"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-107.md": {
-    "mtime": 1793395683889.4153,
+    "mtime": 1793397270987.9426,
     "hash": "d3afbe92a0f9160ee56d05af08ae737a"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-108.md": {
-    "mtime": 1793395683889.917,
+    "mtime": 1793397270987.9426,
     "hash": "04f1a78837362d2a0d75cad76ba552c3"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-109.md": {
-    "mtime": 1793395683889.917,
+    "mtime": 1793397270988.443,
     "hash": "c1d45363e686ec91d675bb4ef2706c57"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-110.md": {
-    "mtime": 1793395683889.917,
+    "mtime": 1793397270988.443,
     "hash": "a2b7a0505eb864107c6444248ef1be0e"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-111.md": {
-    "mtime": 1793395683889.917,
+    "mtime": 1793397270988.443,
     "hash": "d2944740ab5c59c3d4182ca80f0e2b81"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-112.md": {
-    "mtime": 1793395683890.4128,
+    "mtime": 1793397270988.942,
     "hash": "5a0bc97052838d93d2ee9136895e4d9b"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-113.md": {
-    "mtime": 1793395683890.4128,
+    "mtime": 1793397270988.942,
     "hash": "1403ac431065db72ea07eedbd5b8ca68"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-114.md": {
-    "mtime": 1793395683890.9146,
+    "mtime": 1793397270988.942,
     "hash": "29d246efc61735d6ae6861acf75af34b"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/description-instructions/batch-115.md": {
@@ -10960,7 +10960,7 @@
     "hash": "3fc7c2bcdd59250a159c3bfae7ef3c0e"
   },
   "D:/BharatMC/BharatMC V5.0/.engram/label-instructions/communities.md": {
-    "mtime": 1793395680061.1729,
+    "mtime": 1793397266661.717,
     "hash": "894d67f29c4bf3c56d42c6c142673a5f"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/archived/BharatSyncVelocity/src/main/resources/config.yml": {
@@ -11112,8 +11112,8 @@
     "hash": "7245e94690bd4f9e510c08d4bcab5a8c"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/bharatmc-login/src/main/resources/config.yml": {
-    "mtime": 1791991014041.7605,
-    "hash": "d7b57310fa20517c79ab032bcc5ce261"
+    "mtime": 1793415561039.3528,
+    "hash": "6d5c303e666a530e021c22e8c0bc2b04"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/bharatmc-login/src/main/resources/installation.txt": {
     "mtime": 1790678783930.4744,
@@ -11346,5 +11346,169 @@
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/bharatmc-login/image.png": {
     "mtime": 1790926037721.5154,
     "hash": "5119642d184a5df6e1e30023b69720a5"
+  },
+  "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java": {
+    "mtime": 1793415802431.4324,
+    "hash": "ec4e8d1683bf62a869d5e29815628ccb"
+  },
+  "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java": {
+    "mtime": 1793393501361.6235,
+    "hash": "3e86b3cc51bc8d582a9235caddecfb56"
+  },
+  "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedisNumberUtils.java": {
+    "mtime": 1793383148713.3992,
+    "hash": "84be37bfaa971c80c8802a138db71bcd"
+  },
+  "D:/BharatMC/BharatMC V5.0/add_stacktrace.js": {
+    "mtime": 1793386827007.6328,
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "D:/BharatMC/BharatMC V5.0/build_social_jar.js": {
+    "mtime": 1793399436330.0315,
+    "hash": "4ab62895f367a7528f128df73ee8c1a2"
+  },
+  "D:/BharatMC/BharatMC V5.0/build_vps_frontend.js": {
+    "mtime": 1793398852675.912,
+    "hash": "d2bb77bbed7e4e1be769dc8b3fb9561a"
+  },
+  "D:/BharatMC/BharatMC V5.0/build_vps_login.py": {
+    "mtime": 1793415931753.087,
+    "hash": "40c8185de5c70389c55e13d76c6203da"
+  },
+  "D:/BharatMC/BharatMC V5.0/build_with_jdk25.js": {
+    "mtime": 1793400071637.809,
+    "hash": "be19d5ff002c0991f937d940087f7c41"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_docker.js": {
+    "mtime": 1793399436399.6194,
+    "hash": "57e49a28149090600111f77d1a566193"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_docker_images.js": {
+    "mtime": 1793400071712.5117,
+    "hash": "30d5b9ce5e880c0c26674c3bd7a19918"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_groups.py": {
+    "mtime": 1793410066314.158,
+    "hash": "5c658820df7afbbed431152e045c9150"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_login_jar.js": {
+    "mtime": 1793399672798.8184,
+    "hash": "ca80844a6579a25d9057651b53290508"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_msgs.py": {
+    "mtime": 1793410066383.4546,
+    "hash": "2e954f333c6ff0716d7ae5c23cc25153"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_mvn_error.js": {
+    "mtime": 1793399672875.6904,
+    "hash": "e987196f0ecbc482a8dd33f23e4faf82"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_online_players.py": {
+    "mtime": 1793416380605.0078,
+    "hash": "f72e00f6ef175f307d243c83806c2eab"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_pending_stream.py": {
+    "mtime": 1793416276518.7292,
+    "hash": "8353c281e77d746d35e1226b37bbe7be"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_redis.py": {
+    "mtime": 1793408246012.59,
+    "hash": "6af64d6a62ed075db858abe36d85a1cd"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_redis_clients.py": {
+    "mtime": 1793416265024.9944,
+    "hash": "b4cd57d8f119cac81f2dc8331b6d45cf"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_social_keys.py": {
+    "mtime": 1793416362493.4785,
+    "hash": "7423c5ffa1e4da02fadd639b4402ad90"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_stream.py": {
+    "mtime": 1793408468299.0518,
+    "hash": "c4bdffc7d937b819f7ca0165004a1f8c"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_velocity_keys.js": {
+    "mtime": 1793408246061.0757,
+    "hash": "1c3b1cc230c9e90c55ad5aabd1bf4436"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_vps_db.js": {
+    "mtime": 1793408246100.6526,
+    "hash": "38e5e7f7b26eb89c7f340f34ec338707"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_vps_jvms.js": {
+    "mtime": 1793399672936.9568,
+    "hash": "47c9b284d6c54053a6f78d9bb390a801"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_vps_social_runtime.py": {
+    "mtime": 1793416111011.4744,
+    "hash": "62906ec74da49d437a6577fbff0129ed"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_vps_tools.js": {
+    "mtime": 1793399436514.8003,
+    "hash": "cfe3883531201f5377c24e01a7391da2"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_xinfo_groups.py": {
+    "mtime": 1793416324714.568,
+    "hash": "d12e3cd2c9e73b5c23ff5e2a54bc39d4"
+  },
+  "D:/BharatMC/BharatMC V5.0/deploy_backend_stream.js": {
+    "mtime": 1793399436569.4773,
+    "hash": "1e2a90b3e9d25649e6cbba25bfd5e702"
+  },
+  "D:/BharatMC/BharatMC V5.0/deploy_fixes.js": {
+    "mtime": 1793408246153.3252,
+    "hash": "e676b1c3bdc5fee654b81e592f94ae51"
+  },
+  "D:/BharatMC/BharatMC V5.0/find_link.js": {
+    "mtime": 1793394365148.5637,
+    "hash": "14cecbb8a954a03caa5ff1316e94383c"
+  },
+  "D:/BharatMC/BharatMC V5.0/fix_eval_casts.js": {
+    "mtime": 1793383148764.973,
+    "hash": "978e221a617452e567a81fb966783502"
+  },
+  "D:/BharatMC/BharatMC V5.0/fix_redis_env.py": {
+    "mtime": 1793398853311.9895,
+    "hash": "243cda5ebaee27ccb58f457cff032b87"
+  },
+  "D:/BharatMC/BharatMC V5.0/get_jdk25.js": {
+    "mtime": 1793400071834.8677,
+    "hash": "4913d23fbeff85c27717ae9b23226c49"
+  },
+  "D:/BharatMC/BharatMC V5.0/install_jdk25.js": {
+    "mtime": 1793399673028.802,
+    "hash": "5feb674d8034aa727391364b1eb5683a"
+  },
+  "D:/BharatMC/BharatMC V5.0/locate_velocity.py": {
+    "mtime": 1793416190342.4646,
+    "hash": "924a26018983b79abd28ef98940dcd74"
+  },
+  "D:/BharatMC/BharatMC V5.0/patch_jar.js": {
+    "mtime": 1793400071902.771,
+    "hash": "07f4e8198c60d03a7b260ff975e8f7e6"
+  },
+  "D:/BharatMC/BharatMC V5.0/run_gradle_debug.py": {
+    "mtime": 1793415967331.0117,
+    "hash": "013eaa37d3cb890cdd7d6a7b7fca4493"
+  },
+  "D:/BharatMC/BharatMC V5.0/test_crypto.js": {
+    "mtime": 1793398853375.281,
+    "hash": "d60aba61c9a3542057f773da588c7aab"
+  },
+  "D:/BharatMC/BharatMC V5.0/test_kdf.js": {
+    "mtime": 1793398853431.4045,
+    "hash": "2f60bdd809add7b9a89dbed8ed1e6b18"
+  },
+  "D:/BharatMC/BharatMC V5.0/test_math.js": {
+    "mtime": 1793398853475.3752,
+    "hash": "58f731f85a68e6401bc899e303697352"
+  },
+  "D:/BharatMC/BharatMC V5.0/test_send_msg.js": {
+    "mtime": 1793408468347.758,
+    "hash": "9809c83a460251cf083f03350aedd084"
+  },
+  "D:/BharatMC/BharatMC V5.0/test_xadd.py": {
+    "mtime": 1793410066413.3936,
+    "hash": "0aa348828f7f6f0bb1cc03e54aeec3a1"
   }
 }

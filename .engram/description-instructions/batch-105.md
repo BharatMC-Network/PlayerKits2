@@ -1,4 +1,4 @@
-# Node Description Batch 106 of 115
+# Node Description Batch 106 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -12,51 +12,58 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+For an entity node (any other kind — e.g. a person, place, event, object),
+describe what the entity is and its role, grounded in its type, its
+relations (neighbors) and the provided citations/evidence — e.g.
+"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
+Ground entity descriptions in the citations/evidence when present; do not
+speculate beyond the context, so a node with no supporting context may be
+left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "tests_test_web_stack_freshness_testwebstackfreshness_test_stack_without_curated_legacy_rows_keeps_nonlegacy_fallback": ".test_stack_without_curated_legacy_rows_keeps_nonlegacy_fallback()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L138 | neighbors=[TestWebStackFreshness]
-- "tests_test_web_stack_freshness_testwebstackfreshness_test_svelte_current_and_legacy_queries_do_not_mix_generations": ".test_svelte_current_and_legacy_queries_do_not_mix_generations()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L68 | neighbors=[TestWebStackFreshness]
-- "threadpoolexecutor": "ThreadPoolExecutor" | kind=code-symbol | neighbors=[AuthUtils]
-- "type": "Type" | kind=code-symbol | neighbors=[ItemUtils.java]
-- "updatecheckermanager": "UpdateCheckerManager" | kind=code-symbol | neighbors=[PlayerKits2]
-- "usercommandrouter": "UserCommandRouter" | kind=code-symbol | neighbors=[BharatLogin]
-- "util_asynchelper_asynchelper_asynchelper": ".AsyncHelper()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L21 | neighbors=[AsyncHelper]
-- "util_asynchelper_asynchelper_run": ".run()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L29 | neighbors=[AsyncHelper]
-- "util_asynchelper_asynchelper_supply": ".supply()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L24 | neighbors=[AsyncHelper]
-- "util_asyncsaver_asyncsaver_asyncsaver": ".AsyncSaver()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L23 | neighbors=[AsyncSaver]
-- "util_asyncsaver_savetask_savetask": ".SaveTask()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L53 | neighbors=[SaveTask]
-- "util_authdebug_authdebug_authdebug": ".AuthDebug()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthDebug.java:L14 | neighbors=[AuthDebug]
-- "util_authdebug_authdebug_invariantviolation": ".invariantViolation()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthDebug.java:L85 | neighbors=[AuthDebug]
-- "util_authdebug_authdebug_isdebugenabled": ".isDebugEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthDebug.java:L20 | neighbors=[AuthDebug]
-- "util_authdebug_authdebug_log": ".log()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthDebug.java:L52 | neighbors=[AuthDebug]
-- "util_authdebug_authdebug_logbedrockdebug": ".logBedrockDebug()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthDebug.java:L68 | neighbors=[AuthDebug]
-- "util_authdebug_authdebug_setdebugenabled": ".setDebugEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthDebug.java:L16 | neighbors=[AuthDebug]
-- "util_authutils_authutils_color": ".color()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L57 | neighbors=[AuthUtils]
-- "util_authutils_authutils_generateconnectionid": ".generateConnectionId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L271 | neighbors=[AuthUtils]
-- "util_authutils_authutils_getbedrockdeviceid": ".getBedrockDeviceId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L256 | neighbors=[AuthUtils]
-- "util_authutils_authutils_getmaskedip": ".getMaskedIP()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L239 | neighbors=[AuthUtils]
-- "util_authutils_authutils_isofflineuuid": ".isOfflineUuid()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L279 | neighbors=[AuthUtils]
-- "util_authutils_authutils_shutdowncryptopool": ".shutdownCryptoPool()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L43 | neighbors=[AuthUtils]
-- "util_authutils_authutils_stripbedrockprefix": ".stripBedrockPrefix()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L173 | neighbors=[AuthUtils]
-- "util_cancellabletask_cancellabletask_cancelall": ".cancelAll()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/CancellableTask.java:L77 | neighbors=[CancellableTask]
-- "util_cancellabletask_cancellabletask_canceltask": ".cancelTask()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/CancellableTask.java:L62 | neighbors=[CancellableTask]
-- "util_cancellabletask_cancellabletask_runasync": ".runAsync()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/CancellableTask.java:L22 | neighbors=[CancellableTask]
-- "util_cooldowns_cooldowns_clear": ".clear()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L28 | neighbors=[Cooldowns]
-- "util_cooldowns_cooldowns_iscooling": ".isCooling()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L10 | neighbors=[Cooldowns]
-- "util_cooldowns_cooldowns_mark": ".mark()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L24 | neighbors=[Cooldowns]
-- "util_cooldowns_cooldowns_remaining": ".remaining()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L16 | neighbors=[Cooldowns]
-- "util_debuglogger_debuglogger_debuglogger": ".DebugLogger()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L17 | neighbors=[DebugLogger]
-- "util_debuglogger_debuglogger_error": ".error()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L41 | neighbors=[DebugLogger]
-- "util_debuglogger_debuglogger_logerrorwithcontext": ".logErrorWithContext()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L295 | neighbors=[DebugLogger]
-- "util_items_items_head": ".head()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Items.java:L31 | neighbors=[Items]
-- "util_items_items_item": ".item()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Items.java:L16 | neighbors=[Items]
-- "util_items_items_items": ".Items()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Items.java:L13 | neighbors=[Items]
-- "util_loggerutil_loggerutil_createdebuglogger": ".createDebugLogger()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/LoggerUtil.java:L10 | neighbors=[LoggerUtil]
-- "util_loggerutil_loggerutil_createerrorlogger": ".createErrorLogger()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/LoggerUtil.java:L14 | neighbors=[LoggerUtil]
-- "util_messagemanager_messagemanager_getglobalprefix": ".getGlobalPrefix()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L697 | neighbors=[MessageManager]
+- "tasks_inventoryupdatetaskmanager_inventoryupdatetaskmanager_start": ".start()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/InventoryUpdateTaskManager.java:L22 | neighbors=[InventoryUpdateTaskManager]
+- "tasks_playerdatasavetask_playerdatasavetask_end": ".end()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java:L15 | neighbors=[PlayerDataSaveTask]
+- "tasks_playerdatasavetask_playerdatasavetask_execute": ".execute()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java:L35 | neighbors=[PlayerDataSaveTask]
+- "tasks_playerdatasavetask_playerdatasavetask_playerdatasavetask": ".PlayerDataSaveTask()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java:L10 | neighbors=[PlayerDataSaveTask]
+- "tasks_playerdatasavetask_playerdatasavetask_start": ".start()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java:L19 | neighbors=[PlayerDataSaveTask]
+- "test_crypto_aeskeybob": "aesKeyBob" | kind=code-symbol | source=test_crypto.js:L41 | neighbors=[test_crypto.js]
+- "test_crypto_aeskeyjava": "aesKeyJava" | kind=code-symbol | source=test_crypto.js:L19 | neighbors=[test_crypto.js]
+- "test_crypto_alice": "alice" | kind=code-symbol | source=test_crypto.js:L4 | neighbors=[test_crypto.js]
+- "test_crypto_aliceshared": "aliceShared" | kind=code-symbol | source=test_crypto.js:L10 | neighbors=[test_crypto.js]
+- "test_crypto_bob": "bob" | kind=code-symbol | source=test_crypto.js:L5 | neighbors=[test_crypto.js]
+- "test_crypto_bobshared": "bobShared" | kind=code-symbol | source=test_crypto.js:L34 | neighbors=[test_crypto.js]
+- "test_crypto_cipher": "cipher" | kind=code-symbol | source=test_crypto.js:L23 | neighbors=[test_crypto.js]
+- "test_crypto_crypto": "crypto" | kind=code-symbol | source=test_crypto.js:L1 | neighbors=[test_crypto.js]
+- "test_crypto_ct": "ct" | kind=code-symbol | source=test_crypto.js:L24 | neighbors=[test_crypto.js]
+- "test_crypto_decipher": "decipher" | kind=code-symbol | source=test_crypto.js:L43 | neighbors=[test_crypto.js]
+- "test_crypto_decrypted": "decrypted" | kind=code-symbol | source=test_crypto.js:L45 | neighbors=[test_crypto.js]
+- "test_crypto_ecdhbob": "ecdhBob" | kind=code-symbol | source=test_crypto.js:L8 | neighbors=[test_crypto.js]
+- "test_crypto_iv": "iv" | kind=code-symbol | source=test_crypto.js:L22 | neighbors=[test_crypto.js]
+- "test_crypto_sha256": "sha256" | kind=code-symbol | source=test_crypto.js:L16 | neighbors=[test_crypto.js]
+- "test_crypto_sha256bob": "sha256Bob" | kind=code-symbol | source=test_crypto.js:L38 | neighbors=[test_crypto.js]
+- "test_crypto_tag": "tag" | kind=code-symbol | source=test_crypto.js:L26 | neighbors=[test_crypto.js]
+- "test_kdf_crypto": "crypto" | kind=code-symbol | source=test_kdf.js:L1 | neighbors=[test_kdf.js]
+- "test_math_crypto": "crypto" | kind=code-symbol | source=test_math.js:L1 | neighbors=[test_math.js]
+- "test_send_msg_axios": "axios" | kind=code-symbol | source=test_send_msg.js:L1 | neighbors=[test_send_msg.js]
+- "test_send_msg_testsend": "testSend()" | kind=code-symbol | source=test_send_msg.js:L3 | neighbors=[test_send_msg.js]
+- "test_xadd": "test_xadd.py" | kind=code-symbol | source=test_xadd.py:L1 | neighbors=[f95cf5d feat(social): shared redis conn…]
+- "tests_test_catalog_summary_line_endings_catalogsummarylineendingstest_test_committed_snapshot_matches_normalized_sources": ".test_committed_snapshot_matches_normalized_sources()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L51 | neighbors=[CatalogSummaryLineEndingsTest]
+- "tests_test_catalog_summary_line_endings_rationale_63": "Simulate a Windows checkout: the recorded hashes must still validate." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L63 | neighbors=[.test_crlf_checkout_produces_the_commit…]
+- "tests_test_core_data_quality_testchartstypographyandicons_test_natural_accessibility_queries_are_retrievable": ".test_natural_accessibility_queries_are_retrievable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L168 | neighbors=[TestChartsTypographyAndIcons]
+- "tests_test_core_testbm25corebehavior_test_bm25_cache_rebuilds_after_file_mtime_changes": ".test_bm25_cache_rebuilds_after_file_mtime_changes()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L72 | neighbors=[TestBm25CoreBehavior]
+- "tests_test_core_testbm25corebehavior_test_empty_documents_produce_no_scores_or_vocab": ".test_empty_documents_produce_no_scores_or_vocab()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L66 | neighbors=[TestBm25CoreBehavior]
+- "tests_test_core_testbm25corebehavior_test_search_uses_one_verified_rows_and_index_snapshot": ".test_search_uses_one_verified_rows_and_index_snapshot()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L87 | neighbors=[TestBm25CoreBehavior]
+- "tests_test_core_testdiagnosticscontracts_test_diagnostics_opt_in_is_additive_for_domain_search": ".test_diagnostics_opt_in_is_additive_for_domain_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L327 | neighbors=[TestDiagnosticsContracts]
+- "tests_test_core_testdiagnosticscontracts_test_diagnostics_opt_in_is_additive_for_stack_search": ".test_diagnostics_opt_in_is_additive_for_stack_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L335 | neighbors=[TestDiagnosticsContracts]
+- "tests_test_core_testdomaindetection_test_accessibility_keywords_route_to_ux": ".test_accessibility_keywords_route_to_ux()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L206 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_ambiguous_query_returns_runner_up": ".test_ambiguous_query_returns_runner_up()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L209 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_empty_query_falls_back_to_style": ".test_empty_query_falls_back_to_style()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L213 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_every_router_term_is_searchable_or_has_a_corpus_rewrite": ".test_every_router_term_is_searchable_or_has_a_corpus_rewrite()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L239 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_hash_only_routes_color_for_a_valid_hex_literal": ".test_hash_only_routes_color_for_a_valid_hex_literal()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L228 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_native_drag_intent_beats_generic_react_token": ".test_native_drag_intent_beats_generic_react_token()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L236 | neighbors=[TestDomainDetection]
 
 ## Instructions
 

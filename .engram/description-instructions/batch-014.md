@@ -1,4 +1,4 @@
-# Node Description Batch 15 of 115
+# Node Description Batch 15 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,14 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_messagemanager_messagemanager_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L260 | neighbors=[MessageManager, .broadcastMessage(), .sendCustomMessage(), .getMessage(), .getRawMessage(), .replacePlaceholders()]
+- "util_text_text": "Text" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L8 | neighbors=[Text.java, DecimalFormat, .color(), .money(), .placeholders(), .strip()]
+- "utils_playerutils_playerutils": "PlayerUtils" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L14 | neighbors=[PlayerUtils.java, .getAllInventoryContents(), .getUsedSlots(), .hasCooldownBypassPermission(), .hasOneTimeBypassPermission(), .isPlayerKitsAdmin()]
+- "validation_commandvalidator_commandvalidator": "CommandValidator" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L10 | neighbors=[CommandValidator.java, Pattern, .containsSuspiciousCharacters(), .getAllowedCommandPrefixes(), .isCommandAllowed(), .sanitizeCommand()]
+- "velocity_voteremindermanager": "VoteReminderManager.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Logger, ProxyServer, ScheduledTask, ReminderMessage, VoteReminderManager]
+- "versions_version_version": "Version" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L6 | neighbors=[Version.java, Method, .addClass(), .addMethod(), .getClassRef(), .getMethodRef()]
+- "api_coinflipapi": "CoinFlipApi.java" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/api/CoinFlipApi.java:L1 | neighbors=[CoinFlipApi, CoinFlip, CoinFlipManager, 756b8cd docs: add comprehensive documen…, 85d4ed9 Add Data Import/Export feature, e77f6ba Permanent backup of BharatMC V5…]
+- "api_expansionplayerkits": "ExpansionPlayerKits.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L1 | neighbors=[ExpansionPlayerKits, PlaceholderExpansion, Player, PlayerKits2, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
 - "api_playerkitsapi_playerkitsapi": "PlayerKitsAPI" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/PlayerKitsAPI.java:L10 | neighbors=[PlayerKitsAPI.java, .getKitCooldown(), .getOneTimeReady(), .getPlugin(), .PlayerKitsAPI(), PlayerKits2]
 - "apiclient": "ApiClient" | kind=code-symbol | neighbors=[ServiceLocator.java, CommandJobManager.java, CommandJobManager, BharatSync.java, BharatSync, BharatSyncVelocity.java]
 - "bmccoinflip": "BMCCoinFlip" | kind=code-symbol | neighbors=[CoinFlipCommand.java, CoinFlipCommand, GuiManager.java, GuiManager, CoinFlipManager.java, CoinFlipManager]
@@ -56,14 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_databasemanager_databasemanager_loghistoricalip": ".logHistoricalIp()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L582 | neighbors=[DatabaseManager, .initializeWebAccountPassword(), .err(), .getConnection(), .register(), .updateLogin()]
 - "dependencies_metrics_jsonobject_tostring": ".toString()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L914 | neighbors=[JsonObject, .appendField(), .build(), .escape(), .Metrics(), .sendData()]
 - "dependencies_metrics_metricsbase_submitdata": ".submitData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L336 | neighbors=[MetricsBase, .startSubmitting(), .getRequestJsonObject(), .appendField(), .build(), .sendData()]
-- "donation_donationmanager": "DonationManager.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/donation/DonationManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatSync, ComprehensivePlaceholderExpansion, DonationManager, JsonObject, e77f6ba Permanent backup of BharatMC V5…]
-- "donation_donationmanager_donationmanager": "DonationManager" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/donation/DonationManager.java:L15 | neighbors=[DonationManager.java, BharatSync, .DonationManager(), .processDonation(), .processDonationFromJson(), .processDonationFromJsonObject()]
-- "ecdhkeymanager": "ECDHKeyManager" | kind=code-symbol | neighbors=[PlayerConnectionListener.java, PlayerConnectionListener, MessageRouter.java, MessageRouter, BharatMCSocial.java, BharatMCSocial]
-- "economy_economyhook": "EconomyHook.java" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/economy/EconomyHook.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, CoinFlipPlugin, Economy, EconomyHook, e77f6ba Permanent backup of BharatMC V5…, OfflinePlayer]
-- "edit_inventoryeditmanager_inventoryeditmanager_clickinventory": ".clickInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L345 | neighbors=[InventoryEditManager, .clickCooldown(), .openInventory(), .setAutoArmor(), .setOneTime(), .setPermissionRequired()]
-- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_cleanupwaiting": ".cleanupWaiting()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L571 | neighbors=[EmbeddedAuthCoordinator, .cleanup(), .cancelAuthTimeout(), .detachSession(), .releaseAndRedirect(), .transitionToWaiting()]
-- "embedded_embeddedauthsession_embeddedauthsession_handleplayrawpacket": ".handlePlayRawPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L251 | neighbors=[EmbeddedAuthSession, .channelRead(), .readVarIntFromBuf(), .triggerDiscordBook(), .triggerTutorialBook(), .triggerWebsiteBook()]
-- "error_errorhandler_errorstats": "ErrorStats" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L184 | neighbors=[ErrorHandler.java, .getCount(), .getLastError(), .getLastErrorTime(), .incrementCount(), .setLastError()]
 
 ## Instructions
 

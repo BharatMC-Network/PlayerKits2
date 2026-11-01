@@ -1,4 +1,4 @@
-# Node Description Batch 113 of 115
+# Node Description Batch 113 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,46 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "jailmanager": "JailManager" | kind=code-symbol
-- "kbprofile": "KBProfile" | kind=code-symbol
-- "keyallmanager": "KeyallManager" | kind=code-symbol
-- "keyallmode": "KeyallMode" | kind=code-symbol
-- "kiteditormanager": "KitEditorManager" | kind=code-symbol
-- "kitmanager": "KitManager" | kind=code-symbol
-- "knockbackmanager": "KnockbackManager" | kind=code-symbol
-- "lamp": "Lamp" | kind=code-symbol
-- "landshelper": "LandsHelper" | kind=code-symbol
-- "landsintegration": "LandsIntegration" | kind=code-symbol
-- "landsintegrationhandler": "LandsIntegrationHandler" | kind=code-symbol
-- "leaderboardentry": "LeaderboardEntry" | kind=code-symbol
-- "leaderboardmanager": "LeaderboardManager" | kind=code-symbol
-- "lobbyhotbarmanager": "LobbyHotbarManager" | kind=code-symbol
-- "luckpermshook": "LuckPermsHook" | kind=code-symbol
-- "malwarescannermanager": "MalwareScannerManager" | kind=code-symbol
-- "mapmanager": "MapManager" | kind=code-symbol
-- "matchmakingmanager": "MatchmakingManager" | kind=code-symbol
-- "memberstats": "MemberStats" | kind=code-symbol
-- "messageutil": "MessageUtil" | kind=code-symbol
-- "messaging": "messaging" | kind=code-symbol
-- "migrationfunction": "MigrationFunction" | kind=code-symbol
-- "milestonetier": "MilestoneTier" | kind=code-symbol
-- "moderationmanager": "ModerationManager" | kind=code-symbol
-- "modestats": "ModeStats" | kind=code-symbol
-- "module": "Module" | kind=code-symbol
-- "modulemanager": "ModuleManager" | kind=code-symbol
-- "moduletype": "ModuleType" | kind=code-symbol
-- "movementtracker": "MovementTracker" | kind=code-symbol
-- "namecolormanager": "NameColorManager" | kind=code-symbol
-- "newordermenu": "NewOrderMenu" | kind=code-symbol
-- "nickmanager": "NickManager" | kind=code-symbol
-- "nightvisionmanager": "NightVisionManager" | kind=code-symbol
-- "order": "Order" | kind=code-symbol
-- "orderdatabase": "OrderDatabase" | kind=code-symbol
-- "orderlogger": "OrderLogger" | kind=code-symbol
-- "ordermanager": "OrderManager" | kind=code-symbol
-- "org": "org" | kind=code-symbol
-- "papercommandmanager": "PaperCommandManager" | kind=code-symbol
-- "party": "Party" | kind=code-symbol
+- "validation_commandvalidator_validationresult_validationresult": ".ValidationResult()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L183 | neighbors=[ValidationResult]
+- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_bharatmcvotevelocity": ".BharatMCVoteVelocity()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L47 | neighbors=[BharatMCVoteVelocity]
+- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_getconfig": ".getConfig()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L74 | neighbors=[BharatMCVoteVelocity]
+- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_getdatadirectory": ".getDataDirectory()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L63 | neighbors=[BharatMCVoteVelocity]
+- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_getlogger": ".getLogger()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L59 | neighbors=[BharatMCVoteVelocity]
+- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_getproxy": ".getProxy()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L55 | neighbors=[BharatMCVoteVelocity]
+- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_onproxyshutdown": ".onProxyShutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L67 | neighbors=[BharatMCVoteVelocity]
+- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_sendvotepartyreached": ".sendVotePartyReached()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L426 | neighbors=[BharatMCVoteVelocity]
+- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_updatevotepartystatus": ".updateVotePartyStatus()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L129 | neighbors=[BharatMCVoteVelocity]
+- "velocity_bharatmcvotevelocity_votepartycache": "VotePartyCache" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L170 | neighbors=[BharatMCVoteVelocity.java]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_bharatsyncvelocity": ".BharatSyncVelocity()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L62 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getapiclient": ".getApiClient()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L274 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getchannelidentifier": ".getChannelIdentifier()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L291 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getconfigmanager": ".getConfigManager()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L270 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getdatadirectory": ".getDataDirectory()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L266 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getdebuglogger": ".getDebugLogger()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L295 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getjobmanager": ".getJobManager()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L278 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getlogger": ".getLogger()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L262 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getmessagemanager": ".getMessageManager()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L299 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getmessagesender": ".getMessageSender()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L283 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getredissyncmanager": ".getRedisSyncManager()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L303 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getserver": ".getServer()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L258 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getservicelocator": ".getServiceLocator()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L287 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_onproxyshutdown": ".onProxyShutdown()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L141 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L233 | neighbors=[BharatSyncVelocity]
+- "velocity_votecommand_votecommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L23 | neighbors=[VoteCommand]
+- "velocity_votecommand_votecommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L64 | neighbors=[VoteCommand]
+- "velocity_votecommand_votecommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L69 | neighbors=[VoteCommand]
+- "velocity_votecommand_votecommand_suggestasync": ".suggestAsync()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L74 | neighbors=[VoteCommand]
+- "velocity_votecommand_votecommand_votecommand": ".VoteCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L19 | neighbors=[VoteCommand]
+- "velocity_voteredismanager_voteredismanager_connect": ".connect()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L20 | neighbors=[VoteRedisManager]
+- "velocity_voteredismanager_voteredismanager_isconnected": ".isConnected()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L24 | neighbors=[VoteRedisManager]
+- "velocity_voteredismanager_voteredismanager_publishvote": ".publishVote()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L28 | neighbors=[VoteRedisManager]
+- "velocity_voteredismanager_voteredismanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L44 | neighbors=[VoteRedisManager]
+- "velocity_voteredismanager_voteredismanager_voteredismanager": ".VoteRedisManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L15 | neighbors=[VoteRedisManager]
+- "velocity_voteremindermanager_remindermessage_remindermessage": ".ReminderMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L23 | neighbors=[ReminderMessage]
+- "velocity_voteremindermanager_voteremindermanager_voteremindermanager": ".VoteReminderManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L40 | neighbors=[VoteReminderManager]
+- "verify_pkbaseerror_pkbaseerror_getfixederrortext": ".getFixedErrorText()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKBaseError.java:L25 | neighbors=[PKBaseError]
+- "verify_pkbaseerror_pkbaseerror_pkbaseerror": ".PKBaseError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKBaseError.java:L15 | neighbors=[PKBaseError]
+- "verify_pkbaseerror_pkbaseerror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKBaseError.java:L44 | neighbors=[PKBaseError]
 
 ## Instructions
 

@@ -1991,15 +1991,6 @@ public class BharatLogin {
     }
 
     public String getLimboServerName() {
-        if (config != null) {
-            Map<String, Object> limboCfg = getMap(config, "auth-limbo");
-            if (limboCfg != null && limboCfg.containsKey("server-name")) {
-                String name = String.valueOf(limboCfg.get("server-name")).trim();
-                if (!name.isEmpty()) {
-                    return name;
-                }
-            }
-        }
         return com.bharatmc.login.embedded.EmbeddedAuthServer.SERVER_NAME;
     }
 
@@ -2212,16 +2203,16 @@ public class BharatLogin {
 
     public boolean isEmbeddedAuthEnabled() {
         if (config == null) return true;
-        boolean useLimbo = (boolean) config.getOrDefault("use-limbo", true);
-        if (!useLimbo) return false;
-
-        Object val = config.get("embedded-auth-limbo");
-        if (val instanceof Boolean b) return b;
-        if (val instanceof Map<?, ?> m) {
-            Object enabled = m.get("enabled");
-            if (enabled instanceof Boolean b) return b;
+        // Check new clean config format: limbo.enabled
+        Map<String, Object> limboSection = getMap(config, "limbo");
+        if (limboSection != null && limboSection.containsKey("enabled")) {
+            Object en = limboSection.get("enabled");
+            if (en instanceof Boolean b) return b;
         }
-        // Embedded Auth-Limbo is the standard default for BharatMC
+        // Legacy fallback
+        if (config.containsKey("use-limbo")) {
+            return (boolean) config.getOrDefault("use-limbo", true);
+        }
         return true;
     }
 

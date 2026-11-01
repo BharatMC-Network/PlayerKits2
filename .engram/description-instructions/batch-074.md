@@ -1,4 +1,4 @@
-# Node Description Batch 75 of 115
+# Node Description Batch 75 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -12,51 +12,58 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+For an entity node (any other kind — e.g. a person, place, event, object),
+describe what the entity is and its role, grounded in its type, its
+relations (neighbors) and the provided citations/evidence — e.g.
+"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
+Ground entity descriptions in the citations/evidence when present; do not
+speculate beyond the context, so a node with no supporting context may be
+left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "error_errorhandler_errorhandler_getinstance": ".getInstance()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L63 | neighbors=[ErrorHandler]
-- "error_errorhandler_errorseverity": "ErrorSeverity()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L46 | neighbors=[ErrorHandler.java]
-- "error_errorhandler_errorstats_getlasterror": ".getLastError()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L202 | neighbors=[ErrorStats]
-- "errorstats": "ErrorStats" | kind=code-symbol | neighbors=[ErrorHandler]
-- "events_playerauthsuccessevent_playerauthsuccessevent_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerAuthSuccessEvent.java:L16 | neighbors=[PlayerAuthSuccessEvent]
-- "events_playerauthsuccessevent_playerauthsuccessevent_playerauthsuccessevent": ".PlayerAuthSuccessEvent()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerAuthSuccessEvent.java:L12 | neighbors=[PlayerAuthSuccessEvent]
-- "events_playerlogoutevent_playerlogoutevent_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerLogoutEvent.java:L15 | neighbors=[PlayerLogoutEvent]
-- "events_playerlogoutevent_playerlogoutevent_playerlogoutevent": ".PlayerLogoutEvent()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerLogoutEvent.java:L11 | neighbors=[PlayerLogoutEvent]
-- "events_playerregisterevent_playerregisterevent_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerRegisterEvent.java:L15 | neighbors=[PlayerRegisterEvent]
-- "events_playerregisterevent_playerregisterevent_playerregisterevent": ".PlayerRegisterEvent()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerRegisterEvent.java:L11 | neighbors=[PlayerRegisterEvent]
-- "excellentcrateshook": "ExcellentCratesHook" | kind=code-symbol | neighbors=[BharatSync]
-- "exception": "Exception" | kind=code-symbol | neighbors=[ApiException]
-- "exceptions_apiexception_apiexception_apiexception": ".ApiException()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L14 | neighbors=[ApiException]
-- "exceptions_apiexception_apiexception_geterrordata": ".getErrorData()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L29 | neighbors=[ApiException]
-- "exceptions_apiexception_apiexception_geterrormessage": ".getErrorMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L33 | neighbors=[ApiException]
-- "exceptions_apiexception_apiexception_getstatuscode": ".getStatusCode()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L25 | neighbors=[ApiException]
-- "exceptions_insufficientbalanceexception_insufficientbalanceexception_getcurrentbalance": ".getCurrentBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L24 | neighbors=[InsufficientBalanceException]
-- "exceptions_insufficientbalanceexception_insufficientbalanceexception_getplayername": ".getPlayerName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L20 | neighbors=[InsufficientBalanceException]
-- "exceptions_insufficientbalanceexception_insufficientbalanceexception_getrequestedamount": ".getRequestedAmount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L28 | neighbors=[InsufficientBalanceException]
-- "exceptions_insufficientbalanceexception_insufficientbalanceexception_insufficientbalanceexception": ".InsufficientBalanceException()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L12 | neighbors=[InsufficientBalanceException]
-- "failedattempt": "FailedAttempt" | kind=code-symbol | neighbors=[SecurityManager]
-- "find_crates_main": "main()" | kind=code-symbol | source=find_crates.js:L4 | neighbors=[find_crates.js]
-- "find_crates_nodessh": "{ NodeSSH }" | kind=code-symbol | source=find_crates.js:L1 | neighbors=[find_crates.js]
-- "find_crates_ssh": "ssh" | kind=code-symbol | source=find_crates.js:L2 | neighbors=[find_crates.js]
-- "folialib": "FoliaLib" | kind=code-symbol | neighbors=[BharatSync]
-- "gui_bountymenuholder_bountymenuholder_bountymenuholder": ".BountyMenuHolder()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L11 | neighbors=[BountyMenuHolder]
-- "gui_bountymenuholder_bountymenuholder_getinventory": ".getInventory()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L28 | neighbors=[BountyMenuHolder]
-- "gui_bountymenuholder_bountymenuholder_page": ".page()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L20 | neighbors=[BountyMenuHolder]
-- "gui_bountymenuholder_bountymenuholder_setinventory": ".setInventory()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L24 | neighbors=[BountyMenuHolder]
-- "gui_bountymenuholder_bountymenuholder_type": ".type()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L16 | neighbors=[BountyMenuHolder]
-- "gui_coinflipholder_coinflipholder_bind": ".bind()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L44 | neighbors=[CoinFlipHolder]
-- "gui_coinflipholder_coinflipholder_coinflipholder": ".CoinFlipHolder()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L17 | neighbors=[CoinFlipHolder]
-- "gui_coinflipholder_coinflipholder_getboundcoinflip": ".getBoundCoinFlip()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L48 | neighbors=[CoinFlipHolder]
-- "gui_coinflipholder_coinflipholder_getcoinflipid": ".getCoinFlipId()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L40 | neighbors=[CoinFlipHolder]
-- "gui_coinflipholder_coinflipholder_getinventory": ".getInventory()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L23 | neighbors=[CoinFlipHolder]
-- "gui_coinflipholder_coinflipholder_getpage": ".getPage()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L36 | neighbors=[CoinFlipHolder]
-- "gui_coinflipholder_coinflipholder_gettype": ".getType()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L32 | neighbors=[CoinFlipHolder]
-- "gui_coinflipholder_coinflipholder_setinventory": ".setInventory()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L28 | neighbors=[CoinFlipHolder]
-- "gui_guimanager_guimanager_closeall": ".closeAll()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L171 | neighbors=[GuiManager]
-- "gui_guimanager_guimanager_currentviewers": ".currentViewers()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L227 | neighbors=[GuiManager]
+- "dependencies_metrics_metrics_addcustomchart": ".addCustomChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L153 | neighbors=[Metrics]
+- "dependencies_metrics_metrics_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L144 | neighbors=[Metrics]
+- "dependencies_metrics_metricsbase_addcustomchart": ".addCustomChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L299 | neighbors=[MetricsBase]
+- "dependencies_metrics_metricsbase_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L303 | neighbors=[MetricsBase]
+- "dependencies_metrics_multilinechart_multilinechart": ".MultiLineChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L619 | neighbors=[MultiLineChart]
+- "dependencies_metrics_simplebarchart_simplebarchart": ".SimpleBarChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L589 | neighbors=[SimpleBarChart]
+- "dependencies_metrics_simplepie_simplepie": ".SimplePie()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L699 | neighbors=[SimplePie]
+- "dependencies_metrics_singlelinechart_singlelinechart": ".SingleLineChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L479 | neighbors=[SingleLineChart]
+- "dependencymanager": "DependencyManager" | kind=code-symbol | neighbors=[PlayerKits2]
+- "deploy_backend_stream_main": "main()" | kind=code-symbol | source=deploy_backend_stream.js:L4 | neighbors=[deploy_backend_stream.js]
+- "deploy_backend_stream_nodessh": "{ NodeSSH }" | kind=code-symbol | source=deploy_backend_stream.js:L1 | neighbors=[deploy_backend_stream.js]
+- "deploy_backend_stream_ssh": "ssh" | kind=code-symbol | source=deploy_backend_stream.js:L2 | neighbors=[deploy_backend_stream.js]
+- "deploy_fixes_fs": "fs" | kind=code-symbol | source=deploy_fixes.js:L2 | neighbors=[deploy_fixes.js]
+- "deploy_fixes_main": "main()" | kind=code-symbol | source=deploy_fixes.js:L5 | neighbors=[deploy_fixes.js]
+- "deploy_fixes_nodessh": "{ NodeSSH }" | kind=code-symbol | source=deploy_fixes.js:L1 | neighbors=[deploy_fixes.js]
+- "deploy_fixes_ssh": "ssh" | kind=code-symbol | source=deploy_fixes.js:L3 | neighbors=[deploy_fixes.js]
+- "diagnosticdisconnectlistener": "DiagnosticDisconnectListener" | kind=code-symbol | neighbors=[BharatLogin]
+- "discord_bot_index_client": "client" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L6 | neighbors=[index.js]
+- "discord_bot_index_client_gatewayintentbits_actionrowbuilder_buttonbuilder_buttonstyle": "{ Client, GatewayIntentBits, ActionRowBuilder, ButtonBuilder, ButtonStyle }" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L1 | neighbors=[index.js]
+- "discord_bot_index_config": "config" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L3 | neighbors=[index.js]
+- "discord_bot_index_redis": "Redis" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L2 | neighbors=[index.js]
+- "discord_bot_index_sub": "sub" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L14 | neighbors=[index.js]
+- "docref_rfc_5903": "RFC-5903" | kind=entity | source=test_kdf.js:L6 | neighbors=[test_kdf.js]
+- "donation_donationmanager_donationmanager_donationmanager": ".DonationManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/donation/DonationManager.java:L19 | neighbors=[DonationManager]
+- "economy_economyhook_economyhook_deposit": ".deposit()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/economy/EconomyHook.java:L68 | neighbors=[EconomyHook]
+- "economy_economyhook_economyhook_economyhook": ".EconomyHook()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/economy/EconomyHook.java:L18 | neighbors=[EconomyHook]
+- "economy_economyhook_economyhook_has": ".has()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/economy/EconomyHook.java:L41 | neighbors=[EconomyHook]
+- "economy_economyhook_economyhook_setup": ".setup()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/economy/EconomyHook.java:L22 | neighbors=[EconomyHook]
+- "economy_economyhook_economyhook_withdraw": ".withdraw()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/economy/EconomyHook.java:L54 | neighbors=[EconomyHook]
+- "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_inventoryeditactionseditmanager": ".InventoryEditActionsEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L26 | neighbors=[InventoryEditActionsEditManager]
+- "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_getinventoryeditactionseditmanager": ".getInventoryEditActionsEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L162 | neighbors=[InventoryEditActionsManager]
+- "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_getinventoryeditmanager": ".getInventoryEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L158 | neighbors=[InventoryEditActionsManager]
+- "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_inventoryeditactionsmanager": ".InventoryEditActionsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L26 | neighbors=[InventoryEditActionsManager]
+- "edit_inventoryeditdisplaymanager_inventoryeditdisplaymanager_inventoryeditdisplaymanager": ".InventoryEditDisplayManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditDisplayManager.java:L26 | neighbors=[InventoryEditDisplayManager]
+- "edit_inventoryeditkititemsmanager_inventoryeditkititemsmanager_inventoryeditkititemsmanager": ".InventoryEditKitItemsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditKitItemsManager.java:L25 | neighbors=[InventoryEditKitItemsManager]
+- "edit_inventoryeditmanager_inventoryeditmanager_getinventoryeditactionsmanager": ".getInventoryEditActionsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L50 | neighbors=[InventoryEditManager]
+- "edit_inventoryeditmanager_inventoryeditmanager_getinventoryeditdisplaymanager": ".getInventoryEditDisplayManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L54 | neighbors=[InventoryEditManager]
+- "edit_inventoryeditmanager_inventoryeditmanager_getinventoryeditkititemsmanager": ".getInventoryEditKitItemsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L58 | neighbors=[InventoryEditManager]
+- "edit_inventoryeditmanager_inventoryeditmanager_getinventoryeditpositionmanager": ".getInventoryEditPositionManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L62 | neighbors=[InventoryEditManager]
+- "edit_inventoryeditmanager_inventoryeditmanager_getinventoryplayer": ".getInventoryPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L41 | neighbors=[InventoryEditManager]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 112 of 115
+# Node Description Batch 112 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,46 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "commandmanager": "CommandManager" | kind=code-symbol
-- "commandsmanager": "CommandsManager" | kind=code-symbol
-- "commandsmanagerregistration": "CommandsManagerRegistration" | kind=code-symbol
-- "comparable": "Comparable" | kind=code-symbol
-- "constructor": "Constructor" | kind=code-symbol
-- "cooldownmanager": "CooldownManager" | kind=code-symbol
-- "cooldowntype": "CooldownType" | kind=code-symbol
-- "cosmeticmanager": "CosmeticManager" | kind=code-symbol
-- "customcommand": "CustomCommand" | kind=code-symbol
-- "customcommandhandler": "CustomCommandHandler" | kind=code-symbol
-- "customcommandmanager": "CustomCommandManager" | kind=code-symbol
-- "customitemservice": "CustomItemService" | kind=code-symbol
-- "dailyrewardmanager": "DailyRewardManager" | kind=code-symbol
-- "duelmatch": "DuelMatch" | kind=code-symbol
-- "duelrequest": "DuelRequest" | kind=code-symbol
-- "duelrequestmanager": "DuelRequestManager" | kind=code-symbol
-- "event": "Event" | kind=code-symbol
-- "expirationtracker": "ExpirationTracker" | kind=code-symbol
-- "fastboard": "FastBoard" | kind=code-symbol
-- "ffamanager": "FFAManager" | kind=code-symbol
-- "firmanager": "FirManager" | kind=code-symbol
-- "flightstate": "FlightState" | kind=code-symbol
-- "flymanager": "FlyManager" | kind=code-symbol
-- "freezemanager": "FreezeManager" | kind=code-symbol
-- "gamemode": "GameMode" | kind=code-symbol
-- "glowmanager": "GlowManager" | kind=code-symbol
-- "godmanager": "GodManager" | kind=code-symbol
-- "guiitem": "GuiItem" | kind=code-symbol
-- "handlerlist": "HandlerList" | kind=code-symbol
-- "headdatabaseapi": "HeadDatabaseAPI" | kind=code-symbol
-- "headhook": "HeadHook" | kind=code-symbol
-- "homeslot": "HomeSlot" | kind=code-symbol
-- "homesmanager": "HomesManager" | kind=code-symbol
-- "hooksmanager": "HooksManager" | kind=code-symbol
-- "hotbaritem": "HotbarItem" | kind=code-symbol
-- "hotbarmanager": "HotbarManager" | kind=code-symbol
-- "inventorybuilder": "InventoryBuilder" | kind=code-symbol
-- "inventorysnapshot": "InventorySnapshot" | kind=code-symbol
-- "jail": "Jail" | kind=code-symbol
-- "jailedplayer": "JailedPlayer" | kind=code-symbol
+- "utils_itemutils_itemutils_setpotiondata": ".setPotionData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L275 | neighbors=[ItemUtils]
+- "utils_itemutils_itemutils_setskulldata": ".setSkullData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L160 | neighbors=[ItemUtils]
+- "utils_itemutils_itemutils_settagstringitem": ".setTagStringItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L64 | neighbors=[ItemUtils]
+- "utils_jsonmessage_jsonmessage_hover": ".hover()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/JSONMessage.java:L26 | neighbors=[JSONMessage]
+- "utils_jsonmessage_jsonmessage_jsonmessage": ".JSONMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/JSONMessage.java:L20 | neighbors=[JSONMessage]
+- "utils_jsonmessage_jsonmessage_send": ".send()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/JSONMessage.java:L50 | neighbors=[JSONMessage]
+- "utils_jsonmessage_jsonmessage_setexecutecommand": ".setExecuteCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/JSONMessage.java:L45 | neighbors=[JSONMessage]
+- "utils_jsonmessage_jsonmessage_setsuggestcommand": ".setSuggestCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/JSONMessage.java:L40 | neighbors=[JSONMessage]
+- "utils_minimessageutils_minimessageutils_actionbar": ".actionbar()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L41 | neighbors=[MiniMessageUtils]
+- "utils_minimessageutils_minimessageutils_createinventory": ".createInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L49 | neighbors=[MiniMessageUtils]
+- "utils_minimessageutils_minimessageutils_message": ".message()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L45 | neighbors=[MiniMessageUtils]
+- "utils_minimessageutils_minimessageutils_messageprefix": ".messagePrefix()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L26 | neighbors=[MiniMessageUtils]
+- "utils_minimessageutils_minimessageutils_setcommonitemlore": ".setCommonItemLore()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L57 | neighbors=[MiniMessageUtils]
+- "utils_minimessageutils_minimessageutils_setcommonitemlorelegacy": ".setCommonItemLoreLegacy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L67 | neighbors=[MiniMessageUtils]
+- "utils_minimessageutils_minimessageutils_setcommonitemname": ".setCommonItemName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L53 | neighbors=[MiniMessageUtils]
+- "utils_minimessageutils_minimessageutils_setcommonitemnamelegacy": ".setCommonItemNameLegacy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L63 | neighbors=[MiniMessageUtils]
+- "utils_minimessageutils_minimessageutils_setitemlore": ".setItemLore()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L77 | neighbors=[MiniMessageUtils]
+- "utils_minimessageutils_minimessageutils_setitemname": ".setItemName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L73 | neighbors=[MiniMessageUtils]
+- "utils_minimessageutils_minimessageutils_setrequirementsmessage": ".setRequirementsMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L86 | neighbors=[MiniMessageUtils]
+- "utils_minimessageutils_minimessageutils_title": ".title()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L34 | neighbors=[MiniMessageUtils]
+- "utils_otherutils_otherutils_addrangetolist": ".addRangeToList()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L97 | neighbors=[OtherUtils]
+- "utils_otherutils_otherutils_getfireworkcolorfromname": ".getFireworkColorFromName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L74 | neighbors=[OtherUtils]
+- "utils_otherutils_otherutils_gettime": ".getTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L40 | neighbors=[OtherUtils]
+- "utils_otherutils_otherutils_islegacy": ".isLegacy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L22 | neighbors=[OtherUtils]
+- "utils_otherutils_otherutils_isnew": ".isNew()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L14 | neighbors=[OtherUtils]
+- "utils_otherutils_otherutils_istrimnew": ".isTrimNew()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L31 | neighbors=[OtherUtils]
+- "utils_otherutils_otherutils_replaceglobalvariables": ".replaceGlobalVariables()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L85 | neighbors=[OtherUtils]
+- "utils_playerutils_playerutils_getallinventorycontents": ".getAllInventoryContents()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L16 | neighbors=[PlayerUtils]
+- "utils_playerutils_playerutils_getusedslots": ".getUsedSlots()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L38 | neighbors=[PlayerUtils]
+- "utils_playerutils_playerutils_hascooldownbypasspermission": ".hasCooldownBypassPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L63 | neighbors=[PlayerUtils]
+- "utils_playerutils_playerutils_hasonetimebypasspermission": ".hasOneTimeBypassPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L67 | neighbors=[PlayerUtils]
+- "utils_playerutils_playerutils_isplayerkitsadmin": ".isPlayerKitsAdmin()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L59 | neighbors=[PlayerUtils]
+- "utils_playerutils_playerutils_passcondition": ".passCondition()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L71 | neighbors=[PlayerUtils]
+- "utils_serverversion_serverversiongreaterequalthan": "serverVersionGreaterEqualThan()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ServerVersion.java:L38 | neighbors=[ServerVersion.java]
+- "validation_commandvalidator_commandvalidator_getallowedcommandprefixes": ".getAllowedCommandPrefixes()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L156 | neighbors=[CommandValidator]
+- "validation_commandvalidator_commandvalidator_iscommandallowed": ".isCommandAllowed()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L163 | neighbors=[CommandValidator]
+- "validation_commandvalidator_commandvalidator_sanitizecommand": ".sanitizeCommand()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L103 | neighbors=[CommandValidator]
+- "validation_commandvalidator_validationresult_getmessage": ".getMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L192 | neighbors=[ValidationResult]
+- "validation_commandvalidator_validationresult_isvalid": ".isValid()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L188 | neighbors=[ValidationResult]
+- "validation_commandvalidator_validationresult_tostring": ".toString()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L196 | neighbors=[ValidationResult]
 
 ## Instructions
 

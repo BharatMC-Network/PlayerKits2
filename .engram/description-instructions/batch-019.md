@@ -1,4 +1,4 @@
-# Node Description Batch 20 of 115
+# Node Description Batch 20 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,14 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "login_bharatlogin_bharatlogin_isauthenticated": ".isAuthenticated()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L756 | neighbors=[BharatLogin, .debug(), .isPlayerInLimbo(), .onKickedFromServer(), .startExternalLimboAuthPrompt()]
+- "login_bharatlogin_bharatlogin_onlogin": ".onLogin()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L994 | neighbors=[BharatLogin, .debug(), .getPlayer(), .getProxyId(), .startOwnerHeartbeat()]
+- "login_bharatlogin_bharatlogin_onserverpreconnect": ".onServerPreConnect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1388 | neighbors=[BharatLogin, .applyGracePeriodIfEligible(), .debug(), .getLimboServerName(), .getPlayer()]
+- "login_bharatlogin_bharatlogin_startexternallimboauthprompt": ".startExternalLimboAuthPrompt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2140 | neighbors=[BharatLogin, .onServerConnected(), .cancelExternalLimboTimeout(), .getMap(), .isAuthenticated()]
+- "mainconfigmanager": "MainConfigManager" | kind=code-symbol | neighbors=[MainCommand.java, ConfigsManager, InventoryEditPositionManager.java, InventoryManager.java, KitsManager.java]
+- "managers_messagerouter_messagerouter_deliverunencryptedmessage": ".deliverUnencryptedMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L382 | neighbors=[MessageRouter, .isPurged(), .sendActionBar(), .sendChat(), .routePrivateMessage()]
+- "managers_messagerouter_messagerouter_sendactionbar": ".sendActionBar()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L339 | neighbors=[MessageRouter, .deliverDecryptedMessageToPlayer(), .deliverUnencryptedMessage(), .routePrivateMessage(), .sendActionBarAndChat()]
+- "managers_messagesmanager": "MessagesManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, MessagesManager, Pattern, e77f6ba Permanent backup of BharatMC V5…, ChatColor]
 - "messages_backendmessagesender_backendmessagesender_sendmessagetoallonlineplayers": ".sendMessageToAllOnlinePlayers()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L159 | neighbors=[BackendMessageSender, .sendMessagesToAllOnlinePlayers(), .sendMessagesToAllOnlinePlayersDelayed(), .sendMessage(), .sendMessageToAllOnlinePlayersDelayed()]
 - "pattern": "Pattern" | kind=code-symbol | neighbors=[AntiVpnManager.java, MessagesManager.java, ItemUtils.java, CommandValidator.java, CommandValidator]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getplayerbalance": ".getPlayerBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L417 | neighbors=[ComprehensivePlaceholderExpansion, .formatCoins(), .getCacheDuration(), .triggerBackgroundBalanceRefresh(), .onRequest()]
@@ -49,14 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_design_system_select_palette_for_mode": "_select_palette_for_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L220 | neighbors=[design_system.py, .generate(), Pick the highest-ranked palette matchin…, _derive_dark_palette(), _palette_is_dark()]
 - "scripts_jq_shim_collectblockstatemodels": "collectBlockstateModels()" | kind=code-symbol | source=.agents/skills/minecraft-world-generation/scripts/jq-shim.mjs:L36 | neighbors=[jq-shim.mjs, collectRecursiveProperty(), isObject(), present(), evaluateFilter()]
 - "scripts_jq_shim_isinteger": "isInteger()" | kind=code-symbol | source=.agents/skills/minecraft-resource-pack/scripts/jq-shim.mjs:L131 | neighbors=[jq-shim.mjs, evaluateFilter(), isLegacySupportedFormats(), isPackVersion(), isSupportedFormats()]
-- "scripts_reasoning_contract": "reasoning_contract.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action()]
-- "scripts_validate_data_read_rows": "_read_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L163 | neighbors=[validate_data.py, _check_catalog_summary(), _check_file(), _valid_catalog_source_key(), _valid_dataset_source_key()]
-- "scripts_validate_data_split": "_split()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L208 | neighbors=[validate_data.py, _check_font_catalog(), _check_icon_contract(), _check_style_contract(), validate()]
-- "security_securitymanager": "SecurityManager.java" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, SecureRandom, FailedAttempt, SecurityManager, e77f6ba Permanent backup of BharatMC V5…]
-- "security_securitymanager_securitymanager_validateapikey": ".validateApiKey()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L51 | neighbors=[SecurityManager, .clearFailedAttempts(), .getClientIdentifier(), .isRateLimited(), .recordFailedAttempt()]
-- "serverversion": "ServerVersion" | kind=code-symbol | neighbors=[PlayerKits2.java, PlayerKits2, KitItemManager.java, NMSManager.java, NMSManager]
-- "service_coinflipmanager_coinflipmanager_create": ".create()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L77 | neighbors=[CoinFlipManager, .isOnCooldown(), .play(), .refund(), .saveActiveFlips()]
-- "service_coinflipmanager_coinflipmanager_loadactiveflips": ".loadActiveFlips()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L364 | neighbors=[CoinFlipManager, .readStoredFlips(), .refund(), .saveActiveFlips(), .loadAndRefundPreviousFlips()]
 
 ## Instructions
 

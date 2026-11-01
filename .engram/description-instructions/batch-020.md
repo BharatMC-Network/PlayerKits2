@@ -1,4 +1,4 @@
-# Node Description Batch 21 of 115
+# Node Description Batch 21 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,14 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_reasoning_contract": "reasoning_contract.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action()]
+- "scripts_validate_data_read_rows": "_read_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L163 | neighbors=[validate_data.py, _check_catalog_summary(), _check_file(), _valid_catalog_source_key(), _valid_dataset_source_key()]
+- "scripts_validate_data_split": "_split()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L208 | neighbors=[validate_data.py, _check_font_catalog(), _check_icon_contract(), _check_style_contract(), validate()]
+- "security_securitymanager": "SecurityManager.java" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, SecureRandom, FailedAttempt, SecurityManager, e77f6ba Permanent backup of BharatMC V5…]
+- "security_securitymanager_securitymanager_validateapikey": ".validateApiKey()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L51 | neighbors=[SecurityManager, .clearFailedAttempts(), .getClientIdentifier(), .isRateLimited(), .recordFailedAttempt()]
+- "serverversion": "ServerVersion" | kind=code-symbol | neighbors=[PlayerKits2.java, PlayerKits2, KitItemManager.java, NMSManager.java, NMSManager]
+- "service_coinflipmanager_coinflipmanager_create": ".create()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L77 | neighbors=[CoinFlipManager, .isOnCooldown(), .play(), .refund(), .saveActiveFlips()]
+- "service_coinflipmanager_coinflipmanager_loadactiveflips": ".loadActiveFlips()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L364 | neighbors=[CoinFlipManager, .readStoredFlips(), .refund(), .saveActiveFlips(), .loadAndRefundPreviousFlips()]
 - "service_coinflipmanager_coinflipmanager_loadandrefundpreviousflips": ".loadAndRefundPreviousFlips()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L277 | neighbors=[CoinFlipManager, .loadActiveFlips(), .readStoredFlips(), .refund(), .saveActiveFlips()]
 - "sound": "Sound" | kind=code-symbol | neighbors=[PluginConfig.java, GuiManager.java, PinataManager.java, BountyService.java, CoinFlipManager.java]
 - "tasks_inventoryupdatetaskmanager_inventoryupdatetaskmanager": "InventoryUpdateTaskManager" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/InventoryUpdateTaskManager.java:L15 | neighbors=[InventoryUpdateTaskManager.java, PlayerKits2, .execute(), .InventoryUpdateTaskManager(), .start()]
@@ -48,15 +56,7 @@ one-sentence description — no prose, no markdown fences.
 - "agents_mcp_mcp_server_memory_bank": "memory-bank" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, MEMORY_BANK_ROOT, npx, @alioshr/memory-bank-mcp]
 - "antivpn_antivpnmanager_antivpnmanager_load": ".load()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L56 | neighbors=[AntiVpnManager, .fetchCloudflareRangesAsync(), .getMap(), .reload()]
 - "antivpn_antivpnmanager_cidrrange": "CidrRange" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L387 | neighbors=[AntiVpnManager.java, .CidrRange(), .matches(), InetAddress]
-- "api_bharatmcapi_bharatmcapi": "BharatMCAPI" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/BharatMCAPI.java:L11 | neighbors=[BharatMCAPI.java, .getBalance(), .giveCoins(), .takeCoins()]
-- "api_socialapiclient_socialapiclient_delete": ".delete()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L389 | neighbors=[SocialApiClient, .signRequest(), .removeFriend(), .unblockPlayer()]
-- "api_socialapiclient_socialapiclient_signrequest": ".signRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L411 | neighbors=[SocialApiClient, .delete(), .get(), .post()]
-- "api_transactionresult": "TransactionResult.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L1 | neighbors=[TransactionResult, 756b8cd docs: add comprehensive documen…, 8020bf4 feat(core): implement vanish pr…, e77f6ba Permanent backup of BharatMC V5…]
-- "apiexception": "ApiException" | kind=code-symbol | neighbors=[BMCCommand.java, InsufficientBalanceException, BMCCoinApiClient.java, PlaceholderManager.java]
-- "assets_graceful_server": "graceful-server.ts" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.ts:L1 | neighbors=[closeServer(), createHandler(), main(), 756b8cd docs: add comprehensive documen…]
-- "bharatpvp": "BharatPVP" | kind=code-symbol | neighbors=[DatabaseManager.java, DatabaseManager, PlayerConnectionListener.java, PlayerConnectionListener]
-- "bounty_bmcbountyplugin_bmcbountyplugin_onenable": ".onEnable()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L33 | neighbors=[BmcBountyPlugin, .registerCommands(), .registerListeners(), .registerPlaceholderApi()]
-- "broadcast_broadcastmanager_broadcastmanager_saveeventstofile": ".saveEventsToFile()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L64 | neighbors=[BroadcastManager, .broadcastEvent(), .clearEventCache(), .syncEvent()]
+- "api_bharatloginapi": "BharatLoginAPI.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginAPI.java:L1 | neighbors=[BharatLoginAPI, 756b8cd docs: add comprehensive documen…, f95cf5d feat(social): shared redis conn…, e77f6ba Permanent backup of BharatMC V5…]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 114 of 115
+# Node Description Batch 114 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,46 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "partymanager": "PartyManager" | kind=code-symbol
-- "pendingchallenge": "PendingChallenge" | kind=code-symbol
-- "pendingpurchase": "PendingPurchase" | kind=code-symbol
-- "pendingthrow": "PendingThrow" | kind=code-symbol
-- "perkcommands": "PerkCommands" | kind=code-symbol
-- "perkcooldownmanager": "PerkCooldownManager" | kind=code-symbol
-- "permission": "Permission" | kind=code-symbol
-- "placeholdercache": "PlaceholderCache" | kind=code-symbol
-- "pluginhook": "PluginHook" | kind=code-symbol
-- "policemanager": "PoliceManager" | kind=code-symbol
-- "profilemanager": "ProfileManager" | kind=code-symbol
-- "proxymanager": "ProxyManager" | kind=code-symbol
-- "publichome": "PublicHome" | kind=code-symbol
-- "pvpitemtype": "PvPItemType" | kind=code-symbol
-- "pvpswitcherstate": "PvPSwitcherState" | kind=code-symbol
-- "queuedplayer": "QueuedPlayer" | kind=code-symbol
-- "queueentry": "QueueEntry" | kind=code-symbol
-- "queuemanager": "QueueManager" | kind=code-symbol
-- "rankingmanager": "RankingManager" | kind=code-symbol
-- "relational": "Relational" | kind=code-symbol
-- "rematchmanager": "RematchManager" | kind=code-symbol
-- "reportdata": "ReportData" | kind=code-symbol
-- "return": "return" | kind=code-symbol
-- "roleflag": "RoleFlag" | kind=code-symbol
-- "rtpgui": "RtpGui" | kind=code-symbol
-- "runnable": "Runnable" | kind=code-symbol
-- "savedlocation": "SavedLocation" | kind=code-symbol
-- "scoreboard": "Scoreboard" | kind=code-symbol
-- "serverkitdata": "ServerKitData" | kind=code-symbol
-- "shardshopmanager": "ShardShopManager" | kind=code-symbol
-- "shardsmanager": "ShardsManager" | kind=code-symbol
-- "shopitem": "ShopItem" | kind=code-symbol
-- "slimeloader": "SlimeLoader" | kind=code-symbol
-- "slimeplugin": "SlimePlugin" | kind=code-symbol
-- "slimeworld": "SlimeWorld" | kind=code-symbol
-- "socialmanager": "SocialManager" | kind=code-symbol
-- "spamentry": "SpamEntry" | kind=code-symbol
-- "spectatedata": "SpectateData" | kind=code-symbol
-- "spectatemanager": "SpectateManager" | kind=code-symbol
-- "staffmanager": "StaffManager" | kind=code-symbol
+- "verify_pkinvaliditem_pkinvaliditem_pkinvaliditem": ".PKInvalidItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInvalidItem.java:L13 | neighbors=[PKInvalidItem]
+- "verify_pkinvaliditem_pkinvaliditem_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInvalidItem.java:L18 | neighbors=[PKInvalidItem]
+- "verify_pkinventorydefaultnotexistserror_pkinventorydefaultnotexistserror_pkinventorydefaultnotexistserror": ".PKInventoryDefaultNotExistsError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryDefaultNotExistsError.java:L13 | neighbors=[PKInventoryDefaultNotExistsError]
+- "verify_pkinventorydefaultnotexistserror_pkinventorydefaultnotexistserror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryDefaultNotExistsError.java:L18 | neighbors=[PKInventoryDefaultNotExistsError]
+- "verify_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror": ".PKInventoryInvalidKitError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidKitError.java:L15 | neighbors=[PKInventoryInvalidKitError]
+- "verify_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidKitError.java:L22 | neighbors=[PKInventoryInvalidKitError]
+- "verify_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror": ".PKInventoryInvalidSlotError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidSlotError.java:L15 | neighbors=[PKInventoryInvalidSlotError]
+- "verify_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidSlotError.java:L22 | neighbors=[PKInventoryInvalidSlotError]
+- "verify_pkinventorynotexistserror_pkinventorynotexistserror_pkinventorynotexistserror": ".PKInventoryNotExistsError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryNotExistsError.java:L15 | neighbors=[PKInventoryNotExistsError]
+- "verify_pkinventorynotexistserror_pkinventorynotexistserror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryNotExistsError.java:L22 | neighbors=[PKInventoryNotExistsError]
+- "verify_pkkitactionerror_pkkitactionerror_pkkitactionerror": ".PKKitActionError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitActionError.java:L15 | neighbors=[PKKitActionError]
+- "verify_pkkitactionerror_pkkitactionerror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitActionError.java:L22 | neighbors=[PKKitActionError]
+- "verify_pkkitdisplayitemerror_pkkitdisplayitemerror_pkkitdisplayitemerror": ".PKKitDisplayItemError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitDisplayItemError.java:L13 | neighbors=[PKKitDisplayItemError]
+- "verify_pkkitdisplayitemerror_pkkitdisplayitemerror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitDisplayItemError.java:L18 | neighbors=[PKKitDisplayItemError]
+- "verifymanager": "VerifyManager" | kind=code-symbol | neighbors=[PlayerKits2]
+- "version": "Version" | kind=code-symbol | neighbors=[NMSManager]
+- "versions_nmsmanager_nmsmanager_getattributes": ".getAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L321 | neighbors=[NMSManager]
+- "versions_nmsmanager_nmsmanager_getnbt": ".getNBT()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L217 | neighbors=[NMSManager]
+- "versions_version_version_addclass": ".addClass()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L15 | neighbors=[Version]
+- "versions_version_version_addmethod": ".addMethod()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L19 | neighbors=[Version]
+- "versions_version_version_getclassref": ".getClassRef()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L23 | neighbors=[Version]
+- "versions_version_version_getmethodref": ".getMethodRef()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L27 | neighbors=[Version]
+- "versions_version_version_version": ".Version()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L10 | neighbors=[Version]
+- "voteforwardconfig": "VoteForwardConfig" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "votepartycache": "VotePartyCache" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "voteredismanager": "VoteRedisManager" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "websocketclient": "WebSocketClient" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "world": "World" | kind=code-symbol | neighbors=[PinataConfigManager.java]
+- "abstractinventory": "AbstractInventory" | kind=code-symbol
+- "action": "Action" | kind=code-symbol
+- "actionmanager": "ActionManager" | kind=code-symbol
+- "activematch": "ActiveMatch" | kind=code-symbol
+- "activeprompt": "ActivePrompt" | kind=code-symbol
+- "afkmanager": "AFKManager" | kind=code-symbol
+- "afkregion": "AFKRegion" | kind=code-symbol
+- "afkzonemanager": "AFKZoneManager" | kind=code-symbol
+- "arenatemplate": "ArenaTemplate" | kind=code-symbol
+- "armorstand": "ArmorStand" | kind=code-symbol
+- "auditmanager": "AuditManager" | kind=code-symbol
+- "basecommand": "BaseCommand" | kind=code-symbol
 
 ## Instructions
 
