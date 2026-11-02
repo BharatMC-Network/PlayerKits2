@@ -45,3 +45,15 @@ The BharatMC ecosystem consists of multiple independently maintained repositorie
    Or navigate to the respective directory and commit/push using standard semantic messages (`feat:`, `fix:`, `docs:`, `chore:`).
 3. **Rebase Before Force:**
    Always use `git pull --rebase` if remote commits have been merged by other team members, avoiding broken history.
+
+---
+
+## Mandatory Task Completion Checklist
+Before presenting the final response of ANY turn where code, configs, or documents were modified:
+1. **Verify Build / Health:** Ensure project compiles, tests pass, and sanity checks succeed.
+2. **Execute Multi-Repo Auto-Push:**
+   Run:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File "D:\BharatMC\BharatMC V5.0\scripts\sync_all_repos.ps1" -CommitMessage "<descriptive message>"
+   ```
+3. **Confirm Clean State:** Never conclude a turn or declare work done while uncommitted or unpushed changes exist on disk.
