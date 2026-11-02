@@ -1,0 +1,1 @@
+{"nodes":[{"id":"check_redis_clients","label":"check_redis_clients.py","file_type":"code","source_file":"check_redis_clients.py","source_location":"L1"}],"edges":[{"source":"check_redis_clients","target":"paramiko","relation":"imports","confidence":"EXTRACTED","source_file":"check_redis_clients.py","source_location":"L1","weight":1}]}

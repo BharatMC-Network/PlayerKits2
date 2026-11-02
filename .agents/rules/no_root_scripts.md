@@ -7,3 +7,4 @@
    - `<appDataDir>\brain\<conversation-id>\scratch\` (agent scratch dir).
 3. If temporary scripts are created inside subprojects (like `bmc/backend/scratch/`), keep them inside dedicated `scratch/` or `temp/` folders and never directly in project root folders.
 4. Clean up disposable one-off verification scripts when done if they are no longer needed, or keep them neatly organized inside `scripts/temp/`.
+
