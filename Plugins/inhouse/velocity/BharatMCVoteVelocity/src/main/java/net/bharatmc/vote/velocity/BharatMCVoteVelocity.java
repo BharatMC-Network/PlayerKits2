@@ -323,7 +323,7 @@ public class BharatMCVoteVelocity {
     }
 
     public void broadcastVote(String username, String serviceName) {
-        if (config == null) return;
+        if (config == null || !config.voteBroadcastEnabled) return;
         String template = config.voteBroadcastMessage;
         if (template == null || template.trim().isEmpty()) {
             template = "&a&lVOTE &8» &e{player} &7has cast a vote on &b{service}&7. &dVote Party Progress: {voteparty_votes}/{voteparty_target}";
@@ -511,6 +511,7 @@ public class BharatMCVoteVelocity {
         }
 
         cfg.seenServices = parseCsvSet(values.getOrDefault("seen-services", ""));
+        cfg.voteBroadcastEnabled = Boolean.parseBoolean(values.getOrDefault("vote-broadcast-enabled", "true"));
         cfg.voteBroadcastMessage = values.getOrDefault("vote-broadcast-message", cfg.voteBroadcastMessage);
         cfg.voteUrl = values.getOrDefault("vote-url", cfg.voteUrl);
         cfg.redisHost = values.getOrDefault("redis.host", values.getOrDefault("redis-host", "157.15.98.189"));
@@ -640,6 +641,7 @@ public class BharatMCVoteVelocity {
         public int retryAttempts;
         public long retryDelayMs;
         public Set<String> seenServices;
+        public boolean voteBroadcastEnabled = true;
         public String voteBroadcastMessage;
         public String voteUrl;
         public String redisHost = "157.15.98.189";
@@ -656,7 +658,8 @@ public class BharatMCVoteVelocity {
             c.retryAttempts = 0;
             c.retryDelayMs = 1000;
             c.seenServices = new LinkedHashSet<>();
-            c.voteBroadcastMessage = "&a&lVOTE: &e{player} &7just voted on &b{service}&7! &d/vote";
+            c.voteBroadcastEnabled = true;
+            c.voteBroadcastMessage = "&a&lVOTE &8» &e{player} &7has cast a vote on &b{service}&7. &dVote Party Progress: {voteparty_votes}/{voteparty_target}";
             c.voteUrl = "https://bharatmc.net/vote";
             return c;
         }

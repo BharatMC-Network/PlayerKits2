@@ -23,6 +23,9 @@ retry-delay-ms: 1000
 # The plugin will append newly detected serviceName values here when votes arrive.
 seen-services: ""
 
+# Whether to broadcast vote announcement across the proxy network
+vote-broadcast-enabled: true
+
 # Message to broadcast when a vote is received
-# Placeholders: {player}, {service}
+# Placeholders: {player}, {service}, {voteparty_votes}, {voteparty_target}
 vote-broadcast-message: "&a&lVOTE &8» &e{player} &7has cast a vote on &b{service}&7. &dVote Party Progress: {voteparty_votes}/{voteparty_target}"
