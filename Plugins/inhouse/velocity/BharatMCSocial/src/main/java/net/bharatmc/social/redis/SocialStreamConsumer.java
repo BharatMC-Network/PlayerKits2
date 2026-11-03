@@ -147,6 +147,10 @@ public class SocialStreamConsumer {
             ack(cmds, streamKey, msg.getId());
             totalAcked.incrementAndGet();
             handleDmDelivery(env, msg.getBody());
+        } else if ("DISCORD_LINKED".equalsIgnoreCase(env.eventType)) {
+            ack(cmds, streamKey, msg.getId());
+            totalAcked.incrementAndGet();
+            handleDiscordLinkedNotification(env, msg.getBody());
         } else {
             totalNonFoundation.incrementAndGet();
         }
@@ -191,6 +195,51 @@ public class SocialStreamConsumer {
             }
         } catch (Exception ex) {
             logger.error("[SocialStreamConsumer] Failed to deliver incoming DM: {}", ex.getMessage());
+        }
+    }
+
+    private void handleDiscordLinkedNotification(SocialEventEnvelope env, java.util.Map<String, String> body) {
+        try {
+            com.velocitypowered.api.proxy.Player player = null;
+
+            // 1. Try finding online player by UUID if provided
+            if (env.targetUuid != null && !env.targetUuid.isBlank()) {
+                try {
+                    java.util.UUID u = java.util.UUID.fromString(env.targetUuid);
+                    player = plugin.getServer().getPlayer(u).orElse(null);
+                } catch (Exception ignored) {}
+            }
+
+            // 2. Fall back to finding online player by username
+            if (player == null) {
+                String username = body.get("username");
+                if (username != null && !username.isBlank()) {
+                    player = plugin.getServer().getPlayer(username).orElse(null);
+                }
+            }
+
+            // If player is not connected to this proxy instance, nothing to display here
+            if (player == null) return;
+
+            String discordTag = body.getOrDefault("discord_username", "Discord");
+            if (discordTag.isBlank()) {
+                discordTag = "Discord";
+            }
+
+            net.kyori.adventure.text.Component message = net.kyori.adventure.text.Component.text()
+                .append(net.kyori.adventure.text.Component.text("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n", net.kyori.adventure.text.format.NamedTextColor.DARK_GRAY))
+                .append(net.kyori.adventure.text.Component.text("           BHARATMC DISCORD LINK\n\n", net.kyori.adventure.text.format.NamedTextColor.GOLD, net.kyori.adventure.text.format.TextDecoration.BOLD))
+                .append(net.kyori.adventure.text.Component.text("✅ Your account was successfully linked to ", net.kyori.adventure.text.format.NamedTextColor.GREEN))
+                .append(net.kyori.adventure.text.Component.text(discordTag, net.kyori.adventure.text.format.NamedTextColor.AQUA, net.kyori.adventure.text.format.TextDecoration.BOLD))
+                .append(net.kyori.adventure.text.Component.text("!\n", net.kyori.adventure.text.format.NamedTextColor.GREEN))
+                .append(net.kyori.adventure.text.Component.text("You now have access to verified member perks and Discord sync.", net.kyori.adventure.text.format.NamedTextColor.GRAY))
+                .append(net.kyori.adventure.text.Component.text("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n", net.kyori.adventure.text.format.NamedTextColor.DARK_GRAY))
+                .build();
+
+            player.sendMessage(message);
+            logger.info("[SocialStreamConsumer] 🔗 Sent in-game link success notification to {}", player.getUsername());
+        } catch (Exception ex) {
+            logger.error("[SocialStreamConsumer] Failed to deliver link notification: {}", ex.getMessage());
         }
     }
 

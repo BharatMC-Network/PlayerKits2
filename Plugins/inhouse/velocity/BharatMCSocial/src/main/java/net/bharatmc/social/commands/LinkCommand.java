@@ -28,37 +28,47 @@ public class LinkCommand implements SimpleCommand {
             return;
         }
 
-        player.sendMessage(Component.text("⏳ Generating your Discord link code...", NamedTextColor.GRAY));
+        player.sendMessage(Component.text("⏳ Checking account status and generating your link code...", NamedTextColor.GRAY));
 
-        // Direct Redis execution — no HTTP overhead or REST requests needed!
-        plugin.getServer().getScheduler().buildTask(plugin, () -> {
-            try {
-                String code = plugin.getRedisManager().withConnection(cmds -> {
-                    String userKey = "bmc:link:user:" + player.getUsername().toLowerCase();
-                    String existing = cmds.get(userKey);
-                    if (existing != null) {
-                        return existing;
+        plugin.getApiClient().generateLinkCode(player.getUsername(), player.getUniqueId())
+            .thenAccept(res -> {
+                if (res == null || !res.has("success") || !res.get("success").getAsBoolean()) {
+                    String msg = (res != null && res.has("message")) ? res.get("message").getAsString() : "Internal server error";
+                    plugin.getLogger().warn("Failed to generate link code for {}: {}", player.getUsername(), msg);
+                    player.sendMessage(Component.text("❌ Failed to generate link code: " + msg, NamedTextColor.RED));
+                    return;
+                }
+
+                // If player is already linked, notify them clearly without issuing a new code
+                if (res.has("alreadyLinked") && res.get("alreadyLinked").getAsBoolean()) {
+                    String discordTag = "Unknown";
+                    if (res.has("data") && res.getAsJsonObject("data").has("discordUsername")) {
+                        discordTag = res.getAsJsonObject("data").get("discordUsername").getAsString();
                     }
 
-                    // Generate a 6-character code
-                    String chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-                    StringBuilder sb = new StringBuilder("BMC-");
-                    java.security.SecureRandom rng = new java.security.SecureRandom();
-                    for (int i = 0; i < 6; i++) {
-                        sb.append(chars.charAt(rng.nextInt(chars.length())));
-                    }
-                    String newCode = sb.toString();
+                    player.sendMessage(Component.text()
+                        .append(Component.text("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n", NamedTextColor.DARK_GRAY))
+                        .append(Component.text("           BHARATMC DISCORD LINK\n\n", NamedTextColor.GOLD, TextDecoration.BOLD))
+                        .append(Component.text("ℹ️ Your Minecraft account is already linked to Discord!\n", NamedTextColor.YELLOW))
+                        .append(Component.text("Linked Discord: ", NamedTextColor.GRAY))
+                        .append(Component.text(discordTag, NamedTextColor.AQUA, TextDecoration.BOLD))
+                        .append(Component.text("\n\nTo unlink your account, run ", NamedTextColor.GRAY))
+                        .append(Component.text("/unlink", NamedTextColor.WHITE, TextDecoration.BOLD))
+                        .append(Component.text(" in the BharatMC Discord server.", NamedTextColor.GRAY))
+                        .append(Component.text("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n", NamedTextColor.DARK_GRAY))
+                        .build()
+                    );
+                    return;
+                }
 
-                    com.google.gson.JsonObject payload = new com.google.gson.JsonObject();
-                    payload.addProperty("username", player.getUsername());
-                    payload.addProperty("uuid", player.getUniqueId().toString());
-                    payload.addProperty("createdAt", System.currentTimeMillis());
+                String code = res.has("code") ? res.get("code").getAsString() : null;
+                if (code == null) {
+                    player.sendMessage(Component.text("❌ Received invalid code from authentication server.", NamedTextColor.RED));
+                    return;
+                }
 
-                    // Store code in Redis with 5 minute TTL (300 seconds)
-                    cmds.setex("bmc:link:code:" + newCode, 300, payload.toString());
-                    cmds.setex(userKey, 300, newCode);
-                    return newCode;
-                });
+                int expirySeconds = res.has("expiresInSeconds") ? res.get("expiresInSeconds").getAsInt() : 300;
+                int expiryMinutes = Math.max(1, expirySeconds / 60);
 
                 Component copyableCode = Component.text(code, NamedTextColor.YELLOW, TextDecoration.BOLD)
                     .hoverEvent(HoverEvent.showText(Component.text("Click to copy link code", NamedTextColor.GRAY)))
@@ -79,15 +89,16 @@ public class LinkCommand implements SimpleCommand {
                     .append(Component.text("/link code:" + code, NamedTextColor.AQUA, TextDecoration.BOLD)
                         .clickEvent(ClickEvent.copyToClipboard("/link code:" + code))
                         .hoverEvent(HoverEvent.showText(Component.text("Click to copy command", NamedTextColor.GRAY))))
-                    .append(Component.text("\n\n⏳ This code will expire in 5 minutes.", NamedTextColor.DARK_GRAY, TextDecoration.ITALIC))
+                    .append(Component.text("\n\n⏳ This code will expire in " + expiryMinutes + " minutes.", NamedTextColor.DARK_GRAY, TextDecoration.ITALIC))
                     .append(Component.text("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n", NamedTextColor.DARK_GRAY))
                     .build()
                 );
-            } catch (Exception e) {
-                plugin.getLogger().error("Failed to generate link code via Redis: " + e.getMessage());
-                player.sendMessage(Component.text("❌ Failed to generate link code. Please try again later.", NamedTextColor.RED));
-            }
-        }).schedule();
+            })
+            .exceptionally(ex -> {
+                plugin.getLogger().error("Error calling backend /internal/link/generate-code: {}", ex.getMessage());
+                player.sendMessage(Component.text("❌ Authentication service timeout. Please try again later.", NamedTextColor.RED));
+                return null;
+            });
     }
 
     @Override
