@@ -19,8 +19,11 @@ general:
 
 # ─── Messages (/msg /r) ────────────────────────────────────────
 msg:
+  format:             "&8[&bDM&8] &7{sender}&8: &f{message}"
   format-receive:     "&8[&bDM&8] &7{sender} &f→ &7{receiver}&8: &f{message}"
   format-sent:        "&8[&bDM → {receiver}&8] &f{message}"
+  sent-format:        "&8[&bDM → {receiver}&8] &f{message}"
+  received-notify-web: "&bNaya message &f{sender} &7[Web] &bse"
   reply-format:       "&8[&bDM&8] &7{sender}&8: &f{message}"
   self:               "&cAap khud ko message nahi bhej sakte."
   no-reply:           "&cAapke paas reply karne ke liye koi nahi hai!"
