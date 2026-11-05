@@ -17,8 +17,11 @@ general:
 
 # ─── Messages (/msg /r) ────────────────────────────────────────
 msg:
+  format:             "&8[&bDM&8] &7{sender}&8: &f{message}"
   format-receive:     "&8[&bDM&8] &7{sender} &f→ &7{receiver}&8: &f{message}"
   format-sent:        "&8[&bDM → {receiver}&8] &f{message}"
+  sent-format:        "&8[&bDM → {receiver}&8] &f{message}"
+  received-notify-web: "&bNew message from &f{sender} &7[Web]"
   reply-format:       "&8[&bDM&8] &7{sender}&8: &f{message}"
   self:               "&cYou cannot message yourself."
   no-reply:           "&cYou have no one to reply to!"

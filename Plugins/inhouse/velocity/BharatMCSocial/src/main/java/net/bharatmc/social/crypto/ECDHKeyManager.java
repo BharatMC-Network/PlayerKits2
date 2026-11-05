@@ -109,6 +109,44 @@ public class ECDHKeyManager {
      *
      * @return EncryptedMessage with base64 ciphertext, iv, authTag, or null on failure
      */
+    /**
+     * Encrypt a message using deterministic Channel AES-256-GCM.
+     * Interoperable with Web frontend crypto.subtle.
+     */
+    public EncryptedMessage encryptChannel(UUID senderUuid, UUID recipientUuid, String plaintext) {
+        if (senderUuid == null || recipientUuid == null || plaintext == null) return null;
+        try {
+            String[] uuids = new String[]{senderUuid.toString().toLowerCase(), recipientUuid.toString().toLowerCase()};
+            Arrays.sort(uuids);
+            String convId = String.join(":", uuids);
+
+            MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
+            byte[] channelAesKey = sha256.digest(("BharatMC-SocialKey-2026:" + convId).getBytes("UTF-8"));
+
+            byte[] iv = new byte[GCM_IV_LENGTH];
+            new SecureRandom().nextBytes(iv);
+
+            Cipher cipher = Cipher.getInstance(CIPHER_ALGORITHM);
+            GCMParameterSpec gcmSpec = new GCMParameterSpec(GCM_TAG_LENGTH, iv);
+            SecretKeySpec aesSpec = new SecretKeySpec(channelAesKey, "AES");
+            cipher.init(Cipher.ENCRYPT_MODE, aesSpec, gcmSpec);
+
+            byte[] ciphertextWithTag = cipher.doFinal(plaintext.getBytes("UTF-8"));
+            int tagLen = GCM_TAG_LENGTH / 8;
+            byte[] ciphertext = Arrays.copyOf(ciphertextWithTag, ciphertextWithTag.length - tagLen);
+            byte[] authTag = Arrays.copyOfRange(ciphertextWithTag, ciphertextWithTag.length - tagLen, ciphertextWithTag.length);
+
+            return new EncryptedMessage(
+                Base64.getEncoder().encodeToString(ciphertext),
+                Base64.getEncoder().encodeToString(iv),
+                Base64.getEncoder().encodeToString(authTag)
+            );
+        } catch (Exception e) {
+            logger.error("❌ Channel Encryption failed: " + e.getMessage(), e);
+            return null;
+        }
+    }
+
     public EncryptedMessage encrypt(UUID senderUuid, UUID recipientUuid, String plaintext) {
         try {
             KeyPair senderKP = getOrGenerateKeyPair(senderUuid);

@@ -112,14 +112,30 @@ public class MessageRouter {
                 offlineUuid = BharatLoginAPI.get().getPlayerUUID(recipientName);
             }
             if (offlineUuid != null) {
-                apiClient.sendMail(senderUuid, senderName, offlineUuid, plaintext)
+                final UUID destUuid = offlineUuid;
+                EncryptedMessage channelPayload = keyManager.encryptChannel(senderUuid, destUuid, plaintext);
+                if (channelPayload == null) channelPayload = createFallbackEncryption(plaintext);
+                String serverContext = sender.getCurrentServer().map(s -> s.getServerInfo().getName()).orElse("Lobby");
+                
+                // Send real-time Web DM so the web user receives the message instantly
+                apiClient.sendEncryptedMessage(senderUuid, senderName, destUuid, recipientName, channelPayload, channelPayload, serverContext);
+
+                // Also record in mail inbox for offline persistence
+                apiClient.sendMail(senderUuid, senderName, destUuid, plaintext)
                     .thenAccept(ok -> {
-                        if (ok) {
-                            sendChat(sender, plugin.getLang().raw("msg.offline-fallback", "{player}", recipientName));
-                        } else {
-                            sendChat(sender, plugin.getLang().raw("general.no-player", "{player}", recipientName));
-                        }
+                        Component toSenderMsg = plugin.getLang().raw("msg.format-sent",
+                            "{receiver}", recipientName,
+                            "{message}", plaintext);
+                        sendChat(sender, toSenderMsg);
+                        sendChat(sender, plugin.getLang().raw("msg.offline-fallback", "{player}", recipientName));
                     });
+
+                // Track for /r
+                lastSenders.put(destUuid, senderUuid);
+                lastSenderNames.put(destUuid, senderName);
+                lastSenders.put(senderUuid, destUuid);
+                lastSenderNames.put(senderUuid, recipientName);
+                lastMessageTime.put(senderUuid, System.currentTimeMillis());
                 return;
             }
 
@@ -154,14 +170,12 @@ public class MessageRouter {
                 keyManager.cacheRemotePublicKey(finalRecipientUuid, keys.get("game_public_key").getAsString());
             }
 
-            // Encrypt with GAME key if available
-            EncryptedMessage gameEncrypted = hasKeys ? keyManager.encrypt(senderUuid, finalRecipientUuid, plaintext) : null;
+            // Encrypt with Standard Channel AES-256-GCM key (shared seamlessly with Web & In-Game)
+            EncryptedMessage channelEnc = keyManager.encryptChannel(senderUuid, finalRecipientUuid, plaintext);
+            EncryptedMessage gameEncrypted = channelEnc != null ? channelEnc : (hasKeys ? keyManager.encrypt(senderUuid, finalRecipientUuid, plaintext) : null);
+            EncryptedMessage webEncrypted = channelEnc != null ? channelEnc : null;
 
-            // Encrypt with WEB key (if available)
-            EncryptedMessage webEncrypted = null;
-            if (hasKeys && keys.has("web_public_key") && !keys.get("web_public_key").isJsonNull()) {
-                // We need sender's keypair to derive shared secret with recipient's web key
-                // Cache the web key temporarily for this
+            if (webEncrypted == null && hasKeys && keys.has("web_public_key") && !keys.get("web_public_key").isJsonNull()) {
                 UUID tempWebUuid = UUID.nameUUIDFromBytes(("web:" + finalRecipientUuid).getBytes());
                 keyManager.cacheRemotePublicKey(tempWebUuid, keys.get("web_public_key").getAsString());
                 webEncrypted = keyManager.encrypt(senderUuid, tempWebUuid, plaintext);
