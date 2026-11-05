@@ -159,8 +159,54 @@ public class ECDHKeyManager {
 
     /**
      * Decrypt a message received for this player.
+     * Supports:
+     * 1. Direct/Channel AES-256-GCM (SHA-256("BharatMC-SocialKey-2026:" + convId))
+     * 2. Ephemeral ECDH shared secret
+     * 3. Fallback plaintext base64 (IV/Tag = AAAAAAAAAAAAAAAA)
      */
     public String decrypt(UUID recipientUuid, UUID senderUuid, String ciphertextB64, String ivB64, String authTagB64) {
+        if (ciphertextB64 == null) return null;
+
+        // 1. Fallback unencrypted check
+        if ("AAAAAAAAAAAAAAAA".equals(ivB64) || "AAAAAAAAAAAAAAAA".equals(authTagB64)) {
+            try {
+                return new String(Base64.getDecoder().decode(ciphertextB64), "UTF-8");
+            } catch (Exception ignored) {
+                return ciphertextB64;
+            }
+        }
+
+        // 2. Try Standard Channel AES-256-GCM key derived from conversation UUID pair
+        if (recipientUuid != null && senderUuid != null && ivB64 != null && authTagB64 != null) {
+            try {
+                String[] uuids = new String[]{recipientUuid.toString().toLowerCase(), senderUuid.toString().toLowerCase()};
+                Arrays.sort(uuids);
+                String convId = String.join(":", uuids);
+
+                MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
+                byte[] channelAesKey = sha256.digest(("BharatMC-SocialKey-2026:" + convId).getBytes("UTF-8"));
+
+                byte[] ciphertext = Base64.getDecoder().decode(ciphertextB64);
+                byte[] iv = Base64.getDecoder().decode(ivB64);
+                byte[] authTag = Base64.getDecoder().decode(authTagB64);
+
+                byte[] ciphertextWithTag = new byte[ciphertext.length + authTag.length];
+                System.arraycopy(ciphertext, 0, ciphertextWithTag, 0, ciphertext.length);
+                System.arraycopy(authTag, 0, ciphertextWithTag, ciphertext.length, authTag.length);
+
+                Cipher cipher = Cipher.getInstance(CIPHER_ALGORITHM);
+                GCMParameterSpec gcmSpec = new GCMParameterSpec(GCM_TAG_LENGTH, iv);
+                SecretKeySpec aesSpec = new SecretKeySpec(channelAesKey, "AES");
+                cipher.init(Cipher.DECRYPT_MODE, aesSpec, gcmSpec);
+
+                byte[] plaintext = cipher.doFinal(ciphertextWithTag);
+                return new String(plaintext, "UTF-8");
+            } catch (Exception ignored) {
+                // Channel AES failed, fall through to ECDH attempt
+            }
+        }
+
+        // 3. Try ECDH if sender public key exists
         try {
             KeyPair recipientKP = getOrGenerateKeyPair(recipientUuid);
             PublicKey senderPub = publicKeyCache.get(senderUuid);
@@ -169,7 +215,6 @@ public class ECDHKeyManager {
                 return null;
             }
 
-            // ECDH
             KeyAgreement ka = KeyAgreement.getInstance(AGREEMENT_ALGORITHM);
             ka.init(recipientKP.getPrivate());
             ka.doPhase(senderPub, true);
@@ -180,7 +225,6 @@ public class ECDHKeyManager {
             byte[] iv = Base64.getDecoder().decode(ivB64);
             byte[] authTag = Base64.getDecoder().decode(authTagB64);
 
-            // Reassemble ciphertext + tag
             byte[] ciphertextWithTag = new byte[ciphertext.length + authTag.length];
             System.arraycopy(ciphertext, 0, ciphertextWithTag, 0, ciphertext.length);
             System.arraycopy(authTag, 0, ciphertextWithTag, ciphertext.length, authTag.length);
@@ -193,11 +237,7 @@ public class ECDHKeyManager {
             byte[] plaintext = cipher.doFinal(ciphertextWithTag);
             return new String(plaintext, "UTF-8");
 
-        } catch (AEADBadTagException e) {
-            logger.warn("⚠️ Message integrity check failed — possible tampering for player " + recipientUuid);
-            return null;
         } catch (Exception e) {
-            logger.error("❌ Decryption failed: " + e.getMessage(), e);
             return null;
         }
     }
