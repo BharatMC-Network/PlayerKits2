@@ -42,6 +42,14 @@ This workspace is structured as a dual-repository architecture. You must NEVER m
 
 ---
 
+### C. Continuous Remote Git Synchronization
+- After EVERY task, fix, or deployment:
+  1. **Commit and push** all modified code within the relevant repository or submodule (e.g. `bmc`) to its remote (`origin/main`).
+  2. **Immediately update the parent repository pointer** (`git add bmc && git commit -m "chore(submodule): update bmc pointer to <hash>" && git push origin BharatMC`).
+  3. Verify that both working trees are clean and up to date with their respective remote branches.
+
+---
+
 ## 2. STRICT RULE: Minecraft Plugins Deployment
 - **NEVER attempt to deploy `.jar` files or plugin code directly to the VPS via SSH / SFTP.**
 - **Minecraft Game Servers (Spigot, Paper, Velocity, Pterodactyl)** are managed separately by the user.
