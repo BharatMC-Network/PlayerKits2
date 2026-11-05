@@ -1,8 +1,18 @@
-# JAR Deployment Rule
+# Infrastructure Architecture & Deployment Boundaries Rule
 
-CRITICAL RESTRICTION:
-- NEVER upload, scp, sftp, copy, or deploy compiled plugin JAR files (or mod JARs) to any VPS, remote server, or production container.
-- Deployment and uploading of JARs to servers/VPS is STRICTLY the user's responsibility.
-- Only compile and save build artifacts locally in `D:\BharatMC\BharatMC V5.0\build_artifacts\`.
-- Never touch remote proxy or server plugin directories.
+## Server Architecture Separation:
+1. **Web & Database VPS (`157.15.98.189`)**:
+   - Host website frontend (`bmc-frontend`), backend APIs (`bmc-backend`), PostgreSQL database (`bharatmc_main`), and Redis.
+   - Frontend path: `/var/www/bharatmc-backend/frontend`
+   - Backend path: `/var/www/bharatmc-backend/backend`
+   - Only web/backend code deployment, PM2 reloads, and DB queries happen here.
+   - **NO Minecraft servers or Velocity proxy run on this VPS.**
 
+2. **Velocity Proxy & Game Servers VPS (Completely Separate Machine)**:
+   - Velocity proxy, Paper game nodes, and Minecraft plugin JARs run on a completely **SEPARATE** VPS.
+   - NEVER touch, search, deploy, or attempt to run Velocity/Minecraft commands on the Web/DB VPS (`157.15.98.189`).
+
+## JAR Build & Deployment Restriction:
+- **ALL Minecraft/Velocity plugin JARs must ONLY be compiled locally** on the local developer machine or via GitHub Actions.
+- Build artifacts MUST strictly be saved into: `D:\BharatMC\BharatMC V5.0\build_artifacts\`.
+- **NEVER** attempt to scp, copy, or deploy plugin JARs to any remote server or VPS. Proxy and game JAR deployment is STRICTLY the user's manual responsibility.
