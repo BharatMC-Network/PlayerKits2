@@ -120,15 +120,27 @@ public class MessageRouter {
                 // Send real-time Web DM so the web user receives the message instantly
                 apiClient.sendEncryptedMessage(senderUuid, senderName, destUuid, recipientName, channelPayload, channelPayload, serverContext);
 
-                // Also record in mail inbox for offline persistence
-                apiClient.sendMail(senderUuid, senderName, destUuid, plaintext)
-                    .thenAccept(ok -> {
-                        Component toSenderMsg = plugin.getLang().raw("msg.format-sent",
-                            "{receiver}", recipientName,
-                            "{message}", plaintext);
-                        sendChat(sender, toSenderMsg);
-                        sendChat(sender, plugin.getLang().raw("msg.offline-fallback", "{player}", recipientName));
-                    });
+                // Check if the recipient is online on the Website (separate Redis hash `network:web_online`)
+                boolean isWebOnline = plugin.getRedisManager() != null
+                        && plugin.getRedisManager().isPlayerWebOnline(recipientName, destUuid);
+
+                if (isWebOnline) {
+                    // Recipient is online on Website — delivered live, do NOT send offline mail
+                    Component toSenderMsg = plugin.getLang().raw("msg.format-sent",
+                        "{receiver}", recipientName + " §7[§aWeb§7]",
+                        "{message}", plaintext);
+                    sendChat(sender, toSenderMsg);
+                } else {
+                    // Recipient is offline in-game AND offline on Web (or check API fallback) — record in mail inbox
+                    apiClient.sendMail(senderUuid, senderName, destUuid, plaintext)
+                        .thenAccept(ok -> {
+                            Component toSenderMsg = plugin.getLang().raw("msg.format-sent",
+                                "{receiver}", recipientName,
+                                "{message}", plaintext);
+                            sendChat(sender, toSenderMsg);
+                            sendChat(sender, plugin.getLang().raw("msg.offline-fallback", "{player}", recipientName));
+                        });
+                }
 
                 // Track for /r
                 lastSenders.put(destUuid, senderUuid);
@@ -146,14 +158,41 @@ public class MessageRouter {
                     return;
                 }
                 UUID resolvedUuid = UUID.fromString(playerData.get("uuid").getAsString());
-                apiClient.sendMail(senderUuid, senderName, resolvedUuid, plaintext)
-                    .thenAccept(ok -> {
-                        if (ok) {
-                            sendChat(sender, plugin.getLang().raw("msg.offline-fallback", "{player}", recipientName));
-                        } else {
-                            sendChat(sender, plugin.getLang().raw("general.no-player", "{player}", recipientName));
-                        }
-                    });
+                EncryptedMessage channelPayload = keyManager.encryptChannel(senderUuid, resolvedUuid, plaintext);
+                if (channelPayload == null) channelPayload = createFallbackEncryption(plaintext);
+                String serverContext = sender.getCurrentServer().map(s -> s.getServerInfo().getName()).orElse("Lobby");
+
+                // Always send encrypted DM so web conversations stay synced
+                apiClient.sendEncryptedMessage(senderUuid, senderName, resolvedUuid, recipientName, channelPayload, channelPayload, serverContext);
+
+                boolean isWebOnline = plugin.getRedisManager() != null
+                        && plugin.getRedisManager().isPlayerWebOnline(recipientName, resolvedUuid);
+
+                if (isWebOnline) {
+                    Component toSenderMsg = plugin.getLang().raw("msg.format-sent",
+                        "{receiver}", recipientName + " §7[§aWeb§7]",
+                        "{message}", plaintext);
+                    sendChat(sender, toSenderMsg);
+                } else {
+                    apiClient.sendMail(senderUuid, senderName, resolvedUuid, plaintext)
+                        .thenAccept(ok -> {
+                            if (ok) {
+                                Component toSenderMsg = plugin.getLang().raw("msg.format-sent",
+                                    "{receiver}", recipientName,
+                                    "{message}", plaintext);
+                                sendChat(sender, toSenderMsg);
+                                sendChat(sender, plugin.getLang().raw("msg.offline-fallback", "{player}", recipientName));
+                            } else {
+                                sendChat(sender, plugin.getLang().raw("general.no-player", "{player}", recipientName));
+                            }
+                        });
+                }
+
+                lastSenders.put(resolvedUuid, senderUuid);
+                lastSenderNames.put(resolvedUuid, senderName);
+                lastSenders.put(senderUuid, resolvedUuid);
+                lastSenderNames.put(senderUuid, recipientName);
+                lastMessageTime.put(senderUuid, System.currentTimeMillis());
             });
             return;
         }

@@ -242,6 +242,17 @@ public class SocialApiClient {
 
     // ── Status ────────────────────────────────────────────────
 
+    public CompletableFuture<JsonObject> getPlayerStatus(UUID uuid) {
+        return get("/social/status/" + uuid)
+                .thenApply(resp -> {
+                    if (resp.statusCode() == 200) {
+                        return gson.fromJson(resp.body(), JsonObject.class);
+                    }
+                    return null;
+                })
+                .exceptionally(e -> null);
+    }
+
     public CompletableFuture<Boolean> updateStatus(UUID uuid, String username, boolean online, String server) {
         JsonObject body = new JsonObject();
         body.addProperty("uuid", uuid.toString());

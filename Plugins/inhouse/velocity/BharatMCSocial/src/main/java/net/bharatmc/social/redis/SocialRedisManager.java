@@ -98,6 +98,39 @@ public class SocialRedisManager {
         }
     }
 
+    /**
+     * Checks if a player is currently online on the BharatMC Website (within 15 minutes).
+     * Reads from separate Redis hashes (`network:web_online` / `network:web_online_uuid`)
+     * so game and web presence never overwrite each other.
+     */
+    public boolean isPlayerWebOnline(String username, UUID uuid) {
+        if (closed || !BharatLoginAPI.isAvailable()) return false;
+        try {
+            return Boolean.TRUE.equals(withConnection(cmds -> {
+                long cutoffMs = System.currentTimeMillis() - (15L * 60L * 1000L);
+                if (username != null && !username.isEmpty()) {
+                    String tsStr = cmds.hget("network:web_online", username.toLowerCase());
+                    if (tsStr != null) {
+                        try {
+                            if (Long.parseLong(tsStr) >= cutoffMs) return true;
+                        } catch (NumberFormatException ignored) {}
+                    }
+                }
+                if (uuid != null) {
+                    String tsStr = cmds.hget("network:web_online_uuid", uuid.toString().toLowerCase());
+                    if (tsStr != null) {
+                        try {
+                            if (Long.parseLong(tsStr) >= cutoffMs) return true;
+                        } catch (NumberFormatException ignored) {}
+                    }
+                }
+                return false;
+            }));
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public void shutdown() {
         closed = true;
         logger.info("[SocialRedisManager] Released (managed by BharatLogin)");

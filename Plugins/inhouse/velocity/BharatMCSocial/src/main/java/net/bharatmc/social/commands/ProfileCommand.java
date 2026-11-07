@@ -23,7 +23,7 @@ public class ProfileCommand implements SimpleCommand {
         sender.sendMessage(plugin.getLang().raw("profile.title", "{player}", targetName));
         sender.sendMessage(plugin.getLang().get("profile.header"));
 
-        // Check if online
+        // Check if online in-game or on Website
         plugin.getServer().getPlayer(targetName).ifPresentOrElse(target -> {
             String server = target.getCurrentServer().map(s -> s.getServerInfo().getName()).orElse(plugin.getLang().str("general.unknown-server"));
             boolean dnd = plugin.getMessageRouter().isDnd(target.getUniqueId());
@@ -32,8 +32,16 @@ public class ProfileCommand implements SimpleCommand {
             sender.sendMessage(plugin.getLang().raw("profile.action-msg", "{player}", targetName));
             sender.sendMessage(plugin.getLang().raw("profile.action-add", "{player}", targetName));
         }, () -> {
-            sender.sendMessage(plugin.getLang().get("profile.status-offline"));
-            sender.sendMessage(plugin.getLang().raw("profile.action-mail", "{player}", targetName));
+            boolean isWebOnline = plugin.getRedisManager() != null
+                    && plugin.getRedisManager().isPlayerWebOnline(targetName, null);
+            if (isWebOnline) {
+                sender.sendMessage(plugin.getLang().raw("profile.status-online", "{server}", "WEB", "{dnd}", ""));
+                sender.sendMessage(plugin.getLang().raw("profile.action-msg", "{player}", targetName));
+                sender.sendMessage(plugin.getLang().raw("profile.action-add", "{player}", targetName));
+            } else {
+                sender.sendMessage(plugin.getLang().get("profile.status-offline"));
+                sender.sendMessage(plugin.getLang().raw("profile.action-mail", "{player}", targetName));
+            }
         });
         sender.sendMessage(plugin.getLang().get("profile.header"));
     }

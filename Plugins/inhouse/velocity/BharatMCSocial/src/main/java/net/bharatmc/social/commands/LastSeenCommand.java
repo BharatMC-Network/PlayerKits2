@@ -26,6 +26,12 @@ public class LastSeenCommand implements SimpleCommand {
             String srv = online.getCurrentServer().map(s -> s.getServerInfo().getName()).orElse(plugin.getLang().str("general.unknown-server"));
             sender.sendMessage(plugin.getLang().raw("lastseen.online", "{player}", targetName, "{server}", srv));
         }, () -> {
+            boolean isWebOnline = plugin.getRedisManager() != null
+                    && plugin.getRedisManager().isPlayerWebOnline(targetName, null);
+            if (isWebOnline) {
+                sender.sendMessage(plugin.getLang().raw("lastseen.online", "{player}", targetName, "{server}", "WEB"));
+                return;
+            }
             // Fetch from API
             plugin.getApiClient().resolvePlayer(targetName).thenAccept(data -> {
                 if (data == null || !data.has("uuid")) {
