@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "security_securitymanager_securitymanager_generateapikey": ".generateApiKey()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L92 | neighbors=[SecurityManager]
+- "security_securitymanager_securitymanager_getsecuritystats": ".getSecurityStats()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L190 | neighbors=[SecurityManager]
+- "security_securitymanager_securitymanager_iscommandsecure": ".isCommandSecure()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L158 | neighbors=[SecurityManager]
+- "security_securitymanager_securitymanager_sanitizeapikeyforlogging": ".sanitizeApiKeyForLogging()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L101 | neighbors=[SecurityManager]
+- "security_securitymanager_securitymanager_securitymanager": ".SecurityManager()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L31 | neighbors=[SecurityManager]
+- "serveranalyticstask": "ServerAnalyticsTask" | kind=code-symbol | neighbors=[BharatLogin]
+- "serverdetector": "ServerDetector" | kind=code-symbol | neighbors=[ConfigManager]
 - "service_bountyservice_bountyservice_acquireclaimlock": ".acquireClaimLock()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L45 | neighbors=[BountyService]
 - "service_bountyservice_bountyservice_bounty": ".bounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L108 | neighbors=[BountyService]
 - "service_bountyservice_bountyservice_bountyservice": ".BountyService()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L38 | neighbors=[BountyService]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "social_bharatmcsocial_bharatmcsocial_getmailmanager": ".getMailManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/BharatMCSocial.java:L291 | neighbors=[BharatMCSocial]
 - "social_bharatmcsocial_bharatmcsocial_getmessagerouter": ".getMessageRouter()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/BharatMCSocial.java:L292 | neighbors=[BharatMCSocial]
 - "social_bharatmcsocial_bharatmcsocial_getplayercachemanager": ".getPlayerCacheManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/BharatMCSocial.java:L293 | neighbors=[BharatMCSocial]
-- "social_bharatmcsocial_bharatmcsocial_getredismanager": ".getRedisManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/BharatMCSocial.java:L296 | neighbors=[BharatMCSocial]
-- "social_bharatmcsocial_bharatmcsocial_getserver": ".getServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/BharatMCSocial.java:L283 | neighbors=[BharatMCSocial]
-- "social_bharatmcsocial_bharatmcsocial_getstreamconsumer": ".getStreamConsumer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/BharatMCSocial.java:L297 | neighbors=[BharatMCSocial]
-- "social_bharatmcsocial_bharatmcsocial_onproxyshutdown": ".onProxyShutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/BharatMCSocial.java:L172 | neighbors=[BharatMCSocial]
-- "state": "State" | kind=code-symbol | neighbors=[EmbeddedAuthSession]
-- "status_pluginstatus_pluginstatus_getonlineplayers": ".getOnlinePlayers()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/status/PluginStatus.java:L74 | neighbors=[PluginStatus]
-- "status_pluginstatus_pluginstatus_getplayercount": ".getPlayerCount()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/status/PluginStatus.java:L62 | neighbors=[PluginStatus]
 
 ## Instructions
 

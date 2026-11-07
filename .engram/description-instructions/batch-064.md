@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_text_text_color": ".color()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L14 | neighbors=[Text, .strip()]
+- "util_text_text_strip": ".strip()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L18 | neighbors=[Text, .color()]
+- "utils_actionutils_actionutils_getsoundbyname": ".getSoundByName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L57 | neighbors=[ActionUtils, .playSound()]
+- "utils_actionutils_actionutils_playsound": ".playSound()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L39 | neighbors=[ActionUtils, .getSoundByName()]
+- "utils_bharatmcbanner_bharatmcbanner_displaymainbanner": ".displayMainBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L27 | neighbors=[BharatMCBanner, .displayFullStartupSequence()]
+- "utils_bharatmcbanner_bharatmcbanner_displaystartupbanner": ".displayStartupBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L79 | neighbors=[BharatMCBanner, .displayFullStartupSequence()]
+- "utils_bharatmcbanner_bharatmcbanner_displayversionbanner": ".displayVersionBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L59 | neighbors=[BharatMCBanner, .displayFullStartupSequence()]
 - "utils_inventoryutils_inventoryutils": "InventoryUtils" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryUtils.java:L10 | neighbors=[InventoryUtils.java, .getTopInventory()]
 - "utils_itemutils_itemutils_adddummyattribute": ".addDummyAttribute()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L620 | neighbors=[ItemUtils, .getAttributeByName()]
 - "utils_itemutils_itemutils_getattributename": ".getAttributeName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L775 | neighbors=[ItemUtils, .getAttributes()]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "versions_nmsmanager_nmsmanager_setattributes": ".setAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L354 | neighbors=[NMSManager, .getNBTCompound()]
 - "versions_nmsmanager_nmsmanager_setnbt": ".setNBT()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L269 | neighbors=[NMSManager, .getNBTCompound()]
 - "voteremindermanager": "VoteReminderManager" | kind=code-symbol | neighbors=[BharatSync, BharatMCVoteVelocity]
-- "actionbar_actionbarapi_actionbarapi_sendactionbar": ".sendActionBar()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/actionbar/ActionBarAPI.java:L21 | neighbors=[ActionBarAPI]
-- "ajneb97_maincommand_maincommand_maincommand": ".MainCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L26 | neighbors=[MainCommand]
-- "ajneb97_maincommand_maincommand_open": ".open()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L191 | neighbors=[MainCommand]
-- "ajneb97_playerkits2_playerkits2_getconfigsmanager": ".getConfigsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L181 | neighbors=[PlayerKits2]
-- "ajneb97_playerkits2_playerkits2_getdependencymanager": ".getDependencyManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L185 | neighbors=[PlayerKits2]
-- "ajneb97_playerkits2_playerkits2_getinventoryeditmanager": ".getInventoryEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L197 | neighbors=[PlayerKits2]
-- "ajneb97_playerkits2_playerkits2_getinventorymanager": ".getInventoryManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L193 | neighbors=[PlayerKits2]
 
 ## Instructions
 

@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_kitrequirements_kitrequirements_getactionsonbuy": ".getActionsOnBuy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L48 | neighbors=[KitRequirements]
+- "model_kitrequirements_kitrequirements_getextrarequirements": ".getExtraRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L64 | neighbors=[KitRequirements]
+- "model_kitrequirements_kitrequirements_getmessage": ".getMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L40 | neighbors=[KitRequirements]
+- "model_kitrequirements_kitrequirements_getprice": ".getPrice()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L56 | neighbors=[KitRequirements]
+- "model_kitrequirements_kitrequirements_isonetimerequirements": ".isOneTimeRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L31 | neighbors=[KitRequirements]
+- "model_kitrequirements_kitrequirements_kitrequirements": ".KitRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L14 | neighbors=[KitRequirements]
+- "model_kitrequirements_kitrequirements_setactionsonbuy": ".setActionsOnBuy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L52 | neighbors=[KitRequirements]
 - "model_kitrequirements_kitrequirements_setextrarequirements": ".setExtraRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L68 | neighbors=[KitRequirements]
 - "model_kitrequirements_kitrequirements_setmessage": ".setMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L44 | neighbors=[KitRequirements]
 - "model_kitrequirements_kitrequirements_setonetimerequirements": ".setOneTimeRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L35 | neighbors=[KitRequirements]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "placeholder_bountyexpansion_bountyexpansion_getauthor": ".getAuthor()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L32 | neighbors=[BountyExpansion]
 - "placeholder_bountyexpansion_bountyexpansion_getidentifier": ".getIdentifier()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L27 | neighbors=[BountyExpansion]
 - "placeholder_bountyexpansion_bountyexpansion_getversion": ".getVersion()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L37 | neighbors=[BountyExpansion]
-- "placeholder_bountyexpansion_bountyexpansion_persist": ".persist()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L42 | neighbors=[BountyExpansion]
-- "placeholders_comprehensiveplaceholderexpansion_cacheddata_cacheddata": ".CachedData()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1319 | neighbors=[CachedData]
-- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_clearcache": ".clearCache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L755 | neighbors=[ComprehensivePlaceholderExpansion]
-- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_clearcacheforplayer": ".clearCacheForPlayer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L746 | neighbors=[ComprehensivePlaceholderExpansion]
-- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion": ".ComprehensivePlaceholderExpansion()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L40 | neighbors=[ComprehensivePlaceholderExpansion]
-- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getauthor": ".getAuthor()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L56 | neighbors=[ComprehensivePlaceholderExpansion]
-- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getidentifier": ".getIdentifier()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L51 | neighbors=[ComprehensivePlaceholderExpansion]
 
 ## Instructions
 

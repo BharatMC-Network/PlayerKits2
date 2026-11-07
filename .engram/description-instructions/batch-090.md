@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_hunterstats_hunterstats_setkills": ".setKills()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L36 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setplayername": ".setPlayerName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L28 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setstreak": ".setStreak()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L44 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setupdatedat": ".setUpdatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L76 | neighbors=[HunterStats]
+- "model_kit_kit_getcustompermission": ".getCustomPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L152 | neighbors=[Kit]
+- "model_kit_kit_getitems": ".getItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L64 | neighbors=[Kit]
+- "model_kit_kit_getname": ".getName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L39 | neighbors=[Kit]
 - "model_kit_kit_getrequirements": ".getRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L144 | neighbors=[Kit]
 - "model_kit_kit_isallowplaceholdersonoriginalitems": ".isAllowPlaceholdersOnOriginalItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L176 | neighbors=[Kit]
 - "model_kit_kit_issaveoriginalitems": ".isSaveOriginalItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L160 | neighbors=[Kit]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_kitaction_kitaction_setcountasitem": ".setCountAsItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L46 | neighbors=[KitAction]
 - "model_kitaction_kitaction_setdisplayitem": ".setDisplayItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L30 | neighbors=[KitAction]
 - "model_kitaction_kitaction_setexecutebeforeitems": ".setExecuteBeforeItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L38 | neighbors=[KitAction]
-- "model_kitrequirements_kitrequirements_getactionsonbuy": ".getActionsOnBuy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L48 | neighbors=[KitRequirements]
-- "model_kitrequirements_kitrequirements_getextrarequirements": ".getExtraRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L64 | neighbors=[KitRequirements]
-- "model_kitrequirements_kitrequirements_getmessage": ".getMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L40 | neighbors=[KitRequirements]
-- "model_kitrequirements_kitrequirements_getprice": ".getPrice()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L56 | neighbors=[KitRequirements]
-- "model_kitrequirements_kitrequirements_isonetimerequirements": ".isOneTimeRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L31 | neighbors=[KitRequirements]
-- "model_kitrequirements_kitrequirements_kitrequirements": ".KitRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L14 | neighbors=[KitRequirements]
-- "model_kitrequirements_kitrequirements_setactionsonbuy": ".setActionsOnBuy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L52 | neighbors=[KitRequirements]
 
 ## Instructions
 

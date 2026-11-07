@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "integrations_kitsyncmanager_kitsyncmanager_setslotoverride": ".setSlotOverride()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L85 | neighbors=[KitSyncManager, .saveLinks()]
+- "integrations_kitsyncmanager_kitsyncmanager_unlinkkit": ".unlinkKit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L72 | neighbors=[KitSyncManager, .saveLinks()]
+- "internal_genericcallback_genericcallback": "GenericCallback" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GenericCallback.java:L3 | neighbors=[GenericCallback.java, .onDone()]
+- "internal_simplecallback_simplecallback": "SimpleCallback" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/SimpleCallback.java:L3 | neighbors=[SimpleCallback.java, .onDone()]
+- "inventory_kitinventory_kitinventory_addkititemonfirstemptyslot": ".addKitItemOnFirstEmptySlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L52 | neighbors=[KitInventory, .getSlots()]
+- "inventory_kitinventory_kitinventory_getslots": ".getSlots()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L28 | neighbors=[KitInventory, .addKitItemOnFirstEmptySlot()]
+- "inventoryeditactionsmanager": "InventoryEditActionsManager" | kind=code-symbol | neighbors=[InventoryEditActionsEditManager, InventoryEditManager]
 - "inventoryrequirementsmanager": "InventoryRequirementsManager" | kind=code-symbol | neighbors=[InventoryManager, MiniMessageUtils.java]
 - "inventoryupdatetaskmanager": "InventoryUpdateTaskManager" | kind=code-symbol | neighbors=[PlayerKits2.java, PlayerKits2]
 - "item_kititem_kititem_getlore": ".getLore()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L95 | neighbors=[KitItem, .removeOffHandFromEditInventory()]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "jobs_commandjobmanager_commandjobmanager_processannouncementnotification": ".processAnnouncementNotification()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L1027 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
 - "jobs_commandjobmanager_commandjobmanager_processchangelognotification": ".processChangelogNotification()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L1103 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
 - "jobs_commandjobmanager_commandjobmanager_processmilestone": ".processMilestone()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L810 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
-- "jobs_commandjobmanager_commandjobmanager_processpackagereceived": ".processPackageReceived()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L830 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
-- "jobs_commandjobmanager_commandjobmanager_processserverevent": ".processServerEvent()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L793 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
-- "jobs_commandjobmanager_commandjobmanager_routebroadcasttoallservers": ".routeBroadcastToAllServers()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L390 | neighbors=[CommandJobManager, .executeCommandOnServer()]
-- "jobs_commandjobmanager_commandjobmanager_safeparseint": ".safeParseInt()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1177 | neighbors=[CommandJobManager, .executeCommand()]
-- "jobs_commandjobmanager_commandjobmanager_sanitizecommand": ".sanitizeCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1118 | neighbors=[CommandJobManager, .executeCommand()]
-- "jobs_commandjobmanager_commandjobmanager_sanitizeplayername": ".sanitizePlayerName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1145 | neighbors=[CommandJobManager, .executeCommand()]
-- "jobs_commandjobmanager_commandjobmanager_sendbroadcastmessagetoserver": ".sendBroadcastMessageToServer()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L699 | neighbors=[CommandJobManager, .routeBroadcastToRegisteredServers()]
 
 ## Instructions
 

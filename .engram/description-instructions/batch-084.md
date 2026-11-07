@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "jsonobjectbuilder": "JsonObjectBuilder" | kind=code-symbol | neighbors=[MetricsBase]
+- "keyfactory": "KeyFactory" | kind=code-symbol | neighbors=[ECDHKeyManager]
+- "keypair": "KeyPair" | kind=code-symbol | neighbors=[ECDHKeyManager]
+- "keypairgenerator": "KeyPairGenerator" | kind=code-symbol | neighbors=[ECDHKeyManager]
+- "kititembannerdata": "KitItemBannerData" | kind=code-symbol | neighbors=[KitItem]
+- "kititembookdata": "KitItemBookData" | kind=code-symbol | neighbors=[KitItem]
+- "kititemcustommodelcomponentdata": "KitItemCustomModelComponentData" | kind=code-symbol | neighbors=[KitItem]
 - "kititemfireworkdata": "KitItemFireworkData" | kind=code-symbol | neighbors=[KitItem]
 - "kititempotiondata": "KitItemPotionData" | kind=code-symbol | neighbors=[KitItem]
 - "kititemtrimdata": "KitItemTrimData" | kind=code-symbol | neighbors=[KitItem]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "listeners_playerconnectionlistener_playerconnectionlistener_onserverswitch": ".onServerSwitch()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/listeners/PlayerConnectionListener.java:L126 | neighbors=[PlayerConnectionListener]
 - "listeners_playerconnectionlistener_playerconnectionlistener_playerconnectionlistener": ".PlayerConnectionListener()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/listeners/PlayerConnectionListener.java:L48 | neighbors=[PlayerConnectionListener]
 - "listeners_playerjoinlistener_playerjoinlistener_isapicallallowed": ".isApiCallAllowed()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L72 | neighbors=[PlayerJoinListener]
-- "listeners_playerjoinlistener_playerjoinlistener_onplayerjoin": ".onPlayerJoin()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L34 | neighbors=[PlayerJoinListener]
-- "listeners_playerjoinlistener_playerjoinlistener_onplayerquit": ".onPlayerQuit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L49 | neighbors=[PlayerJoinListener]
-- "listeners_playerjoinlistener_playerjoinlistener_playerjoinlistener": ".PlayerJoinListener()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L28 | neighbors=[PlayerJoinListener]
-- "listeners_playerlistener_playerlistener_clickinventory": ".clickInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/PlayerListener.java:L48 | neighbors=[PlayerListener]
-- "listeners_playerlistener_playerlistener_closeinventory": ".closeInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/PlayerListener.java:L42 | neighbors=[PlayerListener]
-- "listeners_playerlistener_playerlistener_onjoin": ".onJoin()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/PlayerListener.java:L24 | neighbors=[PlayerListener]
-- "listeners_playerlistener_playerlistener_onleave": ".onLeave()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/PlayerListener.java:L37 | neighbors=[PlayerListener]
 
 ## Instructions
 

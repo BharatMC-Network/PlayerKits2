@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_protocoladapter_protocoladapter_getconfirmteleportationpacketid": ".getConfirmTeleportationPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L179 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getentitymetadatapacketid": ".getEntityMetadataPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L203 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getfinishconfigurationpacketid": ".getFinishConfigurationPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L42 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_gethelditemslotpacketid": ".getHeldItemSlotPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L230 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getinitializeworldborderpacketid": ".getInitializeWorldBorderPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L293 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getitemframeentitytypeid": ".getItemFrameEntityTypeId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L208 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getjoingamepacketid": ".getJoinGamePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L57 | neighbors=[ProtocolAdapter]
 - "protocol_protocoladapter_protocoladapter_getknownpackspacketid": ".getKnownPacksPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L27 | neighbors=[ProtocolAdapter]
 - "protocol_protocoladapter_protocoladapter_getlevelchunkpacketid": ".getLevelChunkPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L88 | neighbors=[ProtocolAdapter]
 - "protocol_protocoladapter_protocoladapter_getmapdatapacketid": ".getMapDataPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L193 | neighbors=[ProtocolAdapter]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "redis_redissyncmanager_redissyncmanager_processredismessage": ".processRedisMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/redis/RedisSyncManager.java:L83 | neighbors=[RedisSyncManager]
 - "redis_redissyncmanager_redissyncmanager_requesteventsync": ".requestEventSync()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L143 | neighbors=[RedisSyncManager]
 - "redis_redissyncmanager_redissyncmanager_requestvotestatus": ".requestVoteStatus()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L158 | neighbors=[RedisSyncManager]
-- "redis_redissyncmanager_redissyncmanager_senddeliveryconfirmation": ".sendDeliveryConfirmation()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L313 | neighbors=[RedisSyncManager]
-- "redis_redissyncmanager_redissyncmanager_sendglobalbroadcast": ".sendGlobalBroadcast()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L347 | neighbors=[RedisSyncManager]
-- "redis_redissyncmanager_redissyncmanager_sendpersonalmessageacrossnetwork": ".sendPersonalMessageAcrossNetwork()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L363 | neighbors=[RedisSyncManager]
-- "redis_redissyncmanager_redissyncmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L381 | neighbors=[RedisSyncManager]
-- "redis_socialeventenvelope_socialeventenvelope_istargetedtoproxy": ".isTargetedToProxy()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L121 | neighbors=[SocialEventEnvelope]
-- "redis_socialeventenvelope_socialeventenvelope_parse": ".parse()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L79 | neighbors=[SocialEventEnvelope]
-- "redis_socialeventenvelope_socialeventenvelope_socialeventenvelope": ".SocialEventEnvelope()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L56 | neighbors=[SocialEventEnvelope]
 
 ## Instructions
 

@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "inventory_inventoryplayer_inventoryplayer_saveinventorycontents": ".saveInventoryContents()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L59 | neighbors=[InventoryPlayer]
+- "inventory_inventoryplayer_inventoryplayer_setinventoryname": ".setInventoryName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L31 | neighbors=[InventoryPlayer]
+- "inventory_inventoryplayer_inventoryplayer_setkitname": ".setKitName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L47 | neighbors=[InventoryPlayer]
+- "inventory_inventoryplayer_inventoryplayer_setplayer": ".setPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L23 | neighbors=[InventoryPlayer]
+- "inventory_inventoryplayer_inventoryplayer_setpreviousinventoryname": ".setPreviousInventoryName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L39 | neighbors=[InventoryPlayer]
+- "inventory_itemkitinventory_itemkitinventory_getclickactions": ".getClickActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L79 | neighbors=[ItemKitInventory]
+- "inventory_itemkitinventory_itemkitinventory_getitem": ".getItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L47 | neighbors=[ItemKitInventory]
 - "inventory_itemkitinventory_itemkitinventory_getopeninventory": ".getOpenInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L55 | neighbors=[ItemKitInventory]
 - "inventory_itemkitinventory_itemkitinventory_getslots": ".getSlots()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L39 | neighbors=[ItemKitInventory]
 - "inventory_itemkitinventory_itemkitinventory_getslotsstring": ".getSlotsString()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L71 | neighbors=[ItemKitInventory]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititem_kititem_getbookenchants": ".getBookEnchants()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L159 | neighbors=[KitItem]
 - "item_kititem_kititem_getcandestroy": ".getCanDestroy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L183 | neighbors=[KitItem]
 - "item_kititem_kititem_getcanplace": ".getCanPlace()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L191 | neighbors=[KitItem]
-- "item_kititem_kititem_getcolor": ".getColor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L135 | neighbors=[KitItem]
-- "item_kititem_kititem_getcustommodelcomponentdata": ".getCustomModelComponentData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L231 | neighbors=[KitItem]
-- "item_kititem_kititem_getcustommodeldata": ".getCustomModelData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L111 | neighbors=[KitItem]
-- "item_kititem_kititem_getdurability": ".getDurability()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L103 | neighbors=[KitItem]
-- "item_kititem_kititem_getenchants": ".getEnchants()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L119 | neighbors=[KitItem]
-- "item_kititem_kititem_getfireworkdata": ".getFireworkData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L199 | neighbors=[KitItem]
-- "item_kititem_kititem_getflags": ".getFlags()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L127 | neighbors=[KitItem]
 
 ## Instructions
 

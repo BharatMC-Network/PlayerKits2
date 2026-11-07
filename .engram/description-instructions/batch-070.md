@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_configmanager_configmanager_getofflineplayertimeout": ".getOfflinePlayerTimeout()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L557 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getowneruuid": ".getOwnerUuid()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L545 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getplayerstatecleanupinterval": ".getPlayerStateCleanupInterval()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L608 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getpollinterval": ".getPollInterval()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L532 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getpreviewlength": ".getPreviewLength()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L643 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getratelimit": ".getRateLimit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L589 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getredishost": ".getRedisHost()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L626 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getredispassword": ".getRedisPassword()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L634 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getredisport": ".getRedisPort()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L630 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getreminderintervals": ".getReminderIntervals()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L651 | neighbors=[ConfigManager]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_isvalidateapiresponses": ".isValidateApiResponses()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L585 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isverificationrequiredforingameoperations": ".isVerificationRequiredForIngameOperations()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L669 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isverificationrequiredforwebstorepurchases": ".isVerificationRequiredForWebStorePurchases()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L678 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_iswebsocketenabled": ".isWebSocketEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L613 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_settings": ".settings()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L38 | neighbors=[ConfigManager]
-- "config_pluginconfig_pluginconfig_applyplaceholders": ".applyPlaceholders()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L105 | neighbors=[PluginConfig]
-- "config_pluginconfig_pluginconfig_getdouble": ".getDouble()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L93 | neighbors=[PluginConfig]
-- "config_pluginconfig_pluginconfig_material": ".material()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L52 | neighbors=[PluginConfig]
-- "config_pluginconfig_pluginconfig_money": ".money()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L101 | neighbors=[PluginConfig]
-- "config_pluginconfig_pluginconfig_placeholder": ".placeholder()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L121 | neighbors=[PluginConfig]
 
 ## Instructions
 

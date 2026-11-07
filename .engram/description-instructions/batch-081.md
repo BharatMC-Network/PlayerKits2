@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititem_kititem_getcolor": ".getColor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L135 | neighbors=[KitItem]
+- "item_kititem_kititem_getcustommodelcomponentdata": ".getCustomModelComponentData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L231 | neighbors=[KitItem]
+- "item_kititem_kititem_getcustommodeldata": ".getCustomModelData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L111 | neighbors=[KitItem]
+- "item_kititem_kititem_getdurability": ".getDurability()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L103 | neighbors=[KitItem]
+- "item_kititem_kititem_getenchants": ".getEnchants()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L119 | neighbors=[KitItem]
+- "item_kititem_kititem_getfireworkdata": ".getFireworkData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L199 | neighbors=[KitItem]
+- "item_kititem_kititem_getflags": ".getFlags()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L127 | neighbors=[KitItem]
 - "item_kititem_kititem_getid": ".getId()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L71 | neighbors=[KitItem]
 - "item_kititem_kititem_getmodel": ".getModel()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L254 | neighbors=[KitItem]
 - "item_kititem_kititem_getname": ".getName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L87 | neighbors=[KitItem]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititembookdata_kititembookdata_setpages": ".setPages()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L22 | neighbors=[KitItemBookData]
 - "item_kititembookdata_kititembookdata_settitle": ".setTitle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L40 | neighbors=[KitItemBookData]
 - "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L51 | neighbors=[KitItemCustomModelComponentData]
-- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_getcolors": ".getColors()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L27 | neighbors=[KitItemCustomModelComponentData]
-- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_getflags": ".getFlags()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L19 | neighbors=[KitItemCustomModelComponentData]
-- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_getfloats": ".getFloats()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L35 | neighbors=[KitItemCustomModelComponentData]
-- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_getstrings": ".getStrings()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L43 | neighbors=[KitItemCustomModelComponentData]
-- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata": ".KitItemCustomModelComponentData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L12 | neighbors=[KitItemCustomModelComponentData]
-- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_setcolors": ".setColors()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L31 | neighbors=[KitItemCustomModelComponentData]
-- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_setflags": ".setFlags()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L23 | neighbors=[KitItemCustomModelComponentData]
 
 ## Instructions
 

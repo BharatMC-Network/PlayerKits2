@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "messaging": "messaging" | kind=code-symbol
+- "migrationfunction": "MigrationFunction" | kind=code-symbol
+- "milestonetier": "MilestoneTier" | kind=code-symbol
+- "moderationmanager": "ModerationManager" | kind=code-symbol
+- "modestats": "ModeStats" | kind=code-symbol
+- "module": "Module" | kind=code-symbol
+- "modulemanager": "ModuleManager" | kind=code-symbol
 - "moduletype": "ModuleType" | kind=code-symbol
 - "movementtracker": "MovementTracker" | kind=code-symbol
 - "namecolormanager": "NameColorManager" | kind=code-symbol
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "queuemanager": "QueueManager" | kind=code-symbol
 - "rankingmanager": "RankingManager" | kind=code-symbol
 - "relational": "Relational" | kind=code-symbol
-- "rematchmanager": "RematchManager" | kind=code-symbol
-- "reportdata": "ReportData" | kind=code-symbol
-- "return": "return" | kind=code-symbol
-- "roleflag": "RoleFlag" | kind=code-symbol
-- "rtpgui": "RtpGui" | kind=code-symbol
-- "runnable": "Runnable" | kind=code-symbol
-- "savedlocation": "SavedLocation" | kind=code-symbol
 
 ## Instructions
 

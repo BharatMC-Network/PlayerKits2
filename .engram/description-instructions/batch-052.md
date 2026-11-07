@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "gui_guimanager_guimanager_material": ".material()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L302 | neighbors=[GuiManager, .decorate()]
+- "gui_guimanager_guimanager_openbedrockbounties": ".openBedrockBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L363 | neighbors=[GuiManager, .openBounties()]
+- "gui_guimanager_guimanager_openbedrockhistory": ".openBedrockHistory()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L453 | neighbors=[GuiManager, .openHistory()]
+- "gui_guimanager_guimanager_openbedrockhunters": ".openBedrockHunters()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L423 | neighbors=[GuiManager, .openHunters()]
+- "gui_guimanager_guimanager_openbedrockstats": ".openBedrockStats()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L483 | neighbors=[GuiManager, .openStats()]
+- "gui_guimanager_guimanager_sendactionbar": ".sendActionBar()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L285 | neighbors=[GuiManager, .openMain()]
+- "gui_guimanager_guimanager_startanimation": ".startAnimation()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L114 | neighbors=[GuiManager, .createAnimationInventory()]
 - "gui_guimanager_guimanager_wantedstars": ".wantedStars()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L307 | neighbors=[GuiManager, .wantedLabel()]
 - "gui_menutype": "MenuType.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/MenuType.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, 85d4ed9 Add Data Import/Export feature]
 - "guitype": "GuiType" | kind=code-symbol | neighbors=[CoinFlipHolder, GuiListener.java]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "integrations_kitsyncmanager_kitsyncmanager_loadlinks": ".loadLinks()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L45 | neighbors=[KitSyncManager, .KitSyncManager()]
 - "integrations_kitsyncmanager_kitsyncmanager_refreshproducts": ".refreshProducts()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L254 | neighbors=[KitSyncManager, .fetchProducts()]
 - "integrations_kitsyncmanager_kitsyncmanager_removeslotoverride": ".removeSlotOverride()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L93 | neighbors=[KitSyncManager, .saveLinks()]
-- "integrations_kitsyncmanager_kitsyncmanager_setslotoverride": ".setSlotOverride()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L85 | neighbors=[KitSyncManager, .saveLinks()]
-- "integrations_kitsyncmanager_kitsyncmanager_unlinkkit": ".unlinkKit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L72 | neighbors=[KitSyncManager, .saveLinks()]
-- "internal_genericcallback_genericcallback": "GenericCallback" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GenericCallback.java:L3 | neighbors=[GenericCallback.java, .onDone()]
-- "internal_simplecallback_simplecallback": "SimpleCallback" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/SimpleCallback.java:L3 | neighbors=[SimpleCallback.java, .onDone()]
-- "inventory_kitinventory_kitinventory_addkititemonfirstemptyslot": ".addKitItemOnFirstEmptySlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L52 | neighbors=[KitInventory, .getSlots()]
-- "inventory_kitinventory_kitinventory_getslots": ".getSlots()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L28 | neighbors=[KitInventory, .addKitItemOnFirstEmptySlot()]
-- "inventoryeditactionsmanager": "InventoryEditActionsManager" | kind=code-symbol | neighbors=[InventoryEditActionsEditManager, InventoryEditManager]
 
 ## Instructions
 

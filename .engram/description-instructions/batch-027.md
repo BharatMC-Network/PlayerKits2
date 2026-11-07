@@ -17,6 +17,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_design_system_stack_teststackflagwithdesignsystem_run_search": ".run_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L31 | neighbors=[TestStackFlagWithDesignSystem, .test_design_system_with_stack_succeeds…, .test_design_system_without_stack_stays…, .test_stack_search_alone_never_warns()]
+- "tests_test_native_desktop_stack_freshness_rows": "_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L24 | neighbors=[test_native_desktop_stack_freshness.py, .test_deprecated_symbols_are_not_recomm…, .test_high_impact_rows_use_official_sou…, .test_rows_have_final_freshness_metadat…]
 - "tests_test_relevance_evaluator": "test_relevance_evaluator.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, TestFixtureValidation, TestMetricMath, TestThresholdGate]
 - "tests_test_relevance_evaluator_testfixturevalidation": "TestFixtureValidation" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L46 | neighbors=[test_relevance_evaluator.py, .test_rejects_bad_count_duplicate_id_an…, .test_valid_schema(), .valid_fixture()]
 - "tests_test_text_layout_resilience": "test_text_layout_resilience.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, read_rows(), TestTextLayoutDataContracts, TestTextLayoutRetrieval]
@@ -55,8 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "verify_pkkitactionerror": "PKKitActionError.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitActionError.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Player, PKKitActionError, e77f6ba Permanent backup of BharatMC V5…]
 - "verify_pkkitactionerror_pkkitactionerror": "PKKitActionError" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitActionError.java:L9 | neighbors=[PKKitActionError.java, PKBaseError, .PKKitActionError(), .sendMessage()]
 - "verify_pkkitdisplayitemerror": "PKKitDisplayItemError.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitDisplayItemError.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Player, PKKitDisplayItemError, e77f6ba Permanent backup of BharatMC V5…]
-- "verify_pkkitdisplayitemerror_pkkitdisplayitemerror": "PKKitDisplayItemError" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitDisplayItemError.java:L9 | neighbors=[PKKitDisplayItemError.java, PKBaseError, .PKKitDisplayItemError(), .sendMessage()]
-- "versions_version": "Version.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Method, Version, e77f6ba Permanent backup of BharatMC V5…]
 
 ## Instructions
 

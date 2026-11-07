@@ -17,6 +17,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "login_bharatlogin_bharatlogin_getproxyid": ".getProxyId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L105 | neighbors=[BharatLogin, .checkAlreadyOnline(), .onLogin(), .onProxyInitialize()]
+- "login_bharatlogin_bharatlogin_ongameprofilerequest": ".onGameProfileRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1802 | neighbors=[BharatLogin, .debug(), .fetchPremiumUUID(), .getMap()]
 - "login_bharatlogin_bharatlogin_startownerheartbeat": ".startOwnerHeartbeat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2010 | neighbors=[BharatLogin, .onLogin(), .debug(), .stopOwnerHeartbeat()]
 - "mailmanager": "MailManager" | kind=code-symbol | neighbors=[PlayerConnectionListener.java, PlayerConnectionListener, BharatMCSocial.java, BharatMCSocial]
 - "managers_inventorymanager_inventorymanager_clickinventory": ".clickInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L192 | neighbors=[InventoryManager, .clickOnActionItem(), .clickOnKitItem(), .clickOnOpenInventoryItem()]
@@ -55,8 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scheduler_schedulerprovider": "SchedulerProvider.java" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/SchedulerProvider.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Plugin, SchedulerProvider, e77f6ba Permanent backup of BharatMC V5…]
 - "scheduler_schedulerprovider_schedulerprovider": "SchedulerProvider" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/SchedulerProvider.java:L8 | neighbors=[SchedulerProvider.java, PluginScheduler, .getScheduler(), .isFolia()]
 - "scripts_core_bm25_fit": ".fit()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L302 | neighbors=[BM25, .tokenize(), _get_bm25(), Build BM25 index from documents]
-- "scripts_core_contains_phrase": "_contains_phrase()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L589 | neighbors=[core.py, search(), detect_domain(), _rewrite_query_for_domain()]
-- "scripts_core_exact_match_diagnostic": "_exact_match_diagnostic()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L721 | neighbors=[core.py, _normalize(), search(), search_stack()]
 
 ## Instructions
 

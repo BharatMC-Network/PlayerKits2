@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_profilecommand_profilecommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ProfileCommand.java:L16 | neighbors=[ProfileCommand]
+- "commands_profilecommand_profilecommand_leg": ".leg()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ProfileCommand.java:L55 | neighbors=[ProfileCommand]
+- "commands_profilecommand_profilecommand_profilecommand": ".ProfileCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ProfileCommand.java:L14 | neighbors=[ProfileCommand]
+- "commands_profilecommand_profilecommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ProfileCommand.java:L49 | neighbors=[ProfileCommand]
+- "commands_replycommand_replycommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReplyCommand.java:L21 | neighbors=[ReplyCommand]
+- "commands_replycommand_replycommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReplyCommand.java:L43 | neighbors=[ReplyCommand]
+- "commands_replycommand_replycommand_replycommand": ".ReplyCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReplyCommand.java:L17 | neighbors=[ReplyCommand]
 - "commands_replycommand_replycommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReplyCommand.java:L38 | neighbors=[ReplyCommand]
 - "commands_reportcommand_reportcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReportCommand.java:L22 | neighbors=[ReportCommand]
 - "commands_reportcommand_reportcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReportCommand.java:L81 | neighbors=[ReportCommand]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_getmaxreminders": ".getMaxReminders()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L655 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getmaxretryattempts": ".getMaxRetryAttempts()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L581 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getmessageprefix": ".getMessagePrefix()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L609 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getofflineplayertimeout": ".getOfflinePlayerTimeout()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L557 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getowneruuid": ".getOwnerUuid()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L545 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getplayerstatecleanupinterval": ".getPlayerStateCleanupInterval()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L608 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getpollinterval": ".getPollInterval()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L532 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getpreviewlength": ".getPreviewLength()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L643 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getratelimit": ".getRateLimit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L589 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getredishost": ".getRedisHost()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L626 | neighbors=[ConfigManager]
 
 ## Instructions
 

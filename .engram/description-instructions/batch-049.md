@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_databasemanager_databasemanager_getrole": ".getRole()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1200 | neighbors=[DatabaseManager, .getConnection()]
+- "database_databasemanager_databasemanager_has2fa": ".has2FA()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L724 | neighbors=[DatabaseManager, .get2FASecret()]
+- "database_databasemanager_databasemanager_haswebaccount": ".hasWebAccount()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1234 | neighbors=[DatabaseManager, .getWebPasswordHash()]
+- "database_databasemanager_databasemanager_idcolumn": ".idColumn()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L98 | neighbors=[DatabaseManager, .migrate()]
+- "database_databasemanager_databasemanager_isdatabaseoffline": ".isDatabaseOffline()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L104 | neighbors=[DatabaseManager, .getConnection()]
+- "database_databasemanager_databasemanager_recentclaims": ".recentClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L198 | neighbors=[DatabaseManager, .connection()]
+- "database_databasemanager_databasemanager_resetplayer": ".resetPlayer()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L304 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_savebounty": ".saveBounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L151 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_saveclaim": ".saveClaim()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L184 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_savecontract": ".saveContract()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L316 | neighbors=[DatabaseManager, .connection()]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "dependencies_metrics_metrics_appendservicedata": ".appendServiceData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L169 | neighbors=[Metrics, .appendField()]
 - "dependencies_metrics_metrics_getplayeramount": ".getPlayerAmount()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L173 | neighbors=[Metrics, .appendPlatformData()]
 - "dependencies_metrics_metrics_metrics": ".Metrics()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L77 | neighbors=[Metrics, .toString()]
-- "dependencies_metrics_metricsbase_checkrelocation": ".checkRelocation()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L398 | neighbors=[MetricsBase, .MetricsBase()]
-- "dependencies_metrics_metricsbase_compress": ".compress()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L423 | neighbors=[MetricsBase, .sendData()]
-- "donation_donationmanager_donationmanager_processdonationfromjson": ".processDonationFromJson()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/donation/DonationManager.java:L99 | neighbors=[DonationManager, .processDonation()]
-- "donation_donationmanager_donationmanager_processdonationfromjsonobject": ".processDonationFromJsonObject()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/donation/DonationManager.java:L138 | neighbors=[DonationManager, .processDonation()]
-- "donationmanager": "DonationManager" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync]
-- "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_editaction": ".editAction()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L154 | neighbors=[InventoryEditActionsEditManager, .openInventory()]
-- "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_clickaddaction": ".clickAddAction()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L110 | neighbors=[InventoryEditActionsManager, .clickInventory()]
 
 ## Instructions
 

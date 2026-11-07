@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "configs_mainconfigmanager_mainconfigmanager_isnewkitdefaultsavemodeoriginal": ".isNewKitDefaultSaveModeOriginal()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L125 | neighbors=[MainConfigManager]
+- "configs_mainconfigmanager_mainconfigmanager_isupdatenotify": ".isUpdateNotify()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L117 | neighbors=[MainConfigManager]
+- "configs_mainconfigmanager_mainconfigmanager_isuseminimessage": ".isUseMiniMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L129 | neighbors=[MainConfigManager]
+- "configs_playersconfigmanager_playersconfigmanager_createfiles": ".createFiles()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/PlayersConfigManager.java:L22 | neighbors=[PlayersConfigManager]
+- "configs_playersconfigmanager_playersconfigmanager_loadconfig": ".loadConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/PlayersConfigManager.java:L32 | neighbors=[PlayersConfigManager]
+- "configs_playersconfigmanager_playersconfigmanager_loadconfigs": ".loadConfigs()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/PlayersConfigManager.java:L27 | neighbors=[PlayersConfigManager]
+- "configs_playersconfigmanager_playersconfigmanager_playersconfigmanager": ".PlayersConfigManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/PlayersConfigManager.java:L18 | neighbors=[PlayersConfigManager]
 - "configtype": "ConfigType" | kind=code-symbol | neighbors=[ConfigManager]
 - "configurationsection": "ConfigurationSection" | kind=code-symbol | neighbors=[CoinFlipManager.java]
 - "contract_contractservice_contractservice_assigncontracts": ".assignContracts()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/contract/ContractService.java:L41 | neighbors=[ContractService]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_redismanager_redismanager_redismanager": ".RedisManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L48 | neighbors=[RedisManager]
 - "database_redismanager_redismanager_setsessionexpiryseconds": ".setSessionExpirySeconds()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L289 | neighbors=[RedisManager]
 - "deluxehubplugin": "DeluxeHubPlugin" | kind=code-symbol | neighbors=[ConfigManager.java]
-- "dependencies_metrics_advancedbarchart_advancedbarchart": ".AdvancedBarChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L549 | neighbors=[AdvancedBarChart]
-- "dependencies_metrics_advancedpie_advancedpie": ".AdvancedPie()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L659 | neighbors=[AdvancedPie]
-- "dependencies_metrics_customchart_customchart": ".CustomChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L439 | neighbors=[CustomChart]
-- "dependencies_metrics_customchart_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L466 | neighbors=[CustomChart]
-- "dependencies_metrics_drilldownpie_drilldownpie": ".DrilldownPie()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L505 | neighbors=[DrilldownPie]
-- "dependencies_metrics_jsonobject_jsonobject": ".JsonObject()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L910 | neighbors=[JsonObject]
-- "dependencies_metrics_jsonobjectbuilder_jsonobjectbuilder": ".JsonObjectBuilder()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L727 | neighbors=[JsonObjectBuilder]
 
 ## Instructions
 

@@ -24,6 +24,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "sync_bharatsync_bharatsync_getthreadmanager": ".getThreadManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L436 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_getvoteremindermanager": ".getVoteReminderManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L444 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_isratelimited": ".isRateLimited()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L301 | neighbors=[BharatSync]
+- "sync_bharatsync_bharatsync_ondisable": ".onDisable()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L252 | neighbors=[BharatSync]
+- "sync_serveranalyticstask_serveranalyticstask_pushanalytics": ".pushAnalytics()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/ServerAnalyticsTask.java:L112 | neighbors=[ServerAnalyticsTask]
+- "sync_serveranalyticstask_serveranalyticstask_recordalert": ".recordAlert()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/ServerAnalyticsTask.java:L33 | neighbors=[ServerAnalyticsTask]
+- "sync_serveranalyticstask_serveranalyticstask_serveranalyticstask": ".ServerAnalyticsTask()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/ServerAnalyticsTask.java:L25 | neighbors=[ServerAnalyticsTask]
 - "sync_serveranalyticstask_serveranalyticstask_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/ServerAnalyticsTask.java:L82 | neighbors=[ServerAnalyticsTask]
 - "sync_serveranalyticstask_serveranalyticstask_start": ".start()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/ServerAnalyticsTask.java:L68 | neighbors=[ServerAnalyticsTask]
 - "sync_serveranalyticstask_serveranalyticstask_triggerimmediate": ".triggerImmediate()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/ServerAnalyticsTask.java:L107 | neighbors=[ServerAnalyticsTask]
@@ -57,13 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_core_testdomaindetection_test_router_prioritizes_chart_queries_over_generic_product_keywords": ".test_router_prioritizes_chart_queries_over_generic_product_keywords()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L225 | neighbors=[TestDomainDetection]
 - "tests_test_core_testdomaindetection_test_router_prioritizes_color_intent_over_generic_product_terms": ".test_router_prioritizes_color_intent_over_generic_product_terms()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L216 | neighbors=[TestDomainDetection]
 - "tests_test_core_testdomaindetection_test_router_prioritizes_icons_when_icon_library_and_icon_intent_present": ".test_router_prioritizes_icons_when_icon_library_and_icon_intent_present()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L219 | neighbors=[TestDomainDetection]
-- "tests_test_core_testdomaindetection_test_router_prioritizes_typography_for_font_pairing_queries": ".test_router_prioritizes_typography_for_font_pairing_queries()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L222 | neighbors=[TestDomainDetection]
-- "tests_test_core_testdomaindetection_test_style_keywords_route_to_style": ".test_style_keywords_route_to_style()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L203 | neighbors=[TestDomainDetection]
-- "tests_test_core_testpersistence_test_concurrent_non_force_persist_has_one_writer": ".test_concurrent_non_force_persist_has_one_writer()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L253 | neighbors=[TestPersistence]
-- "tests_test_core_testpersistence_test_persist_then_skip_then_force": ".test_persist_then_skip_then_force()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L271 | neighbors=[TestPersistence]
-- "tests_test_core_testpersistence_test_persist_writes_only_under_output_dir": ".test_persist_writes_only_under_output_dir()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L306 | neighbors=[TestPersistence]
-- "tests_test_core_testreasoningmatch_test_known_category_matches_exactly": ".test_known_category_matches_exactly()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L314 | neighbors=[TestReasoningMatch]
-- "tests_test_core_testreasoningmatch_test_unknown_category_falls_back_gracefully": ".test_unknown_category_falls_back_gracefully()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L319 | neighbors=[TestReasoningMatch]
 
 ## Instructions
 

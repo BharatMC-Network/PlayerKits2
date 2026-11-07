@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "ajneb97_maincommand_maincommand_give": ".give()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L222 | neighbors=[MainCommand, .onCommand()]
+- "ajneb97_maincommand_maincommand_help": ".help()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L107 | neighbors=[MainCommand, .onCommand()]
+- "ajneb97_maincommand_maincommand_migrate": ".migrate()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L129 | neighbors=[MainCommand, .onCommand()]
+- "ajneb97_maincommand_maincommand_preview": ".preview()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L263 | neighbors=[MainCommand, .onCommand()]
+- "ajneb97_maincommand_maincommand_reload": ".reload()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L146 | neighbors=[MainCommand, .onCommand()]
+- "ajneb97_maincommand_maincommand_reset": ".reset()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L159 | neighbors=[MainCommand, .onCommand()]
 - "ajneb97_maincommand_maincommand_verify": ".verify()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L138 | neighbors=[MainCommand, .onCommand()]
 - "ajneb97_playerkits2_playerkits2_registercommands": ".registerCommands()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L96 | neighbors=[PlayerKits2, .onEnable()]
 - "ajneb97_playerkits2_playerkits2_registerevents": ".registerEvents()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L100 | neighbors=[PlayerKits2, .onEnable()]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "api_socialapiclient_socialapiclient_resolveplayer": ".resolvePlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L323 | neighbors=[SocialApiClient, .get()]
 - "api_socialapiclient_socialapiclient_sendencryptedmessage": ".sendEncryptedMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L79 | neighbors=[SocialApiClient, .post()]
 - "api_socialapiclient_socialapiclient_sendfriendrequest": ".sendFriendRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L156 | neighbors=[SocialApiClient, .post()]
-- "api_socialapiclient_socialapiclient_sendmail": ".sendMail()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L126 | neighbors=[SocialApiClient, .post()]
-- "api_socialapiclient_socialapiclient_sendreport": ".sendReport()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L270 | neighbors=[SocialApiClient, .post()]
-- "api_socialapiclient_socialapiclient_unblockplayer": ".unblockPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L225 | neighbors=[SocialApiClient, .delete()]
-- "api_socialapiclient_socialapiclient_updatestatus": ".updateStatus()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L256 | neighbors=[SocialApiClient, .post()]
-- "api_socialapiclient_socialapiclient_uploadpublickey": ".uploadPublicKey()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L42 | neighbors=[SocialApiClient, .post()]
-- "argon2": "Argon2" | kind=code-symbol | neighbors=[AuthUtils.java, AuthUtils]
 
 ## Instructions
 

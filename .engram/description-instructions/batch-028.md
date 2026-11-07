@@ -17,6 +17,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "verify_pkkitdisplayitemerror_pkkitdisplayitemerror": "PKKitDisplayItemError" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitDisplayItemError.java:L9 | neighbors=[PKKitDisplayItemError.java, PKBaseError, .PKKitDisplayItemError(), .sendMessage()]
+- "versions_version": "Version.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Method, Version, e77f6ba Permanent backup of BharatMC V5…]
 - "agents_mcp_mcp_server_filesystem": "filesystem" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, npx, @modelcontextprotocol/server-filesystem]
 - "agents_mcp_mcp_server_playwright": "playwright" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, npx, @playwright/mcp]
 - "agents_mcp_mcp_server_postgres": "postgres" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, npx, @modelcontextprotocol/server-postgres]
@@ -55,8 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "command_authcommand_authcommand_handleforcelogin": ".handleForceLogin()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L387 | neighbors=[AuthCommand, .execute(), .releaseAndRedirect()]
 - "command_authcommand_authcommand_handleforcepurge": ".handleForcePurge()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L673 | neighbors=[AuthCommand, .execute(), .resolveUUID()]
 - "command_authcommand_authcommand_handleforceregister": ".handleForceRegister()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L439 | neighbors=[AuthCommand, .execute(), .releaseAndRedirect()]
-- "command_authcommand_authcommand_handleforceunblacklist": ".handleForceUnblacklist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L1070 | neighbors=[AuthCommand, .execute(), .resolveUUID()]
-- "command_authcommand_authcommand_handleunregister": ".handleUnregister()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L402 | neighbors=[AuthCommand, .execute(), .resolveUUID()]
 
 ## Instructions
 

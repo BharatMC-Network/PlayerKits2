@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "exceptions_insufficientbalanceexception_insufficientbalanceexception_getrequestedamount": ".getRequestedAmount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L28 | neighbors=[InsufficientBalanceException]
+- "exceptions_insufficientbalanceexception_insufficientbalanceexception_insufficientbalanceexception": ".InsufficientBalanceException()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L12 | neighbors=[InsufficientBalanceException]
+- "failedattempt": "FailedAttempt" | kind=code-symbol | neighbors=[SecurityManager]
+- "folialib": "FoliaLib" | kind=code-symbol | neighbors=[BharatSync]
+- "gui_bountymenuholder_bountymenuholder_bountymenuholder": ".BountyMenuHolder()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L11 | neighbors=[BountyMenuHolder]
+- "gui_bountymenuholder_bountymenuholder_getinventory": ".getInventory()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L28 | neighbors=[BountyMenuHolder]
+- "gui_bountymenuholder_bountymenuholder_page": ".page()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L20 | neighbors=[BountyMenuHolder]
 - "gui_bountymenuholder_bountymenuholder_setinventory": ".setInventory()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L24 | neighbors=[BountyMenuHolder]
 - "gui_bountymenuholder_bountymenuholder_type": ".type()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L16 | neighbors=[BountyMenuHolder]
 - "gui_coinflipholder_coinflipholder_bind": ".bind()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L44 | neighbors=[CoinFlipHolder]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "http_bmccoinapiclient_bmccoinapiclient_bmccoinapiclient": ".BMCCoinApiClient()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/BMCCoinApiClient.java:L32 | neighbors=[BMCCoinApiClient]
 - "http_connectionpoolmanager_connectionpoolmanager_gethttpclient": ".getHttpClient()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ConnectionPoolManager.java:L64 | neighbors=[ConnectionPoolManager]
 - "http_connectionpoolmanager_connectionpoolmanager_getinstance": ".getInstance()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ConnectionPoolManager.java:L54 | neighbors=[ConnectionPoolManager]
-- "http_connectionpoolmanager_connectionpoolmanager_getpoolstats": ".getPoolStats()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ConnectionPoolManager.java:L87 | neighbors=[ConnectionPoolManager]
-- "http_connectionpoolmanager_connectionpoolmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ConnectionPoolManager.java:L96 | neighbors=[ConnectionPoolManager]
-- "http_enhancedapiclient_enhancedapiclient_enhancedapiclient": ".EnhancedApiClient()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L27 | neighbors=[EnhancedApiClient]
-- "http_enhancedapiclient_enhancedapiclient_sendheartbeat": ".sendHeartbeat()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L77 | neighbors=[EnhancedApiClient]
-- "http_enhancedapiclient_enhancedapiclient_sendstatusreport": ".sendStatusReport()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L49 | neighbors=[EnhancedApiClient]
-- "http_enhancedapiclient_enhancedapiclient_testconnection": ".testConnection()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L107 | neighbors=[EnhancedApiClient]
-- "http_enhancedapiclient_heartbeatrequest_heartbeatrequest": ".HeartbeatRequest()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L135 | neighbors=[HeartbeatRequest]
 
 ## Instructions
 

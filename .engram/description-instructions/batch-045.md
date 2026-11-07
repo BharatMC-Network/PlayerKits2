@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "command_authcommand_authcommand_handleforceunwhitelist": ".handleForceUnwhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L820 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforcevpnwhitelist": ".handleForceVpnWhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L916 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforcewhitelist": ".handleForceWhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L786 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforcewhitelistinfo": ".handleForceWhitelistInfo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L829 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleforcewhitelistlist": ".handleForceWhitelistList()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L849 | neighbors=[AuthCommand, .execute()]
+- "command_authcommand_authcommand_handleinfo": ".handleInfo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L319 | neighbors=[AuthCommand, .execute()]
 - "command_authcommand_authcommand_handleviewip": ".handleViewIP()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L626 | neighbors=[AuthCommand, .execute()]
 - "command_authcommand_authcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L21 | neighbors=[AuthCommand, .execute()]
 - "command_baseauthcommand_baseauthcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/BaseAuthCommand.java:L23 | neighbors=[BaseAuthCommand, .executeCommand()]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "commands_bmccommand_bmccommand_handletestbroadcastcommand": ".handleTestBroadcastCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1459 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handletestcolorscommand": ".handleTestColorsCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1473 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handleunlinkkitcommand": ".handleUnlinkKitCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1699 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmccommand_bmccommand_handlevotecommand": ".handleVoteCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L711 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmccommand_bmccommand_ontabcomplete": ".onTabComplete()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1495 | neighbors=[BMCCommand, .hasAdminAccess()]
-- "commands_bmccommand_bmccommand_parsebalancefromresponse": ".parseBalanceFromResponse()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L958 | neighbors=[BMCCommand, .notifyPlayerCoinChange()]
-- "commands_bmccommand_bmccommand_sendmainhelp": ".sendMainHelp()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L273 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmcvcommand_bmcvcommand_handlecleanup": ".handleCleanup()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L125 | neighbors=[BMCVCommand, .createCommand()]
-- "commands_bmcvcommand_bmcvcommand_handleerrors": ".handleErrors()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L153 | neighbors=[BMCVCommand, .createCommand()]
 
 ## Instructions
 

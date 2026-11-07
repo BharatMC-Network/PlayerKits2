@@ -12,11 +12,25 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+For an entity node (any other kind — e.g. a person, place, event, object),
+describe what the entity is and its role, grounded in its type, its
+relations (neighbors) and the provided citations/evidence — e.g.
+"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
+Ground entity descriptions in the citations/evidence when present; do not
+speculate beyond the context, so a node with no supporting context may be
+left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_data_contracts_testreasoningcontract_test_representative_new_products_generate_traceable_sources": ".test_representative_new_products_generate_traceable_sources()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L161 | neighbors=[TestReasoningContract, read_rows()]
+- "tests_test_data_contracts_teststyleidentitycontract_setup": ".setUp()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L42 | neighbors=[TestStyleIdentityContract, read_rows()]
+- "tests_test_data_contracts_teststyleidentitycontract_test_ids_aliases_status_and_parents_are_unambiguous": ".test_ids_aliases_status_and_parents_are_unambiguous()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L45 | neighbors=[TestStyleIdentityContract, split_values()]
+- "tests_test_design_system_mode_rationale_145": "The exact reproduction from issue #428." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L145 | neighbors=[DesignSystemGenerator, TestEndToEndCoherence]
+- "tests_test_design_system_mode_rationale_195": "A light result that avoids dark mode must not also call dark \"supported\"." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L195 | neighbors=[DesignSystemGenerator, TestLightResultOutputCoherence]
+- "tests_test_design_system_stack": "test_design_system_stack.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, TestStackFlagWithDesignSystem]
+- "tests_test_design_system_stack_teststackflagwithdesignsystem_test_design_system_with_stack_succeeds_and_says_stack_is_ignored": ".test_design_system_with_stack_succeeds_and_says_stack_is_ignored()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L43 | neighbors=[TestStackFlagWithDesignSystem, .run_search()]
 - "tests_test_design_system_stack_teststackflagwithdesignsystem_test_design_system_without_stack_stays_quiet": ".test_design_system_without_stack_stays_quiet()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L49 | neighbors=[TestStackFlagWithDesignSystem, .run_search()]
 - "tests_test_design_system_stack_teststackflagwithdesignsystem_test_stack_search_alone_never_warns": ".test_stack_search_alone_never_warns()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L54 | neighbors=[TestStackFlagWithDesignSystem, .run_search()]
 - "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_deprecated_symbols_are_not_recommended_by_current_rows": ".test_deprecated_symbols_are_not_recommended_by_current_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L151 | neighbors=[TestNativeDesktopStackFreshness, _rows()]
@@ -50,13 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_debuglogger_debuglogger_config": ".config()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L470 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_database": ".database()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L443 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_lifecycle": ".lifecycle()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L477 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_loganalytics": ".logAnalytics()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L262 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_logbusiness": ".logBusiness()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L250 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_logcache": ".logCache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L170 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_logcommand": ".logCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L206 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_logconfig": ".logConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L276 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_logdatabase": ".logDatabase()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L158 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_logdebugwithcontext": ".logDebugWithContext()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L347 | neighbors=[DebugLogger, .info()]
 
 ## Instructions
 

@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scheduler_bukkitschedulerimpl_bukkitschedulerimpl_runtask": ".runTask()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/BukkitSchedulerImpl.java:L29 | neighbors=[BukkitSchedulerImpl, .runTaskForEntity()]
+- "scheduler_bukkitschedulerimpl_bukkitschedulerimpl_runtaskforentity": ".runTaskForEntity()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/BukkitSchedulerImpl.java:L34 | neighbors=[BukkitSchedulerImpl, .runTask()]
+- "scheduler_schedulerprovider_schedulerprovider_getscheduler": ".getScheduler()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/SchedulerProvider.java:L17 | neighbors=[SchedulerProvider, .isFolia()]
+- "scheduler_schedulerprovider_schedulerprovider_isfolia": ".isFolia()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/SchedulerProvider.java:L35 | neighbors=[SchedulerProvider, .getScheduler()]
+- "scheduler_taskhandle_taskhandle": "TaskHandle" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/TaskHandle.java:L6 | neighbors=[TaskHandle.java, .cancel()]
+- "scripts_design_system_designsystemgenerator_build_style_lookup": "._build_style_lookup()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L322 | neighbors=[DesignSystemGenerator, .__init__()]
+- "scripts_design_system_designsystemgenerator_load_landing_patterns": "._load_landing_patterns()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L307 | neighbors=[DesignSystemGenerator, .__init__()]
 - "scripts_design_system_designsystemgenerator_load_styles": "._load_styles()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L300 | neighbors=[DesignSystemGenerator, .__init__()]
 - "scripts_jq_shim_collecttagentries": "collectTagEntries()" | kind=code-symbol | source=.agents/skills/minecraft-datapack/scripts/jq-shim.mjs:L99 | neighbors=[jq-shim.mjs, evaluateFilter()]
 - "scripts_jq_shim_normalizefilter": "normalizeFilter()" | kind=code-symbol | source=.agents/skills/minecraft-world-generation/scripts/jq-shim.mjs:L105 | neighbors=[jq-shim.mjs, evaluateFilter()]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "service_bountyservice_bountyservice_sameaddress": ".sameAddress()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L347 | neighbors=[BountyService, .checkClaimEligibility()]
 - "service_bountyservice_bountyservice_stats": ".stats()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L152 | neighbors=[BountyService, .safeName()]
 - "service_coinflipmanager_coinflipmanager_replace": ".replace()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L439 | neighbors=[CoinFlipManager, .finish()]
-- "service_coinflipmanager_coinflipmanager_writeflip": ".writeFlip()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L426 | neighbors=[CoinFlipManager, .saveActiveFlips()]
-- "service_coinflipmanager_joinresult_failed": ".failed()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L485 | neighbors=[.reserveForJoin(), JoinResult]
-- "service_coinflipmanager_joinresult_insufficientfunds": ".insufficientFunds()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L481 | neighbors=[.reserveForJoin(), JoinResult]
-- "service_coinflipmanager_joinresult_joined": ".joined()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L469 | neighbors=[.reserveForJoin(), JoinResult]
-- "service_coinflipmanager_joinresult_oncooldown": ".onCooldown()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L489 | neighbors=[.reserveForJoin(), JoinResult]
-- "service_coinflipmanager_joinresult_owncoinflip": ".ownCoinFlip()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L477 | neighbors=[.reserveForJoin(), JoinResult]
-- "service_coinflipmanager_joinresult_unavailable": ".unavailable()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L473 | neighbors=[.reserveForJoin(), JoinResult]
 
 ## Instructions
 

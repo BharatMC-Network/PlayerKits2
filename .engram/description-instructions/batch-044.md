@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "api_socialapiclient_socialapiclient_sendmail": ".sendMail()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L126 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_sendreport": ".sendReport()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L270 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_unblockplayer": ".unblockPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L225 | neighbors=[SocialApiClient, .delete()]
+- "api_socialapiclient_socialapiclient_updatestatus": ".updateStatus()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L256 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_uploadpublickey": ".uploadPublicKey()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L42 | neighbors=[SocialApiClient, .post()]
+- "argon2": "Argon2" | kind=code-symbol | neighbors=[AuthUtils.java, AuthUtils]
 - "assets_graceful_server_createhandler": "createHandler()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.ts:L11 | neighbors=[graceful-server.ts, main()]
 - "assets_graceful_server_main": "main()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.ts:L56 | neighbors=[graceful-server.ts, createHandler()]
 - "asyncsaver": "AsyncSaver" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "command_authcommand_authcommand_handleforcehistory": ".handleForceHistory()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L733 | neighbors=[AuthCommand, .execute()]
 - "command_authcommand_authcommand_handleforcekick": ".handleForceKick()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L769 | neighbors=[AuthCommand, .execute()]
 - "command_authcommand_authcommand_handleforcestartsession": ".handleForceStartSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L709 | neighbors=[AuthCommand, .execute()]
-- "command_authcommand_authcommand_handleforceunwhitelist": ".handleForceUnwhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L820 | neighbors=[AuthCommand, .execute()]
-- "command_authcommand_authcommand_handleforcevpnwhitelist": ".handleForceVpnWhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L916 | neighbors=[AuthCommand, .execute()]
-- "command_authcommand_authcommand_handleforcewhitelist": ".handleForceWhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L786 | neighbors=[AuthCommand, .execute()]
-- "command_authcommand_authcommand_handleforcewhitelistinfo": ".handleForceWhitelistInfo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L829 | neighbors=[AuthCommand, .execute()]
-- "command_authcommand_authcommand_handleforcewhitelistlist": ".handleForceWhitelistList()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L849 | neighbors=[AuthCommand, .execute()]
-- "command_authcommand_authcommand_handleinfo": ".handleInfo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L319 | neighbors=[AuthCommand, .execute()]
 
 ## Instructions
 

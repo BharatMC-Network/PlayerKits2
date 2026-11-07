@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "dependencies_metrics_advancedbarchart_advancedbarchart": ".AdvancedBarChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L549 | neighbors=[AdvancedBarChart]
+- "dependencies_metrics_advancedpie_advancedpie": ".AdvancedPie()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L659 | neighbors=[AdvancedPie]
+- "dependencies_metrics_customchart_customchart": ".CustomChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L439 | neighbors=[CustomChart]
+- "dependencies_metrics_customchart_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L466 | neighbors=[CustomChart]
+- "dependencies_metrics_drilldownpie_drilldownpie": ".DrilldownPie()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L505 | neighbors=[DrilldownPie]
+- "dependencies_metrics_jsonobject_jsonobject": ".JsonObject()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L910 | neighbors=[JsonObject]
+- "dependencies_metrics_jsonobjectbuilder_jsonobjectbuilder": ".JsonObjectBuilder()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L727 | neighbors=[JsonObjectBuilder]
 - "dependencies_metrics_metrics_addcustomchart": ".addCustomChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L153 | neighbors=[Metrics]
 - "dependencies_metrics_metrics_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L144 | neighbors=[Metrics]
 - "dependencies_metrics_metricsbase_addcustomchart": ".addCustomChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L299 | neighbors=[MetricsBase]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "edit_inventoryeditmanager_inventoryeditmanager_getinventoryeditpositionmanager": ".getInventoryEditPositionManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L62 | neighbors=[InventoryEditManager]
 - "edit_inventoryeditmanager_inventoryeditmanager_getinventoryplayer": ".getInventoryPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L41 | neighbors=[InventoryEditManager]
 - "edit_inventoryeditmanager_inventoryeditmanager_getplayers": ".getPlayers()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L66 | neighbors=[InventoryEditManager]
-- "edit_inventoryeditmanager_inventoryeditmanager_inventoryeditmanager": ".InventoryEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L31 | neighbors=[InventoryEditManager]
-- "edit_inventoryeditpositionmanager_inventoryeditpositionmanager_inventoryeditpositionmanager": ".InventoryEditPositionManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditPositionManager.java:L32 | neighbors=[InventoryEditPositionManager]
-- "edit_inventoryeditrequirementsmanager_inventoryeditrequirementsmanager_inventoryeditrequirementsmanager": ".InventoryEditRequirementsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditRequirementsManager.java:L23 | neighbors=[InventoryEditRequirementsManager]
-- "embedded_embeddedauthchannelinitializer_embeddedauthchannelinitializer_embeddedauthchannelinitializer": ".EmbeddedAuthChannelInitializer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthChannelInitializer.java:L36 | neighbors=[EmbeddedAuthChannelInitializer]
-- "embedded_embeddedauthchannelinitializer_embeddedauthchannelinitializer_initchannel": ".initChannel()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthChannelInitializer.java:L40 | neighbors=[EmbeddedAuthChannelInitializer]
-- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_attachsession": ".attachSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L80 | neighbors=[EmbeddedAuthCoordinator]
-- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_embeddedauthcoordinator": ".EmbeddedAuthCoordinator()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L57 | neighbors=[EmbeddedAuthCoordinator]
 
 ## Instructions
 

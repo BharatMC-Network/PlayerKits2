@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_messagesmanager_messagesmanager_settimehours": ".setTimeHours()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L44 | neighbors=[MessagesManager]
+- "managers_messagesmanager_messagesmanager_settimeminutes": ".setTimeMinutes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L36 | neighbors=[MessagesManager]
+- "managers_messagesmanager_messagesmanager_settimeseconds": ".setTimeSeconds()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L28 | neighbors=[MessagesManager]
+- "managers_migrationmanager_migrationmanager_migrate": ".migrate()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MigrationManager.java:L25 | neighbors=[MigrationManager]
+- "managers_migrationmanager_migrationmanager_migrateplayers": ".migratePlayers()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MigrationManager.java:L118 | neighbors=[MigrationManager]
+- "managers_migrationmanager_migrationmanager_migrationmanager": ".MigrationManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MigrationManager.java:L21 | neighbors=[MigrationManager]
+- "managers_playerdatamanager_playerdatamanager_getkitcooldownstring": ".getKitCooldownString()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L96 | neighbors=[PlayerDataManager]
 - "managers_playerdatamanager_playerdatamanager_getplayers": ".getPlayers()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L31 | neighbors=[PlayerDataManager]
 - "managers_playerdatamanager_playerdatamanager_playerdatamanager": ".PlayerDataManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L25 | neighbors=[PlayerDataManager]
 - "managers_playerdatamanager_playerdatamanager_removeplayerbyuuid": ".removePlayerByUUID()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L74 | neighbors=[PlayerDataManager]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "messages_backendmessagesender_backendmessagesender_isplayeronline": ".isPlayerOnline()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L128 | neighbors=[BackendMessageSender]
 - "messages_backendmessagesender_backendmessagesender_sendtoserver": ".sendToServer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L80 | neighbors=[BackendMessageSender]
 - "messages_messagemanager_messagemanager_addmessage": ".addMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/messages/MessageManager.java:L121 | neighbors=[MessageManager]
-- "messages_messagemanager_messagemanager_formatmessagewithplaceholderapi": ".formatMessageWithPlaceholderAPI()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageManager.java:L27 | neighbors=[MessageManager]
-- "messages_messagemanager_messagemanager_getavailablekeys": ".getAvailableKeys()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/messages/MessageManager.java:L142 | neighbors=[MessageManager]
-- "messages_messagemanager_messagemanager_hasmessage": ".hasMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/messages/MessageManager.java:L135 | neighbors=[MessageManager]
-- "messages_messagesender_messagesender_broadcastmessage": ".broadcastMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageSender.java:L31 | neighbors=[MessageSender]
-- "messages_messagesender_messagesender_broadcastmessages": ".broadcastMessages()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageSender.java:L38 | neighbors=[MessageSender]
-- "messages_messagesender_messagesender_getservername": ".getServerName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageSender.java:L107 | neighbors=[MessageSender]
-- "messages_messagesender_messagesender_isplayeronline": ".isPlayerOnline()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageSender.java:L100 | neighbors=[MessageSender]
 
 ## Instructions
 

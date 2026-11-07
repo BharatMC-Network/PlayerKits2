@@ -17,6 +17,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "events_playerregisterevent": "PlayerRegisterEvent.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerRegisterEvent.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PlayerRegisterEvent, Player, e77f6ba Permanent backup of BharatMC V5…]
+- "events_playerregisterevent_playerregisterevent": "PlayerRegisterEvent" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerRegisterEvent.java:L8 | neighbors=[PlayerRegisterEvent.java, .getPlayer(), .PlayerRegisterEvent(), Player]
 - "exceptions_apiexception": "ApiException.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ApiException, JsonObject, e77f6ba Permanent backup of BharatMC V5…]
 - "exceptions_apiexception_apiexception_getuserfriendlymessage": ".getUserFriendlyMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L70 | neighbors=[ApiException, .getCurrentBalance(), .getRequestedAmount(), .isInsufficientBalance()]
 - "friendmanager": "FriendManager" | kind=code-symbol | neighbors=[PlayerConnectionListener.java, PlayerConnectionListener, BharatMCSocial.java, BharatMCSocial]
@@ -55,8 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "kititemmanager": "KitItemManager" | kind=code-symbol | neighbors=[PlayerKits2, InventoryConfigManager.java, KitsConfigManager.java, InventoryEditKitItemsManager.java]
 - "listeners_playertrackinglistener_playertrackinglistener_sendplayerupdate": ".sendPlayerUpdate()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/PlayerTrackingListener.java:L146 | neighbors=[PlayerTrackingListener, .onDisconnect(), .onServerConnected(), .generateSessionId()]
 - "listeners_serverswitchlistener": "ServerSwitchListener.java" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/listeners/ServerSwitchListener.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, CommandJobManager, ServerSwitchListener, e77f6ba Permanent backup of BharatMC V5…]
-- "login_bharatlogin_bharatlogin_getproxyid": ".getProxyId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L105 | neighbors=[BharatLogin, .checkAlreadyOnline(), .onLogin(), .onProxyInitialize()]
-- "login_bharatlogin_bharatlogin_ongameprofilerequest": ".onGameProfileRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1802 | neighbors=[BharatLogin, .debug(), .fetchPremiumUUID(), .getMap()]
 
 ## Instructions
 

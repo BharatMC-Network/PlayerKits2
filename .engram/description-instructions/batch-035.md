@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "dependencies_metrics_advancedpie_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L664 | neighbors=[AdvancedPie, .appendField(), .build()]
+- "dependencies_metrics_drilldownpie_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L510 | neighbors=[DrilldownPie, .appendField(), .build()]
+- "dependencies_metrics_jsonobject": "JsonObject" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L906 | neighbors=[Metrics.java, .JsonObject(), .toString()]
+- "dependencies_metrics_metrics_appendplatformdata": ".appendPlatformData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L157 | neighbors=[Metrics, .appendField(), .getPlayerAmount()]
+- "dependencies_metrics_metricsbase_metricsbase": ".MetricsBase()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L247 | neighbors=[MetricsBase, .checkRelocation(), .startSubmitting()]
+- "dependencies_metrics_metricsbase_startsubmitting": ".startSubmitting()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L307 | neighbors=[MetricsBase, .MetricsBase(), .submitData()]
 - "dependencies_metrics_multilinechart_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L624 | neighbors=[MultiLineChart, .appendField(), .build()]
 - "dependencies_metrics_simplebarchart_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L594 | neighbors=[SimpleBarChart, .appendField(), .build()]
 - "dependencies_metrics_simplepie_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L704 | neighbors=[SimplePie, .appendField(), .build()]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthsession_embeddedauthsession_triggerdiscordbook": ".triggerDiscordBook()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L360 | neighbors=[EmbeddedAuthSession, .handlePlayRawPacket(), .sendDiscordBook()]
 - "embedded_embeddedauthsession_embeddedauthsession_triggertutorialbook": ".triggerTutorialBook()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L342 | neighbors=[EmbeddedAuthSession, .handlePlayRawPacket(), .sendTutorialBook()]
 - "embedded_embeddedauthsession_embeddedauthsession_triggerwebsitebook": ".triggerWebsiteBook()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L351 | neighbors=[EmbeddedAuthSession, .handlePlayRawPacket(), .sendWebsiteBook()]
-- "embedded_packetwriter_packetwriter_writebyte": ".writeByte()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L68 | neighbors=[PacketWriter, .writeVarInt(), .writeVarLong()]
-- "embedded_packetwriter_packetwriter_writestring": ".writeString()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L51 | neighbors=[PacketWriter, .writeBytes(), .writeVarInt()]
-- "error_errorhandler_errorhandler_geterrorstats": ".getErrorStats()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L149 | neighbors=[ErrorHandler, .getCount(), .getLastErrorTime()]
-- "exceptions_insufficientbalanceexception": "InsufficientBalanceException.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, InsufficientBalanceException, e77f6ba Permanent backup of BharatMC V5…]
-- "gui_guimanager_guimanager_isbountypage": ".isBountyPage()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L311 | neighbors=[GuiManager, .handleClick(), .navigation()]
-- "gui_guimanager_guimanager_openadmin": ".openAdmin()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L214 | neighbors=[GuiManager, .decorate(), .sound()]
 
 ## Instructions
 

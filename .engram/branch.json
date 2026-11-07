@@ -3,14 +3,14 @@
   "branchName": "BharatMC",
   "worktreePath": "D:\\BharatMC\\BharatMC V5.0",
   "upstream": "origin/BharatMC",
-  "mergeBase": "0f3e0d7ceb2f82f0b0e600bc8ef5ee0f86585021",
+  "mergeBase": "7e5ebadb8041ba125ec638cf7bd4fbe1c318ad93",
   "firstSeenHead": "3f741db58707e9ba28329b0b4a627104acc20d32",
-  "lastSeenHead": "0f3e0d7ceb2f82f0b0e600bc8ef5ee0f86585021",
-  "lastAnalyzedHead": "0f3e0d7ceb2f82f0b0e600bc8ef5ee0f86585021",
+  "lastSeenHead": "7e5ebadb8041ba125ec638cf7bd4fbe1c318ad93",
+  "lastAnalyzedHead": "7e5ebadb8041ba125ec638cf7bd4fbe1c318ad93",
   "stale": false,
   "staleReason": null,
   "staleSince": null,
   "lifecycleEvent": null,
   "createdAt": "2026-10-22T22:21:42.218Z",
-  "updatedAt": "2026-11-07T05:52:27.677Z"
+  "updatedAt": "2026-11-07T06:24:03.439Z"
 }

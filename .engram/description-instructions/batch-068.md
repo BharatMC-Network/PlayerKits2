@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "command_usercommandrouter_usercommandrouter_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/UserCommandRouter.java:L36 | neighbors=[UserCommandRouter]
+- "command_usercommandrouter_usercommandrouter_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/UserCommandRouter.java:L50 | neighbors=[UserCommandRouter]
+- "command_usercommandrouter_usercommandrouter_usercommandrouter": ".UserCommandRouter()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/UserCommandRouter.java:L15 | neighbors=[UserCommandRouter]
+- "commands_bmccommand_bmccommand_bmccommand": ".BMCCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L33 | neighbors=[BMCCommand]
+- "commands_bmcvcommand_bmcvcommand_bmcvcommand": ".BMCVCommand()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L29 | neighbors=[BMCVCommand]
+- "commands_bmcvelocitycommand_bmcvelocitycommand_bmcvelocitycommand": ".BMCVelocityCommand()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVelocityCommand.java:L21 | neighbors=[BMCVelocityCommand]
+- "commands_bmcvelocitycommand_bmcvelocitycommand_createcommand": ".createCommand()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVelocityCommand.java:L29 | neighbors=[BMCVelocityCommand]
 - "commands_dndcommand_dndcommand_dndcommand": ".DndCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/DndCommand.java:L13 | neighbors=[DndCommand]
 - "commands_dndcommand_dndcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/DndCommand.java:L15 | neighbors=[DndCommand]
 - "commands_dndcommand_dndcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/DndCommand.java:L33 | neighbors=[DndCommand]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "commands_msgcommand_msgcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MsgCommand.java:L43 | neighbors=[MsgCommand]
 - "commands_msgcommand_msgcommand_msgcommand": ".MsgCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MsgCommand.java:L13 | neighbors=[MsgCommand]
 - "commands_msgcommand_msgcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MsgCommand.java:L33 | neighbors=[MsgCommand]
-- "commands_profilecommand_profilecommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ProfileCommand.java:L16 | neighbors=[ProfileCommand]
-- "commands_profilecommand_profilecommand_leg": ".leg()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ProfileCommand.java:L55 | neighbors=[ProfileCommand]
-- "commands_profilecommand_profilecommand_profilecommand": ".ProfileCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ProfileCommand.java:L14 | neighbors=[ProfileCommand]
-- "commands_profilecommand_profilecommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ProfileCommand.java:L49 | neighbors=[ProfileCommand]
-- "commands_replycommand_replycommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReplyCommand.java:L21 | neighbors=[ReplyCommand]
-- "commands_replycommand_replycommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReplyCommand.java:L43 | neighbors=[ReplyCommand]
-- "commands_replycommand_replycommand_replycommand": ".ReplyCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReplyCommand.java:L17 | neighbors=[ReplyCommand]
 
 ## Instructions
 

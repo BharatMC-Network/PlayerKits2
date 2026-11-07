@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "placeholders_placeholdermanager_placeholdermanager_getplayerrank": ".getPlayerRank()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L236 | neighbors=[PlaceholderManager, .getCachedData(), .replaceBMCPlaceholders()]
+- "placeholders_placeholdermanager_placeholdermanager_getservertotalcoins": ".getServerTotalCoins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L308 | neighbors=[PlaceholderManager, .getCachedData(), .replaceBMCPlaceholders()]
+- "placeholders_placeholdermanager_placeholdermanager_gettotalplayerswithcoins": ".getTotalPlayersWithCoins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L272 | neighbors=[PlaceholderManager, .getCachedData(), .replaceBMCPlaceholders()]
+- "playerdatakit": "PlayerDataKit" | kind=code-symbol | neighbors=[PlayersConfigManager.java, MySQLConnection.java, PlayerData]
+- "playerdatamanager": "PlayerDataManager" | kind=code-symbol | neighbors=[MainCommand.java, PlayerKits2, PlayerKitsAPI.java]
+- "playersconfigmanager": "PlayersConfigManager" | kind=code-symbol | neighbors=[ConfigsManager, MigrationManager.java, PlayerDataManager.java]
 - "presentation_authpresentationmanager_authpresentationmanager_loadallimages": ".loadAllImages()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L96 | neighbors=[AuthPresentationManager, .loadTilesFromFile(), getFilename()]
 - "presentation_generateauthimages_authscene": "AuthScene" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L11 | neighbors=[GenerateAuthImages.java, Color, .AuthScene()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_componenttonbt": ".componentToNbt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L973 | neighbors=[AbstractProtocolAdapter, .jsonObjectToNbt(), .writeWrittenBookContentComponent()]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_design_system_designsystemgenerator_resolve_style": "._resolve_style()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L332 | neighbors=[DesignSystemGenerator, ._apply_reasoning(), ._select_best_match()]
 - "scripts_design_system_detect_page_type": "_detect_page_type()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1621 | neighbors=[design_system.py, _generate_intelligent_overrides(), Detect page type from context and searc…]
 - "scripts_design_system_filter_anti_patterns_for_mode": "_filter_anti_patterns_for_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L246 | neighbors=[design_system.py, .generate(), Drop "avoid dark mode" advice once dark…]
-- "scripts_design_system_hex_to_ansi": "hex_to_ansi()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L636 | neighbors=[design_system.py, format_ascii_box(), Convert hex color to ANSI True Color sw…]
-- "scripts_design_system_query_wants_dark": "_query_wants_dark()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L180 | neighbors=[design_system.py, True when the query explicitly asks for…, _resolve_color_mode()]
-- "scripts_design_system_resolve_dial": "_resolve_dial()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L90 | neighbors=[design_system.py, .generate(), Bucket a 1-10 dial value into its tier …]
-- "scripts_design_system_safe_slug": "safe_slug()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L986 | neighbors=[design_system.py, persist_design_system(), Slugify a name into a single safe path …]
-- "scripts_design_system_section_header": "section_header()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L658 | neighbors=[design_system.py, format_ascii_box(), Create a Unicode section separator: ├──…]
-- "scripts_design_system_style_is_dark_primary": "_style_is_dark_primary()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L164 | neighbors=[design_system.py, True when a styles.csv row describes it…, _resolve_color_mode()]
 
 ## Instructions
 

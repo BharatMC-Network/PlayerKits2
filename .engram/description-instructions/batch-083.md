@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititemtrimdata_kititemtrimdata_kititemtrimdata": ".KitItemTrimData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L8 | neighbors=[KitItemTrimData]
+- "item_kititemtrimdata_kititemtrimdata_setmaterial": ".setMaterial()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L25 | neighbors=[KitItemTrimData]
+- "item_kititemtrimdata_kititemtrimdata_setpattern": ".setPattern()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L17 | neighbors=[KitItemTrimData]
+- "jobs_commandjob_commandjob_commandjob": ".CommandJob()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L21 | neighbors=[CommandJob]
+- "jobs_commandjob_commandjob_getcommand": ".getCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L146 | neighbors=[CommandJob]
+- "jobs_commandjob_commandjob_getexecutecommand": ".getExecuteCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L147 | neighbors=[CommandJob]
+- "jobs_commandjob_commandjob_getid": ".getId()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L142 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_getmetadata": ".getMetadata()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L150 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_getminecraftusername": ".getMinecraftUsername()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L143 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_getorderid": ".getOrderId()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L151 | neighbors=[CommandJob]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "jobs_orderinfo_orderinfo_orderinfo": ".OrderInfo()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L17 | neighbors=[OrderInfo]
 - "jobs_orderinfo_orderinfo_setamount": ".setAmount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L59 | neighbors=[OrderInfo]
 - "joinstate": "JoinState" | kind=code-symbol | neighbors=[JoinResult]
-- "jsonobjectbuilder": "JsonObjectBuilder" | kind=code-symbol | neighbors=[MetricsBase]
-- "keyfactory": "KeyFactory" | kind=code-symbol | neighbors=[ECDHKeyManager]
-- "keypair": "KeyPair" | kind=code-symbol | neighbors=[ECDHKeyManager]
-- "keypairgenerator": "KeyPairGenerator" | kind=code-symbol | neighbors=[ECDHKeyManager]
-- "kititembannerdata": "KitItemBannerData" | kind=code-symbol | neighbors=[KitItem]
-- "kititembookdata": "KitItemBookData" | kind=code-symbol | neighbors=[KitItem]
-- "kititemcustommodelcomponentdata": "KitItemCustomModelComponentData" | kind=code-symbol | neighbors=[KitItem]
 
 ## Instructions
 

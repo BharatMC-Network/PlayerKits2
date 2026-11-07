@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "listeners_playerjoinlistener_playerjoinlistener_onplayerjoin": ".onPlayerJoin()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L34 | neighbors=[PlayerJoinListener]
+- "listeners_playerjoinlistener_playerjoinlistener_onplayerquit": ".onPlayerQuit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L49 | neighbors=[PlayerJoinListener]
+- "listeners_playerjoinlistener_playerjoinlistener_playerjoinlistener": ".PlayerJoinListener()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L28 | neighbors=[PlayerJoinListener]
+- "listeners_playerlistener_playerlistener_clickinventory": ".clickInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/PlayerListener.java:L48 | neighbors=[PlayerListener]
+- "listeners_playerlistener_playerlistener_closeinventory": ".closeInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/PlayerListener.java:L42 | neighbors=[PlayerListener]
+- "listeners_playerlistener_playerlistener_onjoin": ".onJoin()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/PlayerListener.java:L24 | neighbors=[PlayerListener]
+- "listeners_playerlistener_playerlistener_onleave": ".onLeave()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/PlayerListener.java:L37 | neighbors=[PlayerListener]
 - "listeners_playerlistener_playerlistener_playerlistener": ".PlayerListener()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/PlayerListener.java:L20 | neighbors=[PlayerListener]
 - "listeners_playertrackinglistener_playertrackinglistener_playertrackinglistener": ".PlayerTrackingListener()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/PlayerTrackingListener.java:L23 | neighbors=[PlayerTrackingListener]
 - "listeners_serverswitchlistener_serverswitchlistener_onpluginmessage": ".onPluginMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/listeners/ServerSwitchListener.java:L64 | neighbors=[ServerSwitchListener]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_inventorymanager_inventorymanager_getplayers": ".getPlayers()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L40 | neighbors=[InventoryManager]
 - "managers_inventorymanager_inventorymanager_inventorymanager": ".InventoryManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L34 | neighbors=[InventoryManager]
 - "managers_inventorymanager_inventorymanager_removeinventoryplayer": ".removeInventoryPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L74 | neighbors=[InventoryManager]
-- "managers_inventorymanager_inventorymanager_removekitfrominventory": ".removeKitFromInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L406 | neighbors=[InventoryManager]
-- "managers_inventorymanager_inventorymanager_setinventories": ".setInventories()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L52 | neighbors=[InventoryManager]
-- "managers_inventoryrequirementsmanager_inventoryrequirementsmanager_inventoryrequirementsmanager": ".InventoryRequirementsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryRequirementsManager.java:L23 | neighbors=[InventoryRequirementsManager]
-- "managers_kititemmanager_kititemmanager_createitemfromkititem": ".createItemFromKitItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitItemManager.java:L200 | neighbors=[KitItemManager]
-- "managers_kititemmanager_kititemmanager_createkititemfromitemstack": ".createKitItemFromItemStack()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitItemManager.java:L33 | neighbors=[KitItemManager]
-- "managers_kititemmanager_kititemmanager_getkititemfromconfig": ".getKitItemFromConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitItemManager.java:L509 | neighbors=[KitItemManager]
-- "managers_kititemmanager_kititemmanager_getkititemfromv1config": ".getKitItemFromV1Config()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitItemManager.java:L686 | neighbors=[KitItemManager]
 
 ## Instructions
 

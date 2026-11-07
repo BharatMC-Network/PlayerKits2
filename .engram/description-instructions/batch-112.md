@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "verify_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror": ".PKInventoryInvalidKitError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidKitError.java:L15 | neighbors=[PKInventoryInvalidKitError]
+- "verify_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidKitError.java:L22 | neighbors=[PKInventoryInvalidKitError]
+- "verify_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror": ".PKInventoryInvalidSlotError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidSlotError.java:L15 | neighbors=[PKInventoryInvalidSlotError]
+- "verify_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidSlotError.java:L22 | neighbors=[PKInventoryInvalidSlotError]
+- "verify_pkinventorynotexistserror_pkinventorynotexistserror_pkinventorynotexistserror": ".PKInventoryNotExistsError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryNotExistsError.java:L15 | neighbors=[PKInventoryNotExistsError]
+- "verify_pkinventorynotexistserror_pkinventorynotexistserror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryNotExistsError.java:L22 | neighbors=[PKInventoryNotExistsError]
+- "verify_pkkitactionerror_pkkitactionerror_pkkitactionerror": ".PKKitActionError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitActionError.java:L15 | neighbors=[PKKitActionError]
 - "verify_pkkitactionerror_pkkitactionerror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitActionError.java:L22 | neighbors=[PKKitActionError]
 - "verify_pkkitdisplayitemerror_pkkitdisplayitemerror_pkkitdisplayitemerror": ".PKKitDisplayItemError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitDisplayItemError.java:L13 | neighbors=[PKKitDisplayItemError]
 - "verify_pkkitdisplayitemerror_pkkitdisplayitemerror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitDisplayItemError.java:L18 | neighbors=[PKKitDisplayItemError]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "bharatpolice": "BharatPolice" | kind=code-symbol
 - "blackmarketitem": "BlackMarketItem" | kind=code-symbol
 - "blackmarketmanager": "BlackMarketManager" | kind=code-symbol
-- "blockface": "BlockFace" | kind=code-symbol
-- "bmcorders": "BMCOrders" | kind=code-symbol
-- "bmctoolsplugin": "BMCToolsPlugin" | kind=code-symbol
-- "bountyentry": "BountyEntry" | kind=code-symbol
-- "bountymanager": "BountyManager" | kind=code-symbol
-- "bukkitcommandactor": "BukkitCommandActor" | kind=code-symbol
-- "bungeechannellistener": "BungeeChannelListener" | kind=code-symbol
 
 ## Instructions
 

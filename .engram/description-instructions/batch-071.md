@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_configmanager_configmanager_iswebsocketenabled": ".isWebSocketEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L613 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_settings": ".settings()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L38 | neighbors=[ConfigManager]
+- "config_pluginconfig_pluginconfig_applyplaceholders": ".applyPlaceholders()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L105 | neighbors=[PluginConfig]
+- "config_pluginconfig_pluginconfig_getdouble": ".getDouble()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L93 | neighbors=[PluginConfig]
+- "config_pluginconfig_pluginconfig_material": ".material()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L52 | neighbors=[PluginConfig]
+- "config_pluginconfig_pluginconfig_money": ".money()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L101 | neighbors=[PluginConfig]
+- "config_pluginconfig_pluginconfig_placeholder": ".placeholder()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L121 | neighbors=[PluginConfig]
 - "config_pluginconfig_pluginconfig_sound": ".sound()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L61 | neighbors=[PluginConfig]
 - "config_serverdetector_serverdetector_getserveraddress": ".getServerAddress()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ServerDetector.java:L135 | neighbors=[ServerDetector]
 - "config_serverdetector_serverdetector_isvalidservername": ".isValidServerName()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ServerDetector.java:L128 | neighbors=[ServerDetector]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_socialconfig_socialconfig_getmaxmessagelength": ".getMaxMessageLength()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L199 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_getratelimitpersecond": ".getRateLimitPerSecond()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L200 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_getredisbatchsize": ".getRedisBatchSize()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L212 | neighbors=[SocialConfig]
-- "config_socialconfig_socialconfig_getredisblockms": ".getRedisBlockMs()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L213 | neighbors=[SocialConfig]
-- "config_socialconfig_socialconfig_getredisconsumergroup": ".getRedisConsumerGroup()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L211 | neighbors=[SocialConfig]
-- "config_socialconfig_socialconfig_getredishost": ".getRedisHost()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L206 | neighbors=[SocialConfig]
-- "config_socialconfig_socialconfig_getredispassword": ".getRedisPassword()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L208 | neighbors=[SocialConfig]
-- "config_socialconfig_socialconfig_getredispoolmax": ".getRedisPoolMax()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L214 | neighbors=[SocialConfig]
-- "config_socialconfig_socialconfig_getredispoolminidle": ".getRedisPoolMinIdle()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L215 | neighbors=[SocialConfig]
-- "config_socialconfig_socialconfig_getredisport": ".getRedisPort()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L207 | neighbors=[SocialConfig]
 
 ## Instructions
 

@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "messages_backendmessagesender_backendmessagesender_sendmessagestoallonlineplayersdelayed": ".sendMessagesToAllOnlinePlayersDelayed()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L185 | neighbors=[BackendMessageSender, .sendMessageToAllOnlinePlayers()]
+- "messages_backendmessagesender_backendmessagesender_sendmessageswithdelay": ".sendMessagesWithDelay()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L149 | neighbors=[BackendMessageSender, .sendMessage()]
+- "messages_backendmessagesender_backendmessagesender_sendmessagetoallonlineplayersdelayed": ".sendMessageToAllOnlinePlayersDelayed()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L178 | neighbors=[BackendMessageSender, .sendMessageToAllOnlinePlayers()]
+- "messages_backendmessagesender_backendmessagesender_sendmessagewithdelay": ".sendMessageWithDelay()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L142 | neighbors=[BackendMessageSender, .sendMessage()]
+- "messages_backendmessagesender_backendmessagesender_sendtitle": ".sendTitle()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L117 | neighbors=[BackendMessageSender, .sendTitleDelayed()]
+- "messages_backendmessagesender_backendmessagesender_sendtitledelayed": ".sendTitleDelayed()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L202 | neighbors=[BackendMessageSender, .sendTitle()]
+- "messages_messagemanager_messagemanager_clearmessages": ".clearMessages()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/messages/MessageManager.java:L149 | neighbors=[MessageManager, .initializeDefaultMessages()]
 - "messages_messagemanager_messagemanager_getmessage": ".getMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/messages/MessageManager.java:L106 | neighbors=[MessageManager, .getMessages()]
 - "messages_messagemanager_messagemanager_getmessages": ".getMessages()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageManager.java:L22 | neighbors=[MessageManager, .getMessage()]
 - "messages_messagemanager_messagemanager_messagemanager": ".MessageManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageManager.java:L14 | neighbors=[MessageManager, .initializeDefaultMessages()]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_kit_kit_isclearinventory": ".isClearInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L168 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_isonetime": ".isOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L104 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_ispermissionrequired": ".isPermissionRequired()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L56 | neighbors=[Kit, .setDefaults()]
-- "model_playerdata_playerdata_getkitcooldown": ".getKitCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L79 | neighbors=[PlayerData, .getKit()]
-- "model_playerdata_playerdata_getkithasbought": ".getKitHasBought()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L123 | neighbors=[PlayerData, .getKit()]
-- "model_playerdata_playerdata_getkitonetime": ".getKitOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L101 | neighbors=[PlayerData, .getKit()]
-- "model_playerdata_playerdata_resetkit": ".resetKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L132 | neighbors=[PlayerData, .getName()]
-- "model_playerdata_playerdata_setkitbought": ".setKitBought()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L110 | neighbors=[PlayerData, .getKit()]
-- "model_playerdata_playerdata_setkitcooldown": ".setKitCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L66 | neighbors=[PlayerData, .getKit()]
-- "model_playerdata_playerdata_setkitonetime": ".setKitOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L88 | neighbors=[PlayerData, .getKit()]
 
 ## Instructions
 

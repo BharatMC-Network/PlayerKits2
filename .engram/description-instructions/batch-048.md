@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_serverdetector_serverdetector_getavailableservernames": ".getAvailableServerNames()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ServerDetector.java:L121 | neighbors=[ServerDetector, .logServerInfo()]
+- "config_serverdetector_serverdetector_getdetectedservername": ".getDetectedServerName()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ServerDetector.java:L114 | neighbors=[ServerDetector, .logServerInfo()]
+- "config_serverdetector_serverdetector_loadservermappingsfromconfig": ".loadServerMappingsFromConfig()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ServerDetector.java:L50 | neighbors=[ServerDetector, .initialize()]
+- "config_serverdetector_serverdetector_reload": ".reload()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ServerDetector.java:L153 | neighbors=[ServerDetector, .initialize()]
+- "config_socialconfig_socialconfig_loaddefaults": ".loadDefaults()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L160 | neighbors=[SocialConfig, .load()]
+- "config_socialconfig_socialconfig_overridecredentials": ".overrideCredentials()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L141 | neighbors=[SocialConfig, .load()]
+- "config_socialconfig_socialconfig_parsevalues": ".parseValues()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L87 | neighbors=[SocialConfig, .load()]
 - "configs_datafolderconfigmanager_datafolderconfigmanager_createfiles": ".createFiles()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/DataFolderConfigManager.java:L68 | neighbors=[DataFolderConfigManager, .createFolder()]
 - "configs_datafolderconfigmanager_datafolderconfigmanager_loadconfigs": ".loadConfigs()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/DataFolderConfigManager.java:L70 | neighbors=[DataFolderConfigManager, .configure()]
 - "configs_inventoryconfigmanager_inventoryconfigmanager_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/InventoryConfigManager.java:L149 | neighbors=[InventoryConfigManager, .configure()]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_databasemanager_databasemanager_countrecentkillerclaims": ".countRecentKillerClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L232 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_deletebounty": ".deleteBounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L176 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_findstats": ".findStats()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L244 | neighbors=[DatabaseManager, .connection()]
-- "database_databasemanager_databasemanager_getrole": ".getRole()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1200 | neighbors=[DatabaseManager, .getConnection()]
-- "database_databasemanager_databasemanager_has2fa": ".has2FA()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L724 | neighbors=[DatabaseManager, .get2FASecret()]
-- "database_databasemanager_databasemanager_haswebaccount": ".hasWebAccount()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1234 | neighbors=[DatabaseManager, .getWebPasswordHash()]
-- "database_databasemanager_databasemanager_idcolumn": ".idColumn()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L98 | neighbors=[DatabaseManager, .migrate()]
-- "database_databasemanager_databasemanager_isdatabaseoffline": ".isDatabaseOffline()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L104 | neighbors=[DatabaseManager, .getConnection()]
-- "database_databasemanager_databasemanager_recentclaims": ".recentClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L198 | neighbors=[DatabaseManager, .connection()]
-- "database_databasemanager_databasemanager_resetplayer": ".resetPlayer()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L304 | neighbors=[DatabaseManager, .connection()]
 
 ## Instructions
 

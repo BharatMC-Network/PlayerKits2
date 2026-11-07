@@ -24,6 +24,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "blockface": "BlockFace" | kind=code-symbol
+- "bmcorders": "BMCOrders" | kind=code-symbol
+- "bmctoolsplugin": "BMCToolsPlugin" | kind=code-symbol
+- "bountyentry": "BountyEntry" | kind=code-symbol
+- "bountymanager": "BountyManager" | kind=code-symbol
+- "bukkitcommandactor": "BukkitCommandActor" | kind=code-symbol
+- "bungeechannellistener": "BungeeChannelListener" | kind=code-symbol
 - "cacheentry": "CacheEntry" | kind=code-symbol
 - "cachemanager": "CacheManager" | kind=code-symbol
 - "camerapath": "CameraPath" | kind=code-symbol
@@ -57,13 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "expirationtracker": "ExpirationTracker" | kind=code-symbol
 - "fastboard": "FastBoard" | kind=code-symbol
 - "ffamanager": "FFAManager" | kind=code-symbol
-- "firmanager": "FirManager" | kind=code-symbol
-- "flightstate": "FlightState" | kind=code-symbol
-- "flymanager": "FlyManager" | kind=code-symbol
-- "freezemanager": "FreezeManager" | kind=code-symbol
-- "gamemode": "GameMode" | kind=code-symbol
-- "glowmanager": "GlowManager" | kind=code-symbol
-- "godmanager": "GodManager" | kind=code-symbol
 
 ## Instructions
 

@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "socialredismanager": "SocialRedisManager" | kind=code-symbol | neighbors=[SocialStreamConsumer, BharatMCSocial.java, BharatMCSocial]
+- "status_pluginstatus": "PluginStatus.java" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/status/PluginStatus.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PluginStatus, e77f6ba Permanent backup of BharatMC V5…]
+- "sync_bharatsync_bharatsync_onenable": ".onEnable()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L73 | neighbors=[BharatSync, .registerServer(), .startScheduledTask()]
+- "sync_bharatsync_bharatsync_startscheduledtask": ".startScheduledTask()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L288 | neighbors=[BharatSync, .onEnable(), .reloadPluginConfig()]
+- "tests_test_catalog_refresh_catalogrefreshtest_icon_args": ".icon_args()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L52 | neighbors=[CatalogRefreshTest, .test_icon_manifest_normalizes_and_reco…, .test_icon_refresh_rejects_invalid_sche…]
+- "tests_test_catalog_refresh_catalogrefreshtest_test_catalog_cross_check_uses_explicit_schema_without_font_file_urls": ".test_catalog_cross_check_uses_explicit_schema_without_font_file_urls()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L159 | neighbors=[CatalogRefreshTest, .font_args(), .run_command()]
 - "tests_test_catalog_refresh_catalogrefreshtest_test_catalog_rejects_bool_rank_duplicate_axis_and_unreviewed_addition": ".test_catalog_rejects_bool_rank_duplicate_axis_and_unreviewed_addition()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L217 | neighbors=[CatalogRefreshTest, .font_args(), .run_command()]
 - "tests_test_catalog_refresh_catalogrefreshtest_test_exclusion_sources_match_offline_validator_policy": ".test_exclusion_sources_match_offline_validator_policy()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L271 | neighbors=[CatalogRefreshTest, .font_args(), .run_command()]
 - "tests_test_catalog_refresh_catalogrefreshtest_test_explicit_license_exclusion_is_reported_and_not_promoted": ".test_explicit_license_exclusion_is_reported_and_not_promoted()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L250 | neighbors=[CatalogRefreshTest, .font_args(), .run_command()]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_authutils_authutils_verifyjpremiumsha256": ".verifyJPremiumSHA256()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L108 | neighbors=[AuthUtils, .sha256(), .verifyPassword()]
 - "util_authutils_authutils_verifypassword": ".verifyPassword()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L83 | neighbors=[AuthUtils, .verifyJPremiumSHA256(), .verifyPasswordAsync()]
 - "util_cooldowns": "Cooldowns.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Cooldowns, 85d4ed9 Add Data Import/Export feature]
-- "util_debuglogger_debuglogger_coins": ".coins()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L159 | neighbors=[DebugLogger, .info(), .coinsDebug()]
-- "util_debuglogger_debuglogger_coinsdebug": ".coinsDebug()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L166 | neighbors=[DebugLogger, .coins(), .debug()]
-- "util_debuglogger_debuglogger_command": ".command()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L388 | neighbors=[DebugLogger, .info(), .commandDebug()]
-- "util_debuglogger_debuglogger_commanddebug": ".commandDebug()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L395 | neighbors=[DebugLogger, .command(), .debug()]
-- "util_debuglogger_debuglogger_donorannouncement": ".donorAnnouncement()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L403 | neighbors=[DebugLogger, .info(), .donorAnnouncementDebug()]
-- "util_debuglogger_debuglogger_donorannouncementdebug": ".donorAnnouncementDebug()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L410 | neighbors=[DebugLogger, .debug(), .donorAnnouncement()]
 
 ## Instructions
 

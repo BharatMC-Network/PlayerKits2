@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_debuglogger_debuglogger_coins": ".coins()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L159 | neighbors=[DebugLogger, .info(), .coinsDebug()]
+- "util_debuglogger_debuglogger_coinsdebug": ".coinsDebug()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L166 | neighbors=[DebugLogger, .coins(), .debug()]
+- "util_debuglogger_debuglogger_command": ".command()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L388 | neighbors=[DebugLogger, .info(), .commandDebug()]
+- "util_debuglogger_debuglogger_commanddebug": ".commandDebug()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L395 | neighbors=[DebugLogger, .command(), .debug()]
+- "util_debuglogger_debuglogger_donorannouncement": ".donorAnnouncement()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L403 | neighbors=[DebugLogger, .info(), .donorAnnouncementDebug()]
+- "util_debuglogger_debuglogger_donorannouncementdebug": ".donorAnnouncementDebug()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L410 | neighbors=[DebugLogger, .debug(), .donorAnnouncement()]
 - "util_debuglogger_debuglogger_verification": ".verification()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L144 | neighbors=[DebugLogger, .info(), .verificationDebug()]
 - "util_debuglogger_debuglogger_verificationdebug": ".verificationDebug()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L151 | neighbors=[DebugLogger, .debug(), .verification()]
 - "util_loggerutil": "LoggerUtil.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/LoggerUtil.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, LoggerUtil, e77f6ba Permanent backup of BharatMC V5…]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "ajneb97_maincommand_maincommand_edit": ".edit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L382 | neighbors=[MainCommand, .onCommand()]
 - "ajneb97_maincommand_maincommand_getinventorycompletions": ".getInventoryCompletions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L506 | neighbors=[MainCommand, .onTabComplete()]
 - "ajneb97_maincommand_maincommand_getkitcompletions": ".getKitCompletions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L487 | neighbors=[MainCommand, .onTabComplete()]
-- "ajneb97_maincommand_maincommand_give": ".give()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L222 | neighbors=[MainCommand, .onCommand()]
-- "ajneb97_maincommand_maincommand_help": ".help()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L107 | neighbors=[MainCommand, .onCommand()]
-- "ajneb97_maincommand_maincommand_migrate": ".migrate()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L129 | neighbors=[MainCommand, .onCommand()]
-- "ajneb97_maincommand_maincommand_preview": ".preview()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L263 | neighbors=[MainCommand, .onCommand()]
-- "ajneb97_maincommand_maincommand_reload": ".reload()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L146 | neighbors=[MainCommand, .onCommand()]
-- "ajneb97_maincommand_maincommand_reset": ".reset()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L159 | neighbors=[MainCommand, .onCommand()]
 
 ## Instructions
 

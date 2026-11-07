@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_design_system_hex_to_ansi": "hex_to_ansi()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L636 | neighbors=[design_system.py, format_ascii_box(), Convert hex color to ANSI True Color sw…]
+- "scripts_design_system_query_wants_dark": "_query_wants_dark()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L180 | neighbors=[design_system.py, True when the query explicitly asks for…, _resolve_color_mode()]
+- "scripts_design_system_resolve_dial": "_resolve_dial()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L90 | neighbors=[design_system.py, .generate(), Bucket a 1-10 dial value into its tier …]
+- "scripts_design_system_safe_slug": "safe_slug()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L986 | neighbors=[design_system.py, persist_design_system(), Slugify a name into a single safe path …]
+- "scripts_design_system_section_header": "section_header()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L658 | neighbors=[design_system.py, format_ascii_box(), Create a Unicode section separator: ├──…]
+- "scripts_design_system_style_is_dark_primary": "_style_is_dark_primary()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L164 | neighbors=[design_system.py, True when a styles.csv row describes it…, _resolve_color_mode()]
 - "scripts_design_system_write_persisted_file": "_write_persisted_file()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L997 | neighbors=[design_system.py, persist_design_system(), Write fully to a temp file, then publis…]
 - "scripts_jq_shim_collectcustommodeldataselectcases": "collectCustomModelDataSelectCases()" | kind=code-symbol | source=.agents/skills/minecraft-resource-pack/scripts/jq-shim.mjs:L181 | neighbors=[jq-shim.mjs, walk(), evaluateFilter()]
 - "scripts_jq_shim_collectitemdefinitionmodels": "collectItemDefinitionModels()" | kind=code-symbol | source=.agents/skills/minecraft-resource-pack/scripts/jq-shim.mjs:L92 | neighbors=[jq-shim.mjs, walk(), evaluateFilter()]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "service_coinflipmanager_coinflipmanager_readstoredflips": ".readStoredFlips()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L379 | neighbors=[CoinFlipManager, .loadActiveFlips(), .loadAndRefundPreviousFlips()]
 - "service_coinflipmanager_coinflipmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L293 | neighbors=[CoinFlipManager, .refund(), .saveActiveFlips()]
 - "servicelocator": "ServiceLocator" | kind=code-symbol | neighbors=[BMCVCommand.java, BharatSyncVelocity.java, BharatSyncVelocity]
-- "socialredismanager": "SocialRedisManager" | kind=code-symbol | neighbors=[SocialStreamConsumer, BharatMCSocial.java, BharatMCSocial]
-- "status_pluginstatus": "PluginStatus.java" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/status/PluginStatus.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PluginStatus, e77f6ba Permanent backup of BharatMC V5…]
-- "sync_bharatsync_bharatsync_onenable": ".onEnable()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L73 | neighbors=[BharatSync, .registerServer(), .startScheduledTask()]
-- "sync_bharatsync_bharatsync_startscheduledtask": ".startScheduledTask()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L288 | neighbors=[BharatSync, .onEnable(), .reloadPluginConfig()]
-- "tests_test_catalog_refresh_catalogrefreshtest_icon_args": ".icon_args()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L52 | neighbors=[CatalogRefreshTest, .test_icon_manifest_normalizes_and_reco…, .test_icon_refresh_rejects_invalid_sche…]
-- "tests_test_catalog_refresh_catalogrefreshtest_test_catalog_cross_check_uses_explicit_schema_without_font_file_urls": ".test_catalog_cross_check_uses_explicit_schema_without_font_file_urls()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L159 | neighbors=[CatalogRefreshTest, .font_args(), .run_command()]
 
 ## Instructions
 
