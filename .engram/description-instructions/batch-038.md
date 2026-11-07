@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "login_bharatlogin_bharatlogin_isdebugenabled": ".isDebugEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2257 | neighbors=[BharatLogin, .debug(), .onProxyInitialize()]
+- "login_bharatlogin_bharatlogin_loadconfig": ".loadConfig()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L415 | neighbors=[BharatLogin, .onProxyInitialize(), .setDebugMode()]
+- "login_bharatlogin_bharatlogin_onchat": ".onChat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1706 | neighbors=[BharatLogin, .getPlayer(), .isPlayerInLimbo()]
+- "login_bharatlogin_bharatlogin_ontabcomplete": ".onTabComplete()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1714 | neighbors=[BharatLogin, .getPlayer(), .isPlayerInLimbo()]
 - "login_bharatlogin_bharatlogin_stopownerheartbeat": ".stopOwnerHeartbeat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2105 | neighbors=[BharatLogin, .onPlayerDisconnect(), .startOwnerHeartbeat()]
 - "managers_inventorymanager_inventorymanager_clickonkititem": ".clickOnKitItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L224 | neighbors=[InventoryManager, .clickInventory(), .openInventory()]
 - "managers_inventorymanager_inventorymanager_clickonopeninventoryitem": ".clickOnOpenInventoryItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L276 | neighbors=[InventoryManager, .clickInventory(), .openInventory()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "pinata_pinataconfigmanager_pinataconfigmanager_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L26 | neighbors=[PinataConfigManager, .getConfig(), .PinataConfigManager()]
 - "pinata_pinataconfigmanager_pinataconfigmanager_setpos1": ".setPos1()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L72 | neighbors=[PinataConfigManager, .getConfig(), .saveConfig()]
 - "pinata_pinataconfigmanager_pinataconfigmanager_setpos2": ".setPos2()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L80 | neighbors=[PinataConfigManager, .getConfig(), .saveConfig()]
-- "pinata_pinataconfigmanager_pinataconfigmanager_setradius": ".setRadius()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L63 | neighbors=[PinataConfigManager, .getConfig(), .saveConfig()]
-- "pinata_pinatamanager_pinatamanager_createquestscroll": ".createQuestScroll()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L107 | neighbors=[PinataManager, .precacheItems(), .processHit()]
-- "pinata_pinatamanager_pinatamanager_findsafespawn": ".findSafeSpawn()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L198 | neighbors=[PinataManager, .spawnPinata(), .startBoundaryCheck()]
-- "pinata_pinatamanager_pinatamanager_onpinatadamage": ".onPinataDamage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L282 | neighbors=[PinataManager, .processHit(), .despawnPinata()]
 
 ## Instructions
 

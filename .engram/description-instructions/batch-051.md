@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createchunkbatchstart": ".createChunkBatchStart()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L250 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createjoingame": ".createJoinGame()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L214 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createknownpacks": ".createKnownPacks()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L114 | neighbors=[EmbeddedAuthPacketCodec, .getKnownPacksPacketId()]
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createopenscreen": ".createOpenScreen()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L266 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createplayerabilities": ".createPlayerAbilities()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L222 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createplayerpositionandlook": ".createPlayerPositionAndLook()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L238 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createregistrysyncpackets": ".createRegistrySyncPackets()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L128 | neighbors=[EmbeddedAuthPacketCodec, .getRegistrySyncPacketId()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_packetwriter_packetwriter_writelong": ".writeLong()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L88 | neighbors=[PacketWriter, .writeUuid()]
 - "embedded_packetwriter_packetwriter_writeuuid": ".writeUuid()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L103 | neighbors=[PacketWriter, .writeLong()]
 - "embedded_packetwriter_packetwriter_writevarlong": ".writeVarLong()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L39 | neighbors=[PacketWriter, .writeByte()]
-- "embeddedauthsession": "EmbeddedAuthSession" | kind=code-symbol | neighbors=[EmbeddedAuthCoordinator, EmbeddedAuthServer]
-- "error_errorhandler_errorhandler_getstacktrace": ".getStackTrace()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L173 | neighbors=[ErrorHandler, .handleError()]
-- "error_errorhandler_errorhandler_handleconfigurationerror": ".handleConfigurationError()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L107 | neighbors=[ErrorHandler, .handleError()]
-- "error_errorhandler_errorhandler_handlenetworkerror": ".handleNetworkError()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L114 | neighbors=[ErrorHandler, .handleError()]
 
 ## Instructions
 

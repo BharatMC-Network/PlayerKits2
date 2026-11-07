@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "diagnosticdisconnectlistener": "DiagnosticDisconnectListener" | kind=code-symbol | neighbors=[BharatLogin]
+- "discord_bot_index_client": "client" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L6 | neighbors=[index.js]
+- "discord_bot_index_client_gatewayintentbits_actionrowbuilder_buttonbuilder_buttonstyle": "{ Client, GatewayIntentBits, ActionRowBuilder, ButtonBuilder, ButtonStyle }" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L1 | neighbors=[index.js]
+- "discord_bot_index_config": "config" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L3 | neighbors=[index.js]
 - "discord_bot_index_redis": "Redis" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L2 | neighbors=[index.js]
 - "discord_bot_index_sub": "sub" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L14 | neighbors=[index.js]
 - "donation_donationmanager_donationmanager_donationmanager": ".DonationManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/donation/DonationManager.java:L19 | neighbors=[DonationManager]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createactionbarpacket": ".createActionBarPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L286 | neighbors=[EmbeddedAuthPacketCodec]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createsystemchatpacket": ".createSystemChatPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L274 | neighbors=[EmbeddedAuthPacketCodec]
 - "embedded_embeddedauthserver_embeddedauthserver_embeddedauthserver": ".EmbeddedAuthServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L38 | neighbors=[EmbeddedAuthServer]
-- "embedded_embeddedauthserver_embeddedauthserver_getboundport": ".getBoundPort()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L128 | neighbors=[EmbeddedAuthServer]
-- "embedded_embeddedauthserver_embeddedauthserver_getcoordinator": ".getCoordinator()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L50 | neighbors=[EmbeddedAuthServer]
-- "embedded_embeddedauthserver_embeddedauthserver_getproxyserver": ".getProxyServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L42 | neighbors=[EmbeddedAuthServer]
-- "embedded_embeddedauthserver_embeddedauthserver_getserverinfo": ".getServerInfo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L132 | neighbors=[EmbeddedAuthServer]
 
 ## Instructions
 

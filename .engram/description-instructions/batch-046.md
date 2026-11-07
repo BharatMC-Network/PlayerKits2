@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_bmccommand_bmccommand_generatelinkingcode": ".generateLinkingCode()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L825 | neighbors=[BMCCommand, .handleLinkCommand()]
+- "commands_bmccommand_bmccommand_handleaddvotecommand": ".handleAddVoteCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L725 | neighbors=[BMCCommand, .onCommand()]
+- "commands_bmccommand_bmccommand_handlebalancecommand": ".handleBalanceCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L452 | neighbors=[BMCCommand, .onCommand()]
+- "commands_bmccommand_bmccommand_handlebroadcastcommand": ".handleBroadcastCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1450 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handlecheckbalance": ".handleCheckBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1316 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handleeventscommand": ".handleEventsCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1387 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handlelinkkitcommand": ".handleLinkKitCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1677 | neighbors=[BMCCommand, .onCommand()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "commands_friendcommand_friendcommand_handleonline": ".handleOnline()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L159 | neighbors=[FriendCommand, .execute()]
 - "commands_friendcommand_friendcommand_handleremove": ".handleRemove()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L111 | neighbors=[FriendCommand, .execute()]
 - "commands_friendcommand_friendcommand_handlerequests": ".handleRequests()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L180 | neighbors=[FriendCommand, .execute()]
-- "commands_friendcommand_friendcommand_sendhelp": ".sendHelp()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L236 | neighbors=[FriendCommand, .execute()]
-- "commands_mailcommand_mailcommand_handleclear": ".handleClear()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L109 | neighbors=[MailCommand, .execute()]
-- "commands_mailcommand_mailcommand_handleinbox": ".handleInbox()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L52 | neighbors=[MailCommand, .execute()]
-- "commands_mailcommand_mailcommand_handlesend": ".handleSend()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L82 | neighbors=[MailCommand, .execute()]
 
 ## Instructions
 

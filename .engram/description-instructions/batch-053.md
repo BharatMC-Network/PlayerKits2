@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "http_apiclient_apiclient_get": ".get()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ApiClient.java:L315 | neighbors=[ApiClient, .parseCommandJobs()]
+- "http_bmccoinapiclient_bmccoinapiclient_testconnection": ".testConnection()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/BMCCoinApiClient.java:L282 | neighbors=[BMCCoinApiClient, .get()]
+- "http_connectionpoolmanager_connectionpoolmanager_connectionpoolmanager": ".ConnectionPoolManager()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ConnectionPoolManager.java:L28 | neighbors=[ConnectionPoolManager, .scheduleCleanupTasks()]
+- "http_connectionpoolmanager_connectionpoolmanager_schedulecleanuptasks": ".scheduleCleanupTasks()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ConnectionPoolManager.java:L71 | neighbors=[ConnectionPoolManager, .ConnectionPoolManager()]
 - "http_enhancedapiclient_heartbeatrequest": "HeartbeatRequest" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L130 | neighbors=[EnhancedApiClient.java, .HeartbeatRequest()]
 - "ignoremanager": "IgnoreManager" | kind=code-symbol | neighbors=[BharatMCSocial.java, BharatMCSocial]
 - "impl_twofactorcommand_twofactorcommand_resolvesecret": ".resolveSecret()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/TwoFactorCommand.java:L114 | neighbors=[TwoFactorCommand, .executeCommand()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititem_kititem_setcustommodeldata": ".setCustomModelData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L115 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setdurability": ".setDurability()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L107 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setenchants": ".setEnchants()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L123 | neighbors=[KitItem, .clone()]
-- "item_kititem_kititem_setfireworkdata": ".setFireworkData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L203 | neighbors=[KitItem, .clone()]
-- "item_kititem_kititem_setflags": ".setFlags()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L131 | neighbors=[KitItem, .clone()]
-- "item_kititem_kititem_sethidetooltip": ".setHideTooltip()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L242 | neighbors=[KitItem, .clone()]
-- "item_kititem_kititem_setmodel": ".setModel()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L258 | neighbors=[KitItem, .clone()]
 
 ## Instructions
 

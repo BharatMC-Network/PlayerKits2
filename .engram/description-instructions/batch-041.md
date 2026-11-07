@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_validate_data_check_phosphor_catalog": "_check_phosphor_catalog()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L600 | neighbors=[validate_data.py, _check_catalog_contract(), _catalog_date()]
+- "scripts_validate_data_check_style_contract": "_check_style_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L231 | neighbors=[validate_data.py, _split(), validate()]
+- "scripts_validate_data_font_families": "_font_families()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L436 | neighbors=[validate_data.py, _check_font_catalog(), _check_typography_contract()]
+- "scripts_validate_data_imported_weights": "_imported_weights()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L449 | neighbors=[validate_data.py, _check_font_catalog(), _check_typography_contract()]
 - "scripts_validate_data_valid_catalog_source_key": "_valid_catalog_source_key()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L873 | neighbors=[validate_data.py, _check_provenance(), _read_rows()]
 - "scripts_validate_data_valid_dataset_source_key": "_valid_dataset_source_key()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L842 | neighbors=[validate_data.py, _check_provenance(), _read_rows()]
 - "security_securitymanager_failedattempt_getcount": ".getCount()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L216 | neighbors=[FailedAttempt, .isRateLimited(), .recordFailedAttempt()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_catalog_summary_line_endings_load_generator": "_load_generator()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L30 | neighbors=[test_catalog_summary_line_endings.py, .test_crlf_checkout_produces_the_commit…, .test_digest_is_identical_for_lf_and_cr…]
 - "tests_test_core_data_quality_testsemanticcolors": "TestSemanticColors" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L39 | neighbors=[test_core_data_quality.py, .test_declared_text_and_ui_pairs_meet_r…, .test_destructive_tokens_are_not_succes…]
 - "tests_test_data_contracts_style_identities": "style_identities()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L34 | neighbors=[test_data_contracts.py, split_values(), .test_every_product_and_reasoning_style…]
-- "tests_test_data_contracts_testgeneratedcatalogcontract_test_curated_icon_and_summary_drift_fail_closed": ".test_curated_icon_and_summary_drift_fail_closed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L399 | neighbors=[TestGeneratedCatalogContract, read_rows(), .load_json()]
-- "tests_test_data_contracts_testgeneratedcatalogcontract_test_font_license_and_typography_drift_fail_closed": ".test_font_license_and_typography_drift_fail_closed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L363 | neighbors=[TestGeneratedCatalogContract, read_rows(), .load_json()]
-- "tests_test_data_contracts_testgeneratedcatalogcontract_test_font_source_revision_and_exclusion_policy_fail_closed": ".test_font_source_revision_and_exclusion_policy_fail_closed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L383 | neighbors=[TestGeneratedCatalogContract, read_rows(), .load_json()]
-- "tests_test_native_desktop_stack_freshness": "test_native_desktop_stack_freshness.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, _rows(), TestNativeDesktopStackFreshness]
 
 ## Instructions
 

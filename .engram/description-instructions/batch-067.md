@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "api_expansionplayerkits_expansionplayerkits_getauthor": ".getAuthor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L26 | neighbors=[ExpansionPlayerKits]
+- "api_expansionplayerkits_expansionplayerkits_getidentifier": ".getIdentifier()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L31 | neighbors=[ExpansionPlayerKits]
+- "api_expansionplayerkits_expansionplayerkits_getversion": ".getVersion()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L36 | neighbors=[ExpansionPlayerKits]
+- "api_expansionplayerkits_expansionplayerkits_onplaceholderrequest": ".onPlaceholderRequest()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L41 | neighbors=[ExpansionPlayerKits]
 - "api_expansionplayerkits_expansionplayerkits_persist": ".persist()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L16 | neighbors=[ExpansionPlayerKits]
 - "api_playerkitsapi_playerkitsapi_getkitcooldown": ".getKitCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/PlayerKitsAPI.java:L21 | neighbors=[PlayerKitsAPI]
 - "api_playerkitsapi_playerkitsapi_getonetimeready": ".getOneTimeReady()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/PlayerKitsAPI.java:L41 | neighbors=[PlayerKitsAPI]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "broadcast_broadcastmanager_cachedevent_cachedevent": ".CachedEvent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L38 | neighbors=[CachedEvent]
 - "broadcastmanager": "BroadcastManager" | kind=code-symbol | neighbors=[BharatSync]
 - "bukkittask": "BukkitTask" | kind=code-symbol | neighbors=[BukkitSchedulerImpl.java]
-- "check_vps_order75_check": "check()" | kind=code-symbol | source=check_vps_order75.js:L4 | neighbors=[check_vps_order75.js]
-- "check_vps_order75_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_vps_order75.js:L1 | neighbors=[check_vps_order75.js]
-- "check_vps_order75_ssh": "ssh" | kind=code-symbol | source=check_vps_order75.js:L2 | neighbors=[check_vps_order75.js]
-- "cidrrange": "CidrRange" | kind=code-symbol | neighbors=[AntiVpnManager]
 
 ## Instructions
 

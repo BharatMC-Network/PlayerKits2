@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "configsmanager": "ConfigsManager" | kind=code-symbol | neighbors=[PlayerKits2.java, PlayerKits2]
+- "connectioncontext": "ConnectionContext" | kind=code-symbol | neighbors=[EmbeddedAuthCoordinator.java, BharatLogin]
+- "connectionpoolmanager": "ConnectionPoolManager" | kind=code-symbol | neighbors=[ServiceLocator.java, ApiClient]
+- "contract_contractservice_contractservice_start": ".start()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/contract/ContractService.java:L26 | neighbors=[ContractService, .stop()]
 - "contract_contractservice_contractservice_stop": ".stop()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/contract/ContractService.java:L34 | neighbors=[ContractService, .start()]
 - "contractservice": "ContractService" | kind=code-symbol | neighbors=[BmcBountyPlugin.java, BmcBountyPlugin]
 - "cooldowns": "Cooldowns" | kind=code-symbol | neighbors=[BountyCommand.java, BountyCommand]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_redismanager_redismanager_clearallsessions": ".clearAllSessions()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L579 | neighbors=[RedisManager, .execute()]
 - "database_redismanager_redismanager_cleargraceperiod": ".clearGracePeriod()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L683 | neighbors=[RedisManager, .delWithFallback()]
 - "database_redismanager_redismanager_close": ".close()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L777 | neighbors=[RedisManager, .isClosed()]
-- "database_redismanager_redismanager_deletesession": ".deleteSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L396 | neighbors=[RedisManager, .delWithFallback()]
-- "database_redismanager_redismanager_getgraceperiodserver": ".getGracePeriodServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L675 | neighbors=[RedisManager, .getWithFallback()]
-- "database_redismanager_redismanager_getplayerserver": ".getPlayerServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L633 | neighbors=[RedisManager, .getWithFallback()]
-- "database_redismanager_redismanager_getsessionip": ".getSessionIp()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L391 | neighbors=[RedisManager, .getSessionData()]
 
 ## Instructions
 

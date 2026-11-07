@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_debuglogger_debuglogger_proxy": ".proxy()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L217 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_security": ".security()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L484 | neighbors=[DebugLogger, .warning()]
+- "util_debuglogger_debuglogger_serverdetection": ".serverDetection()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L210 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L499 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_startup": ".startup()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L491 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_trace": ".trace()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L67 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_websocket": ".websocket()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L427 | neighbors=[DebugLogger, .info()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "validation_commandvalidator_commandvalidator_containssuspiciouscharacters": ".containsSuspiciousCharacters()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L131 | neighbors=[CommandValidator, .validateCommand()]
 - "validation_commandvalidator_commandvalidator_validatecommand": ".validateCommand()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L52 | neighbors=[CommandValidator, .containsSuspiciousCharacters()]
 - "velocity_bharatmcvotevelocity_bharatmcvotevelocity_broadcastvote": ".broadcastVote()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L325 | neighbors=[BharatMCVoteVelocity, .handleVotifierEvent()]
-- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_copydefaultconfigfromresources": ".copyDefaultConfigFromResources()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L532 | neighbors=[BharatMCVoteVelocity, .loadConfig()]
-- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_initializeredis": ".initializeRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L185 | neighbors=[BharatMCVoteVelocity, .onProxyInitialization()]
-- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_loadsimpleyaml": ".loadSimpleYaml()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L546 | neighbors=[BharatMCVoteVelocity, .loadConfig()]
-- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_parsecsvset": ".parseCsvSet()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L575 | neighbors=[BharatMCVoteVelocity, .loadConfig()]
 
 ## Instructions
 

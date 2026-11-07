@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "placeholders_placeholdermanager_cacheddata_cacheddata": ".CachedData()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L397 | neighbors=[CachedData]
+- "placeholders_placeholdermanager_placeholdermanager_clearallcontextplaceholders": ".clearAllContextPlaceholders()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L386 | neighbors=[PlaceholderManager]
+- "placeholders_placeholdermanager_placeholdermanager_clearcache": ".clearCache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L365 | neighbors=[PlaceholderManager]
+- "placeholders_placeholdermanager_placeholdermanager_clearcacheforplayer": ".clearCacheForPlayer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L358 | neighbors=[PlaceholderManager]
 - "placeholders_placeholdermanager_placeholdermanager_clearcontextplaceholder": ".clearContextPlaceholder()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L379 | neighbors=[PlaceholderManager]
 - "placeholders_placeholdermanager_placeholdermanager_placeholdermanager": ".PlaceholderManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L30 | neighbors=[PlaceholderManager]
 - "placeholders_placeholdermanager_placeholdermanager_setcontextplaceholder": ".setContextPlaceholder()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L372 | neighbors=[PlaceholderManager]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getprotocolversion": ".getProtocolVersion()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L32 | neighbors=[AbstractProtocolAdapter]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getregistrysyncpacketid": ".getRegistrySyncPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L52 | neighbors=[AbstractProtocolAdapter]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getspawnentitypacketid": ".getSpawnEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L649 | neighbors=[AbstractProtocolAdapter]
-- "protocol_abstractprotocoladapter_abstractprotocoladapter_gettagsupdatepacketid": ".getTagsUpdatePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L62 | neighbors=[AbstractProtocolAdapter]
-- "protocol_abstractprotocoladapter_abstractprotocoladapter_getuseentitypacketid": ".getUseEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L782 | neighbors=[AbstractProtocolAdapter]
-- "protocol_abstractprotocoladapter_abstractprotocoladapter_getuseitempacketid": ".getUseItemPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L801 | neighbors=[AbstractProtocolAdapter]
-- "protocol_abstractprotocoladapter_abstractprotocoladapter_hasconfigurationphase": ".hasConfigurationPhase()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L37 | neighbors=[AbstractProtocolAdapter]
 
 ## Instructions
 

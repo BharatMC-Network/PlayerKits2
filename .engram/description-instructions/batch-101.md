@@ -23,6 +23,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_core_rationale_526": "Return non-empty public identities from ordinary and alias fields." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L526 | neighbors=[_row_identities()] | lang=en
+- "scripts_core_rationale_539": "Return high-signal product labels/aliases, never every corpus keyword." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L539 | neighbors=[_load_product_keywords()] | lang=en
+- "scripts_core_rationale_596": "Apply only explicit, semantic rewrites for routing-only vocabulary." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L596 | neighbors=[_rewrite_query_for_domain()] | lang=en
+- "scripts_core_rationale_629": "Auto-detect the most relevant domain from query.\r \r     Matches are weighted by" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L629 | neighbors=[detect_domain()] | lang=en
 - "scripts_core_rationale_665": "Resolve an explicit style identity without opening generic variant ranking." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L665 | neighbors=[_style_identity()] | lang=en
 - "scripts_core_rationale_696": "Return one row whose stable public identity exactly matches the query." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L696 | neighbors=[_exact_row_identity()] | lang=en
 - "scripts_core_rationale_706": "Load rows for optional identity routing, leaving search to report I/O errors." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L706 | neighbors=[_load_rows_or_empty()] | lang=en
@@ -59,10 +63,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_design_system_rationale_476": "Generate complete design system recommendation.\r \r         variance/motion/densi" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L476 | neighbors=[.generate()] | lang=en
 - "scripts_design_system_rationale_637": "Convert hex color to ANSI True Color swatch (██) with fallback." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L637 | neighbors=[hex_to_ansi()] | lang=en
 - "scripts_design_system_rationale_651": "Like str.ljust but accounts for zero-width ANSI escape sequences." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L651 | neighbors=[ansi_ljust()] | lang=en
-- "scripts_design_system_rationale_659": "Create a Unicode section separator: ├─── NAME ───...┤" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L659 | neighbors=[section_header()] | lang=pt
-- "scripts_design_system_rationale_666": "Format design system as Unicode box with ANSI color swatches." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L666 | neighbors=[format_ascii_box()] | lang=en
-- "scripts_design_system_rationale_818": "Format design system as markdown." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L818 | neighbors=[format_markdown()] | lang=en
-- "scripts_design_system_rationale_91": "Bucket a 1-10 dial value into its tier config. Returns None if value is None." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L91 | neighbors=[_resolve_dial()] | lang=en
 
 ## Instructions
 

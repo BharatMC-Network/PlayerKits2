@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_kit_kit_setclearinventory": ".setClearInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L172 | neighbors=[Kit]
+- "model_kit_kit_setcooldown": ".setCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L51 | neighbors=[Kit]
+- "model_kit_kit_setcustompermission": ".setCustomPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L156 | neighbors=[Kit]
+- "model_kit_kit_setdisplayitemcooldown": ".setDisplayItemCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L92 | neighbors=[Kit]
 - "model_kit_kit_setdisplayitemdefault": ".setDisplayItemDefault()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L76 | neighbors=[Kit]
 - "model_kit_kit_setdisplayitemnopermission": ".setDisplayItemNoPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L84 | neighbors=[Kit]
 - "model_kit_kit_setdisplayitemonetime": ".setDisplayItemOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L132 | neighbors=[Kit]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_playerdata_playerdata_getkits": ".getKits()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L37 | neighbors=[PlayerData]
 - "model_playerdata_playerdata_getuuid": ".getUuid()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L21 | neighbors=[PlayerData]
 - "model_playerdata_playerdata_ismodified": ".isModified()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L49 | neighbors=[PlayerData]
-- "model_playerdata_playerdata_playerdata": ".PlayerData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L14 | neighbors=[PlayerData]
-- "model_playerdata_playerdata_setkits": ".setKits()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L41 | neighbors=[PlayerData]
-- "model_playerdata_playerdata_setmodified": ".setModified()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L53 | neighbors=[PlayerData]
-- "model_playerdata_playerdata_setname": ".setName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L33 | neighbors=[PlayerData]
 
 ## Instructions
 

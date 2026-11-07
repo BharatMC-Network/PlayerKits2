@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "inventory_itemkitinventory_itemkitinventory_setslots": ".setSlots()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L43 | neighbors=[ItemKitInventory]
+- "inventory_itemkitinventory_itemkitinventory_setslotsstring": ".setSlotsString()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L75 | neighbors=[ItemKitInventory]
+- "inventory_itemkitinventory_itemkitinventory_settype": ".setType()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L67 | neighbors=[ItemKitInventory]
+- "inventory_kitinventory_kitinventory_addkititemonslot": ".addKitItemOnSlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L69 | neighbors=[KitInventory]
 - "inventory_kitinventory_kitinventory_getitems": ".getItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L44 | neighbors=[KitInventory]
 - "inventory_kitinventory_kitinventory_getname": ".getName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L20 | neighbors=[KitInventory]
 - "inventory_kitinventory_kitinventory_gettitle": ".getTitle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L36 | neighbors=[KitInventory]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititem_kititem_getpotiondata": ".getPotionData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L151 | neighbors=[KitItem]
 - "item_kititem_kititem_getpreviewslot": ".getPreviewSlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L270 | neighbors=[KitItem]
 - "item_kititem_kititem_getskulldata": ".getSkullData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L143 | neighbors=[KitItem]
-- "item_kititem_kititem_gettooltipstyle": ".getTooltipStyle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L246 | neighbors=[KitItem]
-- "item_kititem_kititem_gettrimdata": ".getTrimData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L223 | neighbors=[KitItem]
-- "item_kititem_kititem_ishidetooltip": ".isHideTooltip()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L238 | neighbors=[KitItem]
-- "item_kititem_kititem_isoffhand": ".isOffhand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L262 | neighbors=[KitItem]
 
 ## Instructions
 

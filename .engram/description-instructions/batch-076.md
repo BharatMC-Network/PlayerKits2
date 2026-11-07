@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_embeddedauthserver_embeddedauthserver_getboundport": ".getBoundPort()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L128 | neighbors=[EmbeddedAuthServer]
+- "embedded_embeddedauthserver_embeddedauthserver_getcoordinator": ".getCoordinator()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L50 | neighbors=[EmbeddedAuthServer]
+- "embedded_embeddedauthserver_embeddedauthserver_getproxyserver": ".getProxyServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L42 | neighbors=[EmbeddedAuthServer]
+- "embedded_embeddedauthserver_embeddedauthserver_getserverinfo": ".getServerInfo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L132 | neighbors=[EmbeddedAuthServer]
 - "embedded_embeddedauthserver_embeddedauthserver_getsession": ".getSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L160 | neighbors=[EmbeddedAuthServer]
 - "embedded_embeddedauthserver_embeddedauthserver_registersession": ".registerSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L136 | neighbors=[EmbeddedAuthServer]
 - "embedded_embeddedauthserver_embeddedauthserver_setcoordinator": ".setCoordinator()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L46 | neighbors=[EmbeddedAuthServer]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_packetwriter_packetwriter_writeshort": ".writeShort()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L78 | neighbors=[PacketWriter]
 - "embeddedauthcoordinator": "EmbeddedAuthCoordinator" | kind=code-symbol | neighbors=[EmbeddedAuthServer]
 - "env_var_context7_api_key": "CONTEXT7_API_KEY" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[context7]
-- "env_var_github_personal_access_token": "GITHUB_PERSONAL_ACCESS_TOKEN" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[github]
-- "env_var_memory_bank_root": "MEMORY_BANK_ROOT" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[memory-bank]
-- "equipmentslot": "EquipmentSlot" | kind=code-symbol | neighbors=[ItemUtils.java]
-- "error_errorhandler_errorcategory": "ErrorCategory()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L28 | neighbors=[ErrorHandler.java]
 
 ## Instructions
 

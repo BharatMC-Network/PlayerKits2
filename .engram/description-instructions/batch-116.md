@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "orderdatabase": "OrderDatabase" | kind=code-symbol
+- "orderlogger": "OrderLogger" | kind=code-symbol
+- "ordermanager": "OrderManager" | kind=code-symbol
+- "org": "org" | kind=code-symbol
 - "papercommandmanager": "PaperCommandManager" | kind=code-symbol
 - "party": "Party" | kind=code-symbol
 - "partymanager": "PartyManager" | kind=code-symbol
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "shopitem": "ShopItem" | kind=code-symbol
 - "slimeloader": "SlimeLoader" | kind=code-symbol
 - "slimeplugin": "SlimePlugin" | kind=code-symbol
-- "slimeworld": "SlimeWorld" | kind=code-symbol
-- "socialmanager": "SocialManager" | kind=code-symbol
-- "spamentry": "SpamEntry" | kind=code-symbol
-- "spectatedata": "SpectateData" | kind=code-symbol
 
 ## Instructions
 

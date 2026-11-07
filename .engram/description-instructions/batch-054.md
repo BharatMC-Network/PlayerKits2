@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititem_kititem_setfireworkdata": ".setFireworkData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L203 | neighbors=[KitItem, .clone()]
+- "item_kititem_kititem_setflags": ".setFlags()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L131 | neighbors=[KitItem, .clone()]
+- "item_kititem_kititem_sethidetooltip": ".setHideTooltip()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L242 | neighbors=[KitItem, .clone()]
+- "item_kititem_kititem_setmodel": ".setModel()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L258 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setname": ".setName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L91 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setnbt": ".setNbt()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L171 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setoffhand": ".setOffhand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L266 | neighbors=[KitItem, .clone()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "lang_langmanager_langmanager_reload": ".reload()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L83 | neighbors=[LangManager, .load()]
 - "langmanager": "LangManager" | kind=code-symbol | neighbors=[BharatMCSocial.java, BharatMCSocial]
 - "listener_combatlistener_combatlistener_asplayer": ".asPlayer()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/CombatListener.java:L59 | neighbors=[CombatListener, .onDamage()]
-- "listener_combatlistener_combatlistener_ondeath": ".onDeath()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/CombatListener.java:L34 | neighbors=[CombatListener, .key()]
-- "listener_guilistener_guilistener_handleconfirmclick": ".handleConfirmClick()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/listener/GuiListener.java:L108 | neighbors=[GuiListener, .onInventoryClick()]
-- "listener_guilistener_guilistener_handlemainclick": ".handleMainClick()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/listener/GuiListener.java:L61 | neighbors=[GuiListener, .onInventoryClick()]
-- "listeners_donationwebhooklistener_donationwebhooklistener_onservercommand": ".onServerCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/DonationWebhookListener.java:L25 | neighbors=[DonationWebhookListener, .processDonationWebhook()]
 
 ## Instructions
 

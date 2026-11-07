@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "hotbaritem": "HotbarItem" | kind=code-symbol
+- "hotbarmanager": "HotbarManager" | kind=code-symbol
+- "inventorybuilder": "InventoryBuilder" | kind=code-symbol
+- "inventorysnapshot": "InventorySnapshot" | kind=code-symbol
 - "jail": "Jail" | kind=code-symbol
 - "jailedplayer": "JailedPlayer" | kind=code-symbol
 - "jailmanager": "JailManager" | kind=code-symbol
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "nickmanager": "NickManager" | kind=code-symbol
 - "nightvisionmanager": "NightVisionManager" | kind=code-symbol
 - "order": "Order" | kind=code-symbol
-- "orderdatabase": "OrderDatabase" | kind=code-symbol
-- "orderlogger": "OrderLogger" | kind=code-symbol
-- "ordermanager": "OrderManager" | kind=code-symbol
-- "org": "org" | kind=code-symbol
 
 ## Instructions
 

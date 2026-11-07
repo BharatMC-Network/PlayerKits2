@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getmessagemanager": ".getMessageManager()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L299 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getmessagesender": ".getMessageSender()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L283 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getredissyncmanager": ".getRedisSyncManager()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L303 | neighbors=[BharatSyncVelocity]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_getserver": ".getServer()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L258 | neighbors=[BharatSyncVelocity]
 - "velocity_bharatsyncvelocity_bharatsyncvelocity_getservicelocator": ".getServiceLocator()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L287 | neighbors=[BharatSyncVelocity]
 - "velocity_bharatsyncvelocity_bharatsyncvelocity_onproxyshutdown": ".onProxyShutdown()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L141 | neighbors=[BharatSyncVelocity]
 - "velocity_bharatsyncvelocity_bharatsyncvelocity_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L233 | neighbors=[BharatSyncVelocity]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "version": "Version" | kind=code-symbol | neighbors=[NMSManager]
 - "versions_nmsmanager_nmsmanager_getattributes": ".getAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L321 | neighbors=[NMSManager]
 - "versions_nmsmanager_nmsmanager_getnbt": ".getNBT()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L217 | neighbors=[NMSManager]
-- "versions_version_version_addclass": ".addClass()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L15 | neighbors=[Version]
-- "versions_version_version_addmethod": ".addMethod()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L19 | neighbors=[Version]
-- "versions_version_version_getclassref": ".getClassRef()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L23 | neighbors=[Version]
-- "versions_version_version_getmethodref": ".getMethodRef()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L27 | neighbors=[Version]
 
 ## Instructions
 

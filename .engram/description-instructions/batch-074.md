@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "crypto_ecdhkeymanager_ecdhkeymanager_evictfromcache": ".evictFromCache()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L321 | neighbors=[ECDHKeyManager]
+- "crypto_ecdhkeymanager_encryptedmessage_encryptedmessage": ".EncryptedMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L385 | neighbors=[EncryptedMessage]
+- "customchart": "CustomChart" | kind=code-symbol | neighbors=[MetricsBase]
+- "database_databasemanager_databasemanager_close": ".close()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L61 | neighbors=[DatabaseManager]
 - "database_databasemanager_databasemanager_isavailable": ".isAvailable()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L327 | neighbors=[DatabaseManager]
 - "database_databasemanager_databasemanager_setlogger": ".setLogger()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L30 | neighbors=[DatabaseManager]
 - "database_hikariconnection_hikariconnection_disable": ".disable()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/HikariConnection.java:L52 | neighbors=[HikariConnection]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "dependencymanager": "DependencyManager" | kind=code-symbol | neighbors=[PlayerKits2]
 - "deploy_vps_donations_deploy": "deploy()" | kind=code-symbol | source=deploy_vps_donations.js:L3 | neighbors=[deploy_vps_donations.js]
 - "deploy_vps_donations_nodessh": "{ NodeSSH }" | kind=code-symbol | source=deploy_vps_donations.js:L1 | neighbors=[deploy_vps_donations.js]
-- "diagnosticdisconnectlistener": "DiagnosticDisconnectListener" | kind=code-symbol | neighbors=[BharatLogin]
-- "discord_bot_index_client": "client" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L6 | neighbors=[index.js]
-- "discord_bot_index_client_gatewayintentbits_actionrowbuilder_buttonbuilder_buttonstyle": "{ Client, GatewayIntentBits, ActionRowBuilder, ButtonBuilder, ButtonStyle }" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L1 | neighbors=[index.js]
-- "discord_bot_index_config": "config" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L3 | neighbors=[index.js]
 
 ## Instructions
 

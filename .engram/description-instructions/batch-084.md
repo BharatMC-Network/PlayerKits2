@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "jobs_commandjob_commandjob_getstatus": ".getStatus()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L148 | neighbors=[CommandJob]
+- "jobs_commandjob_commandjob_isforceexecute": ".isForceExecute()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L153 | neighbors=[CommandJob]
+- "jobs_commandjob_commandjob_setmetadata": ".setMetadata()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L157 | neighbors=[CommandJob]
+- "jobs_commandjob_commandjob_setorderid": ".setOrderId()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L158 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_setpackagename": ".setPackageName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L156 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_setplayeruuid": ".setPlayerUuid()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJob.java:L101 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_setsource": ".setSource()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L159 | neighbors=[CommandJob]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "kitsyncmanager": "KitSyncManager" | kind=code-symbol | neighbors=[BharatSync]
 - "lang_langmanager_langmanager_getallmessages": ".getAllMessages()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L137 | neighbors=[LangManager]
 - "lang_langmanager_langmanager_getlanguage": ".getLanguage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L93 | neighbors=[LangManager]
-- "lang_langmanager_langmanager_has": ".has()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L130 | neighbors=[LangManager]
-- "lang_langmanager_langmanager_str": ".str()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L119 | neighbors=[LangManager]
-- "listener_combatlistener_combatlistener_combatlistener": ".CombatListener()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/CombatListener.java:L20 | neighbors=[CombatListener]
-- "listener_guilistener_guilistener_guilistener": ".GuiListener()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/GuiListener.java:L15 | neighbors=[GuiListener]
 
 ## Instructions
 

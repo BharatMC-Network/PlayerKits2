@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "impl_logoutcommand_logoutcommand_logoutcommand": ".LogoutCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/LogoutCommand.java:L10 | neighbors=[LogoutCommand]
+- "impl_premiumcommand_premiumcommand_checkmojang": ".checkMojang()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L111 | neighbors=[PremiumCommand]
+- "impl_premiumcommand_premiumcommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L17 | neighbors=[PremiumCommand]
+- "impl_premiumcommand_premiumcommand_premiumcommand": ".PremiumCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L13 | neighbors=[PremiumCommand]
 - "impl_registercommand_registercommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/RegisterCommand.java:L16 | neighbors=[RegisterCommand]
 - "impl_registercommand_registercommand_registercommand": ".RegisterCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/RegisterCommand.java:L12 | neighbors=[RegisterCommand]
 - "impl_supportcommand_supportcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/SupportCommand.java:L22 | neighbors=[SupportCommand]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "internal_kitposition_kitposition_setinventoryname": ".setInventoryName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitPosition.java:L25 | neighbors=[KitPosition]
 - "internal_kitposition_kitposition_setslot": ".setSlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitPosition.java:L17 | neighbors=[KitPosition]
 - "internal_kitvariable_kitvariable_getvalue": ".getValue()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitVariable.java:L20 | neighbors=[KitVariable]
-- "internal_kitvariable_kitvariable_getvariable": ".getVariable()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitVariable.java:L12 | neighbors=[KitVariable]
-- "internal_kitvariable_kitvariable_kitvariable": ".KitVariable()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitVariable.java:L7 | neighbors=[KitVariable]
-- "internal_kitvariable_kitvariable_setvalue": ".setValue()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitVariable.java:L24 | neighbors=[KitVariable]
-- "internal_kitvariable_kitvariable_setvariable": ".setVariable()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitVariable.java:L16 | neighbors=[KitVariable]
 
 ## Instructions
 

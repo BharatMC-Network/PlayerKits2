@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "pinata_pinataconfigmanager_pinataconfigmanager_getquests": ".getQuests()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L153 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getradius": ".getRadius()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L59 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getscrollcolor": ".getScrollColor()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L145 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getscrollname": ".getScrollName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L141 | neighbors=[PinataConfigManager, .getConfig()]
 - "pinata_pinataconfigmanager_pinataconfigmanager_getspawnbroadcastmessage": ".getSpawnBroadcastMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L116 | neighbors=[PinataConfigManager, .getConfig()]
 - "pinata_pinataconfigmanager_pinataconfigmanager_savedefaultconfig": ".saveDefaultConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L40 | neighbors=[PinataConfigManager, .PinataConfigManager()]
 - "pinata_pinatamanager_pinatamanager_givecash": ".giveCash()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L415 | neighbors=[PinataManager, .processHit()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "presentation_authpresentationmanager_getfilename": "getFilename()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L33 | neighbors=[AuthPresentationManager.java, .loadAllImages()]
 - "presentation_generateauthimages_generateauthimages_drawcommandbox": ".drawCommandBox()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L295 | neighbors=[GenerateAuthImages, .createAuthImage()]
 - "presentation_generateauthimages_generateauthimages_drawcompactkeybind": ".drawCompactKeybind()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L267 | neighbors=[GenerateAuthImages, .createAuthImage()]
-- "presentation_generateauthimages_generateauthimages_drawinfobadge": ".drawInfoBadge()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L285 | neighbors=[GenerateAuthImages, .createAuthImage()]
-- "presentation_generateauthimages_generateauthimages_main": ".main()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L47 | neighbors=[GenerateAuthImages, .createAuthImage()]
-- "presentation_generatediagnosticimage_generatediagnosticimage": "GenerateDiagnosticImage" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateDiagnosticImage.java:L8 | neighbors=[GenerateDiagnosticImage.java, .main()]
-- "presentation_mappalette_mappalette": "MapPalette" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/MapPalette.java:L5 | neighbors=[MapPalette.java, .matchColor()]
 
 ## Instructions
 

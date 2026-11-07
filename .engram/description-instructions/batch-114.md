@@ -24,6 +24,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "coinshopmanager": "CoinShopManager" | kind=code-symbol
+- "coinshopmessagelistener": "CoinShopMessageListener" | kind=code-symbol
+- "combatmanager": "CombatManager" | kind=code-symbol
+- "combattagmanager": "CombatTagManager" | kind=code-symbol
 - "commandguardmanager": "CommandGuardManager" | kind=code-symbol
 - "commandmanager": "CommandManager" | kind=code-symbol
 - "commandsmanager": "CommandsManager" | kind=code-symbol
@@ -60,10 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "homeslot": "HomeSlot" | kind=code-symbol
 - "homesmanager": "HomesManager" | kind=code-symbol
 - "hooksmanager": "HooksManager" | kind=code-symbol
-- "hotbaritem": "HotbarItem" | kind=code-symbol
-- "hotbarmanager": "HotbarManager" | kind=code-symbol
-- "inventorybuilder": "InventoryBuilder" | kind=code-symbol
-- "inventorysnapshot": "InventorySnapshot" | kind=code-symbol
 
 ## Instructions
 

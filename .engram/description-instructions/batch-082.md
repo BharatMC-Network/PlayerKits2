@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititem_kititem_gettooltipstyle": ".getTooltipStyle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L246 | neighbors=[KitItem]
+- "item_kititem_kititem_gettrimdata": ".getTrimData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L223 | neighbors=[KitItem]
+- "item_kititem_kititem_ishidetooltip": ".isHideTooltip()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L238 | neighbors=[KitItem]
+- "item_kititem_kititem_isoffhand": ".isOffhand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L262 | neighbors=[KitItem]
 - "item_kititem_kititem_kititem": ".KitItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L49 | neighbors=[KitItem]
 - "item_kititem_kititem_setcanplace": ".setCanPlace()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L195 | neighbors=[KitItem]
 - "item_kititem_kititem_setid": ".setId()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L75 | neighbors=[KitItem]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititemfireworkdata_kititemfireworkdata_getfireworkstareffect": ".getFireworkStarEffect()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L23 | neighbors=[KitItemFireworkData]
 - "item_kititemfireworkdata_kititemfireworkdata_kititemfireworkdata": ".KitItemFireworkData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L11 | neighbors=[KitItemFireworkData]
 - "item_kititemfireworkdata_kititemfireworkdata_setfireworkpower": ".setFireworkPower()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L32 | neighbors=[KitItemFireworkData]
-- "item_kititemfireworkdata_kititemfireworkdata_setfireworkrocketeffects": ".setFireworkRocketEffects()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L20 | neighbors=[KitItemFireworkData]
-- "item_kititemfireworkdata_kititemfireworkdata_setfireworkstareffect": ".setFireworkStarEffect()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L26 | neighbors=[KitItemFireworkData]
-- "item_kititempotiondata_kititempotiondata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L53 | neighbors=[KitItemPotionData]
-- "item_kititempotiondata_kititempotiondata_getpotioncolor": ".getPotionColor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L40 | neighbors=[KitItemPotionData]
 
 ## Instructions
 

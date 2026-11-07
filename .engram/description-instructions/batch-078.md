@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "gui_coinflipholder_coinflipholder_gettype": ".getType()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L32 | neighbors=[CoinFlipHolder]
+- "gui_coinflipholder_coinflipholder_setinventory": ".setInventory()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L28 | neighbors=[CoinFlipHolder]
+- "gui_guimanager_guimanager_closeall": ".closeAll()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L171 | neighbors=[GuiManager]
+- "gui_guimanager_guimanager_currentviewers": ".currentViewers()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L227 | neighbors=[GuiManager]
 - "gui_guimanager_guimanager_guimanager": ".GuiManager()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L32 | neighbors=[GuiManager]
 - "gui_guimanager_guimanager_isacceptslot": ".isAcceptSlot()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L196 | neighbors=[GuiManager]
 - "gui_guimanager_guimanager_iscloseslot": ".isCloseSlot()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L192 | neighbors=[GuiManager]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "impl_logincommand_logincommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/LoginCommand.java:L15 | neighbors=[LoginCommand]
 - "impl_logincommand_logincommand_logincommand": ".LoginCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/LoginCommand.java:L11 | neighbors=[LoginCommand]
 - "impl_logoutcommand_logoutcommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/LogoutCommand.java:L14 | neighbors=[LogoutCommand]
-- "impl_logoutcommand_logoutcommand_logoutcommand": ".LogoutCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/LogoutCommand.java:L10 | neighbors=[LogoutCommand]
-- "impl_premiumcommand_premiumcommand_checkmojang": ".checkMojang()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L111 | neighbors=[PremiumCommand]
-- "impl_premiumcommand_premiumcommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L17 | neighbors=[PremiumCommand]
-- "impl_premiumcommand_premiumcommand_premiumcommand": ".PremiumCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L13 | neighbors=[PremiumCommand]
 
 ## Instructions
 

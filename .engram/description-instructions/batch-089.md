@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "messages_velocitymessagesender_velocitymessagesender_isplayeronline": ".isPlayerOnline()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L261 | neighbors=[VelocityMessageSender]
+- "messages_velocitymessagesender_velocitymessagesender_sendactionbar": ".sendActionBar()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L220 | neighbors=[VelocityMessageSender]
+- "messages_velocitymessagesender_velocitymessagesender_sendtitle": ".sendTitle()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L234 | neighbors=[VelocityMessageSender]
+- "messages_velocitymessagesender_velocitymessagesender_velocitymessagesender": ".VelocityMessageSender()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L44 | neighbors=[VelocityMessageSender]
 - "messagesconfigmanager": "MessagesConfigManager" | kind=code-symbol | neighbors=[ConfigsManager]
 - "metricsbase": "MetricsBase" | kind=code-symbol | neighbors=[Metrics]
 - "migrationmanager": "MigrationManager" | kind=code-symbol | neighbors=[PlayerKits2]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_contract_contract_contract": ".Contract()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L14 | neighbors=[Contract]
 - "model_contract_contract_getbonus": ".getBonus()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L28 | neighbors=[Contract]
 - "model_contract_contract_getexpiresat": ".getExpiresAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L29 | neighbors=[Contract]
-- "model_contract_contract_gethunterid": ".getHunterId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L25 | neighbors=[Contract]
-- "model_contract_contract_getid": ".getId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L24 | neighbors=[Contract]
-- "model_contract_contract_gettargetid": ".getTargetId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L26 | neighbors=[Contract]
-- "model_contract_contract_gettargetname": ".getTargetName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L27 | neighbors=[Contract]
 
 ## Instructions
 

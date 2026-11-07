@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_presentationpacketbuilder_presentationpacketbuilder_createitemframespawnpacket": ".createItemFrameSpawnPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PresentationPacketBuilder.java:L49 | neighbors=[PresentationPacketBuilder, .getYawAngleForFacing()]
+- "protocol_presentationpacketbuilder_presentationpacketbuilder_getfilledmapitemid": ".getFilledMapItemId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PresentationPacketBuilder.java:L148 | neighbors=[PresentationPacketBuilder, .createItemFrameMetadataPacket()]
+- "protocol_presentationpacketbuilder_presentationpacketbuilder_getmapidcomponenttype": ".getMapIdComponentType()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PresentationPacketBuilder.java:L167 | neighbors=[PresentationPacketBuilder, .createItemFrameMetadataPacket()]
+- "protocol_presentationpacketbuilder_presentationpacketbuilder_getyawangleforfacing": ".getYawAngleForFacing()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PresentationPacketBuilder.java:L133 | neighbors=[PresentationPacketBuilder, .createItemFrameSpawnPacket()]
 - "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest_testpacket": ".testPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L202 | neighbors=[ProtocolCompatibilityInspectionTest, .testPlayPacketsAgainstVelocityDecoder()]
 - "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest_testtypedpacketencoding": ".testTypedPacketEncoding()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L184 | neighbors=[ProtocolCompatibilityInspectionTest, .testPlayPacketsAgainstVelocityDecoder()]
 - "redis_redissyncmanager_redissyncmanager_redissyncmanager": ".RedisSyncManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L29 | neighbors=[RedisSyncManager, .initialize()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_validate_data_check_motion_contract": "_check_motion_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L733 | neighbors=[validate_data.py, _check_core_data_contract()]
 - "scripts_validate_data_check_react_contract": "_check_react_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L747 | neighbors=[validate_data.py, _check_core_data_contract()]
 - "scripts_validate_data_check_reasoning_contract": "_check_reasoning_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L331 | neighbors=[validate_data.py, validate()]
-- "scripts_validate_data_check_ux_contract": "_check_ux_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L722 | neighbors=[validate_data.py, _check_core_data_contract()]
-- "scripts_validate_data_configured_font_names": "_configured_font_names()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L445 | neighbors=[validate_data.py, _check_typography_contract()]
-- "scripts_validate_data_declared_weights": "_declared_weights()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L461 | neighbors=[validate_data.py, _check_typography_contract()]
-- "scripts_validate_data_font_names": "_font_names()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L440 | neighbors=[validate_data.py, _check_typography_contract()]
 
 ## Instructions
 

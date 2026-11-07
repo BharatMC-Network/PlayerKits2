@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "login_bharatlogin_bharatlogin_bharatlogin": ".BharatLogin()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L177 | neighbors=[BharatLogin]
+- "login_bharatlogin_bharatlogin_getauthpresentationmanager": ".getAuthPresentationManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2432 | neighbors=[BharatLogin]
+- "login_bharatlogin_bharatlogin_getconnectioncontext": ".getConnectionContext()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2252 | neighbors=[BharatLogin]
+- "login_bharatlogin_bharatlogin_onplayersettings": ".onPlayerSettings()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1701 | neighbors=[BharatLogin]
 - "login_bharatlogin_bharatlogin_onproxyshutdown": ".onProxyShutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L331 | neighbors=[BharatLogin]
 - "login_bharatlogin_bharatlogin_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L443 | neighbors=[BharatLogin]
 - "managers_dependencymanager_dependencymanager_dependencymanager": ".DependencyManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/DependencyManager.java:L16 | neighbors=[DependencyManager]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_kitsmanager_kitsmanager_kitsmanager": ".KitsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L30 | neighbors=[KitsManager]
 - "managers_kitsmanager_kitsmanager_setkits": ".setKits()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L46 | neighbors=[KitsManager]
 - "managers_kitsmanager_kitsmanager_setplugin": ".setPlugin()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L38 | neighbors=[KitsManager]
-- "managers_mailmanager_mailmanager_clearinbox": ".clearInbox()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MailManager.java:L33 | neighbors=[MailManager]
-- "managers_mailmanager_mailmanager_getinbox": ".getInbox()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MailManager.java:L20 | neighbors=[MailManager]
-- "managers_mailmanager_mailmanager_mailmanager": ".MailManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MailManager.java:L15 | neighbors=[MailManager]
-- "managers_mailmanager_mailmanager_markallread": ".markAllRead()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MailManager.java:L28 | neighbors=[MailManager]
 
 ## Instructions
 

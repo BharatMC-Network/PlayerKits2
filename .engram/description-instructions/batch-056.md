@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_playerdatamanager_playerdatamanager_getplayeruuid": ".getPlayerUUID()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L60 | neighbors=[PlayerDataManager, .getPlayerByName()]
+- "managers_playerdatamanager_playerdatamanager_iskitbought": ".isKitBought()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L130 | neighbors=[PlayerDataManager, .getPlayerByUUID()]
+- "managers_playerdatamanager_playerdatamanager_iskitonetime": ".isKitOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L112 | neighbors=[PlayerDataManager, .getPlayerByUUID()]
+- "managers_playerdatamanager_playerdatamanager_removeplayer": ".removePlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L69 | neighbors=[PlayerDataManager, .manageLeave()]
 - "managers_playerdatamanager_playerdatamanager_setkitbought": ".setKitBought()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L121 | neighbors=[PlayerDataManager, .getPlayer()]
 - "managers_playerdatamanager_playerdatamanager_setkitcooldown": ".setKitCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L78 | neighbors=[PlayerDataManager, .getPlayer()]
 - "managers_playerdatamanager_playerdatamanager_setkitonetime": ".setKitOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L103 | neighbors=[PlayerDataManager, .getPlayer()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "messages_velocitymessagesender_velocitymessagesender_sendtoserver": ".sendToServer()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L173 | neighbors=[VelocityMessageSender, .sendMessage()]
 - "messagesender": "MessageSender" | kind=code-symbol | neighbors=[BackendMessageSender, VelocityMessageSender]
 - "messagetobyteencoder": "MessageToByteEncoder" | kind=code-symbol | neighbors=[MinecraftFrameEncoder.java, MinecraftFrameEncoder]
-- "methodhandle": "MethodHandle" | kind=code-symbol | neighbors=[EmbeddedAuthSession.java, EmbeddedAuthSession]
-- "model_bountycontribution": "BountyContribution.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/BountyContribution.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, 85d4ed9 Add Data Import/Export feature]
-- "model_claimrecord": "ClaimRecord.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/ClaimRecord.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, 85d4ed9 Add Data Import/Export feature]
-- "model_commonconfig_commonconfig_getconfig": ".getConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L78 | neighbors=[CommonConfig, .reloadConfig()]
 
 ## Instructions
 

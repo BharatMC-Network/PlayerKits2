@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "broadcast_broadcastmanager_broadcastmanager_syncevent": ".syncEvent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L44 | neighbors=[BroadcastManager, .saveEventsToFile()]
+- "bytetomessagedecoder": "ByteToMessageDecoder" | kind=code-symbol | neighbors=[MinecraftFrameDecoder.java, MinecraftFrameDecoder]
+- "cacheddata": "CachedData" | kind=code-symbol | neighbors=[ComprehensivePlaceholderExpansion, PlaceholderManager]
+- "channelidentifier": "ChannelIdentifier" | kind=code-symbol | neighbors=[BharatSyncVelocity.java, BharatSyncVelocity]
 - "channelinboundhandleradapter": "ChannelInboundHandlerAdapter" | kind=code-symbol | neighbors=[EmbeddedAuthSession.java, EmbeddedAuthSession]
 - "channelinitializer": "ChannelInitializer" | kind=code-symbol | neighbors=[EmbeddedAuthChannelInitializer.java, EmbeddedAuthChannelInitializer]
 - "cluster_clustercoordinator_clustercoordinator_startheartbeat": ".startHeartbeat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L89 | neighbors=[ClusterCoordinator, .start()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "command_bountycommand_bountycommand_wipe": ".wipe()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L191 | neighbors=[BountyCommand, .onCommand()]
 - "command_coinflipcommand_coinflipcommand_handlecancel": ".handleCancel()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/command/CoinFlipCommand.java:L86 | neighbors=[CoinFlipCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_clearallplaceholdercaches": ".clearAllPlaceholderCaches()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1655 | neighbors=[BMCCommand, .updatePlayerDataAndTab()]
-- "commands_bmccommand_bmccommand_generatelinkingcode": ".generateLinkingCode()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L825 | neighbors=[BMCCommand, .handleLinkCommand()]
-- "commands_bmccommand_bmccommand_handleaddvotecommand": ".handleAddVoteCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L725 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmccommand_bmccommand_handlebalancecommand": ".handleBalanceCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L452 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmccommand_bmccommand_handlebroadcastcommand": ".handleBroadcastCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1450 | neighbors=[BMCCommand, .onCommand()]
 
 ## Instructions
 

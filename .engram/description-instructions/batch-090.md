@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_contract_contract_gethunterid": ".getHunterId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L25 | neighbors=[Contract]
+- "model_contract_contract_getid": ".getId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L24 | neighbors=[Contract]
+- "model_contract_contract_gettargetid": ".getTargetId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L26 | neighbors=[Contract]
+- "model_contract_contract_gettargetname": ".getTargetName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L27 | neighbors=[Contract]
 - "model_contract_contract_iscompleted": ".isCompleted()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L30 | neighbors=[Contract]
 - "model_contract_contract_setcompleted": ".setCompleted()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L31 | neighbors=[Contract]
 - "model_dailymission_dailymission_dailymission": ".DailyMission()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L12 | neighbors=[DailyMission]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_kit_kit_setallowplaceholdersonoriginalitems": ".setAllowPlaceholdersOnOriginalItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L180 | neighbors=[Kit]
 - "model_kit_kit_setautoarmor": ".setAutoArmor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L100 | neighbors=[Kit]
 - "model_kit_kit_setclaimactions": ".setClaimActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L116 | neighbors=[Kit]
-- "model_kit_kit_setclearinventory": ".setClearInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L172 | neighbors=[Kit]
-- "model_kit_kit_setcooldown": ".setCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L51 | neighbors=[Kit]
-- "model_kit_kit_setcustompermission": ".setCustomPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L156 | neighbors=[Kit]
-- "model_kit_kit_setdisplayitemcooldown": ".setDisplayItemCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L92 | neighbors=[Kit]
 
 ## Instructions
 

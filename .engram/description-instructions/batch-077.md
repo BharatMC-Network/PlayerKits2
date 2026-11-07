@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "env_var_github_personal_access_token": "GITHUB_PERSONAL_ACCESS_TOKEN" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[github]
+- "env_var_memory_bank_root": "MEMORY_BANK_ROOT" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[memory-bank]
+- "equipmentslot": "EquipmentSlot" | kind=code-symbol | neighbors=[ItemUtils.java]
+- "error_errorhandler_errorcategory": "ErrorCategory()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L28 | neighbors=[ErrorHandler.java]
 - "error_errorhandler_errorhandler_clearerrorstats": ".clearErrorStats()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L165 | neighbors=[ErrorHandler]
 - "error_errorhandler_errorhandler_errorhandler": ".ErrorHandler()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L55 | neighbors=[ErrorHandler]
 - "error_errorhandler_errorhandler_getinstance": ".getInstance()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L63 | neighbors=[ErrorHandler]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "gui_coinflipholder_coinflipholder_getcoinflipid": ".getCoinFlipId()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L40 | neighbors=[CoinFlipHolder]
 - "gui_coinflipholder_coinflipholder_getinventory": ".getInventory()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L23 | neighbors=[CoinFlipHolder]
 - "gui_coinflipholder_coinflipholder_getpage": ".getPage()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L36 | neighbors=[CoinFlipHolder]
-- "gui_coinflipholder_coinflipholder_gettype": ".getType()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L32 | neighbors=[CoinFlipHolder]
-- "gui_coinflipholder_coinflipholder_setinventory": ".setInventory()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L28 | neighbors=[CoinFlipHolder]
-- "gui_guimanager_guimanager_closeall": ".closeAll()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L171 | neighbors=[GuiManager]
-- "gui_guimanager_guimanager_currentviewers": ".currentViewers()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L227 | neighbors=[GuiManager]
 
 ## Instructions
 

@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_ratelimiter_ratelimiter": "RateLimiter" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RateLimiter.java:L9 | neighbors=[RateLimiter.java, Cache, .tryConsume()]
+- "util_redirectutil_redirectutil_releaseandredirect": ".releaseAndRedirect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedirectUtil.java:L13 | neighbors=[RedirectUtil, .buildCandidateList(), .tryNextCandidate()]
+- "utils_bharatmcbanner": "BharatMCBanner.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatMCBanner, e77f6ba Permanent backup of BharatMC V5…]
+- "utils_itemutils_itemutils_getattributebyname": ".getAttributeByName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L765 | neighbors=[ItemUtils, .addDummyAttribute(), .setAttributes()]
 - "utils_serverversion": "ServerVersion.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ServerVersion.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, serverVersionGreaterEqualThan(), e77f6ba Permanent backup of BharatMC V5…]
 - "velocity_bharatmcvotevelocity_bharatmcvotevelocity_registernuvotifierlistener": ".registerNuVotifierListener()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L194 | neighbors=[BharatMCVoteVelocity, .onProxyInitialization(), .handleVotifierEvent()]
 - "velocity_bharatsyncvelocity_bharatsyncvelocity_onproxyinitialization": ".onProxyInitialization()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L69 | neighbors=[BharatSyncVelocity, .registerServer(), .startScheduledTask()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_getofflineuuid": ".getOfflineUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L99 | neighbors=[BharatLoginProviderImpl, .getPlayerUUID()]
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_getplayeruuid": ".getPlayerUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L119 | neighbors=[BharatLoginProviderImpl, .getOfflineUUID()]
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_isauthenticated": ".isAuthenticated()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L19 | neighbors=[BharatLoginProviderImpl, .hasActiveSession()]
-- "api_bharatloginproviderimpl_bharatloginproviderimpl_isonlinenetworkwide": ".isOnlineNetworkWide()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L124 | neighbors=[BharatLoginProviderImpl, .hasActiveSession()]
-- "api_bharatloginproviderimpl_bharatloginproviderimpl_runredis": ".runRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L136 | neighbors=[BharatLoginProviderImpl, .withRedis()]
-- "api_bharatloginproviderimpl_bharatloginproviderimpl_withredis": ".withRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L129 | neighbors=[BharatLoginProviderImpl, .runRedis()]
-- "api_socialapiclient_socialapiclient_acceptfriendrequest": ".acceptFriendRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L166 | neighbors=[SocialApiClient, .post()]
 
 ## Instructions
 

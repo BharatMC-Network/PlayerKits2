@@ -24,6 +24,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commit:repo:github.com/brdshado/BharatMC@eab8cee0068d51372840a044dfd71e20894104d5": "eab8cee Refactor RolesManagementPage permissions UI" | kind=Commit | source=git | neighbors=[923c343 feat: complete visitor intellig…, BharatMC, 0bd9921 Fix RoleManagementPage UI sizin…]
+- "commit:repo:github.com/brdshado/BharatMC@eea89836a1546e1ea71807f18226f1ab8d355412": "eea8983 chore: cleanup scrap files, update bmc submodule pointer and sync core …" | kind=Commit | source=git | neighbors=[bacf14d feat(ticketing): unified multi-…, core-split, b19e2ca feat(core): implement vanish pr…]
+- "commit:repo:github.com/brdshado/BharatMC@f0d45cb680221b561e236c379a9becc7d2f82cd6": "f0d45cb fix: update bmc submodule pointer for donation announcement polish" | kind=Commit | source=git | neighbors=[BharatMC, cb51ebd fix: update bmc submodule point…, fbf144d feat: link bmc submodule with d…]
+- "commit:repo:github.com/brdshado/BharatMC@f14d1518f2fb72339d9530522c3a0e2f5b9d136c": "f14d151 Increase Role Management modal width to 7xl and expand checkboxes to 3 …" | kind=Commit | source=git | neighbors=[BharatMC, 85d4ed9 Add Data Import/Export feature, 0bd9921 Fix RoleManagementPage UI sizin…]
 - "commit:repo:github.com/brdshado/BharatMC@f376b170dc2a7d7256fb1a30a1c63c19695477e8": "f376b17 chore(submodule): update bmc reference to b835b889" | kind=Commit | source=git | neighbors=[31ae42e chore(BharatMC V5.0): automated…, BharatMC, 3dddfc8 chore(submodule): update bmc re…]
 - "commit:repo:github.com/brdshado/BharatMC@f6f11dee2d3bb25941748ef0e553f9ad3f9bd655": "f6f11de chore(submodules): update Bharat-core submodule pointer to f71bfdb" | kind=Commit | source=git | neighbors=[e6d9d75 update bmc submodule with Globa…, BharatMC, 4a083ee chore(submodules): update Bhara…]
 - "commit:repo:github.com/brdshado/BharatMC@f78cb0e2846c1ca67d07729808ab4b06e4cf3808": "f78cb0e fix(store): separate prepaid topup orders from minecraft fulfillment an…" | kind=Commit | source=git | neighbors=[4904b30 chore: update bmc submodule to …, BharatMC, b694478 fix(redeem): enforce strict 16-…]
@@ -60,10 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "crypto_ecdhkeymanager_ecdhkeymanager_deriveaeskey": ".deriveAesKey()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L370 | neighbors=[ECDHKeyManager, .decrypt(), .encrypt()]
 - "crypto_ecdhkeymanager_ecdhkeymanager_encrypt": ".encrypt()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L150 | neighbors=[ECDHKeyManager, .deriveAesKey(), .getOrGenerateKeyPair()]
 - "crypto_ecdhkeymanager_ecdhkeymanager_generateandsavekeypair": ".generateAndSaveKeyPair()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L328 | neighbors=[ECDHKeyManager, .getOrGenerateKeyPair(), .loadKeyPair()]
-- "crypto_ecdhkeymanager_ecdhkeymanager_loadkeypair": ".loadKeyPair()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L345 | neighbors=[ECDHKeyManager, .getOrGenerateKeyPair(), .generateAndSaveKeyPair()]
-- "database_databasemanager_databasemanager_addblacklist": ".addBlacklist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1445 | neighbors=[DatabaseManager, .err(), .getConnection()]
-- "database_databasemanager_databasemanager_addipwhitelist": ".addIpWhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1248 | neighbors=[DatabaseManager, .err(), .getConnection()]
-- "database_databasemanager_databasemanager_addvpnwhitelist": ".addVpnWhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1342 | neighbors=[DatabaseManager, .err(), .getConnection()]
 
 ## Instructions
 

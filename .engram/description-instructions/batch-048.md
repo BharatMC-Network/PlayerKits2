@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_configmanager_configmanager_isverificationcodereuseallowed": ".isVerificationCodeReuseAllowed()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L831 | neighbors=[ConfigManager, .getVerificationConfig()]
+- "config_configmanager_configmanager_load": ".load()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L22 | neighbors=[ConfigManager, .saveResource()]
+- "config_configmanager_configmanager_message": ".message()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L45 | neighbors=[ConfigManager, .prefix()]
+- "config_configmanager_configmanager_migrateconfig": ".migrateConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L313 | neighbors=[ConfigManager, .checkConfigVersion()]
 - "config_configmanager_configmanager_prefix": ".prefix()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L41 | neighbors=[ConfigManager, .message()]
 - "config_configmanager_configmanager_reloadcoinsconfig": ".reloadCoinsConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L792 | neighbors=[ConfigManager, .loadCoinsConfig()]
 - "config_configmanager_configmanager_reloadverificationconfig": ".reloadVerificationConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L785 | neighbors=[ConfigManager, .loadVerificationConfig()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "configs_messagesconfigmanager_messagesconfigmanager_saveconfig": ".saveConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MessagesConfigManager.java:L42 | neighbors=[MessagesConfigManager, .checkUpdate()]
 - "configs_playersconfigmanager_playersconfigmanager_resetkitforallplayers": ".resetKitForAllPlayers()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/PlayersConfigManager.java:L107 | neighbors=[PlayersConfigManager, .saveConfig()]
 - "configs_playersconfigmanager_playersconfigmanager_saveconfigs": ".saveConfigs()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/PlayersConfigManager.java:L92 | neighbors=[PlayersConfigManager, .saveConfig()]
-- "configsmanager": "ConfigsManager" | kind=code-symbol | neighbors=[PlayerKits2.java, PlayerKits2]
-- "connectioncontext": "ConnectionContext" | kind=code-symbol | neighbors=[EmbeddedAuthCoordinator.java, BharatLogin]
-- "connectionpoolmanager": "ConnectionPoolManager" | kind=code-symbol | neighbors=[ServiceLocator.java, ApiClient]
-- "contract_contractservice_contractservice_start": ".start()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/contract/ContractService.java:L26 | neighbors=[ContractService, .stop()]
 
 ## Instructions
 

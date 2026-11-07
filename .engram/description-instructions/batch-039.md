@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "pinata_pinataconfigmanager_pinataconfigmanager_setradius": ".setRadius()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L63 | neighbors=[PinataConfigManager, .getConfig(), .saveConfig()]
+- "pinata_pinatamanager_pinatamanager_createquestscroll": ".createQuestScroll()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L107 | neighbors=[PinataManager, .precacheItems(), .processHit()]
+- "pinata_pinatamanager_pinatamanager_findsafespawn": ".findSafeSpawn()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L198 | neighbors=[PinataManager, .spawnPinata(), .startBoundaryCheck()]
+- "pinata_pinatamanager_pinatamanager_onpinatadamage": ".onPinataDamage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L282 | neighbors=[PinataManager, .processHit(), .despawnPinata()]
 - "pinata_pinatamanager_pinatamanager_pinatamanager": ".PinataManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L48 | neighbors=[PinataManager, .precacheItems(), .startBoundaryCheck()]
 - "pinata_pinatamanager_pinatamanager_precacheitems": ".precacheItems()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L93 | neighbors=[PinataManager, .PinataManager(), .createQuestScroll()]
 - "pinata_pinatamanager_pinatamanager_spawnpinata": ".spawnPinata()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L122 | neighbors=[PinataManager, .despawnPinata(), .findSafeSpawn()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_presentationpacketbuilder_presentationpacketbuilder_createitemframemetadatapacket": ".createItemFrameMetadataPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PresentationPacketBuilder.java:L175 | neighbors=[PresentationPacketBuilder, .getFilledMapItemId(), .getMapIdComponentType()]
 - "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest_testplaypacketsagainstvelocitydecoder": ".testPlayPacketsAgainstVelocityDecoder()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L24 | neighbors=[ProtocolCompatibilityInspectionTest, .testPacket(), .testTypedPacketEncoding()]
 - "redis_redissyncmanager_redissyncmanager_initialize": ".initialize()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L53 | neighbors=[RedisSyncManager, .startListener(), .RedisSyncManager()]
-- "redis_socialeventenvelope": "SocialEventEnvelope.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, SocialEventEnvelope, 57f7de0 Phase 2A: BharatMCSocial - Lett…]
-- "redis_socialstreamconsumer_socialstreamconsumer_consumeloop": ".consumeLoop()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L80 | neighbors=[SocialStreamConsumer, .processMessage(), .waitForLoginApi()]
-- "redismanager": "RedisManager" | kind=code-symbol | neighbors=[BharatLoginProviderImpl.java, BharatLogin.java, BharatLogin]
-- "redispubsubadapter": "RedisPubSubAdapter" | kind=code-symbol | neighbors=[RedisManager.java, RedisSyncManager.java, StoreSyncManager.java]
 
 ## Instructions
 

@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_data_contracts_testgeneratedcatalogcontract_test_curated_icon_and_summary_drift_fail_closed": ".test_curated_icon_and_summary_drift_fail_closed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L399 | neighbors=[TestGeneratedCatalogContract, read_rows(), .load_json()]
+- "tests_test_data_contracts_testgeneratedcatalogcontract_test_font_license_and_typography_drift_fail_closed": ".test_font_license_and_typography_drift_fail_closed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L363 | neighbors=[TestGeneratedCatalogContract, read_rows(), .load_json()]
+- "tests_test_data_contracts_testgeneratedcatalogcontract_test_font_source_revision_and_exclusion_policy_fail_closed": ".test_font_source_revision_and_exclusion_policy_fail_closed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L383 | neighbors=[TestGeneratedCatalogContract, read_rows(), .load_json()]
+- "tests_test_native_desktop_stack_freshness": "test_native_desktop_stack_freshness.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, _rows(), TestNativeDesktopStackFreshness]
 - "tests_test_relevance_evaluator_testfixturevalidation_valid_fixture": ".valid_fixture()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L48 | neighbors=[TestFixtureValidation, .test_rejects_bad_count_duplicate_id_an…, .test_valid_schema()]
 - "tests_test_skill_script_paths_resolve": "resolve()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L49 | neighbors=[test_skill_script_paths.py, Return (target, None) for a skill-relat…, .test_every_shipped_markdown_invocation…]
 - "tests_test_skill_script_paths_skillscriptpathstest_test_every_shipped_markdown_invocation_resolves_from_the_skill_directory": ".test_every_shipped_markdown_invocation_resolves_from_the_skill_directory()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L66 | neighbors=[SkillScriptPathsTest, resolve(), shipped_invocations()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_minimessageutil_minimessageutil_sendcomponentpacket": ".sendComponentPacket()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L552 | neighbors=[MiniMessageUtil, .getNMSClass(), .sendComponentToPlayer()]
 - "util_minimessageutil_minimessageutil_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L135 | neighbors=[MiniMessageUtil, .broadcast(), .sendComponentToPlayer()]
 - "util_minimessageutil_minimessageutil_sendtitle": ".sendTitle()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L894 | neighbors=[MiniMessageUtil, .parseLegacyOrMiniMessage(), .sendTitleComponents()]
-- "util_ratelimiter_ratelimiter": "RateLimiter" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RateLimiter.java:L9 | neighbors=[RateLimiter.java, Cache, .tryConsume()]
-- "util_redirectutil_redirectutil_releaseandredirect": ".releaseAndRedirect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedirectUtil.java:L13 | neighbors=[RedirectUtil, .buildCandidateList(), .tryNextCandidate()]
-- "utils_bharatmcbanner": "BharatMCBanner.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatMCBanner, e77f6ba Permanent backup of BharatMC V5…]
-- "utils_itemutils_itemutils_getattributebyname": ".getAttributeByName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L765 | neighbors=[ItemUtils, .addDummyAttribute(), .setAttributes()]
 
 ## Instructions
 

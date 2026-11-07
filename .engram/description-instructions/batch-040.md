@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "redis_socialeventenvelope": "SocialEventEnvelope.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, SocialEventEnvelope, 57f7de0 Phase 2A: BharatMCSocial - Lett…]
+- "redis_socialstreamconsumer_socialstreamconsumer_consumeloop": ".consumeLoop()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L80 | neighbors=[SocialStreamConsumer, .processMessage(), .waitForLoginApi()]
+- "redismanager": "RedisManager" | kind=code-symbol | neighbors=[BharatLoginProviderImpl.java, BharatLogin.java, BharatLogin]
+- "redispubsubadapter": "RedisPubSubAdapter" | kind=code-symbol | neighbors=[RedisManager.java, RedisSyncManager.java, StoreSyncManager.java]
 - "routing_externallimboroutingtest_externallimboroutingtest_setup": ".setUp()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L33 | neighbors=[ExternalLimboRoutingTest, .createMockPlayer(), .createMockServer()]
 - "scheduler_pluginscheduler": "PluginScheduler.java" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/PluginScheduler.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PluginScheduler, e77f6ba Permanent backup of BharatMC V5…]
 - "scheduler_taskhandle": "TaskHandle.java" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/TaskHandle.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, TaskHandle, e77f6ba Permanent backup of BharatMC V5…]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_validate_data_check_color_contract": "_check_color_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L387 | neighbors=[validate_data.py, contrast_ratio(), _check_core_data_contract()]
 - "scripts_validate_data_check_file": "_check_file()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L169 | neighbors=[validate_data.py, _read_rows(), validate()]
 - "scripts_validate_data_check_icon_contract": "_check_icon_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L702 | neighbors=[validate_data.py, _check_core_data_contract(), _split()]
-- "scripts_validate_data_check_phosphor_catalog": "_check_phosphor_catalog()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L600 | neighbors=[validate_data.py, _check_catalog_contract(), _catalog_date()]
-- "scripts_validate_data_check_style_contract": "_check_style_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L231 | neighbors=[validate_data.py, _split(), validate()]
-- "scripts_validate_data_font_families": "_font_families()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L436 | neighbors=[validate_data.py, _check_font_catalog(), _check_typography_contract()]
-- "scripts_validate_data_imported_weights": "_imported_weights()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L449 | neighbors=[validate_data.py, _check_font_catalog(), _check_typography_contract()]
 
 ## Instructions
 

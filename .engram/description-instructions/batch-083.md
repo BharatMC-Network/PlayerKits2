@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititemfireworkdata_kititemfireworkdata_setfireworkrocketeffects": ".setFireworkRocketEffects()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L20 | neighbors=[KitItemFireworkData]
+- "item_kititemfireworkdata_kititemfireworkdata_setfireworkstareffect": ".setFireworkStarEffect()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L26 | neighbors=[KitItemFireworkData]
+- "item_kititempotiondata_kititempotiondata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L53 | neighbors=[KitItemPotionData]
+- "item_kititempotiondata_kititempotiondata_getpotioncolor": ".getPotionColor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L40 | neighbors=[KitItemPotionData]
 - "item_kititempotiondata_kititempotiondata_getpotioneffects": ".getPotionEffects()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L46 | neighbors=[KitItemPotionData]
 - "item_kititempotiondata_kititempotiondata_getpotiontype": ".getPotionType()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L34 | neighbors=[KitItemPotionData]
 - "item_kititempotiondata_kititempotiondata_isextended": ".isExtended()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L28 | neighbors=[KitItemPotionData]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "jobs_commandjob_commandjob_getplayeruuid": ".getPlayerUuid()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJob.java:L97 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_getserver": ".getServer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L145 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_getsource": ".getSource()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L152 | neighbors=[CommandJob]
-- "jobs_commandjob_commandjob_getstatus": ".getStatus()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L148 | neighbors=[CommandJob]
-- "jobs_commandjob_commandjob_isforceexecute": ".isForceExecute()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L153 | neighbors=[CommandJob]
-- "jobs_commandjob_commandjob_setmetadata": ".setMetadata()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L157 | neighbors=[CommandJob]
-- "jobs_commandjob_commandjob_setorderid": ".setOrderId()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L158 | neighbors=[CommandJob]
 
 ## Instructions
 

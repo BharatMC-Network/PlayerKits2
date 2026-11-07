@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_databasemanager_databasemanager_setemail": ".setEmail()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L838 | neighbors=[DatabaseManager, .err(), .getConnection()]
+- "database_databasemanager_databasemanager_topbounties": ".topBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L115 | neighbors=[DatabaseManager, .connection(), .readBounty()]
+- "database_databasemanager_databasemanager_unregister": ".unregister()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L732 | neighbors=[DatabaseManager, .err(), .getConnection()]
+- "database_databasemanager_databasemanager_unregisterbyusername": ".unregisterByUsername()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L743 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_updatepremiumuuid": ".updatePremiumUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L418 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_updateprofiledata": ".updateProfileData()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L852 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_mysqlconnection_mysqlconnection_createtables": ".createTables()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/MySQLConnection.java:L49 | neighbors=[MySQLConnection, .getConnection(), .setupMySql()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "edit_inventoryeditkititemsmanager_inventoryeditkititemsmanager_setitemoffhand": ".setItemOffHand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditKitItemsManager.java:L119 | neighbors=[InventoryEditKitItemsManager, .clickOffHand(), .openInventory()]
 - "edit_inventoryeditmanager_inventoryeditmanager_setautoarmor": ".setAutoArmor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L313 | neighbors=[InventoryEditManager, .clickInventory(), .openInventory()]
 - "edit_inventoryeditmanager_inventoryeditmanager_setonetime": ".setOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L306 | neighbors=[InventoryEditManager, .clickInventory(), .openInventory()]
-- "edit_inventoryeditmanager_inventoryeditmanager_setpermissionrequired": ".setPermissionRequired()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L299 | neighbors=[InventoryEditManager, .clickInventory(), .openInventory()]
-- "edit_inventoryeditpositionmanager_inventoryeditpositionmanager_clickinventory": ".clickInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditPositionManager.java:L140 | neighbors=[InventoryEditPositionManager, .openInventory(), .setPosition()]
-- "edit_inventoryeditpositionmanager_inventoryeditpositionmanager_setposition": ".setPosition()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditPositionManager.java:L125 | neighbors=[InventoryEditPositionManager, .clickInventory(), .closeInventory()]
-- "edit_inventoryeditrequirementsmanager_inventoryeditrequirementsmanager_setonetimerequirements": ".setOneTimeRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditRequirementsManager.java:L76 | neighbors=[InventoryEditRequirementsManager, .clickInventory(), .openInventory()]
 
 ## Instructions
 
