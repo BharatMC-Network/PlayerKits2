@@ -51,18 +51,38 @@ jobs:
 
   build-bharatmc-social:
     name: Build BharatMCSocial
+    needs: build-bharatmc-login
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Java 17
+      - name: Setup Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'oracle'
+          java-version: '25'
+
+      - name: Grant Execute Permission for Gradlew
+        run: chmod +x Plugins/inhouse/velocity/bharatmc-login/gradlew
+
+      - name: Build & Publish bharatmc-login to Local Maven
+        working-directory: Plugins/inhouse/velocity/bharatmc-login
+        run: ./gradlew publishToMavenLocal --no-daemon -x test || mvn install:install-file -Dfile=build/libs/bharatmc-login-5.0.0.jar -DgroupId=com.bharatmc -DartifactId=bharatmc-login -Dversion=5.0.0 -Dpackaging=jar
+
+      - name: Setup Java 17 for Social
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
           cache: 'maven'
+
+      - name: Ensure bharatmc-login installed in Maven local repo
+        run: |
+          if [ -f Plugins/inhouse/velocity/bharatmc-login/build/libs/bharatmc-login-5.0.0.jar ]; then
+            mvn install:install-file -Dfile=Plugins/inhouse/velocity/bharatmc-login/build/libs/bharatmc-login-5.0.0.jar -DgroupId=com.bharatmc -DartifactId=bharatmc-login -Dversion=5.0.0 -Dpackaging=jar
+          fi
 
       - name: Build with Maven
         working-directory: Plugins/inhouse/velocity/BharatMCSocial
@@ -81,4 +101,3 @@ jobs:
         with:
           files: Plugins/inhouse/velocity/BharatMCSocial/target/bharatmc-social-*.jar
           generate_release_notes: true
-
