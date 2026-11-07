@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "api_playerkitsapi_playerkitsapi_playerkitsapi": ".PlayerKitsAPI()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/PlayerKitsAPI.java:L13 | neighbors=[PlayerKitsAPI]
+- "api_socialapiclient_socialapiclient_socialapiclient": ".SocialApiClient()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L30 | neighbors=[SocialApiClient]
+- "api_transactionresult_transactionresult_getamount": ".getAmount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L35 | neighbors=[TransactionResult]
+- "api_transactionresult_transactionresult_getmessage": ".getMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L27 | neighbors=[TransactionResult]
+- "api_transactionresult_transactionresult_getnewbalance": ".getNewBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L31 | neighbors=[TransactionResult]
+- "api_transactionresult_transactionresult_gettransactionid": ".getTransactionId()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L39 | neighbors=[TransactionResult]
+- "api_transactionresult_transactionresult_issuccess": ".isSuccess()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L23 | neighbors=[TransactionResult]
 - "api_transactionresult_transactionresult_transactionresult": ".TransactionResult()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L15 | neighbors=[TransactionResult]
 - "assets_eslint_template": "eslint-template.js" | kind=code-symbol | source=.agents/skills/mastering-typescript/assets/eslint-template.js:L1 | neighbors=[756b8cd docs: add comprehensive documen…]
 - "assets_graceful_server_closeserver": "closeServer()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.ts:L36 | neighbors=[graceful-server.ts]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "cluster_clustercoordinator_clustercoordinator_broadcastdisconnect": ".broadcastDisconnect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L185 | neighbors=[ClusterCoordinator]
 - "cluster_clustercoordinator_clustercoordinator_clustercoordinator": ".ClusterCoordinator()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L38 | neighbors=[ClusterCoordinator]
 - "cluster_clustercoordinator_clustercoordinator_handleclustermessage": ".handleClusterMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L138 | neighbors=[ClusterCoordinator]
-- "cluster_clustercoordinator_clustercoordinator_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L203 | neighbors=[ClusterCoordinator]
-- "clustercoordinator": "ClusterCoordinator" | kind=code-symbol | neighbors=[BharatLogin]
-- "coinflip_coinflipplugin_coinflipplugin_getapi": ".getApi()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/CoinFlipPlugin.java:L134 | neighbors=[CoinFlipPlugin]
-- "coinflip_coinflipplugin_coinflipplugin_ondisable": ".onDisable()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/CoinFlipPlugin.java:L119 | neighbors=[CoinFlipPlugin]
-- "coinflip_coinflipplugin_coinflipplugin_reloadcoinflip": ".reloadCoinFlip()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/CoinFlipPlugin.java:L126 | neighbors=[CoinFlipPlugin]
-- "command_authcommand_authcommand_authcommand": ".AuthCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L17 | neighbors=[AuthCommand]
-- "command_authcommand_authcommand_findserver": ".findServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L1022 | neighbors=[AuthCommand]
 
 ## Instructions
 

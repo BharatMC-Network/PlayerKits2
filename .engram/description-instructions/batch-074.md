@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_hikariconnection_hikariconnection_hikariconnection": ".HikariConnection()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/HikariConnection.java:L11 | neighbors=[HikariConnection]
+- "database_mysqlconnection_mysqlconnection_createplayer": ".createPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/MySQLConnection.java:L127 | neighbors=[MySQLConnection]
+- "database_mysqlconnection_mysqlconnection_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/MySQLConnection.java:L74 | neighbors=[MySQLConnection]
+- "database_mysqlconnection_mysqlconnection_mysqlconnection": ".MySQLConnection()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/MySQLConnection.java:L24 | neighbors=[MySQLConnection]
+- "database_mysqlconnection_mysqlconnection_resetkit": ".resetKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/MySQLConnection.java:L209 | neighbors=[MySQLConnection]
+- "database_mysqlconnection_mysqlconnection_updatekit": ".updateKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/MySQLConnection.java:L172 | neighbors=[MySQLConnection]
+- "database_mysqlconnection_mysqlconnection_updateplayername": ".updatePlayerName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/MySQLConnection.java:L153 | neighbors=[MySQLConnection]
 - "database_redisconnectionpool_redisconnectionpool_getmaxtotal": ".getMaxTotal()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java:L111 | neighbors=[RedisConnectionPool]
 - "database_redisconnectionpool_redisconnectionpool_isclosed": ".isClosed()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java:L115 | neighbors=[RedisConnectionPool]
 - "database_redisconnectionpool_redisconnectionpool_redisconnectionpool": ".RedisConnectionPool()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java:L26 | neighbors=[RedisConnectionPool]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "discord_bot_index_sub": "sub" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L14 | neighbors=[index.js]
 - "donation_donationmanager_donationmanager_donationmanager": ".DonationManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/donation/DonationManager.java:L19 | neighbors=[DonationManager]
 - "economy_economyhook_economyhook_deposit": ".deposit()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/economy/EconomyHook.java:L68 | neighbors=[EconomyHook]
-- "economy_economyhook_economyhook_economyhook": ".EconomyHook()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/economy/EconomyHook.java:L18 | neighbors=[EconomyHook]
-- "economy_economyhook_economyhook_has": ".has()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/economy/EconomyHook.java:L41 | neighbors=[EconomyHook]
-- "economy_economyhook_economyhook_setup": ".setup()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/economy/EconomyHook.java:L22 | neighbors=[EconomyHook]
-- "economy_economyhook_economyhook_withdraw": ".withdraw()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/economy/EconomyHook.java:L54 | neighbors=[EconomyHook]
-- "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_inventoryeditactionseditmanager": ".InventoryEditActionsEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L26 | neighbors=[InventoryEditActionsEditManager]
-- "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_getinventoryeditactionseditmanager": ".getInventoryEditActionsEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L162 | neighbors=[InventoryEditActionsManager]
-- "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_getinventoryeditmanager": ".getInventoryEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L158 | neighbors=[InventoryEditActionsManager]
 
 ## Instructions
 

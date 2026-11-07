@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "utils_otherutils_otherutils_replaceglobalvariables": ".replaceGlobalVariables()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L85 | neighbors=[OtherUtils]
+- "utils_playerutils_playerutils_getallinventorycontents": ".getAllInventoryContents()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L16 | neighbors=[PlayerUtils]
+- "utils_playerutils_playerutils_getusedslots": ".getUsedSlots()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L38 | neighbors=[PlayerUtils]
+- "utils_playerutils_playerutils_hascooldownbypasspermission": ".hasCooldownBypassPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L63 | neighbors=[PlayerUtils]
+- "utils_playerutils_playerutils_hasonetimebypasspermission": ".hasOneTimeBypassPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L67 | neighbors=[PlayerUtils]
+- "utils_playerutils_playerutils_isplayerkitsadmin": ".isPlayerKitsAdmin()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L59 | neighbors=[PlayerUtils]
+- "utils_playerutils_playerutils_passcondition": ".passCondition()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L71 | neighbors=[PlayerUtils]
 - "utils_serverversion_serverversiongreaterequalthan": "serverVersionGreaterEqualThan()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ServerVersion.java:L38 | neighbors=[ServerVersion.java]
 - "validation_commandvalidator_commandvalidator_getallowedcommandprefixes": ".getAllowedCommandPrefixes()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L156 | neighbors=[CommandValidator]
 - "validation_commandvalidator_commandvalidator_iscommandallowed": ".isCommandAllowed()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L163 | neighbors=[CommandValidator]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "velocity_bharatsyncvelocity_bharatsyncvelocity_onproxyshutdown": ".onProxyShutdown()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L141 | neighbors=[BharatSyncVelocity]
 - "velocity_bharatsyncvelocity_bharatsyncvelocity_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L233 | neighbors=[BharatSyncVelocity]
 - "velocity_votecommand_votecommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L23 | neighbors=[VoteCommand]
-- "velocity_votecommand_votecommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L64 | neighbors=[VoteCommand]
-- "velocity_votecommand_votecommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L69 | neighbors=[VoteCommand]
-- "velocity_votecommand_votecommand_suggestasync": ".suggestAsync()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L74 | neighbors=[VoteCommand]
-- "velocity_votecommand_votecommand_votecommand": ".VoteCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L19 | neighbors=[VoteCommand]
-- "velocity_voteredismanager_voteredismanager_connect": ".connect()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L20 | neighbors=[VoteRedisManager]
-- "velocity_voteredismanager_voteredismanager_isconnected": ".isConnected()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L24 | neighbors=[VoteRedisManager]
-- "velocity_voteredismanager_voteredismanager_publishvote": ".publishVote()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L28 | neighbors=[VoteRedisManager]
 
 ## Instructions
 

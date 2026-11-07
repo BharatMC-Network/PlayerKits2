@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_authutils_authutils_hashpassword": ".hashPassword()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L76 | neighbors=[AuthUtils, .hashPasswordAsync()]
+- "util_authutils_authutils_hashpasswordasync": ".hashPasswordAsync()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L35 | neighbors=[AuthUtils, .hashPassword()]
+- "util_authutils_authutils_isfloodgateuuid": ".isFloodgateUuid()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L275 | neighbors=[AuthUtils, .isFloodgateId()]
+- "util_authutils_authutils_sha256": ".sha256()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L121 | neighbors=[AuthUtils, .verifyJPremiumSHA256()]
+- "util_authutils_authutils_verifypasswordasync": ".verifyPasswordAsync()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L39 | neighbors=[AuthUtils, .verifyPassword()]
+- "util_debuglogger_debuglogger_apirequest": ".apiRequest()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L76 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_apiresponse": ".apiResponse()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L88 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_cache": ".cache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L461 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_config": ".config()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L470 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_database": ".database()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L443 | neighbors=[DebugLogger, .info()]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_debuglogger_debuglogger_trace": ".trace()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L67 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_websocket": ".websocket()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L427 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_websocketmessage": ".websocketMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L434 | neighbors=[DebugLogger, .info()]
-- "util_messagemanager_messagemanager_messagemanager": ".MessageManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L25 | neighbors=[MessageManager, .loadMessages()]
-- "util_messagemanager_messagemanager_reload": ".reload()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L709 | neighbors=[MessageManager, .loadMessages()]
-- "util_messagemanager_messagemanager_reloadmessages": ".reloadMessages()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/MessageManager.java:L91 | neighbors=[MessageManager, .loadMessages()]
-- "util_minimessageutil_minimessageutil_parse": ".parse()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L34 | neighbors=[MiniMessageUtil, .parseLegacyOrMiniMessage()]
-- "util_minimessageutil_minimessageutil_sendtitlecomponents": ".sendTitleComponents()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L937 | neighbors=[MiniMessageUtil, .sendTitle()]
-- "util_redirectutil_redirectutil_buildcandidatelist": ".buildCandidateList()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedirectUtil.java:L60 | neighbors=[RedirectUtil, .releaseAndRedirect()]
-- "util_redirectutil_redirectutil_trynextcandidate": ".tryNextCandidate()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedirectUtil.java:L109 | neighbors=[RedirectUtil, .releaseAndRedirect()]
 
 ## Instructions
 

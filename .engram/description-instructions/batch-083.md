@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititempotiondata_kititempotiondata_kititempotiondata": ".KitItemPotionData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L13 | neighbors=[KitItemPotionData]
+- "item_kititempotiondata_kititempotiondata_setextended": ".setExtended()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L31 | neighbors=[KitItemPotionData]
+- "item_kititempotiondata_kititempotiondata_setpotioncolor": ".setPotionColor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L43 | neighbors=[KitItemPotionData]
+- "item_kititempotiondata_kititempotiondata_setpotioneffects": ".setPotionEffects()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L49 | neighbors=[KitItemPotionData]
+- "item_kititempotiondata_kititempotiondata_setpotiontype": ".setPotionType()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L37 | neighbors=[KitItemPotionData]
+- "item_kititempotiondata_kititempotiondata_setupgraded": ".setUpgraded()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L25 | neighbors=[KitItemPotionData]
+- "item_kititemskulldata_kititemskulldata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L33 | neighbors=[KitItemSkullData]
 - "item_kititemskulldata_kititemskulldata_getid": ".getId()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L26 | neighbors=[KitItemSkullData]
 - "item_kititemskulldata_kititemskulldata_getowner": ".getOwner()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L14 | neighbors=[KitItemSkullData]
 - "item_kititemskulldata_kititemskulldata_gettexture": ".getTexture()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L20 | neighbors=[KitItemSkullData]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "jobs_commandjob_commandjob_setplayeruuid": ".setPlayerUuid()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJob.java:L101 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_setsource": ".setSource()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L159 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_tostring": ".toString()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJob.java:L105 | neighbors=[CommandJob]
-- "jobs_commandjobmanager_commandjobmanager_commandjobmanager": ".CommandJobManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L51 | neighbors=[CommandJobManager]
-- "jobs_commandjobmanager_commandjobmanager_extractmetadatavalue": ".extractMetadataValue()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L1292 | neighbors=[CommandJobManager]
-- "jobs_commandjobmanager_commandjobmanager_getmemorystats": ".getMemoryStats()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1110 | neighbors=[CommandJobManager]
-- "jobs_commandjobmanager_commandjobmanager_getqueuedjobscount": ".getQueuedJobsCount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L994 | neighbors=[CommandJobManager]
-- "jobs_commandjobmanager_commandjobmanager_updateapiclient": ".updateApiClient()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L66 | neighbors=[CommandJobManager]
-- "jobs_commandjobmanager_offlineplayerjob_getretrycount": ".getRetryCount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1027 | neighbors=[OfflinePlayerJob]
-- "jobs_commandjobmanager_offlineplayerjob_offlineplayerjob": ".OfflinePlayerJob()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1020 | neighbors=[OfflinePlayerJob]
 
 ## Instructions
 

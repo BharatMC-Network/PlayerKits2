@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_dailymission_dailymission_getplayerid": ".getPlayerId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L19 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_getprogress": ".getProgress()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L27 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_isclaimed": ".isClaimed()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L35 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_setclaimed": ".setClaimed()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L39 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_setprogress": ".setProgress()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L31 | neighbors=[DailyMission]
+- "model_hunterstats_hunterstats_getbeststreak": ".getBestStreak()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L48 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getbiggestclaim": ".getBiggestClaim()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L64 | neighbors=[HunterStats]
 - "model_hunterstats_hunterstats_getearned": ".getEarned()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L56 | neighbors=[HunterStats]
 - "model_hunterstats_hunterstats_getkills": ".getKills()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L32 | neighbors=[HunterStats]
 - "model_hunterstats_hunterstats_getplayerid": ".getPlayerId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L20 | neighbors=[HunterStats]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_kit_kit_setdisplayitemnopermission": ".setDisplayItemNoPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L84 | neighbors=[Kit]
 - "model_kit_kit_setdisplayitemonetime": ".setDisplayItemOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L132 | neighbors=[Kit]
 - "model_kit_kit_setdisplayitemonetimerequirements": ".setDisplayItemOneTimeRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L140 | neighbors=[Kit]
-- "model_kit_kit_seterroractions": ".setErrorActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L124 | neighbors=[Kit]
-- "model_kit_kit_setitems": ".setItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L68 | neighbors=[Kit]
-- "model_kit_kit_setname": ".setName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L43 | neighbors=[Kit]
-- "model_kit_kit_setonetime": ".setOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L108 | neighbors=[Kit]
-- "model_kit_kit_setpermissionrequired": ".setPermissionRequired()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L60 | neighbors=[Kit]
-- "model_kit_kit_setrequirements": ".setRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L148 | neighbors=[Kit]
-- "model_kit_kit_setsaveoriginalitems": ".setSaveOriginalItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L164 | neighbors=[Kit]
 
 ## Instructions
 

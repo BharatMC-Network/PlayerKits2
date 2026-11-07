@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "service_bountyservice_bountyservice_addbounty": ".addBounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L53 | neighbors=[BountyService, .broadcastAdded(), .safeName()]
+- "service_bountyservice_bountyservice_broadcastadded": ".broadcastAdded()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L338 | neighbors=[BountyService, .addBounty(), .safeName()]
+- "service_bountyservice_bountyservice_checkclaimeligibility": ".checkClaimEligibility()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L249 | neighbors=[BountyService, .sameAddress(), .processBountyClaim()]
+- "service_bountyservice_bountyservice_finishclaim": ".finishClaim()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L311 | neighbors=[BountyService, .releaseClaimLock(), .processBountyClaim()]
+- "service_bountyservice_bountyservice_releaseclaimlock": ".releaseClaimLock()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L49 | neighbors=[BountyService, .finishClaim(), .processBountyClaim()]
+- "service_coinflipmanager_coinflipmanager_cancel": ".cancel()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L232 | neighbors=[CoinFlipManager, .refund(), .saveActiveFlips()]
 - "service_coinflipmanager_coinflipmanager_cancelallfor": ".cancelAllFor()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L246 | neighbors=[CoinFlipManager, .refund(), .saveActiveFlips()]
 - "service_coinflipmanager_coinflipmanager_isoncooldown": ".isOnCooldown()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L55 | neighbors=[CoinFlipManager, .create(), .reserveForJoin()]
 - "service_coinflipmanager_coinflipmanager_readstoredflips": ".readStoredFlips()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L379 | neighbors=[CoinFlipManager, .loadActiveFlips(), .loadAndRefundPreviousFlips()]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_skill_script_paths_resolve": "resolve()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L49 | neighbors=[test_skill_script_paths.py, Return (target, None) for a skill-relat…, .test_every_shipped_markdown_invocation…]
 - "tests_test_skill_script_paths_skillscriptpathstest_test_every_shipped_markdown_invocation_resolves_from_the_skill_directory": ".test_every_shipped_markdown_invocation_resolves_from_the_skill_directory()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L66 | neighbors=[SkillScriptPathsTest, resolve(), shipped_invocations()]
 - "tests_test_style_taxonomy": "test_style_taxonomy.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, read_rows(), TestStyleTaxonomy]
-- "tests_test_text_layout_resilience_testtextlayoutretrieval": "TestTextLayoutRetrieval" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L41 | neighbors=[test_text_layout_resilience.py, .test_locked_queries_return_the_canonic…, .test_tailwind_query_returns_compact_la…]
-- "tests_test_web_stack_freshness": "test_web_stack_freshness.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, _rows(), TestWebStackFreshness]
-- "titles_titleapi_titleapi_getnmsclass": ".getNMSClass()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/titles/TitleAPI.java:L27 | neighbors=[TitleAPI, .sendPacket(), .sendTitle()]
-- "titles_titleapi_titleapi_sendpacket": ".sendPacket()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/titles/TitleAPI.java:L17 | neighbors=[TitleAPI, .getNMSClass(), .sendTitle()]
-- "titles_titleapi_titleapi_sendtitle": ".sendTitle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/titles/TitleAPI.java:L37 | neighbors=[TitleAPI, .getNMSClass(), .sendPacket()]
-- "util_asynchelper": "AsyncHelper.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, AsyncHelper, e77f6ba Permanent backup of BharatMC V5…]
 
 ## Instructions
 

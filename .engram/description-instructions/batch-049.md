@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "core_servicelocator_servicelocator_hasservice": ".hasService()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/core/ServiceLocator.java:L65 | neighbors=[ServiceLocator, .shutdownServices()]
+- "core_servicelocator_servicelocator_registerservice": ".registerService()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/core/ServiceLocator.java:L45 | neighbors=[ServiceLocator, .initializeServices()]
+- "crypto_ecdhkeymanager_ecdhkeymanager_getpublickeybase64": ".getPublicKeyBase64()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L86 | neighbors=[ECDHKeyManager, .getOrGenerateKeyPair()]
+- "crypto_ecdhkeymanager_encryptedmessage": "EncryptedMessage" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L380 | neighbors=[ECDHKeyManager.java, .EncryptedMessage()]
+- "database_databasemanager_databasemanager_activecontract": ".activeContract()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L330 | neighbors=[DatabaseManager, .connection()]
+- "database_databasemanager_databasemanager_addcontribution": ".addContribution()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L162 | neighbors=[DatabaseManager, .connection()]
+- "database_databasemanager_databasemanager_completecontract": ".completeContract()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L346 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_countclaims": ".countClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L219 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_countrecentkillerclaims": ".countRecentKillerClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L232 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_deletebounty": ".deleteBounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L176 | neighbors=[DatabaseManager, .connection()]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_redismanager_redismanager_isipblocked": ".isIPBlocked()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L714 | neighbors=[RedisManager, .withCommands()]
 - "database_redismanager_redismanager_istotpcodeused": ".isTotpCodeUsed()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L768 | neighbors=[RedisManager, .getWithFallback()]
 - "database_redismanager_redismanager_marktotpcodeused": ".markTotpCodeUsed()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L756 | neighbors=[RedisManager, .setWithFallback()]
-- "database_redismanager_redismanager_pipeline": ".pipeline()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L260 | neighbors=[RedisManager, .isClosed()]
-- "database_redismanager_redismanager_savegraceperiod": ".saveGracePeriod()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L667 | neighbors=[RedisManager, .setWithFallback()]
-- "database_redismanager_redismanager_setsession": ".setSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L309 | neighbors=[RedisManager, .execute()]
-- "database_redismanager_redismanager_validatesession": ".validateSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L376 | neighbors=[RedisManager, .getSessionData()]
-- "database_redismanager_serialize": "serialize()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L422 | neighbors=[RedisManager.java, .claimOwnership()]
-- "databaserepository": "DatabaseRepository" | kind=code-symbol | neighbors=[CoinFlipManager.java, CoinFlipManager]
-- "datafolderconfigmanager": "DataFolderConfigManager" | kind=code-symbol | neighbors=[KitsConfigManager, PlayersConfigManager]
 
 ## Instructions
 

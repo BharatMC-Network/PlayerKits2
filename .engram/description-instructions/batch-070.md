@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_configmanager_configmanager_getapikey": ".getApiKey()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L524 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getapisecret": ".getApiSecret()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L447 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getapiurl": ".getApiUrl()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L520 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getcommandtimeout": ".getCommandTimeout()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L545 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getconnectiontimeout": ".getConnectionTimeout()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L573 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getcurrencysymbol": ".getCurrencySymbol()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L613 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_gethttptimeout": ".getHttpTimeout()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L569 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getlanguage": ".getLanguage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L605 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getloglevel": ".getLogLevel()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L549 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getmaxcommandsperpoll": ".getMaxCommandsPerPoll()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L541 | neighbors=[ConfigManager]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_isdebugmode": ".isDebugMode()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L536 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isenablecommandexecution": ".isEnableCommandExecution()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L593 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isenableofflinehandling": ".isEnableOfflineHandling()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L597 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_isenableplayerjoin": ".isEnablePlayerJoin()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L601 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_isenableplayerstatetracking": ".isEnablePlayerStateTracking()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L604 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_isenablereminders": ".isEnableReminders()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L647 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_isenableserverswitch": ".isEnableServerSwitch()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L528 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_isingameremindersenabled": ".isIngameRemindersEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L696 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_islogadmincommands": ".isLogAdminCommands()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L557 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_islogapirequests": ".isLogApiRequests()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L553 | neighbors=[ConfigManager]
 
 ## Instructions
 

@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "jobs_commandjobmanager_commandjobmanager_onplayerjoin": ".onPlayerJoin()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L914 | neighbors=[CommandJobManager, .buildSuccessMessageKey(), .checkPendingCommandsForPlayer(), .isVoteCommand(), .processCommandJob(), .getJob()]
 - "jobs_commandjobmanager_offlineplayerjob": "OfflinePlayerJob" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1015 | neighbors=[CommandJobManager.java, CommandJob, .getJob(), .getQueuedTime(), .getRetryCount(), .incrementRetry()]
 - "kitinventory": "KitInventory" | kind=code-symbol | neighbors=[MainCommand.java, InventoryConfigManager.java, InventoryEditPositionManager.java, InventoryManager.java, InventoryManager, KitsManager.java]
 - "listener_combatlistener": "CombatListener.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/CombatListener.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BmcBountyPlugin, Listener, CombatListener, Player, 85d4ed9 Add Data Import/Export feature]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_relevance_evaluator_testthresholdgate": "TestThresholdGate" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L77 | neighbors=[test_relevance_evaluator.py, .test_manifest_binds_oracle_and_validat…, .test_manifest_rejects_missing_contract…, .test_manifest_rejects_non_finite_and_i…, .test_metric_sample_and_locked_case_fai…, .test_oracle_fingerprint_hashes_the_sel…]
 - "util_items": "Items.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Items.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ItemMeta, ItemStack, Items, 85d4ed9 Add Data Import/Export feature, Material]
 - "util_messagemanager_messagemanager_getbmcprefix": ".getBMCPrefix()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L640 | neighbors=[MessageManager, .getNestedValue(), .getMessage(), .getPrefixedMessage(), .getRawMessage(), .getRawMessageList()]
-- "util_messagemanager_messagemanager_getnestedvalue": ".getNestedValue()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L670 | neighbors=[MessageManager, .getBMCPrefix(), .getMessage(), .getMessageList(), .getMessageNoPrefix(), .getRawMessage()]
 
 ## Instructions
 

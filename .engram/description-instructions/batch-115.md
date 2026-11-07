@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "keyallmanager": "KeyallManager" | kind=code-symbol
+- "keyallmode": "KeyallMode" | kind=code-symbol
+- "kiteditormanager": "KitEditorManager" | kind=code-symbol
+- "kitmanager": "KitManager" | kind=code-symbol
+- "knockbackmanager": "KnockbackManager" | kind=code-symbol
+- "lamp": "Lamp" | kind=code-symbol
+- "landshelper": "LandsHelper" | kind=code-symbol
 - "landsintegration": "LandsIntegration" | kind=code-symbol
 - "landsintegrationhandler": "LandsIntegrationHandler" | kind=code-symbol
 - "leaderboardentry": "LeaderboardEntry" | kind=code-symbol
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "party": "Party" | kind=code-symbol
 - "partymanager": "PartyManager" | kind=code-symbol
 - "pendingchallenge": "PendingChallenge" | kind=code-symbol
-- "pendingpurchase": "PendingPurchase" | kind=code-symbol
-- "pendingthrow": "PendingThrow" | kind=code-symbol
-- "perkcommands": "PerkCommands" | kind=code-symbol
-- "perkcooldownmanager": "PerkCooldownManager" | kind=code-symbol
-- "permission": "Permission" | kind=code-symbol
-- "placeholdercache": "PlaceholderCache" | kind=code-symbol
-- "pluginhook": "PluginHook" | kind=code-symbol
 
 ## Instructions
 

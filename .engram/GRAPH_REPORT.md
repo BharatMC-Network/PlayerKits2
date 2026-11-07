@@ -1,24 +1,24 @@
 # Graph Report - .  (2026-11-07)
 
 ## Corpus Check
-- Large corpus: 2740 files · ~3,710,818 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.
+- Large corpus: 2740 files · ~3,711,400 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.
 
 ## Summary
-- 4702 nodes · 8577 edges · 433 communities detected
+- 4709 nodes · 8591 edges · 433 communities detected
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 26 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
-- Edge kinds: method: 3139 · calls: 1793 · imports: 1051 · MODIFIES: 905 · references: 545 · contains: 506 · ON_BRANCH: 221 · PARENT_OF: 219 · rationale_for: 71 · implements: 53 · inherits: 45 · uses: 26 · requires_env: 3
+- Edge kinds: method: 3139 · calls: 1793 · imports: 1051 · MODIFIES: 905 · references: 545 · contains: 506 · ON_BRANCH: 228 · PARENT_OF: 226 · rationale_for: 71 · implements: 53 · inherits: 45 · uses: 26 · requires_env: 3
 
 
 ## Input Scope
 - Requested: auto
 - Resolved: committed (source: default-auto)
-- Included files: 2740 · Candidates: 27608
-- Excluded: 4 untracked · 7319 ignored · 9 sensitive · 30 missing committed
+- Included files: 2740 · Candidates: 27612
+- Excluded: 13 untracked · 7319 ignored · 9 sensitive · 30 missing committed
 - Recommendation: Use --scope all or graphify.yaml inputs.corpus for a knowledge-base folder.
 
 ## Graph Freshness
-- Built from Git commit: `93f0350`
+- Built from Git commit: `b60b16e`
 - Compare this hash to `git rev-parse HEAD` before trusting freshness-sensitive graph output.
 ## God Nodes (most connected - your core abstractions)
 1. `ConfigManager` - 116 edges
@@ -50,7 +50,7 @@
 Cohesion: 0.09
 Nodes (27): StitchMCP, npx, mcp-remote, serena, uvx, serena-mcp-server, context7, @upstash/context7-mcp (+19 more)
 
-### Community 0 - "Community 0"
+### Community 1 - "Community 1"
 Cohesion: 0.04
 Nodes (26): ProxyServer, MessageManager, SecurityManager, ApiClient, Pattern, ConfigKeys, PlaceholderExpansion, Plugin (+18 more)
 
@@ -102,7 +102,7 @@ Nodes (5): parse_decision_rules(), _validate_action(), apply_decision_rules(), P
 Cohesion: 0.67
 Nodes (2): format_output(), Format results for Claude consumption (token-optimized)
 
-### Community 94 - "Community 94"
+### Community 93 - "Community 93"
 Cohesion: 0.31
 Nodes (1): CatalogRefreshTest
 
@@ -110,11 +110,11 @@ Nodes (1): CatalogRefreshTest
 Cohesion: 0.38
 Nodes (3): _load_generator(), CatalogSummaryLineEndingsTest, Simulate a Windows checkout: the recorded hashes must still validate.
 
-### Community 114 - "Community 114"
+### Community 113 - "Community 113"
 Cohesion: 0.15
 Nodes (1): TestSearchDomains
 
-### Community 113 - "Community 113"
+### Community 112 - "Community 112"
 Cohesion: 0.15
 Nodes (1): TestDomainDetection
 
@@ -142,7 +142,7 @@ Nodes (2): TestLightResultOutputCoherence, A light result that avoids dark mode 
 Cohesion: 0.53
 Nodes (1): TestStackFlagWithDesignSystem
 
-### Community 122 - "Community 122"
+### Community 121 - "Community 121"
 Cohesion: 0.21
 Nodes (2): _rows(), TestNativeDesktopStackFreshness
 
@@ -154,7 +154,7 @@ Nodes (3): TestMetricMath, TestFixtureValidation, TestThresholdGate
 Cohesion: 0.38
 Nodes (5): shipped_invocations(), resolve(), SkillScriptPathsTest, Every script invocation in the shipped skill markdown resolves from the skill di, Return (target, None) for a skill-relative path, or (None, reason).
 
-### Community 123 - "Community 123"
+### Community 122 - "Community 122"
 Cohesion: 0.18
 Nodes (2): read_rows(), TestStyleTaxonomy
 
@@ -162,7 +162,7 @@ Nodes (2): read_rows(), TestStyleTaxonomy
 Cohesion: 0.22
 Nodes (3): read_rows(), TestTextLayoutRetrieval, TestTextLayoutDataContracts
 
-### Community 100 - "Community 100"
+### Community 99 - "Community 99"
 Cohesion: 0.17
 Nodes (2): _rows(), TestWebStackFreshness
 
@@ -178,7 +178,7 @@ Nodes (37): EnhancedApiClient, HttpClient, Gson, HeartbeatRequest, Logger, Bhara
 Cohesion: 0.27
 Nodes (1): MessageManager
 
-### Community 132 - "Community 132"
+### Community 131 - "Community 131"
 Cohesion: 0.18
 Nodes (1): PluginStatus
 
@@ -186,7 +186,7 @@ Nodes (1): PluginStatus
 Cohesion: 0.11
 Nodes (5): BharatSyncVelocity, ServiceLocator, DebugLogger, RedisSyncManager, ChannelIdentifier
 
-### Community 107 - "Community 107"
+### Community 106 - "Community 106"
 Cohesion: 0.28
 Nodes (1): BMCVCommand
 
@@ -194,7 +194,7 @@ Nodes (1): BMCVCommand
 Cohesion: 0.03
 Nodes (6): ConfigManager, ServerDetector, Settings, ConfigType, ConfigHandler, ConfigMigrator
 
-### Community 125 - "Community 125"
+### Community 124 - "Community 124"
 Cohesion: 0.29
 Nodes (1): ServerDetector
 
@@ -206,7 +206,7 @@ Nodes (1): ServiceLocator
 Cohesion: 0.13
 Nodes (4): ErrorHandler, ErrorStats, getDescription(), ErrorStats
 
-### Community 102 - "Community 102"
+### Community 101 - "Community 101"
 Cohesion: 0.18
 Nodes (2): ApiClient, ConnectionPoolManager
 
@@ -234,7 +234,7 @@ Nodes (4): CommandJobManager, CommandValidator, OfflinePlayerJob, OfflinePlayerJ
 Cohesion: 0.40
 Nodes (2): ServerSwitchListener, CommandJobManager
 
-### Community 120 - "Community 120"
+### Community 119 - "Community 119"
 Cohesion: 0.17
 Nodes (1): MessageSender
 
@@ -246,7 +246,7 @@ Nodes (4): VelocityMessageSender, MessageSender, MinecraftChannelIdentifier, Bac
 Cohesion: 0.08
 Nodes (17): Scheduler, PluginConfig, CoinFlipManager, GuiManager, CoinFlipApi, CoinFlipCommand, CoinFlipPlugin, Economy (+9 more)
 
-### Community 111 - "Community 111"
+### Community 110 - "Community 110"
 Cohesion: 0.18
 Nodes (1): RedisSyncManager
 
@@ -266,7 +266,7 @@ Nodes (1): MessageManager
 Cohesion: 0.03
 Nodes (22): LegacyComponentSerializer, DndCommand, SimpleCommand, BharatMCSocial, EmoteCommand, IgnoreCommand, IgnoreListCommand, LastSeenCommand (+14 more)
 
-### Community 124 - "Community 124"
+### Community 123 - "Community 123"
 Cohesion: 0.21
 Nodes (1): BharatMCBanner
 
@@ -286,7 +286,7 @@ Nodes (7): BackendMessageSender, DonationManager, KitIntegrationManager, ThreadM
 Cohesion: 0.06
 Nodes (7): BharatSync, KitSyncManager, PinataManager, FoliaLib, BroadcastManager, BharatCoreHook, ExcellentCratesHook
 
-### Community 101 - "Community 101"
+### Community 100 - "Community 100"
 Cohesion: 0.21
 Nodes (6): JavaPlugin, CoinFlipPlugin, EconomyHook, CoinFlipApi, PluginScheduler, SchedulerProvider
 
@@ -354,7 +354,7 @@ Nodes (1): Constructor
 Cohesion: 0.47
 Nodes (1): BMCCoinApiClient
 
-### Community 109 - "Community 109"
+### Community 108 - "Community 108"
 Cohesion: 0.19
 Nodes (2): KitIntegrationManager, KitResult
 
@@ -430,7 +430,7 @@ Nodes (1): GuiManager
 Cohesion: 0.28
 Nodes (1): GuiListener
 
-### Community 106 - "Community 106"
+### Community 105 - "Community 105"
 Cohesion: 0.15
 Nodes (2): CoinFlip, CoinFlipStatus
 
@@ -450,7 +450,7 @@ Nodes (1): PluginScheduler
 Cohesion: 0.08
 Nodes (12): BharatMCSocial, ECDHKeyManager, FriendManager, IgnoreManager, MailManager, MessageRouter, PlayerCacheManager, LangManager (+4 more)
 
-### Community 103 - "Community 103"
+### Community 102 - "Community 102"
 Cohesion: 0.22
 Nodes (5): SocialConfig, SocialRedisManager, RedisClient, StatefulRedisConnection, GenericObjectPool
 
@@ -458,7 +458,7 @@ Nodes (5): SocialConfig, SocialRedisManager, RedisClient, StatefulRedisConnectio
 Cohesion: 0.14
 Nodes (1): SocialApiClient
 
-### Community 108 - "Community 108"
+### Community 107 - "Community 107"
 Cohesion: 0.26
 Nodes (1): FriendCommand
 
@@ -482,7 +482,7 @@ Nodes (1): SocialConfig
 Cohesion: 0.18
 Nodes (5): ECDHKeyManager, KeyPairGenerator, KeyFactory, KeyPair, PublicKey
 
-### Community 97 - "Community 97"
+### Community 96 - "Community 96"
 Cohesion: 0.21
 Nodes (1): LangManager
 
@@ -494,7 +494,7 @@ Nodes (1): MessageRouter
 Cohesion: 0.40
 Nodes (1): SocialEventEnvelope
 
-### Community 105 - "Community 105"
+### Community 104 - "Community 104"
 Cohesion: 0.20
 Nodes (1): SocialStreamConsumer
 
@@ -506,7 +506,7 @@ Nodes (1): VoteCommand
 Cohesion: 0.29
 Nodes (2): BharatMCVoteVelocity, VoteRedisManager
 
-### Community 131 - "Community 131"
+### Community 130 - "Community 130"
 Cohesion: 0.27
 Nodes (3): VoteReminderManager, ReminderMessage, ScheduledTask
 
@@ -534,7 +534,7 @@ Nodes (4): AntiVpnManager, CidrRange, CidrRange, InetAddress
 Cohesion: 0.11
 Nodes (3): BharatLoginAPI, BharatLoginProvider, BharatLoginProviderImpl
 
-### Community 95 - "Community 95"
+### Community 94 - "Community 94"
 Cohesion: 0.13
 Nodes (1): BharatLoginProvider
 
@@ -558,7 +558,7 @@ Nodes (1): TwoFactorCommand
 Cohesion: 0.05
 Nodes (3): DatabaseManager, HikariDataSource, HikariConnection
 
-### Community 133 - "Community 133"
+### Community 132 - "Community 132"
 Cohesion: 0.27
 Nodes (2): RedisConnectionPool, AutoCloseable
 
@@ -590,11 +590,11 @@ Nodes (2): MinecraftFrameDecoder, ByteToMessageDecoder
 Cohesion: 0.60
 Nodes (2): MinecraftFrameEncoder, MessageToByteEncoder
 
-### Community 117 - "Community 117"
+### Community 116 - "Community 116"
 Cohesion: 0.20
 Nodes (1): PacketReader
 
-### Community 93 - "Community 93"
+### Community 92 - "Community 92"
 Cohesion: 0.17
 Nodes (1): PacketWriter
 
@@ -714,7 +714,7 @@ Nodes (1): ContractService
 Cohesion: 0.53
 Nodes (1): CombatListener
 
-### Community 99 - "Community 99"
+### Community 98 - "Community 98"
 Cohesion: 0.13
 Nodes (1): Bounty
 
@@ -766,7 +766,7 @@ Nodes (1): MainCommand
 Cohesion: 0.08
 Nodes (11): PlayerKits2, KitsManager, DependencyManager, ConfigsManager, NMSManager, UpdateCheckerManager, VerifyManager, MigrationManager (+3 more)
 
-### Community 112 - "Community 112"
+### Community 111 - "Community 111"
 Cohesion: 0.27
 Nodes (3): ServerVersion, NMSManager, Version
 
@@ -786,7 +786,7 @@ Nodes (1): ExpansionPlayerKits
 Cohesion: 0.40
 Nodes (1): PlayerKitsAPI
 
-### Community 116 - "Community 116"
+### Community 115 - "Community 115"
 Cohesion: 0.17
 Nodes (4): ConfigsManager, KitsConfigManager, MessagesConfigManager, InventoryConfigManager
 
@@ -814,7 +814,7 @@ Nodes (1): MessagesConfigManager
 Cohesion: 0.24
 Nodes (1): CommonConfig
 
-### Community 126 - "Community 126"
+### Community 125 - "Community 125"
 Cohesion: 0.24
 Nodes (2): MySQLConnection, HikariConnection
 
@@ -830,7 +830,7 @@ Nodes (2): InventoryManager, InventoryRequirementsManager
 Cohesion: 0.25
 Nodes (1): KitItemManager
 
-### Community 98 - "Community 98"
+### Community 97 - "Community 97"
 Cohesion: 0.22
 Nodes (1): KitsManager
 
@@ -862,7 +862,7 @@ Nodes (15): Metrics, MetricsBase, MetricsBase, JsonObjectBuilder, CustomChart, C
 Cohesion: 0.11
 Nodes (7): InventoryEditActionsEditManager, InventoryEditActionsManager, InventoryEditManager, InventoryEditDisplayManager, InventoryEditKitItemsManager, InventoryEditPositionManager, InventoryEditRequirementsManager
 
-### Community 127 - "Community 127"
+### Community 126 - "Community 126"
 Cohesion: 0.33
 Nodes (2): InventoryEditActionsManager, InventoryEditActionsEditManager
 
@@ -882,11 +882,11 @@ Nodes (1): InventoryEditRequirementsManager
 Cohesion: 0.07
 Nodes (1): Kit
 
-### Community 130 - "Community 130"
+### Community 129 - "Community 129"
 Cohesion: 0.18
 Nodes (1): KitAction
 
-### Community 121 - "Community 121"
+### Community 120 - "Community 120"
 Cohesion: 0.17
 Nodes (1): KitRequirements
 
@@ -918,15 +918,15 @@ Nodes (1): PlayerKitsMessageResult
 Cohesion: 0.33
 Nodes (1): UpdateCheckerResult
 
-### Community 118 - "Community 118"
+### Community 117 - "Community 117"
 Cohesion: 0.17
 Nodes (1): InventoryPlayer
 
-### Community 104 - "Community 104"
+### Community 103 - "Community 103"
 Cohesion: 0.14
 Nodes (1): ItemKitInventory
 
-### Community 119 - "Community 119"
+### Community 118 - "Community 118"
 Cohesion: 0.18
 Nodes (1): KitInventory
 
@@ -938,11 +938,11 @@ Nodes (7): KitItem, KitItemPotionData, KitItemFireworkData, KitItemBannerData, K
 Cohesion: 0.29
 Nodes (1): KitItemBannerData
 
-### Community 128 - "Community 128"
+### Community 127 - "Community 127"
 Cohesion: 0.18
 Nodes (1): KitItemBookData
 
-### Community 129 - "Community 129"
+### Community 128 - "Community 128"
 Cohesion: 0.18
 Nodes (1): KitItemCustomModelComponentData
 
@@ -950,7 +950,7 @@ Nodes (1): KitItemCustomModelComponentData
 Cohesion: 0.22
 Nodes (1): KitItemFireworkData
 
-### Community 110 - "Community 110"
+### Community 109 - "Community 109"
 Cohesion: 0.15
 Nodes (1): KitItemPotionData
 
@@ -986,7 +986,7 @@ Nodes (1): InventoryItem
 Cohesion: 0.09
 Nodes (1): ItemUtils
 
-### Community 115 - "Community 115"
+### Community 114 - "Community 114"
 Cohesion: 0.15
 Nodes (1): MiniMessageUtils
 
@@ -1002,7 +1002,7 @@ Nodes (1): PlayerUtils
 Cohesion: 0.33
 Nodes (1): Version
 
-### Community 134 - "Community 134"
+### Community 133 - "Community 133"
 Cohesion: 0.20
 Nodes (4): { NodeSSH }, ssh, { NodeSSH }, 93f0350 feat(achievements): move achievements to profile dashboard (/profile/achievements), apply 20% coin reward reduction, add step-by-step instructions & deep-link CTAs across all 46 milestones
 
@@ -1010,21 +1010,21 @@ Nodes (4): { NodeSSH }, ssh, { NodeSSH }, 93f0350 feat(achievements): move achie
 Cohesion: 0.33
 Nodes (5): fs, path, args, openspecDir, changesDir
 
-### Community 1 - "Community 1"
-Cohesion: 0.04
-Nodes (100): 01912da Update bmc submodule: Generate Redeem Code title, 06ab01c chore(submodule): bump bmc submodule to include heap limit build fix, 0907cde chore: update bmc submodule for 3-tier social notification system, 0a3c249 chore: update bmc submodule for store order automated fulfillment steps, 0bd9921 Fix RoleManagementPage UI sizing and performance lag, 0cf9f08 Update bmc submodule: unlinked topup orders on purchase, 0d9e022 fix(payment-status): update bmc submodule with polling and aligned failure state, 0e4edad chore(submodule): update bmc with simplified PayU topup and quick links (+92 more)
+### Community 0 - "Community 0"
+Cohesion: 0.03
+Nodes (113): 01912da Update bmc submodule: Generate Redeem Code title, 06ab01c chore(submodule): bump bmc submodule to include heap limit build fix, 0907cde chore: update bmc submodule for 3-tier social notification system, 0a3c249 chore: update bmc submodule for store order automated fulfillment steps, 0bd9921 Fix RoleManagementPage UI sizing and performance lag, 0cf9f08 Update bmc submodule: unlinked topup orders on purchase, 0d9e022 fix(payment-status): update bmc submodule with polling and aligned failure state, 0e4edad chore(submodule): update bmc with simplified PayU topup and quick links (+105 more)
 
-### Community 96 - "Community 96"
+### Community 95 - "Community 95"
 Cohesion: 0.26
 Nodes (15): 042e133 Add Data Import/Export feature, 20388cb fix: add SchedulerUtil.BCTask nested shim for binary compat with BMCAuction, 2bd990c revert: remove SchedulerUtil BCTask shim (not needed), 3110073 fix: team getBaseLimit uses correct config key 'default-max-members' (was 'max-members' which didnt exist), 6907bc2 feat: shortlink redirection system and admin manager for bmc.best, 9b76097 fix: all staff/perk commands accept CommandSender - console can now run heal,feed,fly,vanish,flyspeed,walkspeed,freeze,unfreeze,burn,ext,god,ci, a3d4290 Sync: SEO improvements and various plugin updates, a7f86cd Permanent backup of BharatMC V5.0 (+7 more)
+
+### Community 134 - "Community 134"
+Cohesion: 0.20
+Nodes (10): 1f06dea fix: update bmc submodule pointer for real ign and .net store domain, 511406b fix: topup order initiation response and PayU auto-dispatch, 583a62a chore: update bmc submodule pointer to 0636cf11 (owner self-modification & showcase team dropdown), 728a946 fix: update bmc submodule pointer for sleek minimal donation card, 8124ffb chore: update bmc submodule with unlisted product isolation & admin UX fixes, c4bb355 fix: update bmc submodule pointer for bot application emojis, cb51ebd fix: update bmc submodule pointer for redis subscriber auth, de35608 fix: update bmc submodule pointer for ioredis username auth fix (+2 more)
 
 ### Community 223 - "Community 223"
 Cohesion: 0.40
 Nodes (5): 23c57b5 build: set targetJavaVersion to 21 for cloud runner compatibility, 4a89de1 build: track gradle-wrapper.jar for CI/CD runners, 88d8c4f build: upgrade CI runner and build config to Java 25, d1ffa97 chore: ignore build and gradle cache artifacts across repository, dc98594 build: configure repo.velocityctd.com repository and 4.1.2-SNAPSHOT
-
-### Community 91 - "Community 91"
-Cohesion: 0.13
-Nodes (16): 2411bf3 chore: update bmc submodule pointer to 806bd775, 31ae42e chore(BharatMC V5.0): automated sync updates on 2026-11-04 00:21:11, 324e66f chore(rules): reinforce multi-repo auto-push mandate and task completion checklist, 3dddfc8 chore(submodule): update bmc reference to 0121fe35, 4904b30 chore: update bmc submodule to 029e6664, 4c4bf75 chore: update bmc submodule pointer to 9b0dc8d3, 6ffdbda chore: update bmc submodule pointer to 6a3e5e2b, 769161e chore: update bmc submodule pointer to d6f06a4c (+8 more)
 
 ### Community 135 - "Community 135"
 Cohesion: 0.20
@@ -1785,11 +1785,11 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 249`** (2 nodes): `format_output()`, `Format results for Claude consumption (token-optimized)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 94`** (1 nodes): `CatalogRefreshTest`
+- **Thin community `Community 93`** (1 nodes): `CatalogRefreshTest`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 114`** (1 nodes): `TestSearchDomains`
+- **Thin community `Community 113`** (1 nodes): `TestSearchDomains`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 113`** (1 nodes): `TestDomainDetection`
+- **Thin community `Community 112`** (1 nodes): `TestDomainDetection`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 213`** (1 nodes): `TestPaletteSelection`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -1797,23 +1797,23 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 214`** (1 nodes): `TestStackFlagWithDesignSystem`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 122`** (2 nodes): `_rows()`, `TestNativeDesktopStackFreshness`
+- **Thin community `Community 121`** (2 nodes): `_rows()`, `TestNativeDesktopStackFreshness`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 123`** (2 nodes): `read_rows()`, `TestStyleTaxonomy`
+- **Thin community `Community 122`** (2 nodes): `read_rows()`, `TestStyleTaxonomy`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 100`** (2 nodes): `_rows()`, `TestWebStackFreshness`
+- **Thin community `Community 99`** (2 nodes): `_rows()`, `TestWebStackFreshness`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 140`** (1 nodes): `MessageManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 132`** (1 nodes): `PluginStatus`
+- **Thin community `Community 131`** (1 nodes): `PluginStatus`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 107`** (1 nodes): `BMCVCommand`
+- **Thin community `Community 106`** (1 nodes): `BMCVCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 125`** (1 nodes): `ServerDetector`
+- **Thin community `Community 124`** (1 nodes): `ServerDetector`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 136`** (1 nodes): `ServiceLocator`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 102`** (2 nodes): `ApiClient`, `ConnectionPoolManager`
+- **Thin community `Community 101`** (2 nodes): `ApiClient`, `ConnectionPoolManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 180`** (1 nodes): `ConnectionPoolManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -1821,15 +1821,15 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 194`** (2 nodes): `ServerSwitchListener`, `CommandJobManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 120`** (1 nodes): `MessageSender`
+- **Thin community `Community 119`** (1 nodes): `MessageSender`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 111`** (1 nodes): `RedisSyncManager`
+- **Thin community `Community 110`** (1 nodes): `RedisSyncManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 16`** (1 nodes): `DebugLogger`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 67`** (1 nodes): `MessageManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 124`** (1 nodes): `BharatMCBanner`
+- **Thin community `Community 123`** (1 nodes): `BharatMCBanner`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 216`** (1 nodes): `CommandValidator`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -1861,7 +1861,7 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 153`** (1 nodes): `BMCCoinApiClient`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 109`** (2 nodes): `KitIntegrationManager`, `KitResult`
+- **Thin community `Community 108`** (2 nodes): `KitIntegrationManager`, `KitResult`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 78`** (2 nodes): `KitSyncManager`, `KitScanner`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -1889,7 +1889,7 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 157`** (1 nodes): `GuiListener`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 106`** (2 nodes): `CoinFlip`, `CoinFlipStatus`
+- **Thin community `Community 105`** (2 nodes): `CoinFlip`, `CoinFlipStatus`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 207`** (1 nodes): `BukkitSchedulerImpl`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -1899,7 +1899,7 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 47`** (1 nodes): `SocialApiClient`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 108`** (1 nodes): `FriendCommand`
+- **Thin community `Community 107`** (1 nodes): `FriendCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 149`** (1 nodes): `MailCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -1909,19 +1909,19 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 37`** (1 nodes): `SocialConfig`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 97`** (1 nodes): `LangManager`
+- **Thin community `Community 96`** (1 nodes): `LangManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 79`** (1 nodes): `MessageRouter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 228`** (1 nodes): `SocialEventEnvelope`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 105`** (1 nodes): `SocialStreamConsumer`
+- **Thin community `Community 104`** (1 nodes): `SocialStreamConsumer`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 217`** (1 nodes): `VoteCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 173`** (2 nodes): `BharatMCVoteVelocity`, `VoteRedisManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 95`** (1 nodes): `BharatLoginProvider`
+- **Thin community `Community 94`** (1 nodes): `BharatLoginProvider`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 148`** (1 nodes): `ClusterCoordinator`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -1931,7 +1931,7 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 199`** (1 nodes): `TwoFactorCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 133`** (2 nodes): `RedisConnectionPool`, `AutoCloseable`
+- **Thin community `Community 132`** (2 nodes): `RedisConnectionPool`, `AutoCloseable`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 54`** (1 nodes): `EmbeddedAuthPacketCodec`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -1939,9 +1939,9 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 226`** (2 nodes): `MinecraftFrameEncoder`, `MessageToByteEncoder`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 117`** (1 nodes): `PacketReader`
+- **Thin community `Community 116`** (1 nodes): `PacketReader`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 93`** (1 nodes): `PacketWriter`
+- **Thin community `Community 92`** (1 nodes): `PacketWriter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 206`** (1 nodes): `GenerateAuthImages`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -1997,7 +1997,7 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 203`** (1 nodes): `CombatListener`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 99`** (1 nodes): `Bounty`
+- **Thin community `Community 98`** (1 nodes): `Bounty`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 142`** (1 nodes): `Contract`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -2039,7 +2039,7 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 141`** (1 nodes): `CommonConfig`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 126`** (2 nodes): `MySQLConnection`, `HikariConnection`
+- **Thin community `Community 125`** (2 nodes): `MySQLConnection`, `HikariConnection`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 238`** (1 nodes): `TitleAPI`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -2047,7 +2047,7 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 168`** (1 nodes): `KitItemManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 98`** (1 nodes): `KitsManager`
+- **Thin community `Community 97`** (1 nodes): `KitsManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 80`** (1 nodes): `MessagesManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -2057,7 +2057,7 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 236`** (1 nodes): `UpdateCheckerManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 127`** (2 nodes): `InventoryEditActionsManager`, `InventoryEditActionsEditManager`
+- **Thin community `Community 126`** (2 nodes): `InventoryEditActionsManager`, `InventoryEditActionsEditManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 175`** (1 nodes): `InventoryEditDisplayManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -2067,9 +2067,9 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 24`** (1 nodes): `Kit`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 130`** (1 nodes): `KitAction`
+- **Thin community `Community 129`** (1 nodes): `KitAction`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 121`** (1 nodes): `KitRequirements`
+- **Thin community `Community 120`** (1 nodes): `KitRequirements`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 81`** (1 nodes): `PlayerData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -2085,21 +2085,21 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 202`** (1 nodes): `UpdateCheckerResult`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 118`** (1 nodes): `InventoryPlayer`
+- **Thin community `Community 117`** (1 nodes): `InventoryPlayer`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 104`** (1 nodes): `ItemKitInventory`
+- **Thin community `Community 103`** (1 nodes): `ItemKitInventory`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 119`** (1 nodes): `KitInventory`
+- **Thin community `Community 118`** (1 nodes): `KitInventory`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 182`** (1 nodes): `KitItemBannerData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 128`** (1 nodes): `KitItemBookData`
+- **Thin community `Community 127`** (1 nodes): `KitItemBookData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 129`** (1 nodes): `KitItemCustomModelComponentData`
+- **Thin community `Community 128`** (1 nodes): `KitItemCustomModelComponentData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 154`** (1 nodes): `KitItemFireworkData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 110`** (1 nodes): `KitItemPotionData`
+- **Thin community `Community 109`** (1 nodes): `KitItemPotionData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 155`** (1 nodes): `KitItemSkullData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -2117,7 +2117,7 @@ Nodes (1): return
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 49`** (1 nodes): `ItemUtils`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 115`** (1 nodes): `MiniMessageUtils`
+- **Thin community `Community 114`** (1 nodes): `MiniMessageUtils`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 171`** (1 nodes): `OtherUtils`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -2501,9 +2501,9 @@ Nodes (1): return
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ConfigManager` connect `Community 6` to `Community 4`, `Community 84`, `Community 92`, `Community 165`, `Community 252`, `Community 253`, `Community 5`, `Community 101`?**
+- **Why does `ConfigManager` connect `Community 6` to `Community 4`, `Community 84`, `Community 91`, `Community 165`, `Community 252`, `Community 253`, `Community 5`, `Community 100`?**
   _High betweenness centrality (0.046) - this node is a cross-community bridge._
-- **Why does `DatabaseManager` connect `Community 2` to `Community 0`, `Community 101`, `Community 4`, `Community 3`?**
+- **Why does `DatabaseManager` connect `Community 2` to `Community 1`, `Community 100`, `Community 4`, `Community 3`?**
   _High betweenness centrality (0.037) - this node is a cross-community bridge._
 - **Why does `KitItem` connect `Community 29` to `Community 5`, `Community 56`, `Community 246`?**
   _High betweenness centrality (0.025) - this node is a cross-community bridge._
@@ -2511,7 +2511,7 @@ _Questions this graph is uniquely positioned to answer:_
   _103 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 42` be split into smaller, more focused modules?**
   _Cohesion score 0.09259259259259259 - nodes in this community are weakly interconnected._
-- **Should `Community 0` be split into smaller, more focused modules?**
+- **Should `Community 1` be split into smaller, more focused modules?**
   _Cohesion score 0.04014189693801344 - nodes in this community are weakly interconnected._
 - **Should `Community 41` be split into smaller, more focused modules?**
   _Cohesion score 0.14039408866995073 - nodes in this community are weakly interconnected._

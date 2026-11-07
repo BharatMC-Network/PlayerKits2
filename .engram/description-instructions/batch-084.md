@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "jobs_commandjobmanager_commandjobmanager_commandjobmanager": ".CommandJobManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L51 | neighbors=[CommandJobManager]
+- "jobs_commandjobmanager_commandjobmanager_extractmetadatavalue": ".extractMetadataValue()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L1292 | neighbors=[CommandJobManager]
+- "jobs_commandjobmanager_commandjobmanager_getmemorystats": ".getMemoryStats()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1110 | neighbors=[CommandJobManager]
+- "jobs_commandjobmanager_commandjobmanager_getqueuedjobscount": ".getQueuedJobsCount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L994 | neighbors=[CommandJobManager]
+- "jobs_commandjobmanager_commandjobmanager_updateapiclient": ".updateApiClient()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L66 | neighbors=[CommandJobManager]
+- "jobs_commandjobmanager_offlineplayerjob_getretrycount": ".getRetryCount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1027 | neighbors=[OfflinePlayerJob]
+- "jobs_commandjobmanager_offlineplayerjob_offlineplayerjob": ".OfflinePlayerJob()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1020 | neighbors=[OfflinePlayerJob]
 - "jobs_commandjobmanager_playerdata_playerdata": ".PlayerData()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L925 | neighbors=[PlayerData]
 - "jobs_orderinfo_orderinfo_getamount": ".getAmount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L58 | neighbors=[OrderInfo]
 - "jobs_orderinfo_orderinfo_getcommands": ".getCommands()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L57 | neighbors=[OrderInfo]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "listener_guilistener_guilistener_onclose": ".onClose()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/GuiListener.java:L37 | neighbors=[GuiListener]
 - "listener_guilistener_guilistener_ondrag": ".onDrag()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/GuiListener.java:L30 | neighbors=[GuiListener]
 - "listener_guilistener_guilistener_oninventorydrag": ".onInventoryDrag()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/listener/GuiListener.java:L54 | neighbors=[GuiListener]
-- "listener_playerlistener_playerlistener_onjoin": ".onJoin()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/PlayerListener.java:L18 | neighbors=[PlayerListener]
-- "listener_playerlistener_playerlistener_onquit": ".onQuit()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/PlayerListener.java:L28 | neighbors=[PlayerListener]
-- "listener_playerlistener_playerlistener_playerlistener": ".PlayerListener()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/PlayerListener.java:L14 | neighbors=[PlayerListener]
-- "listeners_diagnosticdisconnectlistener_diagnosticdisconnectlistener_diagnosticdisconnectlistener": ".DiagnosticDisconnectListener()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/DiagnosticDisconnectListener.java:L11 | neighbors=[DiagnosticDisconnectListener]
-- "listeners_diagnosticdisconnectlistener_diagnosticdisconnectlistener_ondisconnectearly": ".onDisconnectEarly()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/DiagnosticDisconnectListener.java:L15 | neighbors=[DiagnosticDisconnectListener]
-- "listeners_diagnosticdisconnectlistener_diagnosticdisconnectlistener_ondisconnectlate": ".onDisconnectLate()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/DiagnosticDisconnectListener.java:L23 | neighbors=[DiagnosticDisconnectListener]
-- "listeners_donationwebhooklistener_donationwebhooklistener_donationwebhooklistener": ".DonationWebhookListener()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/DonationWebhookListener.java:L17 | neighbors=[DonationWebhookListener]
 
 ## Instructions
 

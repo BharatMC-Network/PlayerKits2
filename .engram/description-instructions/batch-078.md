@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "gui_guimanager_guimanager_isnextslot": ".isNextSlot()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L188 | neighbors=[GuiManager]
+- "gui_guimanager_guimanager_ispreviousslot": ".isPreviousSlot()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L184 | neighbors=[GuiManager]
+- "heartbeatstate": "HeartbeatState" | kind=code-symbol | neighbors=[BharatLogin]
+- "hikariconnection": "HikariConnection" | kind=code-symbol | neighbors=[MySQLConnection]
+- "hooks_bharatcorehook_bharatcorehook_giveitem": ".giveItem()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/hooks/BharatCoreHook.java:L54 | neighbors=[BharatCoreHook]
+- "hooks_excellentcrateshook_excellentcrateshook_givecrate": ".giveCrate()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/hooks/ExcellentCratesHook.java:L97 | neighbors=[ExcellentCratesHook]
+- "http_apiclient_apiclient_apiclient": ".ApiClient()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L35 | neighbors=[ApiClient]
 - "http_apiclient_apiclient_fetchplayerdailystatus": ".fetchPlayerDailyStatus()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L469 | neighbors=[ApiClient]
 - "http_apiclient_apiclient_fetchplayervotes": ".fetchPlayerVotes()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L498 | neighbors=[ApiClient]
 - "http_apiclient_apiclient_ingestmanualvote": ".ingestManualVote()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L62 | neighbors=[ApiClient]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "impl_registercommand_registercommand_registercommand": ".RegisterCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/RegisterCommand.java:L12 | neighbors=[RegisterCommand]
 - "impl_supportcommand_supportcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/SupportCommand.java:L22 | neighbors=[SupportCommand]
 - "impl_supportcommand_supportcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/SupportCommand.java:L12 | neighbors=[SupportCommand]
-- "impl_supportcommand_supportcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/SupportCommand.java:L17 | neighbors=[SupportCommand]
-- "impl_twofactorcommand_twofactorcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/TwoFactorCommand.java:L23 | neighbors=[TwoFactorCommand]
-- "impl_twofactorcommand_twofactorcommand_twofactorcommand": ".TwoFactorCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/TwoFactorCommand.java:L19 | neighbors=[TwoFactorCommand]
-- "impl_unregistercommand_unregistercommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/UnregisterCommand.java:L15 | neighbors=[UnregisterCommand]
-- "impl_unregistercommand_unregistercommand_unregistercommand": ".UnregisterCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/UnregisterCommand.java:L11 | neighbors=[UnregisterCommand]
-- "integrations_kitintegrationmanager_kitintegrationmanager_getavailablekits": ".getAvailableKits()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L54 | neighbors=[KitIntegrationManager]
-- "integrations_kitintegrationmanager_kitintegrationmanager_kitintegrationmanager": ".KitIntegrationManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L19 | neighbors=[KitIntegrationManager]
 
 ## Instructions
 

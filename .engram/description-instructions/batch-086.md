@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_dependencymanager_dependencymanager_ispaper": ".isPaper()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/DependencyManager.java:L44 | neighbors=[DependencyManager]
+- "managers_dependencymanager_dependencymanager_isplaceholderapi": ".isPlaceholderAPI()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/DependencyManager.java:L36 | neighbors=[DependencyManager]
+- "managers_friendmanager_friendmanager_friendmanager": ".FriendManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/FriendManager.java:L22 | neighbors=[FriendManager]
+- "managers_friendmanager_friendmanager_getfriendcount": ".getFriendCount()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/FriendManager.java:L37 | neighbors=[FriendManager]
+- "managers_friendmanager_friendmanager_invalidatecache": ".invalidateCache()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/FriendManager.java:L47 | neighbors=[FriendManager]
+- "managers_friendmanager_friendmanager_isfriend": ".isFriend()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/FriendManager.java:L27 | neighbors=[FriendManager]
+- "managers_ignoremanager_ignoremanager_addtocache": ".addToCache()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/IgnoreManager.java:L37 | neighbors=[IgnoreManager]
 - "managers_ignoremanager_ignoremanager_ignoremanager": ".IgnoreManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/IgnoreManager.java:L18 | neighbors=[IgnoreManager]
 - "managers_ignoremanager_ignoremanager_isblocked": ".isBlocked()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/IgnoreManager.java:L23 | neighbors=[IgnoreManager]
 - "managers_ignoremanager_ignoremanager_removefromcache": ".removeFromCache()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/IgnoreManager.java:L42 | neighbors=[IgnoreManager]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_messagerouter_messagerouter_getlastsender": ".getLastSender()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L413 | neighbors=[MessageRouter]
 - "managers_messagerouter_messagerouter_isdnd": ".isDnd()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L398 | neighbors=[MessageRouter]
 - "managers_messagerouter_messagerouter_ismsgdisabled": ".isMsgDisabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L403 | neighbors=[MessageRouter]
-- "managers_messagerouter_messagerouter_messagerouter": ".MessageRouter()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L55 | neighbors=[MessageRouter]
-- "managers_messagerouter_messagerouter_setdnd": ".setDnd()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L399 | neighbors=[MessageRouter]
-- "managers_messagerouter_messagerouter_setmsgdisabled": ".setMsgDisabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L404 | neighbors=[MessageRouter]
-- "managers_messagerouter_messagerouter_setpurged": ".setPurged()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L409 | neighbors=[MessageRouter]
-- "managers_messagesmanager_messagesmanager_getcooldownplaceholderready": ".getCooldownPlaceholderReady()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L80 | neighbors=[MessagesManager]
-- "managers_messagesmanager_messagesmanager_getprefix": ".getPrefix()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L56 | neighbors=[MessagesManager]
-- "managers_messagesmanager_messagesmanager_getrequirementsmessagestatussymbolfalse": ".getRequirementsMessageStatusSymbolFalse()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L72 | neighbors=[MessagesManager]
 
 ## Instructions
 

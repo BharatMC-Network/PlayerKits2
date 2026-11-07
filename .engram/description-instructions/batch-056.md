@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_redismanager_redismanager_connect": ".connect()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L34 | neighbors=[RedisManager, .startSubscriber()]
+- "managers_redismanager_redismanager_startsubscriber": ".startSubscriber()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L68 | neighbors=[RedisManager, .connect()]
+- "managers_verifymanager_verifymanager_verifyactions": ".verifyActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L108 | neighbors=[VerifyManager, .verifyKit()]
+- "messagerouter": "MessageRouter" | kind=code-symbol | neighbors=[BharatMCSocial.java, BharatMCSocial]
+- "messages_backendmessagesender_backendmessagesender_broadcastmessages": ".broadcastMessages()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L73 | neighbors=[BackendMessageSender, .broadcastMessage()]
+- "messages_backendmessagesender_backendmessagesender_sendactionbar": ".sendActionBar()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L106 | neighbors=[BackendMessageSender, .sendActionBarDelayed()]
+- "messages_backendmessagesender_backendmessagesender_sendactionbardelayed": ".sendActionBarDelayed()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L195 | neighbors=[BackendMessageSender, .sendActionBar()]
 - "messages_backendmessagesender_backendmessagesender_senddelayedmessage": ".sendDelayedMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L93 | neighbors=[BackendMessageSender, .sendMessage()]
 - "messages_backendmessagesender_backendmessagesender_senddelayedmessages": ".sendDelayedMessages()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L98 | neighbors=[BackendMessageSender, .sendMessage()]
 - "messages_backendmessagesender_backendmessagesender_sendmessages": ".sendMessages()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L52 | neighbors=[BackendMessageSender, .sendMessage()]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_commonconfig_commonconfig_registerconfig": ".registerConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L34 | neighbors=[CommonConfig, .getPath()]
 - "model_commonconfig_commonconfig_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L85 | neighbors=[CommonConfig, .getConfig()]
 - "model_kit_kit_getclaimactions": ".getClaimActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L112 | neighbors=[Kit, .setDefaults()]
-- "model_kit_kit_getcooldown": ".getCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L47 | neighbors=[Kit, .setDefaults()]
-- "model_kit_kit_getdisplayitemcooldown": ".getDisplayItemCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L88 | neighbors=[Kit, .setDefaults()]
-- "model_kit_kit_getdisplayitemdefault": ".getDisplayItemDefault()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L72 | neighbors=[Kit, .setDefaults()]
-- "model_kit_kit_getdisplayitemnopermission": ".getDisplayItemNoPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L80 | neighbors=[Kit, .setDefaults()]
-- "model_kit_kit_getdisplayitemonetime": ".getDisplayItemOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L128 | neighbors=[Kit, .setDefaults()]
-- "model_kit_kit_getdisplayitemonetimerequirements": ".getDisplayItemOneTimeRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L136 | neighbors=[Kit, .setDefaults()]
-- "model_kit_kit_geterroractions": ".getErrorActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L120 | neighbors=[Kit, .setDefaults()]
 
 ## Instructions
 

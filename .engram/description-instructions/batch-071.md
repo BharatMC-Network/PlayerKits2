@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_configmanager_configmanager_isenableplayerjoin": ".isEnablePlayerJoin()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L601 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_isenableplayerstatetracking": ".isEnablePlayerStateTracking()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L604 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_isenablereminders": ".isEnableReminders()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L647 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_isenableserverswitch": ".isEnableServerSwitch()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L528 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_isingameremindersenabled": ".isIngameRemindersEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L696 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_islogadmincommands": ".isLogAdminCommands()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L557 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_islogapirequests": ".isLogApiRequests()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L553 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isplayernotifications": ".isPlayerNotifications()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L565 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isredisenabled": ".isRedisEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L622 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isretryfailedrequests": ".isRetryFailedRequests()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L577 | neighbors=[ConfigManager]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_settings_settings_settings": ".Settings()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L8 | neighbors=[Settings]
 - "config_settings_settings_taxpercent": ".taxPercent()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L14 | neighbors=[Settings]
 - "config_settings_settings_trackingenabled": ".trackingEnabled()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L23 | neighbors=[Settings]
-- "config_settings_settings_trackingmaxdistance": ".trackingMaxDistance()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L25 | neighbors=[Settings]
-- "config_settings_settings_trackingtaskticks": ".trackingTaskTicks()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L24 | neighbors=[Settings]
-- "config_settings_settings_wantedglow": ".wantedGlow()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L22 | neighbors=[Settings]
-- "config_socialconfig_socialconfig_getapibaseurl": ".getApiBaseUrl()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L190 | neighbors=[SocialConfig]
-- "config_socialconfig_socialconfig_getapikey": ".getApiKey()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L191 | neighbors=[SocialConfig]
-- "config_socialconfig_socialconfig_getapisecret": ".getApiSecret()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L192 | neighbors=[SocialConfig]
-- "config_socialconfig_socialconfig_getapitimeoutseconds": ".getApiTimeoutSeconds()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L194 | neighbors=[SocialConfig]
 
 ## Instructions
 

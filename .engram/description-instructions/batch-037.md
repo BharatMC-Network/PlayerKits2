@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititem_kititem_setlore": ".setLore()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L99 | neighbors=[KitItem, .clone(), .removeOffHandFromEditInventory()]
+- "item_kititembannerdata": "KitItemBannerData.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitItemBannerData, e77f6ba Permanent backup of BharatMC V5…]
+- "item_kititembookdata": "KitItemBookData.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitItemBookData, e77f6ba Permanent backup of BharatMC V5…]
+- "item_kititemcustommodelcomponentdata": "KitItemCustomModelComponentData.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitItemCustomModelComponentData, e77f6ba Permanent backup of BharatMC V5…]
+- "item_kititemfireworkdata": "KitItemFireworkData.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitItemFireworkData, e77f6ba Permanent backup of BharatMC V5…]
+- "item_kititempotiondata": "KitItemPotionData.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitItemPotionData, e77f6ba Permanent backup of BharatMC V5…]
 - "item_kititemskulldata": "KitItemSkullData.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitItemSkullData, e77f6ba Permanent backup of BharatMC V5…]
 - "item_kititemtrimdata": "KitItemTrimData.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitItemTrimData, e77f6ba Permanent backup of BharatMC V5…]
 - "jedispubsub": "JedisPubSub" | kind=code-symbol | neighbors=[RedisManager.java, RedisSyncManager.java, RedisSyncManager]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_inventorymanager_inventorymanager_clickonkititem": ".clickOnKitItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L224 | neighbors=[InventoryManager, .clickInventory(), .openInventory()]
 - "managers_inventorymanager_inventorymanager_clickonopeninventoryitem": ".clickOnOpenInventoryItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L276 | neighbors=[InventoryManager, .clickInventory(), .openInventory()]
 - "managers_kitsmanager_kitsmanager_deletekit": ".deleteKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L136 | neighbors=[KitsManager, .getKitByName(), .removeKit()]
-- "managers_kitsmanager_kitsmanager_executeaction": ".executeAction()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L385 | neighbors=[KitsManager, .giveKit(), .sendKitActions()]
-- "managers_kitsmanager_kitsmanager_sendkitactions": ".sendKitActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L420 | neighbors=[KitsManager, .giveKit(), .executeAction()]
-- "managers_messagerouter_messagerouter_routereply": ".routeReply()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L338 | neighbors=[MessageRouter, .routePrivateMessage(), .sendChat()]
-- "managers_messagerouter_messagerouter_sendactionbarandchat": ".sendActionBarAndChat()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L383 | neighbors=[MessageRouter, .sendActionBar(), .sendChat()]
-- "managers_playercachemanager_playercachemanager_starttask": ".startTask()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/PlayerCacheManager.java:L47 | neighbors=[PlayerCacheManager, .PlayerCacheManager(), .updateCache()]
-- "managers_playerdatamanager_playerdatamanager_addplayer": ".addPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L35 | neighbors=[PlayerDataManager, .getPlayer(), .manageJoin()]
 
 ## Instructions
 

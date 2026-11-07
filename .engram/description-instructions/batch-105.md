@@ -12,11 +12,25 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+For an entity node (any other kind — e.g. a person, place, event, object),
+describe what the entity is and its role, grounded in its type, its
+relations (neighbors) and the provided citations/evidence — e.g.
+"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
+Ground entity descriptions in the citations/evidence when present; do not
+speculate beyond the context, so a node with no supporting context may be
+left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_catalog_summary_line_endings_catalogsummarylineendingstest_test_committed_snapshot_matches_normalized_sources": ".test_committed_snapshot_matches_normalized_sources()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L51 | neighbors=[CatalogSummaryLineEndingsTest]
+- "tests_test_catalog_summary_line_endings_rationale_63": "Simulate a Windows checkout: the recorded hashes must still validate." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L63 | neighbors=[.test_crlf_checkout_produces_the_commit…]
+- "tests_test_core_data_quality_testchartstypographyandicons_test_natural_accessibility_queries_are_retrievable": ".test_natural_accessibility_queries_are_retrievable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L168 | neighbors=[TestChartsTypographyAndIcons]
+- "tests_test_core_testbm25corebehavior_test_bm25_cache_rebuilds_after_file_mtime_changes": ".test_bm25_cache_rebuilds_after_file_mtime_changes()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L72 | neighbors=[TestBm25CoreBehavior]
+- "tests_test_core_testbm25corebehavior_test_empty_documents_produce_no_scores_or_vocab": ".test_empty_documents_produce_no_scores_or_vocab()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L66 | neighbors=[TestBm25CoreBehavior]
+- "tests_test_core_testbm25corebehavior_test_search_uses_one_verified_rows_and_index_snapshot": ".test_search_uses_one_verified_rows_and_index_snapshot()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L87 | neighbors=[TestBm25CoreBehavior]
+- "tests_test_core_testdiagnosticscontracts_test_diagnostics_opt_in_is_additive_for_domain_search": ".test_diagnostics_opt_in_is_additive_for_domain_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L327 | neighbors=[TestDiagnosticsContracts]
 - "tests_test_core_testdiagnosticscontracts_test_diagnostics_opt_in_is_additive_for_stack_search": ".test_diagnostics_opt_in_is_additive_for_stack_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L335 | neighbors=[TestDiagnosticsContracts]
 - "tests_test_core_testdomaindetection_test_accessibility_keywords_route_to_ux": ".test_accessibility_keywords_route_to_ux()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L206 | neighbors=[TestDomainDetection]
 - "tests_test_core_testdomaindetection_test_ambiguous_query_returns_runner_up": ".test_ambiguous_query_returns_runner_up()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L209 | neighbors=[TestDomainDetection]
@@ -50,13 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_core_testtokenizer_test_boundary_safe_nav_normalization_preserves_existing_words": ".test_boundary_safe_nav_normalization_preserves_existing_words()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L50 | neighbors=[TestTokenizer]
 - "tests_test_core_testtokenizer_test_punctuation_and_uk_variants_normalize_to_canonical_tokens": ".test_punctuation_and_uk_variants_normalize_to_canonical_tokens()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L58 | neighbors=[TestTokenizer]
 - "tests_test_core_testtokenizer_test_short_domain_terms_are_kept": ".test_short_domain_terms_are_kept()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L32 | neighbors=[TestTokenizer]
-- "tests_test_core_testtokenizer_test_stopwords_removed": ".test_stopwords_removed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L39 | neighbors=[TestTokenizer]
-- "tests_test_core_testtokenizer_test_synonym_normalization": ".test_synonym_normalization()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L45 | neighbors=[TestTokenizer]
-- "tests_test_data_contracts_testgeneratedcatalogcontract_test_canonical_catalogs_and_provenance_are_release_ready": ".test_canonical_catalogs_and_provenance_are_release_ready()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L359 | neighbors=[TestGeneratedCatalogContract]
-- "tests_test_data_contracts_testlandingandstackcontract_test_dataset_provenance_scope_binds_real_rows_and_fields": ".test_dataset_provenance_scope_binds_real_rows_and_fields()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L328 | neighbors=[TestLandingAndStackContract]
-- "tests_test_data_contracts_testlandingandstackcontract_test_provenance_sidecar_has_stable_shape": ".test_provenance_sidecar_has_stable_shape()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L279 | neighbors=[TestLandingAndStackContract]
-- "tests_test_data_contracts_testlandingandstackcontract_test_stack_schema_is_additive_and_uniform": ".test_stack_schema_is_additive_and_uniform()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L270 | neighbors=[TestLandingAndStackContract]
-- "tests_test_data_contracts_testreasoningcontract_test_canonical_style_priority_is_not_limited_to_bm25_top_three": ".test_canonical_style_priority_is_not_limited_to_bm25_top_three()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L209 | neighbors=[TestReasoningContract]
 
 ## Instructions
 

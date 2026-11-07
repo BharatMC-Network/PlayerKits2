@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_settings_settings_trackingmaxdistance": ".trackingMaxDistance()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L25 | neighbors=[Settings]
+- "config_settings_settings_trackingtaskticks": ".trackingTaskTicks()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L24 | neighbors=[Settings]
+- "config_settings_settings_wantedglow": ".wantedGlow()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L22 | neighbors=[Settings]
+- "config_socialconfig_socialconfig_getapibaseurl": ".getApiBaseUrl()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L190 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getapikey": ".getApiKey()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L191 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getapisecret": ".getApiSecret()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L192 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getapitimeoutseconds": ".getApiTimeoutSeconds()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L194 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_getemotecooldown": ".getEmoteCooldown()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L203 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_getkeyrotationdays": ".getKeyRotationDays()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L196 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_getlanguage": ".getLanguage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L198 | neighbors=[SocialConfig]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "configs_configsmanager_configsmanager_reload": ".reload()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L54 | neighbors=[ConfigsManager]
 - "configs_datafolderconfigmanager_datafolderconfigmanager_datafolderconfigmanager": ".DataFolderConfigManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/DataFolderConfigManager.java:L14 | neighbors=[DataFolderConfigManager]
 - "configs_datafolderconfigmanager_datafolderconfigmanager_getconfigfile": ".getConfigFile()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/DataFolderConfigManager.java:L37 | neighbors=[DataFolderConfigManager]
-- "configs_datafolderconfigmanager_datafolderconfigmanager_getconfigs": ".getConfigs()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/DataFolderConfigManager.java:L50 | neighbors=[DataFolderConfigManager]
-- "configs_datafolderconfigmanager_datafolderconfigmanager_saveconfigs": ".saveConfigs()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/DataFolderConfigManager.java:L72 | neighbors=[DataFolderConfigManager]
-- "configs_kitsconfigmanager_kitsconfigmanager_createfiles": ".createFiles()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/KitsConfigManager.java:L21 | neighbors=[KitsConfigManager]
-- "configs_kitsconfigmanager_kitsconfigmanager_kitsconfigmanager": ".KitsConfigManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/KitsConfigManager.java:L17 | neighbors=[KitsConfigManager]
-- "configs_kitsconfigmanager_kitsconfigmanager_removekitfile": ".removeKitFile()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/KitsConfigManager.java:L131 | neighbors=[KitsConfigManager]
-- "configs_kitsconfigmanager_kitsconfigmanager_saveconfigs": ".saveConfigs()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/KitsConfigManager.java:L44 | neighbors=[KitsConfigManager]
-- "configs_mainconfigmanager_mainconfigmanager_getfirstjoinkit": ".getFirstJoinKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L105 | neighbors=[MainConfigManager]
 
 ## Instructions
 

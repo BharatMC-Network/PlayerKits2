@@ -12,18 +12,17 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
-For an entity node (any other kind — e.g. a person, place, event, object),
-describe what the entity is and its role, grounded in its type, its
-relations (neighbors) and the provided citations/evidence — e.g.
-"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
-Ground entity descriptions in the citations/evidence when present; do not
-speculate beyond the context, so a node with no supporting context may be
-left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_bmccommand_bmccommand_handleoverridekitcommand": ".handleOverrideKitCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1735 | neighbors=[BMCCommand, .onCommand()]
+- "commands_bmccommand_bmccommand_handlepinatacommand": ".handlePinataCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L346 | neighbors=[BMCCommand, .onCommand()]
+- "commands_bmccommand_bmccommand_handlereloadcommand": ".handleReloadCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1424 | neighbors=[BMCCommand, .onCommand()]
+- "commands_bmccommand_bmccommand_handlesetcoins": ".handleSetCoins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1238 | neighbors=[BMCCommand, .onCommand()]
+- "commands_bmccommand_bmccommand_handlestoreroot": ".handleStoreRoot()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L429 | neighbors=[BMCCommand, .onCommand()]
+- "commands_bmccommand_bmccommand_handlesynckitcommand": ".handleSyncKitCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1758 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handlesyncproductscommand": ".handleSyncProductsCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1779 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handlesyncstatuscommand": ".handleSyncStatusCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L303 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handletestbroadcastcommand": ".handleTestBroadcastCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1459 | neighbors=[BMCCommand, .onCommand()]
@@ -58,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "commands_socialcommand_socialcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/SocialCommand.java:L15 | neighbors=[SocialCommand, .hasPermission()]
 - "commands_socialcommand_socialcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/SocialCommand.java:L53 | neighbors=[SocialCommand, .hasPermission()]
 - "commands_statuscommand_statuscommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L16 | neighbors=[StatusCommand, .sendHelp()]
-- "commands_statuscommand_statuscommand_sendhelp": ".sendHelp()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L49 | neighbors=[StatusCommand, .execute()]
-- "commandvalidator": "CommandValidator" | kind=code-symbol | neighbors=[CommandJobManager.java, CommandJobManager]
-- "commit:repo:github.com/brdshado/BharatMC@a7f86cd62b15b749d9c3efcd88718e8e359399f5": "a7f86cd Permanent backup of BharatMC V5.0" | kind=Commit | source=git | neighbors=[core-split, 20388cb fix: add SchedulerUtil.BCTask n…]
-- "commit:repo:github.com/brdshado/BharatMC@acb3f8769e34307cb9a28863ce588e0a3c3bbc48": "acb3f87 feat(core): fix Bedrock forms, Caffeine cache, vote/store configs separ…" | kind=Commit | source=git | neighbors=[core-split, db7a43a fix(core): migrate to native pr…]
-- "config_configkeys_configkeys": "ConfigKeys" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigKeys.java:L3 | neighbors=[ConfigKeys.java, .ConfigKeys()]
-- "config_configmanager_configmanager_cleanconfigvalue": ".cleanConfigValue()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L338 | neighbors=[ConfigManager, .loadConfigFile()]
 
 ## Instructions
 

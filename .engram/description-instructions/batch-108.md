@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "updatecheckermanager": "UpdateCheckerManager" | kind=code-symbol | neighbors=[PlayerKits2]
+- "usercommandrouter": "UserCommandRouter" | kind=code-symbol | neighbors=[BharatLogin]
+- "util_asynchelper_asynchelper_asynchelper": ".AsyncHelper()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L21 | neighbors=[AsyncHelper]
+- "util_asynchelper_asynchelper_run": ".run()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L29 | neighbors=[AsyncHelper]
+- "util_asynchelper_asynchelper_supply": ".supply()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L24 | neighbors=[AsyncHelper]
+- "util_asyncsaver_asyncsaver_asyncsaver": ".AsyncSaver()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L23 | neighbors=[AsyncSaver]
+- "util_asyncsaver_savetask_savetask": ".SaveTask()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L53 | neighbors=[SaveTask]
 - "util_authdebug_authdebug_authdebug": ".AuthDebug()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthDebug.java:L14 | neighbors=[AuthDebug]
 - "util_authdebug_authdebug_invariantviolation": ".invariantViolation()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthDebug.java:L85 | neighbors=[AuthDebug]
 - "util_authdebug_authdebug_isdebugenabled": ".isDebugEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthDebug.java:L20 | neighbors=[AuthDebug]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_minimessageutil_minimessageutil_getexamples": ".getExamples()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L1004 | neighbors=[MiniMessageUtil]
 - "util_minimessageutil_minimessageutil_initialize": ".initialize()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L27 | neighbors=[MiniMessageUtil]
 - "util_minimessageutil_minimessageutil_legacytocomponent": ".legacyToComponent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L55 | neighbors=[MiniMessageUtil]
-- "util_minimessageutil_minimessageutil_legacytominimessage": ".legacyToMiniMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L114 | neighbors=[MiniMessageUtil]
-- "util_playerutil_playerutil_getbarename": ".getBareName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/PlayerUtil.java:L79 | neighbors=[PlayerUtil]
-- "util_playerutil_playerutil_getplayerwithvariations": ".getPlayerWithVariations()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/PlayerUtil.java:L13 | neighbors=[PlayerUtil]
-- "util_playerutil_playerutil_isplayermatching": ".isPlayerMatching()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/PlayerUtil.java:L61 | neighbors=[PlayerUtil]
-- "util_ratelimiter_ratelimiter_tryconsume": ".tryConsume()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RateLimiter.java:L24 | neighbors=[RateLimiter]
-- "util_redisnumberutils_redisnumberutils_tolong": ".toLong()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedisNumberUtils.java:L4 | neighbors=[RedisNumberUtils]
-- "util_scheduler_scheduler_canceltask": ".cancelTask()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L132 | neighbors=[Scheduler]
 
 ## Instructions
 

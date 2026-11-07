@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_lastseencommand_lastseencommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LastSeenCommand.java:L16 | neighbors=[LastSeenCommand]
+- "commands_lastseencommand_lastseencommand_lastseencommand": ".LastSeenCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LastSeenCommand.java:L14 | neighbors=[LastSeenCommand]
+- "commands_lastseencommand_lastseencommand_leg": ".leg()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LastSeenCommand.java:L59 | neighbors=[LastSeenCommand]
+- "commands_lastseencommand_lastseencommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LastSeenCommand.java:L53 | neighbors=[LastSeenCommand]
+- "commands_linkcommand_linkcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LinkCommand.java:L24 | neighbors=[LinkCommand]
+- "commands_linkcommand_linkcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LinkCommand.java:L104 | neighbors=[LinkCommand]
+- "commands_linkcommand_linkcommand_linkcommand": ".LinkCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LinkCommand.java:L20 | neighbors=[LinkCommand]
 - "commands_mailcommand_mailcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L135 | neighbors=[MailCommand]
 - "commands_mailcommand_mailcommand_mailcommand": ".MailCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L19 | neighbors=[MailCommand]
 - "commands_mailcommand_mailcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L124 | neighbors=[MailCommand]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_configmanager": ".ConfigManager()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L18 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getadditionaladminuuids": ".getAdditionalAdminUuids()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L549 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getallowedplugins": ".getAllowedPlugins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L617 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getapikey": ".getApiKey()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L524 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getapisecret": ".getApiSecret()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L447 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getapiurl": ".getApiUrl()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L520 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getcommandtimeout": ".getCommandTimeout()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L545 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getconnectiontimeout": ".getConnectionTimeout()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L573 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getcurrencysymbol": ".getCurrencySymbol()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L613 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_gethttptimeout": ".getHttpTimeout()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L569 | neighbors=[ConfigManager]
 
 ## Instructions
 

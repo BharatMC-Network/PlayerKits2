@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "listener_playerlistener_playerlistener_onjoin": ".onJoin()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/PlayerListener.java:L18 | neighbors=[PlayerListener]
+- "listener_playerlistener_playerlistener_onquit": ".onQuit()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/PlayerListener.java:L28 | neighbors=[PlayerListener]
+- "listener_playerlistener_playerlistener_playerlistener": ".PlayerListener()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/PlayerListener.java:L14 | neighbors=[PlayerListener]
+- "listeners_diagnosticdisconnectlistener_diagnosticdisconnectlistener_diagnosticdisconnectlistener": ".DiagnosticDisconnectListener()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/DiagnosticDisconnectListener.java:L11 | neighbors=[DiagnosticDisconnectListener]
+- "listeners_diagnosticdisconnectlistener_diagnosticdisconnectlistener_ondisconnectearly": ".onDisconnectEarly()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/DiagnosticDisconnectListener.java:L15 | neighbors=[DiagnosticDisconnectListener]
+- "listeners_diagnosticdisconnectlistener_diagnosticdisconnectlistener_ondisconnectlate": ".onDisconnectLate()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/DiagnosticDisconnectListener.java:L23 | neighbors=[DiagnosticDisconnectListener]
+- "listeners_donationwebhooklistener_donationwebhooklistener_donationwebhooklistener": ".DonationWebhookListener()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/DonationWebhookListener.java:L17 | neighbors=[DonationWebhookListener]
 - "listeners_inventoryeditlistener_inventoryeditlistener_clickinventory": ".clickInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/InventoryEditListener.java:L38 | neighbors=[InventoryEditListener]
 - "listeners_inventoryeditlistener_inventoryeditlistener_closeinventory": ".closeInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/InventoryEditListener.java:L24 | neighbors=[InventoryEditListener]
 - "listeners_inventoryeditlistener_inventoryeditlistener_inventoryeditlistener": ".InventoryEditListener()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/InventoryEditListener.java:L21 | neighbors=[InventoryEditListener]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "login_bharatlogin_bharatlogin_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L443 | neighbors=[BharatLogin]
 - "managers_dependencymanager_dependencymanager_dependencymanager": ".DependencyManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/DependencyManager.java:L16 | neighbors=[DependencyManager]
 - "managers_dependencymanager_dependencymanager_getvaulteconomy": ".getVaultEconomy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/DependencyManager.java:L40 | neighbors=[DependencyManager]
-- "managers_dependencymanager_dependencymanager_ispaper": ".isPaper()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/DependencyManager.java:L44 | neighbors=[DependencyManager]
-- "managers_dependencymanager_dependencymanager_isplaceholderapi": ".isPlaceholderAPI()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/DependencyManager.java:L36 | neighbors=[DependencyManager]
-- "managers_friendmanager_friendmanager_friendmanager": ".FriendManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/FriendManager.java:L22 | neighbors=[FriendManager]
-- "managers_friendmanager_friendmanager_getfriendcount": ".getFriendCount()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/FriendManager.java:L37 | neighbors=[FriendManager]
-- "managers_friendmanager_friendmanager_invalidatecache": ".invalidateCache()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/FriendManager.java:L47 | neighbors=[FriendManager]
-- "managers_friendmanager_friendmanager_isfriend": ".isFriend()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/FriendManager.java:L27 | neighbors=[FriendManager]
-- "managers_ignoremanager_ignoremanager_addtocache": ".addToCache()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/IgnoreManager.java:L37 | neighbors=[IgnoreManager]
 
 ## Instructions
 

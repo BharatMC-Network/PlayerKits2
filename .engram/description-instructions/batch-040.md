@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_core_search_csv": "_search_csv()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L466 | neighbors=[core.py, Backward-compatible internal search tup…, _search_csv_detailed()]
+- "scripts_core_style_search_destination": "_style_search_destination()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L736 | neighbors=[core.py, Resolve a deprecated in-domain alias, o…, search()]
+- "scripts_core_valid_max_results": "_valid_max_results()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L717 | neighbors=[core.py, search(), search_stack()]
+- "scripts_design_system_ansi_ljust": "ansi_ljust()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L650 | neighbors=[design_system.py, format_ascii_box(), Like str.ljust but accounts for zero-wi…]
+- "scripts_design_system_designsystemgenerator_extract_results": "._extract_results()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L470 | neighbors=[DesignSystemGenerator, .generate(), Extract results list from search result…]
+- "scripts_design_system_designsystemgenerator_find_reasoning_rule": "._find_reasoning_rule()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L382 | neighbors=[DesignSystemGenerator, ._apply_reasoning(), Find matching reasoning rule for a cate…]
 - "scripts_design_system_designsystemgenerator_load_reasoning": "._load_reasoning()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L292 | neighbors=[DesignSystemGenerator, .__init__(), Load reasoning rules from CSV.]
 - "scripts_design_system_designsystemgenerator_multi_domain_search": "._multi_domain_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L344 | neighbors=[DesignSystemGenerator, .generate(), Execute searches across multiple domain…]
 - "scripts_design_system_designsystemgenerator_resolve_style": "._resolve_style()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L332 | neighbors=[DesignSystemGenerator, ._apply_reasoning(), ._select_best_match()]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_validate_data_valid_dataset_source_key": "_valid_dataset_source_key()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L842 | neighbors=[validate_data.py, _check_provenance(), _read_rows()]
 - "security_securitymanager_failedattempt_getcount": ".getCount()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L216 | neighbors=[FailedAttempt, .isRateLimited(), .recordFailedAttempt()]
 - "serverinfo": "ServerInfo" | kind=code-symbol | neighbors=[EmbeddedAuthServer.java, EmbeddedAuthServer, ExternalLimboRoutingTest.java]
-- "service_bountyservice_bountyservice_addbounty": ".addBounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L53 | neighbors=[BountyService, .broadcastAdded(), .safeName()]
-- "service_bountyservice_bountyservice_broadcastadded": ".broadcastAdded()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L338 | neighbors=[BountyService, .addBounty(), .safeName()]
-- "service_bountyservice_bountyservice_checkclaimeligibility": ".checkClaimEligibility()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L249 | neighbors=[BountyService, .sameAddress(), .processBountyClaim()]
-- "service_bountyservice_bountyservice_finishclaim": ".finishClaim()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L311 | neighbors=[BountyService, .releaseClaimLock(), .processBountyClaim()]
-- "service_bountyservice_bountyservice_releaseclaimlock": ".releaseClaimLock()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L49 | neighbors=[BountyService, .finishClaim(), .processBountyClaim()]
-- "service_coinflipmanager_coinflipmanager_cancel": ".cancel()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L232 | neighbors=[CoinFlipManager, .refund(), .saveActiveFlips()]
 
 ## Instructions
 

@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "inventory_kitinventory_kitinventory_setitems": ".setItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L48 | neighbors=[KitInventory]
+- "inventory_kitinventory_kitinventory_setname": ".setName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L24 | neighbors=[KitInventory]
+- "inventory_kitinventory_kitinventory_setslots": ".setSlots()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L32 | neighbors=[KitInventory]
+- "inventory_kitinventory_kitinventory_settitle": ".setTitle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L40 | neighbors=[KitInventory]
+- "inventoryconfigmanager": "InventoryConfigManager" | kind=code-symbol | neighbors=[ConfigsManager]
+- "inventoryeditactionseditmanager": "InventoryEditActionsEditManager" | kind=code-symbol | neighbors=[InventoryEditActionsManager]
+- "inventoryeditdisplaymanager": "InventoryEditDisplayManager" | kind=code-symbol | neighbors=[InventoryEditManager]
 - "inventoryeditkititemsmanager": "InventoryEditKitItemsManager" | kind=code-symbol | neighbors=[InventoryEditManager]
 - "inventoryeditpositionmanager": "InventoryEditPositionManager" | kind=code-symbol | neighbors=[InventoryEditManager]
 - "inventoryeditrequirementsmanager": "InventoryEditRequirementsManager" | kind=code-symbol | neighbors=[InventoryEditManager]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititem_kititem_setcanplace": ".setCanPlace()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L195 | neighbors=[KitItem]
 - "item_kititem_kititem_setid": ".setId()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L75 | neighbors=[KitItem]
 - "item_kititem_kititem_setoriginalitem": ".setOriginalItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L67 | neighbors=[KitItem]
-- "item_kititembannerdata_kititembannerdata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L28 | neighbors=[KitItemBannerData]
-- "item_kititembannerdata_kititembannerdata_getbasecolor": ".getBaseColor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L21 | neighbors=[KitItemBannerData]
-- "item_kititembannerdata_kititembannerdata_getpatterns": ".getPatterns()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L15 | neighbors=[KitItemBannerData]
-- "item_kititembannerdata_kititembannerdata_kititembannerdata": ".KitItemBannerData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L10 | neighbors=[KitItemBannerData]
-- "item_kititembannerdata_kititembannerdata_setbasecolor": ".setBaseColor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L24 | neighbors=[KitItemBannerData]
-- "item_kititembannerdata_kititembannerdata_setpatterns": ".setPatterns()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L18 | neighbors=[KitItemBannerData]
-- "item_kititembookdata_kititembookdata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L44 | neighbors=[KitItemBookData]
 
 ## Instructions
 

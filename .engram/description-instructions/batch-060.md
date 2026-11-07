@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "redis_socialredismanager_socialredismanager_buffersocialmessage": ".bufferSocialMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L75 | neighbors=[SocialRedisManager, .withConnection()]
+- "redis_socialredismanager_socialredismanager_ensureconsumergroupexists": ".ensureConsumerGroupExists()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L36 | neighbors=[SocialRedisManager, .withConnection()]
+- "redis_socialredismanager_socialredismanager_isplayerwebonline": ".isPlayerWebOnline()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L106 | neighbors=[SocialRedisManager, .withConnection()]
+- "redis_socialstreamconsumer_socialstreamconsumer_ack": ".ack()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L275 | neighbors=[SocialStreamConsumer, .processMessage()]
+- "redis_socialstreamconsumer_socialstreamconsumer_handlediscordlinkednotification": ".handleDiscordLinkedNotification()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L201 | neighbors=[SocialStreamConsumer, .processMessage()]
+- "redis_socialstreamconsumer_socialstreamconsumer_handledmdelivery": ".handleDmDelivery()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L159 | neighbors=[SocialStreamConsumer, .processMessage()]
+- "redis_socialstreamconsumer_socialstreamconsumer_waitforloginapi": ".waitForLoginApi()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L251 | neighbors=[SocialStreamConsumer, .consumeLoop()]
 - "reentrantlock": "ReentrantLock" | kind=code-symbol | neighbors=[PinataManager.java, PinataManager]
 - "routing_externallimboroutingtest_externallimboroutingtest_createmockplayer": ".createMockPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L73 | neighbors=[ExternalLimboRoutingTest, .setUp()]
 - "routing_externallimboroutingtest_externallimboroutingtest_createmockserver": ".createMockServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L51 | neighbors=[ExternalLimboRoutingTest, .setUp()]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_validate_data_main": "main()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L1081 | neighbors=[validate_data.py, validate()]
 - "scripts_validate_data_relative_luminance": "_relative_luminance()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L148 | neighbors=[validate_data.py, contrast_ratio()]
 - "scripts_validate_data_valid_confidence": "_valid_confidence()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L219 | neighbors=[validate_data.py, _check_provenance()]
-- "scripts_validate_data_valid_google_fonts_exclusion_source": "_valid_google_fonts_exclusion_source()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L512 | neighbors=[validate_data.py, _check_font_catalog()]
-- "scripts_validate_data_valid_provenance_source": "_valid_provenance_source()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L781 | neighbors=[validate_data.py, _check_provenance()]
-- "security_securitymanager_failedattempt_getlastattempt": ".getLastAttempt()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L220 | neighbors=[FailedAttempt, .isRateLimited()]
-- "security_securitymanager_failedattempt_increment": ".increment()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L211 | neighbors=[FailedAttempt, .recordFailedAttempt()]
-- "security_securitymanager_securitymanager_clearfailedattempts": ".clearFailedAttempts()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L143 | neighbors=[SecurityManager, .validateApiKey()]
-- "security_securitymanager_securitymanager_getclientidentifier": ".getClientIdentifier()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L150 | neighbors=[SecurityManager, .validateApiKey()]
-- "security_securitymanager_securitymanager_getinstance": ".getInstance()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L41 | neighbors=[SecurityManager, .hashApiKey()]
 
 ## Instructions
 

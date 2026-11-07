@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_text_layout_resilience_testtextlayoutretrieval": "TestTextLayoutRetrieval" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L41 | neighbors=[test_text_layout_resilience.py, .test_locked_queries_return_the_canonic…, .test_tailwind_query_returns_compact_la…]
+- "tests_test_web_stack_freshness": "test_web_stack_freshness.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, _rows(), TestWebStackFreshness]
+- "titles_titleapi_titleapi_getnmsclass": ".getNMSClass()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/titles/TitleAPI.java:L27 | neighbors=[TitleAPI, .sendPacket(), .sendTitle()]
+- "titles_titleapi_titleapi_sendpacket": ".sendPacket()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/titles/TitleAPI.java:L17 | neighbors=[TitleAPI, .getNMSClass(), .sendTitle()]
+- "titles_titleapi_titleapi_sendtitle": ".sendTitle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/titles/TitleAPI.java:L37 | neighbors=[TitleAPI, .getNMSClass(), .sendPacket()]
+- "util_asynchelper": "AsyncHelper.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, AsyncHelper, e77f6ba Permanent backup of BharatMC V5…]
 - "util_asyncsaver_savetask_savenow": ".saveNow()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L74 | neighbors=[.flushAll(), SaveTask, .schedule()]
 - "util_asyncsaver_savetask_schedule": ".schedule()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L59 | neighbors=[.scheduleSave(), SaveTask, .saveNow()]
 - "util_authutils_authutils_verifyjpremiumsha256": ".verifyJPremiumSHA256()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L108 | neighbors=[AuthUtils, .sha256(), .verifyPassword()]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "velocity_bharatmcvotevelocity_bharatmcvotevelocity_registernuvotifierlistener": ".registerNuVotifierListener()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L194 | neighbors=[BharatMCVoteVelocity, .onProxyInitialization(), .handleVotifierEvent()]
 - "velocity_bharatsyncvelocity_bharatsyncvelocity_onproxyinitialization": ".onProxyInitialization()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L69 | neighbors=[BharatSyncVelocity, .registerServer(), .startScheduledTask()]
 - "velocity_voteremindermanager_remindermessage": "ReminderMessage" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L17 | neighbors=[VoteReminderManager.java, .ReminderMessage(), VoteReminderManager]
-- "velocity_voteremindermanager_voteremindermanager_loadconfig": ".loadConfig()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L48 | neighbors=[VoteReminderManager, .copyDefaultConfig(), .startTask()]
-- "versions_nmsmanager_nmsmanager_gettagstringitem": ".getTagStringItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L169 | neighbors=[NMSManager, .getNBTCompound(), .serverVersionGreaterEqualThan()]
-- "versions_nmsmanager_nmsmanager_removetagitem": ".removeTagItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L192 | neighbors=[NMSManager, .getNBTCompound(), .serverVersionGreaterEqualThan()]
-- "versions_nmsmanager_nmsmanager_settagstringitem": ".setTagStringItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L147 | neighbors=[NMSManager, .getNBTCompound(), .serverVersionGreaterEqualThan()]
-- "actionbar_actionbarapi_actionbarapi": "ActionBarAPI" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/actionbar/ActionBarAPI.java:L17 | neighbors=[ActionBarAPI.java, .sendActionBar()]
-- "agents_mcp_mcp_server_docker": "docker" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, docker]
 
 ## Instructions
 

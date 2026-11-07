@@ -24,6 +24,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "comparable": "Comparable" | kind=code-symbol
+- "constructor": "Constructor" | kind=code-symbol
+- "cooldownmanager": "CooldownManager" | kind=code-symbol
+- "cooldowntype": "CooldownType" | kind=code-symbol
+- "cosmeticmanager": "CosmeticManager" | kind=code-symbol
+- "customcommand": "CustomCommand" | kind=code-symbol
+- "customcommandhandler": "CustomCommandHandler" | kind=code-symbol
 - "customcommandmanager": "CustomCommandManager" | kind=code-symbol
 - "customitemservice": "CustomItemService" | kind=code-symbol
 - "dailyrewardmanager": "DailyRewardManager" | kind=code-symbol
@@ -57,13 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "jailedplayer": "JailedPlayer" | kind=code-symbol
 - "jailmanager": "JailManager" | kind=code-symbol
 - "kbprofile": "KBProfile" | kind=code-symbol
-- "keyallmanager": "KeyallManager" | kind=code-symbol
-- "keyallmode": "KeyallMode" | kind=code-symbol
-- "kiteditormanager": "KitEditorManager" | kind=code-symbol
-- "kitmanager": "KitManager" | kind=code-symbol
-- "knockbackmanager": "KnockbackManager" | kind=code-symbol
-- "lamp": "Lamp" | kind=code-symbol
-- "landshelper": "LandsHelper" | kind=code-symbol
 
 ## Instructions
 

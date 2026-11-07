@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "velocity_votecommand_votecommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L64 | neighbors=[VoteCommand]
+- "velocity_votecommand_votecommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L69 | neighbors=[VoteCommand]
+- "velocity_votecommand_votecommand_suggestasync": ".suggestAsync()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L74 | neighbors=[VoteCommand]
+- "velocity_votecommand_votecommand_votecommand": ".VoteCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L19 | neighbors=[VoteCommand]
+- "velocity_voteredismanager_voteredismanager_connect": ".connect()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L20 | neighbors=[VoteRedisManager]
+- "velocity_voteredismanager_voteredismanager_isconnected": ".isConnected()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L24 | neighbors=[VoteRedisManager]
+- "velocity_voteredismanager_voteredismanager_publishvote": ".publishVote()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L28 | neighbors=[VoteRedisManager]
 - "velocity_voteredismanager_voteredismanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L44 | neighbors=[VoteRedisManager]
 - "velocity_voteredismanager_voteredismanager_voteredismanager": ".VoteRedisManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L15 | neighbors=[VoteRedisManager]
 - "velocity_voteremindermanager_remindermessage_remindermessage": ".ReminderMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L23 | neighbors=[ReminderMessage]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "voteforwardconfig": "VoteForwardConfig" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
 - "votepartycache": "VotePartyCache" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
 - "voteredismanager": "VoteRedisManager" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
-- "websocketclient": "WebSocketClient" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
-- "world": "World" | kind=code-symbol | neighbors=[PinataConfigManager.java]
-- "abstractinventory": "AbstractInventory" | kind=code-symbol
-- "action": "Action" | kind=code-symbol
-- "actionmanager": "ActionManager" | kind=code-symbol
-- "activematch": "ActiveMatch" | kind=code-symbol
-- "activeprompt": "ActivePrompt" | kind=code-symbol
 
 ## Instructions
 

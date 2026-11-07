@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_embeddedauthserver_embeddedauthserver_unregistersession": ".unregisterSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L148 | neighbors=[EmbeddedAuthServer]
+- "embedded_embeddedauthsession_embeddedauthsession_channelactive": ".channelActive()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L158 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_embeddedauthsession": ".EmbeddedAuthSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L128 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_exceptioncaught": ".exceptionCaught()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L382 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_getchannel": ".getChannel()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L133 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_getclosereason": ".getCloseReason()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L141 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_getcurrentauthstate": ".getCurrentAuthState()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L150 | neighbors=[EmbeddedAuthSession]
 - "embedded_embeddedauthsession_embeddedauthsession_getprotocolversionint": ".getProtocolVersionInt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L140 | neighbors=[EmbeddedAuthSession]
 - "embedded_embeddedauthsession_embeddedauthsession_getstate": ".getState()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L134 | neighbors=[EmbeddedAuthSession]
 - "embedded_embeddedauthsession_embeddedauthsession_getuuid": ".getUuid()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L136 | neighbors=[EmbeddedAuthSession]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "error_errorhandler_errorhandler_errorhandler": ".ErrorHandler()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L55 | neighbors=[ErrorHandler]
 - "error_errorhandler_errorhandler_getinstance": ".getInstance()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L63 | neighbors=[ErrorHandler]
 - "error_errorhandler_errorseverity": "ErrorSeverity()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L46 | neighbors=[ErrorHandler.java]
-- "error_errorhandler_errorstats_getlasterror": ".getLastError()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L202 | neighbors=[ErrorStats]
-- "errorstats": "ErrorStats" | kind=code-symbol | neighbors=[ErrorHandler]
-- "events_playerauthsuccessevent_playerauthsuccessevent_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerAuthSuccessEvent.java:L16 | neighbors=[PlayerAuthSuccessEvent]
-- "events_playerauthsuccessevent_playerauthsuccessevent_playerauthsuccessevent": ".PlayerAuthSuccessEvent()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerAuthSuccessEvent.java:L12 | neighbors=[PlayerAuthSuccessEvent]
-- "events_playerlogoutevent_playerlogoutevent_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerLogoutEvent.java:L15 | neighbors=[PlayerLogoutEvent]
-- "events_playerlogoutevent_playerlogoutevent_playerlogoutevent": ".PlayerLogoutEvent()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerLogoutEvent.java:L11 | neighbors=[PlayerLogoutEvent]
-- "events_playerregisterevent_playerregisterevent_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerRegisterEvent.java:L15 | neighbors=[PlayerRegisterEvent]
 
 ## Instructions
 

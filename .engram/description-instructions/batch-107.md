@@ -24,6 +24,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_current_threejs_uses_supported_module_and_color_apis": ".test_current_threejs_uses_supported_module_and_color_apis()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L135 | neighbors=[TestNativeDesktopStackFreshness]
+- "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_migration_intent_returns_current_replacements": ".test_migration_intent_returns_current_replacements()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L99 | neighbors=[TestNativeDesktopStackFreshness]
+- "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_old_version_without_curated_rows_abstains": ".test_old_version_without_curated_rows_abstains()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L84 | neighbors=[TestNativeDesktopStackFreshness]
+- "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_standalone_current_and_deprecated_identifiers_resolve_replacement": ".test_standalone_current_and_deprecated_identifiers_resolve_replacement()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L122 | neighbors=[TestNativeDesktopStackFreshness]
+- "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_windows_current_and_maintenance_lanes_are_visible": ".test_windows_current_and_maintenance_lanes_are_visible()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L69 | neighbors=[TestNativeDesktopStackFreshness]
+- "tests_test_relevance_evaluator_testmetricmath_test_ndcg_uses_graded_gain_and_handles_empty_ideal": ".test_ndcg_uses_graded_gain_and_handles_empty_ideal()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L29 | neighbors=[TestMetricMath]
+- "tests_test_relevance_evaluator_testmetricmath_test_precision_counts_missing_ranks_as_non_relevant": ".test_precision_counts_missing_ranks_as_non_relevant()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L18 | neighbors=[TestMetricMath]
 - "tests_test_relevance_evaluator_testmetricmath_test_reciprocal_rank_stops_at_k": ".test_reciprocal_rank_stops_at_k()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L24 | neighbors=[TestMetricMath]
 - "tests_test_relevance_evaluator_testmetricmath_test_result_grades_match_identity_subsets": ".test_result_grades_match_identity_subsets()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L34 | neighbors=[TestMetricMath]
 - "tests_test_relevance_evaluator_testthresholdgate_test_manifest_binds_oracle_and_validates_baseline_revision": ".test_manifest_binds_oracle_and_validates_baseline_revision()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L156 | neighbors=[TestThresholdGate]
@@ -57,13 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_web_stack_freshness_testwebstackfreshness_test_svelte_current_and_legacy_queries_do_not_mix_generations": ".test_svelte_current_and_legacy_queries_do_not_mix_generations()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L68 | neighbors=[TestWebStackFreshness]
 - "threadpoolexecutor": "ThreadPoolExecutor" | kind=code-symbol | neighbors=[AuthUtils]
 - "type": "Type" | kind=code-symbol | neighbors=[ItemUtils.java]
-- "updatecheckermanager": "UpdateCheckerManager" | kind=code-symbol | neighbors=[PlayerKits2]
-- "usercommandrouter": "UserCommandRouter" | kind=code-symbol | neighbors=[BharatLogin]
-- "util_asynchelper_asynchelper_asynchelper": ".AsyncHelper()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L21 | neighbors=[AsyncHelper]
-- "util_asynchelper_asynchelper_run": ".run()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L29 | neighbors=[AsyncHelper]
-- "util_asynchelper_asynchelper_supply": ".supply()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L24 | neighbors=[AsyncHelper]
-- "util_asyncsaver_asyncsaver_asyncsaver": ".AsyncSaver()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L23 | neighbors=[AsyncSaver]
-- "util_asyncsaver_savetask_savetask": ".SaveTask()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L53 | neighbors=[SaveTask]
 
 ## Instructions
 

@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "mcp_package_mcp_remote": "mcp-remote" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[StitchMCP]
+- "mcp_package_modelcontextprotocol_server_filesystem": "@modelcontextprotocol/server-filesystem" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[filesystem]
+- "mcp_package_modelcontextprotocol_server_github": "@modelcontextprotocol/server-github" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[github]
+- "mcp_package_modelcontextprotocol_server_postgres": "@modelcontextprotocol/server-postgres" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[postgres]
+- "mcp_package_modelcontextprotocol_server_puppeteer": "@modelcontextprotocol/server-puppeteer" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[puppeteer]
+- "mcp_package_modelcontextprotocol_server_sequential_thinking": "@modelcontextprotocol/server-sequential-thinking" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[sequential-thinking]
+- "mcp_package_playwright_mcp": "@playwright/mcp" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[playwright]
 - "mcp_package_serena_mcp_server": "serena-mcp-server" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[serena]
 - "mcp_package_upstash_context7_mcp": "@upstash/context7-mcp" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[context7]
 - "menutype": "MenuType" | kind=code-symbol | neighbors=[BountyMenuHolder]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "metricsbase": "MetricsBase" | kind=code-symbol | neighbors=[Metrics]
 - "migrationmanager": "MigrationManager" | kind=code-symbol | neighbors=[PlayerKits2]
 - "model_bounty_bounty_bounty": ".Bounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L14 | neighbors=[Bounty]
-- "model_bounty_bounty_getamount": ".getAmount()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L33 | neighbors=[Bounty]
-- "model_bounty_bounty_getcreatedat": ".getCreatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L49 | neighbors=[Bounty]
-- "model_bounty_bounty_getcreatorname": ".getCreatorName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L57 | neighbors=[Bounty]
-- "model_bounty_bounty_gettargetid": ".getTargetId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L21 | neighbors=[Bounty]
-- "model_bounty_bounty_gettargetkills": ".getTargetKills()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L65 | neighbors=[Bounty]
-- "model_bounty_bounty_gettargetname": ".getTargetName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L25 | neighbors=[Bounty]
-- "model_bounty_bounty_getupdatedat": ".getUpdatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L41 | neighbors=[Bounty]
 
 ## Instructions
 

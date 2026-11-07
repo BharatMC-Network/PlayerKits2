@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "pendingpurchase": "PendingPurchase" | kind=code-symbol
+- "pendingthrow": "PendingThrow" | kind=code-symbol
+- "perkcommands": "PerkCommands" | kind=code-symbol
+- "perkcooldownmanager": "PerkCooldownManager" | kind=code-symbol
+- "permission": "Permission" | kind=code-symbol
+- "placeholdercache": "PlaceholderCache" | kind=code-symbol
+- "pluginhook": "PluginHook" | kind=code-symbol
 - "policemanager": "PoliceManager" | kind=code-symbol
 - "profilemanager": "ProfileManager" | kind=code-symbol
 - "proxymanager": "ProxyManager" | kind=code-symbol
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "staffmanager": "StaffManager" | kind=code-symbol
 - "status": "Status" | kind=code-symbol
 - "storecommandmanager": "StoreCommandManager" | kind=code-symbol
-- "storemessagemanager": "StoreMessageManager" | kind=code-symbol
-- "storemodule": "StoreModule" | kind=code-symbol
-- "table": "Table" | kind=code-symbol
-- "tagsmanager": "TagsManager" | kind=code-symbol
-- "team": "Team" | kind=code-symbol
-- "teamlevel": "TeamLevel" | kind=code-symbol
-- "teammanager": "TeamManager" | kind=code-symbol
 
 ## Instructions
 

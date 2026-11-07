@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_messagerouter_messagerouter_messagerouter": ".MessageRouter()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L55 | neighbors=[MessageRouter]
+- "managers_messagerouter_messagerouter_setdnd": ".setDnd()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L399 | neighbors=[MessageRouter]
+- "managers_messagerouter_messagerouter_setmsgdisabled": ".setMsgDisabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L404 | neighbors=[MessageRouter]
+- "managers_messagerouter_messagerouter_setpurged": ".setPurged()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L409 | neighbors=[MessageRouter]
+- "managers_messagesmanager_messagesmanager_getcooldownplaceholderready": ".getCooldownPlaceholderReady()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L80 | neighbors=[MessagesManager]
+- "managers_messagesmanager_messagesmanager_getprefix": ".getPrefix()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L56 | neighbors=[MessagesManager]
+- "managers_messagesmanager_messagesmanager_getrequirementsmessagestatussymbolfalse": ".getRequirementsMessageStatusSymbolFalse()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L72 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_getrequirementsmessagestatussymboltrue": ".getRequirementsMessageStatusSymbolTrue()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L64 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_gettimedays": ".getTimeDays()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L48 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_gettimehours": ".getTimeHours()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L40 | neighbors=[MessagesManager]
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "mcp_command_docker": "docker" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[docker]
 - "mcp_command_uvx": "uvx" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[serena]
 - "mcp_package_alioshr_memory_bank_mcp": "@alioshr/memory-bank-mcp" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[memory-bank]
-- "mcp_package_mcp_remote": "mcp-remote" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[StitchMCP]
-- "mcp_package_modelcontextprotocol_server_filesystem": "@modelcontextprotocol/server-filesystem" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[filesystem]
-- "mcp_package_modelcontextprotocol_server_github": "@modelcontextprotocol/server-github" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[github]
-- "mcp_package_modelcontextprotocol_server_postgres": "@modelcontextprotocol/server-postgres" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[postgres]
-- "mcp_package_modelcontextprotocol_server_puppeteer": "@modelcontextprotocol/server-puppeteer" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[puppeteer]
-- "mcp_package_modelcontextprotocol_server_sequential_thinking": "@modelcontextprotocol/server-sequential-thinking" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[sequential-thinking]
-- "mcp_package_playwright_mcp": "@playwright/mcp" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[playwright]
 
 ## Instructions
 

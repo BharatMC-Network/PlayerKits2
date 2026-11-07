@@ -17,6 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "websocketclient": "WebSocketClient" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "world": "World" | kind=code-symbol | neighbors=[PinataConfigManager.java]
+- "abstractinventory": "AbstractInventory" | kind=code-symbol
+- "action": "Action" | kind=code-symbol
+- "actionmanager": "ActionManager" | kind=code-symbol
+- "activematch": "ActiveMatch" | kind=code-symbol
+- "activeprompt": "ActivePrompt" | kind=code-symbol
 - "afkmanager": "AFKManager" | kind=code-symbol
 - "afkregion": "AFKRegion" | kind=code-symbol
 - "afkzonemanager": "AFKZoneManager" | kind=code-symbol
@@ -50,13 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "commandmanager": "CommandManager" | kind=code-symbol
 - "commandsmanager": "CommandsManager" | kind=code-symbol
 - "commandsmanagerregistration": "CommandsManagerRegistration" | kind=code-symbol
-- "comparable": "Comparable" | kind=code-symbol
-- "constructor": "Constructor" | kind=code-symbol
-- "cooldownmanager": "CooldownManager" | kind=code-symbol
-- "cooldowntype": "CooldownType" | kind=code-symbol
-- "cosmeticmanager": "CosmeticManager" | kind=code-symbol
-- "customcommand": "CustomCommand" | kind=code-symbol
-- "customcommandhandler": "CustomCommandHandler" | kind=code-symbol
 
 ## Instructions
 
