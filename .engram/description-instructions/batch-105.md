@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_core_testdomaindetection_test_router_prioritizes_icons_when_icon_library_and_icon_intent_present": ".test_router_prioritizes_icons_when_icon_library_and_icon_intent_present()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L219 | neighbors=[TestDomainDetection]
 - "tests_test_core_testdomaindetection_test_router_prioritizes_typography_for_font_pairing_queries": ".test_router_prioritizes_typography_for_font_pairing_queries()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L222 | neighbors=[TestDomainDetection]
 - "tests_test_core_testdomaindetection_test_style_keywords_route_to_style": ".test_style_keywords_route_to_style()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L203 | neighbors=[TestDomainDetection]
 - "tests_test_core_testpersistence_test_concurrent_non_force_persist_has_one_writer": ".test_concurrent_non_force_persist_has_one_writer()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L253 | neighbors=[TestPersistence]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_design_system_mode_testantipatterngating_test_light_mode_is_a_no_op": ".test_light_mode_is_a_no_op()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L132 | neighbors=[TestAntiPatternGating]
 - "tests_test_design_system_mode_testantipatterngating_test_unrelated_anti_patterns_survive_dark_mode": ".test_unrelated_anti_patterns_survive_dark_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L136 | neighbors=[TestAntiPatternGating]
 - "tests_test_design_system_mode_testendtoendcoherence_test_dark_query_does_not_advise_against_dark_mode": ".test_dark_query_does_not_advise_against_dark_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L185 | neighbors=[TestEndToEndCoherence]
-- "tests_test_design_system_mode_testendtoendcoherence_test_dark_query_foreground_is_lighter_than_background": ".test_dark_query_foreground_is_lighter_than_background()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L177 | neighbors=[TestEndToEndCoherence]
 
 ## Instructions
 

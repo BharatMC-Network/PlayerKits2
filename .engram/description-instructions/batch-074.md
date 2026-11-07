@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "deluxehubplugin": "DeluxeHubPlugin" | kind=code-symbol | neighbors=[ConfigManager.java]
 - "dependencies_metrics_advancedbarchart_advancedbarchart": ".AdvancedBarChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L549 | neighbors=[AdvancedBarChart]
 - "dependencies_metrics_advancedpie_advancedpie": ".AdvancedPie()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L659 | neighbors=[AdvancedPie]
 - "dependencies_metrics_customchart_customchart": ".CustomChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L439 | neighbors=[CustomChart]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "edit_inventoryeditmanager_inventoryeditmanager_getinventoryeditkititemsmanager": ".getInventoryEditKitItemsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L58 | neighbors=[InventoryEditManager]
 - "edit_inventoryeditmanager_inventoryeditmanager_getinventoryeditpositionmanager": ".getInventoryEditPositionManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L62 | neighbors=[InventoryEditManager]
 - "edit_inventoryeditmanager_inventoryeditmanager_getinventoryplayer": ".getInventoryPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L41 | neighbors=[InventoryEditManager]
-- "edit_inventoryeditmanager_inventoryeditmanager_getplayers": ".getPlayers()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L66 | neighbors=[InventoryEditManager]
 
 ## Instructions
 

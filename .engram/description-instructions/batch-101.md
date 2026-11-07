@@ -26,6 +26,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_design_system_rationale_187": "Resolve the mode the rest of the output has to agree with." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L187 | neighbors=[_resolve_color_mode()] | lang=en
 - "scripts_design_system_rationale_194": "Keep product brand tokens while deriving accessible dark surfaces." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L194 | neighbors=[_derive_dark_palette()] | lang=en
 - "scripts_design_system_rationale_222": "Pick the highest-ranked palette matching the resolved mode.\r \r     Only the dark" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L222 | neighbors=[_select_palette_for_mode()] | lang=en
 - "scripts_design_system_rationale_247": "Drop \"avoid dark mode\" advice once dark mode is the resolved answer." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L247 | neighbors=[_filter_anti_patterns_for_mode()] | lang=en
@@ -65,7 +66,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_validate_data_rationale_1004": "Return every semantic data problem without terminating the process." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L1004 | neighbors=[validate()] | lang=en
 - "scripts_validate_data_rationale_158": "Return WCAG contrast for two opaque six-digit sRGB colors." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L158 | neighbors=[contrast_ratio()] | lang=en
 - "scripts_validate_data_rationale_806": "Validate curated-stack applicability and official high-impact sources." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L806 | neighbors=[_check_stack_freshness_contract()] | lang=en
-- "security_securitymanager_securitymanager_clearsecuritydata": ".clearSecurityData()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L198 | neighbors=[SecurityManager] | lang=en
 
 ## Instructions
 

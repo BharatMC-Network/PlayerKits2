@@ -26,6 +26,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scheduler_pluginscheduler_pluginscheduler_runtasktimer": ".runTaskTimer()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/PluginScheduler.java:L15 | neighbors=[PluginScheduler] | lang=en
 - "scheduler_taskhandle_taskhandle_cancel": ".cancel()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/TaskHandle.java:L10 | neighbors=[TaskHandle] | lang=en
 - "scripts_core_bm25_init": ".__init__()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L285 | neighbors=[BM25] | lang=en
 - "scripts_core_rationale_274": "Apply longest-first synonym substitution at token boundaries." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L274 | neighbors=[_normalize()] | lang=en
@@ -65,7 +66,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_design_system_rationale_1622": "Detect page type from context and search results." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1622 | neighbors=[_detect_page_type()] | lang=en
 - "scripts_design_system_rationale_165": "True when a styles.csv row describes itself as dark-first." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L165 | neighbors=[_style_is_dark_primary()] | lang=pt
 - "scripts_design_system_rationale_181": "True when the query explicitly asks for a dark theme." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L181 | neighbors=[_query_wants_dark()] | lang=en
-- "scripts_design_system_rationale_187": "Resolve the mode the rest of the output has to agree with." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L187 | neighbors=[_resolve_color_mode()] | lang=en
 
 ## Instructions
 

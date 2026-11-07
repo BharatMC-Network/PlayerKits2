@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "placeholder_bountyexpansion_bountyexpansion_getversion": ".getVersion()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L37 | neighbors=[BountyExpansion]
 - "placeholder_bountyexpansion_bountyexpansion_persist": ".persist()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L42 | neighbors=[BountyExpansion]
 - "placeholders_comprehensiveplaceholderexpansion_cacheddata_cacheddata": ".CachedData()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1319 | neighbors=[CachedData]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_clearcache": ".clearCache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L755 | neighbors=[ComprehensivePlaceholderExpansion]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "presentation_authpresentationmanager_authpresentationmanager_isdebugsingletile": ".isDebugSingleTile()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L177 | neighbors=[AuthPresentationManager]
 - "presentation_generateauthimages_authscene_authscene": ".AuthScene()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L26 | neighbors=[AuthScene]
 - "presentation_generatediagnosticimage_generatediagnosticimage_main": ".main()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateDiagnosticImage.java:L9 | neighbors=[GenerateDiagnosticImage]
-- "presentation_mappalette_mappalette_matchcolor": ".matchColor()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/MapPalette.java:L20 | neighbors=[MapPalette]
 
 ## Instructions
 

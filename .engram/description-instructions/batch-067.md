@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "assets_graceful_server_test_createhandler": "createHandler()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.test.ts:L9 | neighbors=[graceful-server.test.ts]
 - "assets_graceful_server_test_getport": "getPort()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.test.ts:L40 | neighbors=[graceful-server.test.ts]
 - "authpresentationmanager": "AuthPresentationManager" | kind=code-symbol | neighbors=[BharatLogin]
 - "authstate": "AuthState" | kind=code-symbol | neighbors=[EmbeddedAuthSession]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "command_bountycommand_bountycommand_bountycommand": ".BountyCommand()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L31 | neighbors=[BountyCommand]
 - "command_coinflipcommand_coinflipcommand_coinflipcommand": ".CoinFlipCommand()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/command/CoinFlipCommand.java:L25 | neighbors=[CoinFlipCommand]
 - "command_coinflipcommand_coinflipcommand_ontabcomplete": ".onTabComplete()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/command/CoinFlipCommand.java:L105 | neighbors=[CoinFlipCommand]
-- "command_usercommandrouter_usercommandrouter_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/UserCommandRouter.java:L41 | neighbors=[UserCommandRouter]
 
 ## Instructions
 

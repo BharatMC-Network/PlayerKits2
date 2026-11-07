@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scheduledfuture": "ScheduledFuture" | kind=code-symbol | neighbors=[EmbeddedAuthSession.java, EmbeddedAuthSession]
 - "scheduler_bukkitschedulerimpl_bukkitschedulerimpl_runtask": ".runTask()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/BukkitSchedulerImpl.java:L29 | neighbors=[BukkitSchedulerImpl, .runTaskForEntity()]
 - "scheduler_bukkitschedulerimpl_bukkitschedulerimpl_runtaskforentity": ".runTaskForEntity()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/BukkitSchedulerImpl.java:L34 | neighbors=[BukkitSchedulerImpl, .runTask()]
 - "scheduler_schedulerprovider_schedulerprovider_getscheduler": ".getScheduler()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/SchedulerProvider.java:L17 | neighbors=[SchedulerProvider, .isFolia()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "security_securitymanager_securitymanager_hashapikey": ".hashApiKey()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L78 | neighbors=[SecurityManager, .getInstance()]
 - "service_bountyservice_bountyservice_sameaddress": ".sameAddress()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L347 | neighbors=[BountyService, .checkClaimEligibility()]
 - "service_bountyservice_bountyservice_stats": ".stats()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L152 | neighbors=[BountyService, .safeName()]
-- "service_coinflipmanager_coinflipmanager_replace": ".replace()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L439 | neighbors=[CoinFlipManager, .finish()]
 
 ## Instructions
 

@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "configs_mainconfigmanager_mainconfigmanager_ismysql": ".isMySQL()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L113 | neighbors=[MainConfigManager]
 - "configs_mainconfigmanager_mainconfigmanager_isnewkitdefaultsavemodeoriginal": ".isNewKitDefaultSaveModeOriginal()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L125 | neighbors=[MainConfigManager]
 - "configs_mainconfigmanager_mainconfigmanager_isupdatenotify": ".isUpdateNotify()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L117 | neighbors=[MainConfigManager]
 - "configs_mainconfigmanager_mainconfigmanager_isuseminimessage": ".isUseMiniMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L129 | neighbors=[MainConfigManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_redismanager_redismanager_getsessionexpiryseconds": ".getSessionExpirySeconds()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L293 | neighbors=[RedisManager]
 - "database_redismanager_redismanager_redismanager": ".RedisManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L48 | neighbors=[RedisManager]
 - "database_redismanager_redismanager_setsessionexpiryseconds": ".setSessionExpirySeconds()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L289 | neighbors=[RedisManager]
-- "deluxehubplugin": "DeluxeHubPlugin" | kind=code-symbol | neighbors=[ConfigManager.java]
 
 ## Instructions
 

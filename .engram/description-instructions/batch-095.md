@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_config1205protocoladapter_config1205protocoladapter_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L53 | neighbors=[Config1205ProtocolAdapter]
 - "protocol_config1205protocoladapter_config1205protocoladapter_gettagsresource": ".getTagsResource()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L25 | neighbors=[Config1205ProtocolAdapter]
 - "protocol_config1205protocoladapter_config1205protocoladapter_getupdatetimepacketid": ".getUpdateTimePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1205ProtocolAdapter.java:L129 | neighbors=[Config1205ProtocolAdapter]
 - "protocol_joingamecompatibilitytest_joingamecompatibilitytest_supportedversions": ".supportedVersions()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/JoinGameCompatibilityTest.java:L18 | neighbors=[JoinGameCompatibilityTest]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_modern12111protocoladapter_modern12111protocoladapter_getplayerabilitiespacketid": ".getPlayerAbilitiesPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L48 | neighbors=[Modern12111ProtocolAdapter]
 - "protocol_modern12111protocoladapter_modern12111protocoladapter_getspawnentitypacketid": ".getSpawnEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L124 | neighbors=[Modern12111ProtocolAdapter]
 - "protocol_modern12111protocoladapter_modern12111protocoladapter_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L53 | neighbors=[Modern12111ProtocolAdapter]
-- "protocol_modern12111protocoladapter_modern12111protocoladapter_gettagsresource": ".getTagsResource()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L25 | neighbors=[Modern12111ProtocolAdapter]
 
 ## Instructions
 

@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_authutils_authutils_isofflineuuid": ".isOfflineUuid()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L279 | neighbors=[AuthUtils]
 - "util_authutils_authutils_shutdowncryptopool": ".shutdownCryptoPool()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L43 | neighbors=[AuthUtils]
 - "util_authutils_authutils_stripbedrockprefix": ".stripBedrockPrefix()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L173 | neighbors=[AuthUtils]
 - "util_cancellabletask_cancellabletask_cancelall": ".cancelAll()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/CancellableTask.java:L77 | neighbors=[CancellableTask]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_text_text_text": ".Text()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L11 | neighbors=[Text]
 - "util_threadmanager_threadmanager_runasync": ".runAsync()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L36 | neighbors=[ThreadManager]
 - "util_threadmanager_threadmanager_schedule": ".schedule()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L43 | neighbors=[ThreadManager]
-- "util_threadmanager_threadmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L50 | neighbors=[ThreadManager]
 
 ## Instructions
 

@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "service_coinflipmanager_coinflipmanager_replace": ".replace()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L439 | neighbors=[CoinFlipManager, .finish()]
 - "service_coinflipmanager_coinflipmanager_writeflip": ".writeFlip()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L426 | neighbors=[CoinFlipManager, .saveActiveFlips()]
 - "service_coinflipmanager_joinresult_failed": ".failed()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L485 | neighbors=[.reserveForJoin(), JoinResult]
 - "service_coinflipmanager_joinresult_insufficientfunds": ".insufficientFunds()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L481 | neighbors=[.reserveForJoin(), JoinResult]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_data_contracts_testreasoningcontract_test_every_known_product_generates_a_traceable_landing_pattern": ".test_every_known_product_generates_a_traceable_landing_pattern()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L153 | neighbors=[TestReasoningContract, read_rows()]
 - "tests_test_data_contracts_testreasoningcontract_test_generator_matches_reasoning_exactly_and_defaults_only_for_unknown": ".test_generator_matches_reasoning_exactly_and_defaults_only_for_unknown()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L133 | neighbors=[TestReasoningContract, read_rows()]
 - "tests_test_data_contracts_testreasoningcontract_test_known_product_sets_match_exactly": ".test_known_product_sets_match_exactly()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L88 | neighbors=[TestReasoningContract, read_rows()]
-- "tests_test_data_contracts_testreasoningcontract_test_reasoning_patterns_reference_landing_identities": ".test_reasoning_patterns_reference_landing_identities()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L142 | neighbors=[TestReasoningContract, read_rows()]
 
 ## Instructions
 

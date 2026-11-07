@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_messagesmanager_messagesmanager_settimedays": ".setTimeDays()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L52 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_settimehours": ".setTimeHours()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L44 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_settimeminutes": ".setTimeMinutes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L36 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_settimeseconds": ".setTimeSeconds()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L28 | neighbors=[MessagesManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "messages_backendmessagesender_backendmessagesender_getservername": ".getServerName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L134 | neighbors=[BackendMessageSender]
 - "messages_backendmessagesender_backendmessagesender_isplayeronline": ".isPlayerOnline()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L128 | neighbors=[BackendMessageSender]
 - "messages_backendmessagesender_backendmessagesender_sendtoserver": ".sendToServer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L80 | neighbors=[BackendMessageSender]
-- "messages_messagemanager_messagemanager_addmessage": ".addMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/messages/MessageManager.java:L121 | neighbors=[MessageManager]
 
 ## Instructions
 

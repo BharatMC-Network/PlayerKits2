@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_style_taxonomy_teststyletaxonomy_test_claim_fields_use_controlled_non_guarantee_language": ".test_claim_fields_use_controlled_non_guarantee_language()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L120 | neighbors=[TestStyleTaxonomy]
 - "tests_test_style_taxonomy_teststyletaxonomy_test_curated_state_distribution_is_explicit": ".test_curated_state_distribution_is_explicit()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L30 | neighbors=[TestStyleTaxonomy]
 - "tests_test_style_taxonomy_teststyletaxonomy_test_deprecated_rows_never_appear_in_generic_results": ".test_deprecated_rows_never_appear_in_generic_results()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L64 | neighbors=[TestStyleTaxonomy]
 - "tests_test_style_taxonomy_teststyletaxonomy_test_every_style_name_and_alias_has_a_deterministic_destination": ".test_every_style_name_and_alias_has_a_deterministic_destination()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L39 | neighbors=[TestStyleTaxonomy]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_authutils_authutils_generateconnectionid": ".generateConnectionId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L271 | neighbors=[AuthUtils]
 - "util_authutils_authutils_getbedrockdeviceid": ".getBedrockDeviceId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L256 | neighbors=[AuthUtils]
 - "util_authutils_authutils_getmaskedip": ".getMaskedIP()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L239 | neighbors=[AuthUtils]
-- "util_authutils_authutils_isofflineuuid": ".isOfflineUuid()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L279 | neighbors=[AuthUtils]
 
 ## Instructions
 

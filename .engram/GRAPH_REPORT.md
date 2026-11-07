@@ -1,24 +1,24 @@
 # Graph Report - .  (2026-11-07)
 
 ## Corpus Check
-- Large corpus: 2736 files · ~3,710,422 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.
+- Large corpus: 2736 files · ~3,710,454 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.
 
 ## Summary
-- 4691 nodes · 8564 edges · 432 communities detected
+- 4692 nodes · 8566 edges · 432 communities detected
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 26 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
-- Edge kinds: method: 3139 · calls: 1793 · imports: 1051 · MODIFIES: 901 · references: 545 · contains: 501 · ON_BRANCH: 219 · PARENT_OF: 217 · rationale_for: 71 · implements: 53 · inherits: 45 · uses: 26 · requires_env: 3
+- Edge kinds: method: 3139 · calls: 1793 · imports: 1051 · MODIFIES: 901 · references: 545 · contains: 501 · ON_BRANCH: 220 · PARENT_OF: 218 · rationale_for: 71 · implements: 53 · inherits: 45 · uses: 26 · requires_env: 3
 
 
 ## Input Scope
 - Requested: auto
 - Resolved: committed (source: default-auto)
 - Included files: 2736 · Candidates: 27603
-- Excluded: 4 untracked · 7319 ignored · 9 sensitive · 30 missing committed
+- Excluded: 5 untracked · 7319 ignored · 9 sensitive · 30 missing committed
 - Recommendation: Use --scope all or graphify.yaml inputs.corpus for a knowledge-base folder.
 
 ## Graph Freshness
-- Built from Git commit: `7e5ebad`
+- Built from Git commit: `85079f4`
 - Compare this hash to `git rev-parse HEAD` before trusting freshness-sensitive graph output.
 ## God Nodes (most connected - your core abstractions)
 1. `ConfigManager` - 116 edges
@@ -1008,7 +1008,7 @@ Nodes (5): fs, path, args, openspecDir, changesDir
 
 ### Community 1 - "Community 1"
 Cohesion: 0.04
-Nodes (103): 01912da Update bmc submodule: Generate Redeem Code title, 06ab01c chore(submodule): bump bmc submodule to include heap limit build fix, 0907cde chore: update bmc submodule for 3-tier social notification system, 0a3c249 chore: update bmc submodule for store order automated fulfillment steps, 0bd9921 Fix RoleManagementPage UI sizing and performance lag, 0d9e022 fix(payment-status): update bmc submodule with polling and aligned failure state, 0e4edad chore(submodule): update bmc with simplified PayU topup and quick links, 0eec5ba chore: update bmc submodule (lightweight forum pages) (+95 more)
+Nodes (104): 01912da Update bmc submodule: Generate Redeem Code title, 06ab01c chore(submodule): bump bmc submodule to include heap limit build fix, 0907cde chore: update bmc submodule for 3-tier social notification system, 0a3c249 chore: update bmc submodule for store order automated fulfillment steps, 0bd9921 Fix RoleManagementPage UI sizing and performance lag, 0d9e022 fix(payment-status): update bmc submodule with polling and aligned failure state, 0e4edad chore(submodule): update bmc with simplified PayU topup and quick links, 0eec5ba chore: update bmc submodule (lightweight forum pages) (+96 more)
 
 ### Community 95 - "Community 95"
 Cohesion: 0.26

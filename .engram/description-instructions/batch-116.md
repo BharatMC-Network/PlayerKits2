@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "relational": "Relational" | kind=code-symbol
 - "rematchmanager": "RematchManager" | kind=code-symbol
 - "reportdata": "ReportData" | kind=code-symbol
 - "return": "return" | kind=code-symbol
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "timestamp": "Timestamp" | kind=code-symbol
 - "tpamanager": "TpaManager" | kind=code-symbol
 - "tparequest": "TpaRequest" | kind=code-symbol
-- "versionmigration": "VersionMigration" | kind=code-symbol
 
 ## Instructions
 

@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "ffamanager": "FFAManager" | kind=code-symbol
 - "firmanager": "FirManager" | kind=code-symbol
 - "flightstate": "FlightState" | kind=code-symbol
 - "flymanager": "FlyManager" | kind=code-symbol
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "mapmanager": "MapManager" | kind=code-symbol
 - "matchmakingmanager": "MatchmakingManager" | kind=code-symbol
 - "memberstats": "MemberStats" | kind=code-symbol
-- "messageutil": "MessageUtil" | kind=code-symbol
 
 ## Instructions
 

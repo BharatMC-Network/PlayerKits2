@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_configmanager_configmanager_getmessageprefix": ".getMessagePrefix()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L609 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getofflineplayertimeout": ".getOfflinePlayerTimeout()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L557 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getowneruuid": ".getOwnerUuid()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L545 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getplayerstatecleanupinterval": ".getPlayerStateCleanupInterval()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L608 | neighbors=[ConfigManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_isshowfullmessage": ".isShowFullMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L639 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isvalidateapiresponses": ".isValidateApiResponses()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L585 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isverificationrequiredforingameoperations": ".isVerificationRequiredForIngameOperations()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L669 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_isverificationrequiredforwebstorepurchases": ".isVerificationRequiredForWebStorePurchases()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L678 | neighbors=[ConfigManager]
 
 ## Instructions
 

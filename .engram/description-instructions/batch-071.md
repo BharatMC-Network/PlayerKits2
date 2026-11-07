@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_configmanager_configmanager_isverificationrequiredforwebstorepurchases": ".isVerificationRequiredForWebStorePurchases()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L678 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_iswebsocketenabled": ".isWebSocketEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L613 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_settings": ".settings()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L38 | neighbors=[ConfigManager]
 - "config_pluginconfig_pluginconfig_applyplaceholders": ".applyPlaceholders()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L105 | neighbors=[PluginConfig]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_socialconfig_socialconfig_getmaxfriends": ".getMaxFriends()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L201 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_getmaxmessagelength": ".getMaxMessageLength()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L199 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_getratelimitpersecond": ".getRateLimitPerSecond()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L200 | neighbors=[SocialConfig]
-- "config_socialconfig_socialconfig_getredisbatchsize": ".getRedisBatchSize()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L212 | neighbors=[SocialConfig]
 
 ## Instructions
 

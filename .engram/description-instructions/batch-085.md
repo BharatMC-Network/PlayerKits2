@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "listeners_playerjoinlistener_playerjoinlistener_isapicallallowed": ".isApiCallAllowed()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L72 | neighbors=[PlayerJoinListener]
 - "listeners_playerjoinlistener_playerjoinlistener_onplayerjoin": ".onPlayerJoin()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L34 | neighbors=[PlayerJoinListener]
 - "listeners_playerjoinlistener_playerjoinlistener_onplayerquit": ".onPlayerQuit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L49 | neighbors=[PlayerJoinListener]
 - "listeners_playerjoinlistener_playerjoinlistener_playerjoinlistener": ".PlayerJoinListener()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L28 | neighbors=[PlayerJoinListener]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_inventorymanager_inventorymanager_getkitpositionbykitname": ".getKitPositionByKitName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L395 | neighbors=[InventoryManager]
 - "managers_inventorymanager_inventorymanager_getplayers": ".getPlayers()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L40 | neighbors=[InventoryManager]
 - "managers_inventorymanager_inventorymanager_inventorymanager": ".InventoryManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L34 | neighbors=[InventoryManager]
-- "managers_inventorymanager_inventorymanager_removeinventoryplayer": ".removeInventoryPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L74 | neighbors=[InventoryManager]
 
 ## Instructions
 

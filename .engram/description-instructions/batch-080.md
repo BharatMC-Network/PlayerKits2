@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "inventory_inventoryplayer_inventoryplayer_restoresavedinventorycontents": ".restoreSavedInventoryContents()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L51 | neighbors=[InventoryPlayer]
 - "inventory_inventoryplayer_inventoryplayer_saveinventorycontents": ".saveInventoryContents()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L59 | neighbors=[InventoryPlayer]
 - "inventory_inventoryplayer_inventoryplayer_setinventoryname": ".setInventoryName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L31 | neighbors=[InventoryPlayer]
 - "inventory_inventoryplayer_inventoryplayer_setkitname": ".setKitName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L47 | neighbors=[InventoryPlayer]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititem_kititem_getbookdata": ".getBookData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L215 | neighbors=[KitItem]
 - "item_kititem_kititem_getbookenchants": ".getBookEnchants()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L159 | neighbors=[KitItem]
 - "item_kititem_kititem_getcandestroy": ".getCanDestroy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L183 | neighbors=[KitItem]
-- "item_kititem_kititem_getcanplace": ".getCanPlace()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L191 | neighbors=[KitItem]
 
 ## Instructions
 

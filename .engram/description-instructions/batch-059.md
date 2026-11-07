@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_abstractprotocoladapter_abstractprotocoladapter_getsetslotpacketid": ".getSetSlotPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L724 | neighbors=[AbstractProtocolAdapter, .createSetSlotWrittenBook()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_jsonobjecttonbt": ".jsonObjectToNbt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L980 | neighbors=[AbstractProtocolAdapter, .componentToNbt()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_writenbtcomponent": ".writeNbtComponent()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L543 | neighbors=[AbstractProtocolAdapter, .createOpenScreen()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_writewrittenbooknbt": ".writeWrittenBookNbt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L1019 | neighbors=[AbstractProtocolAdapter, .createSetSlotWrittenBook()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "reentrantlock": "ReentrantLock" | kind=code-symbol | neighbors=[PinataManager.java, PinataManager]
 - "routing_externallimboroutingtest_externallimboroutingtest_createmockplayer": ".createMockPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L73 | neighbors=[ExternalLimboRoutingTest, .setUp()]
 - "routing_externallimboroutingtest_externallimboroutingtest_createmockserver": ".createMockServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L51 | neighbors=[ExternalLimboRoutingTest, .setUp()]
-- "scheduledfuture": "ScheduledFuture" | kind=code-symbol | neighbors=[EmbeddedAuthSession.java, EmbeddedAuthSession]
 
 ## Instructions
 

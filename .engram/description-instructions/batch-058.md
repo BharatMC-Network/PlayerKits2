@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getserveruptime": ".getServerUptime()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L716 | neighbors=[ComprehensivePlaceholderExpansion, .onRequest()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_gettotalplayerswithcoins": ".getTotalPlayersWithCoins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L700 | neighbors=[ComprehensivePlaceholderExpansion, .onRequest()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getversion": ".getVersion()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L61 | neighbors=[ComprehensivePlaceholderExpansion, .onRequest()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_invalidatevotepartycache": ".invalidateVotePartyCache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L762 | neighbors=[ComprehensivePlaceholderExpansion, .triggerBackgroundVotePartyRefresh()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getjoingamepacketid": ".getJoinGamePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L82 | neighbors=[AbstractProtocolAdapter, .fallbackJoinGamePacketId()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getopenbookpacketid": ".getOpenBookPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L742 | neighbors=[AbstractProtocolAdapter, .createOpenBook()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getserverdatapacketid": ".getServerDataPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L1059 | neighbors=[AbstractProtocolAdapter, .createServerData()]
-- "protocol_abstractprotocoladapter_abstractprotocoladapter_getsetslotpacketid": ".getSetSlotPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L724 | neighbors=[AbstractProtocolAdapter, .createSetSlotWrittenBook()]
 
 ## Instructions
 

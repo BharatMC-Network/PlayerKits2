@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L51 | neighbors=[KitItemCustomModelComponentData]
 - "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_getcolors": ".getColors()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L27 | neighbors=[KitItemCustomModelComponentData]
 - "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_getflags": ".getFlags()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L19 | neighbors=[KitItemCustomModelComponentData]
 - "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_getfloats": ".getFloats()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L35 | neighbors=[KitItemCustomModelComponentData]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititemskulldata_kititemskulldata_settexture": ".setTexture()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L23 | neighbors=[KitItemSkullData]
 - "item_kititemtrimdata_kititemtrimdata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L29 | neighbors=[KitItemTrimData]
 - "item_kititemtrimdata_kititemtrimdata_getmaterial": ".getMaterial()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L21 | neighbors=[KitItemTrimData]
-- "item_kititemtrimdata_kititemtrimdata_getpattern": ".getPattern()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L13 | neighbors=[KitItemTrimData]
 
 ## Instructions
 

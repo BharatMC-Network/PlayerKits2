@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "joinstate": "JoinState" | kind=code-symbol | neighbors=[JoinResult]
 - "jsonobjectbuilder": "JsonObjectBuilder" | kind=code-symbol | neighbors=[MetricsBase]
 - "keyfactory": "KeyFactory" | kind=code-symbol | neighbors=[ECDHKeyManager]
 - "keypair": "KeyPair" | kind=code-symbol | neighbors=[ECDHKeyManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "listeners_playerconnectionlistener_playerconnectionlistener_onpostlogin": ".onPostLogin()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/listeners/PlayerConnectionListener.java:L60 | neighbors=[PlayerConnectionListener]
 - "listeners_playerconnectionlistener_playerconnectionlistener_onserverswitch": ".onServerSwitch()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/listeners/PlayerConnectionListener.java:L126 | neighbors=[PlayerConnectionListener]
 - "listeners_playerconnectionlistener_playerconnectionlistener_playerconnectionlistener": ".PlayerConnectionListener()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/listeners/PlayerConnectionListener.java:L48 | neighbors=[PlayerConnectionListener]
-- "listeners_playerjoinlistener_playerjoinlistener_isapicallallowed": ".isApiCallAllowed()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L72 | neighbors=[PlayerJoinListener]
 
 ## Instructions
 

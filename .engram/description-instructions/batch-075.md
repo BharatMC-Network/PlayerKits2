@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "edit_inventoryeditmanager_inventoryeditmanager_getplayers": ".getPlayers()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L66 | neighbors=[InventoryEditManager]
 - "edit_inventoryeditmanager_inventoryeditmanager_inventoryeditmanager": ".InventoryEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L31 | neighbors=[InventoryEditManager]
 - "edit_inventoryeditpositionmanager_inventoryeditpositionmanager_inventoryeditpositionmanager": ".InventoryEditPositionManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditPositionManager.java:L32 | neighbors=[InventoryEditPositionManager]
 - "edit_inventoryeditrequirementsmanager_inventoryeditrequirementsmanager_inventoryeditrequirementsmanager": ".InventoryEditRequirementsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditRequirementsManager.java:L23 | neighbors=[InventoryEditRequirementsManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthsession_embeddedauthsession_setcachedauthdetails": ".setCachedAuthDetails()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L146 | neighbors=[EmbeddedAuthSession]
 - "embedded_embeddedauthsession_embeddedauthsession_setcachedhas2fa": ".setCachedHas2fa()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L145 | neighbors=[EmbeddedAuthSession]
 - "embedded_embeddedauthsession_embeddedauthsession_setcachedregistered": ".setCachedRegistered()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L143 | neighbors=[EmbeddedAuthSession]
-- "embedded_embeddedauthsession_embeddedauthsession_updatepresentation": ".updatePresentation()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L1209 | neighbors=[EmbeddedAuthSession]
 
 ## Instructions
 

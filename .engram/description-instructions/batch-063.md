@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_debuglogger_debuglogger_lifecycle": ".lifecycle()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L477 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_loganalytics": ".logAnalytics()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L262 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_logbusiness": ".logBusiness()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L250 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_logcache": ".logCache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L170 | neighbors=[DebugLogger, .info()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_redisnumberutils": "RedisNumberUtils.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedisNumberUtils.java:L1 | neighbors=[f95cf5d feat(social): shared redis conn…, RedisNumberUtils]
 - "util_redisnumberutils_redisnumberutils": "RedisNumberUtils" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedisNumberUtils.java:L3 | neighbors=[RedisNumberUtils.java, .toLong()]
 - "util_scheduler_scheduler_runtask": ".runTask()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L32 | neighbors=[Scheduler, .runTaskForEntity()]
-- "util_scheduler_scheduler_runtaskforentity": ".runTaskForEntity()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L92 | neighbors=[Scheduler, .runTask()]
 
 ## Instructions
 

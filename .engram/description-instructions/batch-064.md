@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_scheduler_scheduler_runtaskforentity": ".runTaskForEntity()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L92 | neighbors=[Scheduler, .runTask()]
 - "util_text_text_color": ".color()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L14 | neighbors=[Text, .strip()]
 - "util_text_text_strip": ".strip()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L18 | neighbors=[Text, .color()]
 - "utils_actionutils_actionutils_getsoundbyname": ".getSoundByName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L57 | neighbors=[ActionUtils, .playSound()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "versions_nmsmanager_nmsmanager_nmsmanager": ".NMSManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L20 | neighbors=[NMSManager, .serverVersionGreaterEqualThan()]
 - "versions_nmsmanager_nmsmanager_setattributes": ".setAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L354 | neighbors=[NMSManager, .getNBTCompound()]
 - "versions_nmsmanager_nmsmanager_setnbt": ".setNBT()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L269 | neighbors=[NMSManager, .getNBTCompound()]
-- "voteremindermanager": "VoteReminderManager" | kind=code-symbol | neighbors=[BharatSync, BharatMCVoteVelocity]
 
 ## Instructions
 

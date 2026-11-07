@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "versionmigration": "VersionMigration" | kind=code-symbol
 - "visualmanager": "VisualManager" | kind=code-symbol
 - "votemodule": "VoteModule" | kind=code-symbol
 - "wandmanager": "WandManager" | kind=code-symbol

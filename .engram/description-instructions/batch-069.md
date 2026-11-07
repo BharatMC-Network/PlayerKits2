@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_msgcommand_msgcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MsgCommand.java:L33 | neighbors=[MsgCommand]
 - "commands_profilecommand_profilecommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ProfileCommand.java:L16 | neighbors=[ProfileCommand]
 - "commands_profilecommand_profilecommand_leg": ".leg()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ProfileCommand.java:L55 | neighbors=[ProfileCommand]
 - "commands_profilecommand_profilecommand_profilecommand": ".ProfileCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ProfileCommand.java:L14 | neighbors=[ProfileCommand]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_getmaxofflinejobs": ".getMaxOfflineJobs()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L561 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getmaxreminders": ".getMaxReminders()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L655 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getmaxretryattempts": ".getMaxRetryAttempts()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L581 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getmessageprefix": ".getMessagePrefix()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L609 | neighbors=[ConfigManager]
 
 ## Instructions
 

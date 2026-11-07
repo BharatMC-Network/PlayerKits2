@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "verify_pkinventorydefaultnotexistserror_pkinventorydefaultnotexistserror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryDefaultNotExistsError.java:L18 | neighbors=[PKInventoryDefaultNotExistsError]
 - "verify_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror": ".PKInventoryInvalidKitError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidKitError.java:L15 | neighbors=[PKInventoryInvalidKitError]
 - "verify_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidKitError.java:L22 | neighbors=[PKInventoryInvalidKitError]
 - "verify_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror": ".PKInventoryInvalidSlotError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidSlotError.java:L15 | neighbors=[PKInventoryInvalidSlotError]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "basemenu": "BaseMenu" | kind=code-symbol
 - "bharatpolice": "BharatPolice" | kind=code-symbol
 - "blackmarketitem": "BlackMarketItem" | kind=code-symbol
-- "blackmarketmanager": "BlackMarketManager" | kind=code-symbol
 
 ## Instructions
 

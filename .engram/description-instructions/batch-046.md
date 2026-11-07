@@ -24,6 +24,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_bmccommand_bmccommand_handleunlinkkitcommand": ".handleUnlinkKitCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1699 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handlevotecommand": ".handleVoteCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L711 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_ontabcomplete": ".onTabComplete()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1495 | neighbors=[BMCCommand, .hasAdminAccess()]
 - "commands_bmccommand_bmccommand_parsebalancefromresponse": ".parseBalanceFromResponse()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L958 | neighbors=[BMCCommand, .notifyPlayerCoinChange()]
@@ -55,7 +56,7 @@ one-sentence description — no prose, no markdown fences.
 - "commands_statuscommand_statuscommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L16 | neighbors=[StatusCommand, .sendHelp()]
 - "commands_statuscommand_statuscommand_sendhelp": ".sendHelp()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L49 | neighbors=[StatusCommand, .execute()]
 - "commandvalidator": "CommandValidator" | kind=code-symbol | neighbors=[CommandJobManager.java, CommandJobManager]
-- "commit:repo:github.com/brdshado/BharatMC@7e5ebadb8041ba125ec638cf7bd4fbe1c318ad93": "7e5ebad chore: update bmc submodule with creator vanity coupon fix" | kind=Commit | source=git | neighbors=[0f3e0d7 chore: update bmc submodule wit…, BharatMC]
+- "commit:repo:github.com/brdshado/BharatMC@85079f46d11c23fd2c08d9634661d4d8fb30438c": "85079f4 chore: update bmc submodule with creator vanity coupon UX and validation" | kind=Commit | source=git | neighbors=[7e5ebad chore: update bmc submodule wit…, BharatMC]
 - "commit:repo:github.com/brdshado/BharatMC@a7f86cd62b15b749d9c3efcd88718e8e359399f5": "a7f86cd Permanent backup of BharatMC V5.0" | kind=Commit | source=git | neighbors=[core-split, 20388cb fix: add SchedulerUtil.BCTask n…]
 - "commit:repo:github.com/brdshado/BharatMC@acb3f8769e34307cb9a28863ce588e0a3c3bbc48": "acb3f87 feat(core): fix Bedrock forms, Caffeine cache, vote/store configs separ…" | kind=Commit | source=git | neighbors=[core-split, db7a43a fix(core): migrate to native pr…]
 - "config_configkeys_configkeys": "ConfigKeys" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigKeys.java:L3 | neighbors=[ConfigKeys.java, .ConfigKeys()]
@@ -63,7 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_compareversions": ".compareVersions()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L292 | neighbors=[ConfigManager, .checkConfigVersion()]
 - "config_configmanager_configmanager_copydefaultconfigfromresources": ".copyDefaultConfigFromResources()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L289 | neighbors=[ConfigManager, .loadConfig()]
 - "config_configmanager_configmanager_findendofsection": ".findEndOfSection()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L1068 | neighbors=[ConfigManager, .autoMerge()]
-- "config_configmanager_configmanager_getadminusers": ".getAdminUsers()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L934 | neighbors=[ConfigManager, .getCoinsConfig()]
 
 ## Instructions
 

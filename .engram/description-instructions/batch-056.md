@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "messages_backendmessagesender_backendmessagesender_sendmessagestoallonlineplayers": ".sendMessagesToAllOnlinePlayers()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L169 | neighbors=[BackendMessageSender, .sendMessageToAllOnlinePlayers()]
 - "messages_backendmessagesender_backendmessagesender_sendmessagestoallonlineplayersdelayed": ".sendMessagesToAllOnlinePlayersDelayed()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L185 | neighbors=[BackendMessageSender, .sendMessageToAllOnlinePlayers()]
 - "messages_backendmessagesender_backendmessagesender_sendmessageswithdelay": ".sendMessagesWithDelay()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L149 | neighbors=[BackendMessageSender, .sendMessage()]
 - "messages_backendmessagesender_backendmessagesender_sendmessagetoallonlineplayersdelayed": ".sendMessageToAllOnlinePlayersDelayed()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L178 | neighbors=[BackendMessageSender, .sendMessageToAllOnlinePlayers()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_kit_kit_isautoarmor": ".isAutoArmor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L96 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_isclearinventory": ".isClearInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L168 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_isonetime": ".isOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L104 | neighbors=[Kit, .setDefaults()]
-- "model_kit_kit_ispermissionrequired": ".isPermissionRequired()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L56 | neighbors=[Kit, .setDefaults()]
 
 ## Instructions
 

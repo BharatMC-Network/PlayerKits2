@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_inventorymanager_inventorymanager_setitemactions": ".setItemActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L141 | neighbors=[InventoryManager, .openInventory()]
 - "managers_inventorymanager_inventorymanager_setkit": ".setKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L296 | neighbors=[InventoryManager, .openInventory()]
 - "managers_inventorymanager_inventorymanager_setkitpreviewitems": ".setKitPreviewItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L157 | neighbors=[InventoryManager, .openInventory()]
 - "managers_inventoryrequirementsmanager_inventoryrequirementsmanager_configurerequirementsitem": ".configureRequirementsItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryRequirementsManager.java:L28 | neighbors=[InventoryRequirementsManager, .replaceRequirementsMessageVariable()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "messages_backendmessagesender_backendmessagesender_senddelayedmessage": ".sendDelayedMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L93 | neighbors=[BackendMessageSender, .sendMessage()]
 - "messages_backendmessagesender_backendmessagesender_senddelayedmessages": ".sendDelayedMessages()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L98 | neighbors=[BackendMessageSender, .sendMessage()]
 - "messages_backendmessagesender_backendmessagesender_sendmessages": ".sendMessages()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L52 | neighbors=[BackendMessageSender, .sendMessage()]
-- "messages_backendmessagesender_backendmessagesender_sendmessagestoallonlineplayers": ".sendMessagesToAllOnlinePlayers()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L169 | neighbors=[BackendMessageSender, .sendMessageToAllOnlinePlayers()]
 
 ## Instructions
 

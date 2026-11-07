@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_inventorymanager_inventorymanager_removeinventoryplayer": ".removeInventoryPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L74 | neighbors=[InventoryManager]
 - "managers_inventorymanager_inventorymanager_removekitfrominventory": ".removeKitFromInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L406 | neighbors=[InventoryManager]
 - "managers_inventorymanager_inventorymanager_setinventories": ".setInventories()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L52 | neighbors=[InventoryManager]
 - "managers_inventoryrequirementsmanager_inventoryrequirementsmanager_inventoryrequirementsmanager": ".InventoryRequirementsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryRequirementsManager.java:L23 | neighbors=[InventoryRequirementsManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_messagesmanager_messagesmanager_setprefix": ".setPrefix()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L60 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_setrequirementsmessagestatussymbolfalse": ".setRequirementsMessageStatusSymbolFalse()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L76 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_setrequirementsmessagestatussymboltrue": ".setRequirementsMessageStatusSymbolTrue()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L68 | neighbors=[MessagesManager]
-- "managers_messagesmanager_messagesmanager_settimedays": ".setTimeDays()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L52 | neighbors=[MessagesManager]
 
 ## Instructions
 

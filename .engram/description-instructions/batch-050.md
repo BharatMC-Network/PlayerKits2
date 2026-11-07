@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "dependencies_metrics_metrics_metrics": ".Metrics()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L77 | neighbors=[Metrics, .toString()]
 - "dependencies_metrics_metricsbase_checkrelocation": ".checkRelocation()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L398 | neighbors=[MetricsBase, .MetricsBase()]
 - "dependencies_metrics_metricsbase_compress": ".compress()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L423 | neighbors=[MetricsBase, .sendData()]
 - "donation_donationmanager_donationmanager_processdonationfromjson": ".processDonationFromJson()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/donation/DonationManager.java:L99 | neighbors=[DonationManager, .processDonation()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L94 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
 - "embedded_embeddedauthserver_embeddedauthserver_isactive": ".isActive()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L124 | neighbors=[EmbeddedAuthServer, .start()]
 - "embedded_embeddedauthserver_embeddedauthserver_start": ".start()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L57 | neighbors=[EmbeddedAuthServer, .isActive()]
-- "embedded_embeddedauthsession_embeddedauthsession_cancelkeepalive": ".cancelKeepAlive()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L952 | neighbors=[EmbeddedAuthSession, .channelInactive()]
 
 ## Instructions
 

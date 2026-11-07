@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "presentation_mappalette_mappalette_matchcolor": ".matchColor()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/MapPalette.java:L20 | neighbors=[MapPalette]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_abstractprotocoladapter": ".AbstractProtocolAdapter()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L28 | neighbors=[AbstractProtocolAdapter]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_createplayerabilities": ".createPlayerAbilities()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L94 | neighbors=[AbstractProtocolAdapter]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_createspawnposition": ".createSpawnPosition()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L103 | neighbors=[AbstractProtocolAdapter]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_config1202protocoladapter_config1202protocoladapter_config1202protocoladapter": ".Config1202ProtocolAdapter()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1202ProtocolAdapter.java:L13 | neighbors=[Config1202ProtocolAdapter]
 - "protocol_config1202protocoladapter_config1202protocoladapter_createjoingame": ".createJoinGame()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1202ProtocolAdapter.java:L72 | neighbors=[Config1202ProtocolAdapter]
 - "protocol_config1202protocoladapter_config1202protocoladapter_fallbackjoingamepacketid": ".fallbackJoinGamePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1202ProtocolAdapter.java:L27 | neighbors=[Config1202ProtocolAdapter]
-- "protocol_config1202protocoladapter_config1202protocoladapter_getcenterchunkpacketid": ".getCenterChunkPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1202ProtocolAdapter.java:L52 | neighbors=[Config1202ProtocolAdapter]
 
 ## Instructions
 

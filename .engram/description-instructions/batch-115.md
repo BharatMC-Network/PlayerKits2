@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "messageutil": "MessageUtil" | kind=code-symbol
 - "messaging": "messaging" | kind=code-symbol
 - "migrationfunction": "MigrationFunction" | kind=code-symbol
 - "milestonetier": "MilestoneTier" | kind=code-symbol
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "queueentry": "QueueEntry" | kind=code-symbol
 - "queuemanager": "QueueManager" | kind=code-symbol
 - "rankingmanager": "RankingManager" | kind=code-symbol
-- "relational": "Relational" | kind=code-symbol
 
 ## Instructions
 

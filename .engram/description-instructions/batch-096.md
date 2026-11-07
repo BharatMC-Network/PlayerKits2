@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_modern12111protocoladapter_modern12111protocoladapter_gettagsresource": ".getTagsResource()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L25 | neighbors=[Modern12111ProtocolAdapter]
 - "protocol_modern12111protocoladapter_modern12111protocoladapter_getupdatetimepacketid": ".getUpdateTimePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L138 | neighbors=[Modern12111ProtocolAdapter]
 - "protocol_modern12111protocoladapter_modern12111protocoladapter_modern12111protocoladapter": ".Modern12111ProtocolAdapter()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern12111ProtocolAdapter.java:L13 | neighbors=[Modern12111ProtocolAdapter]
 - "protocol_modern1212protocoladapter_modern1212protocoladapter_createjoingame": ".createJoinGame()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern1212ProtocolAdapter.java:L98 | neighbors=[Modern1212ProtocolAdapter]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getcodecresource": ".getCodecResource()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L25 | neighbors=[Modern26xProtocolAdapter]
 - "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getconfirmteleportationpacketid": ".getConfirmTeleportationPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L177 | neighbors=[Modern26xProtocolAdapter]
 - "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getitemframeentitytypeid": ".getItemFrameEntityTypeId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L147 | neighbors=[Modern26xProtocolAdapter]
-- "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getspawnentitypacketid": ".getSpawnEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L137 | neighbors=[Modern26xProtocolAdapter]
 
 ## Instructions
 

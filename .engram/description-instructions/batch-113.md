@@ -24,6 +24,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "blackmarketmanager": "BlackMarketManager" | kind=code-symbol
 - "blockface": "BlockFace" | kind=code-symbol
 - "bmcorders": "BMCOrders" | kind=code-symbol
 - "bmctoolsplugin": "BMCToolsPlugin" | kind=code-symbol
@@ -63,7 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "event": "Event" | kind=code-symbol
 - "expirationtracker": "ExpirationTracker" | kind=code-symbol
 - "fastboard": "FastBoard" | kind=code-symbol
-- "ffamanager": "FFAManager" | kind=code-symbol
 
 ## Instructions
 

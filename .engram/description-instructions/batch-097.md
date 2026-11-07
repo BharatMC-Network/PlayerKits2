@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getspawnentitypacketid": ".getSpawnEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L137 | neighbors=[Modern26xProtocolAdapter]
 - "protocol_modern26xprotocoladapter_modern26xprotocoladapter_gettagsresource": ".getTagsResource()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L33 | neighbors=[Modern26xProtocolAdapter]
 - "protocol_modern26xprotocoladapter_modern26xprotocoladapter_modern26xprotocoladapter": ".Modern26xProtocolAdapter()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L13 | neighbors=[Modern26xProtocolAdapter]
 - "protocol_preconfigprotocoladapter_preconfigprotocoladapter_fallbackjoingamepacketid": ".fallbackJoinGamePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L51 | neighbors=[PreConfigProtocolAdapter]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_protocoladapter_protocoladapter_getchunkbatchfinishedpacketid": ".getChunkBatchFinishedPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L158 | neighbors=[ProtocolAdapter]
 - "protocol_protocoladapter_protocoladapter_getchunkbatchreceivedpacketid": ".getChunkBatchReceivedPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L186 | neighbors=[ProtocolAdapter]
 - "protocol_protocoladapter_protocoladapter_getchunkbatchstartpacketid": ".getChunkBatchStartPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L151 | neighbors=[ProtocolAdapter]
-- "protocol_protocoladapter_protocoladapter_getcodecresource": ".getCodecResource()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L47 | neighbors=[ProtocolAdapter]
 
 ## Instructions
 

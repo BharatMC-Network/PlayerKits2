@@ -16,3 +16,10 @@
 - **ALL Minecraft/Velocity plugin JARs must ONLY be compiled locally** on the local developer machine or via GitHub Actions.
 - Build artifacts MUST strictly be saved into: `D:\BharatMC\BharatMC V5.0\build_artifacts\`.
 - **NEVER** attempt to scp, copy, or deploy plugin JARs to any remote server or VPS. Proxy and game JAR deployment is STRICTLY the user's manual responsibility.
+
+
+## Rule: Database-Only Remote Host
+- The remote server (`157.15.98.189`) is **STRICTLY for databases / isolated services** (MongoDB, Redis, etc.).
+- There are **NO Minecraft game servers or proxies** hosted or running on that machine.
+- NEVER search for Minecraft server directories, plugins directories, or server configs on that machine.
+- NEVER attempt to inspect or run game server processes there.
