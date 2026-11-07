@@ -4,7 +4,6 @@ import com.velocitypowered.api.command.SimpleCommand;
 import com.velocitypowered.api.proxy.Player;
 import net.bharatmc.social.BharatMCSocial;
 import java.util.*;
-import java.util.stream.Collectors;
 
 /** /msg <player> <message> — Aliases: /pm /dm /tell /w */
 public class MsgCommand implements SimpleCommand {
@@ -35,7 +34,8 @@ public class MsgCommand implements SimpleCommand {
     public List<String> suggest(Invocation invocation) {
         if (invocation.arguments().length <= 1) {
             String partial = invocation.arguments().length == 1 ? invocation.arguments()[0] : "";
-            return plugin.getPlayerCacheManager().getSuggestions(partial);
+            Player requester = invocation.source() instanceof Player p ? p : null;
+            return plugin.getPlayerCacheManager().getPrioritizedSuggestions(requester, partial);
         }
         return List.of();
     }
