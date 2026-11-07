@@ -24,11 +24,15 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_mailcommand_mailcommand_sendhelp": ".sendHelp()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L116 | neighbors=[MailCommand, .execute()]
+- "commands_socialcommand_socialcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/SocialCommand.java:L15 | neighbors=[SocialCommand, .hasPermission()]
+- "commands_socialcommand_socialcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/SocialCommand.java:L53 | neighbors=[SocialCommand, .hasPermission()]
+- "commands_statuscommand_statuscommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L16 | neighbors=[StatusCommand, .sendHelp()]
 - "commands_statuscommand_statuscommand_sendhelp": ".sendHelp()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L49 | neighbors=[StatusCommand, .execute()]
 - "commandvalidator": "CommandValidator" | kind=code-symbol | neighbors=[CommandJobManager.java, CommandJobManager]
+- "commit:repo:github.com/brdshado/BharatMC@4a083ee9d36ce7c093399dac891168b198f25c4f": "4a083ee chore(submodules): update Bharat-core submodule pointer to d1521f5" | kind=Commit | source=git | neighbors=[BharatMC, f6f11de chore(submodules): update Bhara…]
 - "commit:repo:github.com/brdshado/BharatMC@a7f86cd62b15b749d9c3efcd88718e8e359399f5": "a7f86cd Permanent backup of BharatMC V5.0" | kind=Commit | source=git | neighbors=[core-split, 20388cb fix: add SchedulerUtil.BCTask n…]
 - "commit:repo:github.com/brdshado/BharatMC@acb3f8769e34307cb9a28863ce588e0a3c3bbc48": "acb3f87 feat(core): fix Bedrock forms, Caffeine cache, vote/store configs separ…" | kind=Commit | source=git | neighbors=[core-split, db7a43a fix(core): migrate to native pr…]
-- "commit:repo:github.com/brdshado/BharatMC@b60b16edbaec1c1d0b80a60e9bcb7a42b9676bd1": "b60b16e chore(submodules): update BMC-Orders, BMCCoinFlip, and BMC-Auction with…" | kind=Commit | source=git | neighbors=[941c992 chore(submodules): update Bhara…, BharatMC]
 - "config_configkeys_configkeys": "ConfigKeys" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigKeys.java:L3 | neighbors=[ConfigKeys.java, .ConfigKeys()]
 - "config_configmanager_configmanager_cleanconfigvalue": ".cleanConfigValue()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L338 | neighbors=[ConfigManager, .loadConfigFile()]
 - "config_configmanager_configmanager_compareversions": ".compareVersions()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L292 | neighbors=[ConfigManager, .checkConfigVersion()]
@@ -60,10 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_load": ".load()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L22 | neighbors=[ConfigManager, .saveResource()]
 - "config_configmanager_configmanager_message": ".message()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L45 | neighbors=[ConfigManager, .prefix()]
 - "config_configmanager_configmanager_migrateconfig": ".migrateConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L313 | neighbors=[ConfigManager, .checkConfigVersion()]
-- "config_configmanager_configmanager_prefix": ".prefix()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L41 | neighbors=[ConfigManager, .message()]
-- "config_configmanager_configmanager_reloadcoinsconfig": ".reloadCoinsConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L792 | neighbors=[ConfigManager, .loadCoinsConfig()]
-- "config_configmanager_configmanager_reloadverificationconfig": ".reloadVerificationConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L785 | neighbors=[ConfigManager, .loadVerificationConfig()]
-- "config_configmanager_configmanager_resolveenvironmentvariables": ".resolveEnvironmentVariables()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L468 | neighbors=[ConfigManager, .loadConfig()]
 
 ## Instructions
 

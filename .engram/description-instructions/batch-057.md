@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_commonconfig_commonconfig_getpath": ".getPath()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L30 | neighbors=[CommonConfig, .registerConfig()]
+- "model_commonconfig_commonconfig_registerconfig": ".registerConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L34 | neighbors=[CommonConfig, .getPath()]
+- "model_commonconfig_commonconfig_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L85 | neighbors=[CommonConfig, .getConfig()]
+- "model_kit_kit_getclaimactions": ".getClaimActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L112 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_getcooldown": ".getCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L47 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_getdisplayitemcooldown": ".getDisplayItemCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L88 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_getdisplayitemdefault": ".getDisplayItemDefault()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L72 | neighbors=[Kit, .setDefaults()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "pinata_pinataconfigmanager_pinataconfigmanager_getradius": ".getRadius()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L59 | neighbors=[PinataConfigManager, .getConfig()]
 - "pinata_pinataconfigmanager_pinataconfigmanager_getscrollcolor": ".getScrollColor()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L145 | neighbors=[PinataConfigManager, .getConfig()]
 - "pinata_pinataconfigmanager_pinataconfigmanager_getscrollname": ".getScrollName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L141 | neighbors=[PinataConfigManager, .getConfig()]
-- "pinata_pinataconfigmanager_pinataconfigmanager_getspawnbroadcastmessage": ".getSpawnBroadcastMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L116 | neighbors=[PinataConfigManager, .getConfig()]
-- "pinata_pinataconfigmanager_pinataconfigmanager_savedefaultconfig": ".saveDefaultConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L40 | neighbors=[PinataConfigManager, .PinataConfigManager()]
-- "pinata_pinatamanager_pinatamanager_givecash": ".giveCash()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L415 | neighbors=[PinataManager, .processHit()]
-- "pinata_pinatamanager_pinatamanager_givecoins": ".giveCoins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L443 | neighbors=[PinataManager, .processHit()]
 
 ## Instructions
 

@@ -24,6 +24,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commit:repo:github.com/brdshado/BharatMC@f376b170dc2a7d7256fb1a30a1c63c19695477e8": "f376b17 chore(submodule): update bmc reference to b835b889" | kind=Commit | source=git | neighbors=[31ae42e chore(BharatMC V5.0): automated…, BharatMC, 3dddfc8 chore(submodule): update bmc re…]
+- "commit:repo:github.com/brdshado/BharatMC@f6f11dee2d3bb25941748ef0e553f9ad3f9bd655": "f6f11de chore(submodules): update Bharat-core submodule pointer to f71bfdb" | kind=Commit | source=git | neighbors=[e6d9d75 update bmc submodule with Globa…, BharatMC, 4a083ee chore(submodules): update Bhara…]
+- "commit:repo:github.com/brdshado/BharatMC@f78cb0e2846c1ca67d07729808ab4b06e4cf3808": "f78cb0e fix(store): separate prepaid topup orders from minecraft fulfillment an…" | kind=Commit | source=git | neighbors=[4904b30 chore: update bmc submodule to …, BharatMC, b694478 fix(redeem): enforce strict 16-…]
+- "commit:repo:github.com/brdshado/BharatMC@fae307c7ef292ab7da5f871ae7c26ef637a914ae": "fae307c chore(submodules): update Bharat-core, BharatHub, and Bmc-Orders refere…" | kind=Commit | source=git | neighbors=[4fbd2f4 refactor(antiexploit): update B…, BharatMC, 6b66196 chore(submodules): update Bhara…]
 - "commit:repo:github.com/brdshado/BharatMC@fbbca45823a036cd1d5ae094839d0000ae957b3f": "fbbca45 chore: update bmc submodule with logged-in cart fixes" | kind=Commit | source=git | neighbors=[b404a0a chore: update bmc submodule wit…, BharatMC, 56d68d5 chore: update bmc submodule wit…]
 - "commit:repo:github.com/brdshado/BharatMC@fbf144d9fdce495ced3fab1811afd62e8cdc3bee": "fbf144d feat: link bmc submodule with dynamic redis donation broadcaster" | kind=Commit | source=git | neighbors=[583a62a chore: update bmc submodule poi…, BharatMC, f0d45cb fix: update bmc submodule point…]
 - "commit:repo:github.com/brdshado/BharatMC@ffb4117d1d0ea8556f588f111cf77da4eb3aabc1": "ffb4117 chore: update bmc submodule for lightweight profile & social performanc…" | kind=Commit | source=git | neighbors=[deca894 chore: update bmc submodule for…, BharatMC, 519cfa8 chore: update bmc submodule (fo…]
@@ -60,10 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_databasemanager_databasemanager_addblacklist": ".addBlacklist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1445 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_addipwhitelist": ".addIpWhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1248 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_addvpnwhitelist": ".addVpnWhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1342 | neighbors=[DatabaseManager, .err(), .getConnection()]
-- "database_databasemanager_databasemanager_cleanupbedrockduplicates": ".cleanupBedrockDuplicates()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L972 | neighbors=[DatabaseManager, .err(), .getConnection()]
-- "database_databasemanager_databasemanager_connect": ".connect()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L35 | neighbors=[DatabaseManager, .migrate(), .getConnection()]
-- "database_databasemanager_databasemanager_dailymission": ".dailyMission()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L354 | neighbors=[DatabaseManager, .connection(), .saveDailyMission()]
-- "database_databasemanager_databasemanager_databasemanager": ".DatabaseManager()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L31 | neighbors=[DatabaseManager, .initializeTables(), .setPassword()]
 
 ## Instructions
 

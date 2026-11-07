@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "utils_inventoryitem_inventoryitem_inventoryitem": ".InventoryItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L22 | neighbors=[InventoryItem]
+- "utils_inventoryitem_inventoryitem_lore": ".lore()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L45 | neighbors=[InventoryItem]
+- "utils_inventoryitem_inventoryitem_name": ".name()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L40 | neighbors=[InventoryItem]
+- "utils_inventoryitem_inventoryitem_ready": ".ready()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L69 | neighbors=[InventoryItem]
 - "utils_inventoryitem_inventoryitem_setskull": ".setSkull()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L61 | neighbors=[InventoryItem]
 - "utils_inventoryutils_inventoryutils_gettopinventory": ".getTopInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryUtils.java:L21 | neighbors=[InventoryUtils]
 - "utils_itemutils_itemutils_createitemfromid": ".createItemFromID()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L46 | neighbors=[ItemUtils]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "utils_minimessageutils_minimessageutils_title": ".title()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L34 | neighbors=[MiniMessageUtils]
 - "utils_otherutils_otherutils_addrangetolist": ".addRangeToList()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L97 | neighbors=[OtherUtils]
 - "utils_otherutils_otherutils_getfireworkcolorfromname": ".getFireworkColorFromName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L74 | neighbors=[OtherUtils]
-- "utils_otherutils_otherutils_gettime": ".getTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L40 | neighbors=[OtherUtils]
-- "utils_otherutils_otherutils_islegacy": ".isLegacy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L22 | neighbors=[OtherUtils]
-- "utils_otherutils_otherutils_isnew": ".isNew()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L14 | neighbors=[OtherUtils]
-- "utils_otherutils_otherutils_istrimnew": ".isTrimNew()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L31 | neighbors=[OtherUtils]
 
 ## Instructions
 

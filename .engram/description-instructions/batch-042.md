@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_relevance_evaluator_testfixturevalidation_valid_fixture": ".valid_fixture()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L48 | neighbors=[TestFixtureValidation, .test_rejects_bad_count_duplicate_id_an…, .test_valid_schema()]
+- "tests_test_skill_script_paths_resolve": "resolve()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L49 | neighbors=[test_skill_script_paths.py, Return (target, None) for a skill-relat…, .test_every_shipped_markdown_invocation…]
+- "tests_test_skill_script_paths_skillscriptpathstest_test_every_shipped_markdown_invocation_resolves_from_the_skill_directory": ".test_every_shipped_markdown_invocation_resolves_from_the_skill_directory()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L66 | neighbors=[SkillScriptPathsTest, resolve(), shipped_invocations()]
+- "tests_test_style_taxonomy": "test_style_taxonomy.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, read_rows(), TestStyleTaxonomy]
 - "tests_test_text_layout_resilience_testtextlayoutretrieval": "TestTextLayoutRetrieval" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L41 | neighbors=[test_text_layout_resilience.py, .test_locked_queries_return_the_canonic…, .test_tailwind_query_returns_compact_la…]
 - "tests_test_web_stack_freshness": "test_web_stack_freshness.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, _rows(), TestWebStackFreshness]
 - "titles_titleapi_titleapi_getnmsclass": ".getNMSClass()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/titles/TitleAPI.java:L27 | neighbors=[TitleAPI, .sendPacket(), .sendTitle()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_redirectutil_redirectutil_releaseandredirect": ".releaseAndRedirect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedirectUtil.java:L13 | neighbors=[RedirectUtil, .buildCandidateList(), .tryNextCandidate()]
 - "utils_bharatmcbanner": "BharatMCBanner.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatMCBanner, e77f6ba Permanent backup of BharatMC V5…]
 - "utils_itemutils_itemutils_getattributebyname": ".getAttributeByName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L765 | neighbors=[ItemUtils, .addDummyAttribute(), .setAttributes()]
-- "utils_serverversion": "ServerVersion.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ServerVersion.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, serverVersionGreaterEqualThan(), e77f6ba Permanent backup of BharatMC V5…]
-- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_registernuvotifierlistener": ".registerNuVotifierListener()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L194 | neighbors=[BharatMCVoteVelocity, .onProxyInitialization(), .handleVotifierEvent()]
-- "velocity_bharatsyncvelocity_bharatsyncvelocity_onproxyinitialization": ".onProxyInitialization()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L69 | neighbors=[BharatSyncVelocity, .registerServer(), .startScheduledTask()]
-- "velocity_voteremindermanager_remindermessage": "ReminderMessage" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L17 | neighbors=[VoteReminderManager.java, .ReminderMessage(), VoteReminderManager]
 
 ## Instructions
 

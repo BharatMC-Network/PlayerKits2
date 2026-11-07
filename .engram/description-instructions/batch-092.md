@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_playerdata_playerdata_setuuid": ".setUuid()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L25 | neighbors=[PlayerData]
+- "model_playerdatakit_playerdatakit_getcooldown": ".getCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerDataKit.java:L25 | neighbors=[PlayerDataKit]
+- "model_playerdatakit_playerdatakit_getname": ".getName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerDataKit.java:L17 | neighbors=[PlayerDataKit]
+- "model_playerdatakit_playerdatakit_isbought": ".isBought()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerDataKit.java:L41 | neighbors=[PlayerDataKit]
 - "model_playerdatakit_playerdatakit_isonetime": ".isOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerDataKit.java:L33 | neighbors=[PlayerDataKit]
 - "model_playerdatakit_playerdatakit_playerdatakit": ".PlayerDataKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerDataKit.java:L10 | neighbors=[PlayerDataKit]
 - "model_playerdatakit_playerdatakit_setbought": ".setBought()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerDataKit.java:L45 | neighbors=[PlayerDataKit]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "placeholders_placeholdermanager_placeholdermanager_clearallcontextplaceholders": ".clearAllContextPlaceholders()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L386 | neighbors=[PlaceholderManager]
 - "placeholders_placeholdermanager_placeholdermanager_clearcache": ".clearCache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L365 | neighbors=[PlaceholderManager]
 - "placeholders_placeholdermanager_placeholdermanager_clearcacheforplayer": ".clearCacheForPlayer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L358 | neighbors=[PlaceholderManager]
-- "placeholders_placeholdermanager_placeholdermanager_clearcontextplaceholder": ".clearContextPlaceholder()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L379 | neighbors=[PlaceholderManager]
-- "placeholders_placeholdermanager_placeholdermanager_placeholdermanager": ".PlaceholderManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L30 | neighbors=[PlaceholderManager]
-- "placeholders_placeholdermanager_placeholdermanager_setcontextplaceholder": ".setContextPlaceholder()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L372 | neighbors=[PlaceholderManager]
-- "playerlifecyclestate": "PlayerLifecycleState" | kind=code-symbol | neighbors=[EmbeddedAuthCoordinator]
 
 ## Instructions
 

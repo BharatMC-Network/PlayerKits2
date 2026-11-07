@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "api_socialapiclient_socialapiclient_blockplayer": ".blockPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L216 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_declinefriendrequest": ".declineFriendRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L175 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_fetchpublickeys": ".fetchPublicKeys()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L59 | neighbors=[SocialApiClient, .get()]
+- "api_socialapiclient_socialapiclient_generatelinkcode": ".generateLinkCode()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L357 | neighbors=[SocialApiClient, .post()]
 - "api_socialapiclient_socialapiclient_getallplayernames": ".getAllPlayerNames()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L302 | neighbors=[SocialApiClient, .get()]
 - "api_socialapiclient_socialapiclient_getblocklist": ".getBlockList()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L231 | neighbors=[SocialApiClient, .get()]
 - "api_socialapiclient_socialapiclient_getfriendlist": ".getFriendList()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L190 | neighbors=[SocialApiClient, .get()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "bytetomessagedecoder": "ByteToMessageDecoder" | kind=code-symbol | neighbors=[MinecraftFrameDecoder.java, MinecraftFrameDecoder]
 - "cacheddata": "CachedData" | kind=code-symbol | neighbors=[ComprehensivePlaceholderExpansion, PlaceholderManager]
 - "channelidentifier": "ChannelIdentifier" | kind=code-symbol | neighbors=[BharatSyncVelocity.java, BharatSyncVelocity]
-- "channelinboundhandleradapter": "ChannelInboundHandlerAdapter" | kind=code-symbol | neighbors=[EmbeddedAuthSession.java, EmbeddedAuthSession]
-- "channelinitializer": "ChannelInitializer" | kind=code-symbol | neighbors=[EmbeddedAuthChannelInitializer.java, EmbeddedAuthChannelInitializer]
-- "cluster_clustercoordinator_clustercoordinator_startheartbeat": ".startHeartbeat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L89 | neighbors=[ClusterCoordinator, .start()]
-- "cluster_clustercoordinator_clustercoordinator_startpubsublistener": ".startPubSubListener()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L112 | neighbors=[ClusterCoordinator, .start()]
 
 ## Instructions
 

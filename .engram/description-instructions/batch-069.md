@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_ignorelistcommand_ignorelistcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreListCommand.java:L15 | neighbors=[IgnoreListCommand]
+- "commands_ignorelistcommand_ignorelistcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreListCommand.java:L39 | neighbors=[IgnoreListCommand]
+- "commands_ignorelistcommand_ignorelistcommand_ignorelistcommand": ".IgnoreListCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreListCommand.java:L13 | neighbors=[IgnoreListCommand]
+- "commands_ignorelistcommand_ignorelistcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreListCommand.java:L37 | neighbors=[IgnoreListCommand]
 - "commands_lastseencommand_lastseencommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LastSeenCommand.java:L16 | neighbors=[LastSeenCommand]
 - "commands_lastseencommand_lastseencommand_lastseencommand": ".LastSeenCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LastSeenCommand.java:L14 | neighbors=[LastSeenCommand]
 - "commands_lastseencommand_lastseencommand_leg": ".leg()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LastSeenCommand.java:L59 | neighbors=[LastSeenCommand]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "commands_votecommand_votecommand_oncommand": ".onCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/VoteCommand.java:L25 | neighbors=[VoteCommand]
 - "commands_votecommand_votecommand_votecommand": ".VoteCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/VoteCommand.java:L21 | neighbors=[VoteCommand]
 - "concurrentlinkedqueue": "ConcurrentLinkedQueue" | kind=code-symbol | neighbors=[ServerAnalyticsTask]
-- "config_configkeys_configkeys_configkeys": ".ConfigKeys()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigKeys.java:L5 | neighbors=[ConfigKeys]
-- "config_configmanager_configmanager_configmanager": ".ConfigManager()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L18 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getadditionaladminuuids": ".getAdditionalAdminUuids()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L549 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getallowedplugins": ".getAllowedPlugins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L617 | neighbors=[ConfigManager]
 
 ## Instructions
 

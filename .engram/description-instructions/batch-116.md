@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "papercommandmanager": "PaperCommandManager" | kind=code-symbol
+- "party": "Party" | kind=code-symbol
+- "partymanager": "PartyManager" | kind=code-symbol
+- "pendingchallenge": "PendingChallenge" | kind=code-symbol
 - "pendingpurchase": "PendingPurchase" | kind=code-symbol
 - "pendingthrow": "PendingThrow" | kind=code-symbol
 - "perkcommands": "PerkCommands" | kind=code-symbol
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "socialmanager": "SocialManager" | kind=code-symbol
 - "spamentry": "SpamEntry" | kind=code-symbol
 - "spectatedata": "SpectateData" | kind=code-symbol
-- "spectatemanager": "SpectateManager" | kind=code-symbol
-- "staffmanager": "StaffManager" | kind=code-symbol
-- "status": "Status" | kind=code-symbol
-- "storecommandmanager": "StoreCommandManager" | kind=code-symbol
 
 ## Instructions
 

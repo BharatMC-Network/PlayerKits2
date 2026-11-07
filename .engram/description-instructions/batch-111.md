@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "utils_otherutils_otherutils_gettime": ".getTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L40 | neighbors=[OtherUtils]
+- "utils_otherutils_otherutils_islegacy": ".isLegacy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L22 | neighbors=[OtherUtils]
+- "utils_otherutils_otherutils_isnew": ".isNew()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L14 | neighbors=[OtherUtils]
+- "utils_otherutils_otherutils_istrimnew": ".isTrimNew()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L31 | neighbors=[OtherUtils]
 - "utils_otherutils_otherutils_replaceglobalvariables": ".replaceGlobalVariables()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L85 | neighbors=[OtherUtils]
 - "utils_playerutils_playerutils_getallinventorycontents": ".getAllInventoryContents()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L16 | neighbors=[PlayerUtils]
 - "utils_playerutils_playerutils_getusedslots": ".getUsedSlots()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L38 | neighbors=[PlayerUtils]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "velocity_bharatsyncvelocity_bharatsyncvelocity_getmessagesender": ".getMessageSender()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L283 | neighbors=[BharatSyncVelocity]
 - "velocity_bharatsyncvelocity_bharatsyncvelocity_getredissyncmanager": ".getRedisSyncManager()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L303 | neighbors=[BharatSyncVelocity]
 - "velocity_bharatsyncvelocity_bharatsyncvelocity_getserver": ".getServer()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L258 | neighbors=[BharatSyncVelocity]
-- "velocity_bharatsyncvelocity_bharatsyncvelocity_getservicelocator": ".getServiceLocator()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L287 | neighbors=[BharatSyncVelocity]
-- "velocity_bharatsyncvelocity_bharatsyncvelocity_onproxyshutdown": ".onProxyShutdown()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L141 | neighbors=[BharatSyncVelocity]
-- "velocity_bharatsyncvelocity_bharatsyncvelocity_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L233 | neighbors=[BharatSyncVelocity]
-- "velocity_votecommand_votecommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L23 | neighbors=[VoteCommand]
 
 ## Instructions
 

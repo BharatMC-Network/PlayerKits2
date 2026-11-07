@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "listener_guilistener_guilistener_onclick": ".onClick()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/GuiListener.java:L19 | neighbors=[GuiListener]
+- "listener_guilistener_guilistener_onclose": ".onClose()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/GuiListener.java:L37 | neighbors=[GuiListener]
+- "listener_guilistener_guilistener_ondrag": ".onDrag()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/GuiListener.java:L30 | neighbors=[GuiListener]
+- "listener_guilistener_guilistener_oninventorydrag": ".onInventoryDrag()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/listener/GuiListener.java:L54 | neighbors=[GuiListener]
 - "listener_playerlistener_playerlistener_onjoin": ".onJoin()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/PlayerListener.java:L18 | neighbors=[PlayerListener]
 - "listener_playerlistener_playerlistener_onquit": ".onQuit()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/PlayerListener.java:L28 | neighbors=[PlayerListener]
 - "listener_playerlistener_playerlistener_playerlistener": ".PlayerListener()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/PlayerListener.java:L14 | neighbors=[PlayerListener]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "login_bharatlogin_bharatlogin_getauthpresentationmanager": ".getAuthPresentationManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2432 | neighbors=[BharatLogin]
 - "login_bharatlogin_bharatlogin_getconnectioncontext": ".getConnectionContext()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2252 | neighbors=[BharatLogin]
 - "login_bharatlogin_bharatlogin_onplayersettings": ".onPlayerSettings()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1701 | neighbors=[BharatLogin]
-- "login_bharatlogin_bharatlogin_onproxyshutdown": ".onProxyShutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L331 | neighbors=[BharatLogin]
-- "login_bharatlogin_bharatlogin_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L443 | neighbors=[BharatLogin]
-- "managers_dependencymanager_dependencymanager_dependencymanager": ".DependencyManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/DependencyManager.java:L16 | neighbors=[DependencyManager]
-- "managers_dependencymanager_dependencymanager_getvaulteconomy": ".getVaultEconomy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/DependencyManager.java:L40 | neighbors=[DependencyManager]
 
 ## Instructions
 

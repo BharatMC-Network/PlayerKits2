@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "listeners_donationwebhooklistener_donationwebhooklistener_processdonationwebhook": ".processDonationWebhook()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/DonationWebhookListener.java:L47 | neighbors=[DonationWebhookListener, .onServerCommand()]
+- "listeners_playertrackinglistener_playertrackinglistener_generatesessionid": ".generateSessionId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/PlayerTrackingListener.java:L273 | neighbors=[PlayerTrackingListener, .sendPlayerUpdate()]
+- "llama": "Llama" | kind=code-symbol | neighbors=[PinataManager.java, PinataManager]
+- "login_bharatlogin_bharatlogin_capturetolimbo": ".captureToLimbo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1488 | neighbors=[BharatLogin, .getLimboServerName()]
 - "login_bharatlogin_bharatlogin_oncommandexecute": ".onCommandExecute()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1722 | neighbors=[BharatLogin, .isPlayerInLimbo()]
 - "login_bharatlogin_bharatlogin_onprelogin": ".onPreLogin()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L513 | neighbors=[BharatLogin, .doPreLogin()]
 - "login_bharatlogin_bharatlogin_onproxyping": ".onProxyPing()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1126 | neighbors=[BharatLogin, .debug()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_playerdatamanager_playerdatamanager_iskitbought": ".isKitBought()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L130 | neighbors=[PlayerDataManager, .getPlayerByUUID()]
 - "managers_playerdatamanager_playerdatamanager_iskitonetime": ".isKitOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L112 | neighbors=[PlayerDataManager, .getPlayerByUUID()]
 - "managers_playerdatamanager_playerdatamanager_removeplayer": ".removePlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L69 | neighbors=[PlayerDataManager, .manageLeave()]
-- "managers_playerdatamanager_playerdatamanager_setkitbought": ".setKitBought()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L121 | neighbors=[PlayerDataManager, .getPlayer()]
-- "managers_playerdatamanager_playerdatamanager_setkitcooldown": ".setKitCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L78 | neighbors=[PlayerDataManager, .getPlayer()]
-- "managers_playerdatamanager_playerdatamanager_setkitonetime": ".setKitOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L103 | neighbors=[PlayerDataManager, .getPlayer()]
-- "managers_playerdatamanager_playerdatamanager_updateplayername": ".updatePlayerName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L49 | neighbors=[PlayerDataManager, .manageJoin()]
 
 ## Instructions
 

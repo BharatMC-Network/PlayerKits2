@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "pinata_pinataconfigmanager_pinataconfigmanager_getspawnbroadcastmessage": ".getSpawnBroadcastMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L116 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_savedefaultconfig": ".saveDefaultConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L40 | neighbors=[PinataConfigManager, .PinataConfigManager()]
+- "pinata_pinatamanager_pinatamanager_givecash": ".giveCash()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L415 | neighbors=[PinataManager, .processHit()]
+- "pinata_pinatamanager_pinatamanager_givecoins": ".giveCoins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L443 | neighbors=[PinataManager, .processHit()]
 - "pinata_pinatamanager_pinatamanager_giveshards": ".giveShards()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L429 | neighbors=[PinataManager, .processHit()]
 - "pinata_pinatamanager_pinatamanager_injectreward": ".injectReward()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L447 | neighbors=[PinataManager, .processHit()]
 - "placeholder_bountyexpansion_bountyexpansion_rank": ".rank()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L73 | neighbors=[BountyExpansion, .onPlaceholderRequest()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "presentation_generateauthimages_generateauthimages_main": ".main()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L47 | neighbors=[GenerateAuthImages, .createAuthImage()]
 - "presentation_generatediagnosticimage_generatediagnosticimage": "GenerateDiagnosticImage" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateDiagnosticImage.java:L8 | neighbors=[GenerateDiagnosticImage.java, .main()]
 - "presentation_mappalette_mappalette": "MapPalette" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/MapPalette.java:L5 | neighbors=[MapPalette.java, .matchColor()]
-- "protocol_abstractprotocoladapter_abstractprotocoladapter_createchunkbatchstart": ".createChunkBatchStart()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L600 | neighbors=[AbstractProtocolAdapter, .getChunkBatchStartPacketId()]
-- "protocol_abstractprotocoladapter_abstractprotocoladapter_createemptychunk": ".createEmptyChunk()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L198 | neighbors=[AbstractProtocolAdapter, .writeVarInt()]
-- "protocol_abstractprotocoladapter_abstractprotocoladapter_createplayerpositionandlook": ".createPlayerPositionAndLook()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L150 | neighbors=[AbstractProtocolAdapter, .writeVarInt()]
-- "protocol_abstractprotocoladapter_abstractprotocoladapter_createserverdata": ".createServerData()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L1081 | neighbors=[AbstractProtocolAdapter, .getServerDataPacketId()]
 
 ## Instructions
 

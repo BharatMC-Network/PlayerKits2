@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "jail": "Jail" | kind=code-symbol
+- "jailedplayer": "JailedPlayer" | kind=code-symbol
+- "jailmanager": "JailManager" | kind=code-symbol
+- "kbprofile": "KBProfile" | kind=code-symbol
 - "keyallmanager": "KeyallManager" | kind=code-symbol
 - "keyallmode": "KeyallMode" | kind=code-symbol
 - "kiteditormanager": "KitEditorManager" | kind=code-symbol
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "orderlogger": "OrderLogger" | kind=code-symbol
 - "ordermanager": "OrderManager" | kind=code-symbol
 - "org": "org" | kind=code-symbol
-- "papercommandmanager": "PaperCommandManager" | kind=code-symbol
-- "party": "Party" | kind=code-symbol
-- "partymanager": "PartyManager" | kind=code-symbol
-- "pendingchallenge": "PendingChallenge" | kind=code-symbol
 
 ## Instructions
 

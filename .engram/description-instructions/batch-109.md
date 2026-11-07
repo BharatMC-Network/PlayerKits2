@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_minimessageutil_minimessageutil_convertlegacytominimessage": ".convertLegacyToMiniMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L410 | neighbors=[MiniMessageUtil]
+- "util_minimessageutil_minimessageutil_getexamples": ".getExamples()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L1004 | neighbors=[MiniMessageUtil]
+- "util_minimessageutil_minimessageutil_initialize": ".initialize()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L27 | neighbors=[MiniMessageUtil]
+- "util_minimessageutil_minimessageutil_legacytocomponent": ".legacyToComponent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L55 | neighbors=[MiniMessageUtil]
 - "util_minimessageutil_minimessageutil_legacytominimessage": ".legacyToMiniMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L114 | neighbors=[MiniMessageUtil]
 - "util_playerutil_playerutil_getbarename": ".getBareName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/PlayerUtil.java:L79 | neighbors=[PlayerUtil]
 - "util_playerutil_playerutil_getplayerwithvariations": ".getPlayerWithVariations()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/PlayerUtil.java:L13 | neighbors=[PlayerUtil]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "utils_inventoryitem_inventoryitem_amount": ".amount()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L35 | neighbors=[InventoryItem]
 - "utils_inventoryitem_inventoryitem_datavalue": ".dataValue()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L29 | neighbors=[InventoryItem]
 - "utils_inventoryitem_inventoryitem_enchanted": ".enchanted()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L53 | neighbors=[InventoryItem]
-- "utils_inventoryitem_inventoryitem_inventoryitem": ".InventoryItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L22 | neighbors=[InventoryItem]
-- "utils_inventoryitem_inventoryitem_lore": ".lore()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L45 | neighbors=[InventoryItem]
-- "utils_inventoryitem_inventoryitem_name": ".name()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L40 | neighbors=[InventoryItem]
-- "utils_inventoryitem_inventoryitem_ready": ".ready()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L69 | neighbors=[InventoryItem]
 
 ## Instructions
 

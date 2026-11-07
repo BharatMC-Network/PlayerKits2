@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "versions_version_version_version": ".Version()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L10 | neighbors=[Version]
+- "voteforwardconfig": "VoteForwardConfig" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "votepartycache": "VotePartyCache" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "voteredismanager": "VoteRedisManager" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
 - "websocketclient": "WebSocketClient" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
 - "world": "World" | kind=code-symbol | neighbors=[PinataConfigManager.java]
 - "abstractinventory": "AbstractInventory" | kind=code-symbol
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "coinshopmessagelistener": "CoinShopMessageListener" | kind=code-symbol
 - "combatmanager": "CombatManager" | kind=code-symbol
 - "combattagmanager": "CombatTagManager" | kind=code-symbol
-- "commandguardmanager": "CommandGuardManager" | kind=code-symbol
-- "commandmanager": "CommandManager" | kind=code-symbol
-- "commandsmanager": "CommandsManager" | kind=code-symbol
-- "commandsmanagerregistration": "CommandsManagerRegistration" | kind=code-symbol
 
 ## Instructions
 

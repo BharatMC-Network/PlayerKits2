@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "routing_externallimboroutingtest_externallimboroutingtest_setup": ".setUp()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L33 | neighbors=[ExternalLimboRoutingTest, .createMockPlayer(), .createMockServer()]
+- "scheduler_pluginscheduler": "PluginScheduler.java" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/PluginScheduler.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PluginScheduler, e77f6ba Permanent backup of BharatMC V5…]
+- "scheduler_taskhandle": "TaskHandle.java" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/TaskHandle.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, TaskHandle, e77f6ba Permanent backup of BharatMC V5…]
+- "scripts_core_project_row": "_project_row()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L713 | neighbors=[core.py, search(), search_stack()]
 - "scripts_core_search_csv": "_search_csv()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L466 | neighbors=[core.py, Backward-compatible internal search tup…, _search_csv_detailed()]
 - "scripts_core_style_search_destination": "_style_search_destination()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L736 | neighbors=[core.py, Resolve a deprecated in-domain alias, o…, search()]
 - "scripts_core_valid_max_results": "_valid_max_results()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L717 | neighbors=[core.py, search(), search_stack()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_validate_data_check_style_contract": "_check_style_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L231 | neighbors=[validate_data.py, _split(), validate()]
 - "scripts_validate_data_font_families": "_font_families()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L436 | neighbors=[validate_data.py, _check_font_catalog(), _check_typography_contract()]
 - "scripts_validate_data_imported_weights": "_imported_weights()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L449 | neighbors=[validate_data.py, _check_font_catalog(), _check_typography_contract()]
-- "scripts_validate_data_valid_catalog_source_key": "_valid_catalog_source_key()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L873 | neighbors=[validate_data.py, _check_provenance(), _read_rows()]
-- "scripts_validate_data_valid_dataset_source_key": "_valid_dataset_source_key()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L842 | neighbors=[validate_data.py, _check_provenance(), _read_rows()]
-- "security_securitymanager_failedattempt_getcount": ".getCount()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L216 | neighbors=[FailedAttempt, .isRateLimited(), .recordFailedAttempt()]
-- "serverinfo": "ServerInfo" | kind=code-symbol | neighbors=[EmbeddedAuthServer.java, EmbeddedAuthServer, ExternalLimboRoutingTest.java]
 
 ## Instructions
 

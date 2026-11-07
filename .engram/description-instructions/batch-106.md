@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_core_testsearchdomains_test_zero_result_query_reports_suggestions_not_error": ".test_zero_result_query_reports_suggestions_not_error()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L133 | neighbors=[TestSearchDomains]
+- "tests_test_core_testtokenizer_test_boundary_safe_nav_normalization_preserves_existing_words": ".test_boundary_safe_nav_normalization_preserves_existing_words()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L50 | neighbors=[TestTokenizer]
+- "tests_test_core_testtokenizer_test_punctuation_and_uk_variants_normalize_to_canonical_tokens": ".test_punctuation_and_uk_variants_normalize_to_canonical_tokens()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L58 | neighbors=[TestTokenizer]
+- "tests_test_core_testtokenizer_test_short_domain_terms_are_kept": ".test_short_domain_terms_are_kept()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L32 | neighbors=[TestTokenizer]
 - "tests_test_core_testtokenizer_test_stopwords_removed": ".test_stopwords_removed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L39 | neighbors=[TestTokenizer]
 - "tests_test_core_testtokenizer_test_synonym_normalization": ".test_synonym_normalization()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L45 | neighbors=[TestTokenizer]
 - "tests_test_data_contracts_testgeneratedcatalogcontract_test_canonical_catalogs_and_provenance_are_release_ready": ".test_canonical_catalogs_and_provenance_are_release_ready()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L359 | neighbors=[TestGeneratedCatalogContract]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_design_system_mode_testmoderesolution_test_query_keywords": ".test_query_keywords()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L88 | neighbors=[TestModeResolution]
 - "tests_test_design_system_mode_testpaletteselection_test_category_identity_wins_over_unrelated_dark_palette": ".test_category_identity_wins_over_unrelated_dark_palette()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L116 | neighbors=[TestPaletteSelection]
 - "tests_test_design_system_mode_testpaletteselection_test_dark_mode_falls_back_to_top_hit_when_no_dark_ramp_exists": ".test_dark_mode_falls_back_to_top_hit_when_no_dark_ramp_exists()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L105 | neighbors=[TestPaletteSelection]
-- "tests_test_design_system_mode_testpaletteselection_test_dark_mode_skips_light_palettes": ".test_dark_mode_skips_light_palettes()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L101 | neighbors=[TestPaletteSelection]
-- "tests_test_design_system_mode_testpaletteselection_test_empty_results": ".test_empty_results()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L113 | neighbors=[TestPaletteSelection]
-- "tests_test_design_system_mode_testpaletteselection_test_light_mode_keeps_the_existing_top_hit_behaviour": ".test_light_mode_keeps_the_existing_top_hit_behaviour()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L109 | neighbors=[TestPaletteSelection]
-- "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_current_mobile_contracts": ".test_current_mobile_contracts()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L52 | neighbors=[TestNativeDesktopStackFreshness]
 
 ## Instructions
 

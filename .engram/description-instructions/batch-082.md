@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititem_kititem_kititem": ".KitItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L49 | neighbors=[KitItem]
+- "item_kititem_kititem_setcanplace": ".setCanPlace()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L195 | neighbors=[KitItem]
+- "item_kititem_kititem_setid": ".setId()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L75 | neighbors=[KitItem]
+- "item_kititem_kititem_setoriginalitem": ".setOriginalItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L67 | neighbors=[KitItem]
 - "item_kititembannerdata_kititembannerdata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L28 | neighbors=[KitItemBannerData]
 - "item_kititembannerdata_kititembannerdata_getbasecolor": ".getBaseColor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L21 | neighbors=[KitItemBannerData]
 - "item_kititembannerdata_kititembannerdata_getpatterns": ".getPatterns()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L15 | neighbors=[KitItemBannerData]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititemfireworkdata_kititemfireworkdata_setfireworkstareffect": ".setFireworkStarEffect()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L26 | neighbors=[KitItemFireworkData]
 - "item_kititempotiondata_kititempotiondata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L53 | neighbors=[KitItemPotionData]
 - "item_kititempotiondata_kititempotiondata_getpotioncolor": ".getPotionColor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L40 | neighbors=[KitItemPotionData]
-- "item_kititempotiondata_kititempotiondata_getpotioneffects": ".getPotionEffects()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L46 | neighbors=[KitItemPotionData]
-- "item_kititempotiondata_kititempotiondata_getpotiontype": ".getPotionType()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L34 | neighbors=[KitItemPotionData]
-- "item_kititempotiondata_kititempotiondata_isextended": ".isExtended()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L28 | neighbors=[KitItemPotionData]
-- "item_kititempotiondata_kititempotiondata_isupgraded": ".isUpgraded()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L22 | neighbors=[KitItemPotionData]
 
 ## Instructions
 

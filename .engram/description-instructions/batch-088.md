@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_verifymanager_verifymanager_verifymanager": ".VerifyManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L21 | neighbors=[VerifyManager]
+- "mcp_command_docker": "docker" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[docker]
+- "mcp_command_uvx": "uvx" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[serena]
+- "mcp_package_alioshr_memory_bank_mcp": "@alioshr/memory-bank-mcp" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[memory-bank]
 - "mcp_package_mcp_remote": "mcp-remote" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[StitchMCP]
 - "mcp_package_modelcontextprotocol_server_filesystem": "@modelcontextprotocol/server-filesystem" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[filesystem]
 - "mcp_package_modelcontextprotocol_server_github": "@modelcontextprotocol/server-github" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[github]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "messages_velocitymessagesender_velocitymessagesender_sendactionbar": ".sendActionBar()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L220 | neighbors=[VelocityMessageSender]
 - "messages_velocitymessagesender_velocitymessagesender_sendtitle": ".sendTitle()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L234 | neighbors=[VelocityMessageSender]
 - "messages_velocitymessagesender_velocitymessagesender_velocitymessagesender": ".VelocityMessageSender()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L44 | neighbors=[VelocityMessageSender]
-- "messagesconfigmanager": "MessagesConfigManager" | kind=code-symbol | neighbors=[ConfigsManager]
-- "metricsbase": "MetricsBase" | kind=code-symbol | neighbors=[Metrics]
-- "migrationmanager": "MigrationManager" | kind=code-symbol | neighbors=[PlayerKits2]
-- "model_bounty_bounty_bounty": ".Bounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L14 | neighbors=[Bounty]
 
 ## Instructions
 

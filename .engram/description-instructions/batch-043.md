@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "utils_serverversion": "ServerVersion.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ServerVersion.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, serverVersionGreaterEqualThan(), e77f6ba Permanent backup of BharatMC V5…]
+- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_registernuvotifierlistener": ".registerNuVotifierListener()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L194 | neighbors=[BharatMCVoteVelocity, .onProxyInitialization(), .handleVotifierEvent()]
+- "velocity_bharatsyncvelocity_bharatsyncvelocity_onproxyinitialization": ".onProxyInitialization()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L69 | neighbors=[BharatSyncVelocity, .registerServer(), .startScheduledTask()]
+- "velocity_voteremindermanager_remindermessage": "ReminderMessage" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L17 | neighbors=[VoteReminderManager.java, .ReminderMessage(), VoteReminderManager]
 - "velocity_voteremindermanager_voteremindermanager_loadconfig": ".loadConfig()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L48 | neighbors=[VoteReminderManager, .copyDefaultConfig(), .startTask()]
 - "versions_nmsmanager_nmsmanager_gettagstringitem": ".getTagStringItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L169 | neighbors=[NMSManager, .getNBTCompound(), .serverVersionGreaterEqualThan()]
 - "versions_nmsmanager_nmsmanager_removetagitem": ".removeTagItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L192 | neighbors=[NMSManager, .getNBTCompound(), .serverVersionGreaterEqualThan()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_runredis": ".runRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L136 | neighbors=[BharatLoginProviderImpl, .withRedis()]
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_withredis": ".withRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L129 | neighbors=[BharatLoginProviderImpl, .runRedis()]
 - "api_socialapiclient_socialapiclient_acceptfriendrequest": ".acceptFriendRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L166 | neighbors=[SocialApiClient, .post()]
-- "api_socialapiclient_socialapiclient_blockplayer": ".blockPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L216 | neighbors=[SocialApiClient, .post()]
-- "api_socialapiclient_socialapiclient_declinefriendrequest": ".declineFriendRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L175 | neighbors=[SocialApiClient, .post()]
-- "api_socialapiclient_socialapiclient_fetchpublickeys": ".fetchPublicKeys()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L59 | neighbors=[SocialApiClient, .get()]
-- "api_socialapiclient_socialapiclient_generatelinkcode": ".generateLinkCode()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L357 | neighbors=[SocialApiClient, .post()]
 
 ## Instructions
 

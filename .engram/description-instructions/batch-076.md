@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_embeddedauthserver_embeddedauthserver_getsession": ".getSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L160 | neighbors=[EmbeddedAuthServer]
+- "embedded_embeddedauthserver_embeddedauthserver_registersession": ".registerSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L136 | neighbors=[EmbeddedAuthServer]
+- "embedded_embeddedauthserver_embeddedauthserver_setcoordinator": ".setCoordinator()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L46 | neighbors=[EmbeddedAuthServer]
+- "embedded_embeddedauthserver_embeddedauthserver_stop": ".stop()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L87 | neighbors=[EmbeddedAuthServer]
 - "embedded_embeddedauthserver_embeddedauthserver_unregistersession": ".unregisterSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L148 | neighbors=[EmbeddedAuthServer]
 - "embedded_embeddedauthsession_embeddedauthsession_channelactive": ".channelActive()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L158 | neighbors=[EmbeddedAuthSession]
 - "embedded_embeddedauthsession_embeddedauthsession_embeddedauthsession": ".EmbeddedAuthSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L128 | neighbors=[EmbeddedAuthSession]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "env_var_memory_bank_root": "MEMORY_BANK_ROOT" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[memory-bank]
 - "equipmentslot": "EquipmentSlot" | kind=code-symbol | neighbors=[ItemUtils.java]
 - "error_errorhandler_errorcategory": "ErrorCategory()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L28 | neighbors=[ErrorHandler.java]
-- "error_errorhandler_errorhandler_clearerrorstats": ".clearErrorStats()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L165 | neighbors=[ErrorHandler]
-- "error_errorhandler_errorhandler_errorhandler": ".ErrorHandler()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L55 | neighbors=[ErrorHandler]
-- "error_errorhandler_errorhandler_getinstance": ".getInstance()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L63 | neighbors=[ErrorHandler]
-- "error_errorhandler_errorseverity": "ErrorSeverity()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L46 | neighbors=[ErrorHandler.java]
 
 ## Instructions
 

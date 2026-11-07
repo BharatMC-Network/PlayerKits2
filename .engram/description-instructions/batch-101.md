@@ -9,9 +9,6 @@ your JSON answer to the answer file.
 You are documenting nodes in a knowledge graph.
 For each entry below, write ONE concise factual plain-language sentence
 describing what it is or does. Use only the provided context.
-For a code symbol (kind=code-symbol — a function, class, or constant),
-describe what the function/symbol does based on its name, source location
-and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
 For an entity node (any other kind — e.g. a person, place, event, object),
 describe what the entity is and its role, grounded in its type, its
 relations (neighbors) and the provided citations/evidence — e.g.
@@ -26,6 +23,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_core_rationale_665": "Resolve an explicit style identity without opening generic variant ranking." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L665 | neighbors=[_style_identity()] | lang=en
+- "scripts_core_rationale_696": "Return one row whose stable public identity exactly matches the query." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L696 | neighbors=[_exact_row_identity()] | lang=en
+- "scripts_core_rationale_706": "Load rows for optional identity routing, leaving search to report I/O errors." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L706 | neighbors=[_load_rows_or_empty()] | lang=en
+- "scripts_core_rationale_737": "Resolve a deprecated in-domain alias, or expose a cross-domain redirect." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L737 | neighbors=[_style_search_destination()] | lang=pt
 - "scripts_core_rationale_756": "Main search function with auto-domain detection" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L756 | neighbors=[search()] | lang=en
 - "scripts_core_rationale_849": "Whether a stack query explicitly targets an older framework generation." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L849 | neighbors=[_stack_query_requests_legacy()] | lang=en
 - "scripts_core_rationale_889": "Choose one coherent applicability generation for stack retrieval." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L889 | neighbors=[_stack_row_filter()] | lang=en
@@ -62,10 +63,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_design_system_rationale_666": "Format design system as Unicode box with ANSI color swatches." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L666 | neighbors=[format_ascii_box()] | lang=en
 - "scripts_design_system_rationale_818": "Format design system as markdown." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L818 | neighbors=[format_markdown()] | lang=en
 - "scripts_design_system_rationale_91": "Bucket a 1-10 dial value into its tier config. Returns None if value is None." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L91 | neighbors=[_resolve_dial()] | lang=en
-- "scripts_design_system_rationale_948": "Main entry point for design system generation.\r \r     Args:\r         query: Sear" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L948 | neighbors=[generate_design_system()] | lang=en
-- "scripts_design_system_rationale_987": "Slugify a name into a single safe path segment.\r \r     Only [a-z0-9_-] survives;" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L987 | neighbors=[safe_slug()] | lang=pt
-- "scripts_design_system_rationale_998": "Write fully to a temp file, then publish atomically." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L998 | neighbors=[_write_persisted_file()] | lang=en
-- "scripts_jq_shim_args": "args" | kind=code-symbol | source=.agents/skills/minecraft-world-generation/scripts/jq-shim.mjs:L170 | neighbors=[jq-shim.mjs] | lang=en
 
 ## Instructions
 

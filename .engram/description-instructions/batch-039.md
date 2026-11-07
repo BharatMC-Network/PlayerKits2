@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "pinata_pinatamanager_pinatamanager_pinatamanager": ".PinataManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L48 | neighbors=[PinataManager, .precacheItems(), .startBoundaryCheck()]
+- "pinata_pinatamanager_pinatamanager_precacheitems": ".precacheItems()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L93 | neighbors=[PinataManager, .PinataManager(), .createQuestScroll()]
+- "pinata_pinatamanager_pinatamanager_spawnpinata": ".spawnPinata()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L122 | neighbors=[PinataManager, .despawnPinata(), .findSafeSpawn()]
+- "pinata_pinatamanager_pinatamanager_startboundarycheck": ".startBoundaryCheck()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L58 | neighbors=[PinataManager, .PinataManager(), .findSafeSpawn()]
 - "placeholder_bountyexpansion_bountyexpansion_onplaceholderrequest": ".onPlaceholderRequest()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L47 | neighbors=[BountyExpansion, .rank(), .targetName()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_formatcoins": ".formatCoins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L436 | neighbors=[ComprehensivePlaceholderExpansion, .getPlayerBalance(), .getTopCoinHolder()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getmonthlydonator": ".getMonthlyDonator()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1175 | neighbors=[ComprehensivePlaceholderExpansion, .getLeaderboardPlaceholder(), .triggerBackgroundMonthlyDonatorsRefres…]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "redis_socialstreamconsumer_socialstreamconsumer_consumeloop": ".consumeLoop()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L80 | neighbors=[SocialStreamConsumer, .processMessage(), .waitForLoginApi()]
 - "redismanager": "RedisManager" | kind=code-symbol | neighbors=[BharatLoginProviderImpl.java, BharatLogin.java, BharatLogin]
 - "redispubsubadapter": "RedisPubSubAdapter" | kind=code-symbol | neighbors=[RedisManager.java, RedisSyncManager.java, StoreSyncManager.java]
-- "routing_externallimboroutingtest_externallimboroutingtest_setup": ".setUp()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L33 | neighbors=[ExternalLimboRoutingTest, .createMockPlayer(), .createMockServer()]
-- "scheduler_pluginscheduler": "PluginScheduler.java" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/PluginScheduler.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PluginScheduler, e77f6ba Permanent backup of BharatMC V5…]
-- "scheduler_taskhandle": "TaskHandle.java" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/TaskHandle.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, TaskHandle, e77f6ba Permanent backup of BharatMC V5…]
-- "scripts_core_project_row": "_project_row()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L713 | neighbors=[core.py, search(), search_stack()]
 
 ## Instructions
 

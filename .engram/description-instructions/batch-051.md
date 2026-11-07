@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createplayerabilities": ".createPlayerAbilities()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L222 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createplayerpositionandlook": ".createPlayerPositionAndLook()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L238 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createregistrysyncpackets": ".createRegistrySyncPackets()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L128 | neighbors=[EmbeddedAuthPacketCodec, .getRegistrySyncPacketId()]
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createspawnposition": ".createSpawnPosition()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L230 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createstartwaitingforlevelchunks": ".createStartWaitingForLevelChunks()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L246 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createtagsupdate": ".createTagsUpdate()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L183 | neighbors=[EmbeddedAuthPacketCodec, .getTagsUpdatePacketId()]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getfinishconfigurationpacketid": ".getFinishConfigurationPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L66 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "error_errorhandler_errorhandler_getstacktrace": ".getStackTrace()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L173 | neighbors=[ErrorHandler, .handleError()]
 - "error_errorhandler_errorhandler_handleconfigurationerror": ".handleConfigurationError()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L107 | neighbors=[ErrorHandler, .handleError()]
 - "error_errorhandler_errorhandler_handlenetworkerror": ".handleNetworkError()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L114 | neighbors=[ErrorHandler, .handleError()]
-- "error_errorhandler_errorhandler_handleperformanceerror": ".handlePerformanceError()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L135 | neighbors=[ErrorHandler, .handleError()]
-- "error_errorhandler_errorhandler_handlesecurityerror": ".handleSecurityError()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L128 | neighbors=[ErrorHandler, .handleError()]
-- "error_errorhandler_errorhandler_handleunknownerror": ".handleUnknownError()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L142 | neighbors=[ErrorHandler, .handleError()]
-- "error_errorhandler_errorhandler_handlevalidationerror": ".handleValidationError()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L121 | neighbors=[ErrorHandler, .handleError()]
 
 ## Instructions
 

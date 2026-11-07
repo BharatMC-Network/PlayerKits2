@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_redismanager_redismanager_incrementloginattempts": ".incrementLoginAttempts()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L696 | neighbors=[RedisManager, .withCommands()]
+- "database_redismanager_redismanager_isipblocked": ".isIPBlocked()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L714 | neighbors=[RedisManager, .withCommands()]
+- "database_redismanager_redismanager_istotpcodeused": ".isTotpCodeUsed()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L768 | neighbors=[RedisManager, .getWithFallback()]
+- "database_redismanager_redismanager_marktotpcodeused": ".markTotpCodeUsed()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L756 | neighbors=[RedisManager, .setWithFallback()]
 - "database_redismanager_redismanager_pipeline": ".pipeline()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L260 | neighbors=[RedisManager, .isClosed()]
 - "database_redismanager_redismanager_savegraceperiod": ".saveGracePeriod()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L667 | neighbors=[RedisManager, .setWithFallback()]
 - "database_redismanager_redismanager_setsession": ".setSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L309 | neighbors=[RedisManager, .execute()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createjoingame": ".createJoinGame()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L214 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createknownpacks": ".createKnownPacks()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L114 | neighbors=[EmbeddedAuthPacketCodec, .getKnownPacksPacketId()]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createopenscreen": ".createOpenScreen()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L266 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
-- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createplayerabilities": ".createPlayerAbilities()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L222 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
-- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createplayerpositionandlook": ".createPlayerPositionAndLook()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L238 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
-- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createregistrysyncpackets": ".createRegistrySyncPackets()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L128 | neighbors=[EmbeddedAuthPacketCodec, .getRegistrySyncPacketId()]
-- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createspawnposition": ".createSpawnPosition()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L230 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
 
 ## Instructions
 

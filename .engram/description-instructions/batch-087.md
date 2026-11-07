@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_messagerouter_messagerouter_cleanup": ".cleanup()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L417 | neighbors=[MessageRouter]
+- "managers_messagerouter_messagerouter_getlastsender": ".getLastSender()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L413 | neighbors=[MessageRouter]
+- "managers_messagerouter_messagerouter_isdnd": ".isDnd()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L398 | neighbors=[MessageRouter]
+- "managers_messagerouter_messagerouter_ismsgdisabled": ".isMsgDisabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L403 | neighbors=[MessageRouter]
 - "managers_messagerouter_messagerouter_messagerouter": ".MessageRouter()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L55 | neighbors=[MessageRouter]
 - "managers_messagerouter_messagerouter_setdnd": ".setDnd()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L399 | neighbors=[MessageRouter]
 - "managers_messagerouter_messagerouter_setmsgdisabled": ".setMsgDisabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L404 | neighbors=[MessageRouter]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_updatecheckermanager_updatecheckermanager_updatecheckermanager": ".UpdateCheckerManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/UpdateCheckerManager.java:L16 | neighbors=[UpdateCheckerManager]
 - "managers_verifymanager_verifymanager_iscriticalerrors": ".isCriticalErrors()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L168 | neighbors=[VerifyManager]
 - "managers_verifymanager_verifymanager_sendverification": ".sendVerification()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L27 | neighbors=[VerifyManager]
-- "managers_verifymanager_verifymanager_verifymanager": ".VerifyManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L21 | neighbors=[VerifyManager]
-- "mcp_command_docker": "docker" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[docker]
-- "mcp_command_uvx": "uvx" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[serena]
-- "mcp_package_alioshr_memory_bank_mcp": "@alioshr/memory-bank-mcp" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[memory-bank]
 
 ## Instructions
 

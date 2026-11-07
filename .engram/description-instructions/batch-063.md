@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "trackingservice": "TrackingService" | kind=code-symbol | neighbors=[BmcBountyPlugin.java, BmcBountyPlugin]
+- "util_asyncsaver_asyncsaver_flushall": ".flushAll()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L39 | neighbors=[AsyncSaver, .saveNow()]
+- "util_asyncsaver_asyncsaver_schedulesave": ".scheduleSave()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L31 | neighbors=[AsyncSaver, .schedule()]
+- "util_authutils_authutils_getfloodgateplayer": ".getFloodgatePlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L149 | neighbors=[AuthUtils, .isFloodgateConnection()]
 - "util_authutils_authutils_hashpassword": ".hashPassword()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L76 | neighbors=[AuthUtils, .hashPasswordAsync()]
 - "util_authutils_authutils_hashpasswordasync": ".hashPasswordAsync()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L35 | neighbors=[AuthUtils, .hashPassword()]
 - "util_authutils_authutils_isfloodgateuuid": ".isFloodgateUuid()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L275 | neighbors=[AuthUtils, .isFloodgateId()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_debuglogger_debuglogger_security": ".security()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L484 | neighbors=[DebugLogger, .warning()]
 - "util_debuglogger_debuglogger_serverdetection": ".serverDetection()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L210 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L499 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_startup": ".startup()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L491 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_trace": ".trace()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L67 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_websocket": ".websocket()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L427 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_websocketmessage": ".websocketMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L434 | neighbors=[DebugLogger, .info()]
 
 ## Instructions
 

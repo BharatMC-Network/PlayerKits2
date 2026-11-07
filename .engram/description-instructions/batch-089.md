@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "messagesconfigmanager": "MessagesConfigManager" | kind=code-symbol | neighbors=[ConfigsManager]
+- "metricsbase": "MetricsBase" | kind=code-symbol | neighbors=[Metrics]
+- "migrationmanager": "MigrationManager" | kind=code-symbol | neighbors=[PlayerKits2]
+- "model_bounty_bounty_bounty": ".Bounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L14 | neighbors=[Bounty]
 - "model_bounty_bounty_getamount": ".getAmount()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L33 | neighbors=[Bounty]
 - "model_bounty_bounty_getcreatedat": ".getCreatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L49 | neighbors=[Bounty]
 - "model_bounty_bounty_getcreatorname": ".getCreatorName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L57 | neighbors=[Bounty]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_contract_contract_getid": ".getId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L24 | neighbors=[Contract]
 - "model_contract_contract_gettargetid": ".getTargetId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L26 | neighbors=[Contract]
 - "model_contract_contract_gettargetname": ".getTargetName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L27 | neighbors=[Contract]
-- "model_contract_contract_iscompleted": ".isCompleted()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L30 | neighbors=[Contract]
-- "model_contract_contract_setcompleted": ".setCompleted()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L31 | neighbors=[Contract]
-- "model_dailymission_dailymission_dailymission": ".DailyMission()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L12 | neighbors=[DailyMission]
-- "model_dailymission_dailymission_getday": ".getDay()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L23 | neighbors=[DailyMission]
 
 ## Instructions
 

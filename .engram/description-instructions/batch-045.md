@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "channelinboundhandleradapter": "ChannelInboundHandlerAdapter" | kind=code-symbol | neighbors=[EmbeddedAuthSession.java, EmbeddedAuthSession]
+- "channelinitializer": "ChannelInitializer" | kind=code-symbol | neighbors=[EmbeddedAuthChannelInitializer.java, EmbeddedAuthChannelInitializer]
+- "cluster_clustercoordinator_clustercoordinator_startheartbeat": ".startHeartbeat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L89 | neighbors=[ClusterCoordinator, .start()]
+- "cluster_clustercoordinator_clustercoordinator_startpubsublistener": ".startPubSubListener()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L112 | neighbors=[ClusterCoordinator, .start()]
 - "coinflip_coinflipplugin_coinflipplugin_getscheduler": ".getScheduler()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/CoinFlipPlugin.java:L138 | neighbors=[CoinFlipPlugin, .onEnable()]
 - "coinflip_coinflipplugin_coinflipplugin_onenable": ".onEnable()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/CoinFlipPlugin.java:L25 | neighbors=[CoinFlipPlugin, .getScheduler()]
 - "coinflipapi": "CoinFlipApi" | kind=code-symbol | neighbors=[CoinFlipPlugin.java, CoinFlipPlugin]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "commands_bmccommand_bmccommand_handleaddvotecommand": ".handleAddVoteCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L725 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handlebalancecommand": ".handleBalanceCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L452 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handlebroadcastcommand": ".handleBroadcastCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1450 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmccommand_bmccommand_handlecheckbalance": ".handleCheckBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1316 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmccommand_bmccommand_handleeventscommand": ".handleEventsCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1387 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmccommand_bmccommand_handlelinkkitcommand": ".handleLinkKitCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1677 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmccommand_bmccommand_handlelistkitscommand": ".handleListKitsCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1713 | neighbors=[BMCCommand, .onCommand()]
 
 ## Instructions
 

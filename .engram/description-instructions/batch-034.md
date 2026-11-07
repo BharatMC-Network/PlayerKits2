@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_databasemanager_databasemanager_cleanupbedrockduplicates": ".cleanupBedrockDuplicates()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L972 | neighbors=[DatabaseManager, .err(), .getConnection()]
+- "database_databasemanager_databasemanager_connect": ".connect()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L35 | neighbors=[DatabaseManager, .migrate(), .getConnection()]
+- "database_databasemanager_databasemanager_dailymission": ".dailyMission()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L354 | neighbors=[DatabaseManager, .connection(), .saveDailyMission()]
+- "database_databasemanager_databasemanager_databasemanager": ".DatabaseManager()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L31 | neighbors=[DatabaseManager, .initializeTables(), .setPassword()]
 - "database_databasemanager_databasemanager_deletestaleusernamerows": ".deleteStaleUsernameRows()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L951 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_execute": ".execute()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L90 | neighbors=[DatabaseManager, .connection(), .migrate()]
 - "database_databasemanager_databasemanager_findbounty": ".findBounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L102 | neighbors=[DatabaseManager, .connection(), .readBounty()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_databasemanager_databasemanager_topbounties": ".topBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L115 | neighbors=[DatabaseManager, .connection(), .readBounty()]
 - "database_databasemanager_databasemanager_unregister": ".unregister()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L732 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_unregisterbyusername": ".unregisterByUsername()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L743 | neighbors=[DatabaseManager, .err(), .getConnection()]
-- "database_databasemanager_databasemanager_updatepremiumuuid": ".updatePremiumUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L418 | neighbors=[DatabaseManager, .err(), .getConnection()]
-- "database_databasemanager_databasemanager_updateprofiledata": ".updateProfileData()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L852 | neighbors=[DatabaseManager, .err(), .getConnection()]
-- "database_mysqlconnection_mysqlconnection_createtables": ".createTables()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/MySQLConnection.java:L49 | neighbors=[MySQLConnection, .getConnection(), .setupMySql()]
-- "database_mysqlconnection_mysqlconnection_getconnection": ".getConnection()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/MySQLConnection.java:L40 | neighbors=[MySQLConnection, .createTables(), .setupMySql()]
 
 ## Instructions
 

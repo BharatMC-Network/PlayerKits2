@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "spectatemanager": "SpectateManager" | kind=code-symbol
+- "staffmanager": "StaffManager" | kind=code-symbol
+- "status": "Status" | kind=code-symbol
+- "storecommandmanager": "StoreCommandManager" | kind=code-symbol
 - "storemessagemanager": "StoreMessageManager" | kind=code-symbol
 - "storemodule": "StoreModule" | kind=code-symbol
 - "table": "Table" | kind=code-symbol

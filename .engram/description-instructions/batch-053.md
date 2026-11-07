@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "http_enhancedapiclient_heartbeatrequest": "HeartbeatRequest" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L130 | neighbors=[EnhancedApiClient.java, .HeartbeatRequest()]
+- "ignoremanager": "IgnoreManager" | kind=code-symbol | neighbors=[BharatMCSocial.java, BharatMCSocial]
+- "impl_twofactorcommand_twofactorcommand_resolvesecret": ".resolveSecret()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/TwoFactorCommand.java:L114 | neighbors=[TwoFactorCommand, .executeCommand()]
+- "impl_twofactorcommand_twofactorcommand_sendfallbackqr": ".sendFallbackQR()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/TwoFactorCommand.java:L118 | neighbors=[TwoFactorCommand, .executeCommand()]
 - "inetaddress": "InetAddress" | kind=code-symbol | neighbors=[AntiVpnManager.java, CidrRange]
 - "integrations_kitintegrationmanager_kitintegrationmanager_isinventoryfull": ".isInventoryFull()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L58 | neighbors=[KitIntegrationManager, .giveKit()]
 - "integrations_kitintegrationmanager_kitresult_fail": ".fail()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L74 | neighbors=[.giveKit(), KitResult]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititem_kititem_setflags": ".setFlags()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L131 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_sethidetooltip": ".setHideTooltip()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L242 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setmodel": ".setModel()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L258 | neighbors=[KitItem, .clone()]
-- "item_kititem_kititem_setname": ".setName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L91 | neighbors=[KitItem, .clone()]
-- "item_kititem_kititem_setnbt": ".setNbt()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L171 | neighbors=[KitItem, .clone()]
-- "item_kititem_kititem_setoffhand": ".setOffhand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L266 | neighbors=[KitItem, .clone()]
-- "item_kititem_kititem_setpotiondata": ".setPotionData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L155 | neighbors=[KitItem, .clone()]
 
 ## Instructions
 

@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_resolveplayer": ".resolvePlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L136 | neighbors=[EmbeddedAuthCoordinator, .onPlayReady(), .getServer()]
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getknownpackspacketid": ".getKnownPacksPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L45 | neighbors=[EmbeddedAuthPacketCodec, .createKnownPacks(), .getAdapter()]
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getregistrysyncpacketid": ".getRegistrySyncPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L52 | neighbors=[EmbeddedAuthPacketCodec, .createRegistrySyncPackets(), .getAdapter()]
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_gettagsupdatepacketid": ".getTagsUpdatePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L59 | neighbors=[EmbeddedAuthPacketCodec, .createTagsUpdate(), .getAdapter()]
 - "embedded_embeddedauthsession_embeddedauthsession_channelinactive": ".channelInactive()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L163 | neighbors=[EmbeddedAuthSession, .cancelKeepAlive(), .cancelPositionLock()]
 - "embedded_embeddedauthsession_embeddedauthsession_gettutorialpages": ".getTutorialPages()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L966 | neighbors=[EmbeddedAuthSession, .placeBookInHand(), .sendTutorialBook()]
 - "embedded_embeddedauthsession_embeddedauthsession_handleknownpacks": ".handleKnownPacks()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L632 | neighbors=[EmbeddedAuthSession, .channelRead(), .sendConfigurationData()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "internal_kitvariable": "KitVariable.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitVariable.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitVariable, e77f6ba Permanent backup of BharatMC V5…]
 - "internal_playerkitsmessageresult": "PlayerKitsMessageResult.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/PlayerKitsMessageResult.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PlayerKitsMessageResult, e77f6ba Permanent backup of BharatMC V5…]
 - "internal_simplecallback": "SimpleCallback.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/SimpleCallback.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, SimpleCallback, e77f6ba Permanent backup of BharatMC V5…]
-- "internal_updatecheckerresult": "UpdateCheckerResult.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/UpdateCheckerResult.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, UpdateCheckerResult, e77f6ba Permanent backup of BharatMC V5…]
-- "inventory_kitinventory": "KitInventory.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitInventory, e77f6ba Permanent backup of BharatMC V5…]
-- "inventorymanager": "InventoryManager" | kind=code-symbol | neighbors=[PlayerKits2, PlayerListener.java, InventoryRequirementsManager]
-- "item_kititem_kititem_removeoffhandfromeditinventory": ".removeOffHandFromEditInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L278 | neighbors=[KitItem, .getLore(), .setLore()]
 
 ## Instructions
 

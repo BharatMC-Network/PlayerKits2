@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_presentationpacketbuilder_presentationpacketbuilder_createmapdatapacket": ".createMapDataPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PresentationPacketBuilder.java:L12 | neighbors=[PresentationPacketBuilder]
+- "protocol_protocoladapter_protocoladapter_createchunkbatchfinished": ".createChunkBatchFinished()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L172 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_createchunkbatchstart": ".createChunkBatchStart()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L165 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_createemptychunk": ".createEmptyChunk()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L121 | neighbors=[ProtocolAdapter]
 - "protocol_protocoladapter_protocoladapter_createhelditemslot": ".createHeldItemSlot()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L286 | neighbors=[ProtocolAdapter]
 - "protocol_protocoladapter_protocoladapter_createjoingame": ".createJoinGame()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L93 | neighbors=[ProtocolAdapter]
 - "protocol_protocoladapter_protocoladapter_createopenbook": ".createOpenBook()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L279 | neighbors=[ProtocolAdapter]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_protocoladapter_protocoladapter_getplayerpositionandlookpacketid": ".getPlayerPositionAndLookPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L77 | neighbors=[ProtocolAdapter]
 - "protocol_protocoladapter_protocoladapter_getprotocolversion": ".getProtocolVersion()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L16 | neighbors=[ProtocolAdapter]
 - "protocol_protocoladapter_protocoladapter_getregistrysyncpacketid": ".getRegistrySyncPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L32 | neighbors=[ProtocolAdapter]
-- "protocol_protocoladapter_protocoladapter_getserverdatapacketid": ".getServerDataPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L307 | neighbors=[ProtocolAdapter]
-- "protocol_protocoladapter_protocoladapter_getsetslotpacketid": ".getSetSlotPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L217 | neighbors=[ProtocolAdapter]
-- "protocol_protocoladapter_protocoladapter_getspawnentitypacketid": ".getSpawnEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L198 | neighbors=[ProtocolAdapter]
-- "protocol_protocoladapter_protocoladapter_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L72 | neighbors=[ProtocolAdapter]
 
 ## Instructions
 

@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest_testpacket": ".testPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L202 | neighbors=[ProtocolCompatibilityInspectionTest, .testPlayPacketsAgainstVelocityDecoder()]
+- "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest_testtypedpacketencoding": ".testTypedPacketEncoding()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L184 | neighbors=[ProtocolCompatibilityInspectionTest, .testPlayPacketsAgainstVelocityDecoder()]
+- "redis_redissyncmanager_redissyncmanager_redissyncmanager": ".RedisSyncManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L29 | neighbors=[RedisSyncManager, .initialize()]
+- "redis_redissyncmanager_redissyncmanager_startlistener": ".startListener()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L99 | neighbors=[RedisSyncManager, .initialize()]
 - "redis_socialredismanager_socialredismanager_buffersocialmessage": ".bufferSocialMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L75 | neighbors=[SocialRedisManager, .withConnection()]
 - "redis_socialredismanager_socialredismanager_ensureconsumergroupexists": ".ensureConsumerGroupExists()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L36 | neighbors=[SocialRedisManager, .withConnection()]
 - "redis_socialredismanager_socialredismanager_isplayerwebonline": ".isPlayerWebOnline()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L106 | neighbors=[SocialRedisManager, .withConnection()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_validate_data_configured_font_names": "_configured_font_names()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L445 | neighbors=[validate_data.py, _check_typography_contract()]
 - "scripts_validate_data_declared_weights": "_declared_weights()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L461 | neighbors=[validate_data.py, _check_typography_contract()]
 - "scripts_validate_data_font_names": "_font_names()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L440 | neighbors=[validate_data.py, _check_typography_contract()]
-- "scripts_validate_data_load_catalog_json": "_load_catalog_json()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L492 | neighbors=[validate_data.py, _check_catalog_contract()]
-- "scripts_validate_data_main": "main()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L1081 | neighbors=[validate_data.py, validate()]
-- "scripts_validate_data_relative_luminance": "_relative_luminance()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L148 | neighbors=[validate_data.py, contrast_ratio()]
-- "scripts_validate_data_valid_confidence": "_valid_confidence()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L219 | neighbors=[validate_data.py, _check_provenance()]
 
 ## Instructions
 

@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "internal_updatecheckerresult": "UpdateCheckerResult.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/UpdateCheckerResult.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, UpdateCheckerResult, e77f6ba Permanent backup of BharatMC V5…]
+- "inventory_kitinventory": "KitInventory.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitInventory, e77f6ba Permanent backup of BharatMC V5…]
+- "inventorymanager": "InventoryManager" | kind=code-symbol | neighbors=[PlayerKits2, PlayerListener.java, InventoryRequirementsManager]
+- "item_kititem_kititem_removeoffhandfromeditinventory": ".removeOffHandFromEditInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L278 | neighbors=[KitItem, .getLore(), .setLore()]
 - "item_kititem_kititem_setlore": ".setLore()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L99 | neighbors=[KitItem, .clone(), .removeOffHandFromEditInventory()]
 - "item_kititembannerdata": "KitItemBannerData.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitItemBannerData, e77f6ba Permanent backup of BharatMC V5…]
 - "item_kititembookdata": "KitItemBookData.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitItemBookData, e77f6ba Permanent backup of BharatMC V5…]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "login_bharatlogin_bharatlogin_loadconfig": ".loadConfig()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L415 | neighbors=[BharatLogin, .onProxyInitialize(), .setDebugMode()]
 - "login_bharatlogin_bharatlogin_onchat": ".onChat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1706 | neighbors=[BharatLogin, .getPlayer(), .isPlayerInLimbo()]
 - "login_bharatlogin_bharatlogin_ontabcomplete": ".onTabComplete()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1714 | neighbors=[BharatLogin, .getPlayer(), .isPlayerInLimbo()]
-- "login_bharatlogin_bharatlogin_stopownerheartbeat": ".stopOwnerHeartbeat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2105 | neighbors=[BharatLogin, .onPlayerDisconnect(), .startOwnerHeartbeat()]
-- "managers_inventorymanager_inventorymanager_clickonkititem": ".clickOnKitItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L224 | neighbors=[InventoryManager, .clickInventory(), .openInventory()]
-- "managers_inventorymanager_inventorymanager_clickonopeninventoryitem": ".clickOnOpenInventoryItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L276 | neighbors=[InventoryManager, .clickInventory(), .openInventory()]
-- "managers_kitsmanager_kitsmanager_deletekit": ".deleteKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L136 | neighbors=[KitsManager, .getKitByName(), .removeKit()]
 
 ## Instructions
 

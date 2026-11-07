@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "inventory_kitinventory_kitinventory_getitems": ".getItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L44 | neighbors=[KitInventory]
+- "inventory_kitinventory_kitinventory_getname": ".getName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L20 | neighbors=[KitInventory]
+- "inventory_kitinventory_kitinventory_gettitle": ".getTitle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L36 | neighbors=[KitInventory]
+- "inventory_kitinventory_kitinventory_kitinventory": ".KitInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L13 | neighbors=[KitInventory]
 - "inventory_kitinventory_kitinventory_setitems": ".setItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L48 | neighbors=[KitInventory]
 - "inventory_kitinventory_kitinventory_setname": ".setName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L24 | neighbors=[KitInventory]
 - "inventory_kitinventory_kitinventory_setslots": ".setSlots()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L32 | neighbors=[KitInventory]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititem_kititem_gettrimdata": ".getTrimData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L223 | neighbors=[KitItem]
 - "item_kititem_kititem_ishidetooltip": ".isHideTooltip()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L238 | neighbors=[KitItem]
 - "item_kititem_kititem_isoffhand": ".isOffhand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L262 | neighbors=[KitItem]
-- "item_kititem_kititem_kititem": ".KitItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L49 | neighbors=[KitItem]
-- "item_kititem_kititem_setcanplace": ".setCanPlace()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L195 | neighbors=[KitItem]
-- "item_kititem_kititem_setid": ".setId()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L75 | neighbors=[KitItem]
-- "item_kititem_kititem_setoriginalitem": ".setOriginalItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L67 | neighbors=[KitItem]
 
 ## Instructions
 

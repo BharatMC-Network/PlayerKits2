@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "gui_guimanager_guimanager_guimanager": ".GuiManager()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L32 | neighbors=[GuiManager]
+- "gui_guimanager_guimanager_isacceptslot": ".isAcceptSlot()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L196 | neighbors=[GuiManager]
+- "gui_guimanager_guimanager_iscloseslot": ".isCloseSlot()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L192 | neighbors=[GuiManager]
+- "gui_guimanager_guimanager_isdeclineslot": ".isDeclineSlot()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L200 | neighbors=[GuiManager]
 - "gui_guimanager_guimanager_isnextslot": ".isNextSlot()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L188 | neighbors=[GuiManager]
 - "gui_guimanager_guimanager_ispreviousslot": ".isPreviousSlot()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L184 | neighbors=[GuiManager]
 - "heartbeatstate": "HeartbeatState" | kind=code-symbol | neighbors=[BharatLogin]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "impl_premiumcommand_premiumcommand_checkmojang": ".checkMojang()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L111 | neighbors=[PremiumCommand]
 - "impl_premiumcommand_premiumcommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L17 | neighbors=[PremiumCommand]
 - "impl_premiumcommand_premiumcommand_premiumcommand": ".PremiumCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L13 | neighbors=[PremiumCommand]
-- "impl_registercommand_registercommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/RegisterCommand.java:L16 | neighbors=[RegisterCommand]
-- "impl_registercommand_registercommand_registercommand": ".RegisterCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/RegisterCommand.java:L12 | neighbors=[RegisterCommand]
-- "impl_supportcommand_supportcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/SupportCommand.java:L22 | neighbors=[SupportCommand]
-- "impl_supportcommand_supportcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/SupportCommand.java:L12 | neighbors=[SupportCommand]
 
 ## Instructions
 
