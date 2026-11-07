@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_commonconfig": "CommonConfig.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, FileConfiguration, CommonConfig, PlayerKits2, e77f6ba Permanent backup of BharatMC V5…, YamlConfiguration]
 - "pinata_pinataconfigmanager_pinataconfigmanager_saveconfig": ".saveConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L108 | neighbors=[PinataConfigManager, .getConfig(), .setPos1(), .setPos2(), .setRadius(), .toggleEnabled()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getvotepartystatus": ".getVotePartyStatus()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L786 | neighbors=[ComprehensivePlaceholderExpansion, .getVotePartyProgressBar(), .extractVotePartyField(), .getCacheDuration(), .triggerBackgroundVotePartyRefresh(), .onRequest()]
 - "placeholders_legacyplaceholderexpansion": "LegacyPlaceholderExpansion.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/LegacyPlaceholderExpansion.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatSync, PlaceholderExpansion, LegacyPlaceholderExpansion, e77f6ba Permanent backup of BharatMC V5…, OfflinePlayer]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "velocity_votecommand": "VoteCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, SimpleCommand, VoteCommand, e77f6ba Permanent backup of BharatMC V5…, f18bed0 feat(ticketing): unified multi-…, NamedTextColor]
 - "versions_nmsmanager_nmsmanager_getnbtcompound": ".getNBTCompound()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L394 | neighbors=[NMSManager, .getTagStringItem(), .removeTagItem(), .setAttributes(), .setNBT(), .setTagStringItem()]
 - "api_bharatloginapi_bharatloginapi": "BharatLoginAPI" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginAPI.java:L6 | neighbors=[BharatLoginAPI.java, .get(), .isAvailable(), .setProvider(), BharatLoginProvider]
-- "api_bharatmcapi": "BharatMCAPI.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/BharatMCAPI.java:L1 | neighbors=[BharatMCAPI, Player, 756b8cd docs: add comprehensive documen…, 8020bf4 feat(core): implement vanish pr…, e77f6ba Permanent backup of BharatMC V5…]
 
 ## Instructions
 

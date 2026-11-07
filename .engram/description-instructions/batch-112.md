@@ -17,6 +17,16 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "velocity_voteredismanager_voteredismanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L44 | neighbors=[VoteRedisManager]
+- "velocity_voteredismanager_voteredismanager_voteredismanager": ".VoteRedisManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L15 | neighbors=[VoteRedisManager]
+- "velocity_voteremindermanager_remindermessage_remindermessage": ".ReminderMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L23 | neighbors=[ReminderMessage]
+- "velocity_voteremindermanager_voteremindermanager_voteremindermanager": ".VoteReminderManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L40 | neighbors=[VoteReminderManager]
+- "verify_pkbaseerror_pkbaseerror_getfixederrortext": ".getFixedErrorText()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKBaseError.java:L25 | neighbors=[PKBaseError]
+- "verify_pkbaseerror_pkbaseerror_pkbaseerror": ".PKBaseError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKBaseError.java:L15 | neighbors=[PKBaseError]
+- "verify_pkbaseerror_pkbaseerror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKBaseError.java:L44 | neighbors=[PKBaseError]
+- "verify_pkinvaliditem_pkinvaliditem_pkinvaliditem": ".PKInvalidItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInvalidItem.java:L13 | neighbors=[PKInvalidItem]
+- "verify_pkinvaliditem_pkinvaliditem_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInvalidItem.java:L18 | neighbors=[PKInvalidItem]
+- "verify_pkinventorydefaultnotexistserror_pkinventorydefaultnotexistserror_pkinventorydefaultnotexistserror": ".PKInventoryDefaultNotExistsError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryDefaultNotExistsError.java:L13 | neighbors=[PKInventoryDefaultNotExistsError]
 - "verify_pkinventorydefaultnotexistserror_pkinventorydefaultnotexistserror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryDefaultNotExistsError.java:L18 | neighbors=[PKInventoryDefaultNotExistsError]
 - "verify_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror": ".PKInventoryInvalidKitError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidKitError.java:L15 | neighbors=[PKInventoryInvalidKitError]
 - "verify_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidKitError.java:L22 | neighbors=[PKInventoryInvalidKitError]
@@ -47,16 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "actionmanager": "ActionManager" | kind=code-symbol
 - "activematch": "ActiveMatch" | kind=code-symbol
 - "activeprompt": "ActivePrompt" | kind=code-symbol
-- "afkmanager": "AFKManager" | kind=code-symbol
-- "afkregion": "AFKRegion" | kind=code-symbol
-- "afkzonemanager": "AFKZoneManager" | kind=code-symbol
-- "arenatemplate": "ArenaTemplate" | kind=code-symbol
-- "armorstand": "ArmorStand" | kind=code-symbol
-- "auditmanager": "AuditManager" | kind=code-symbol
-- "basecommand": "BaseCommand" | kind=code-symbol
-- "basemenu": "BaseMenu" | kind=code-symbol
-- "bharatpolice": "BharatPolice" | kind=code-symbol
-- "blackmarketitem": "BlackMarketItem" | kind=code-symbol
 
 ## Instructions
 

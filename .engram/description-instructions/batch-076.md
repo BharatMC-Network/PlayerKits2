@@ -17,6 +17,14 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_embeddedauthsession_embeddedauthsession_getprotocolversionint": ".getProtocolVersionInt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L140 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_getstate": ".getState()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L134 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_getuuid": ".getUuid()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L136 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_iscachedhas2fa": ".isCachedHas2fa()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L144 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_iscachedregistered": ".isCachedRegistered()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L142 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_setcachedauthdetails": ".setCachedAuthDetails()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L146 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_setcachedhas2fa": ".setCachedHas2fa()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L145 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_setcachedregistered": ".setCachedRegistered()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L143 | neighbors=[EmbeddedAuthSession]
 - "embedded_embeddedauthsession_embeddedauthsession_updatepresentation": ".updatePresentation()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L1209 | neighbors=[EmbeddedAuthSession]
 - "embedded_packetreader_packetreader_getbuf": ".getBuf()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L17 | neighbors=[PacketReader]
 - "embedded_packetreader_packetreader_packetreader": ".PacketReader()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L13 | neighbors=[PacketReader]
@@ -49,14 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "events_playerlogoutevent_playerlogoutevent_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerLogoutEvent.java:L15 | neighbors=[PlayerLogoutEvent]
 - "events_playerlogoutevent_playerlogoutevent_playerlogoutevent": ".PlayerLogoutEvent()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerLogoutEvent.java:L11 | neighbors=[PlayerLogoutEvent]
 - "events_playerregisterevent_playerregisterevent_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerRegisterEvent.java:L15 | neighbors=[PlayerRegisterEvent]
-- "events_playerregisterevent_playerregisterevent_playerregisterevent": ".PlayerRegisterEvent()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerRegisterEvent.java:L11 | neighbors=[PlayerRegisterEvent]
-- "excellentcrateshook": "ExcellentCratesHook" | kind=code-symbol | neighbors=[BharatSync]
-- "exception": "Exception" | kind=code-symbol | neighbors=[ApiException]
-- "exceptions_apiexception_apiexception_apiexception": ".ApiException()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L14 | neighbors=[ApiException]
-- "exceptions_apiexception_apiexception_geterrordata": ".getErrorData()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L29 | neighbors=[ApiException]
-- "exceptions_apiexception_apiexception_geterrormessage": ".getErrorMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L33 | neighbors=[ApiException]
-- "exceptions_apiexception_apiexception_getstatuscode": ".getStatusCode()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L25 | neighbors=[ApiException]
-- "exceptions_insufficientbalanceexception_insufficientbalanceexception_getcurrentbalance": ".getCurrentBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L24 | neighbors=[InsufficientBalanceException]
 
 ## Instructions
 

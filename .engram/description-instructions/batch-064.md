@@ -17,6 +17,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_redisnumberutils": "RedisNumberUtils.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedisNumberUtils.java:L1 | neighbors=[f95cf5d feat(social): shared redis conn…, RedisNumberUtils]
+- "util_redisnumberutils_redisnumberutils": "RedisNumberUtils" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedisNumberUtils.java:L3 | neighbors=[RedisNumberUtils.java, .toLong()]
+- "util_scheduler_scheduler_runtask": ".runTask()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L32 | neighbors=[Scheduler, .runTaskForEntity()]
 - "util_scheduler_scheduler_runtaskforentity": ".runTaskForEntity()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L92 | neighbors=[Scheduler, .runTask()]
 - "util_text_text_color": ".color()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L14 | neighbors=[Text, .strip()]
 - "util_text_text_strip": ".strip()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L18 | neighbors=[Text, .color()]
@@ -54,9 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "velocity_voteremindermanager_voteremindermanager_copydefaultconfig": ".copyDefaultConfig()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L129 | neighbors=[VoteReminderManager, .loadConfig()]
 - "velocity_voteremindermanager_voteremindermanager_sendremindertoplayer": ".sendReminderToPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L163 | neighbors=[VoteReminderManager, .broadcastReminder()]
 - "velocity_voteremindermanager_voteremindermanager_starttask": ".startTask()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L138 | neighbors=[VoteReminderManager, .loadConfig()]
-- "versions_nmsmanager_nmsmanager_nmsmanager": ".NMSManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L20 | neighbors=[NMSManager, .serverVersionGreaterEqualThan()]
-- "versions_nmsmanager_nmsmanager_setattributes": ".setAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L354 | neighbors=[NMSManager, .getNBTCompound()]
-- "versions_nmsmanager_nmsmanager_setnbt": ".setNBT()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L269 | neighbors=[NMSManager, .getNBTCompound()]
 
 ## Instructions
 

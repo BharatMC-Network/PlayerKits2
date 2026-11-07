@@ -17,6 +17,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "exceptions_apiexception_apiexception_getrequestedamount": ".getRequestedAmount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L60 | neighbors=[ApiException, .getUserFriendlyMessage()]
+- "exceptions_apiexception_apiexception_isinsufficientbalance": ".isInsufficientBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L40 | neighbors=[ApiException, .getUserFriendlyMessage()]
+- "exceptions_insufficientbalanceexception_insufficientbalanceexception_getshortfall": ".getShortfall()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L32 | neighbors=[InsufficientBalanceException, .getUserFriendlyMessage()]
 - "exceptions_insufficientbalanceexception_insufficientbalanceexception_getuserfriendlymessage": ".getUserFriendlyMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L36 | neighbors=[InsufficientBalanceException, .getShortfall()]
 - "gui_guimanager_guimanager_material": ".material()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L302 | neighbors=[GuiManager, .decorate()]
 - "gui_guimanager_guimanager_openbedrockbounties": ".openBedrockBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L363 | neighbors=[GuiManager, .openBounties()]
@@ -54,9 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "integrations_kitintegrationmanager_kitresult_success": ".success()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L73 | neighbors=[.giveKit(), KitResult]
 - "integrations_kitscanner_kitscanner": "KitScanner" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitScanner.java:L17 | neighbors=[KitScanner.java, .serializeItems()]
 - "integrations_kitsyncmanager_kitsyncmanager_getproductname": ".getProductName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L271 | neighbors=[KitSyncManager, .sendToBackend()]
-- "integrations_kitsyncmanager_kitsyncmanager_linkkit": ".linkKit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L64 | neighbors=[KitSyncManager, .saveLinks()]
-- "integrations_kitsyncmanager_kitsyncmanager_loadlinks": ".loadLinks()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L45 | neighbors=[KitSyncManager, .KitSyncManager()]
-- "integrations_kitsyncmanager_kitsyncmanager_refreshproducts": ".refreshProducts()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L254 | neighbors=[KitSyncManager, .fetchProducts()]
 
 ## Instructions
 

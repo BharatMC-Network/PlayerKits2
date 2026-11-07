@@ -17,6 +17,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_abstractprotocoladapter_abstractprotocoladapter_getjoingamepacketid": ".getJoinGamePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L82 | neighbors=[AbstractProtocolAdapter, .fallbackJoinGamePacketId()]
+- "protocol_abstractprotocoladapter_abstractprotocoladapter_getopenbookpacketid": ".getOpenBookPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L742 | neighbors=[AbstractProtocolAdapter, .createOpenBook()]
+- "protocol_abstractprotocoladapter_abstractprotocoladapter_getserverdatapacketid": ".getServerDataPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L1059 | neighbors=[AbstractProtocolAdapter, .createServerData()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getsetslotpacketid": ".getSetSlotPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L724 | neighbors=[AbstractProtocolAdapter, .createSetSlotWrittenBook()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_jsonobjecttonbt": ".jsonObjectToNbt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L980 | neighbors=[AbstractProtocolAdapter, .componentToNbt()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_writenbtcomponent": ".writeNbtComponent()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L543 | neighbors=[AbstractProtocolAdapter, .createOpenScreen()]
@@ -54,9 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "redis_socialstreamconsumer_socialstreamconsumer_handlediscordlinkednotification": ".handleDiscordLinkedNotification()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L201 | neighbors=[SocialStreamConsumer, .processMessage()]
 - "redis_socialstreamconsumer_socialstreamconsumer_handledmdelivery": ".handleDmDelivery()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L159 | neighbors=[SocialStreamConsumer, .processMessage()]
 - "redis_socialstreamconsumer_socialstreamconsumer_waitforloginapi": ".waitForLoginApi()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L251 | neighbors=[SocialStreamConsumer, .consumeLoop()]
-- "reentrantlock": "ReentrantLock" | kind=code-symbol | neighbors=[PinataManager.java, PinataManager]
-- "routing_externallimboroutingtest_externallimboroutingtest_createmockplayer": ".createMockPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L73 | neighbors=[ExternalLimboRoutingTest, .setUp()]
-- "routing_externallimboroutingtest_externallimboroutingtest_createmockserver": ".createMockServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L51 | neighbors=[ExternalLimboRoutingTest, .setUp()]
 
 ## Instructions
 

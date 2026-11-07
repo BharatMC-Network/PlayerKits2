@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_design_system_designsystemgenerator_init": ".__init__()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L286 | neighbors=[DesignSystemGenerator, ._build_style_lookup(), ._load_landing_patterns(), ._load_reasoning(), ._load_styles()]
 - "scripts_design_system_resolve_color_mode": "_resolve_color_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L186 | neighbors=[design_system.py, .generate(), Resolve the mode the rest of the output…, _query_wants_dark(), _style_is_dark_primary()]
 - "scripts_design_system_select_palette_for_mode": "_select_palette_for_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L220 | neighbors=[design_system.py, .generate(), Pick the highest-ranked palette matchin…, _derive_dark_palette(), _palette_is_dark()]
 - "scripts_jq_shim_collectblockstatemodels": "collectBlockstateModels()" | kind=code-symbol | source=.agents/skills/minecraft-world-generation/scripts/jq-shim.mjs:L36 | neighbors=[jq-shim.mjs, collectRecursiveProperty(), isObject(), present(), evaluateFilter()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "versions_nmsmanager_nmsmanager_serverversiongreaterequalthan": ".serverVersionGreaterEqualThan()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L408 | neighbors=[NMSManager, .getTagStringItem(), .NMSManager(), .removeTagItem(), .setTagStringItem()]
 - "wrappedtask": "WrappedTask" | kind=code-symbol | neighbors=[BroadcastManager.java, BroadcastManager, PinataManager, BharatSync, SaveTask]
 - "agents_mcp_mcp_server_context7": "context7" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, CONTEXT7_API_KEY, npx, @upstash/context7-mcp]
-- "agents_mcp_mcp_server_github": "github" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, GITHUB_PERSONAL_ACCESS_TOKEN, npx, @modelcontextprotocol/server-github]
 
 ## Instructions
 

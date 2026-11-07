@@ -17,6 +17,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_data_contracts_testgeneratedcatalogcontract_load_json": ".load_json()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L356 | neighbors=[TestGeneratedCatalogContract, .test_curated_icon_and_summary_drift_fa…, .test_font_license_and_typography_drift…, .test_font_source_revision_and_exclusio…]
+- "tests_test_data_contracts_teststyleidentitycontract_test_every_product_and_reasoning_style_reference_resolves": ".test_every_product_and_reasoning_style_reference_resolves()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L66 | neighbors=[TestStyleIdentityContract, read_rows(), split_values(), style_identities()]
 - "tests_test_design_system_stack_teststackflagwithdesignsystem_run_search": ".run_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L31 | neighbors=[TestStackFlagWithDesignSystem, .test_design_system_with_stack_succeeds…, .test_design_system_without_stack_stays…, .test_stack_search_alone_never_warns()]
 - "tests_test_native_desktop_stack_freshness_rows": "_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L24 | neighbors=[test_native_desktop_stack_freshness.py, .test_deprecated_symbols_are_not_recomm…, .test_high_impact_rows_use_official_sou…, .test_rows_have_final_freshness_metadat…]
 - "tests_test_relevance_evaluator": "test_relevance_evaluator.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, TestFixtureValidation, TestMetricMath, TestThresholdGate]
@@ -55,8 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "verify_pkinventorynotexistserror": "PKInventoryNotExistsError.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryNotExistsError.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Player, PKInventoryNotExistsError, e77f6ba Permanent backup of BharatMC V5…]
 - "verify_pkinventorynotexistserror_pkinventorynotexistserror": "PKInventoryNotExistsError" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryNotExistsError.java:L9 | neighbors=[PKInventoryNotExistsError.java, PKBaseError, .PKInventoryNotExistsError(), .sendMessage()]
 - "verify_pkkitactionerror": "PKKitActionError.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitActionError.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Player, PKKitActionError, e77f6ba Permanent backup of BharatMC V5…]
-- "verify_pkkitactionerror_pkkitactionerror": "PKKitActionError" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitActionError.java:L9 | neighbors=[PKKitActionError.java, PKBaseError, .PKKitActionError(), .sendMessage()]
-- "verify_pkkitdisplayitemerror": "PKKitDisplayItemError.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitDisplayItemError.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Player, PKKitDisplayItemError, e77f6ba Permanent backup of BharatMC V5…]
 
 ## Instructions
 

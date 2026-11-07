@@ -17,6 +17,16 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "policemanager": "PoliceManager" | kind=code-symbol
+- "profilemanager": "ProfileManager" | kind=code-symbol
+- "proxymanager": "ProxyManager" | kind=code-symbol
+- "publichome": "PublicHome" | kind=code-symbol
+- "pvpitemtype": "PvPItemType" | kind=code-symbol
+- "pvpswitcherstate": "PvPSwitcherState" | kind=code-symbol
+- "queuedplayer": "QueuedPlayer" | kind=code-symbol
+- "queueentry": "QueueEntry" | kind=code-symbol
+- "queuemanager": "QueueManager" | kind=code-symbol
+- "rankingmanager": "RankingManager" | kind=code-symbol
 - "relational": "Relational" | kind=code-symbol
 - "rematchmanager": "RematchManager" | kind=code-symbol
 - "reportdata": "ReportData" | kind=code-symbol
@@ -47,16 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "team": "Team" | kind=code-symbol
 - "teamlevel": "TeamLevel" | kind=code-symbol
 - "teammanager": "TeamManager" | kind=code-symbol
-- "teamrole": "TeamRole" | kind=code-symbol
-- "teleportmanager": "TeleportManager" | kind=code-symbol
-- "thememanager": "ThemeManager" | kind=code-symbol
-- "ticklistener": "TickListener" | kind=code-symbol
-- "tickmanager": "TickManager" | kind=code-symbol
-- "tierprogress": "TierProgress" | kind=code-symbol
-- "tierstate": "TierState" | kind=code-symbol
-- "timestamp": "Timestamp" | kind=code-symbol
-- "tpamanager": "TpaManager" | kind=code-symbol
-- "tparequest": "TpaRequest" | kind=code-symbol
 
 ## Instructions
 

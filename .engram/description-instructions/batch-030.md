@@ -23,6 +23,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commit:repo:github.com/brdshado/BharatMC@210c25a297ac6e36233462910fc6d8bb7173b9e4": "210c25a ci: pre-install in-house bharatmc-login dependency into local maven rep…" | kind=Commit | source=git | neighbors=[BharatMC, a14b31f fix(build): align Java versions…, 570be60 chore: update bmc submodule wit…] | lang=pt
+- "commit:repo:github.com/brdshado/BharatMC@2411bf3df86b1ffebf425b42da5987b6944cc023": "2411bf3 chore: update bmc submodule pointer to 806bd775" | kind=Commit | source=git | neighbors=[BharatMC, cfd4cbc chore(BharatMC V5.0): automated…, 6ffdbda chore: update bmc submodule poi…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@243643cc3db82e3e77ae7e170f074316d8c2fc19": "243643c chore: update bmc submodule pointer to 4b62cfe0" | kind=Commit | source=git | neighbors=[BharatMC, 62850dd style(topup): update submodule …, a6fc1ef chore(BharatMC V5.0): automated…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@26afc4f52c54488bc2362d71feecd5cb187fefe6": "26afc4f chore(submodule): update bmc reference to a8ef25b5" | kind=Commit | source=git | neighbors=[BharatMC, 460b631 chore(submodule): update bmc re…, e031f66 chore(submodule): update bmc re…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@26d8f8cc962a614ac84ba3d9ee9804380b372949": "26d8f8c chore: update bmc submodule pointer" | kind=Commit | source=git | neighbors=[BharatMC, 43865fd chore(submodule): update bmc po…, 6d10f53 chore: update bmc submodule poi…] | lang=en
@@ -61,8 +63,6 @@ one-sentence description — no prose, no markdown fences.
 - "commit:repo:github.com/brdshado/BharatMC@522d2ca2d71b339d51882cf05d1caf2c4672cef1": "522d2ca chore(submodule): update bmc reference for distributed lock and health …" | kind=Commit | source=git | neighbors=[4d9220e chore(submodule): update bmc re…, BharatMC, a60a901 chore(submodule): update bmc re…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@52794a041b248ef8478168e89e31beda6a89beff": "52794a0 Update bmc submodule" | kind=Commit | source=git | neighbors=[1b0cc3b Update bmc submodule, BharatMC, 4d221ab Update bmc submodule for multi-…] | lang=pt
 - "commit:repo:github.com/brdshado/BharatMC@5513457eefaa604f6bd812c6457e621dce4ff8ce": "5513457 Fix proxy status clock desync" | kind=Commit | source=git | neighbors=[BharatMC, 4b8bdbb Fix: Add active players to anal…, 86a2a27 Update status and server activi…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@56d68d5ec04385e974443901d537248bc2b7460a": "56d68d5 chore: update bmc submodule with numeric product_id fixes" | kind=Commit | source=git | neighbors=[BharatMC, 47211af fix(analytics): accurately clas…, fbbca45 chore: update bmc submodule wit…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@570be602902cfe245346604bf89c4b73c18dd91e": "570be60 chore: update bmc submodule with LuckPerms forum ranks and sync graphify" | kind=Commit | source=git | neighbors=[0eec5ba chore: update bmc submodule (li…, BharatMC, 210c25a ci: pre-install in-house bharat…] | lang=en
 
 ## Instructions
 

@@ -17,6 +17,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "jobs_commandjobmanager_commandjobmanager_getqueuedjobscountforplayer": ".getQueuedJobsCountForPlayer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1001 | neighbors=[CommandJobManager, .getJob()]
+- "jobs_commandjobmanager_commandjobmanager_processannouncementnotification": ".processAnnouncementNotification()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L1027 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
+- "jobs_commandjobmanager_commandjobmanager_processchangelognotification": ".processChangelogNotification()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L1103 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
 - "jobs_commandjobmanager_commandjobmanager_processmilestone": ".processMilestone()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L810 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
 - "jobs_commandjobmanager_commandjobmanager_processpackagereceived": ".processPackageReceived()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L830 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
 - "jobs_commandjobmanager_commandjobmanager_processserverevent": ".processServerEvent()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L793 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
@@ -54,9 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "login_bharatlogin_bharatlogin_queryashcon": ".queryAshcon()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L873 | neighbors=[BharatLogin, .fetchPremiumUUID()]
 - "login_bharatlogin_bharatlogin_querymojangapi": ".queryMojangAPI()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L912 | neighbors=[BharatLogin, .fetchPremiumUUID()]
 - "login_bharatlogin_bharatlogin_queryplayerdb": ".queryPlayerDB()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L954 | neighbors=[BharatLogin, .fetchPremiumUUID()]
-- "login_bharatlogin_bharatlogin_setdebugmode": ".setDebugMode()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L468 | neighbors=[BharatLogin, .loadConfig()]
-- "managers_inventorymanager_inventorymanager_clickonactionitem": ".clickOnActionItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L286 | neighbors=[InventoryManager, .clickInventory()]
-- "managers_inventorymanager_inventorymanager_getinventory": ".getInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L56 | neighbors=[InventoryManager, .openInventory()]
 
 ## Instructions
 

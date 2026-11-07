@@ -17,6 +17,15 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "mcp_package_serena_mcp_server": "serena-mcp-server" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[serena]
+- "mcp_package_upstash_context7_mcp": "@upstash/context7-mcp" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[context7]
+- "menutype": "MenuType" | kind=code-symbol | neighbors=[BountyMenuHolder]
+- "messages_backendmessagesender_backendmessagesender_backendmessagesender": ".BackendMessageSender()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L26 | neighbors=[BackendMessageSender]
+- "messages_backendmessagesender_backendmessagesender_getonlineplayercount": ".getOnlinePlayerCount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L210 | neighbors=[BackendMessageSender]
+- "messages_backendmessagesender_backendmessagesender_getonlineplayernames": ".getOnlinePlayerNames()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L217 | neighbors=[BackendMessageSender]
+- "messages_backendmessagesender_backendmessagesender_getservername": ".getServerName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L134 | neighbors=[BackendMessageSender]
+- "messages_backendmessagesender_backendmessagesender_isplayeronline": ".isPlayerOnline()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L128 | neighbors=[BackendMessageSender]
+- "messages_backendmessagesender_backendmessagesender_sendtoserver": ".sendToServer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L80 | neighbors=[BackendMessageSender]
 - "messages_messagemanager_messagemanager_addmessage": ".addMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/messages/MessageManager.java:L121 | neighbors=[MessageManager]
 - "messages_messagemanager_messagemanager_formatmessagewithplaceholderapi": ".formatMessageWithPlaceholderAPI()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageManager.java:L27 | neighbors=[MessageManager]
 - "messages_messagemanager_messagemanager_getavailablekeys": ".getAvailableKeys()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/messages/MessageManager.java:L142 | neighbors=[MessageManager]
@@ -48,15 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_bounty_bounty_gettargetkills": ".getTargetKills()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L65 | neighbors=[Bounty]
 - "model_bounty_bounty_gettargetname": ".getTargetName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L25 | neighbors=[Bounty]
 - "model_bounty_bounty_getupdatedat": ".getUpdatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L41 | neighbors=[Bounty]
-- "model_bounty_bounty_setamount": ".setAmount()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L37 | neighbors=[Bounty]
-- "model_bounty_bounty_setcreatedat": ".setCreatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L53 | neighbors=[Bounty]
-- "model_bounty_bounty_setcreatorname": ".setCreatorName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L61 | neighbors=[Bounty]
-- "model_bounty_bounty_settargetkills": ".setTargetKills()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L69 | neighbors=[Bounty]
-- "model_bounty_bounty_settargetname": ".setTargetName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L29 | neighbors=[Bounty]
-- "model_bounty_bounty_setupdatedat": ".setUpdatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L45 | neighbors=[Bounty]
-- "model_coinflip_coinflip_coinflip": ".CoinFlip()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L16 | neighbors=[CoinFlip]
-- "model_coinflip_coinflip_getamount": ".getAmount()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L37 | neighbors=[CoinFlip]
-- "model_coinflip_coinflip_getcreatedat": ".getCreatedAt()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L41 | neighbors=[CoinFlip]
 
 ## Instructions
 

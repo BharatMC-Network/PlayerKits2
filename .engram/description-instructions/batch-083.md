@@ -17,6 +17,15 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititemskulldata_kititemskulldata_getid": ".getId()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L26 | neighbors=[KitItemSkullData]
+- "item_kititemskulldata_kititemskulldata_getowner": ".getOwner()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L14 | neighbors=[KitItemSkullData]
+- "item_kititemskulldata_kititemskulldata_gettexture": ".getTexture()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L20 | neighbors=[KitItemSkullData]
+- "item_kititemskulldata_kititemskulldata_kititemskulldata": ".KitItemSkullData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L8 | neighbors=[KitItemSkullData]
+- "item_kititemskulldata_kititemskulldata_setid": ".setId()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L29 | neighbors=[KitItemSkullData]
+- "item_kititemskulldata_kititemskulldata_setowner": ".setOwner()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L17 | neighbors=[KitItemSkullData]
+- "item_kititemskulldata_kititemskulldata_settexture": ".setTexture()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L23 | neighbors=[KitItemSkullData]
+- "item_kititemtrimdata_kititemtrimdata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L29 | neighbors=[KitItemTrimData]
+- "item_kititemtrimdata_kititemtrimdata_getmaterial": ".getMaterial()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L21 | neighbors=[KitItemTrimData]
 - "item_kititemtrimdata_kititemtrimdata_getpattern": ".getPattern()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L13 | neighbors=[KitItemTrimData]
 - "item_kititemtrimdata_kititemtrimdata_kititemtrimdata": ".KitItemTrimData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L8 | neighbors=[KitItemTrimData]
 - "item_kititemtrimdata_kititemtrimdata_setmaterial": ".setMaterial()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L25 | neighbors=[KitItemTrimData]
@@ -48,15 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "jobs_commandjobmanager_commandjobmanager_updateapiclient": ".updateApiClient()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L66 | neighbors=[CommandJobManager]
 - "jobs_commandjobmanager_offlineplayerjob_getretrycount": ".getRetryCount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1027 | neighbors=[OfflinePlayerJob]
 - "jobs_commandjobmanager_offlineplayerjob_offlineplayerjob": ".OfflinePlayerJob()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1020 | neighbors=[OfflinePlayerJob]
-- "jobs_commandjobmanager_playerdata_playerdata": ".PlayerData()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L925 | neighbors=[PlayerData]
-- "jobs_orderinfo_orderinfo_getamount": ".getAmount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L58 | neighbors=[OrderInfo]
-- "jobs_orderinfo_orderinfo_getcommands": ".getCommands()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L57 | neighbors=[OrderInfo]
-- "jobs_orderinfo_orderinfo_getitemsdisplay": ".getItemsDisplay()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L29 | neighbors=[OrderInfo]
-- "jobs_orderinfo_orderinfo_getorderid": ".getOrderId()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L54 | neighbors=[OrderInfo]
-- "jobs_orderinfo_orderinfo_getplayername": ".getPlayerName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L55 | neighbors=[OrderInfo]
-- "jobs_orderinfo_orderinfo_getserver": ".getServer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L56 | neighbors=[OrderInfo]
-- "jobs_orderinfo_orderinfo_orderinfo": ".OrderInfo()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L17 | neighbors=[OrderInfo]
-- "jobs_orderinfo_orderinfo_setamount": ".setAmount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L59 | neighbors=[OrderInfo]
 
 ## Instructions
 

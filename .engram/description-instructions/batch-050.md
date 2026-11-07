@@ -17,6 +17,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "dependencies_metrics_jsonobjectbuilder_appendnull": ".appendNull()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L737 | neighbors=[JsonObjectBuilder, .appendFieldUnescaped()]
+- "dependencies_metrics_metrics_appendservicedata": ".appendServiceData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L169 | neighbors=[Metrics, .appendField()]
+- "dependencies_metrics_metrics_getplayeramount": ".getPlayerAmount()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L173 | neighbors=[Metrics, .appendPlatformData()]
 - "dependencies_metrics_metrics_metrics": ".Metrics()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L77 | neighbors=[Metrics, .toString()]
 - "dependencies_metrics_metricsbase_checkrelocation": ".checkRelocation()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L398 | neighbors=[MetricsBase, .MetricsBase()]
 - "dependencies_metrics_metricsbase_compress": ".compress()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L423 | neighbors=[MetricsBase, .sendData()]
@@ -54,9 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getopenscreenpacketid": ".getOpenScreenPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L80 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getplayerabilitiespacketid": ".getPlayerAbilitiesPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L87 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getplayerpositionandlookpacketid": ".getPlayerPositionAndLookPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L101 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
-- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L94 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
-- "embedded_embeddedauthserver_embeddedauthserver_isactive": ".isActive()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L124 | neighbors=[EmbeddedAuthServer, .start()]
-- "embedded_embeddedauthserver_embeddedauthserver_start": ".start()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L57 | neighbors=[EmbeddedAuthServer, .isActive()]
 
 ## Instructions
 

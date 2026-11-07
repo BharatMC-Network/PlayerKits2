@@ -26,6 +26,15 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scheduler_bukkitschedulerimpl_bukkitschedulerimpl_runtasktimer": ".runTaskTimer()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/BukkitSchedulerImpl.java:L17 | neighbors=[BukkitSchedulerImpl] | lang=en
+- "scheduler_foliaschedulerimpl_foliaschedulerimpl_foliaschedulerimpl": ".FoliaSchedulerImpl()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/FoliaSchedulerImpl.java:L13 | neighbors=[FoliaSchedulerImpl] | lang=en
+- "scheduler_foliaschedulerimpl_foliaschedulerimpl_runtask": ".runTask()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/FoliaSchedulerImpl.java:L41 | neighbors=[FoliaSchedulerImpl] | lang=en
+- "scheduler_foliaschedulerimpl_foliaschedulerimpl_runtaskforentity": ".runTaskForEntity()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/FoliaSchedulerImpl.java:L49 | neighbors=[FoliaSchedulerImpl] | lang=en
+- "scheduler_foliaschedulerimpl_foliaschedulerimpl_runtasklater": ".runTaskLater()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/FoliaSchedulerImpl.java:L30 | neighbors=[FoliaSchedulerImpl] | lang=en
+- "scheduler_foliaschedulerimpl_foliaschedulerimpl_runtasktimer": ".runTaskTimer()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/FoliaSchedulerImpl.java:L17 | neighbors=[FoliaSchedulerImpl] | lang=en
+- "scheduler_pluginscheduler_pluginscheduler_runtask": ".runTask()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/PluginScheduler.java:L31 | neighbors=[PluginScheduler] | lang=en
+- "scheduler_pluginscheduler_pluginscheduler_runtaskforentity": ".runTaskForEntity()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/PluginScheduler.java:L39 | neighbors=[PluginScheduler] | lang=en
+- "scheduler_pluginscheduler_pluginscheduler_runtasklater": ".runTaskLater()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/PluginScheduler.java:L24 | neighbors=[PluginScheduler] | lang=en
 - "scheduler_pluginscheduler_pluginscheduler_runtasktimer": ".runTaskTimer()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/PluginScheduler.java:L15 | neighbors=[PluginScheduler] | lang=en
 - "scheduler_taskhandle_taskhandle_cancel": ".cancel()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/TaskHandle.java:L10 | neighbors=[TaskHandle] | lang=en
 - "scripts_core_bm25_init": ".__init__()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L285 | neighbors=[BM25] | lang=en
@@ -57,15 +66,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_core_rationale_939": "Prefer the explicit successor row for a brand-new app on legacy-only stacks." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L939 | neighbors=[_legacy_successor_guidance()] | lang=en
 - "scripts_core_rationale_952": "Search stack-specific guidelines" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L952 | neighbors=[search_stack()] | lang=en
 - "scripts_design_system_rationale_1022": "Persist design system to design-system/<project>/ folder using Master + Override" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1022 | neighbors=[persist_design_system()] | lang=en
-- "scripts_design_system_rationale_1102": "Format design system as MASTER.md with hierarchical override logic." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1102 | neighbors=[format_master_md()] | lang=en
-- "scripts_design_system_rationale_130": "WCAG relative luminance of a #RRGGBB string, or None if unparseable." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L130 | neighbors=[_relative_luminance()] | lang=en
-- "scripts_design_system_rationale_1407": "Format a page-specific override file with intelligent AI-generated content." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1407 | neighbors=[format_page_override_md()] | lang=en
-- "scripts_design_system_rationale_148": "True when a colors.csv row's Background is a dark surface." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L148 | neighbors=[_palette_is_dark()] | lang=pt
-- "scripts_design_system_rationale_1516": "Generate intelligent overrides based on page type using layered search." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1516 | neighbors=[_generate_intelligent_overrides()] | lang=en
-- "scripts_design_system_rationale_154": "WCAG contrast ratio for two hex colors, or None if either is invalid." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L154 | neighbors=[_contrast_ratio()] | lang=en
-- "scripts_design_system_rationale_1622": "Detect page type from context and search results." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1622 | neighbors=[_detect_page_type()] | lang=en
-- "scripts_design_system_rationale_165": "True when a styles.csv row describes itself as dark-first." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L165 | neighbors=[_style_is_dark_primary()] | lang=pt
-- "scripts_design_system_rationale_181": "True when the query explicitly asks for a dark theme." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L181 | neighbors=[_query_wants_dark()] | lang=en
 
 ## Instructions
 

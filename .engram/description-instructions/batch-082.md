@@ -17,6 +17,15 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititembookdata_kititembookdata_getauthor": ".getAuthor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L25 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_getgeneration": ".getGeneration()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L31 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_getpages": ".getPages()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L19 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_gettitle": ".getTitle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L37 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_kititembookdata": ".KitItemBookData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L12 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_setauthor": ".setAuthor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L28 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_setgeneration": ".setGeneration()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L34 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_setpages": ".setPages()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L22 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_settitle": ".setTitle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L40 | neighbors=[KitItemBookData]
 - "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L51 | neighbors=[KitItemCustomModelComponentData]
 - "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_getcolors": ".getColors()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L27 | neighbors=[KitItemCustomModelComponentData]
 - "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_getflags": ".getFlags()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L19 | neighbors=[KitItemCustomModelComponentData]
@@ -48,15 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititempotiondata_kititempotiondata_setpotiontype": ".setPotionType()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L37 | neighbors=[KitItemPotionData]
 - "item_kititempotiondata_kititempotiondata_setupgraded": ".setUpgraded()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L25 | neighbors=[KitItemPotionData]
 - "item_kititemskulldata_kititemskulldata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L33 | neighbors=[KitItemSkullData]
-- "item_kititemskulldata_kititemskulldata_getid": ".getId()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L26 | neighbors=[KitItemSkullData]
-- "item_kititemskulldata_kititemskulldata_getowner": ".getOwner()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L14 | neighbors=[KitItemSkullData]
-- "item_kititemskulldata_kititemskulldata_gettexture": ".getTexture()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L20 | neighbors=[KitItemSkullData]
-- "item_kititemskulldata_kititemskulldata_kititemskulldata": ".KitItemSkullData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L8 | neighbors=[KitItemSkullData]
-- "item_kititemskulldata_kititemskulldata_setid": ".setId()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L29 | neighbors=[KitItemSkullData]
-- "item_kititemskulldata_kititemskulldata_setowner": ".setOwner()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L17 | neighbors=[KitItemSkullData]
-- "item_kititemskulldata_kititemskulldata_settexture": ".setTexture()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L23 | neighbors=[KitItemSkullData]
-- "item_kititemtrimdata_kititemtrimdata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L29 | neighbors=[KitItemTrimData]
-- "item_kititemtrimdata_kititemtrimdata_getmaterial": ".getMaterial()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L21 | neighbors=[KitItemTrimData]
 
 ## Instructions
 

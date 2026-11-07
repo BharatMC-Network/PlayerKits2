@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_design_system_designsystemgenerator_load_reasoning": "._load_reasoning()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L292 | neighbors=[DesignSystemGenerator, .__init__(), Load reasoning rules from CSV.]
+- "scripts_design_system_designsystemgenerator_multi_domain_search": "._multi_domain_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L344 | neighbors=[DesignSystemGenerator, .generate(), Execute searches across multiple domain…]
+- "scripts_design_system_designsystemgenerator_resolve_style": "._resolve_style()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L332 | neighbors=[DesignSystemGenerator, ._apply_reasoning(), ._select_best_match()]
+- "scripts_design_system_detect_page_type": "_detect_page_type()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1621 | neighbors=[design_system.py, _generate_intelligent_overrides(), Detect page type from context and searc…]
 - "scripts_design_system_filter_anti_patterns_for_mode": "_filter_anti_patterns_for_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L246 | neighbors=[design_system.py, .generate(), Drop "avoid dark mode" advice once dark…]
 - "scripts_design_system_hex_to_ansi": "hex_to_ansi()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L636 | neighbors=[design_system.py, format_ascii_box(), Convert hex color to ANSI True Color sw…]
 - "scripts_design_system_query_wants_dark": "_query_wants_dark()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L180 | neighbors=[design_system.py, True when the query explicitly asks for…, _resolve_color_mode()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "service_bountyservice_bountyservice_finishclaim": ".finishClaim()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L311 | neighbors=[BountyService, .releaseClaimLock(), .processBountyClaim()]
 - "service_bountyservice_bountyservice_releaseclaimlock": ".releaseClaimLock()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L49 | neighbors=[BountyService, .finishClaim(), .processBountyClaim()]
 - "service_coinflipmanager_coinflipmanager_cancel": ".cancel()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L232 | neighbors=[CoinFlipManager, .refund(), .saveActiveFlips()]
-- "service_coinflipmanager_coinflipmanager_cancelallfor": ".cancelAllFor()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L246 | neighbors=[CoinFlipManager, .refund(), .saveActiveFlips()]
-- "service_coinflipmanager_coinflipmanager_isoncooldown": ".isOnCooldown()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L55 | neighbors=[CoinFlipManager, .create(), .reserveForJoin()]
-- "service_coinflipmanager_coinflipmanager_readstoredflips": ".readStoredFlips()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L379 | neighbors=[CoinFlipManager, .loadActiveFlips(), .loadAndRefundPreviousFlips()]
-- "service_coinflipmanager_coinflipmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L293 | neighbors=[CoinFlipManager, .refund(), .saveActiveFlips()]
 
 ## Instructions
 

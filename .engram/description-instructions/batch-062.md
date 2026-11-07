@@ -24,6 +24,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_data_contracts_testreasoningcontract_test_every_known_product_generates_a_traceable_landing_pattern": ".test_every_known_product_generates_a_traceable_landing_pattern()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L153 | neighbors=[TestReasoningContract, read_rows()]
+- "tests_test_data_contracts_testreasoningcontract_test_generator_matches_reasoning_exactly_and_defaults_only_for_unknown": ".test_generator_matches_reasoning_exactly_and_defaults_only_for_unknown()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L133 | neighbors=[TestReasoningContract, read_rows()]
+- "tests_test_data_contracts_testreasoningcontract_test_known_product_sets_match_exactly": ".test_known_product_sets_match_exactly()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L88 | neighbors=[TestReasoningContract, read_rows()]
 - "tests_test_data_contracts_testreasoningcontract_test_reasoning_patterns_reference_landing_identities": ".test_reasoning_patterns_reference_landing_identities()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L142 | neighbors=[TestReasoningContract, read_rows()]
 - "tests_test_data_contracts_testreasoningcontract_test_representative_new_products_generate_traceable_sources": ".test_representative_new_products_generate_traceable_sources()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L161 | neighbors=[TestReasoningContract, read_rows()]
 - "tests_test_data_contracts_teststyleidentitycontract_setup": ".setUp()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L42 | neighbors=[TestStyleIdentityContract, read_rows()]
@@ -61,9 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_authutils_authutils_verifypasswordasync": ".verifyPasswordAsync()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L39 | neighbors=[AuthUtils, .verifyPassword()]
 - "util_debuglogger_debuglogger_apirequest": ".apiRequest()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L76 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_apiresponse": ".apiResponse()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L88 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_cache": ".cache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L461 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_config": ".config()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L470 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_database": ".database()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L443 | neighbors=[DebugLogger, .info()]
 
 ## Instructions
 

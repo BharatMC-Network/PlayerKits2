@@ -17,6 +17,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_databasemanager_databasemanager_countclaims": ".countClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L219 | neighbors=[DatabaseManager, .connection()]
+- "database_databasemanager_databasemanager_countrecentkillerclaims": ".countRecentKillerClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L232 | neighbors=[DatabaseManager, .connection()]
+- "database_databasemanager_databasemanager_deletebounty": ".deleteBounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L176 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_findstats": ".findStats()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L244 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_getrole": ".getRole()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1200 | neighbors=[DatabaseManager, .getConnection()]
 - "database_databasemanager_databasemanager_has2fa": ".has2FA()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L724 | neighbors=[DatabaseManager, .get2FASecret()]
@@ -54,9 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_redismanager_serialize": "serialize()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L422 | neighbors=[RedisManager.java, .claimOwnership()]
 - "databaserepository": "DatabaseRepository" | kind=code-symbol | neighbors=[CoinFlipManager.java, CoinFlipManager]
 - "datafolderconfigmanager": "DataFolderConfigManager" | kind=code-symbol | neighbors=[KitsConfigManager, PlayersConfigManager]
-- "dependencies_metrics_jsonobjectbuilder_appendnull": ".appendNull()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L737 | neighbors=[JsonObjectBuilder, .appendFieldUnescaped()]
-- "dependencies_metrics_metrics_appendservicedata": ".appendServiceData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L169 | neighbors=[Metrics, .appendField()]
-- "dependencies_metrics_metrics_getplayeramount": ".getPlayerAmount()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L173 | neighbors=[Metrics, .appendPlatformData()]
 
 ## Instructions
 

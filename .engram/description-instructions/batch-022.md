@@ -24,6 +24,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commit:repo:github.com/brdshado/BharatMC@b70c9545b1a964dc138229a384aa86a998c48aff": "b70c954 fix(build): add missing ChannelHandlerContext import in EmbeddedAuthCha…" | kind=Commit | source=git | neighbors=[41123c8 fix(embedded): fix LoginStart b…, BharatMC, 91e6163 fix(login): direct intercept Lo…, EmbeddedAuthChannelInitializer.java]
+- "commit:repo:github.com/brdshado/BharatMC@c8cd2a2dbc0d7caa986451a08888471a4fea4532": "c8cd2a2 feat: shortlink redirection system and admin manager for bmc.best" | kind=Commit | source=git | neighbors=[84960bb Fix 1.21.2-1.21.4 held_item_slo…, BharatMC, 44f2d67 fix(login): resolve auth-limbo …, build.gradle]
 - "commit:repo:github.com/brdshado/BharatMC@d333a529193417ebca0360a6a793cb472daf005c": "d333a52 fix(telemetry): remove redundant main class event registration to fix s…" | kind=Commit | source=git | neighbors=[d14f352 fix(telemetry): relocate Discon…, BharatMC, 5287c3b fix(telemetry): re-add Disconne…, BharatLogin.java]
 - "commit:repo:github.com/brdshado/BharatMC@d45950e21adb904028ea81ae70384035cc2f7e22": "d45950e fix(telemetry): make DisconnectEvent null-safe and prevent silent proxy…" | kind=Commit | source=git | neighbors=[61c8f57 fix(telemetry): publish disconn…, BharatMC, c3a9f9e fix(telemetry): inject startup …, PlayerTrackingListener.java]
 - "commit:repo:github.com/brdshado/BharatMC@dc985946576e105085104dfa26280a54e8b38b8c": "dc98594 build: configure repo.velocityctd.com repository and 4.1.2-SNAPSHOT" | kind=Commit | source=git | neighbors=[4a89de1 build: track gradle-wrapper.jar…, BharatMC, 88d8c4f build: upgrade CI runner and bu…, build.gradle]
@@ -62,8 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_redismanager_redismanager_claimownership": ".claimOwnership()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L444 | neighbors=[RedisManager, .isClosed(), .withCommands(), serialize()]
 - "database_redismanager_redismanager_delwithfallback": ".delWithFallback()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L234 | neighbors=[RedisManager, .clearGracePeriod(), .deleteSession(), .isClosed()]
 - "database_redismanager_redismanager_getowner": ".getOwner()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L479 | neighbors=[RedisManager, parse(), .isClosed(), .withCommands()]
-- "database_redismanager_redismanager_getsessiondata": ".getSessionData()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L357 | neighbors=[RedisManager, .withCommands(), .getSessionIp(), .validateSession()]
-- "database_redismanager_redismanager_setwithfallback": ".setWithFallback()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L213 | neighbors=[RedisManager, .markTotpCodeUsed(), .saveGracePeriod(), .isClosed()]
 
 ## Instructions
 

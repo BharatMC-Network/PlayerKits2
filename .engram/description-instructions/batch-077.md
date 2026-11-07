@@ -17,9 +17,18 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "events_playerregisterevent_playerregisterevent_playerregisterevent": ".PlayerRegisterEvent()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerRegisterEvent.java:L11 | neighbors=[PlayerRegisterEvent]
+- "excellentcrateshook": "ExcellentCratesHook" | kind=code-symbol | neighbors=[BharatSync]
+- "exception": "Exception" | kind=code-symbol | neighbors=[ApiException]
+- "exceptions_apiexception_apiexception_apiexception": ".ApiException()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L14 | neighbors=[ApiException]
+- "exceptions_apiexception_apiexception_geterrordata": ".getErrorData()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L29 | neighbors=[ApiException]
+- "exceptions_apiexception_apiexception_geterrormessage": ".getErrorMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L33 | neighbors=[ApiException]
+- "exceptions_apiexception_apiexception_getstatuscode": ".getStatusCode()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L25 | neighbors=[ApiException]
+- "exceptions_insufficientbalanceexception_insufficientbalanceexception_getcurrentbalance": ".getCurrentBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L24 | neighbors=[InsufficientBalanceException]
 - "exceptions_insufficientbalanceexception_insufficientbalanceexception_getplayername": ".getPlayerName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L20 | neighbors=[InsufficientBalanceException]
 - "exceptions_insufficientbalanceexception_insufficientbalanceexception_getrequestedamount": ".getRequestedAmount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L28 | neighbors=[InsufficientBalanceException]
 - "exceptions_insufficientbalanceexception_insufficientbalanceexception_insufficientbalanceexception": ".InsufficientBalanceException()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L12 | neighbors=[InsufficientBalanceException]
+- "extract_jsx": "extract_jsx.py" | kind=code-symbol | source=extract_jsx.py:L1 | neighbors=[93f0350 feat(achievements): move achiev…]
 - "failedattempt": "FailedAttempt" | kind=code-symbol | neighbors=[SecurityManager]
 - "folialib": "FoliaLib" | kind=code-symbol | neighbors=[BharatSync]
 - "gui_bountymenuholder_bountymenuholder_bountymenuholder": ".BountyMenuHolder()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L11 | neighbors=[BountyMenuHolder]
@@ -48,15 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "hooks_bharatcorehook_bharatcorehook_giveitem": ".giveItem()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/hooks/BharatCoreHook.java:L54 | neighbors=[BharatCoreHook]
 - "hooks_excellentcrateshook_excellentcrateshook_givecrate": ".giveCrate()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/hooks/ExcellentCratesHook.java:L97 | neighbors=[ExcellentCratesHook]
 - "http_apiclient_apiclient_apiclient": ".ApiClient()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L35 | neighbors=[ApiClient]
-- "http_apiclient_apiclient_fetchplayerdailystatus": ".fetchPlayerDailyStatus()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L469 | neighbors=[ApiClient]
-- "http_apiclient_apiclient_fetchplayervotes": ".fetchPlayerVotes()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L498 | neighbors=[ApiClient]
-- "http_apiclient_apiclient_ingestmanualvote": ".ingestManualVote()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L62 | neighbors=[ApiClient]
-- "http_apiclient_apiclient_post": ".post()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ApiClient.java:L344 | neighbors=[ApiClient]
-- "http_apiclient_apiclient_testconnection": ".testConnection()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L443 | neighbors=[ApiClient]
-- "http_apiclient_apiclient_updatecommandstatus": ".updateCommandStatus()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L268 | neighbors=[ApiClient]
-- "http_apiclient_apiclient_updateconfig": ".updateConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L54 | neighbors=[ApiClient]
-- "http_bmccoinapiclient_bmccoinapiclient_bmccoinapiclient": ".BMCCoinApiClient()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/BMCCoinApiClient.java:L32 | neighbors=[BMCCoinApiClient]
-- "http_connectionpoolmanager_connectionpoolmanager_gethttpclient": ".getHttpClient()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ConnectionPoolManager.java:L64 | neighbors=[ConnectionPoolManager]
 
 ## Instructions
 

@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_configmanager_configmanager_getlanguage": ".getLanguage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L605 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getloglevel": ".getLogLevel()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L549 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getmaxcommandsperpoll": ".getMaxCommandsPerPoll()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L541 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getmaxofflinejobs": ".getMaxOfflineJobs()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L561 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getmaxreminders": ".getMaxReminders()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L655 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getmaxretryattempts": ".getMaxRetryAttempts()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L581 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getmessageprefix": ".getMessagePrefix()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L609 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getofflineplayertimeout": ".getOfflinePlayerTimeout()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L557 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getowneruuid": ".getOwnerUuid()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L545 | neighbors=[ConfigManager]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_isingameremindersenabled": ".isIngameRemindersEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L696 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_islogadmincommands": ".isLogAdminCommands()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L557 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_islogapirequests": ".isLogApiRequests()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L553 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_isplayernotifications": ".isPlayerNotifications()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L565 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_isredisenabled": ".isRedisEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L622 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_isretryfailedrequests": ".isRetryFailedRequests()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L577 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_isshowfullmessage": ".isShowFullMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L639 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_isvalidateapiresponses": ".isValidateApiResponses()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L585 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_isverificationrequiredforingameoperations": ".isVerificationRequiredForIngameOperations()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L669 | neighbors=[ConfigManager]
 
 ## Instructions
 

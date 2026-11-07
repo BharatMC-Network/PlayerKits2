@@ -17,6 +17,15 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "pinata_pinatamanager_pinatamanager_getconfigmanager": ".getConfigManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L89 | neighbors=[PinataManager]
+- "pinata_pinatamanager_pinatamanager_onpinataforcespawn": ".onPinataForceSpawn()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L497 | neighbors=[PinataManager]
+- "pinata_pinatamanager_pinatamanager_onplayerquit": ".onPlayerQuit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L507 | neighbors=[PinataManager]
+- "pinata_pinatamanager_pinatamanager_onquestscrolluse": ".onQuestScrollUse()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L455 | neighbors=[PinataManager]
+- "pinataconfigmanager": "PinataConfigManager" | kind=code-symbol | neighbors=[PinataManager]
+- "pinatamanager": "PinataManager" | kind=code-symbol | neighbors=[BharatSync]
+- "placeholder_bountyexpansion_bountyexpansion_bountyexpansion": ".BountyExpansion()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L23 | neighbors=[BountyExpansion]
+- "placeholder_bountyexpansion_bountyexpansion_getauthor": ".getAuthor()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L32 | neighbors=[BountyExpansion]
+- "placeholder_bountyexpansion_bountyexpansion_getidentifier": ".getIdentifier()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L27 | neighbors=[BountyExpansion]
 - "placeholder_bountyexpansion_bountyexpansion_getversion": ".getVersion()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L37 | neighbors=[BountyExpansion]
 - "placeholder_bountyexpansion_bountyexpansion_persist": ".persist()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L42 | neighbors=[BountyExpansion]
 - "placeholders_comprehensiveplaceholderexpansion_cacheddata_cacheddata": ".CachedData()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1319 | neighbors=[CachedData]
@@ -48,15 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "presentation_authpresentationmanager_authpresentationmanager_copydefaultresourceifmissing": ".copyDefaultResourceIfMissing()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L66 | neighbors=[AuthPresentationManager]
 - "presentation_authpresentationmanager_authpresentationmanager_createinstructions": ".createInstructions()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L80 | neighbors=[AuthPresentationManager]
 - "presentation_authpresentationmanager_authpresentationmanager_getdebugdelayms": ".getDebugDelayMs()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L185 | neighbors=[AuthPresentationManager]
-- "presentation_authpresentationmanager_authpresentationmanager_getdebugstage": ".getDebugStage()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L181 | neighbors=[AuthPresentationManager]
-- "presentation_authpresentationmanager_authpresentationmanager_getmaptiles": ".getMapTiles()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L189 | neighbors=[AuthPresentationManager]
-- "presentation_authpresentationmanager_authpresentationmanager_gettilesx": ".getTilesX()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L205 | neighbors=[AuthPresentationManager]
-- "presentation_authpresentationmanager_authpresentationmanager_gettilesy": ".getTilesY()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L209 | neighbors=[AuthPresentationManager]
-- "presentation_authpresentationmanager_authpresentationmanager_haspresentation": ".hasPresentation()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L173 | neighbors=[AuthPresentationManager]
-- "presentation_authpresentationmanager_authpresentationmanager_initialize": ".initialize()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L61 | neighbors=[AuthPresentationManager]
-- "presentation_authpresentationmanager_authpresentationmanager_isdebugsingletile": ".isDebugSingleTile()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L177 | neighbors=[AuthPresentationManager]
-- "presentation_generateauthimages_authscene_authscene": ".AuthScene()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L26 | neighbors=[AuthScene]
-- "presentation_generatediagnosticimage_generatediagnosticimage_main": ".main()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateDiagnosticImage.java:L9 | neighbors=[GenerateDiagnosticImage]
 
 ## Instructions
 

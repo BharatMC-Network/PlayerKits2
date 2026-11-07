@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "configs_mainconfigmanager_mainconfigmanager_getnewkitdefault": ".getNewKitDefault()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L89 | neighbors=[MainConfigManager]
+- "configs_mainconfigmanager_mainconfigmanager_getnewkitdefaultinventory": ".getNewKitDefaultInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L109 | neighbors=[MainConfigManager]
+- "configs_mainconfigmanager_mainconfigmanager_isclaimkitshortcommand": ".isClaimKitShortCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L121 | neighbors=[MainConfigManager]
+- "configs_mainconfigmanager_mainconfigmanager_iscloseinventoryonclaim": ".isCloseInventoryOnClaim()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L97 | neighbors=[MainConfigManager]
+- "configs_mainconfigmanager_mainconfigmanager_iskitpreview": ".isKitPreview()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L93 | neighbors=[MainConfigManager]
+- "configs_mainconfigmanager_mainconfigmanager_iskitpreviewrequireskitpermission": ".isKitPreviewRequiresKitPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L101 | neighbors=[MainConfigManager]
 - "configs_mainconfigmanager_mainconfigmanager_ismysql": ".isMySQL()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L113 | neighbors=[MainConfigManager]
 - "configs_mainconfigmanager_mainconfigmanager_isnewkitdefaultsavemodeoriginal": ".isNewKitDefaultSaveModeOriginal()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L125 | neighbors=[MainConfigManager]
 - "configs_mainconfigmanager_mainconfigmanager_isupdatenotify": ".isUpdateNotify()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MainConfigManager.java:L117 | neighbors=[MainConfigManager]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_mysqlconnection_mysqlconnection_resetkit": ".resetKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/MySQLConnection.java:L209 | neighbors=[MySQLConnection]
 - "database_mysqlconnection_mysqlconnection_updatekit": ".updateKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/MySQLConnection.java:L172 | neighbors=[MySQLConnection]
 - "database_mysqlconnection_mysqlconnection_updateplayername": ".updatePlayerName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/MySQLConnection.java:L153 | neighbors=[MySQLConnection]
-- "database_redisconnectionpool_redisconnectionpool_getmaxtotal": ".getMaxTotal()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java:L111 | neighbors=[RedisConnectionPool]
-- "database_redisconnectionpool_redisconnectionpool_isclosed": ".isClosed()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java:L115 | neighbors=[RedisConnectionPool]
-- "database_redisconnectionpool_redisconnectionpool_redisconnectionpool": ".RedisConnectionPool()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java:L26 | neighbors=[RedisConnectionPool]
-- "database_redismanager_redismanager_getsessionexpiryseconds": ".getSessionExpirySeconds()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L293 | neighbors=[RedisManager]
-- "database_redismanager_redismanager_redismanager": ".RedisManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L48 | neighbors=[RedisManager]
-- "database_redismanager_redismanager_setsessionexpiryseconds": ".setSessionExpirySeconds()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L289 | neighbors=[RedisManager]
 
 ## Instructions
 

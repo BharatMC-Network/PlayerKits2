@@ -17,6 +17,16 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "landsintegration": "LandsIntegration" | kind=code-symbol
+- "landsintegrationhandler": "LandsIntegrationHandler" | kind=code-symbol
+- "leaderboardentry": "LeaderboardEntry" | kind=code-symbol
+- "leaderboardmanager": "LeaderboardManager" | kind=code-symbol
+- "lobbyhotbarmanager": "LobbyHotbarManager" | kind=code-symbol
+- "luckpermshook": "LuckPermsHook" | kind=code-symbol
+- "malwarescannermanager": "MalwareScannerManager" | kind=code-symbol
+- "mapmanager": "MapManager" | kind=code-symbol
+- "matchmakingmanager": "MatchmakingManager" | kind=code-symbol
+- "memberstats": "MemberStats" | kind=code-symbol
 - "messageutil": "MessageUtil" | kind=code-symbol
 - "messaging": "messaging" | kind=code-symbol
 - "migrationfunction": "MigrationFunction" | kind=code-symbol
@@ -47,16 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "permission": "Permission" | kind=code-symbol
 - "placeholdercache": "PlaceholderCache" | kind=code-symbol
 - "pluginhook": "PluginHook" | kind=code-symbol
-- "policemanager": "PoliceManager" | kind=code-symbol
-- "profilemanager": "ProfileManager" | kind=code-symbol
-- "proxymanager": "ProxyManager" | kind=code-symbol
-- "publichome": "PublicHome" | kind=code-symbol
-- "pvpitemtype": "PvPItemType" | kind=code-symbol
-- "pvpswitcherstate": "PvPSwitcherState" | kind=code-symbol
-- "queuedplayer": "QueuedPlayer" | kind=code-symbol
-- "queueentry": "QueueEntry" | kind=code-symbol
-- "queuemanager": "QueueManager" | kind=code-symbol
-- "rankingmanager": "RankingManager" | kind=code-symbol
 
 ## Instructions
 

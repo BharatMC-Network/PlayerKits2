@@ -12,18 +12,21 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
-For an entity node (any other kind — e.g. a person, place, event, object),
-describe what the entity is and its role, grounded in its type, its
-relations (neighbors) and the provided citations/evidence — e.g.
-"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
-Ground entity descriptions in the citations/evidence when present; do not
-speculate beyond the context, so a node with no supporting context may be
-left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "afkmanager": "AFKManager" | kind=code-symbol
+- "afkregion": "AFKRegion" | kind=code-symbol
+- "afkzonemanager": "AFKZoneManager" | kind=code-symbol
+- "arenatemplate": "ArenaTemplate" | kind=code-symbol
+- "armorstand": "ArmorStand" | kind=code-symbol
+- "auditmanager": "AuditManager" | kind=code-symbol
+- "basecommand": "BaseCommand" | kind=code-symbol
+- "basemenu": "BaseMenu" | kind=code-symbol
+- "bharatpolice": "BharatPolice" | kind=code-symbol
+- "blackmarketitem": "BlackMarketItem" | kind=code-symbol
 - "blackmarketmanager": "BlackMarketManager" | kind=code-symbol
 - "blockface": "BlockFace" | kind=code-symbol
 - "bmcorders": "BMCOrders" | kind=code-symbol
@@ -54,16 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "cosmeticmanager": "CosmeticManager" | kind=code-symbol
 - "customcommand": "CustomCommand" | kind=code-symbol
 - "customcommandhandler": "CustomCommandHandler" | kind=code-symbol
-- "customcommandmanager": "CustomCommandManager" | kind=code-symbol
-- "customitemservice": "CustomItemService" | kind=code-symbol
-- "dailyrewardmanager": "DailyRewardManager" | kind=code-symbol
-- "docref_rfc_5903": "RFC-5903" | kind=entity | source=test_kdf.js:L6
-- "duelmatch": "DuelMatch" | kind=code-symbol
-- "duelrequest": "DuelRequest" | kind=code-symbol
-- "duelrequestmanager": "DuelRequestManager" | kind=code-symbol
-- "event": "Event" | kind=code-symbol
-- "expirationtracker": "ExpirationTracker" | kind=code-symbol
-- "fastboard": "FastBoard" | kind=code-symbol
 
 ## Instructions
 

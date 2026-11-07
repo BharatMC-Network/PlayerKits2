@@ -24,6 +24,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "agents_mcp_mcp_server_github": "github" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, GITHUB_PERSONAL_ACCESS_TOKEN, npx, @modelcontextprotocol/server-github]
 - "agents_mcp_mcp_server_memory_bank": "memory-bank" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, MEMORY_BANK_ROOT, npx, @alioshr/memory-bank-mcp]
 - "antivpn_antivpnmanager_antivpnmanager_load": ".load()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L56 | neighbors=[AntiVpnManager, .fetchCloudflareRangesAsync(), .getMap(), .reload()]
 - "antivpn_antivpnmanager_cidrrange": "CidrRange" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L387 | neighbors=[AntiVpnManager.java, .CidrRange(), .matches(), InetAddress]
@@ -39,6 +40,7 @@ one-sentence description — no prose, no markdown fences.
 - "bounty_bmcbountyplugin_bmcbountyplugin_onenable": ".onEnable()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L33 | neighbors=[BmcBountyPlugin, .registerCommands(), .registerListeners(), .registerPlaceholderApi()]
 - "broadcast_broadcastmanager_broadcastmanager_saveeventstofile": ".saveEventsToFile()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L64 | neighbors=[BroadcastManager, .broadcastEvent(), .clearEventCache(), .syncEvent()]
 - "broadcast_broadcastmanager_broadcastmanager_startautobroadcast": ".startAutoBroadcast()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L166 | neighbors=[BroadcastManager, .BroadcastManager(), .reload(), .broadcastCachedEvent()]
+- "check_vps_order75": "check_vps_order75.js" | kind=code-symbol | source=check_vps_order75.js:L1 | neighbors=[check(), { NodeSSH }, ssh, 93f0350 feat(achievements): move achiev…]
 - "command_coinflipcommand_coinflipcommand_oncommand": ".onCommand()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/command/CoinFlipCommand.java:L32 | neighbors=[CoinFlipCommand, .handleCancel(), .handleCreate(), .parseAmount()]
 - "commandjob": "CommandJob" | kind=code-symbol | neighbors=[ApiClient.java, OfflinePlayerJob, OrderInfo, RedisSyncManager.java]
 - "commands_bmccommand_bmccommand_createplaceholders": ".createPlaceholders()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L948 | neighbors=[BMCCommand, .handleGiveCoins(), .handleTakeCoins(), .notifyPlayerCoinChange()]
@@ -62,8 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "commit:repo:github.com/brdshado/BharatMC@a14b31fdb7fb27efe4a3b77641682a0e1fc609f2": "a14b31f fix(build): align Java versions to LTS Java 21 across bharatmc-login an…" | kind=Commit | source=git | neighbors=[210c25a ci: pre-install in-house bharat…, build.gradle, BharatMC, 6041193 fix(build): run entire pipeline…]
 - "commit:repo:github.com/brdshado/BharatMC@a8481005648865cbd5cf6b2d05907479014a1e6f": "a848100 fix(login): add 400ms fail-safe fallback to prevent players getting stu…" | kind=Commit | source=git | neighbors=[91e6163 fix(login): direct intercept Lo…, BharatMC, 89322c9 fix(core): migrate to native pr…, EmbeddedAuthSession.java]
 - "commit:repo:github.com/brdshado/BharatMC@b24248b33b27b68fcaee0619bd849ae4931c839a": "b24248b chore(BharatMC V5.0): automated sync updates on 2026-11-04 00:07:09" | kind=Commit | source=git | neighbors=[769161e chore: update bmc submodule poi…, BharatMC, 31ae42e chore(BharatMC V5.0): automated…, BharatMCVoteVelocity.java]
-- "commit:repo:github.com/brdshado/BharatMC@b70c9545b1a964dc138229a384aa86a998c48aff": "b70c954 fix(build): add missing ChannelHandlerContext import in EmbeddedAuthCha…" | kind=Commit | source=git | neighbors=[41123c8 fix(embedded): fix LoginStart b…, BharatMC, 91e6163 fix(login): direct intercept Lo…, EmbeddedAuthChannelInitializer.java]
-- "commit:repo:github.com/brdshado/BharatMC@c8cd2a2dbc0d7caa986451a08888471a4fea4532": "c8cd2a2 feat: shortlink redirection system and admin manager for bmc.best" | kind=Commit | source=git | neighbors=[84960bb Fix 1.21.2-1.21.4 held_item_slo…, BharatMC, 44f2d67 fix(login): resolve auth-limbo …, build.gradle]
 
 ## Instructions
 

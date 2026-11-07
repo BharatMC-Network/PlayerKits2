@@ -26,6 +26,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "command_authcommand_authcommand_handleforcepurge": ".handleForcePurge()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L673 | neighbors=[AuthCommand, .execute(), .resolveUUID()] | lang=en
+- "command_authcommand_authcommand_handleforceregister": ".handleForceRegister()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L439 | neighbors=[AuthCommand, .execute(), .releaseAndRedirect()] | lang=en
 - "command_authcommand_authcommand_handleforceunblacklist": ".handleForceUnblacklist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L1070 | neighbors=[AuthCommand, .execute(), .resolveUUID()] | lang=en
 - "command_authcommand_authcommand_handleunregister": ".handleUnregister()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L402 | neighbors=[AuthCommand, .execute(), .resolveUUID()] | lang=en
 - "command_authcommand_authcommand_releaseandredirect": ".releaseAndRedirect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L1018 | neighbors=[AuthCommand, .handleForceLogin(), .handleForceRegister()] | lang=en
@@ -64,8 +66,6 @@ one-sentence description — no prose, no markdown fences.
 - "commit:repo:github.com/brdshado/BharatMC@200286a295eb83b645d6a2dde0a5418920436d78": "200286a chore(submodule): update bmc pointer to 4c22eedd (separate game & web a…" | kind=Commit | source=git | neighbors=[184eb02 docs(rules): enforce continuous…, BharatMC, 1f8650a chore(submodule): bump bmc subm…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@20388cbb28994b7c4c7d75fdee816d1bb95de996": "20388cb fix: add SchedulerUtil.BCTask nested shim for binary compat with BMCAuc…" | kind=Commit | source=git | neighbors=[core-split, 2bd990c revert: remove SchedulerUtil BC…, a7f86cd Permanent backup of BharatMC V5…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@20cb3a4e56e50b9c78cc0bdf4bc24748bcb42559": "20cb3a4 chore: update bmc submodule for purchase history order details and rece…" | kind=Commit | source=git | neighbors=[BharatMC, 0a3c249 chore: update bmc submodule for…, 7610384 chore: update bmc submodule to …] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@210c25a297ac6e36233462910fc6d8bb7173b9e4": "210c25a ci: pre-install in-house bharatmc-login dependency into local maven rep…" | kind=Commit | source=git | neighbors=[BharatMC, a14b31f fix(build): align Java versions…, 570be60 chore: update bmc submodule wit…] | lang=pt
-- "commit:repo:github.com/brdshado/BharatMC@2411bf3df86b1ffebf425b42da5987b6944cc023": "2411bf3 chore: update bmc submodule pointer to 806bd775" | kind=Commit | source=git | neighbors=[BharatMC, cfd4cbc chore(BharatMC V5.0): automated…, 6ffdbda chore: update bmc submodule poi…] | lang=en
 
 ## Instructions
 

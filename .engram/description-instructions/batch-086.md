@@ -17,6 +17,15 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_ignoremanager_ignoremanager_ignoremanager": ".IgnoreManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/IgnoreManager.java:L18 | neighbors=[IgnoreManager]
+- "managers_ignoremanager_ignoremanager_isblocked": ".isBlocked()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/IgnoreManager.java:L23 | neighbors=[IgnoreManager]
+- "managers_ignoremanager_ignoremanager_removefromcache": ".removeFromCache()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/IgnoreManager.java:L42 | neighbors=[IgnoreManager]
+- "managers_inventorymanager_inventorymanager_getinventories": ".getInventories()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L44 | neighbors=[InventoryManager]
+- "managers_inventorymanager_inventorymanager_getinventoryplayer": ".getInventoryPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L65 | neighbors=[InventoryManager]
+- "managers_inventorymanager_inventorymanager_getinventoryrequirementsmanager": ".getInventoryRequirementsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L48 | neighbors=[InventoryManager]
+- "managers_inventorymanager_inventorymanager_getkitpositionbykitname": ".getKitPositionByKitName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L395 | neighbors=[InventoryManager]
+- "managers_inventorymanager_inventorymanager_getplayers": ".getPlayers()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L40 | neighbors=[InventoryManager]
+- "managers_inventorymanager_inventorymanager_inventorymanager": ".InventoryManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L34 | neighbors=[InventoryManager]
 - "managers_inventorymanager_inventorymanager_removeinventoryplayer": ".removeInventoryPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L74 | neighbors=[InventoryManager]
 - "managers_inventorymanager_inventorymanager_removekitfrominventory": ".removeKitFromInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L406 | neighbors=[InventoryManager]
 - "managers_inventorymanager_inventorymanager_setinventories": ".setInventories()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L52 | neighbors=[InventoryManager]
@@ -48,15 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_messagesmanager_messagesmanager_getcooldownplaceholderready": ".getCooldownPlaceholderReady()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L80 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_getprefix": ".getPrefix()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L56 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_getrequirementsmessagestatussymbolfalse": ".getRequirementsMessageStatusSymbolFalse()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L72 | neighbors=[MessagesManager]
-- "managers_messagesmanager_messagesmanager_getrequirementsmessagestatussymboltrue": ".getRequirementsMessageStatusSymbolTrue()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L64 | neighbors=[MessagesManager]
-- "managers_messagesmanager_messagesmanager_gettimedays": ".getTimeDays()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L48 | neighbors=[MessagesManager]
-- "managers_messagesmanager_messagesmanager_gettimehours": ".getTimeHours()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L40 | neighbors=[MessagesManager]
-- "managers_messagesmanager_messagesmanager_gettimeminutes": ".getTimeMinutes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L32 | neighbors=[MessagesManager]
-- "managers_messagesmanager_messagesmanager_gettimeseconds": ".getTimeSeconds()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L24 | neighbors=[MessagesManager]
-- "managers_messagesmanager_messagesmanager_setcooldownplaceholderready": ".setCooldownPlaceholderReady()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L84 | neighbors=[MessagesManager]
-- "managers_messagesmanager_messagesmanager_setprefix": ".setPrefix()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L60 | neighbors=[MessagesManager]
-- "managers_messagesmanager_messagesmanager_setrequirementsmessagestatussymbolfalse": ".setRequirementsMessageStatusSymbolFalse()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L76 | neighbors=[MessagesManager]
-- "managers_messagesmanager_messagesmanager_setrequirementsmessagestatussymboltrue": ".setRequirementsMessageStatusSymbolTrue()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L68 | neighbors=[MessagesManager]
 
 ## Instructions
 

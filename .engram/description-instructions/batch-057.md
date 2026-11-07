@@ -17,6 +17,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_kit_kit_isautoarmor": ".isAutoArmor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L96 | neighbors=[Kit, .setDefaults()]
+- "model_kit_kit_isclearinventory": ".isClearInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L168 | neighbors=[Kit, .setDefaults()]
+- "model_kit_kit_isonetime": ".isOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L104 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_ispermissionrequired": ".isPermissionRequired()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L56 | neighbors=[Kit, .setDefaults()]
 - "model_playerdata_playerdata_getkitcooldown": ".getKitCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L79 | neighbors=[PlayerData, .getKit()]
 - "model_playerdata_playerdata_getkithasbought": ".getKitHasBought()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L123 | neighbors=[PlayerData, .getKit()]
@@ -54,9 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "placeholders_comprehensiveplaceholderexpansion_cacheddata": "CachedData" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1315 | neighbors=[ComprehensivePlaceholderExpansion.java, .CachedData()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_extractvotepartyfield": ".extractVotePartyField()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L850 | neighbors=[ComprehensivePlaceholderExpansion, .getVotePartyStatus()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getcacheddata": ".getCachedData()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L735 | neighbors=[ComprehensivePlaceholderExpansion, .getCacheDuration()]
-- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getplayerrank": ".getPlayerRank()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L692 | neighbors=[ComprehensivePlaceholderExpansion, .onRequest()]
-- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getrecentdonor": ".getRecentDonor()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1272 | neighbors=[ComprehensivePlaceholderExpansion, .getLeaderboardPlaceholder()]
-- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getservertotalcoins": ".getServerTotalCoins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L708 | neighbors=[ComprehensivePlaceholderExpansion, .onRequest()]
 
 ## Instructions
 

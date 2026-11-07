@@ -17,6 +17,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_redismanager_redismanager_getsessiondata": ".getSessionData()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L357 | neighbors=[RedisManager, .withCommands(), .getSessionIp(), .validateSession()]
+- "database_redismanager_redismanager_setwithfallback": ".setWithFallback()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L213 | neighbors=[RedisManager, .markTotpCodeUsed(), .saveGracePeriod(), .isClosed()]
 - "debuglogger": "DebugLogger" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync, BharatSyncVelocity.java, BharatSyncVelocity]
 - "decimalformat": "DecimalFormat" | kind=code-symbol | neighbors=[PluginConfig.java, PluginConfig, Text.java, Text]
 - "dependencies_metrics_advancedbarchart": "AdvancedBarChart" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L539 | neighbors=[Metrics.java, .AdvancedBarChart(), .getChartData(), CustomChart]
@@ -55,8 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embeddedauthserver": "EmbeddedAuthServer" | kind=code-symbol | neighbors=[EmbeddedAuthChannelInitializer, EmbeddedAuthCoordinator, EmbeddedAuthSession, BharatLogin]
 - "events_playerauthsuccessevent": "PlayerAuthSuccessEvent.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerAuthSuccessEvent.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PlayerAuthSuccessEvent, Player, e77f6ba Permanent backup of BharatMC V5…]
 - "events_playerauthsuccessevent_playerauthsuccessevent": "PlayerAuthSuccessEvent" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerAuthSuccessEvent.java:L9 | neighbors=[PlayerAuthSuccessEvent.java, .getPlayer(), .PlayerAuthSuccessEvent(), Player]
-- "events_playerlogoutevent": "PlayerLogoutEvent.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerLogoutEvent.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PlayerLogoutEvent, Player, e77f6ba Permanent backup of BharatMC V5…]
-- "events_playerlogoutevent_playerlogoutevent": "PlayerLogoutEvent" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerLogoutEvent.java:L8 | neighbors=[PlayerLogoutEvent.java, .getPlayer(), .PlayerLogoutEvent(), Player]
 
 ## Instructions
 

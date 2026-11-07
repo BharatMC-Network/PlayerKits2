@@ -316,6 +316,10 @@
       "Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ServerVersion.java",
       "Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java",
       "Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java",
+      "TabSocial.tsx",
+      "check_vps_order75.js",
+      "deploy_vps_donations.js",
+      "extract_jsx.py",
       "graphify-out/assets/index-DPuV5bz5.js",
       "graphify-out/assets/layoutWorker-R3M9r_h0.js",
       "graphify-out/assets/pdf-gh-BrLFn.js",
@@ -2745,10 +2749,10 @@
     ],
     "video": []
   },
-  "total_files": 2736,
-  "total_words": 3710454,
+  "total_files": 2740,
+  "total_words": 3710818,
   "needs_graph": true,
-  "warning": "Large corpus: 2736 files · ~3,710,454 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.",
+  "warning": "Large corpus: 2740 files · ~3,710,818 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.",
   "skipped_sensitive": [
     ".agents/skills/iris-development/references/setup-auth-token.md",
     ".agents/skills/redis-search/references/text-tokenization.md",
@@ -2763,7 +2767,7 @@
   "graphifyignore_patterns": 23,
   "git": {
     "source_owner": "git",
-    "source_hash": "85079f46d11c23fd2c08d9634661d4d8fb30438c",
+    "source_hash": "93f0350ad60e25dcd8935c662710f2b99a95615d",
     "branches": [
       "BharatMC",
       "core-split"
@@ -2777,10 +2781,10 @@
     "source": "default-auto",
     "root": ".",
     "git_root": ".",
-    "head": "85079f46d11c23fd2c08d9634661d4d8fb30438c",
-    "candidate_count": 27603,
-    "included_count": 2736,
-    "excluded_untracked_count": 5,
+    "head": "93f0350ad60e25dcd8935c662710f2b99a95615d",
+    "candidate_count": 27608,
+    "included_count": 2740,
+    "excluded_untracked_count": 4,
     "excluded_ignored_count": 7319,
     "excluded_sensitive_count": 9,
     "missing_committed_count": 30,

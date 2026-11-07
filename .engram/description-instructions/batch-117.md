@@ -17,6 +17,16 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "teamrole": "TeamRole" | kind=code-symbol
+- "teleportmanager": "TeleportManager" | kind=code-symbol
+- "thememanager": "ThemeManager" | kind=code-symbol
+- "ticklistener": "TickListener" | kind=code-symbol
+- "tickmanager": "TickManager" | kind=code-symbol
+- "tierprogress": "TierProgress" | kind=code-symbol
+- "tierstate": "TierState" | kind=code-symbol
+- "timestamp": "Timestamp" | kind=code-symbol
+- "tpamanager": "TpaManager" | kind=code-symbol
+- "tparequest": "TpaRequest" | kind=code-symbol
 - "versionmigration": "VersionMigration" | kind=code-symbol
 - "visualmanager": "VisualManager" | kind=code-symbol
 - "votemodule": "VoteModule" | kind=code-symbol

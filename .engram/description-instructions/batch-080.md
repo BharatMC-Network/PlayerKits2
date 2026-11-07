@@ -17,6 +17,15 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "internal_updatecheckerresult_updatecheckerresult_getlatestversion": ".getLatestVersion()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/UpdateCheckerResult.java:L13 | neighbors=[UpdateCheckerResult]
+- "internal_updatecheckerresult_updatecheckerresult_iserror": ".isError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/UpdateCheckerResult.java:L17 | neighbors=[UpdateCheckerResult]
+- "internal_updatecheckerresult_updatecheckerresult_noerrors": ".noErrors()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/UpdateCheckerResult.java:L21 | neighbors=[UpdateCheckerResult]
+- "internal_updatecheckerresult_updatecheckerresult_updatecheckerresult": ".UpdateCheckerResult()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/UpdateCheckerResult.java:L8 | neighbors=[UpdateCheckerResult]
+- "inventory_inventoryplayer_inventoryplayer_getinventoryname": ".getInventoryName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L27 | neighbors=[InventoryPlayer]
+- "inventory_inventoryplayer_inventoryplayer_getkitname": ".getKitName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L43 | neighbors=[InventoryPlayer]
+- "inventory_inventoryplayer_inventoryplayer_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L19 | neighbors=[InventoryPlayer]
+- "inventory_inventoryplayer_inventoryplayer_getpreviousinventoryname": ".getPreviousInventoryName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L35 | neighbors=[InventoryPlayer]
+- "inventory_inventoryplayer_inventoryplayer_inventoryplayer": ".InventoryPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L14 | neighbors=[InventoryPlayer]
 - "inventory_inventoryplayer_inventoryplayer_restoresavedinventorycontents": ".restoreSavedInventoryContents()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L51 | neighbors=[InventoryPlayer]
 - "inventory_inventoryplayer_inventoryplayer_saveinventorycontents": ".saveInventoryContents()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L59 | neighbors=[InventoryPlayer]
 - "inventory_inventoryplayer_inventoryplayer_setinventoryname": ".setInventoryName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/InventoryPlayer.java:L31 | neighbors=[InventoryPlayer]
@@ -48,15 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "inventoryconfigmanager": "InventoryConfigManager" | kind=code-symbol | neighbors=[ConfigsManager]
 - "inventoryeditactionseditmanager": "InventoryEditActionsEditManager" | kind=code-symbol | neighbors=[InventoryEditActionsManager]
 - "inventoryeditdisplaymanager": "InventoryEditDisplayManager" | kind=code-symbol | neighbors=[InventoryEditManager]
-- "inventoryeditkititemsmanager": "InventoryEditKitItemsManager" | kind=code-symbol | neighbors=[InventoryEditManager]
-- "inventoryeditpositionmanager": "InventoryEditPositionManager" | kind=code-symbol | neighbors=[InventoryEditManager]
-- "inventoryeditrequirementsmanager": "InventoryEditRequirementsManager" | kind=code-symbol | neighbors=[InventoryEditManager]
-- "item_kititem_kititem_getamount": ".getAmount()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L79 | neighbors=[KitItem]
-- "item_kititem_kititem_getattributes": ".getAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L175 | neighbors=[KitItem]
-- "item_kititem_kititem_getbannerdata": ".getBannerData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L207 | neighbors=[KitItem]
-- "item_kititem_kititem_getbookdata": ".getBookData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L215 | neighbors=[KitItem]
-- "item_kititem_kititem_getbookenchants": ".getBookEnchants()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L159 | neighbors=[KitItem]
-- "item_kititem_kititem_getcandestroy": ".getCanDestroy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L183 | neighbors=[KitItem]
 
 ## Instructions
 

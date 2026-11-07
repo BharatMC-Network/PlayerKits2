@@ -17,6 +17,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scheduler_schedulerprovider_schedulerprovider": "SchedulerProvider" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/SchedulerProvider.java:L8 | neighbors=[SchedulerProvider.java, PluginScheduler, .getScheduler(), .isFolia()]
+- "scripts_core_bm25_fit": ".fit()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L302 | neighbors=[BM25, .tokenize(), _get_bm25(), Build BM25 index from documents]
 - "scripts_core_contains_phrase": "_contains_phrase()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L589 | neighbors=[core.py, search(), detect_domain(), _rewrite_query_for_domain()]
 - "scripts_core_exact_match_diagnostic": "_exact_match_diagnostic()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L721 | neighbors=[core.py, _normalize(), search(), search_stack()]
 - "scripts_core_exact_row_identity": "_exact_row_identity()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L695 | neighbors=[core.py, _row_identities(), Return one row whose stable public iden…, search()]
@@ -55,8 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_catalog_summary_line_endings_catalogsummarylineendingstest": "CatalogSummaryLineEndingsTest" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L38 | neighbors=[test_catalog_summary_line_endings.py, .test_committed_snapshot_matches_normal…, .test_crlf_checkout_produces_the_commit…, .test_digest_is_identical_for_lf_and_cr…]
 - "tests_test_core_data_quality_testaccessibilityguidance": "TestAccessibilityGuidance" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L57 | neighbors=[test_core_data_quality.py, .test_motion_recipes_offer_reduced_moti…, .test_native_and_web_target_sizes_remai…, .test_wcag_22_topics_have_explicit_rows…]
 - "tests_test_data_contracts_split_values": "split_values()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L30 | neighbors=[test_data_contracts.py, style_identities(), .test_every_product_and_reasoning_style…, .test_ids_aliases_status_and_parents_ar…]
-- "tests_test_data_contracts_testgeneratedcatalogcontract_load_json": ".load_json()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L356 | neighbors=[TestGeneratedCatalogContract, .test_curated_icon_and_summary_drift_fa…, .test_font_license_and_typography_drift…, .test_font_source_revision_and_exclusio…]
-- "tests_test_data_contracts_teststyleidentitycontract_test_every_product_and_reasoning_style_reference_resolves": ".test_every_product_and_reasoning_style_reference_resolves()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L66 | neighbors=[TestStyleIdentityContract, read_rows(), split_values(), style_identities()]
 
 ## Instructions
 

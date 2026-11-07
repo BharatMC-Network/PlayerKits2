@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_redisconnectionpool_redisconnectionpool_getmaxtotal": ".getMaxTotal()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java:L111 | neighbors=[RedisConnectionPool]
+- "database_redisconnectionpool_redisconnectionpool_isclosed": ".isClosed()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java:L115 | neighbors=[RedisConnectionPool]
+- "database_redisconnectionpool_redisconnectionpool_redisconnectionpool": ".RedisConnectionPool()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java:L26 | neighbors=[RedisConnectionPool]
+- "database_redismanager_redismanager_getsessionexpiryseconds": ".getSessionExpirySeconds()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L293 | neighbors=[RedisManager]
+- "database_redismanager_redismanager_redismanager": ".RedisManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L48 | neighbors=[RedisManager]
+- "database_redismanager_redismanager_setsessionexpiryseconds": ".setSessionExpirySeconds()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L289 | neighbors=[RedisManager]
 - "deluxehubplugin": "DeluxeHubPlugin" | kind=code-symbol | neighbors=[ConfigManager.java]
 - "dependencies_metrics_advancedbarchart_advancedbarchart": ".AdvancedBarChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L549 | neighbors=[AdvancedBarChart]
 - "dependencies_metrics_advancedpie_advancedpie": ".AdvancedPie()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L659 | neighbors=[AdvancedPie]
@@ -34,6 +40,8 @@ one-sentence description — no prose, no markdown fences.
 - "dependencies_metrics_simplepie_simplepie": ".SimplePie()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L699 | neighbors=[SimplePie]
 - "dependencies_metrics_singlelinechart_singlelinechart": ".SingleLineChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L479 | neighbors=[SingleLineChart]
 - "dependencymanager": "DependencyManager" | kind=code-symbol | neighbors=[PlayerKits2]
+- "deploy_vps_donations_deploy": "deploy()" | kind=code-symbol | source=deploy_vps_donations.js:L3 | neighbors=[deploy_vps_donations.js]
+- "deploy_vps_donations_nodessh": "{ NodeSSH }" | kind=code-symbol | source=deploy_vps_donations.js:L1 | neighbors=[deploy_vps_donations.js]
 - "diagnosticdisconnectlistener": "DiagnosticDisconnectListener" | kind=code-symbol | neighbors=[BharatLogin]
 - "discord_bot_index_client": "client" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L6 | neighbors=[index.js]
 - "discord_bot_index_client_gatewayintentbits_actionrowbuilder_buttonbuilder_buttonstyle": "{ Client, GatewayIntentBits, ActionRowBuilder, ButtonBuilder, ButtonStyle }" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L1 | neighbors=[index.js]
@@ -49,14 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_inventoryeditactionseditmanager": ".InventoryEditActionsEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L26 | neighbors=[InventoryEditActionsEditManager]
 - "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_getinventoryeditactionseditmanager": ".getInventoryEditActionsEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L162 | neighbors=[InventoryEditActionsManager]
 - "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_getinventoryeditmanager": ".getInventoryEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L158 | neighbors=[InventoryEditActionsManager]
-- "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_inventoryeditactionsmanager": ".InventoryEditActionsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L26 | neighbors=[InventoryEditActionsManager]
-- "edit_inventoryeditdisplaymanager_inventoryeditdisplaymanager_inventoryeditdisplaymanager": ".InventoryEditDisplayManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditDisplayManager.java:L26 | neighbors=[InventoryEditDisplayManager]
-- "edit_inventoryeditkititemsmanager_inventoryeditkititemsmanager_inventoryeditkititemsmanager": ".InventoryEditKitItemsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditKitItemsManager.java:L25 | neighbors=[InventoryEditKitItemsManager]
-- "edit_inventoryeditmanager_inventoryeditmanager_getinventoryeditactionsmanager": ".getInventoryEditActionsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L50 | neighbors=[InventoryEditManager]
-- "edit_inventoryeditmanager_inventoryeditmanager_getinventoryeditdisplaymanager": ".getInventoryEditDisplayManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L54 | neighbors=[InventoryEditManager]
-- "edit_inventoryeditmanager_inventoryeditmanager_getinventoryeditkititemsmanager": ".getInventoryEditKitItemsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L58 | neighbors=[InventoryEditManager]
-- "edit_inventoryeditmanager_inventoryeditmanager_getinventoryeditpositionmanager": ".getInventoryEditPositionManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L62 | neighbors=[InventoryEditManager]
-- "edit_inventoryeditmanager_inventoryeditmanager_getinventoryplayer": ".getInventoryPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L41 | neighbors=[InventoryEditManager]
 
 ## Instructions
 

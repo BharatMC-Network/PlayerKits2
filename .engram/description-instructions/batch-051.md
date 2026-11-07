@@ -17,6 +17,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L94 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
+- "embedded_embeddedauthserver_embeddedauthserver_isactive": ".isActive()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L124 | neighbors=[EmbeddedAuthServer, .start()]
+- "embedded_embeddedauthserver_embeddedauthserver_start": ".start()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L57 | neighbors=[EmbeddedAuthServer, .isActive()]
 - "embedded_embeddedauthsession_embeddedauthsession_cancelkeepalive": ".cancelKeepAlive()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L952 | neighbors=[EmbeddedAuthSession, .channelInactive()]
 - "embedded_embeddedauthsession_embeddedauthsession_cancelpositionlock": ".cancelPositionLock()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L959 | neighbors=[EmbeddedAuthSession, .channelInactive()]
 - "embedded_embeddedauthsession_embeddedauthsession_getcodecresource": ".getCodecResource()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L702 | neighbors=[EmbeddedAuthSession, .sendConfigurationData()]
@@ -54,9 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "error_errorhandler_getdescription": "getDescription()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L32 | neighbors=[ErrorHandler.java, .handleError()]
 - "eventloopgroup": "EventLoopGroup" | kind=code-symbol | neighbors=[EmbeddedAuthServer.java, EmbeddedAuthServer]
 - "exceptions_apiexception_apiexception_getcurrentbalance": ".getCurrentBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L50 | neighbors=[ApiException, .getUserFriendlyMessage()]
-- "exceptions_apiexception_apiexception_getrequestedamount": ".getRequestedAmount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L60 | neighbors=[ApiException, .getUserFriendlyMessage()]
-- "exceptions_apiexception_apiexception_isinsufficientbalance": ".isInsufficientBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L40 | neighbors=[ApiException, .getUserFriendlyMessage()]
-- "exceptions_insufficientbalanceexception_insufficientbalanceexception_getshortfall": ".getShortfall()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L32 | neighbors=[InsufficientBalanceException, .getUserFriendlyMessage()]
 
 ## Instructions
 

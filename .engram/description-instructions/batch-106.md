@@ -12,18 +12,21 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
-For an entity node (any other kind — e.g. a person, place, event, object),
-describe what the entity is and its role, grounded in its type, its
-relations (neighbors) and the provided citations/evidence — e.g.
-"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
-Ground entity descriptions in the citations/evidence when present; do not
-speculate beyond the context, so a node with no supporting context may be
-left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_data_contracts_testreasoningcontract_test_constraints_reach_domain_queries": ".test_constraints_reach_domain_queries()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L187 | neighbors=[TestReasoningContract]
+- "tests_test_data_contracts_testreasoningcontract_test_duplicate_semantic_reasoning_labels_fail_validation": ".test_duplicate_semantic_reasoning_labels_fail_validation()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L218 | neighbors=[TestReasoningContract]
+- "tests_test_data_contracts_testreasoningcontract_test_duplicate_unknown_keys_and_unknown_actions_fail_closed": ".test_duplicate_unknown_keys_and_unknown_actions_fail_closed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L107 | neighbors=[TestReasoningContract]
+- "tests_test_data_contracts_testreasoningcontract_test_must_have_and_explicit_signals_are_applied_and_reported": ".test_must_have_and_explicit_signals_are_applied_and_reported()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L119 | neighbors=[TestReasoningContract]
+- "tests_test_data_contracts_testreasoningcontract_test_style_aliases_have_one_exact_owner": ".test_style_aliases_have_one_exact_owner()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L248 | neighbors=[TestReasoningContract]
+- "tests_test_design_system_mode_testantipatterngating_test_dark_clause_dropped_others_kept": ".test_dark_clause_dropped_others_kept()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L127 | neighbors=[TestAntiPatternGating]
+- "tests_test_design_system_mode_testantipatterngating_test_empty_input": ".test_empty_input()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L140 | neighbors=[TestAntiPatternGating]
+- "tests_test_design_system_mode_testantipatterngating_test_light_mode_is_a_no_op": ".test_light_mode_is_a_no_op()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L132 | neighbors=[TestAntiPatternGating]
+- "tests_test_design_system_mode_testantipatterngating_test_unrelated_anti_patterns_survive_dark_mode": ".test_unrelated_anti_patterns_survive_dark_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L136 | neighbors=[TestAntiPatternGating]
+- "tests_test_design_system_mode_testendtoendcoherence_test_dark_query_does_not_advise_against_dark_mode": ".test_dark_query_does_not_advise_against_dark_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L185 | neighbors=[TestEndToEndCoherence]
 - "tests_test_design_system_mode_testendtoendcoherence_test_dark_query_foreground_is_lighter_than_background": ".test_dark_query_foreground_is_lighter_than_background()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L177 | neighbors=[TestEndToEndCoherence]
 - "tests_test_design_system_mode_testendtoendcoherence_test_dark_query_gets_a_dark_background": ".test_dark_query_gets_a_dark_background()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L149 | neighbors=[TestEndToEndCoherence]
 - "tests_test_design_system_mode_testendtoendcoherence_test_generator_exports_every_semantic_foreground_pair": ".test_generator_exports_every_semantic_foreground_pair()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L157 | neighbors=[TestEndToEndCoherence]
@@ -54,16 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_windows_current_and_maintenance_lanes_are_visible": ".test_windows_current_and_maintenance_lanes_are_visible()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L69 | neighbors=[TestNativeDesktopStackFreshness]
 - "tests_test_relevance_evaluator_testmetricmath_test_ndcg_uses_graded_gain_and_handles_empty_ideal": ".test_ndcg_uses_graded_gain_and_handles_empty_ideal()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L29 | neighbors=[TestMetricMath]
 - "tests_test_relevance_evaluator_testmetricmath_test_precision_counts_missing_ranks_as_non_relevant": ".test_precision_counts_missing_ranks_as_non_relevant()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L18 | neighbors=[TestMetricMath]
-- "tests_test_relevance_evaluator_testmetricmath_test_reciprocal_rank_stops_at_k": ".test_reciprocal_rank_stops_at_k()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L24 | neighbors=[TestMetricMath]
-- "tests_test_relevance_evaluator_testmetricmath_test_result_grades_match_identity_subsets": ".test_result_grades_match_identity_subsets()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L34 | neighbors=[TestMetricMath]
-- "tests_test_relevance_evaluator_testthresholdgate_test_manifest_binds_oracle_and_validates_baseline_revision": ".test_manifest_binds_oracle_and_validates_baseline_revision()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L156 | neighbors=[TestThresholdGate]
-- "tests_test_relevance_evaluator_testthresholdgate_test_manifest_rejects_missing_contract_sections": ".test_manifest_rejects_missing_contract_sections()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L127 | neighbors=[TestThresholdGate]
-- "tests_test_relevance_evaluator_testthresholdgate_test_manifest_rejects_non_finite_and_invalid_sample_values": ".test_manifest_rejects_non_finite_and_invalid_sample_values()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L132 | neighbors=[TestThresholdGate]
-- "tests_test_relevance_evaluator_testthresholdgate_test_metric_sample_and_locked_case_failures_are_actionable": ".test_metric_sample_and_locked_case_failures_are_actionable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L108 | neighbors=[TestThresholdGate]
-- "tests_test_relevance_evaluator_testthresholdgate_test_oracle_fingerprint_hashes_the_selected_cases_file": ".test_oracle_fingerprint_hashes_the_selected_cases_file()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L97 | neighbors=[TestThresholdGate]
-- "tests_test_relevance_evaluator_testthresholdgate_test_runtime_fingerprint_binds_reasoning_contract": ".test_runtime_fingerprint_binds_reasoning_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L78 | neighbors=[TestThresholdGate]
-- "tests_test_skill_script_paths_rationale_1": "Every script invocation in the shipped skill markdown resolves from the skill di" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L1 | neighbors=[test_skill_script_paths.py]
-- "tests_test_skill_script_paths_rationale_50": "Return (target, None) for a skill-relative path, or (None, reason)." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L50 | neighbors=[resolve()]
 
 ## Instructions
 

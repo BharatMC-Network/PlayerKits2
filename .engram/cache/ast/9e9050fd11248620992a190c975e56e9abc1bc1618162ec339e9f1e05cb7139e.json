@@ -1,0 +1,1 @@
+{"nodes":[{"id":"extract_jsx","label":"extract_jsx.py","file_type":"code","source_file":"extract_jsx.py","source_location":"L1"}],"edges":[{"source":"extract_jsx","target":"os","relation":"imports","confidence":"EXTRACTED","source_file":"extract_jsx.py","source_location":"L1","weight":1}]}

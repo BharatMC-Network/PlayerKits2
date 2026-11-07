@@ -24,6 +24,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "api_bharatmcapi": "BharatMCAPI.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/BharatMCAPI.java:L1 | neighbors=[BharatMCAPI, Player, 756b8cd docs: add comprehensive documen…, 8020bf4 feat(core): implement vanish pr…, e77f6ba Permanent backup of BharatMC V5…]
 - "api_coinflipapi_coinflipapi": "CoinFlipApi" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/api/CoinFlipApi.java:L10 | neighbors=[CoinFlipApi.java, .CoinFlipApi(), .getActiveCoinFlips(), .getCoinFlip(), CoinFlipManager]
 - "channel": "Channel" | kind=code-symbol | neighbors=[EmbeddedAuthChannelInitializer.java, EmbeddedAuthServer.java, EmbeddedAuthServer, EmbeddedAuthSession.java, EmbeddedAuthSession]
 - "color": "Color" | kind=code-symbol | neighbors=[KitItemManager.java, AuthScene, GenerateDiagnosticImage.java, MapPalette.java, OtherUtils.java]
@@ -63,7 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "economymanager": "EconomyManager" | kind=code-symbol | neighbors=[BmcBountyPlugin.java, BmcBountyPlugin, BountyService.java, BountyService, CoinFlipManager.java]
 - "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_alternatecountasitem": ".alternateCountAsItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L132 | neighbors=[InventoryEditActionsEditManager, .getActionSlot(), .getType(), .openInventory(), .clickInventory()]
 - "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_alternateexecutionbeforegivingitems": ".alternateExecutionBeforeGivingItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L120 | neighbors=[InventoryEditActionsEditManager, .getActionSlot(), .getType(), .openInventory(), .clickInventory()]
-- "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_getactionslot": ".getActionSlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L171 | neighbors=[InventoryEditActionsEditManager, .alternateCountAsItem(), .alternateExecutionBeforeGivingItems(), .clickEditAction(), .clickInventory()]
 
 ## Instructions
 

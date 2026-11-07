@@ -17,6 +17,15 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_messagesmanager_messagesmanager_getrequirementsmessagestatussymboltrue": ".getRequirementsMessageStatusSymbolTrue()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L64 | neighbors=[MessagesManager]
+- "managers_messagesmanager_messagesmanager_gettimedays": ".getTimeDays()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L48 | neighbors=[MessagesManager]
+- "managers_messagesmanager_messagesmanager_gettimehours": ".getTimeHours()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L40 | neighbors=[MessagesManager]
+- "managers_messagesmanager_messagesmanager_gettimeminutes": ".getTimeMinutes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L32 | neighbors=[MessagesManager]
+- "managers_messagesmanager_messagesmanager_gettimeseconds": ".getTimeSeconds()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L24 | neighbors=[MessagesManager]
+- "managers_messagesmanager_messagesmanager_setcooldownplaceholderready": ".setCooldownPlaceholderReady()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L84 | neighbors=[MessagesManager]
+- "managers_messagesmanager_messagesmanager_setprefix": ".setPrefix()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L60 | neighbors=[MessagesManager]
+- "managers_messagesmanager_messagesmanager_setrequirementsmessagestatussymbolfalse": ".setRequirementsMessageStatusSymbolFalse()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L76 | neighbors=[MessagesManager]
+- "managers_messagesmanager_messagesmanager_setrequirementsmessagestatussymboltrue": ".setRequirementsMessageStatusSymbolTrue()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L68 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_settimedays": ".setTimeDays()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L52 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_settimehours": ".setTimeHours()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L44 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_settimeminutes": ".setTimeMinutes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L36 | neighbors=[MessagesManager]
@@ -48,15 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "mcp_package_modelcontextprotocol_server_puppeteer": "@modelcontextprotocol/server-puppeteer" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[puppeteer]
 - "mcp_package_modelcontextprotocol_server_sequential_thinking": "@modelcontextprotocol/server-sequential-thinking" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[sequential-thinking]
 - "mcp_package_playwright_mcp": "@playwright/mcp" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[playwright]
-- "mcp_package_serena_mcp_server": "serena-mcp-server" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[serena]
-- "mcp_package_upstash_context7_mcp": "@upstash/context7-mcp" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[context7]
-- "menutype": "MenuType" | kind=code-symbol | neighbors=[BountyMenuHolder]
-- "messages_backendmessagesender_backendmessagesender_backendmessagesender": ".BackendMessageSender()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L26 | neighbors=[BackendMessageSender]
-- "messages_backendmessagesender_backendmessagesender_getonlineplayercount": ".getOnlinePlayerCount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L210 | neighbors=[BackendMessageSender]
-- "messages_backendmessagesender_backendmessagesender_getonlineplayernames": ".getOnlinePlayerNames()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L217 | neighbors=[BackendMessageSender]
-- "messages_backendmessagesender_backendmessagesender_getservername": ".getServerName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L134 | neighbors=[BackendMessageSender]
-- "messages_backendmessagesender_backendmessagesender_isplayeronline": ".isPlayerOnline()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L128 | neighbors=[BackendMessageSender]
-- "messages_backendmessagesender_backendmessagesender_sendtoserver": ".sendToServer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L80 | neighbors=[BackendMessageSender]
 
 ## Instructions
 

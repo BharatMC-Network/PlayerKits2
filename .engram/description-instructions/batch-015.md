@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "dependencies_metrics_metricsbase_submitdata": ".submitData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L336 | neighbors=[MetricsBase, .startSubmitting(), .getRequestJsonObject(), .appendField(), .build(), .sendData()]
 - "donation_donationmanager": "DonationManager.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/donation/DonationManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatSync, ComprehensivePlaceholderExpansion, DonationManager, JsonObject, e77f6ba Permanent backup of BharatMC V5…]
 - "donation_donationmanager_donationmanager": "DonationManager" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/donation/DonationManager.java:L15 | neighbors=[DonationManager.java, BharatSync, .DonationManager(), .processDonation(), .processDonationFromJson(), .processDonationFromJsonObject()]
 - "ecdhkeymanager": "ECDHKeyManager" | kind=code-symbol | neighbors=[PlayerConnectionListener.java, PlayerConnectionListener, MessageRouter.java, MessageRouter, BharatMCSocial.java, BharatMCSocial]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_mailmanager": "MailManager.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MailManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Gson, Logger, MailManager, SocialApiClient, e77f6ba Permanent backup of BharatMC V5…]
 - "managers_messagerouter_messagerouter_sendchat": ".sendChat()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L388 | neighbors=[MessageRouter, .deliverDecryptedMessageToPlayer(), .deliverUnencryptedMessage(), .routePrivateMessage(), .routeReply(), .sendActionBarAndChat()]
 - "minimessage": "MiniMessage" | kind=code-symbol | neighbors=[BroadcastManager.java, BroadcastManager, AuthUtils, MiniMessageUtil.java, MiniMessageUtil, MiniMessageUtils.java]
-- "model_commonconfig": "CommonConfig.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, FileConfiguration, CommonConfig, PlayerKits2, e77f6ba Permanent backup of BharatMC V5…, YamlConfiguration]
 
 ## Instructions
 
