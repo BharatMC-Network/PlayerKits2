@@ -1,4 +1,4 @@
-# Node Description Batch 73 of 119
+# Node Description Batch 73 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,7 +17,6 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "config_socialconfig_socialconfig_getredisport": ".getRedisPort()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L207 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_getredisproxyid": ".getRedisProxyId()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L209 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_getredisstreamkey": ".getRedisStreamKey()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L210 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_getwsurl": ".getWsUrl()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L193 | neighbors=[SocialConfig]
@@ -57,6 +56,7 @@ one-sentence description — no prose, no markdown fences.
 - "configs_playersconfigmanager_playersconfigmanager_createfiles": ".createFiles()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/PlayersConfigManager.java:L22 | neighbors=[PlayersConfigManager]
 - "configs_playersconfigmanager_playersconfigmanager_loadconfig": ".loadConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/PlayersConfigManager.java:L32 | neighbors=[PlayersConfigManager]
 - "configs_playersconfigmanager_playersconfigmanager_loadconfigs": ".loadConfigs()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/PlayersConfigManager.java:L27 | neighbors=[PlayersConfigManager]
+- "configs_playersconfigmanager_playersconfigmanager_playersconfigmanager": ".PlayersConfigManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/PlayersConfigManager.java:L18 | neighbors=[PlayersConfigManager]
 
 ## Instructions
 

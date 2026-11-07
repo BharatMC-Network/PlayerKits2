@@ -1,4 +1,4 @@
-# Node Description Batch 116 of 119
+# Node Description Batch 116 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,46 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "expirationtracker": "ExpirationTracker" | kind=code-symbol
-- "fastboard": "FastBoard" | kind=code-symbol
-- "ffamanager": "FFAManager" | kind=code-symbol
-- "firmanager": "FirManager" | kind=code-symbol
-- "flightstate": "FlightState" | kind=code-symbol
-- "flymanager": "FlyManager" | kind=code-symbol
-- "freezemanager": "FreezeManager" | kind=code-symbol
-- "gamemode": "GameMode" | kind=code-symbol
-- "glowmanager": "GlowManager" | kind=code-symbol
-- "godmanager": "GodManager" | kind=code-symbol
-- "guiitem": "GuiItem" | kind=code-symbol
-- "handlerlist": "HandlerList" | kind=code-symbol
-- "headdatabaseapi": "HeadDatabaseAPI" | kind=code-symbol
-- "headhook": "HeadHook" | kind=code-symbol
-- "homeslot": "HomeSlot" | kind=code-symbol
-- "homesmanager": "HomesManager" | kind=code-symbol
-- "hooksmanager": "HooksManager" | kind=code-symbol
-- "hotbaritem": "HotbarItem" | kind=code-symbol
-- "hotbarmanager": "HotbarManager" | kind=code-symbol
-- "inventorybuilder": "InventoryBuilder" | kind=code-symbol
-- "inventorysnapshot": "InventorySnapshot" | kind=code-symbol
-- "jail": "Jail" | kind=code-symbol
-- "jailedplayer": "JailedPlayer" | kind=code-symbol
-- "jailmanager": "JailManager" | kind=code-symbol
-- "kbprofile": "KBProfile" | kind=code-symbol
-- "keyallmanager": "KeyallManager" | kind=code-symbol
-- "keyallmode": "KeyallMode" | kind=code-symbol
-- "kiteditormanager": "KitEditorManager" | kind=code-symbol
-- "kitmanager": "KitManager" | kind=code-symbol
-- "knockbackmanager": "KnockbackManager" | kind=code-symbol
-- "lamp": "Lamp" | kind=code-symbol
-- "landshelper": "LandsHelper" | kind=code-symbol
-- "landsintegration": "LandsIntegration" | kind=code-symbol
-- "landsintegrationhandler": "LandsIntegrationHandler" | kind=code-symbol
-- "leaderboardentry": "LeaderboardEntry" | kind=code-symbol
-- "leaderboardmanager": "LeaderboardManager" | kind=code-symbol
-- "lobbyhotbarmanager": "LobbyHotbarManager" | kind=code-symbol
-- "luckpermshook": "LuckPermsHook" | kind=code-symbol
-- "malwarescannermanager": "MalwareScannerManager" | kind=code-symbol
-- "mapmanager": "MapManager" | kind=code-symbol
+- "moduletype": "ModuleType" | kind=code-symbol
+- "movementtracker": "MovementTracker" | kind=code-symbol
+- "namecolormanager": "NameColorManager" | kind=code-symbol
+- "newordermenu": "NewOrderMenu" | kind=code-symbol
+- "nickmanager": "NickManager" | kind=code-symbol
+- "nightvisionmanager": "NightVisionManager" | kind=code-symbol
+- "order": "Order" | kind=code-symbol
+- "orderdatabase": "OrderDatabase" | kind=code-symbol
+- "orderlogger": "OrderLogger" | kind=code-symbol
+- "ordermanager": "OrderManager" | kind=code-symbol
+- "org": "org" | kind=code-symbol
+- "papercommandmanager": "PaperCommandManager" | kind=code-symbol
+- "party": "Party" | kind=code-symbol
+- "partymanager": "PartyManager" | kind=code-symbol
+- "pendingchallenge": "PendingChallenge" | kind=code-symbol
+- "pendingpurchase": "PendingPurchase" | kind=code-symbol
+- "pendingthrow": "PendingThrow" | kind=code-symbol
+- "perkcommands": "PerkCommands" | kind=code-symbol
+- "perkcooldownmanager": "PerkCooldownManager" | kind=code-symbol
+- "permission": "Permission" | kind=code-symbol
+- "placeholdercache": "PlaceholderCache" | kind=code-symbol
+- "pluginhook": "PluginHook" | kind=code-symbol
+- "policemanager": "PoliceManager" | kind=code-symbol
+- "profilemanager": "ProfileManager" | kind=code-symbol
+- "proxymanager": "ProxyManager" | kind=code-symbol
+- "publichome": "PublicHome" | kind=code-symbol
+- "pvpitemtype": "PvPItemType" | kind=code-symbol
+- "pvpswitcherstate": "PvPSwitcherState" | kind=code-symbol
+- "queuedplayer": "QueuedPlayer" | kind=code-symbol
+- "queueentry": "QueueEntry" | kind=code-symbol
+- "queuemanager": "QueueManager" | kind=code-symbol
+- "rankingmanager": "RankingManager" | kind=code-symbol
+- "relational": "Relational" | kind=code-symbol
+- "rematchmanager": "RematchManager" | kind=code-symbol
+- "reportdata": "ReportData" | kind=code-symbol
+- "return": "return" | kind=code-symbol
+- "roleflag": "RoleFlag" | kind=code-symbol
+- "rtpgui": "RtpGui" | kind=code-symbol
+- "runnable": "Runnable" | kind=code-symbol
+- "savedlocation": "SavedLocation" | kind=code-symbol
 
 ## Instructions
 

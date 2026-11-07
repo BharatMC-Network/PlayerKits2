@@ -1,4 +1,4 @@
-# Node Description Batch 82 of 119
+# Node Description Batch 82 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,30 +17,6 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "inventory_kitinventory_kitinventory_setitems": ".setItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L48 | neighbors=[KitInventory]
-- "inventory_kitinventory_kitinventory_setname": ".setName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L24 | neighbors=[KitInventory]
-- "inventory_kitinventory_kitinventory_setslots": ".setSlots()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L32 | neighbors=[KitInventory]
-- "inventory_kitinventory_kitinventory_settitle": ".setTitle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L40 | neighbors=[KitInventory]
-- "inventoryconfigmanager": "InventoryConfigManager" | kind=code-symbol | neighbors=[ConfigsManager]
-- "inventoryeditactionseditmanager": "InventoryEditActionsEditManager" | kind=code-symbol | neighbors=[InventoryEditActionsManager]
-- "inventoryeditdisplaymanager": "InventoryEditDisplayManager" | kind=code-symbol | neighbors=[InventoryEditManager]
-- "inventoryeditkititemsmanager": "InventoryEditKitItemsManager" | kind=code-symbol | neighbors=[InventoryEditManager]
-- "inventoryeditpositionmanager": "InventoryEditPositionManager" | kind=code-symbol | neighbors=[InventoryEditManager]
-- "inventoryeditrequirementsmanager": "InventoryEditRequirementsManager" | kind=code-symbol | neighbors=[InventoryEditManager]
-- "item_kititem_kititem_getamount": ".getAmount()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L79 | neighbors=[KitItem]
-- "item_kititem_kititem_getattributes": ".getAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L175 | neighbors=[KitItem]
-- "item_kititem_kititem_getbannerdata": ".getBannerData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L207 | neighbors=[KitItem]
-- "item_kititem_kititem_getbookdata": ".getBookData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L215 | neighbors=[KitItem]
-- "item_kititem_kititem_getbookenchants": ".getBookEnchants()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L159 | neighbors=[KitItem]
-- "item_kititem_kititem_getcandestroy": ".getCanDestroy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L183 | neighbors=[KitItem]
-- "item_kititem_kititem_getcanplace": ".getCanPlace()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L191 | neighbors=[KitItem]
-- "item_kititem_kititem_getcolor": ".getColor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L135 | neighbors=[KitItem]
-- "item_kititem_kititem_getcustommodelcomponentdata": ".getCustomModelComponentData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L231 | neighbors=[KitItem]
-- "item_kititem_kititem_getcustommodeldata": ".getCustomModelData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L111 | neighbors=[KitItem]
-- "item_kititem_kititem_getdurability": ".getDurability()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L103 | neighbors=[KitItem]
-- "item_kititem_kititem_getenchants": ".getEnchants()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L119 | neighbors=[KitItem]
-- "item_kititem_kititem_getfireworkdata": ".getFireworkData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L199 | neighbors=[KitItem]
-- "item_kititem_kititem_getflags": ".getFlags()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L127 | neighbors=[KitItem]
 - "item_kititem_kititem_getid": ".getId()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L71 | neighbors=[KitItem]
 - "item_kititem_kititem_getmodel": ".getModel()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L254 | neighbors=[KitItem]
 - "item_kititem_kititem_getname": ".getName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L87 | neighbors=[KitItem]
@@ -57,6 +33,30 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititem_kititem_setcanplace": ".setCanPlace()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L195 | neighbors=[KitItem]
 - "item_kititem_kititem_setid": ".setId()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L75 | neighbors=[KitItem]
 - "item_kititem_kititem_setoriginalitem": ".setOriginalItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L67 | neighbors=[KitItem]
+- "item_kititembannerdata_kititembannerdata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L28 | neighbors=[KitItemBannerData]
+- "item_kititembannerdata_kititembannerdata_getbasecolor": ".getBaseColor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L21 | neighbors=[KitItemBannerData]
+- "item_kititembannerdata_kititembannerdata_getpatterns": ".getPatterns()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L15 | neighbors=[KitItemBannerData]
+- "item_kititembannerdata_kititembannerdata_kititembannerdata": ".KitItemBannerData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L10 | neighbors=[KitItemBannerData]
+- "item_kititembannerdata_kititembannerdata_setbasecolor": ".setBaseColor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L24 | neighbors=[KitItemBannerData]
+- "item_kititembannerdata_kititembannerdata_setpatterns": ".setPatterns()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L18 | neighbors=[KitItemBannerData]
+- "item_kititembookdata_kititembookdata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L44 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_getauthor": ".getAuthor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L25 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_getgeneration": ".getGeneration()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L31 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_getpages": ".getPages()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L19 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_gettitle": ".getTitle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L37 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_kititembookdata": ".KitItemBookData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L12 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_setauthor": ".setAuthor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L28 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_setgeneration": ".setGeneration()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L34 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_setpages": ".setPages()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L22 | neighbors=[KitItemBookData]
+- "item_kititembookdata_kititembookdata_settitle": ".setTitle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L40 | neighbors=[KitItemBookData]
+- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L51 | neighbors=[KitItemCustomModelComponentData]
+- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_getcolors": ".getColors()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L27 | neighbors=[KitItemCustomModelComponentData]
+- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_getflags": ".getFlags()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L19 | neighbors=[KitItemCustomModelComponentData]
+- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_getfloats": ".getFloats()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L35 | neighbors=[KitItemCustomModelComponentData]
+- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_getstrings": ".getStrings()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L43 | neighbors=[KitItemCustomModelComponentData]
+- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata": ".KitItemCustomModelComponentData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L12 | neighbors=[KitItemCustomModelComponentData]
+- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_setcolors": ".setColors()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L31 | neighbors=[KitItemCustomModelComponentData]
+- "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_setflags": ".setFlags()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L23 | neighbors=[KitItemCustomModelComponentData]
 
 ## Instructions
 

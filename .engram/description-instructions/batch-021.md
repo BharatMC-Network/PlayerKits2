@@ -1,4 +1,4 @@
-# Node Description Batch 22 of 119
+# Node Description Batch 22 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,10 +24,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "antivpn_antivpnmanager_antivpnmanager_load": ".load()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L56 | neighbors=[AntiVpnManager, .fetchCloudflareRangesAsync(), .getMap(), .reload()]
+- "antivpn_antivpnmanager_cidrrange": "CidrRange" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L387 | neighbors=[AntiVpnManager.java, .CidrRange(), .matches(), InetAddress]
+- "api_bharatloginapi": "BharatLoginAPI.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginAPI.java:L1 | neighbors=[BharatLoginAPI, 756b8cd docs: add comprehensive documen…, f95cf5d feat(social): shared redis conn…, e77f6ba Permanent backup of BharatMC V5…]
 - "api_bharatloginprovider": "BharatLoginProvider.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L1 | neighbors=[BharatLoginProvider, 756b8cd docs: add comprehensive documen…, f95cf5d feat(social): shared redis conn…, e77f6ba Permanent backup of BharatMC V5…]
 - "api_bharatmcapi_bharatmcapi": "BharatMCAPI" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/BharatMCAPI.java:L11 | neighbors=[BharatMCAPI.java, .getBalance(), .giveCoins(), .takeCoins()]
-- "api_socialapiclient_socialapiclient_delete": ".delete()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L389 | neighbors=[SocialApiClient, .signRequest(), .removeFriend(), .unblockPlayer()]
-- "api_socialapiclient_socialapiclient_signrequest": ".signRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L411 | neighbors=[SocialApiClient, .delete(), .get(), .post()]
+- "api_socialapiclient_socialapiclient_delete": ".delete()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L400 | neighbors=[SocialApiClient, .signRequest(), .removeFriend(), .unblockPlayer()]
+- "api_socialapiclient_socialapiclient_signrequest": ".signRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L422 | neighbors=[SocialApiClient, .delete(), .get(), .post()]
 - "api_transactionresult": "TransactionResult.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L1 | neighbors=[TransactionResult, 756b8cd docs: add comprehensive documen…, 8020bf4 feat(core): implement vanish pr…, e77f6ba Permanent backup of BharatMC V5…]
 - "apiexception": "ApiException" | kind=code-symbol | neighbors=[BMCCommand.java, InsufficientBalanceException, BMCCoinApiClient.java, PlaceholderManager.java]
 - "assets_graceful_server": "graceful-server.ts" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.ts:L1 | neighbors=[closeServer(), createHandler(), main(), 756b8cd docs: add comprehensive documen…]
@@ -35,17 +38,6 @@ one-sentence description — no prose, no markdown fences.
 - "bounty_bmcbountyplugin_bmcbountyplugin_onenable": ".onEnable()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L33 | neighbors=[BmcBountyPlugin, .registerCommands(), .registerListeners(), .registerPlaceholderApi()]
 - "broadcast_broadcastmanager_broadcastmanager_saveeventstofile": ".saveEventsToFile()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L64 | neighbors=[BroadcastManager, .broadcastEvent(), .clearEventCache(), .syncEvent()]
 - "broadcast_broadcastmanager_broadcastmanager_startautobroadcast": ".startAutoBroadcast()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L166 | neighbors=[BroadcastManager, .BroadcastManager(), .reload(), .broadcastCachedEvent()]
-- "build_vps_frontend": "build_vps_frontend.js" | kind=code-symbol | source=build_vps_frontend.js:L1 | neighbors=[main(), { NodeSSH }, ssh, f95cf5d feat(social): shared redis conn…]
-- "build_with_jdk25": "build_with_jdk25.js" | kind=code-symbol | source=build_with_jdk25.js:L1 | neighbors=[main(), { NodeSSH }, ssh, f95cf5d feat(social): shared redis conn…]
-- "check_docker": "check_docker.js" | kind=code-symbol | source=check_docker.js:L1 | neighbors=[main(), { NodeSSH }, ssh, f95cf5d feat(social): shared redis conn…]
-- "check_docker_images": "check_docker_images.js" | kind=code-symbol | source=check_docker_images.js:L1 | neighbors=[main(), { NodeSSH }, ssh, f95cf5d feat(social): shared redis conn…]
-- "check_login_jar": "check_login_jar.js" | kind=code-symbol | source=check_login_jar.js:L1 | neighbors=[main(), { NodeSSH }, ssh, f95cf5d feat(social): shared redis conn…]
-- "check_mvn_error": "check_mvn_error.js" | kind=code-symbol | source=check_mvn_error.js:L1 | neighbors=[main(), { NodeSSH }, ssh, f95cf5d feat(social): shared redis conn…]
-- "check_roiz_votes": "check_roiz_votes.js" | kind=code-symbol | source=check_roiz_votes.js:L1 | neighbors=[main(), { NodeSSH }, ssh, 756b8cd docs: add comprehensive documen…]
-- "check_velocity_keys": "check_velocity_keys.js" | kind=code-symbol | source=check_velocity_keys.js:L1 | neighbors=[main(), { NodeSSH }, ssh, f95cf5d feat(social): shared redis conn…]
-- "check_vps_db": "check_vps_db.js" | kind=code-symbol | source=check_vps_db.js:L1 | neighbors=[main(), { NodeSSH }, ssh, f95cf5d feat(social): shared redis conn…]
-- "check_vps_jvms": "check_vps_jvms.js" | kind=code-symbol | source=check_vps_jvms.js:L1 | neighbors=[main(), { NodeSSH }, ssh, f95cf5d feat(social): shared redis conn…]
-- "check_vps_tools": "check_vps_tools.js" | kind=code-symbol | source=check_vps_tools.js:L1 | neighbors=[main(), { NodeSSH }, ssh, f95cf5d feat(social): shared redis conn…]
 - "command_coinflipcommand_coinflipcommand_oncommand": ".onCommand()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/command/CoinFlipCommand.java:L32 | neighbors=[CoinFlipCommand, .handleCancel(), .handleCreate(), .parseAmount()]
 - "commandjob": "CommandJob" | kind=code-symbol | neighbors=[ApiClient.java, OfflinePlayerJob, OrderInfo, RedisSyncManager.java]
 - "commands_bmccommand_bmccommand_createplaceholders": ".createPlaceholders()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L948 | neighbors=[BMCCommand, .handleGiveCoins(), .handleTakeCoins(), .notifyPlayerCoinChange()]
@@ -64,6 +56,14 @@ one-sentence description — no prose, no markdown fences.
 - "commit:repo:github.com/brdshado/BharatMC@84a882ed1e30c78c93f01e9e8a489eb06eecb8a0": "84a882e fix: resolve BMC coins not working with AxVaults — add prefix-based cla…" | kind=Commit | source=git | neighbors=[166e706 Fix missing listener block for …, BharatMC, 923c343 feat: complete visitor intellig…, BharatMCAPIImpl.java]
 - "commit:repo:github.com/brdshado/BharatMC@88d8c4fe09b9c14c1c7de09205207fcd59bfd8a5": "88d8c4f build: upgrade CI runner and build config to Java 25" | kind=Commit | source=git | neighbors=[BharatMC, 8ca08e3 fix(compatibility): use reflect…, dc98594 build: configure repo.velocityc…, build.gradle]
 - "commit:repo:github.com/brdshado/BharatMC@8aa821cc0ad5c6bd8fba4da12a42932ce861aaa3": "8aa821c Fix ServerPreConnectEvent bypassing auth-limbo-dummy" | kind=Commit | source=git | neighbors=[7d33071 fix(sync): include connected pl…, BharatMC, f3b613c Fix premium players who registe…, BharatLogin.java]
+- "commit:repo:github.com/brdshado/BharatMC@a07cb44558172d1178fc784a604086987bcafad7": "a07cb44 fix(dashboard): correct server_switch directory de-sync and implement l…" | kind=Commit | source=git | neighbors=[BharatMC, 61c8f57 fix(telemetry): publish disconn…, f18bed0 feat(ticketing): unified multi-…, PlayerTrackingListener.java]
+- "commit:repo:github.com/brdshado/BharatMC@a8481005648865cbd5cf6b2d05907479014a1e6f": "a848100 fix(login): add 400ms fail-safe fallback to prevent players getting stu…" | kind=Commit | source=git | neighbors=[91e6163 fix(login): direct intercept Lo…, BharatMC, 89322c9 fix(core): migrate to native pr…, EmbeddedAuthSession.java]
+- "commit:repo:github.com/brdshado/BharatMC@b24248b33b27b68fcaee0619bd849ae4931c839a": "b24248b chore(BharatMC V5.0): automated sync updates on 2026-11-04 00:07:09" | kind=Commit | source=git | neighbors=[769161e chore: update bmc submodule poi…, BharatMC, 31ae42e chore(BharatMC V5.0): automated…, BharatMCVoteVelocity.java]
+- "commit:repo:github.com/brdshado/BharatMC@b70c9545b1a964dc138229a384aa86a998c48aff": "b70c954 fix(build): add missing ChannelHandlerContext import in EmbeddedAuthCha…" | kind=Commit | source=git | neighbors=[41123c8 fix(embedded): fix LoginStart b…, BharatMC, 91e6163 fix(login): direct intercept Lo…, EmbeddedAuthChannelInitializer.java]
+- "commit:repo:github.com/brdshado/BharatMC@c8cd2a2dbc0d7caa986451a08888471a4fea4532": "c8cd2a2 feat: shortlink redirection system and admin manager for bmc.best" | kind=Commit | source=git | neighbors=[84960bb Fix 1.21.2-1.21.4 held_item_slo…, BharatMC, 44f2d67 fix(login): resolve auth-limbo …, build.gradle]
+- "commit:repo:github.com/brdshado/BharatMC@d333a529193417ebca0360a6a793cb472daf005c": "d333a52 fix(telemetry): remove redundant main class event registration to fix s…" | kind=Commit | source=git | neighbors=[d14f352 fix(telemetry): relocate Discon…, BharatMC, 5287c3b fix(telemetry): re-add Disconne…, BharatLogin.java]
+- "commit:repo:github.com/brdshado/BharatMC@d45950e21adb904028ea81ae70384035cc2f7e22": "d45950e fix(telemetry): make DisconnectEvent null-safe and prevent silent proxy…" | kind=Commit | source=git | neighbors=[61c8f57 fix(telemetry): publish disconn…, BharatMC, c3a9f9e fix(telemetry): inject startup …, PlayerTrackingListener.java]
+- "commit:repo:github.com/brdshado/BharatMC@dc985946576e105085104dfa26280a54e8b38b8c": "dc98594 build: configure repo.velocityctd.com repository and 4.1.2-SNAPSHOT" | kind=Commit | source=git | neighbors=[4a89de1 build: track gradle-wrapper.jar…, BharatMC, 88d8c4f build: upgrade CI runner and bu…, build.gradle]
 
 ## Instructions
 

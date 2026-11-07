@@ -1,4 +1,4 @@
-# Node Description Batch 115 of 119
+# Node Description Batch 115 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,46 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "basemenu": "BaseMenu" | kind=code-symbol
-- "bharatpolice": "BharatPolice" | kind=code-symbol
-- "blackmarketitem": "BlackMarketItem" | kind=code-symbol
-- "blackmarketmanager": "BlackMarketManager" | kind=code-symbol
-- "blockface": "BlockFace" | kind=code-symbol
-- "bmcorders": "BMCOrders" | kind=code-symbol
-- "bmctoolsplugin": "BMCToolsPlugin" | kind=code-symbol
-- "bountyentry": "BountyEntry" | kind=code-symbol
-- "bountymanager": "BountyManager" | kind=code-symbol
-- "bukkitcommandactor": "BukkitCommandActor" | kind=code-symbol
-- "bungeechannellistener": "BungeeChannelListener" | kind=code-symbol
-- "cacheentry": "CacheEntry" | kind=code-symbol
-- "cachemanager": "CacheManager" | kind=code-symbol
-- "camerapath": "CameraPath" | kind=code-symbol
-- "chatcolormanager": "ChatColorManager" | kind=code-symbol
-- "clickaction": "ClickAction" | kind=code-symbol
-- "coinshopcategory": "CoinShopCategory" | kind=code-symbol
-- "coinshopitem": "CoinShopItem" | kind=code-symbol
-- "coinshopmanager": "CoinShopManager" | kind=code-symbol
-- "coinshopmessagelistener": "CoinShopMessageListener" | kind=code-symbol
-- "combatmanager": "CombatManager" | kind=code-symbol
-- "combattagmanager": "CombatTagManager" | kind=code-symbol
-- "commandguardmanager": "CommandGuardManager" | kind=code-symbol
-- "commandmanager": "CommandManager" | kind=code-symbol
-- "commandsmanager": "CommandsManager" | kind=code-symbol
-- "commandsmanagerregistration": "CommandsManagerRegistration" | kind=code-symbol
-- "comparable": "Comparable" | kind=code-symbol
-- "constructor": "Constructor" | kind=code-symbol
-- "cooldownmanager": "CooldownManager" | kind=code-symbol
-- "cooldowntype": "CooldownType" | kind=code-symbol
-- "cosmeticmanager": "CosmeticManager" | kind=code-symbol
-- "customcommand": "CustomCommand" | kind=code-symbol
-- "customcommandhandler": "CustomCommandHandler" | kind=code-symbol
-- "customcommandmanager": "CustomCommandManager" | kind=code-symbol
-- "customitemservice": "CustomItemService" | kind=code-symbol
-- "dailyrewardmanager": "DailyRewardManager" | kind=code-symbol
-- "duelmatch": "DuelMatch" | kind=code-symbol
-- "duelrequest": "DuelRequest" | kind=code-symbol
-- "duelrequestmanager": "DuelRequestManager" | kind=code-symbol
-- "event": "Event" | kind=code-symbol
+- "guiitem": "GuiItem" | kind=code-symbol
+- "handlerlist": "HandlerList" | kind=code-symbol
+- "headdatabaseapi": "HeadDatabaseAPI" | kind=code-symbol
+- "headhook": "HeadHook" | kind=code-symbol
+- "homeslot": "HomeSlot" | kind=code-symbol
+- "homesmanager": "HomesManager" | kind=code-symbol
+- "hooksmanager": "HooksManager" | kind=code-symbol
+- "hotbaritem": "HotbarItem" | kind=code-symbol
+- "hotbarmanager": "HotbarManager" | kind=code-symbol
+- "inventorybuilder": "InventoryBuilder" | kind=code-symbol
+- "inventorysnapshot": "InventorySnapshot" | kind=code-symbol
+- "jail": "Jail" | kind=code-symbol
+- "jailedplayer": "JailedPlayer" | kind=code-symbol
+- "jailmanager": "JailManager" | kind=code-symbol
+- "kbprofile": "KBProfile" | kind=code-symbol
+- "keyallmanager": "KeyallManager" | kind=code-symbol
+- "keyallmode": "KeyallMode" | kind=code-symbol
+- "kiteditormanager": "KitEditorManager" | kind=code-symbol
+- "kitmanager": "KitManager" | kind=code-symbol
+- "knockbackmanager": "KnockbackManager" | kind=code-symbol
+- "lamp": "Lamp" | kind=code-symbol
+- "landshelper": "LandsHelper" | kind=code-symbol
+- "landsintegration": "LandsIntegration" | kind=code-symbol
+- "landsintegrationhandler": "LandsIntegrationHandler" | kind=code-symbol
+- "leaderboardentry": "LeaderboardEntry" | kind=code-symbol
+- "leaderboardmanager": "LeaderboardManager" | kind=code-symbol
+- "lobbyhotbarmanager": "LobbyHotbarManager" | kind=code-symbol
+- "luckpermshook": "LuckPermsHook" | kind=code-symbol
+- "malwarescannermanager": "MalwareScannerManager" | kind=code-symbol
+- "mapmanager": "MapManager" | kind=code-symbol
+- "matchmakingmanager": "MatchmakingManager" | kind=code-symbol
+- "memberstats": "MemberStats" | kind=code-symbol
+- "messageutil": "MessageUtil" | kind=code-symbol
+- "messaging": "messaging" | kind=code-symbol
+- "migrationfunction": "MigrationFunction" | kind=code-symbol
+- "milestonetier": "MilestoneTier" | kind=code-symbol
+- "moderationmanager": "ModerationManager" | kind=code-symbol
+- "modestats": "ModeStats" | kind=code-symbol
+- "module": "Module" | kind=code-symbol
+- "modulemanager": "ModuleManager" | kind=code-symbol
 
 ## Instructions
 

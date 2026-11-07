@@ -1,4 +1,4 @@
-# Node Description Batch 3 of 119
+# Node Description Batch 3 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,7 +24,6 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "database_databasemanager": "DatabaseManager.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, c4b99a3 fix(login): guard isVpnWhitelis…, f95cf5d feat(social): shared redis conn…, BharatLogin, Bounty, DatabaseManager]
 - "gui_guimanager": "GuiManager.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BmcBountyPlugin, Bounty, BountyService, CoinFlip, CoinFlipManager]
 - "integrations_kitsyncmanager_kitsyncmanager": "KitSyncManager" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L24 | neighbors=[KitSyncManager.java, BharatSync, FileConfiguration, HttpClient, .fetchProducts(), .getLinkedKits()]
 - "managers_inventorymanager_inventorymanager": "InventoryManager" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L28 | neighbors=[InventoryManager.java, InventoryPlayer, InventoryRequirementsManager, KitInventory, .clickInventory(), .clickOnActionItem()]
@@ -36,6 +35,7 @@ one-sentence description — no prose, no markdown fences.
 - "listeners_playertrackinglistener": "PlayerTrackingListener.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/PlayerTrackingListener.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatLogin, JsonObject, PlayerTrackingListener, Player, 17b125f feat: timezone from config, 5s …]
 - "pinata_pinatamanager": "PinataManager.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatSync, ItemMeta, ItemStack, Listener, Llama]
 - "bounty_bmcbountyplugin_bmcbountyplugin": "BmcBountyPlugin" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L23 | neighbors=[BmcBountyPlugin.java, .bountyService(), .configs(), .database(), .databaseExecutor(), .economy()]
+- "commit:repo:github.com/brdshado/BharatMC@f95cf5d1ba43e23d5e32a3b02fd3d12c6b730344": "f95cf5d feat(social): shared redis connection pool with bharatmc-login and e2e …" | kind=Commit | source=git | neighbors=[c4b99a3 fix(login): guard isVpnWhitelis…, BharatLoginAPI.java, BharatLoginProvider.java, BharatLoginProviderImpl.java, build.gradle, BharatMC]
 - "database_databasemanager_databasemanager_connection": ".connection()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L67 | neighbors=[DatabaseManager, .activeContract(), .addContribution(), .completeContract(), .countClaims(), .countRecentKillerClaims()]
 - "jobs_commandjob_commandjob": "CommandJob" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L9 | neighbors=[CommandJob.java, .CommandJob(), .getCommand(), .getExecuteCommand(), .getId(), .getMetadata()]
 - "jobs_commandjobmanager": "CommandJobManager.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ApiClient, BharatSync, BharatSyncVelocity, CommandValidator, CommandJobManager]
@@ -61,9 +61,9 @@ one-sentence description — no prose, no markdown fences.
 - "api_bharatloginproviderimpl_bharatloginproviderimpl": "BharatLoginProviderImpl" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L11 | neighbors=[BharatLoginProviderImpl.java, .BharatLoginProviderImpl(), .forceEndSession(), .forceStartSession(), .getOfflineUUID(), .getPlayerName()]
 - "commit:repo:github.com/brdshado/BharatMC@166e706b034b15b83d1f3be1335c787fa7444c4a": "166e706 Fix missing listener block for VOTE_STATUS_RESPONSE in RedisSyncManager" | kind=Commit | source=git | neighbors=[BharatMC, 84a882e fix: resolve BMC coins not work…, c8edcde Fix VoteReminder async and use …, CoinFlipCommand.java, ReportCommand.java, PlayerKits2Hook.java]
 - "commit:repo:github.com/brdshado/BharatMC@f18bed09a838e4aca4ccac36cc3a569ff8b2f0bf": "f18bed0 feat(ticketing): unified multi-server ticket engine driven by web admin…" | kind=Commit | source=git | neighbors=[6404f60 feat(core): implement robust li…, BharatMC, a07cb44 fix(dashboard): correct server_…, AuthCommand.java, BaseAuthCommand.java, ReportCommand.java]
+- "crypto_ecdhkeymanager_ecdhkeymanager": "ECDHKeyManager" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L27 | neighbors=[ECDHKeyManager.java, .cacheRemotePublicKey(), .checkRotations(), .decrypt(), .deriveAesKey(), .ECDHKeyManager()]
 - "database_redismanager": "RedisManager.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, f95cf5d feat(social): shared redis conn…, BharatLogin, Cache, parse(), RedisManager]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getadapter": ".getAdapter()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L38 | neighbors=[EmbeddedAuthPacketCodec, .createChunkBatchFinished(), .createChunkBatchStart(), .createJoinGame(), .createOpenScreen(), .createPlayerAbilities()]
-- "itemmeta": "ItemMeta" | kind=code-symbol | neighbors=[InventoryEditActionsEditManager.java, InventoryEditActionsManager.java, InventoryEditKitItemsManager.java, InventoryEditPositionManager.java, GuiManager.java, PlayerKits2Hook.java]
 
 ## Instructions
 

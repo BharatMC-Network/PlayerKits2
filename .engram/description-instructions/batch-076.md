@@ -1,4 +1,4 @@
-# Node Description Batch 77 of 119
+# Node Description Batch 77 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,14 +17,6 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "embedded_embeddedauthsession_embeddedauthsession_updatepresentation": ".updatePresentation()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L1206 | neighbors=[EmbeddedAuthSession]
-- "embedded_packetreader_packetreader_getbuf": ".getBuf()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L17 | neighbors=[PacketReader]
-- "embedded_packetreader_packetreader_packetreader": ".PacketReader()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L13 | neighbors=[PacketReader]
-- "embedded_packetreader_packetreader_readboolean": ".readBoolean()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L64 | neighbors=[PacketReader]
-- "embedded_packetreader_packetreader_readfloat": ".readFloat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L60 | neighbors=[PacketReader]
-- "embedded_packetreader_packetreader_readint": ".readInt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L52 | neighbors=[PacketReader]
-- "embedded_packetreader_packetreader_readremainingbytes": ".readRemainingBytes()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L72 | neighbors=[PacketReader]
-- "embedded_packetreader_packetreader_readunsignedshort": ".readUnsignedShort()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L48 | neighbors=[PacketReader]
 - "embedded_packetwriter_packetwriter_build": ".build()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L109 | neighbors=[PacketWriter]
 - "embedded_packetwriter_packetwriter_getbuf": ".getBuf()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L23 | neighbors=[PacketWriter]
 - "embedded_packetwriter_packetwriter_writeboolean": ".writeBoolean()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L73 | neighbors=[PacketWriter]
@@ -57,6 +49,14 @@ one-sentence description — no prose, no markdown fences.
 - "exceptions_apiexception_apiexception_geterrormessage": ".getErrorMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L33 | neighbors=[ApiException]
 - "exceptions_apiexception_apiexception_getstatuscode": ".getStatusCode()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L25 | neighbors=[ApiException]
 - "exceptions_insufficientbalanceexception_insufficientbalanceexception_getcurrentbalance": ".getCurrentBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L24 | neighbors=[InsufficientBalanceException]
+- "exceptions_insufficientbalanceexception_insufficientbalanceexception_getplayername": ".getPlayerName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L20 | neighbors=[InsufficientBalanceException]
+- "exceptions_insufficientbalanceexception_insufficientbalanceexception_getrequestedamount": ".getRequestedAmount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L28 | neighbors=[InsufficientBalanceException]
+- "exceptions_insufficientbalanceexception_insufficientbalanceexception_insufficientbalanceexception": ".InsufficientBalanceException()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L12 | neighbors=[InsufficientBalanceException]
+- "failedattempt": "FailedAttempt" | kind=code-symbol | neighbors=[SecurityManager]
+- "folialib": "FoliaLib" | kind=code-symbol | neighbors=[BharatSync]
+- "gui_bountymenuholder_bountymenuholder_bountymenuholder": ".BountyMenuHolder()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L11 | neighbors=[BountyMenuHolder]
+- "gui_bountymenuholder_bountymenuholder_getinventory": ".getInventory()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L28 | neighbors=[BountyMenuHolder]
+- "gui_bountymenuholder_bountymenuholder_page": ".page()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L20 | neighbors=[BountyMenuHolder]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 6 of 119
+# Node Description Batch 6 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -34,7 +34,6 @@ one-sentence description — no prose, no markdown fences.
 - "inventory_kitinventory_kitinventory": "KitInventory" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L6 | neighbors=[KitInventory.java, .addKitItemOnFirstEmptySlot(), .addKitItemOnSlot(), .getItems(), .getName(), .getSlots()]
 - "item_kititempotiondata_kititempotiondata": "KitItemPotionData" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L6 | neighbors=[KitItemPotionData.java, .clone(), .getPotionColor(), .getPotionEffects(), .getPotionType(), .isExtended()]
 - "listener_guilistener_guilistener": "GuiListener" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/GuiListener.java:L12 | neighbors=[GuiListener.java, CoinFlipManager, GuiManager, Listener, .GuiListener(), .handleConfirmClick()]
-- "managers_messagerouter": "MessageRouter.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, f95cf5d feat(social): shared redis conn…, BharatMCSocial, ECDHKeyManager, LegacyComponentSerializer, Logger]
 - "model_coinflip_coinflip": "CoinFlip" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L6 | neighbors=[CoinFlip.java, CoinFlipStatus, .CoinFlip(), .getAmount(), .getCreatedAt(), .getCreatorName()]
 - "model_kit_kit_setdefaults": ".setDefaults()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L195 | neighbors=[Kit, .getClaimActions(), .getCooldown(), .getDisplayItemCooldown(), .getDisplayItemDefault(), .getDisplayItemNoPermission()]
 - "pinata_pinataconfigmanager": "PinataConfigManager.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatSync, FileConfiguration, PinataConfigManager, 67bc0ce feat: implement force_execute f…, 8020bf4 feat(core): implement vanish pr…]
@@ -47,7 +46,7 @@ one-sentence description — no prose, no markdown fences.
 - "utils_minimessageutils_minimessageutils": "MiniMessageUtils" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L24 | neighbors=[MiniMessageUtils.java, .actionbar(), .createInventory(), .message(), .messagePrefix(), .setCommonItemLore()]
 - "agents_mcp": "mcp.json" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[context7, docker, filesystem, github, memory-bank, playwright]
 - "ajneb97_playerkits2": "PlayerKits2.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L1 | neighbors=[PlayerKits2, ConfigsManager, InventoryEditManager, InventoryUpdateTaskManager, JavaPlugin, MySQLConnection]
-- "api_socialapiclient_socialapiclient_post": ".post()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L371 | neighbors=[SocialApiClient, .acceptFriendRequest(), .blockPlayer(), .declineFriendRequest(), .generateLinkCode(), .signRequest()]
+- "api_socialapiclient_socialapiclient_post": ".post()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L382 | neighbors=[SocialApiClient, .acceptFriendRequest(), .blockPlayer(), .declineFriendRequest(), .generateLinkCode(), .signRequest()]
 - "bounty_bmcbountyplugin": "BmcBountyPlugin.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L1 | neighbors=[BmcBountyPlugin, BountyService, ConfigManager, ContractService, DatabaseManager, EconomyManager]
 - "cache": "Cache" | kind=code-symbol | neighbors=[RedisManager.java, RedisManager, BharatLogin.java, BharatLogin, FriendManager.java, FriendManager]
 - "commandexecutor": "CommandExecutor" | kind=code-symbol | neighbors=[MainCommand.java, MainCommand, BountyCommand.java, BountyCommand, CoinFlipCommand.java, CoinFlipCommand]
@@ -64,6 +63,7 @@ one-sentence description — no prose, no markdown fences.
 - "listener_guilistener": "GuiListener.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/GuiListener.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, CoinFlip, CoinFlipManager, GuiManager, GuiType, Listener]
 - "listeners_playerlistener": "PlayerListener.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/PlayerListener.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, InventoryManager, InventoryPlayer, Listener, PlayerListener, MessagesManager]
 - "managers_kititemmanager": "KitItemManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitItemManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Color, FileConfiguration, ItemMeta, ItemStack, Kit]
+- "messages_messagesender_messagesender": "MessageSender" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageSender.java:L8 | neighbors=[MessageSender.java, .broadcastMessage(), .broadcastMessages(), .getServerName(), .isPlayerOnline(), .sendActionBar()]
 
 ## Instructions
 

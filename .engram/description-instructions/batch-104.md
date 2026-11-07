@@ -1,4 +1,4 @@
-# Node Description Batch 105 of 119
+# Node Description Batch 105 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -12,41 +12,18 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+For an entity node (any other kind — e.g. a person, place, event, object),
+describe what the entity is and its role, grounded in its type, its
+relations (neighbors) and the provided citations/evidence — e.g.
+"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
+Ground entity descriptions in the citations/evidence when present; do not
+speculate beyond the context, so a node with no supporting context may be
+left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "sync_bharatsync_bharatsync_flagratelimit": ".flagRateLimit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L309 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getapi": ".getAPI()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L414 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getapiclient": ".getApiClient()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L359 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getasyncsaver": ".getAsyncSaver()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L432 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getbharatcorehook": ".getBharatCoreHook()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L371 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getbroadcastmanager": ".getBroadcastManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L370 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getcomprehensiveplaceholderexpansion": ".getComprehensivePlaceholderExpansion()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L393 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getconfigmanager": ".getConfigManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L353 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getdebuglogger": ".getDebugLogger()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L400 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getdonationmanager": ".getDonationManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L407 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getexcellentcrateshook": ".getExcellentCratesHook()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L452 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getfolialib": ".getFoliaLib()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L357 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_gethttpclient": ".getHttpClient()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L456 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getinstance": ".getInstance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L349 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getjobmanager": ".getJobManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L363 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getkitintegrationmanager": ".getKitIntegrationManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L421 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getkitsyncmanager": ".getKitSyncManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L428 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getmessagemanager": ".getMessageManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L379 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getmessagesender": ".getMessageSender()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L372 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getpinatamanager": ".getPinataManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L460 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getplayerkitshook": ".getPlayerKitsHook()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L448 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getredissyncmanager": ".getRedisSyncManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L440 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getstarttime": ".getStartTime()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L386 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getthreadmanager": ".getThreadManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L436 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_getvoteremindermanager": ".getVoteReminderManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L444 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_isratelimited": ".isRateLimited()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L301 | neighbors=[BharatSync]
-- "sync_bharatsync_bharatsync_ondisable": ".onDisable()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L252 | neighbors=[BharatSync]
-- "sync_serveranalyticstask_serveranalyticstask_pushanalytics": ".pushAnalytics()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/ServerAnalyticsTask.java:L112 | neighbors=[ServerAnalyticsTask]
-- "sync_serveranalyticstask_serveranalyticstask_recordalert": ".recordAlert()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/ServerAnalyticsTask.java:L33 | neighbors=[ServerAnalyticsTask]
-- "sync_serveranalyticstask_serveranalyticstask_serveranalyticstask": ".ServerAnalyticsTask()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/ServerAnalyticsTask.java:L25 | neighbors=[ServerAnalyticsTask]
 - "sync_serveranalyticstask_serveranalyticstask_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/ServerAnalyticsTask.java:L82 | neighbors=[ServerAnalyticsTask]
 - "sync_serveranalyticstask_serveranalyticstask_start": ".start()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/ServerAnalyticsTask.java:L68 | neighbors=[ServerAnalyticsTask]
 - "sync_serveranalyticstask_serveranalyticstask_triggerimmediate": ".triggerImmediate()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/ServerAnalyticsTask.java:L107 | neighbors=[ServerAnalyticsTask]
@@ -57,6 +34,36 @@ one-sentence description — no prose, no markdown fences.
 - "sync_storesyncmanager_storesyncmanager_storesyncmanager": ".StoreSyncManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/StoreSyncManager.java:L23 | neighbors=[StoreSyncManager]
 - "tasks_inventoryupdatetaskmanager_inventoryupdatetaskmanager_execute": ".execute()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/InventoryUpdateTaskManager.java:L31 | neighbors=[InventoryUpdateTaskManager]
 - "tasks_inventoryupdatetaskmanager_inventoryupdatetaskmanager_inventoryupdatetaskmanager": ".InventoryUpdateTaskManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/InventoryUpdateTaskManager.java:L18 | neighbors=[InventoryUpdateTaskManager]
+- "tasks_inventoryupdatetaskmanager_inventoryupdatetaskmanager_start": ".start()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/InventoryUpdateTaskManager.java:L22 | neighbors=[InventoryUpdateTaskManager]
+- "tasks_playerdatasavetask_playerdatasavetask_end": ".end()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java:L15 | neighbors=[PlayerDataSaveTask]
+- "tasks_playerdatasavetask_playerdatasavetask_execute": ".execute()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java:L35 | neighbors=[PlayerDataSaveTask]
+- "tasks_playerdatasavetask_playerdatasavetask_playerdatasavetask": ".PlayerDataSaveTask()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java:L10 | neighbors=[PlayerDataSaveTask]
+- "tasks_playerdatasavetask_playerdatasavetask_start": ".start()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java:L19 | neighbors=[PlayerDataSaveTask]
+- "tests_test_catalog_summary_line_endings_catalogsummarylineendingstest_test_committed_snapshot_matches_normalized_sources": ".test_committed_snapshot_matches_normalized_sources()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L51 | neighbors=[CatalogSummaryLineEndingsTest]
+- "tests_test_catalog_summary_line_endings_rationale_63": "Simulate a Windows checkout: the recorded hashes must still validate." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L63 | neighbors=[.test_crlf_checkout_produces_the_commit…]
+- "tests_test_core_data_quality_testchartstypographyandicons_test_natural_accessibility_queries_are_retrievable": ".test_natural_accessibility_queries_are_retrievable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L168 | neighbors=[TestChartsTypographyAndIcons]
+- "tests_test_core_testbm25corebehavior_test_bm25_cache_rebuilds_after_file_mtime_changes": ".test_bm25_cache_rebuilds_after_file_mtime_changes()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L72 | neighbors=[TestBm25CoreBehavior]
+- "tests_test_core_testbm25corebehavior_test_empty_documents_produce_no_scores_or_vocab": ".test_empty_documents_produce_no_scores_or_vocab()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L66 | neighbors=[TestBm25CoreBehavior]
+- "tests_test_core_testbm25corebehavior_test_search_uses_one_verified_rows_and_index_snapshot": ".test_search_uses_one_verified_rows_and_index_snapshot()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L87 | neighbors=[TestBm25CoreBehavior]
+- "tests_test_core_testdiagnosticscontracts_test_diagnostics_opt_in_is_additive_for_domain_search": ".test_diagnostics_opt_in_is_additive_for_domain_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L327 | neighbors=[TestDiagnosticsContracts]
+- "tests_test_core_testdiagnosticscontracts_test_diagnostics_opt_in_is_additive_for_stack_search": ".test_diagnostics_opt_in_is_additive_for_stack_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L335 | neighbors=[TestDiagnosticsContracts]
+- "tests_test_core_testdomaindetection_test_accessibility_keywords_route_to_ux": ".test_accessibility_keywords_route_to_ux()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L206 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_ambiguous_query_returns_runner_up": ".test_ambiguous_query_returns_runner_up()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L209 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_empty_query_falls_back_to_style": ".test_empty_query_falls_back_to_style()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L213 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_every_router_term_is_searchable_or_has_a_corpus_rewrite": ".test_every_router_term_is_searchable_or_has_a_corpus_rewrite()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L239 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_hash_only_routes_color_for_a_valid_hex_literal": ".test_hash_only_routes_color_for_a_valid_hex_literal()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L228 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_native_drag_intent_beats_generic_react_token": ".test_native_drag_intent_beats_generic_react_token()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L236 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_product_router_keeps_high_signal_service_aliases": ".test_product_router_keeps_high_signal_service_aliases()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L232 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_router_prioritizes_chart_queries_over_generic_product_keywords": ".test_router_prioritizes_chart_queries_over_generic_product_keywords()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L225 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_router_prioritizes_color_intent_over_generic_product_terms": ".test_router_prioritizes_color_intent_over_generic_product_terms()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L216 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_router_prioritizes_icons_when_icon_library_and_icon_intent_present": ".test_router_prioritizes_icons_when_icon_library_and_icon_intent_present()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L219 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_router_prioritizes_typography_for_font_pairing_queries": ".test_router_prioritizes_typography_for_font_pairing_queries()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L222 | neighbors=[TestDomainDetection]
+- "tests_test_core_testdomaindetection_test_style_keywords_route_to_style": ".test_style_keywords_route_to_style()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L203 | neighbors=[TestDomainDetection]
+- "tests_test_core_testpersistence_test_concurrent_non_force_persist_has_one_writer": ".test_concurrent_non_force_persist_has_one_writer()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L253 | neighbors=[TestPersistence]
+- "tests_test_core_testpersistence_test_persist_then_skip_then_force": ".test_persist_then_skip_then_force()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L271 | neighbors=[TestPersistence]
+- "tests_test_core_testpersistence_test_persist_writes_only_under_output_dir": ".test_persist_writes_only_under_output_dir()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L306 | neighbors=[TestPersistence]
+- "tests_test_core_testreasoningmatch_test_known_category_matches_exactly": ".test_known_category_matches_exactly()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L314 | neighbors=[TestReasoningMatch]
+- "tests_test_core_testreasoningmatch_test_unknown_category_falls_back_gracefully": ".test_unknown_category_falls_back_gracefully()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L319 | neighbors=[TestReasoningMatch]
 
 ## Instructions
 

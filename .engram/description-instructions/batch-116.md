@@ -1,4 +1,4 @@
-# Node Description Batch 117 of 119
+# Node Description Batch 117 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,46 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "matchmakingmanager": "MatchmakingManager" | kind=code-symbol
-- "memberstats": "MemberStats" | kind=code-symbol
-- "messageutil": "MessageUtil" | kind=code-symbol
-- "messaging": "messaging" | kind=code-symbol
-- "migrationfunction": "MigrationFunction" | kind=code-symbol
-- "milestonetier": "MilestoneTier" | kind=code-symbol
-- "moderationmanager": "ModerationManager" | kind=code-symbol
-- "modestats": "ModeStats" | kind=code-symbol
-- "module": "Module" | kind=code-symbol
-- "modulemanager": "ModuleManager" | kind=code-symbol
-- "moduletype": "ModuleType" | kind=code-symbol
-- "movementtracker": "MovementTracker" | kind=code-symbol
-- "namecolormanager": "NameColorManager" | kind=code-symbol
-- "newordermenu": "NewOrderMenu" | kind=code-symbol
-- "nickmanager": "NickManager" | kind=code-symbol
-- "nightvisionmanager": "NightVisionManager" | kind=code-symbol
-- "order": "Order" | kind=code-symbol
-- "orderdatabase": "OrderDatabase" | kind=code-symbol
-- "orderlogger": "OrderLogger" | kind=code-symbol
-- "ordermanager": "OrderManager" | kind=code-symbol
-- "org": "org" | kind=code-symbol
-- "papercommandmanager": "PaperCommandManager" | kind=code-symbol
-- "party": "Party" | kind=code-symbol
-- "partymanager": "PartyManager" | kind=code-symbol
-- "pendingchallenge": "PendingChallenge" | kind=code-symbol
-- "pendingpurchase": "PendingPurchase" | kind=code-symbol
-- "pendingthrow": "PendingThrow" | kind=code-symbol
-- "perkcommands": "PerkCommands" | kind=code-symbol
-- "perkcooldownmanager": "PerkCooldownManager" | kind=code-symbol
-- "permission": "Permission" | kind=code-symbol
-- "placeholdercache": "PlaceholderCache" | kind=code-symbol
-- "pluginhook": "PluginHook" | kind=code-symbol
-- "policemanager": "PoliceManager" | kind=code-symbol
-- "profilemanager": "ProfileManager" | kind=code-symbol
-- "proxymanager": "ProxyManager" | kind=code-symbol
-- "publichome": "PublicHome" | kind=code-symbol
-- "pvpitemtype": "PvPItemType" | kind=code-symbol
-- "pvpswitcherstate": "PvPSwitcherState" | kind=code-symbol
-- "queuedplayer": "QueuedPlayer" | kind=code-symbol
-- "queueentry": "QueueEntry" | kind=code-symbol
+- "scoreboard": "Scoreboard" | kind=code-symbol
+- "serverkitdata": "ServerKitData" | kind=code-symbol
+- "shardshopmanager": "ShardShopManager" | kind=code-symbol
+- "shardsmanager": "ShardsManager" | kind=code-symbol
+- "shopitem": "ShopItem" | kind=code-symbol
+- "slimeloader": "SlimeLoader" | kind=code-symbol
+- "slimeplugin": "SlimePlugin" | kind=code-symbol
+- "slimeworld": "SlimeWorld" | kind=code-symbol
+- "socialmanager": "SocialManager" | kind=code-symbol
+- "spamentry": "SpamEntry" | kind=code-symbol
+- "spectatedata": "SpectateData" | kind=code-symbol
+- "spectatemanager": "SpectateManager" | kind=code-symbol
+- "staffmanager": "StaffManager" | kind=code-symbol
+- "status": "Status" | kind=code-symbol
+- "storecommandmanager": "StoreCommandManager" | kind=code-symbol
+- "storemessagemanager": "StoreMessageManager" | kind=code-symbol
+- "storemodule": "StoreModule" | kind=code-symbol
+- "table": "Table" | kind=code-symbol
+- "tagsmanager": "TagsManager" | kind=code-symbol
+- "team": "Team" | kind=code-symbol
+- "teamlevel": "TeamLevel" | kind=code-symbol
+- "teammanager": "TeamManager" | kind=code-symbol
+- "teamrole": "TeamRole" | kind=code-symbol
+- "teleportmanager": "TeleportManager" | kind=code-symbol
+- "thememanager": "ThemeManager" | kind=code-symbol
+- "ticklistener": "TickListener" | kind=code-symbol
+- "tickmanager": "TickManager" | kind=code-symbol
+- "tierprogress": "TierProgress" | kind=code-symbol
+- "tierstate": "TierState" | kind=code-symbol
+- "timestamp": "Timestamp" | kind=code-symbol
+- "tpamanager": "TpaManager" | kind=code-symbol
+- "tparequest": "TpaRequest" | kind=code-symbol
+- "versionmigration": "VersionMigration" | kind=code-symbol
+- "visualmanager": "VisualManager" | kind=code-symbol
+- "votemodule": "VoteModule" | kind=code-symbol
+- "wandmanager": "WandManager" | kind=code-symbol
+- "warpsmanager": "WarpsManager" | kind=code-symbol
+- "warrantmanager": "WarrantManager" | kind=code-symbol
+- "websocket": "WebSocket" | kind=code-symbol
+- "worldguardhook": "WorldGuardHook" | kind=code-symbol
 
 ## Instructions
 

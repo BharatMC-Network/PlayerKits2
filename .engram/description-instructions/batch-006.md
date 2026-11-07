@@ -1,4 +1,4 @@
-# Node Description Batch 7 of 119
+# Node Description Batch 7 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,7 +17,6 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "messages_messagesender_messagesender": "MessageSender" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageSender.java:L8 | neighbors=[MessageSender.java, .broadcastMessage(), .broadcastMessages(), .getServerName(), .isPlayerOnline(), .sendActionBar()]
 - "messages_velocitymessagesender": "VelocityMessageSender.java" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, LegacyComponentSerializer, MessageManager, VelocityMessageSender, MinecraftChannelIdentifier, Player]
 - "model_commonconfig_commonconfig": "CommonConfig" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L11 | neighbors=[CommonConfig.java, FileConfiguration, .CommonConfig(), .getConfig(), .getPath(), .getRoute()]
 - "model_kitaction_kitaction": "KitAction" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L5 | neighbors=[KitAction.java, KitItem, .clone(), .getAction(), .getDisplayItem(), .isCountAsItem()]
@@ -33,6 +32,7 @@ one-sentence description — no prose, no markdown fences.
 - "utils_inventoryitem_inventoryitem": "InventoryItem" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryItem.java:L14 | neighbors=[InventoryItem.java, Inventory, ItemMeta, ItemStack, .amount(), .dataValue()]
 - "velocity_voteremindermanager_voteremindermanager": "VoteReminderManager" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L15 | neighbors=[VoteReminderManager.java, BharatMCVoteVelocity, Logger, ProxyServer, ScheduledTask, ReminderMessage]
 - "api_bharatloginproviderimpl": "BharatLoginProviderImpl.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L1 | neighbors=[BharatLoginProviderImpl, BharatLogin, DatabaseManager, Player, RedisManager, 756b8cd docs: add comprehensive documen…]
+- "api_socialapiclient_socialapiclient_get": ".get()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L336 | neighbors=[SocialApiClient, .fetchPublicKeys(), .signRequest(), .getAllPlayerNames(), .getBlockList(), .getFriendList()]
 - "bukkitrunnable": "BukkitRunnable" | kind=code-symbol | neighbors=[ActionBarAPI.java, PlayersConfigManager.java, MySQLConnection.java, InventoryEditPositionManager.java, CommandJobManager.java, InventoryEditListener.java]
 - "commands_bmcvcommand_bmcvcommand_createcommand": ".createCommand()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L34 | neighbors=[BMCVCommand, .handleCleanup(), .handleErrors(), .handleFetch(), .handleHelp(), .handleReload()]
 - "commands_mailcommand_mailcommand": "MailCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L15 | neighbors=[MailCommand.java, BharatMCSocial, .execute(), .handleClear(), .handleInbox(), .handleSend()]
@@ -52,11 +52,11 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititembookdata_kititembookdata": "KitItemBookData" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L6 | neighbors=[KitItemBookData.java, .clone(), .getAuthor(), .getGeneration(), .getPages(), .getTitle()]
 - "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata": "KitItemCustomModelComponentData" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L6 | neighbors=[KitItemCustomModelComponentData.java, .clone(), .getColors(), .getFlags(), .getFloats(), .getStrings()]
 - "listeners_playerjoinlistener": "PlayerJoinListener.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatSync, BMCCoinApiClient, CommandJobManager, JsonObject, Listener]
-- "login_bharatlogin_bharatlogin_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2289 | neighbors=[BharatLogin, .checkAlreadyOnline(), .isPlayerInLimbo(), .onChat(), .onKickedFromServer(), .onLogin()]
+- "login_bharatlogin_bharatlogin_getmap": ".getMap()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1915 | neighbors=[BharatLogin, .applyGracePeriodIfEligible(), .doPreLogin(), .getAuthFallbackServers(), .isAuthFallbackEnabled(), .isEmbeddedAuthEnabled()]
+- "login_bharatlogin_bharatlogin_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2280 | neighbors=[BharatLogin, .checkAlreadyOnline(), .isPlayerInLimbo(), .onChat(), .onKickedFromServer(), .onLogin()]
 - "managers_playerdatamanager": "PlayerDataManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, FileConfiguration, PlayerDataManager, MySQLConnection, Player, PlayerData]
 - "managers_verifymanager": "VerifyManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, InventoryPlayer, ItemKitInventory, Kit, KitAction, KitInventory]
 - "managers_verifymanager_verifymanager": "VerifyManager" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L17 | neighbors=[VerifyManager.java, .isCriticalErrors(), .sendVerification(), .verify(), .verifyActions(), .verifyInventory()]
-- "messagemanager": "MessageManager" | kind=code-symbol | neighbors=[BMCVCommand.java, BMCVCommand, VoteCommand.java, BackendMessageSender.java, BackendMessageSender, VelocityMessageSender.java]
 
 ## Instructions
 

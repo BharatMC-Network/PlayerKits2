@@ -1,4 +1,4 @@
-# Node Description Batch 90 of 119
+# Node Description Batch 90 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,32 +17,6 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "migrationmanager": "MigrationManager" | kind=code-symbol | neighbors=[PlayerKits2]
-- "model_bounty_bounty_bounty": ".Bounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L14 | neighbors=[Bounty]
-- "model_bounty_bounty_getamount": ".getAmount()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L33 | neighbors=[Bounty]
-- "model_bounty_bounty_getcreatedat": ".getCreatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L49 | neighbors=[Bounty]
-- "model_bounty_bounty_getcreatorname": ".getCreatorName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L57 | neighbors=[Bounty]
-- "model_bounty_bounty_gettargetid": ".getTargetId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L21 | neighbors=[Bounty]
-- "model_bounty_bounty_gettargetkills": ".getTargetKills()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L65 | neighbors=[Bounty]
-- "model_bounty_bounty_gettargetname": ".getTargetName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L25 | neighbors=[Bounty]
-- "model_bounty_bounty_getupdatedat": ".getUpdatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L41 | neighbors=[Bounty]
-- "model_bounty_bounty_setamount": ".setAmount()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L37 | neighbors=[Bounty]
-- "model_bounty_bounty_setcreatedat": ".setCreatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L53 | neighbors=[Bounty]
-- "model_bounty_bounty_setcreatorname": ".setCreatorName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L61 | neighbors=[Bounty]
-- "model_bounty_bounty_settargetkills": ".setTargetKills()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L69 | neighbors=[Bounty]
-- "model_bounty_bounty_settargetname": ".setTargetName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L29 | neighbors=[Bounty]
-- "model_bounty_bounty_setupdatedat": ".setUpdatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L45 | neighbors=[Bounty]
-- "model_coinflip_coinflip_coinflip": ".CoinFlip()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L16 | neighbors=[CoinFlip]
-- "model_coinflip_coinflip_getamount": ".getAmount()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L37 | neighbors=[CoinFlip]
-- "model_coinflip_coinflip_getcreatedat": ".getCreatedAt()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L41 | neighbors=[CoinFlip]
-- "model_coinflip_coinflip_getcreatorname": ".getCreatorName()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L33 | neighbors=[CoinFlip]
-- "model_coinflip_coinflip_getcreatoruuid": ".getCreatorUuid()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L29 | neighbors=[CoinFlip]
-- "model_coinflip_coinflip_getid": ".getId()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L25 | neighbors=[CoinFlip]
-- "model_coinflip_coinflip_getjoinername": ".getJoinerName()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L49 | neighbors=[CoinFlip]
-- "model_coinflip_coinflip_getjoineruuid": ".getJoinerUuid()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L45 | neighbors=[CoinFlip]
-- "model_coinflip_coinflip_getstatus": ".getStatus()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L53 | neighbors=[CoinFlip]
-- "model_coinflip_coinflip_iscreator": ".isCreator()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L57 | neighbors=[CoinFlip]
-- "model_coinflip_coinflip_markrunning": ".markRunning()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/model/CoinFlip.java:L61 | neighbors=[CoinFlip]
 - "model_commonconfig_commonconfig_commonconfig": ".CommonConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L22 | neighbors=[CommonConfig]
 - "model_commonconfig_commonconfig_getroute": ".getRoute()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L103 | neighbors=[CommonConfig]
 - "model_commonconfig_commonconfig_isfirsttime": ".isFirstTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L107 | neighbors=[CommonConfig]
@@ -57,6 +31,32 @@ one-sentence description — no prose, no markdown fences.
 - "model_contract_contract_gettargetname": ".getTargetName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L27 | neighbors=[Contract]
 - "model_contract_contract_iscompleted": ".isCompleted()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L30 | neighbors=[Contract]
 - "model_contract_contract_setcompleted": ".setCompleted()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L31 | neighbors=[Contract]
+- "model_dailymission_dailymission_dailymission": ".DailyMission()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L12 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_getday": ".getDay()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L23 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_getplayerid": ".getPlayerId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L19 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_getprogress": ".getProgress()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L27 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_isclaimed": ".isClaimed()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L35 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_setclaimed": ".setClaimed()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L39 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_setprogress": ".setProgress()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L31 | neighbors=[DailyMission]
+- "model_hunterstats_hunterstats_getbeststreak": ".getBestStreak()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L48 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getbiggestclaim": ".getBiggestClaim()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L64 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getearned": ".getEarned()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L56 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getkills": ".getKills()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L32 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getplayerid": ".getPlayerId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L20 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getplayername": ".getPlayerName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L24 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getstreak": ".getStreak()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L40 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getupdatedat": ".getUpdatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L72 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_hunterstats": ".HunterStats()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L15 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setbeststreak": ".setBestStreak()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L52 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setbiggestclaim": ".setBiggestClaim()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L68 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setearned": ".setEarned()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L60 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setkills": ".setKills()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L36 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setplayername": ".setPlayerName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L28 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setstreak": ".setStreak()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L44 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setupdatedat": ".setUpdatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L76 | neighbors=[HunterStats]
+- "model_kit_kit_getcustompermission": ".getCustomPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L152 | neighbors=[Kit]
+- "model_kit_kit_getitems": ".getItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L64 | neighbors=[Kit]
+- "model_kit_kit_getname": ".getName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L39 | neighbors=[Kit]
 
 ## Instructions
 

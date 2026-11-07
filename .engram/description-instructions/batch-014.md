@@ -1,4 +1,4 @@
-# Node Description Batch 15 of 119
+# Node Description Batch 15 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_messagemanager_messagemanager_replaceprefixplaceholders": ".replacePrefixPlaceholders()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L653 | neighbors=[MessageManager, .getMessage(), .getMessageList(), .getMessageNoPrefix(), .getRawMessage(), .getRawMessageList()]
 - "util_messagemanager_messagemanager_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L260 | neighbors=[MessageManager, .broadcastMessage(), .sendCustomMessage(), .getMessage(), .getRawMessage(), .replacePlaceholders()]
 - "util_text_text": "Text" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L8 | neighbors=[Text.java, DecimalFormat, .color(), .money(), .placeholders(), .strip()]
 - "utils_playerutils_playerutils": "PlayerUtils" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L14 | neighbors=[PlayerUtils.java, .getAllInventoryContents(), .getUsedSlots(), .hasCooldownBypassPermission(), .hasOneTimeBypassPermission(), .isPlayerKitsAdmin()]
@@ -44,7 +45,6 @@ one-sentence description — no prose, no markdown fences.
 - "commands_ignorelistcommand": "IgnoreListCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreListCommand.java:L1 | neighbors=[BharatMCSocial, IgnoreListCommand, Player, SimpleCommand, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
 - "commands_linkcommand_linkcommand": "LinkCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LinkCommand.java:L16 | neighbors=[LinkCommand.java, BharatMCSocial, .execute(), .hasPermission(), .LinkCommand(), SimpleCommand]
 - "commands_mailcommand": "MailCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L1 | neighbors=[BharatMCSocial, MailCommand, Player, SimpleCommand, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
-- "commands_msgcommand": "MsgCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MsgCommand.java:L1 | neighbors=[BharatMCSocial, MsgCommand, Player, SimpleCommand, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
 - "commands_replycommand": "ReplyCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReplyCommand.java:L1 | neighbors=[BharatMCSocial, ReplyCommand, Player, SimpleCommand, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
 - "commands_socialcommand": "SocialCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/SocialCommand.java:L1 | neighbors=[BharatMCSocial, SocialCommand, Player, SimpleCommand, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
 - "commands_statuscommand": "StatusCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L1 | neighbors=[BharatMCSocial, StatusCommand, Player, SimpleCommand, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]

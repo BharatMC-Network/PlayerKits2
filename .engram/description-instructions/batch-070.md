@@ -1,4 +1,4 @@
-# Node Description Batch 71 of 119
+# Node Description Batch 71 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,7 +17,6 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "config_configmanager_configmanager_getredishost": ".getRedisHost()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L626 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getredispassword": ".getRedisPassword()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L634 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getredisport": ".getRedisPort()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L630 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getreminderintervals": ".getReminderIntervals()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L651 | neighbors=[ConfigManager]
@@ -57,6 +56,7 @@ one-sentence description — no prose, no markdown fences.
 - "config_pluginconfig_pluginconfig_getdouble": ".getDouble()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L93 | neighbors=[PluginConfig]
 - "config_pluginconfig_pluginconfig_material": ".material()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L52 | neighbors=[PluginConfig]
 - "config_pluginconfig_pluginconfig_money": ".money()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L101 | neighbors=[PluginConfig]
+- "config_pluginconfig_pluginconfig_placeholder": ".placeholder()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L121 | neighbors=[PluginConfig]
 
 ## Instructions
 

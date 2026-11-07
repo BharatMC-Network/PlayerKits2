@@ -1,4 +1,4 @@
-# Node Description Batch 72 of 119
+# Node Description Batch 72 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,7 +17,6 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "config_pluginconfig_pluginconfig_placeholder": ".placeholder()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L121 | neighbors=[PluginConfig]
 - "config_pluginconfig_pluginconfig_sound": ".sound()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L61 | neighbors=[PluginConfig]
 - "config_serverdetector_serverdetector_getserveraddress": ".getServerAddress()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ServerDetector.java:L135 | neighbors=[ServerDetector]
 - "config_serverdetector_serverdetector_isvalidservername": ".isValidServerName()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ServerDetector.java:L128 | neighbors=[ServerDetector]
@@ -57,6 +56,7 @@ one-sentence description — no prose, no markdown fences.
 - "config_socialconfig_socialconfig_getredispassword": ".getRedisPassword()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L208 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_getredispoolmax": ".getRedisPoolMax()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L214 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_getredispoolminidle": ".getRedisPoolMinIdle()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L215 | neighbors=[SocialConfig]
+- "config_socialconfig_socialconfig_getredisport": ".getRedisPort()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L207 | neighbors=[SocialConfig]
 
 ## Instructions
 

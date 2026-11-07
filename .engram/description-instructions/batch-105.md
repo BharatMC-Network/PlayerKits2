@@ -1,4 +1,4 @@
-# Node Description Batch 106 of 119
+# Node Description Batch 106 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -12,58 +12,51 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
-For an entity node (any other kind — e.g. a person, place, event, object),
-describe what the entity is and its role, grounded in its type, its
-relations (neighbors) and the provided citations/evidence — e.g.
-"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
-Ground entity descriptions in the citations/evidence when present; do not
-speculate beyond the context, so a node with no supporting context may be
-left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "tasks_inventoryupdatetaskmanager_inventoryupdatetaskmanager_start": ".start()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/InventoryUpdateTaskManager.java:L22 | neighbors=[InventoryUpdateTaskManager]
-- "tasks_playerdatasavetask_playerdatasavetask_end": ".end()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java:L15 | neighbors=[PlayerDataSaveTask]
-- "tasks_playerdatasavetask_playerdatasavetask_execute": ".execute()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java:L35 | neighbors=[PlayerDataSaveTask]
-- "tasks_playerdatasavetask_playerdatasavetask_playerdatasavetask": ".PlayerDataSaveTask()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java:L10 | neighbors=[PlayerDataSaveTask]
-- "tasks_playerdatasavetask_playerdatasavetask_start": ".start()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java:L19 | neighbors=[PlayerDataSaveTask]
-- "test_crypto_aeskeybob": "aesKeyBob" | kind=code-symbol | source=test_crypto.js:L41 | neighbors=[test_crypto.js]
-- "test_crypto_aeskeyjava": "aesKeyJava" | kind=code-symbol | source=test_crypto.js:L19 | neighbors=[test_crypto.js]
-- "test_crypto_alice": "alice" | kind=code-symbol | source=test_crypto.js:L4 | neighbors=[test_crypto.js]
-- "test_crypto_aliceshared": "aliceShared" | kind=code-symbol | source=test_crypto.js:L10 | neighbors=[test_crypto.js]
-- "test_crypto_bob": "bob" | kind=code-symbol | source=test_crypto.js:L5 | neighbors=[test_crypto.js]
-- "test_crypto_bobshared": "bobShared" | kind=code-symbol | source=test_crypto.js:L34 | neighbors=[test_crypto.js]
-- "test_crypto_cipher": "cipher" | kind=code-symbol | source=test_crypto.js:L23 | neighbors=[test_crypto.js]
-- "test_crypto_crypto": "crypto" | kind=code-symbol | source=test_crypto.js:L1 | neighbors=[test_crypto.js]
-- "test_crypto_ct": "ct" | kind=code-symbol | source=test_crypto.js:L24 | neighbors=[test_crypto.js]
-- "test_crypto_decipher": "decipher" | kind=code-symbol | source=test_crypto.js:L43 | neighbors=[test_crypto.js]
-- "test_crypto_decrypted": "decrypted" | kind=code-symbol | source=test_crypto.js:L45 | neighbors=[test_crypto.js]
-- "test_crypto_ecdhbob": "ecdhBob" | kind=code-symbol | source=test_crypto.js:L8 | neighbors=[test_crypto.js]
-- "test_crypto_iv": "iv" | kind=code-symbol | source=test_crypto.js:L22 | neighbors=[test_crypto.js]
-- "test_crypto_sha256": "sha256" | kind=code-symbol | source=test_crypto.js:L16 | neighbors=[test_crypto.js]
-- "test_crypto_sha256bob": "sha256Bob" | kind=code-symbol | source=test_crypto.js:L38 | neighbors=[test_crypto.js]
-- "test_crypto_tag": "tag" | kind=code-symbol | source=test_crypto.js:L26 | neighbors=[test_crypto.js]
-- "test_kdf_crypto": "crypto" | kind=code-symbol | source=test_kdf.js:L1 | neighbors=[test_kdf.js]
-- "test_math_crypto": "crypto" | kind=code-symbol | source=test_math.js:L1 | neighbors=[test_math.js]
-- "test_send_msg_axios": "axios" | kind=code-symbol | source=test_send_msg.js:L1 | neighbors=[test_send_msg.js]
-- "test_send_msg_testsend": "testSend()" | kind=code-symbol | source=test_send_msg.js:L3 | neighbors=[test_send_msg.js]
-- "test_xadd": "test_xadd.py" | kind=code-symbol | source=test_xadd.py:L1 | neighbors=[f95cf5d feat(social): shared redis conn…]
-- "tests_test_catalog_summary_line_endings_catalogsummarylineendingstest_test_committed_snapshot_matches_normalized_sources": ".test_committed_snapshot_matches_normalized_sources()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L51 | neighbors=[CatalogSummaryLineEndingsTest]
-- "tests_test_catalog_summary_line_endings_rationale_63": "Simulate a Windows checkout: the recorded hashes must still validate." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L63 | neighbors=[.test_crlf_checkout_produces_the_commit…]
-- "tests_test_core_data_quality_testchartstypographyandicons_test_natural_accessibility_queries_are_retrievable": ".test_natural_accessibility_queries_are_retrievable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L168 | neighbors=[TestChartsTypographyAndIcons]
-- "tests_test_core_testbm25corebehavior_test_bm25_cache_rebuilds_after_file_mtime_changes": ".test_bm25_cache_rebuilds_after_file_mtime_changes()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L72 | neighbors=[TestBm25CoreBehavior]
-- "tests_test_core_testbm25corebehavior_test_empty_documents_produce_no_scores_or_vocab": ".test_empty_documents_produce_no_scores_or_vocab()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L66 | neighbors=[TestBm25CoreBehavior]
-- "tests_test_core_testbm25corebehavior_test_search_uses_one_verified_rows_and_index_snapshot": ".test_search_uses_one_verified_rows_and_index_snapshot()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L87 | neighbors=[TestBm25CoreBehavior]
-- "tests_test_core_testdiagnosticscontracts_test_diagnostics_opt_in_is_additive_for_domain_search": ".test_diagnostics_opt_in_is_additive_for_domain_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L327 | neighbors=[TestDiagnosticsContracts]
-- "tests_test_core_testdiagnosticscontracts_test_diagnostics_opt_in_is_additive_for_stack_search": ".test_diagnostics_opt_in_is_additive_for_stack_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L335 | neighbors=[TestDiagnosticsContracts]
-- "tests_test_core_testdomaindetection_test_accessibility_keywords_route_to_ux": ".test_accessibility_keywords_route_to_ux()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L206 | neighbors=[TestDomainDetection]
-- "tests_test_core_testdomaindetection_test_ambiguous_query_returns_runner_up": ".test_ambiguous_query_returns_runner_up()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L209 | neighbors=[TestDomainDetection]
-- "tests_test_core_testdomaindetection_test_empty_query_falls_back_to_style": ".test_empty_query_falls_back_to_style()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L213 | neighbors=[TestDomainDetection]
-- "tests_test_core_testdomaindetection_test_every_router_term_is_searchable_or_has_a_corpus_rewrite": ".test_every_router_term_is_searchable_or_has_a_corpus_rewrite()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L239 | neighbors=[TestDomainDetection]
-- "tests_test_core_testdomaindetection_test_hash_only_routes_color_for_a_valid_hex_literal": ".test_hash_only_routes_color_for_a_valid_hex_literal()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L228 | neighbors=[TestDomainDetection]
-- "tests_test_core_testdomaindetection_test_native_drag_intent_beats_generic_react_token": ".test_native_drag_intent_beats_generic_react_token()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L236 | neighbors=[TestDomainDetection]
+- "tests_test_core_testsearchdomains_test_accessibility_query_hits_ux": ".test_accessibility_query_hits_ux()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L129 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_chart_output_keeps_legacy_grade_during_risk_migration": ".test_chart_output_keeps_legacy_grade_during_risk_migration()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L186 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_every_configured_domain_file_exists_and_is_searchable": ".test_every_configured_domain_file_exists_and_is_searchable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L180 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_every_stack_file_exists_and_is_searchable": ".test_every_stack_file_exists_and_is_searchable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L195 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_hard_negative_query_abstains_across_registered_domains_and_stacks": ".test_hard_negative_query_abstains_across_registered_domains_and_stacks()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L139 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_read_failure_is_not_reported_as_a_search_result": ".test_read_failure_is_not_reported_as_a_search_result()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L114 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_suggestions_never_repeat_the_input_or_offer_a_dead_first_retry": ".test_suggestions_never_repeat_the_input_or_offer_a_dead_first_retry()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L158 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_typo_suggestions_are_deterministic_and_retryable": ".test_typo_suggestions_are_deterministic_and_retryable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L148 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_ui_is_searchable_in_style_domain": ".test_ui_is_searchable_in_style_domain()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L125 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_unknown_programmatic_domain_keeps_legacy_style_fallback": ".test_unknown_programmatic_domain_keeps_legacy_style_fallback()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L168 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_unsupported_icon_library_abstains_instead_of_returning_other_library": ".test_unsupported_icon_library_abstains_instead_of_returning_other_library()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L174 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_zero_result_query_reports_suggestions_not_error": ".test_zero_result_query_reports_suggestions_not_error()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L133 | neighbors=[TestSearchDomains]
+- "tests_test_core_testtokenizer_test_boundary_safe_nav_normalization_preserves_existing_words": ".test_boundary_safe_nav_normalization_preserves_existing_words()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L50 | neighbors=[TestTokenizer]
+- "tests_test_core_testtokenizer_test_punctuation_and_uk_variants_normalize_to_canonical_tokens": ".test_punctuation_and_uk_variants_normalize_to_canonical_tokens()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L58 | neighbors=[TestTokenizer]
+- "tests_test_core_testtokenizer_test_short_domain_terms_are_kept": ".test_short_domain_terms_are_kept()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L32 | neighbors=[TestTokenizer]
+- "tests_test_core_testtokenizer_test_stopwords_removed": ".test_stopwords_removed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L39 | neighbors=[TestTokenizer]
+- "tests_test_core_testtokenizer_test_synonym_normalization": ".test_synonym_normalization()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L45 | neighbors=[TestTokenizer]
+- "tests_test_data_contracts_testgeneratedcatalogcontract_test_canonical_catalogs_and_provenance_are_release_ready": ".test_canonical_catalogs_and_provenance_are_release_ready()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L359 | neighbors=[TestGeneratedCatalogContract]
+- "tests_test_data_contracts_testlandingandstackcontract_test_dataset_provenance_scope_binds_real_rows_and_fields": ".test_dataset_provenance_scope_binds_real_rows_and_fields()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L328 | neighbors=[TestLandingAndStackContract]
+- "tests_test_data_contracts_testlandingandstackcontract_test_provenance_sidecar_has_stable_shape": ".test_provenance_sidecar_has_stable_shape()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L279 | neighbors=[TestLandingAndStackContract]
+- "tests_test_data_contracts_testlandingandstackcontract_test_stack_schema_is_additive_and_uniform": ".test_stack_schema_is_additive_and_uniform()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L270 | neighbors=[TestLandingAndStackContract]
+- "tests_test_data_contracts_testreasoningcontract_test_canonical_style_priority_is_not_limited_to_bm25_top_three": ".test_canonical_style_priority_is_not_limited_to_bm25_top_three()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L209 | neighbors=[TestReasoningContract]
+- "tests_test_data_contracts_testreasoningcontract_test_constraints_reach_domain_queries": ".test_constraints_reach_domain_queries()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L187 | neighbors=[TestReasoningContract]
+- "tests_test_data_contracts_testreasoningcontract_test_duplicate_semantic_reasoning_labels_fail_validation": ".test_duplicate_semantic_reasoning_labels_fail_validation()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L218 | neighbors=[TestReasoningContract]
+- "tests_test_data_contracts_testreasoningcontract_test_duplicate_unknown_keys_and_unknown_actions_fail_closed": ".test_duplicate_unknown_keys_and_unknown_actions_fail_closed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L107 | neighbors=[TestReasoningContract]
+- "tests_test_data_contracts_testreasoningcontract_test_must_have_and_explicit_signals_are_applied_and_reported": ".test_must_have_and_explicit_signals_are_applied_and_reported()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L119 | neighbors=[TestReasoningContract]
+- "tests_test_data_contracts_testreasoningcontract_test_style_aliases_have_one_exact_owner": ".test_style_aliases_have_one_exact_owner()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L248 | neighbors=[TestReasoningContract]
+- "tests_test_design_system_mode_testantipatterngating_test_dark_clause_dropped_others_kept": ".test_dark_clause_dropped_others_kept()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L127 | neighbors=[TestAntiPatternGating]
+- "tests_test_design_system_mode_testantipatterngating_test_empty_input": ".test_empty_input()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L140 | neighbors=[TestAntiPatternGating]
+- "tests_test_design_system_mode_testantipatterngating_test_light_mode_is_a_no_op": ".test_light_mode_is_a_no_op()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L132 | neighbors=[TestAntiPatternGating]
+- "tests_test_design_system_mode_testantipatterngating_test_unrelated_anti_patterns_survive_dark_mode": ".test_unrelated_anti_patterns_survive_dark_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L136 | neighbors=[TestAntiPatternGating]
+- "tests_test_design_system_mode_testendtoendcoherence_test_dark_query_does_not_advise_against_dark_mode": ".test_dark_query_does_not_advise_against_dark_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L185 | neighbors=[TestEndToEndCoherence]
+- "tests_test_design_system_mode_testendtoendcoherence_test_dark_query_foreground_is_lighter_than_background": ".test_dark_query_foreground_is_lighter_than_background()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L177 | neighbors=[TestEndToEndCoherence]
+- "tests_test_design_system_mode_testendtoendcoherence_test_dark_query_gets_a_dark_background": ".test_dark_query_gets_a_dark_background()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L149 | neighbors=[TestEndToEndCoherence]
+- "tests_test_design_system_mode_testendtoendcoherence_test_generator_exports_every_semantic_foreground_pair": ".test_generator_exports_every_semantic_foreground_pair()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L157 | neighbors=[TestEndToEndCoherence]
+- "tests_test_design_system_mode_testendtoendcoherence_test_light_query_keeps_a_light_background": ".test_light_query_keeps_a_light_background()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L189 | neighbors=[TestEndToEndCoherence]
+- "tests_test_design_system_mode_testlightresultoutputcoherence_setupclass": ".setUpClass()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L200 | neighbors=[TestLightResultOutputCoherence]
+- "tests_test_design_system_mode_testlightresultoutputcoherence_test_ascii_box_lines_never_overflow_the_border": ".test_ascii_box_lines_never_overflow_the_border()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L215 | neighbors=[TestLightResultOutputCoherence]
+- "tests_test_design_system_mode_testlightresultoutputcoherence_test_dark_support_is_qualified_when_the_product_avoids_dark_mode": ".test_dark_support_is_qualified_when_the_product_avoids_dark_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L203 | neighbors=[TestLightResultOutputCoherence]
+- "tests_test_design_system_mode_testlightresultoutputcoherence_test_labels_unchanged_when_dark_mode_is_not_avoided": ".test_labels_unchanged_when_dark_mode_is_not_avoided()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L210 | neighbors=[TestLightResultOutputCoherence]
 
 ## Instructions
 

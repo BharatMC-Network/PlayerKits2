@@ -1,4 +1,4 @@
-# Node Description Batch 68 of 119
+# Node Description Batch 68 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,21 +17,20 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "check_stream": "check_stream.py" | kind=code-symbol | source=check_stream.py:L1 | neighbors=[f95cf5d feat(social): shared redis conn…]
-- "check_velocity_keys_main": "main()" | kind=code-symbol | source=check_velocity_keys.js:L4 | neighbors=[check_velocity_keys.js]
-- "check_velocity_keys_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_velocity_keys.js:L1 | neighbors=[check_velocity_keys.js]
-- "check_velocity_keys_ssh": "ssh" | kind=code-symbol | source=check_velocity_keys.js:L2 | neighbors=[check_velocity_keys.js]
-- "check_vps_db_main": "main()" | kind=code-symbol | source=check_vps_db.js:L4 | neighbors=[check_vps_db.js]
-- "check_vps_db_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_vps_db.js:L1 | neighbors=[check_vps_db.js]
-- "check_vps_db_ssh": "ssh" | kind=code-symbol | source=check_vps_db.js:L2 | neighbors=[check_vps_db.js]
-- "check_vps_jvms_main": "main()" | kind=code-symbol | source=check_vps_jvms.js:L4 | neighbors=[check_vps_jvms.js]
-- "check_vps_jvms_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_vps_jvms.js:L1 | neighbors=[check_vps_jvms.js]
-- "check_vps_jvms_ssh": "ssh" | kind=code-symbol | source=check_vps_jvms.js:L2 | neighbors=[check_vps_jvms.js]
-- "check_vps_social_runtime": "check_vps_social_runtime.py" | kind=code-symbol | source=check_vps_social_runtime.py:L1 | neighbors=[f95cf5d feat(social): shared redis conn…]
-- "check_vps_tools_main": "main()" | kind=code-symbol | source=check_vps_tools.js:L4 | neighbors=[check_vps_tools.js]
-- "check_vps_tools_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_vps_tools.js:L1 | neighbors=[check_vps_tools.js]
-- "check_vps_tools_ssh": "ssh" | kind=code-symbol | source=check_vps_tools.js:L2 | neighbors=[check_vps_tools.js]
-- "check_xinfo_groups": "check_xinfo_groups.py" | kind=code-symbol | source=check_xinfo_groups.py:L1 | neighbors=[f95cf5d feat(social): shared redis conn…]
+- "bounty_bmcbountyplugin_bmcbountyplugin_configs": ".configs()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L129 | neighbors=[BmcBountyPlugin]
+- "bounty_bmcbountyplugin_bmcbountyplugin_database": ".database()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L133 | neighbors=[BmcBountyPlugin]
+- "bounty_bmcbountyplugin_bmcbountyplugin_databaseexecutor": ".databaseExecutor()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L137 | neighbors=[BmcBountyPlugin]
+- "bounty_bmcbountyplugin_bmcbountyplugin_economy": ".economy()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L149 | neighbors=[BmcBountyPlugin]
+- "bounty_bmcbountyplugin_bmcbountyplugin_ondisable": ".onDisable()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L77 | neighbors=[BmcBountyPlugin]
+- "bounty_bmcbountyplugin_bmcbountyplugin_reloadall": ".reloadAll()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L94 | neighbors=[BmcBountyPlugin]
+- "bounty_bmcbountyplugin_bmcbountyplugin_trackingservice": ".trackingService()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L145 | neighbors=[BmcBountyPlugin]
+- "broadcast_broadcastmanager_broadcastmanager_getactiveevents": ".getActiveEvents()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L60 | neighbors=[BroadcastManager]
+- "broadcast_broadcastmanager_broadcastmanager_loadeventsfromfile": ".loadEventsFromFile()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L82 | neighbors=[BroadcastManager]
+- "broadcast_broadcastmanager_broadcastmanager_sendeventtoplayer": ".sendEventToPlayer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L261 | neighbors=[BroadcastManager]
+- "broadcast_broadcastmanager_broadcastmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L110 | neighbors=[BroadcastManager]
+- "broadcast_broadcastmanager_cachedevent_cachedevent": ".CachedEvent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L38 | neighbors=[CachedEvent]
+- "broadcastmanager": "BroadcastManager" | kind=code-symbol | neighbors=[BharatSync]
+- "bukkittask": "BukkitTask" | kind=code-symbol | neighbors=[BukkitSchedulerImpl.java]
 - "cidrrange": "CidrRange" | kind=code-symbol | neighbors=[AntiVpnManager]
 - "cluster_clustercoordinator_clustercoordinator_acquirelease": ".acquireLease()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L48 | neighbors=[ClusterCoordinator]
 - "cluster_clustercoordinator_clustercoordinator_broadcastdisconnect": ".broadcastDisconnect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L185 | neighbors=[ClusterCoordinator]
@@ -57,6 +56,7 @@ one-sentence description — no prose, no markdown fences.
 - "commands_bmccommand_bmccommand_bmccommand": ".BMCCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L33 | neighbors=[BMCCommand]
 - "commands_bmcvcommand_bmcvcommand_bmcvcommand": ".BMCVCommand()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L29 | neighbors=[BMCVCommand]
 - "commands_bmcvelocitycommand_bmcvelocitycommand_bmcvelocitycommand": ".BMCVelocityCommand()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVelocityCommand.java:L21 | neighbors=[BMCVelocityCommand]
+- "commands_bmcvelocitycommand_bmcvelocitycommand_createcommand": ".createCommand()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVelocityCommand.java:L29 | neighbors=[BMCVelocityCommand]
 
 ## Instructions
 

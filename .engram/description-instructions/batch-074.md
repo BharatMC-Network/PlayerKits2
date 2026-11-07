@@ -1,4 +1,4 @@
-# Node Description Batch 75 of 119
+# Node Description Batch 75 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -12,13 +12,6 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
-For an entity node (any other kind — e.g. a person, place, event, object),
-describe what the entity is and its role, grounded in its type, its
-relations (neighbors) and the provided citations/evidence — e.g.
-"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
-Ground entity descriptions in the citations/evidence when present; do not
-speculate beyond the context, so a node with no supporting context may be
-left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
@@ -33,20 +26,12 @@ one-sentence description — no prose, no markdown fences.
 - "dependencies_metrics_simplepie_simplepie": ".SimplePie()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L699 | neighbors=[SimplePie]
 - "dependencies_metrics_singlelinechart_singlelinechart": ".SingleLineChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L479 | neighbors=[SingleLineChart]
 - "dependencymanager": "DependencyManager" | kind=code-symbol | neighbors=[PlayerKits2]
-- "deploy_backend_stream_main": "main()" | kind=code-symbol | source=deploy_backend_stream.js:L4 | neighbors=[deploy_backend_stream.js]
-- "deploy_backend_stream_nodessh": "{ NodeSSH }" | kind=code-symbol | source=deploy_backend_stream.js:L1 | neighbors=[deploy_backend_stream.js]
-- "deploy_backend_stream_ssh": "ssh" | kind=code-symbol | source=deploy_backend_stream.js:L2 | neighbors=[deploy_backend_stream.js]
-- "deploy_fixes_fs": "fs" | kind=code-symbol | source=deploy_fixes.js:L2 | neighbors=[deploy_fixes.js]
-- "deploy_fixes_main": "main()" | kind=code-symbol | source=deploy_fixes.js:L5 | neighbors=[deploy_fixes.js]
-- "deploy_fixes_nodessh": "{ NodeSSH }" | kind=code-symbol | source=deploy_fixes.js:L1 | neighbors=[deploy_fixes.js]
-- "deploy_fixes_ssh": "ssh" | kind=code-symbol | source=deploy_fixes.js:L3 | neighbors=[deploy_fixes.js]
 - "diagnosticdisconnectlistener": "DiagnosticDisconnectListener" | kind=code-symbol | neighbors=[BharatLogin]
 - "discord_bot_index_client": "client" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L6 | neighbors=[index.js]
 - "discord_bot_index_client_gatewayintentbits_actionrowbuilder_buttonbuilder_buttonstyle": "{ Client, GatewayIntentBits, ActionRowBuilder, ButtonBuilder, ButtonStyle }" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L1 | neighbors=[index.js]
 - "discord_bot_index_config": "config" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L3 | neighbors=[index.js]
 - "discord_bot_index_redis": "Redis" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L2 | neighbors=[index.js]
 - "discord_bot_index_sub": "sub" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L14 | neighbors=[index.js]
-- "docref_rfc_5903": "RFC-5903" | kind=entity | source=test_kdf.js:L6 | neighbors=[test_kdf.js]
 - "donation_donationmanager_donationmanager_donationmanager": ".DonationManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/donation/DonationManager.java:L19 | neighbors=[DonationManager]
 - "economy_economyhook_economyhook_deposit": ".deposit()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/economy/EconomyHook.java:L68 | neighbors=[EconomyHook]
 - "economy_economyhook_economyhook_economyhook": ".EconomyHook()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/economy/EconomyHook.java:L18 | neighbors=[EconomyHook]
@@ -64,6 +49,14 @@ one-sentence description — no prose, no markdown fences.
 - "edit_inventoryeditmanager_inventoryeditmanager_getinventoryeditkititemsmanager": ".getInventoryEditKitItemsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L58 | neighbors=[InventoryEditManager]
 - "edit_inventoryeditmanager_inventoryeditmanager_getinventoryeditpositionmanager": ".getInventoryEditPositionManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L62 | neighbors=[InventoryEditManager]
 - "edit_inventoryeditmanager_inventoryeditmanager_getinventoryplayer": ".getInventoryPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L41 | neighbors=[InventoryEditManager]
+- "edit_inventoryeditmanager_inventoryeditmanager_getplayers": ".getPlayers()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L66 | neighbors=[InventoryEditManager]
+- "edit_inventoryeditmanager_inventoryeditmanager_inventoryeditmanager": ".InventoryEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L31 | neighbors=[InventoryEditManager]
+- "edit_inventoryeditpositionmanager_inventoryeditpositionmanager_inventoryeditpositionmanager": ".InventoryEditPositionManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditPositionManager.java:L32 | neighbors=[InventoryEditPositionManager]
+- "edit_inventoryeditrequirementsmanager_inventoryeditrequirementsmanager_inventoryeditrequirementsmanager": ".InventoryEditRequirementsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditRequirementsManager.java:L23 | neighbors=[InventoryEditRequirementsManager]
+- "embedded_embeddedauthchannelinitializer_embeddedauthchannelinitializer_embeddedauthchannelinitializer": ".EmbeddedAuthChannelInitializer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthChannelInitializer.java:L36 | neighbors=[EmbeddedAuthChannelInitializer]
+- "embedded_embeddedauthchannelinitializer_embeddedauthchannelinitializer_initchannel": ".initChannel()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthChannelInitializer.java:L40 | neighbors=[EmbeddedAuthChannelInitializer]
+- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_attachsession": ".attachSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L80 | neighbors=[EmbeddedAuthCoordinator]
+- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_embeddedauthcoordinator": ".EmbeddedAuthCoordinator()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L57 | neighbors=[EmbeddedAuthCoordinator]
 
 ## Instructions
 

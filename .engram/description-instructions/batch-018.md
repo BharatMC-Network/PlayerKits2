@@ -1,4 +1,4 @@
-# Node Description Batch 19 of 119
+# Node Description Batch 19 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_openinventory": ".openInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L31 | neighbors=[InventoryEditActionsEditManager, .alternateCountAsItem(), .alternateExecutionBeforeGivingItems(), .clickInventory(), .editAction()]
 - "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_openinventory": ".openInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L32 | neighbors=[InventoryEditActionsManager, .addAction(), .clickInventory(), .getKitActionsFromType(), .removeAction()]
 - "embedded_embeddedauthchannelinitializer_embeddedauthchannelinitializer": "EmbeddedAuthChannelInitializer" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthChannelInitializer.java:L32 | neighbors=[EmbeddedAuthChannelInitializer.java, ChannelInitializer, .EmbeddedAuthChannelInitializer(), .initChannel(), EmbeddedAuthServer]
 - "embedded_embeddedauthcoordinator_embeddedauthcoordinator_cancelauthtimeout": ".cancelAuthTimeout()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L541 | neighbors=[EmbeddedAuthCoordinator, .cleanup(), .cleanupWaiting(), .onPlayReady(), .transitionToWaiting()]
@@ -54,9 +55,8 @@ one-sentence description — no prose, no markdown fences.
 - "listeners_otherlistener": "OtherListener.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/OtherListener.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Listener, OtherListener, Player, e77f6ba Permanent backup of BharatMC V5…]
 - "location": "Location" | kind=code-symbol | neighbors=[DatabaseManager.java, PlayerListener.java, PinataConfigManager.java, PinataManager.java, TrackingService.java]
 - "login_bharatlogin_bharatlogin_applygraceperiodifeligible": ".applyGracePeriodIfEligible()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1598 | neighbors=[BharatLogin, .debug(), .findServer(), .getMap(), .onServerPreConnect()]
-- "login_bharatlogin_bharatlogin_cancelexternallimbotimeout": ".cancelExternalLimboTimeout()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2006 | neighbors=[BharatLogin, .onKickedFromServer(), .onPlayerDisconnect(), .onServerConnected(), .startExternalLimboAuthPrompt()]
-- "login_bharatlogin_bharatlogin_checkalreadyonline": ".checkAlreadyOnline()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2294 | neighbors=[BharatLogin, .debug(), .getPlayer(), .getProxyId(), .doPreLogin()]
-- "login_bharatlogin_bharatlogin_findauthfallbackserver": ".findAuthFallbackServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2246 | neighbors=[BharatLogin, .findServer(), .getAuthFallbackServers(), .isAuthFallbackEnabled(), .isServerOnline()]
+- "login_bharatlogin_bharatlogin_cancelexternallimbotimeout": ".cancelExternalLimboTimeout()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1997 | neighbors=[BharatLogin, .onKickedFromServer(), .onPlayerDisconnect(), .onServerConnected(), .startExternalLimboAuthPrompt()]
+- "login_bharatlogin_bharatlogin_checkalreadyonline": ".checkAlreadyOnline()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2285 | neighbors=[BharatLogin, .debug(), .getPlayer(), .getProxyId(), .doPreLogin()]
 
 ## Instructions
 

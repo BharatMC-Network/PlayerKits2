@@ -1,4 +1,4 @@
-# Node Description Batch 24 of 119
+# Node Description Batch 24 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,11 +17,6 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "database_redismanager_redismanager_getowner": ".getOwner()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L479 | neighbors=[RedisManager, parse(), .isClosed(), .withCommands()]
-- "database_redismanager_redismanager_getsessiondata": ".getSessionData()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L357 | neighbors=[RedisManager, .withCommands(), .getSessionIp(), .validateSession()]
-- "database_redismanager_redismanager_setwithfallback": ".setWithFallback()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L213 | neighbors=[RedisManager, .markTotpCodeUsed(), .saveGracePeriod(), .isClosed()]
-- "debuglogger": "DebugLogger" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync, BharatSyncVelocity.java, BharatSyncVelocity]
-- "decimalformat": "DecimalFormat" | kind=code-symbol | neighbors=[PluginConfig.java, PluginConfig, Text.java, Text]
 - "dependencies_metrics_advancedbarchart": "AdvancedBarChart" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L539 | neighbors=[Metrics.java, .AdvancedBarChart(), .getChartData(), CustomChart]
 - "dependencies_metrics_advancedpie": "AdvancedPie" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L649 | neighbors=[Metrics.java, .AdvancedPie(), .getChartData(), CustomChart]
 - "dependencies_metrics_customchart_getrequestjsonobject": ".getRequestJsonObject()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L446 | neighbors=[CustomChart, .appendField(), .build(), .submitData()]
@@ -33,7 +28,6 @@ one-sentence description — no prose, no markdown fences.
 - "dependencies_metrics_simplebarchart": "SimpleBarChart" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L579 | neighbors=[Metrics.java, CustomChart, .getChartData(), .SimpleBarChart()]
 - "dependencies_metrics_simplepie": "SimplePie" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L689 | neighbors=[Metrics.java, CustomChart, .getChartData(), .SimplePie()]
 - "dependencies_metrics_singlelinechart": "SingleLineChart" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L469 | neighbors=[Metrics.java, CustomChart, .getChartData(), .SingleLineChart()]
-- "deploy_backend_stream": "deploy_backend_stream.js" | kind=code-symbol | source=deploy_backend_stream.js:L1 | neighbors=[f95cf5d feat(social): shared redis conn…, main(), { NodeSSH }, ssh]
 - "economyhook": "EconomyHook" | kind=code-symbol | neighbors=[CoinFlipPlugin.java, CoinFlipPlugin, CoinFlipManager.java, CoinFlipManager]
 - "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_clickeditaction": ".clickEditAction()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L144 | neighbors=[InventoryEditActionsEditManager, .getActionSlot(), .getType(), .clickInventory()]
 - "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_clickinventory": ".clickInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L133 | neighbors=[InventoryEditActionsManager, .clickAddAction(), .openInventory(), .removeAction()]
@@ -52,11 +46,17 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthsession_embeddedauthsession_handlehandshake": ".handleHandshake()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L436 | neighbors=[EmbeddedAuthSession, .channelRead(), .advanceState(), .getProtocolVersion()]
 - "embedded_embeddedauthsession_embeddedauthsession_handleloginacknowledged": ".handleLoginAcknowledged()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L592 | neighbors=[EmbeddedAuthSession, .channelRead(), .advanceState(), .sendConfigurationData()]
 - "embedded_embeddedauthsession_embeddedauthsession_handleloginstart": ".handleLoginStart()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L483 | neighbors=[EmbeddedAuthSession, .channelRead(), .getUsername(), .handleLoginStartDirect()]
-- "embedded_embeddedauthsession_embeddedauthsession_readvarint": ".readVarInt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L1214 | neighbors=[EmbeddedAuthSession, .enterPlay(), .handleLoginPluginResponseDirect(), .readString()]
+- "embedded_embeddedauthsession_embeddedauthsession_readvarint": ".readVarInt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L1217 | neighbors=[EmbeddedAuthSession, .enterPlay(), .handleLoginPluginResponseDirect(), .readString()]
 - "embedded_minecraftframedecoder_minecraftframedecoder": "MinecraftFrameDecoder" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/MinecraftFrameDecoder.java:L10 | neighbors=[MinecraftFrameDecoder.java, ByteToMessageDecoder, .decode(), .readVarInt()]
 - "embedded_minecraftframeencoder_minecraftframeencoder": "MinecraftFrameEncoder" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/MinecraftFrameEncoder.java:L10 | neighbors=[MinecraftFrameEncoder.java, .encode(), .writeVarInt(), MessageToByteEncoder]
 - "embedded_packetwriter_packetwriter_writevarint": ".writeVarInt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L27 | neighbors=[PacketWriter, .PacketWriter(), .writeString(), .writeByte()]
 - "embeddedauthserver": "EmbeddedAuthServer" | kind=code-symbol | neighbors=[EmbeddedAuthChannelInitializer, EmbeddedAuthCoordinator, EmbeddedAuthSession, BharatLogin]
+- "events_playerauthsuccessevent": "PlayerAuthSuccessEvent.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerAuthSuccessEvent.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PlayerAuthSuccessEvent, Player, e77f6ba Permanent backup of BharatMC V5…]
+- "events_playerauthsuccessevent_playerauthsuccessevent": "PlayerAuthSuccessEvent" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerAuthSuccessEvent.java:L9 | neighbors=[PlayerAuthSuccessEvent.java, .getPlayer(), .PlayerAuthSuccessEvent(), Player]
+- "events_playerlogoutevent": "PlayerLogoutEvent.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerLogoutEvent.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PlayerLogoutEvent, Player, e77f6ba Permanent backup of BharatMC V5…]
+- "events_playerlogoutevent_playerlogoutevent": "PlayerLogoutEvent" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerLogoutEvent.java:L8 | neighbors=[PlayerLogoutEvent.java, .getPlayer(), .PlayerLogoutEvent(), Player]
+- "events_playerregisterevent": "PlayerRegisterEvent.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerRegisterEvent.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PlayerRegisterEvent, Player, e77f6ba Permanent backup of BharatMC V5…]
+- "events_playerregisterevent_playerregisterevent": "PlayerRegisterEvent" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/events/PlayerRegisterEvent.java:L8 | neighbors=[PlayerRegisterEvent.java, .getPlayer(), .PlayerRegisterEvent(), Player]
 
 ## Instructions
 

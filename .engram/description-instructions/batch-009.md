@@ -1,4 +1,4 @@
-# Node Description Batch 10 of 119
+# Node Description Batch 10 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -40,7 +40,7 @@ one-sentence description — no prose, no markdown fences.
 - "login_bharatlogin_bharatlogin_isplayerinlimbo": ".isPlayerInLimbo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1465 | neighbors=[BharatLogin, .getLimboServerName(), .getPlayer(), .isAuthenticated(), .onChat(), .onCommandExecute()]
 - "managers_friendmanager_friendmanager": "FriendManager" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/FriendManager.java:L12 | neighbors=[FriendManager.java, Cache, JsonArray, Logger, .FriendManager(), .getFriendCount()]
 - "managers_kititemmanager_kititemmanager": "KitItemManager" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitItemManager.java:L26 | neighbors=[KitItemManager.java, .createItemFromKitItem(), .createKitItemFromItemStack(), .getKitItemFromConfig(), .getKitItemFromV1Config(), .KitItemManager()]
-- "managers_playercachemanager_playercachemanager": "PlayerCacheManager" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/PlayerCacheManager.java:L19 | neighbors=[PlayerCacheManager.java, BharatMCSocial, Logger, .getSuggestions(), .PlayerCacheManager(), .startTask()]
+- "managers_playercachemanager": "PlayerCacheManager.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/PlayerCacheManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, efb57cb feat(social): tier-prioritized …, BharatMCSocial, Logger, PlayerCacheManager, Player]
 - "mcp_command_npx": "npx" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[context7, filesystem, github, memory-bank, playwright, postgres]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getcacheduration": ".getCacheDuration()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L28 | neighbors=[ComprehensivePlaceholderExpansion, .getCachedData(), .getGlobalVotes(), .getPlayerBalance(), .getPlayerPackages(), .getPlayerVotes()]
 - "protocol_config1202protocoladapter": "Config1202ProtocolAdapter.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1202ProtocolAdapter.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ByteBuf, Config1202ProtocolAdapter, ProtocolVersion, 5b9f34e Fix ItemFrame entity IDs, metad…, 89322c9 fix(core): migrate to native pr…]

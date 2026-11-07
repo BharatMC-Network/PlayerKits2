@@ -1,4 +1,4 @@
-# Node Description Batch 8 of 119
+# Node Description Batch 8 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,9 +24,11 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "messagemanager": "MessageManager" | kind=code-symbol | neighbors=[BMCVCommand.java, BMCVCommand, VoteCommand.java, BackendMessageSender.java, BackendMessageSender, VelocityMessageSender.java]
 - "placeholders_legacyplaceholderexpansion_legacyplaceholderexpansion": "LegacyPlaceholderExpansion" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/LegacyPlaceholderExpansion.java:L7 | neighbors=[LegacyPlaceholderExpansion.java, BharatSync, ComprehensivePlaceholderExpansion, PlaceholderExpansion, .getAuthor(), .getIdentifier()]
 - "placeholders_placeholdermanager": "PlaceholderManager.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ApiException, BharatSync, BMCCoinApiClient, JsonObject, CachedData]
 - "protocol_modern1212protocoladapter": "Modern1212ProtocolAdapter.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern1212ProtocolAdapter.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, f95cf5d feat(social): shared redis conn…, ByteBuf, Modern1212ProtocolAdapter, ProtocolVersion, 5b9f34e Fix ItemFrame entity IDs, metad…]
+- "redis_socialredismanager": "SocialRedisManager.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, cb11ae4 feat(social): sync web online p…, f95cf5d feat(social): shared redis conn…, Logger, SocialRedisManager, SocialConfig]
 - "registeredserver": "RegisteredServer" | kind=code-symbol | neighbors=[AuthCommand.java, ServerDetector.java, EmbeddedAuthCoordinator.java, GlistCommand.java, CommandJobManager.java, VelocityMessageSender.java]
 - "scripts_core_search_csv_detailed": "_search_csv_detailed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L414 | neighbors=[core.py, Calibrated search returning results, in…, search(), _search_csv(), .score(), _get_bm25()]
 - "scripts_core_search_stack": "search_stack()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L951 | neighbors=[core.py, Search stack-specific guidelines, _exact_match_diagnostic(), _exact_stack_identifier(), _legacy_successor_guidance(), _load_rows_or_empty()]
@@ -40,7 +42,6 @@ one-sentence description — no prose, no markdown fences.
 - "api_bharatmcapiimpl": "BharatMCAPIImpl.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/BharatMCAPIImpl.java:L1 | neighbors=[BharatMCAPIImpl, BharatSync, BMCCoinApiClient, JavaPlugin, JsonObject, Player]
 - "api_bharatmcapiimpl_bharatmcapiimpl": "BharatMCAPIImpl" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/BharatMCAPIImpl.java:L13 | neighbors=[BharatMCAPIImpl.java, .BharatMCAPIImpl(), .checkAccess(), .executeTransaction(), .getBalance(), .giveCoins()]
 - "api_expansionplayerkits_expansionplayerkits": "ExpansionPlayerKits" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L7 | neighbors=[ExpansionPlayerKits.java, .canRegister(), .ExpansionPlayerKits(), .getAuthor(), .getIdentifier(), .getVersion()]
-- "api_socialapiclient_socialapiclient_get": ".get()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L325 | neighbors=[SocialApiClient, .fetchPublicKeys(), .signRequest(), .getAllPlayerNames(), .getBlockList(), .getFriendList()]
 - "bharatcore": "BharatCore" | kind=code-symbol | neighbors=[BmcBountyPlugin.java, ReportCommand.java, ReportCommand, ExcellentCratesHook.java, ExcellentCratesHook, PinataConfigManager.java]
 - "bmccoinapiclient": "BMCCoinApiClient" | kind=code-symbol | neighbors=[BharatMCAPIImpl.java, BharatMCAPIImpl, BMCCommand.java, BMCCommand, PlayerJoinListener.java, PlayerJoinListener]
 - "coinflip_coinflipplugin": "CoinFlipPlugin.java" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/CoinFlipPlugin.java:L1 | neighbors=[CoinFlipPlugin, CoinFlipApi, CoinFlipManager, EconomyHook, GuiManager, JavaPlugin]
@@ -63,7 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "http_bmccoinapiclient": "BMCCoinApiClient.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/BMCCoinApiClient.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ApiException, ConfigManager, Gson, BMCCoinApiClient, HttpClient]
 - "internal_givekitinstructions_givekitinstructions": "GiveKitInstructions" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GiveKitInstructions.java:L3 | neighbors=[GiveKitInstructions.java, .GiveKitInstructions(), .isFromCommand(), .isIgnorePermission(), .isIgnoreRequirements(), .isRequirementsSatisfied()]
 - "internal_playerkitsmessageresult_playerkitsmessageresult": "PlayerKitsMessageResult" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/PlayerKitsMessageResult.java:L3 | neighbors=[PlayerKitsMessageResult.java, .error(), .getMessage(), .isError(), .isProceedToBuy(), .PlayerKitsMessageResult()]
-- "jobs_orderinfo_orderinfo": "OrderInfo" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L10 | neighbors=[OrderInfo.java, CommandJob, .getAmount(), .getCommands(), .getItemsDisplay(), .getOrderId()]
 
 ## Instructions
 

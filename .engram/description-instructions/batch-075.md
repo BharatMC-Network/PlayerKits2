@@ -1,4 +1,4 @@
-# Node Description Batch 76 of 119
+# Node Description Batch 76 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,14 +17,6 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "edit_inventoryeditmanager_inventoryeditmanager_getplayers": ".getPlayers()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L66 | neighbors=[InventoryEditManager]
-- "edit_inventoryeditmanager_inventoryeditmanager_inventoryeditmanager": ".InventoryEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L31 | neighbors=[InventoryEditManager]
-- "edit_inventoryeditpositionmanager_inventoryeditpositionmanager_inventoryeditpositionmanager": ".InventoryEditPositionManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditPositionManager.java:L32 | neighbors=[InventoryEditPositionManager]
-- "edit_inventoryeditrequirementsmanager_inventoryeditrequirementsmanager_inventoryeditrequirementsmanager": ".InventoryEditRequirementsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditRequirementsManager.java:L23 | neighbors=[InventoryEditRequirementsManager]
-- "embedded_embeddedauthchannelinitializer_embeddedauthchannelinitializer_embeddedauthchannelinitializer": ".EmbeddedAuthChannelInitializer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthChannelInitializer.java:L36 | neighbors=[EmbeddedAuthChannelInitializer]
-- "embedded_embeddedauthchannelinitializer_embeddedauthchannelinitializer_initchannel": ".initChannel()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthChannelInitializer.java:L40 | neighbors=[EmbeddedAuthChannelInitializer]
-- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_attachsession": ".attachSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L80 | neighbors=[EmbeddedAuthCoordinator]
-- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_embeddedauthcoordinator": ".EmbeddedAuthCoordinator()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L57 | neighbors=[EmbeddedAuthCoordinator]
 - "embedded_embeddedauthcoordinator_embeddedauthcoordinator_getlifecyclestate": ".getLifecycleState()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L333 | neighbors=[EmbeddedAuthCoordinator]
 - "embedded_embeddedauthcoordinator_embeddedauthcoordinator_getplugin": ".getPlugin()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L62 | neighbors=[EmbeddedAuthCoordinator]
 - "embedded_embeddedauthcoordinator_embeddedauthcoordinator_getsession": ".getSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L128 | neighbors=[EmbeddedAuthCoordinator]
@@ -57,6 +49,14 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthsession_embeddedauthsession_setcachedauthdetails": ".setCachedAuthDetails()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L146 | neighbors=[EmbeddedAuthSession]
 - "embedded_embeddedauthsession_embeddedauthsession_setcachedhas2fa": ".setCachedHas2fa()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L145 | neighbors=[EmbeddedAuthSession]
 - "embedded_embeddedauthsession_embeddedauthsession_setcachedregistered": ".setCachedRegistered()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L143 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_updatepresentation": ".updatePresentation()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L1209 | neighbors=[EmbeddedAuthSession]
+- "embedded_packetreader_packetreader_getbuf": ".getBuf()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L17 | neighbors=[PacketReader]
+- "embedded_packetreader_packetreader_packetreader": ".PacketReader()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L13 | neighbors=[PacketReader]
+- "embedded_packetreader_packetreader_readboolean": ".readBoolean()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L64 | neighbors=[PacketReader]
+- "embedded_packetreader_packetreader_readfloat": ".readFloat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L60 | neighbors=[PacketReader]
+- "embedded_packetreader_packetreader_readint": ".readInt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L52 | neighbors=[PacketReader]
+- "embedded_packetreader_packetreader_readremainingbytes": ".readRemainingBytes()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L72 | neighbors=[PacketReader]
+- "embedded_packetreader_packetreader_readunsignedshort": ".readUnsignedShort()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L48 | neighbors=[PacketReader]
 
 ## Instructions
 

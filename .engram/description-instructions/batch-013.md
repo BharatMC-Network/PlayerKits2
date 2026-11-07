@@ -1,4 +1,4 @@
-# Node Description Batch 14 of 119
+# Node Description Batch 14 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "jobs_commandjobmanager_offlineplayerjob": "OfflinePlayerJob" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1015 | neighbors=[CommandJobManager.java, CommandJob, .getJob(), .getQueuedTime(), .getRetryCount(), .incrementRetry()]
+- "kitinventory": "KitInventory" | kind=code-symbol | neighbors=[MainCommand.java, InventoryConfigManager.java, InventoryEditPositionManager.java, InventoryManager.java, InventoryManager, KitsManager.java]
 - "listener_combatlistener": "CombatListener.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/CombatListener.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BmcBountyPlugin, Listener, CombatListener, Player, 85d4ed9 Add Data Import/Export feature]
 - "listener_playerlistener": "PlayerListener.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/PlayerListener.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BmcBountyPlugin, Listener, PlayerListener, Player, Scheduler]
 - "listeners_inventoryeditlistener_inventoryeditlistener": "InventoryEditListener" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/InventoryEditListener.java:L18 | neighbors=[InventoryEditListener.java, Listener, .clickInventory(), .closeInventory(), .InventoryEditListener(), .onChat()]
@@ -38,7 +40,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_legacyprotocoladapter": "LegacyProtocolAdapter.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ByteBuf, LegacyProtocolAdapter, ProtocolVersion, b420254 Fix 1.21.11 Auth-Limbo visual p…, c3dabcb fix(protocol): remove redundant…]
 - "protocol_presentationpacketbuilder_presentationpacketbuilder": "PresentationPacketBuilder" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PresentationPacketBuilder.java:L10 | neighbors=[PresentationPacketBuilder.java, .createItemFrameMetadataPacket(), .createItemFrameSpawnPacket(), .createMapDataPacket(), .getFilledMapItemId(), .getMapIdComponentType()]
 - "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest": "ProtocolCompatibilityInspectionTest" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L16 | neighbors=[ProtocolCompatibilityInspectionTest.java, .inspect113PacketMappings(), .supportedVersions(), .testModern1212PacketIdIntegrity(), .testPacket(), .testPlayPacketsAgainstVelocityDecoder()]
-- "redis_socialstreamconsumer": "SocialStreamConsumer.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, f95cf5d feat(social): shared redis conn…, Logger, SocialStreamConsumer, SocialConfig, 57f7de0 Phase 2A: BharatMCSocial - Lett…]
 - "routing_externallimboroutingtest": "ExternalLimboRoutingTest.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Method, Player, RegisteredServer, ExternalLimboRoutingTest, ServerInfo]
 - "scripts_core_suggest_terms": "_suggest_terms()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L483 | neighbors=[core.py, Nearest known vocabulary terms for a qu…, search(), search_stack(), .tokenize(), .vocabulary()]
 - "scripts_design_system_format_ascii_box": "format_ascii_box()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L665 | neighbors=[design_system.py, ansi_ljust(), hex_to_ansi(), _mode_support_labels(), section_header(), generate_design_system()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_items": "Items.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Items.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ItemMeta, ItemStack, Items, 85d4ed9 Add Data Import/Export feature, Material]
 - "util_messagemanager_messagemanager_getbmcprefix": ".getBMCPrefix()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L640 | neighbors=[MessageManager, .getNestedValue(), .getMessage(), .getPrefixedMessage(), .getRawMessage(), .getRawMessageList()]
 - "util_messagemanager_messagemanager_getnestedvalue": ".getNestedValue()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L670 | neighbors=[MessageManager, .getBMCPrefix(), .getMessage(), .getMessageList(), .getMessageNoPrefix(), .getRawMessage()]
-- "util_messagemanager_messagemanager_replaceprefixplaceholders": ".replacePrefixPlaceholders()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L653 | neighbors=[MessageManager, .getMessage(), .getMessageList(), .getMessageNoPrefix(), .getRawMessage(), .getRawMessageList()]
 
 ## Instructions
 

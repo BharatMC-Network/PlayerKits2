@@ -1,4 +1,4 @@
-# Node Description Batch 70 of 119
+# Node Description Batch 70 of 118
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,7 +17,6 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "commands_replycommand_replycommand_replycommand": ".ReplyCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReplyCommand.java:L17 | neighbors=[ReplyCommand]
 - "commands_replycommand_replycommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReplyCommand.java:L38 | neighbors=[ReplyCommand]
 - "commands_reportcommand_reportcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReportCommand.java:L22 | neighbors=[ReportCommand]
 - "commands_reportcommand_reportcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/ReportCommand.java:L81 | neighbors=[ReportCommand]
@@ -57,6 +56,7 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_getpollinterval": ".getPollInterval()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L532 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getpreviewlength": ".getPreviewLength()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L643 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getratelimit": ".getRateLimit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L589 | neighbors=[ConfigManager]
+- "config_configmanager_configmanager_getredishost": ".getRedisHost()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L626 | neighbors=[ConfigManager]
 
 ## Instructions
 
