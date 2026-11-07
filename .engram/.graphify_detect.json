@@ -2746,9 +2746,9 @@
     "video": []
   },
   "total_files": 2736,
-  "total_words": 3710053,
+  "total_words": 3710061,
   "needs_graph": true,
-  "warning": "Large corpus: 2736 files · ~3,710,053 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.",
+  "warning": "Large corpus: 2736 files · ~3,710,061 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.",
   "skipped_sensitive": [
     ".agents/skills/iris-development/references/setup-auth-token.md",
     ".agents/skills/redis-search/references/text-tokenization.md",
@@ -2763,7 +2763,7 @@
   "graphifyignore_patterns": 23,
   "git": {
     "source_owner": "git",
-    "source_hash": "6041193c28140f9b1be9e47bb845b246457c3f99",
+    "source_hash": "0f3e0d7ceb2f82f0b0e600bc8ef5ee0f86585021",
     "branches": [
       "BharatMC",
       "core-split"
@@ -2777,10 +2777,10 @@
     "source": "default-auto",
     "root": ".",
     "git_root": ".",
-    "head": "6041193c28140f9b1be9e47bb845b246457c3f99",
+    "head": "0f3e0d7ceb2f82f0b0e600bc8ef5ee0f86585021",
     "candidate_count": 27603,
     "included_count": 2736,
-    "excluded_untracked_count": 4,
+    "excluded_untracked_count": 5,
     "excluded_ignored_count": 7319,
     "excluded_sensitive_count": 9,
     "missing_committed_count": 30,
