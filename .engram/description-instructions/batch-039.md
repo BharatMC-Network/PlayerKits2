@@ -1,4 +1,4 @@
-# Node Description Batch 40 of 118
+# Node Description Batch 40 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "pinata_pinataconfigmanager_pinataconfigmanager_pinataconfigmanager": ".PinataConfigManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L20 | neighbors=[PinataConfigManager, .reloadConfig(), .saveDefaultConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L26 | neighbors=[PinataConfigManager, .getConfig(), .PinataConfigManager()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_setpos1": ".setPos1()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L72 | neighbors=[PinataConfigManager, .getConfig(), .saveConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_setpos2": ".setPos2()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L80 | neighbors=[PinataConfigManager, .getConfig(), .saveConfig()]
 - "pinata_pinataconfigmanager_pinataconfigmanager_setradius": ".setRadius()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L63 | neighbors=[PinataConfigManager, .getConfig(), .saveConfig()]
 - "pinata_pinatamanager_pinatamanager_createquestscroll": ".createQuestScroll()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L107 | neighbors=[PinataManager, .precacheItems(), .processHit()]
 - "pinata_pinatamanager_pinatamanager_findsafespawn": ".findSafeSpawn()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L198 | neighbors=[PinataManager, .spawnPinata(), .startBoundaryCheck()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getplayerpositionandlookpacketid": ".getPlayerPositionAndLookPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L76 | neighbors=[Modern26xProtocolAdapter, .createPlayerPositionAndLook(), .shift()]
 - "protocol_preconfigprotocoladapter_preconfigprotocoladapter_createjoingame": ".createJoinGame()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L238 | neighbors=[PreConfigProtocolAdapter, .writeCodecNbt(), .writeDimensionNbt()]
 - "protocol_preconfigprotocoladapter_preconfigprotocoladapter_getcodecresource": ".getCodecResource()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L24 | neighbors=[PreConfigProtocolAdapter, .writeCodecNbt(), .writeDimensionNbt()]
-- "protocol_preconfigprotocoladapter_preconfigprotocoladapter_writeemptycodec": ".writeEmptyCodec()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L345 | neighbors=[PreConfigProtocolAdapter, .writeCodecNbt(), .writeDimensionNbt()]
-- "protocol_presentationpacketbuilder_presentationpacketbuilder_createitemframemetadatapacket": ".createItemFrameMetadataPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PresentationPacketBuilder.java:L175 | neighbors=[PresentationPacketBuilder, .getFilledMapItemId(), .getMapIdComponentType()]
-- "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest_testplaypacketsagainstvelocitydecoder": ".testPlayPacketsAgainstVelocityDecoder()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L24 | neighbors=[ProtocolCompatibilityInspectionTest, .testPacket(), .testTypedPacketEncoding()]
-- "redis_redissyncmanager_redissyncmanager_initialize": ".initialize()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L53 | neighbors=[RedisSyncManager, .startListener(), .RedisSyncManager()]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 80 of 118
+# Node Description Batch 80 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "impl_glistcommand_glistcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/GlistCommand.java:L24 | neighbors=[GlistCommand]
+- "impl_logincommand_logincommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/LoginCommand.java:L15 | neighbors=[LoginCommand]
+- "impl_logincommand_logincommand_logincommand": ".LoginCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/LoginCommand.java:L11 | neighbors=[LoginCommand]
+- "impl_logoutcommand_logoutcommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/LogoutCommand.java:L14 | neighbors=[LogoutCommand]
 - "impl_logoutcommand_logoutcommand_logoutcommand": ".LogoutCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/LogoutCommand.java:L10 | neighbors=[LogoutCommand]
 - "impl_premiumcommand_premiumcommand_checkmojang": ".checkMojang()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L111 | neighbors=[PremiumCommand]
 - "impl_premiumcommand_premiumcommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L17 | neighbors=[PremiumCommand]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "internal_givekitinstructions_givekitinstructions_setrequirementssatisfied": ".setRequirementsSatisfied()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GiveKitInstructions.java:L36 | neighbors=[GiveKitInstructions]
 - "internal_kitposition_kitposition_getinventoryname": ".getInventoryName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitPosition.java:L21 | neighbors=[KitPosition]
 - "internal_kitposition_kitposition_getslot": ".getSlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitPosition.java:L13 | neighbors=[KitPosition]
-- "internal_kitposition_kitposition_kitposition": ".KitPosition()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitPosition.java:L8 | neighbors=[KitPosition]
-- "internal_kitposition_kitposition_setinventoryname": ".setInventoryName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitPosition.java:L25 | neighbors=[KitPosition]
-- "internal_kitposition_kitposition_setslot": ".setSlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitPosition.java:L17 | neighbors=[KitPosition]
-- "internal_kitvariable_kitvariable_getvalue": ".getValue()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitVariable.java:L20 | neighbors=[KitVariable]
 
 ## Instructions
 

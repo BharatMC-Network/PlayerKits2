@@ -1,4 +1,4 @@
-# Node Description Batch 47 of 118
+# Node Description Batch 47 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "command_bountycommand_bountycommand_top": ".top()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L92 | neighbors=[BountyCommand, .onCommand()]
+- "command_bountycommand_bountycommand_wipe": ".wipe()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L191 | neighbors=[BountyCommand, .onCommand()]
+- "command_coinflipcommand_coinflipcommand_handlecancel": ".handleCancel()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/command/CoinFlipCommand.java:L86 | neighbors=[CoinFlipCommand, .onCommand()]
+- "commands_bmccommand_bmccommand_clearallplaceholdercaches": ".clearAllPlaceholderCaches()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1655 | neighbors=[BMCCommand, .updatePlayerDataAndTab()]
 - "commands_bmccommand_bmccommand_generatelinkingcode": ".generateLinkingCode()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L825 | neighbors=[BMCCommand, .handleLinkCommand()]
 - "commands_bmccommand_bmccommand_handleaddvotecommand": ".handleAddVoteCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L725 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handlebalancecommand": ".handleBalanceCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L452 | neighbors=[BMCCommand, .onCommand()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "commands_friendcommand_friendcommand_handleaccept": ".handleAccept()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L200 | neighbors=[FriendCommand, .execute()]
 - "commands_friendcommand_friendcommand_handleadd": ".handleAdd()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L64 | neighbors=[FriendCommand, .execute()]
 - "commands_friendcommand_friendcommand_handledeny": ".handleDeny()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L223 | neighbors=[FriendCommand, .execute()]
-- "commands_friendcommand_friendcommand_handlelist": ".handleList()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L129 | neighbors=[FriendCommand, .execute()]
-- "commands_friendcommand_friendcommand_handleonline": ".handleOnline()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L159 | neighbors=[FriendCommand, .execute()]
-- "commands_friendcommand_friendcommand_handleremove": ".handleRemove()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L111 | neighbors=[FriendCommand, .execute()]
-- "commands_friendcommand_friendcommand_handlerequests": ".handleRequests()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L180 | neighbors=[FriendCommand, .execute()]
 
 ## Instructions
 

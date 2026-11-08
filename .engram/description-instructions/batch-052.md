@@ -1,4 +1,4 @@
-# Node Description Batch 53 of 118
+# Node Description Batch 53 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_packetwriter_packetwriter_writebytes": ".writeBytes()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L58 | neighbors=[PacketWriter, .writeString()]
+- "embedded_packetwriter_packetwriter_writelong": ".writeLong()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L88 | neighbors=[PacketWriter, .writeUuid()]
+- "embedded_packetwriter_packetwriter_writeuuid": ".writeUuid()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L103 | neighbors=[PacketWriter, .writeLong()]
+- "embedded_packetwriter_packetwriter_writevarlong": ".writeVarLong()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L39 | neighbors=[PacketWriter, .writeByte()]
 - "embeddedauthsession": "EmbeddedAuthSession" | kind=code-symbol | neighbors=[EmbeddedAuthCoordinator, EmbeddedAuthServer]
 - "error_errorhandler_errorhandler_getstacktrace": ".getStackTrace()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L173 | neighbors=[ErrorHandler, .handleError()]
 - "error_errorhandler_errorhandler_handleconfigurationerror": ".handleConfigurationError()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L107 | neighbors=[ErrorHandler, .handleError()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "hooks_excellentcrateshook_excellentcrateshook_givekeyoffline": ".giveKeyOffline()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/hooks/ExcellentCratesHook.java:L141 | neighbors=[ExcellentCratesHook, .giveKey()]
 - "hooks_excellentcrateshook_excellentcrateshook_isenabled": ".isEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/hooks/ExcellentCratesHook.java:L89 | neighbors=[ExcellentCratesHook, .initialize()]
 - "hooks_playerkits2hook_playerkits2hook_givekit": ".giveKit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/hooks/PlayerKits2Hook.java:L262 | neighbors=[PlayerKits2Hook, .isEnabled()]
-- "hooks_playerkits2hook_playerkits2hook_playerkits2hook": ".PlayerKits2Hook()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/hooks/PlayerKits2Hook.java:L39 | neighbors=[PlayerKits2Hook, .initialize()]
-- "hooks_playerkits2hook_playerkits2hook_reconstructfromkititem": ".reconstructFromKitItem()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/hooks/PlayerKits2Hook.java:L209 | neighbors=[PlayerKits2Hook, .getKitItems()]
-- "http_apiclient_apiclient_fetchpendingcommands": ".fetchPendingCommands()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L101 | neighbors=[ApiClient, .parseCommandJobs()]
-- "http_apiclient_apiclient_fetchpendingcommandssync": ".fetchPendingCommandsSync()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L189 | neighbors=[ApiClient, .parseCommandJobs()]
 
 ## Instructions
 

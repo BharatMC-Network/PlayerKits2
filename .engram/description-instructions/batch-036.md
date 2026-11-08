@@ -1,4 +1,4 @@
-# Node Description Batch 37 of 118
+# Node Description Batch 37 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "edit_inventoryeditkititemsmanager_inventoryeditkititemsmanager_openinventory": ".openInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditKitItemsManager.java:L30 | neighbors=[InventoryEditKitItemsManager, .clickInventory(), .setItemOffHand()]
+- "edit_inventoryeditkititemsmanager_inventoryeditkititemsmanager_setitemoffhand": ".setItemOffHand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditKitItemsManager.java:L119 | neighbors=[InventoryEditKitItemsManager, .clickOffHand(), .openInventory()]
+- "edit_inventoryeditmanager_inventoryeditmanager_setautoarmor": ".setAutoArmor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L313 | neighbors=[InventoryEditManager, .clickInventory(), .openInventory()]
+- "edit_inventoryeditmanager_inventoryeditmanager_setonetime": ".setOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L306 | neighbors=[InventoryEditManager, .clickInventory(), .openInventory()]
 - "edit_inventoryeditmanager_inventoryeditmanager_setpermissionrequired": ".setPermissionRequired()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L299 | neighbors=[InventoryEditManager, .clickInventory(), .openInventory()]
 - "edit_inventoryeditpositionmanager_inventoryeditpositionmanager_clickinventory": ".clickInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditPositionManager.java:L140 | neighbors=[InventoryEditPositionManager, .openInventory(), .setPosition()]
 - "edit_inventoryeditpositionmanager_inventoryeditpositionmanager_setposition": ".setPosition()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditPositionManager.java:L125 | neighbors=[InventoryEditPositionManager, .clickInventory(), .closeInventory()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "impl_twofactorcommand_twofactorcommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/TwoFactorCommand.java:L40 | neighbors=[TwoFactorCommand, .resolveSecret(), .sendFallbackQR()]
 - "integrations_kitsyncmanager_kitsyncmanager_fetchproducts": ".fetchProducts()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L213 | neighbors=[KitSyncManager, .KitSyncManager(), .refreshProducts()]
 - "integrations_kitsyncmanager_kitsyncmanager_sendtobackend": ".sendToBackend()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L181 | neighbors=[KitSyncManager, .getProductName(), .syncKit()]
-- "integrations_kitsyncmanager_kitsyncmanager_startautosynctask": ".startAutoSyncTask()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L171 | neighbors=[KitSyncManager, .KitSyncManager(), .syncKit()]
-- "integrations_kitsyncmanager_kitsyncmanager_synckit": ".syncKit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L115 | neighbors=[KitSyncManager, .startAutoSyncTask(), .sendToBackend()]
-- "internal_genericcallback": "GenericCallback.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GenericCallback.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, GenericCallback, e77f6ba Permanent backup of BharatMC V5…]
-- "internal_givekitinstructions": "GiveKitInstructions.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GiveKitInstructions.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, GiveKitInstructions, e77f6ba Permanent backup of BharatMC V5…]
 
 ## Instructions
 

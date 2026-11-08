@@ -1,4 +1,4 @@
-# Node Description Batch 92 of 118
+# Node Description Batch 92 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_kit_kit_playerhaspermission": ".playerHasPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L184 | neighbors=[Kit]
+- "model_kit_kit_setallowplaceholdersonoriginalitems": ".setAllowPlaceholdersOnOriginalItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L180 | neighbors=[Kit]
+- "model_kit_kit_setautoarmor": ".setAutoArmor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L100 | neighbors=[Kit]
+- "model_kit_kit_setclaimactions": ".setClaimActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L116 | neighbors=[Kit]
 - "model_kit_kit_setclearinventory": ".setClearInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L172 | neighbors=[Kit]
 - "model_kit_kit_setcooldown": ".setCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L51 | neighbors=[Kit]
 - "model_kit_kit_setcustompermission": ".setCustomPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L156 | neighbors=[Kit]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_kitrequirements_kitrequirements_setmessage": ".setMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L44 | neighbors=[KitRequirements]
 - "model_kitrequirements_kitrequirements_setonetimerequirements": ".setOneTimeRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L35 | neighbors=[KitRequirements]
 - "model_kitrequirements_kitrequirements_setprice": ".setPrice()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L60 | neighbors=[KitRequirements]
-- "model_playerdata_playerdata_addkit": ".addKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L45 | neighbors=[PlayerData]
-- "model_playerdata_playerdata_getkits": ".getKits()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L37 | neighbors=[PlayerData]
-- "model_playerdata_playerdata_getuuid": ".getUuid()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L21 | neighbors=[PlayerData]
-- "model_playerdata_playerdata_ismodified": ".isModified()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L49 | neighbors=[PlayerData]
 
 ## Instructions
 

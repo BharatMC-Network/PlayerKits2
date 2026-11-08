@@ -1,4 +1,4 @@
-# Node Description Batch 75 of 118
+# Node Description Batch 75 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "crypto_ecdhkeymanager_ecdhkeymanager_cacheremotepublickey": ".cacheRemotePublicKey()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L95 | neighbors=[ECDHKeyManager]
+- "crypto_ecdhkeymanager_ecdhkeymanager_checkrotations": ".checkRotations()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L289 | neighbors=[ECDHKeyManager]
+- "crypto_ecdhkeymanager_ecdhkeymanager_ecdhkeymanager": ".ECDHKeyManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L46 | neighbors=[ECDHKeyManager]
+- "crypto_ecdhkeymanager_ecdhkeymanager_encryptchannel": ".encryptChannel()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L116 | neighbors=[ECDHKeyManager]
 - "crypto_ecdhkeymanager_ecdhkeymanager_evictfromcache": ".evictFromCache()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L321 | neighbors=[ECDHKeyManager]
 - "crypto_ecdhkeymanager_encryptedmessage_encryptedmessage": ".EncryptedMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L385 | neighbors=[EncryptedMessage]
 - "customchart": "CustomChart" | kind=code-symbol | neighbors=[MetricsBase]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "dependencies_metrics_multilinechart_multilinechart": ".MultiLineChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L619 | neighbors=[MultiLineChart]
 - "dependencies_metrics_simplebarchart_simplebarchart": ".SimpleBarChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L589 | neighbors=[SimpleBarChart]
 - "dependencies_metrics_simplepie_simplepie": ".SimplePie()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L699 | neighbors=[SimplePie]
-- "dependencies_metrics_singlelinechart_singlelinechart": ".SingleLineChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L479 | neighbors=[SingleLineChart]
-- "dependencymanager": "DependencyManager" | kind=code-symbol | neighbors=[PlayerKits2]
-- "deploy_vps_donations_deploy": "deploy()" | kind=code-symbol | source=deploy_vps_donations.js:L3 | neighbors=[deploy_vps_donations.js]
-- "deploy_vps_donations_nodessh": "{ NodeSSH }" | kind=code-symbol | source=deploy_vps_donations.js:L1 | neighbors=[deploy_vps_donations.js]
 
 ## Instructions
 

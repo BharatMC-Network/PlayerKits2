@@ -1,4 +1,4 @@
-# Node Description Batch 48 of 118
+# Node Description Batch 48 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_friendcommand_friendcommand_handlelist": ".handleList()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L129 | neighbors=[FriendCommand, .execute()]
+- "commands_friendcommand_friendcommand_handleonline": ".handleOnline()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L159 | neighbors=[FriendCommand, .execute()]
+- "commands_friendcommand_friendcommand_handleremove": ".handleRemove()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L111 | neighbors=[FriendCommand, .execute()]
+- "commands_friendcommand_friendcommand_handlerequests": ".handleRequests()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L180 | neighbors=[FriendCommand, .execute()]
 - "commands_friendcommand_friendcommand_sendhelp": ".sendHelp()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L236 | neighbors=[FriendCommand, .execute()]
 - "commands_mailcommand_mailcommand_handleclear": ".handleClear()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L109 | neighbors=[MailCommand, .execute()]
 - "commands_mailcommand_mailcommand_handleinbox": ".handleInbox()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L52 | neighbors=[MailCommand, .execute()]
@@ -34,8 +38,8 @@ one-sentence description — no prose, no markdown fences.
 - "commands_statuscommand_statuscommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L16 | neighbors=[StatusCommand, .sendHelp()]
 - "commands_statuscommand_statuscommand_sendhelp": ".sendHelp()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L49 | neighbors=[StatusCommand, .execute()]
 - "commandvalidator": "CommandValidator" | kind=code-symbol | neighbors=[CommandJobManager.java, CommandJobManager]
+- "commit:repo:github.com/brdshado/BharatMC@1dccd5fb496d8f4ae4cc05ff103213bb8a8f9c99": "1dccd5f chore(submodule): update bmc pointer to 2353d4d4 and add performance en…" | kind=Commit | source=git | neighbors=[BharatMC, 8489201 fix(notifications): update bmc …]
 - "commit:repo:github.com/brdshado/BharatMC@a7f86cd62b15b749d9c3efcd88718e8e359399f5": "a7f86cd Permanent backup of BharatMC V5.0" | kind=Commit | source=git | neighbors=[core-split, 20388cb fix: add SchedulerUtil.BCTask n…]
-- "commit:repo:github.com/brdshado/BharatMC@aa1191f4afa9a070faf5e554acc9cc679ffcbfe9": "aa1191f chore(submodule): update Bharat-core submodule with /bmc balance fix" | kind=Commit | source=git | neighbors=[1262510 chore(submodules): update Bhara…, BharatMC]
 - "commit:repo:github.com/brdshado/BharatMC@acb3f8769e34307cb9a28863ce588e0a3c3bbc48": "acb3f87 feat(core): fix Bedrock forms, Caffeine cache, vote/store configs separ…" | kind=Commit | source=git | neighbors=[core-split, db7a43a fix(core): migrate to native pr…]
 - "config_configkeys_configkeys": "ConfigKeys" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigKeys.java:L3 | neighbors=[ConfigKeys.java, .ConfigKeys()]
 - "config_configmanager_configmanager_cleanconfigvalue": ".cleanConfigValue()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L338 | neighbors=[ConfigManager, .loadConfigFile()]
@@ -60,10 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_iscoinbalanceenabled": ".isCoinBalanceEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L861 | neighbors=[ConfigManager, .getCoinsConfig()]
 - "config_configmanager_configmanager_iscoinbuyenabled": ".isCoinBuyEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L871 | neighbors=[ConfigManager, .getCoinsConfig()]
 - "config_configmanager_configmanager_iscoinpayenabled": ".isCoinPayEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L866 | neighbors=[ConfigManager, .getCoinsConfig()]
-- "config_configmanager_configmanager_isduplicatepreventionenabled": ".isDuplicatePreventionEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L919 | neighbors=[ConfigManager, .getCoinsConfig()]
-- "config_configmanager_configmanager_islowbalancewarningenabled": ".isLowBalanceWarningEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L901 | neighbors=[ConfigManager, .getCoinsConfig()]
-- "config_configmanager_configmanager_ispaymentconfirmationrequired": ".isPaymentConfirmationRequired()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L876 | neighbors=[ConfigManager, .getCoinsConfig()]
-- "config_configmanager_configmanager_isvalidurl": ".isValidUrl()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L424 | neighbors=[ConfigManager, .validateConfig()]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 38 of 118
+# Node Description Batch 38 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "integrations_kitsyncmanager_kitsyncmanager_startautosynctask": ".startAutoSyncTask()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L171 | neighbors=[KitSyncManager, .KitSyncManager(), .syncKit()]
+- "integrations_kitsyncmanager_kitsyncmanager_synckit": ".syncKit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L115 | neighbors=[KitSyncManager, .startAutoSyncTask(), .sendToBackend()]
+- "internal_genericcallback": "GenericCallback.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GenericCallback.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, GenericCallback, e77f6ba Permanent backup of BharatMC V5…]
+- "internal_givekitinstructions": "GiveKitInstructions.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GiveKitInstructions.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, GiveKitInstructions, e77f6ba Permanent backup of BharatMC V5…]
 - "internal_kitposition": "KitPosition.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitPosition.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitPosition, e77f6ba Permanent backup of BharatMC V5…]
 - "internal_kitvariable": "KitVariable.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitVariable.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitVariable, e77f6ba Permanent backup of BharatMC V5…]
 - "internal_playerkitsmessageresult": "PlayerKitsMessageResult.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/PlayerKitsMessageResult.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PlayerKitsMessageResult, e77f6ba Permanent backup of BharatMC V5…]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "listener_guilistener_guilistener_oninventoryclick": ".onInventoryClick()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/listener/GuiListener.java:L32 | neighbors=[GuiListener, .handleConfirmClick(), .handleMainClick()]
 - "listeners_otherlistener_otherlistener": "OtherListener" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/OtherListener.java:L10 | neighbors=[OtherListener.java, Listener, .fireworkDamage()]
 - "listeners_playertrackinglistener_playertrackinglistener_getplayertype": ".getPlayerType()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/PlayerTrackingListener.java:L135 | neighbors=[PlayerTrackingListener, .onDisconnect(), .onServerConnected()]
-- "listeners_playertrackinglistener_playertrackinglistener_ondisconnect": ".onDisconnect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/PlayerTrackingListener.java:L57 | neighbors=[PlayerTrackingListener, .getPlayerType(), .sendPlayerUpdate()]
-- "listeners_playertrackinglistener_playertrackinglistener_onserverconnected": ".onServerConnected()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/PlayerTrackingListener.java:L27 | neighbors=[PlayerTrackingListener, .getPlayerType(), .sendPlayerUpdate()]
-- "login_bharatlogin_bharatlogin_getauthfallbackservers": ".getAuthFallbackServers()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2226 | neighbors=[BharatLogin, .findAuthFallbackServer(), .getMap()]
-- "login_bharatlogin_bharatlogin_isauthfallbackenabled": ".isAuthFallbackEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2219 | neighbors=[BharatLogin, .findAuthFallbackServer(), .getMap()]
 
 ## Instructions
 

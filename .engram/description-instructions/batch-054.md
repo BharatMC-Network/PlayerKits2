@@ -1,4 +1,4 @@
-# Node Description Batch 55 of 118
+# Node Description Batch 55 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititem_kititem_setcustommodelcomponentdata": ".setCustomModelComponentData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L235 | neighbors=[KitItem, .clone()]
+- "item_kititem_kititem_setcustommodeldata": ".setCustomModelData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L115 | neighbors=[KitItem, .clone()]
+- "item_kititem_kititem_setdurability": ".setDurability()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L107 | neighbors=[KitItem, .clone()]
+- "item_kititem_kititem_setenchants": ".setEnchants()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L123 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setfireworkdata": ".setFireworkData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L203 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setflags": ".setFlags()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L131 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_sethidetooltip": ".setHideTooltip()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L242 | neighbors=[KitItem, .clone()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "lang_langmanager_langmanager_flatten": ".flatten()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L151 | neighbors=[LangManager, .load()]
 - "lang_langmanager_langmanager_get": ".get()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L101 | neighbors=[LangManager, .leg()]
 - "lang_langmanager_langmanager_langmanager": ".LangManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L38 | neighbors=[LangManager, .resolveLang()]
-- "lang_langmanager_langmanager_raw": ".raw()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L111 | neighbors=[LangManager, .leg()]
-- "lang_langmanager_langmanager_reload": ".reload()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L83 | neighbors=[LangManager, .load()]
-- "langmanager": "LangManager" | kind=code-symbol | neighbors=[BharatMCSocial.java, BharatMCSocial]
-- "listener_combatlistener_combatlistener_asplayer": ".asPlayer()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/CombatListener.java:L59 | neighbors=[CombatListener, .onDamage()]
 
 ## Instructions
 

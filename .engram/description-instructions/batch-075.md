@@ -1,4 +1,4 @@
-# Node Description Batch 76 of 118
+# Node Description Batch 76 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "dependencies_metrics_singlelinechart_singlelinechart": ".SingleLineChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L479 | neighbors=[SingleLineChart]
+- "dependencymanager": "DependencyManager" | kind=code-symbol | neighbors=[PlayerKits2]
+- "deploy_vps_donations_deploy": "deploy()" | kind=code-symbol | source=deploy_vps_donations.js:L3 | neighbors=[deploy_vps_donations.js]
+- "deploy_vps_donations_nodessh": "{ NodeSSH }" | kind=code-symbol | source=deploy_vps_donations.js:L1 | neighbors=[deploy_vps_donations.js]
 - "diagnosticdisconnectlistener": "DiagnosticDisconnectListener" | kind=code-symbol | neighbors=[BharatLogin]
 - "discord_bot_index_client": "client" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L6 | neighbors=[index.js]
 - "discord_bot_index_client_gatewayintentbits_actionrowbuilder_buttonbuilder_buttonstyle": "{ Client, GatewayIntentBits, ActionRowBuilder, ButtonBuilder, ButtonStyle }" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/discord-bot/index.js:L1 | neighbors=[index.js]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthcoordinator_embeddedauthcoordinator_getsession": ".getSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L128 | neighbors=[EmbeddedAuthCoordinator]
 - "embedded_embeddedauthcoordinator_embeddedauthcoordinator_iswaiting": ".isWaiting()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L162 | neighbors=[EmbeddedAuthCoordinator]
 - "embedded_embeddedauthcoordinator_embeddedauthcoordinator_markauthenticated": ".markAuthenticated()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L287 | neighbors=[EmbeddedAuthCoordinator]
-- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L581 | neighbors=[EmbeddedAuthCoordinator]
-- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createactionbarpacket": ".createActionBarPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L286 | neighbors=[EmbeddedAuthPacketCodec]
-- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createsystemchatpacket": ".createSystemChatPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L274 | neighbors=[EmbeddedAuthPacketCodec]
-- "embedded_embeddedauthserver_embeddedauthserver_embeddedauthserver": ".EmbeddedAuthServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L38 | neighbors=[EmbeddedAuthServer]
 
 ## Instructions
 

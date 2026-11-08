@@ -1,4 +1,4 @@
-# Node Description Batch 71 of 118
+# Node Description Batch 71 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_staffproofcommand_staffproofcommand_ontabcomplete": ".onTabComplete()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/StaffProofCommand.java:L154 | neighbors=[StaffProofCommand]
+- "commands_staffproofcommand_staffproofcommand_staffproofcommand": ".StaffProofCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/StaffProofCommand.java:L35 | neighbors=[StaffProofCommand]
+- "commands_statuscommand_statuscommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L65 | neighbors=[StatusCommand]
+- "commands_statuscommand_statuscommand_statuscommand": ".StatusCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L14 | neighbors=[StatusCommand]
 - "commands_statuscommand_statuscommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L59 | neighbors=[StatusCommand]
 - "commands_votecommand_votecommand_oncommand": ".onCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/VoteCommand.java:L25 | neighbors=[VoteCommand]
 - "commands_votecommand_votecommand_votecommand": ".VoteCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/VoteCommand.java:L21 | neighbors=[VoteCommand]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_getserverdetector": ".getServerDetector()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L463 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getservername": ".getServerName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L528 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getwebsocketconnectiontimeout": ".getWebsocketConnectionTimeout()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L625 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getwebsocketheartbeatinterval": ".getWebsocketHeartbeatInterval()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L621 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getwebsocketmaxreconnectattempts": ".getWebsocketMaxReconnectAttempts()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L629 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getwebsocketreconnectdelay": ".getWebsocketReconnectDelay()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L633 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_getwebsocketurl": ".getWebsocketUrl()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L617 | neighbors=[ConfigManager]
 
 ## Instructions
 

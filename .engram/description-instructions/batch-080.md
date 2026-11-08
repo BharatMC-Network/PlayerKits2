@@ -1,4 +1,4 @@
-# Node Description Batch 81 of 118
+# Node Description Batch 81 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "internal_kitposition_kitposition_kitposition": ".KitPosition()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitPosition.java:L8 | neighbors=[KitPosition]
+- "internal_kitposition_kitposition_setinventoryname": ".setInventoryName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitPosition.java:L25 | neighbors=[KitPosition]
+- "internal_kitposition_kitposition_setslot": ".setSlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitPosition.java:L17 | neighbors=[KitPosition]
+- "internal_kitvariable_kitvariable_getvalue": ".getValue()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitVariable.java:L20 | neighbors=[KitVariable]
 - "internal_kitvariable_kitvariable_getvariable": ".getVariable()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitVariable.java:L12 | neighbors=[KitVariable]
 - "internal_kitvariable_kitvariable_kitvariable": ".KitVariable()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitVariable.java:L7 | neighbors=[KitVariable]
 - "internal_kitvariable_kitvariable_setvalue": ".setValue()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/KitVariable.java:L24 | neighbors=[KitVariable]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "inventory_itemkitinventory_itemkitinventory_getslots": ".getSlots()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L39 | neighbors=[ItemKitInventory]
 - "inventory_itemkitinventory_itemkitinventory_getslotsstring": ".getSlotsString()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L71 | neighbors=[ItemKitInventory]
 - "inventory_itemkitinventory_itemkitinventory_gettype": ".getType()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L63 | neighbors=[ItemKitInventory]
-- "inventory_itemkitinventory_itemkitinventory_itemkitinventory": ".ItemKitInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L16 | neighbors=[ItemKitInventory]
-- "inventory_itemkitinventory_itemkitinventory_setclickactions": ".setClickActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L83 | neighbors=[ItemKitInventory]
-- "inventory_itemkitinventory_itemkitinventory_setitem": ".setItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L51 | neighbors=[ItemKitInventory]
-- "inventory_itemkitinventory_itemkitinventory_setopeninventory": ".setOpenInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L59 | neighbors=[ItemKitInventory]
 
 ## Instructions
 

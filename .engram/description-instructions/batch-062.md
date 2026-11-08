@@ -1,4 +1,4 @@
-# Node Description Batch 63 of 118
+# Node Description Batch 63 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "sync_bharatsync_bharatsync_registerserver": ".registerServer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L281 | neighbors=[BharatSync, .onEnable()]
+- "sync_bharatsync_bharatsync_reloadpluginconfig": ".reloadPluginConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L317 | neighbors=[BharatSync, .startScheduledTask()]
+- "tests_test_catalog_refresh": "test_catalog_refresh.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, CatalogRefreshTest]
+- "tests_test_catalog_summary_line_endings_catalogsummarylineendingstest_test_digest_is_identical_for_lf_and_crlf": ".test_digest_is_identical_for_lf_and_crlf()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L39 | neighbors=[CatalogSummaryLineEndingsTest, _load_generator()]
 - "tests_test_core_data_quality_testaccessibilityguidance_test_motion_recipes_offer_reduced_motion_or_user_control": ".test_motion_recipes_offer_reduced_motion_or_user_control()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L93 | neighbors=[TestAccessibilityGuidance, read_rows()]
 - "tests_test_core_data_quality_testaccessibilityguidance_test_native_and_web_target_sizes_remain_distinct": ".test_native_and_web_target_sizes_remain_distinct()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L82 | neighbors=[TestAccessibilityGuidance, read_rows()]
 - "tests_test_core_data_quality_testaccessibilityguidance_test_wcag_22_topics_have_explicit_rows_and_are_retrievable": ".test_wcag_22_topics_have_explicit_rows_and_are_retrievable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L58 | neighbors=[TestAccessibilityGuidance, read_rows()]
@@ -60,10 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_skill_script_paths_shipped_invocations": "shipped_invocations()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L38 | neighbors=[test_skill_script_paths.py, .test_every_shipped_markdown_invocation…]
 - "tests_test_skill_script_paths_skillscriptpathstest": "SkillScriptPathsTest" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L65 | neighbors=[test_skill_script_paths.py, .test_every_shipped_markdown_invocation…]
 - "tests_test_style_taxonomy_read_rows": "read_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L19 | neighbors=[test_style_taxonomy.py, .setUpClass()]
-- "tests_test_style_taxonomy_teststyletaxonomy_setupclass": ".setUpClass()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L26 | neighbors=[TestStyleTaxonomy, read_rows()]
-- "tests_test_text_layout_resilience_read_rows": "read_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L16 | neighbors=[test_text_layout_resilience.py, .setUpClass()]
-- "tests_test_text_layout_resilience_testtextlayoutdatacontracts_setupclass": ".setUpClass()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L70 | neighbors=[TestTextLayoutDataContracts, read_rows()]
-- "tests_test_web_stack_freshness_testwebstackfreshness_test_active_rows_use_the_verified_current_applicability": ".test_active_rows_use_the_verified_current_applicability()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L60 | neighbors=[TestWebStackFreshness, _rows()]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 99 of 118
+# Node Description Batch 99 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_preconfigprotocoladapter_preconfigprotocoladapter_getopenscreenpacketid": ".getOpenScreenPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L74 | neighbors=[PreConfigProtocolAdapter]
+- "protocol_preconfigprotocoladapter_preconfigprotocoladapter_getplayerabilitiespacketid": ".getPlayerAbilitiesPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L116 | neighbors=[PreConfigProtocolAdapter]
+- "protocol_preconfigprotocoladapter_preconfigprotocoladapter_getplayerpositionandlookpacketid": ".getPlayerPositionAndLookPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L196 | neighbors=[PreConfigProtocolAdapter]
+- "protocol_preconfigprotocoladapter_preconfigprotocoladapter_getspawnentitypacketid": ".getSpawnEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L385 | neighbors=[PreConfigProtocolAdapter]
 - "protocol_preconfigprotocoladapter_preconfigprotocoladapter_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L137 | neighbors=[PreConfigProtocolAdapter]
 - "protocol_preconfigprotocoladapter_preconfigprotocoladapter_gettagsresource": ".getTagsResource()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L46 | neighbors=[PreConfigProtocolAdapter]
 - "protocol_preconfigprotocoladapter_preconfigprotocoladapter_getupdatetimepacketid": ".getUpdateTimePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L440 | neighbors=[PreConfigProtocolAdapter]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_protocoladapter_protocoladapter_getlevelchunkpacketid": ".getLevelChunkPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L88 | neighbors=[ProtocolAdapter]
 - "protocol_protocoladapter_protocoladapter_getmapdatapacketid": ".getMapDataPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L193 | neighbors=[ProtocolAdapter]
 - "protocol_protocoladapter_protocoladapter_getopenbookpacketid": ".getOpenBookPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L224 | neighbors=[ProtocolAdapter]
-- "protocol_protocoladapter_protocoladapter_getopenscreenpacketid": ".getOpenScreenPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L62 | neighbors=[ProtocolAdapter]
-- "protocol_protocoladapter_protocoladapter_getplayerabilitiespacketid": ".getPlayerAbilitiesPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L67 | neighbors=[ProtocolAdapter]
-- "protocol_protocoladapter_protocoladapter_getplayercommandpacketid": ".getPlayerCommandPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L248 | neighbors=[ProtocolAdapter]
-- "protocol_protocoladapter_protocoladapter_getplayerdiggingpacketid": ".getPlayerDiggingPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L260 | neighbors=[ProtocolAdapter]
 
 ## Instructions
 

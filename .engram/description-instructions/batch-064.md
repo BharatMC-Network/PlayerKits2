@@ -1,4 +1,4 @@
-# Node Description Batch 65 of 118
+# Node Description Batch 65 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_debuglogger_debuglogger_logwarningwithcontext": ".logWarningWithContext()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L323 | neighbors=[DebugLogger, .warning()]
+- "util_debuglogger_debuglogger_logwebsocket": ".logWebSocket()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L194 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_performance": ".performance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L452 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_placeholder": ".placeholder()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L418 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_proxy": ".proxy()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L217 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_security": ".security()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L484 | neighbors=[DebugLogger, .warning()]
 - "util_debuglogger_debuglogger_serverdetection": ".serverDetection()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L210 | neighbors=[DebugLogger, .info()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "utils_itemutils_itemutils_getfireworkeffect": ".getFireworkEffect()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L501 | neighbors=[ItemUtils, .setFireworkData()]
 - "utils_itemutils_itemutils_setattributes": ".setAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L562 | neighbors=[ItemUtils, .getAttributeByName()]
 - "utils_itemutils_itemutils_setbannerdata": ".setBannerData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L365 | neighbors=[ItemUtils, .getBannerPatternByName()]
-- "utils_itemutils_itemutils_setfireworkdata": ".setFireworkData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L471 | neighbors=[ItemUtils, .getFireworkEffect()]
-- "validation_commandvalidator_commandvalidator_containssuspiciouscharacters": ".containsSuspiciousCharacters()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L131 | neighbors=[CommandValidator, .validateCommand()]
-- "validation_commandvalidator_commandvalidator_validatecommand": ".validateCommand()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L52 | neighbors=[CommandValidator, .containsSuspiciousCharacters()]
-- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_broadcastvote": ".broadcastVote()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L325 | neighbors=[BharatMCVoteVelocity, .handleVotifierEvent()]
 
 ## Instructions
 

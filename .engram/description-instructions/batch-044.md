@@ -1,4 +1,4 @@
-# Node Description Batch 45 of 118
+# Node Description Batch 45 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "antivpn_antivpnmanager_antivpnmanager_reload": ".reload()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L164 | neighbors=[AntiVpnManager, .load()]
+- "api_bharatloginproviderimpl_bharatloginproviderimpl_getofflineuuid": ".getOfflineUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L99 | neighbors=[BharatLoginProviderImpl, .getPlayerUUID()]
+- "api_bharatloginproviderimpl_bharatloginproviderimpl_getplayeruuid": ".getPlayerUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L119 | neighbors=[BharatLoginProviderImpl, .getOfflineUUID()]
+- "api_bharatloginproviderimpl_bharatloginproviderimpl_isauthenticated": ".isAuthenticated()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L19 | neighbors=[BharatLoginProviderImpl, .hasActiveSession()]
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_isonlinenetworkwide": ".isOnlineNetworkWide()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L124 | neighbors=[BharatLoginProviderImpl, .hasActiveSession()]
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_runredis": ".runRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L136 | neighbors=[BharatLoginProviderImpl, .withRedis()]
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_withredis": ".withRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L129 | neighbors=[BharatLoginProviderImpl, .runRedis()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "bossbar": "BossBar" | kind=code-symbol | neighbors=[TrackingService.java, TrackingService]
 - "bounty_bmcbountyplugin_bmcbountyplugin_registercommands": ".registerCommands()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L100 | neighbors=[BmcBountyPlugin, .onEnable()]
 - "bounty_bmcbountyplugin_bmcbountyplugin_registerlisteners": ".registerListeners()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L111 | neighbors=[BmcBountyPlugin, .onEnable()]
-- "bounty_bmcbountyplugin_bmcbountyplugin_registerplaceholderapi": ".registerPlaceholderApi()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L117 | neighbors=[BmcBountyPlugin, .onEnable()]
-- "broadcast_broadcastmanager_broadcastmanager_broadcastcachedevent": ".broadcastCachedEvent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L242 | neighbors=[BroadcastManager, .startAutoBroadcast()]
-- "broadcast_broadcastmanager_broadcastmanager_broadcastevent": ".broadcastEvent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L211 | neighbors=[BroadcastManager, .saveEventsToFile()]
-- "broadcast_broadcastmanager_broadcastmanager_cleareventcache": ".clearEventCache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L55 | neighbors=[BroadcastManager, .saveEventsToFile()]
 
 ## Instructions
 

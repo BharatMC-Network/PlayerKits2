@@ -1,4 +1,4 @@
-# Node Description Batch 107 of 118
+# Node Description Batch 107 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_core_testsearchdomains_test_every_stack_file_exists_and_is_searchable": ".test_every_stack_file_exists_and_is_searchable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L195 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_hard_negative_query_abstains_across_registered_domains_and_stacks": ".test_hard_negative_query_abstains_across_registered_domains_and_stacks()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L139 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_read_failure_is_not_reported_as_a_search_result": ".test_read_failure_is_not_reported_as_a_search_result()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L114 | neighbors=[TestSearchDomains]
+- "tests_test_core_testsearchdomains_test_suggestions_never_repeat_the_input_or_offer_a_dead_first_retry": ".test_suggestions_never_repeat_the_input_or_offer_a_dead_first_retry()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L158 | neighbors=[TestSearchDomains]
 - "tests_test_core_testsearchdomains_test_typo_suggestions_are_deterministic_and_retryable": ".test_typo_suggestions_are_deterministic_and_retryable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L148 | neighbors=[TestSearchDomains]
 - "tests_test_core_testsearchdomains_test_ui_is_searchable_in_style_domain": ".test_ui_is_searchable_in_style_domain()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L125 | neighbors=[TestSearchDomains]
 - "tests_test_core_testsearchdomains_test_unknown_programmatic_domain_keeps_legacy_style_fallback": ".test_unknown_programmatic_domain_keeps_legacy_style_fallback()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L168 | neighbors=[TestSearchDomains]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_design_system_mode_testlightresultoutputcoherence_test_master_button_text_meets_contrast_on_its_background": ".test_master_button_text_meets_contrast_on_its_background()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L223 | neighbors=[TestLightResultOutputCoherence]
 - "tests_test_design_system_mode_testluminance_test_classifies_backgrounds_from_the_shipped_data": ".test_classifies_backgrounds_from_the_shipped_data()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L70 | neighbors=[TestLuminance]
 - "tests_test_design_system_mode_testluminance_test_missing_background_is_not_dark": ".test_missing_background_is_not_dark()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L75 | neighbors=[TestLuminance]
-- "tests_test_design_system_mode_testluminance_test_parses_six_and_three_digit_hex": ".test_parses_six_and_three_digit_hex()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L61 | neighbors=[TestLuminance]
-- "tests_test_design_system_mode_testluminance_test_returns_none_for_unparseable": ".test_returns_none_for_unparseable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L66 | neighbors=[TestLuminance]
-- "tests_test_design_system_mode_testmoderesolution_test_dark_primary_style_detected": ".test_dark_primary_style_detected()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L81 | neighbors=[TestModeResolution]
-- "tests_test_design_system_mode_testmoderesolution_test_dual_mode_style_is_not_dark_primary": ".test_dual_mode_style_is_not_dark_primary()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L84 | neighbors=[TestModeResolution]
 
 ## Instructions
 

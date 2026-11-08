@@ -1,4 +1,4 @@
-# Node Description Batch 114 of 118
+# Node Description Batch 114 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "verifymanager": "VerifyManager" | kind=code-symbol | neighbors=[PlayerKits2]
+- "version": "Version" | kind=code-symbol | neighbors=[NMSManager]
+- "versions_nmsmanager_nmsmanager_getattributes": ".getAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L321 | neighbors=[NMSManager]
+- "versions_nmsmanager_nmsmanager_getnbt": ".getNBT()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L217 | neighbors=[NMSManager]
 - "versions_version_version_addclass": ".addClass()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L15 | neighbors=[Version]
 - "versions_version_version_addmethod": ".addMethod()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L19 | neighbors=[Version]
 - "versions_version_version_getclassref": ".getClassRef()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L23 | neighbors=[Version]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "cacheentry": "CacheEntry" | kind=code-symbol
 - "cachemanager": "CacheManager" | kind=code-symbol
 - "camerapath": "CameraPath" | kind=code-symbol
-- "chatcolormanager": "ChatColorManager" | kind=code-symbol
-- "clickaction": "ClickAction" | kind=code-symbol
-- "coinshopcategory": "CoinShopCategory" | kind=code-symbol
-- "coinshopitem": "CoinShopItem" | kind=code-symbol
 
 ## Instructions
 

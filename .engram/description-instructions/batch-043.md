@@ -1,4 +1,4 @@
-# Node Description Batch 44 of 118
+# Node Description Batch 44 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_minimessageutil_minimessageutil_sendactionbarcomponentpacket": ".sendActionBarComponentPacket()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L795 | neighbors=[MiniMessageUtil, .sendActionBarComponent(), .getNMSClass()]
+- "util_minimessageutil_minimessageutil_sendcomponentpacket": ".sendComponentPacket()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L552 | neighbors=[MiniMessageUtil, .getNMSClass(), .sendComponentToPlayer()]
+- "util_minimessageutil_minimessageutil_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L135 | neighbors=[MiniMessageUtil, .broadcast(), .sendComponentToPlayer()]
+- "util_minimessageutil_minimessageutil_sendtitle": ".sendTitle()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L894 | neighbors=[MiniMessageUtil, .parseLegacyOrMiniMessage(), .sendTitleComponents()]
 - "util_ratelimiter_ratelimiter": "RateLimiter" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RateLimiter.java:L9 | neighbors=[RateLimiter.java, Cache, .tryConsume()]
 - "util_redirectutil_redirectutil_releaseandredirect": ".releaseAndRedirect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedirectUtil.java:L13 | neighbors=[RedirectUtil, .buildCandidateList(), .tryNextCandidate()]
 - "utils_bharatmcbanner": "BharatMCBanner.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatMCBanner, e77f6ba Permanent backup of BharatMC V5…]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "antivpn_antivpnmanager_antivpnmanager_getmap": ".getMap()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L377 | neighbors=[AntiVpnManager, .load()]
 - "antivpn_antivpnmanager_antivpnmanager_isexempt": ".isExempt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L198 | neighbors=[AntiVpnManager, .matches()]
 - "antivpn_antivpnmanager_antivpnmanager_isvpnorproxy": ".isVpnOrProxy()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L294 | neighbors=[AntiVpnManager, .isRegistrationVpnBlocked()]
-- "antivpn_antivpnmanager_antivpnmanager_reload": ".reload()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L164 | neighbors=[AntiVpnManager, .load()]
-- "api_bharatloginproviderimpl_bharatloginproviderimpl_getofflineuuid": ".getOfflineUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L99 | neighbors=[BharatLoginProviderImpl, .getPlayerUUID()]
-- "api_bharatloginproviderimpl_bharatloginproviderimpl_getplayeruuid": ".getPlayerUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L119 | neighbors=[BharatLoginProviderImpl, .getOfflineUUID()]
-- "api_bharatloginproviderimpl_bharatloginproviderimpl_isauthenticated": ".isAuthenticated()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L19 | neighbors=[BharatLoginProviderImpl, .hasActiveSession()]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 106 of 118
+# Node Description Batch 106 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "sync_storesyncmanager_storesyncmanager_onpluginmessage": ".onPluginMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/StoreSyncManager.java:L64 | neighbors=[StoreSyncManager]
+- "sync_storesyncmanager_storesyncmanager_start": ".start()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/StoreSyncManager.java:L27 | neighbors=[StoreSyncManager]
+- "sync_storesyncmanager_storesyncmanager_stop": ".stop()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/StoreSyncManager.java:L56 | neighbors=[StoreSyncManager]
+- "sync_storesyncmanager_storesyncmanager_storesyncmanager": ".StoreSyncManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/sync/StoreSyncManager.java:L23 | neighbors=[StoreSyncManager]
 - "tabsocial": "TabSocial.tsx" | kind=code-symbol | source=TabSocial.tsx:L1 | neighbors=[93f0350 feat(achievements): move achiev…]
 - "tasks_inventoryupdatetaskmanager_inventoryupdatetaskmanager_execute": ".execute()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/InventoryUpdateTaskManager.java:L31 | neighbors=[InventoryUpdateTaskManager]
 - "tasks_inventoryupdatetaskmanager_inventoryupdatetaskmanager_inventoryupdatetaskmanager": ".InventoryUpdateTaskManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/tasks/InventoryUpdateTaskManager.java:L18 | neighbors=[InventoryUpdateTaskManager]
@@ -60,10 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_core_testsearchdomains_test_accessibility_query_hits_ux": ".test_accessibility_query_hits_ux()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L129 | neighbors=[TestSearchDomains]
 - "tests_test_core_testsearchdomains_test_chart_output_keeps_legacy_grade_during_risk_migration": ".test_chart_output_keeps_legacy_grade_during_risk_migration()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L186 | neighbors=[TestSearchDomains]
 - "tests_test_core_testsearchdomains_test_every_configured_domain_file_exists_and_is_searchable": ".test_every_configured_domain_file_exists_and_is_searchable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L180 | neighbors=[TestSearchDomains]
-- "tests_test_core_testsearchdomains_test_every_stack_file_exists_and_is_searchable": ".test_every_stack_file_exists_and_is_searchable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L195 | neighbors=[TestSearchDomains]
-- "tests_test_core_testsearchdomains_test_hard_negative_query_abstains_across_registered_domains_and_stacks": ".test_hard_negative_query_abstains_across_registered_domains_and_stacks()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L139 | neighbors=[TestSearchDomains]
-- "tests_test_core_testsearchdomains_test_read_failure_is_not_reported_as_a_search_result": ".test_read_failure_is_not_reported_as_a_search_result()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L114 | neighbors=[TestSearchDomains]
-- "tests_test_core_testsearchdomains_test_suggestions_never_repeat_the_input_or_offer_a_dead_first_retry": ".test_suggestions_never_repeat_the_input_or_offer_a_dead_first_retry()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L158 | neighbors=[TestSearchDomains]
 
 ## Instructions
 

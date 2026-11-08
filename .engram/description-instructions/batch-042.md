@@ -1,4 +1,4 @@
-# Node Description Batch 43 of 118
+# Node Description Batch 43 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_catalog_summary_line_endings_catalogsummarylineendingstest_test_crlf_checkout_produces_the_committed_hashes": ".test_crlf_checkout_produces_the_committed_hashes()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L62 | neighbors=[CatalogSummaryLineEndingsTest, _load_generator(), Simulate a Windows checkout: the record…]
+- "tests_test_catalog_summary_line_endings_load_generator": "_load_generator()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L30 | neighbors=[test_catalog_summary_line_endings.py, .test_crlf_checkout_produces_the_commit…, .test_digest_is_identical_for_lf_and_cr…]
+- "tests_test_core_data_quality_testsemanticcolors": "TestSemanticColors" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L39 | neighbors=[test_core_data_quality.py, .test_declared_text_and_ui_pairs_meet_r…, .test_destructive_tokens_are_not_succes…]
+- "tests_test_data_contracts_style_identities": "style_identities()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L34 | neighbors=[test_data_contracts.py, split_values(), .test_every_product_and_reasoning_style…]
 - "tests_test_data_contracts_testgeneratedcatalogcontract_test_curated_icon_and_summary_drift_fail_closed": ".test_curated_icon_and_summary_drift_fail_closed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L399 | neighbors=[TestGeneratedCatalogContract, read_rows(), .load_json()]
 - "tests_test_data_contracts_testgeneratedcatalogcontract_test_font_license_and_typography_drift_fail_closed": ".test_font_license_and_typography_drift_fail_closed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L363 | neighbors=[TestGeneratedCatalogContract, read_rows(), .load_json()]
 - "tests_test_data_contracts_testgeneratedcatalogcontract_test_font_source_revision_and_exclusion_policy_fail_closed": ".test_font_source_revision_and_exclusion_policy_fail_closed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L383 | neighbors=[TestGeneratedCatalogContract, read_rows(), .load_json()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_minimessageutil_minimessageutil_createchatcomponent": ".createChatComponent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L1061 | neighbors=[MiniMessageUtil, .getNMSClass(), .sendActionBarPacket()]
 - "util_minimessageutil_minimessageutil_parselegacyorminimessage": ".parseLegacyOrMiniMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L919 | neighbors=[MiniMessageUtil, .parse(), .sendTitle()]
 - "util_minimessageutil_minimessageutil_sendactionbar": ".sendActionBar()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L640 | neighbors=[MiniMessageUtil, .sendActionBarComponent(), .sendActionBarPacket()]
-- "util_minimessageutil_minimessageutil_sendactionbarcomponentpacket": ".sendActionBarComponentPacket()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L795 | neighbors=[MiniMessageUtil, .sendActionBarComponent(), .getNMSClass()]
-- "util_minimessageutil_minimessageutil_sendcomponentpacket": ".sendComponentPacket()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L552 | neighbors=[MiniMessageUtil, .getNMSClass(), .sendComponentToPlayer()]
-- "util_minimessageutil_minimessageutil_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L135 | neighbors=[MiniMessageUtil, .broadcast(), .sendComponentToPlayer()]
-- "util_minimessageutil_minimessageutil_sendtitle": ".sendTitle()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L894 | neighbors=[MiniMessageUtil, .parseLegacyOrMiniMessage(), .sendTitleComponents()]
 
 ## Instructions
 

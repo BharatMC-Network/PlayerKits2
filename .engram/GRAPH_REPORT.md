@@ -1,24 +1,24 @@
-# Graph Report - .  (2026-11-07)
+# Graph Report - .  (2026-11-08)
 
 ## Corpus Check
-- Large corpus: 2740 files · ~3,711,552 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.
+- Large corpus: 2802 files · ~3,810,530 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.
 
 ## Summary
-- 4719 nodes · 8611 edges · 433 communities detected
+- 4723 nodes · 8619 edges · 433 communities detected
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 26 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
-- Edge kinds: method: 3139 · calls: 1793 · imports: 1051 · MODIFIES: 905 · references: 545 · contains: 506 · ON_BRANCH: 238 · PARENT_OF: 236 · rationale_for: 71 · implements: 53 · inherits: 45 · uses: 26 · requires_env: 3
+- Edge kinds: method: 3139 · calls: 1793 · imports: 1051 · MODIFIES: 905 · references: 545 · contains: 506 · ON_BRANCH: 242 · PARENT_OF: 240 · rationale_for: 71 · implements: 53 · inherits: 45 · uses: 26 · requires_env: 3
 
 
 ## Input Scope
 - Requested: auto
 - Resolved: committed (source: default-auto)
-- Included files: 2740 · Candidates: 27612
-- Excluded: 31 untracked · 7324 ignored · 9 sensitive · 30 missing committed
+- Included files: 2802 · Candidates: 27674
+- Excluded: 135 untracked · 7328 ignored · 9 sensitive · 30 missing committed
 - Recommendation: Use --scope all or graphify.yaml inputs.corpus for a knowledge-base folder.
 
 ## Graph Freshness
-- Built from Git commit: `c94aa0e`
+- Built from Git commit: `5661f82`
 - Compare this hash to `git rev-parse HEAD` before trusting freshness-sensitive graph output.
 ## God Nodes (most connected - your core abstractions)
 1. `ConfigManager` - 116 edges
@@ -64,7 +64,7 @@ Nodes (22): BharatMCSocial, BharatPVP, DndCommand, EmoteCommand, IgnoreCommand, 
 
 ### Community 4 - "Community 4"
 Cohesion: 0.04
-Nodes (89): BharatMC, 06ab01c chore(submodule): bump bmc submodule to include heap limit build fix, 0907cde chore: update bmc submodule for 3-tier social notification system, 0a3c249 chore: update bmc submodule for store order automated fulfillment steps, 0bd9921 Fix RoleManagementPage UI sizing and performance lag, 0d9e022 fix(payment-status): update bmc submodule with polling and aligned failure state, 0e32948 revert: remove SchedulerUtil BCTask shim (not needed), 0e4edad chore(submodule): update bmc with simplified PayU topup and quick links (+81 more)
+Nodes (93): BharatMC, 06ab01c chore(submodule): bump bmc submodule to include heap limit build fix, 0907cde chore: update bmc submodule for 3-tier social notification system, 0a3c249 chore: update bmc submodule for store order automated fulfillment steps, 0bd9921 Fix RoleManagementPage UI sizing and performance lag, 0d9e022 fix(payment-status): update bmc submodule with polling and aligned failure state, 0e32948 revert: remove SchedulerUtil BCTask shim (not needed), 0e4edad chore(submodule): update bmc with simplified PayU topup and quick links (+85 more)
 
 ### Community 5 - "Community 5"
 Cohesion: 0.05
@@ -235,56 +235,56 @@ Cohesion: 0.14
 Nodes (1): SocialApiClient
 
 ### Community 47 - "Community 47"
-Cohesion: 0.07
-Nodes (21): { NodeSSH }, ssh, 1262510 chore(submodules): update Bharat-core submodule pointer to 39aab5e, 139eb4e fix(voteparty): update submodules for unified vote party handling, 4a083ee chore(submodules): update Bharat-core submodule pointer to d1521f5, 4fbd2f4 refactor(antiexploit): update Bharat-core submodule pointer, 6b66196 chore(submodules): update Bharat-core submodule pointer to b6a6646, 90ed06e feat(notifications): update bmc submodule with notification redesign and smart navigation (+13 more)
-
-### Community 48 - "Community 48"
 Cohesion: 0.11
 Nodes (1): Modern26xProtocolAdapter
 
-### Community 49 - "Community 49"
+### Community 48 - "Community 48"
 Cohesion: 0.09
 Nodes (1): ItemUtils
 
-### Community 50 - "Community 50"
+### Community 49 - "Community 49"
 Cohesion: 0.08
 Nodes (1): Modern12111ProtocolAdapter
 
-### Community 51 - "Community 51"
+### Community 50 - "Community 50"
 Cohesion: 0.12
 Nodes (13): DesignSystemGenerator, _filter_anti_patterns_for_mode(), Drop "avoid dark mode" advice once dark mode is the resolved answer., Generates design system recommendations from aggregated searches., Load reasoning rules from CSV., Execute searches across multiple domains., Find matching reasoning rule for a category., Apply reasoning rules to search results. (+5 more)
 
-### Community 52 - "Community 52"
+### Community 51 - "Community 51"
 Cohesion: 0.14
 Nodes (3): Argon2, ThreadPoolExecutor, AuthUtils
 
-### Community 53 - "Community 53"
+### Community 52 - "Community 52"
 Cohesion: 0.11
 Nodes (5): ChannelIdentifier, DebugLogger, RedisSyncManager, ServiceLocator, BharatSyncVelocity
 
-### Community 54 - "Community 54"
+### Community 53 - "Community 53"
 Cohesion: 0.17
 Nodes (3): EmbeddedAuthCoordinator, EmbeddedAuthSession, PlayerLifecycleState
 
-### Community 55 - "Community 55"
+### Community 54 - "Community 54"
 Cohesion: 0.16
 Nodes (1): EmbeddedAuthPacketCodec
 
-### Community 56 - "Community 56"
+### Community 55 - "Community 55"
 Cohesion: 0.13
 Nodes (4): ErrorHandler, ErrorStats, getDescription(), ErrorStats
 
-### Community 58 - "Community 58"
+### Community 57 - "Community 57"
 Cohesion: 0.08
 Nodes (1): Config1202ProtocolAdapter
 
-### Community 59 - "Community 59"
+### Community 58 - "Community 58"
 Cohesion: 0.08
 Nodes (1): Config1205ProtocolAdapter
 
-### Community 60 - "Community 60"
+### Community 59 - "Community 59"
 Cohesion: 0.10
 Nodes (7): BM25, BM25 ranking algorithm for text search, TestBm25CoreBehavior, TestDiagnosticsContracts, TestPersistence, TestReasoningMatch, TestTokenizer
+
+### Community 60 - "Community 60"
+Cohesion: 0.09
+Nodes (17): { NodeSSH }, ssh, 139eb4e fix(voteparty): update submodules for unified vote party handling, 4a083ee chore(submodules): update Bharat-core submodule pointer to d1521f5, 4fbd2f4 refactor(antiexploit): update Bharat-core submodule pointer, 6b66196 chore(submodules): update Bharat-core submodule pointer to b6a6646, 90ed06e feat(notifications): update bmc submodule with notification redesign and smart navigation, 93f0350 feat(achievements): move achievements to profile dashboard (/profile/achievements), apply 20% coin reward reduction, add step-by-step instructions & deep-link CTAs across all 46 milestones (+9 more)
 
 ### Community 61 - "Community 61"
 Cohesion: 0.11
@@ -398,105 +398,105 @@ Nodes (5): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons,
 Cohesion: 0.13
 Nodes (3): TestFixtureValidation, TestMetricMath, TestThresholdGate
 
-### Community 91 - "Community 91"
+### Community 90 - "Community 90"
+Cohesion: 0.13
+Nodes (16): 01912da Update bmc submodule: Generate Redeem Code title, 1832a1d Update bmc submodule: premium redeem code UI, 184eb02 docs(rules): enforce continuous remote git sync after every task and deploy, 38da94a chore(submodule): sync bmc pointer to e2b062bc (prevent social chat viewport scroll jump), 51b5c06 feat(social): bridge in-game /msg and /r to web chat even when recipient is offline in-game, 5750c12 chore(submodule): update bmc pointer to c7dec89f (player activity tracking system), 5da1835 chore(submodule): update bmc pointer with chatbox height limit fix, 8d17042 chore: update bmc submodule with AI article detection and callout fixes (+8 more)
+
+### Community 92 - "Community 92"
 Cohesion: 0.17
 Nodes (1): PacketWriter
 
-### Community 92 - "Community 92"
+### Community 93 - "Community 93"
 Cohesion: 0.13
 Nodes (3): AuthPresentationManager, AuthState(), getFilename()
 
-### Community 93 - "Community 93"
+### Community 94 - "Community 94"
 Cohesion: 0.31
 Nodes (1): CatalogRefreshTest
 
-### Community 94 - "Community 94"
+### Community 95 - "Community 95"
 Cohesion: 0.13
 Nodes (1): BharatLoginProvider
 
-### Community 95 - "Community 95"
+### Community 96 - "Community 96"
 Cohesion: 0.26
 Nodes (15): core-split, 042e133 Add Data Import/Export feature, 20388cb fix: add SchedulerUtil.BCTask nested shim for binary compat with BMCAuction, 2bd990c revert: remove SchedulerUtil BCTask shim (not needed), 3110073 fix: team getBaseLimit uses correct config key 'default-max-members' (was 'max-members' which didnt exist), 6907bc2 feat: shortlink redirection system and admin manager for bmc.best, 9b76097 fix: all staff/perk commands accept CommandSender - console can now run heal,feed,fly,vanish,flyspeed,walkspeed,freeze,unfreeze,burn,ext,god,ci, a3d4290 Sync: SEO improvements and various plugin updates (+7 more)
 
-### Community 96 - "Community 96"
+### Community 97 - "Community 97"
 Cohesion: 0.21
 Nodes (1): LangManager
 
-### Community 97 - "Community 97"
+### Community 98 - "Community 98"
 Cohesion: 0.22
 Nodes (1): KitsManager
 
-### Community 98 - "Community 98"
+### Community 99 - "Community 99"
 Cohesion: 0.13
 Nodes (1): Bounty
 
-### Community 99 - "Community 99"
+### Community 100 - "Community 100"
 Cohesion: 0.17
 Nodes (2): _rows(), TestWebStackFreshness
 
-### Community 100 - "Community 100"
+### Community 101 - "Community 101"
 Cohesion: 0.21
 Nodes (6): CoinFlipPlugin, CoinFlipApi, EconomyHook, JavaPlugin, PluginScheduler, SchedulerProvider
 
-### Community 101 - "Community 101"
+### Community 102 - "Community 102"
 Cohesion: 0.18
 Nodes (2): ConnectionPoolManager, ApiClient
 
-### Community 103 - "Community 103"
+### Community 104 - "Community 104"
 Cohesion: 0.22
 Nodes (5): GenericObjectPool, SocialRedisManager, RedisClient, SocialConfig, StatefulRedisConnection
 
-### Community 104 - "Community 104"
+### Community 105 - "Community 105"
 Cohesion: 0.14
 Nodes (1): ItemKitInventory
 
-### Community 105 - "Community 105"
+### Community 106 - "Community 106"
 Cohesion: 0.20
 Nodes (1): SocialStreamConsumer
 
-### Community 106 - "Community 106"
+### Community 107 - "Community 107"
 Cohesion: 0.15
 Nodes (2): CoinFlipStatus, CoinFlip
 
-### Community 107 - "Community 107"
+### Community 108 - "Community 108"
 Cohesion: 0.28
 Nodes (1): BMCVCommand
 
-### Community 108 - "Community 108"
+### Community 109 - "Community 109"
 Cohesion: 0.26
 Nodes (1): FriendCommand
 
-### Community 109 - "Community 109"
+### Community 110 - "Community 110"
 Cohesion: 0.19
 Nodes (2): KitIntegrationManager, KitResult
 
-### Community 110 - "Community 110"
+### Community 111 - "Community 111"
 Cohesion: 0.15
 Nodes (1): KitItemPotionData
 
-### Community 111 - "Community 111"
+### Community 112 - "Community 112"
 Cohesion: 0.18
 Nodes (1): RedisSyncManager
 
-### Community 112 - "Community 112"
+### Community 113 - "Community 113"
 Cohesion: 0.27
 Nodes (3): ServerVersion, Version, NMSManager
 
-### Community 113 - "Community 113"
+### Community 114 - "Community 114"
 Cohesion: 0.15
 Nodes (1): TestDomainDetection
 
-### Community 114 - "Community 114"
+### Community 115 - "Community 115"
 Cohesion: 0.15
 Nodes (1): TestSearchDomains
 
-### Community 115 - "Community 115"
+### Community 116 - "Community 116"
 Cohesion: 0.15
 Nodes (1): MiniMessageUtils
-
-### Community 116 - "Community 116"
-Cohesion: 0.17
-Nodes (12): 01912da Update bmc submodule: Generate Redeem Code title, 1832a1d Update bmc submodule: premium redeem code UI, 38da94a chore(submodule): sync bmc pointer to e2b062bc (prevent social chat viewport scroll jump), 51b5c06 feat(social): bridge in-game /msg and /r to web chat even when recipient is offline in-game, 8d17042 chore: update bmc submodule with AI article detection and callout fixes, 9b37567 docs(rules): strengthen no_jar_deploy with strict local artifact isolation and zero remote compilation, ab4125e chore(BharatMC V5.0): automated sync updates on 2026-11-05 01:21:49, b4d978c fix(social): add missing msg.format, msg.sent-format and msg.received-notify-web keys to lang configs (+4 more)
 
 ### Community 117 - "Community 117"
 Cohesion: 0.17
@@ -1803,17 +1803,17 @@ Nodes (1): ZonePortalManager
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 46`** (1 nodes): `SocialApiClient`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 48`** (1 nodes): `Modern26xProtocolAdapter`
+- **Thin community `Community 47`** (1 nodes): `Modern26xProtocolAdapter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 49`** (1 nodes): `ItemUtils`
+- **Thin community `Community 48`** (1 nodes): `ItemUtils`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 50`** (1 nodes): `Modern12111ProtocolAdapter`
+- **Thin community `Community 49`** (1 nodes): `Modern12111ProtocolAdapter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 55`** (1 nodes): `EmbeddedAuthPacketCodec`
+- **Thin community `Community 54`** (1 nodes): `EmbeddedAuthPacketCodec`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 58`** (1 nodes): `Config1202ProtocolAdapter`
+- **Thin community `Community 57`** (1 nodes): `Config1202ProtocolAdapter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 59`** (1 nodes): `Config1205ProtocolAdapter`
+- **Thin community `Community 58`** (1 nodes): `Config1205ProtocolAdapter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 61`** (1 nodes): `PreConfigProtocolAdapter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -1849,43 +1849,43 @@ Nodes (1): ZonePortalManager
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 87`** (1 nodes): `HunterStats`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 91`** (1 nodes): `PacketWriter`
+- **Thin community `Community 92`** (1 nodes): `PacketWriter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 93`** (1 nodes): `CatalogRefreshTest`
+- **Thin community `Community 94`** (1 nodes): `CatalogRefreshTest`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 94`** (1 nodes): `BharatLoginProvider`
+- **Thin community `Community 95`** (1 nodes): `BharatLoginProvider`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 96`** (1 nodes): `LangManager`
+- **Thin community `Community 97`** (1 nodes): `LangManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 97`** (1 nodes): `KitsManager`
+- **Thin community `Community 98`** (1 nodes): `KitsManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 98`** (1 nodes): `Bounty`
+- **Thin community `Community 99`** (1 nodes): `Bounty`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 99`** (2 nodes): `_rows()`, `TestWebStackFreshness`
+- **Thin community `Community 100`** (2 nodes): `_rows()`, `TestWebStackFreshness`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 101`** (2 nodes): `ConnectionPoolManager`, `ApiClient`
+- **Thin community `Community 102`** (2 nodes): `ConnectionPoolManager`, `ApiClient`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 104`** (1 nodes): `ItemKitInventory`
+- **Thin community `Community 105`** (1 nodes): `ItemKitInventory`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 105`** (1 nodes): `SocialStreamConsumer`
+- **Thin community `Community 106`** (1 nodes): `SocialStreamConsumer`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 106`** (2 nodes): `CoinFlipStatus`, `CoinFlip`
+- **Thin community `Community 107`** (2 nodes): `CoinFlipStatus`, `CoinFlip`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 107`** (1 nodes): `BMCVCommand`
+- **Thin community `Community 108`** (1 nodes): `BMCVCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 108`** (1 nodes): `FriendCommand`
+- **Thin community `Community 109`** (1 nodes): `FriendCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 109`** (2 nodes): `KitIntegrationManager`, `KitResult`
+- **Thin community `Community 110`** (2 nodes): `KitIntegrationManager`, `KitResult`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 110`** (1 nodes): `KitItemPotionData`
+- **Thin community `Community 111`** (1 nodes): `KitItemPotionData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 111`** (1 nodes): `RedisSyncManager`
+- **Thin community `Community 112`** (1 nodes): `RedisSyncManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 113`** (1 nodes): `TestDomainDetection`
+- **Thin community `Community 114`** (1 nodes): `TestDomainDetection`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 114`** (1 nodes): `TestSearchDomains`
+- **Thin community `Community 115`** (1 nodes): `TestSearchDomains`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 115`** (1 nodes): `MiniMessageUtils`
+- **Thin community `Community 116`** (1 nodes): `MiniMessageUtils`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 119`** (1 nodes): `PacketReader`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -2497,11 +2497,11 @@ Nodes (1): ZonePortalManager
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ConfigManager` connect `Community 6` to `Community 5`, `Community 83`, `Community 90`, `Community 166`, `Community 253`, `Community 254`, `Community 0`, `Community 100`?**
+- **Why does `ConfigManager` connect `Community 6` to `Community 5`, `Community 83`, `Community 91`, `Community 166`, `Community 253`, `Community 254`, `Community 0`, `Community 101`?**
   _High betweenness centrality (0.046) - this node is a cross-community bridge._
-- **Why does `DatabaseManager` connect `Community 2` to `Community 1`, `Community 100`, `Community 5`, `Community 3`?**
+- **Why does `DatabaseManager` connect `Community 2` to `Community 1`, `Community 101`, `Community 5`, `Community 3`?**
   _High betweenness centrality (0.037) - this node is a cross-community bridge._
-- **Why does `KitItem` connect `Community 28` to `Community 0`, `Community 57`, `Community 247`?**
+- **Why does `KitItem` connect `Community 28` to `Community 0`, `Community 56`, `Community 247`?**
   _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **What connects `mcp-remote`, `uvx`, `serena-mcp-server` to the rest of the system?**
   _103 weakly-connected nodes found - possible documentation gaps or missing edges._

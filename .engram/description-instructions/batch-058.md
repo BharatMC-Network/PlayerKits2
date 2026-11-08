@@ -1,4 +1,4 @@
-# Node Description Batch 59 of 118
+# Node Description Batch 59 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "pinata_pinataconfigmanager_pinataconfigmanager_getmaxhits": ".getMaxHits()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L125 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getpinataname": ".getPinataName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L68 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getpos1": ".getPos1()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L88 | neighbors=[PinataConfigManager, .getConfig()]
+- "pinata_pinataconfigmanager_pinataconfigmanager_getpos2": ".getPos2()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L98 | neighbors=[PinataConfigManager, .getConfig()]
 - "pinata_pinataconfigmanager_pinataconfigmanager_getquests": ".getQuests()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L153 | neighbors=[PinataConfigManager, .getConfig()]
 - "pinata_pinataconfigmanager_pinataconfigmanager_getradius": ".getRadius()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L59 | neighbors=[PinataConfigManager, .getConfig()]
 - "pinata_pinataconfigmanager_pinataconfigmanager_getscrollcolor": ".getScrollColor()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L145 | neighbors=[PinataConfigManager, .getConfig()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "playerdatasavetask": "PlayerDataSaveTask" | kind=code-symbol | neighbors=[PlayerKits2.java, PlayerKits2]
 - "playerkits2hook": "PlayerKits2Hook" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync]
 - "presentation_authpresentationmanager_authpresentationmanager_loadtilesfromfile": ".loadTilesFromFile()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L127 | neighbors=[AuthPresentationManager, .loadAllImages()]
-- "presentation_authpresentationmanager_authstate": "AuthState()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L30 | neighbors=[AuthPresentationManager.java, AuthPresentationManager]
-- "presentation_authpresentationmanager_getfilename": "getFilename()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L33 | neighbors=[AuthPresentationManager.java, .loadAllImages()]
-- "presentation_generateauthimages_generateauthimages_drawcommandbox": ".drawCommandBox()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L295 | neighbors=[GenerateAuthImages, .createAuthImage()]
-- "presentation_generateauthimages_generateauthimages_drawcompactkeybind": ".drawCompactKeybind()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L267 | neighbors=[GenerateAuthImages, .createAuthImage()]
 
 ## Instructions
 

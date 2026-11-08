@@ -1,4 +1,4 @@
-# Node Description Batch 74 of 118
+# Node Description Batch 74 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "confighandler": "ConfigHandler" | kind=code-symbol | neighbors=[ConfigManager]
+- "configmigrator": "ConfigMigrator" | kind=code-symbol | neighbors=[ConfigManager]
+- "configs_configsmanager_configsmanager_configsmanager": ".ConfigsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L15 | neighbors=[ConfigsManager]
+- "configs_configsmanager_configsmanager_configure": ".configure()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L24 | neighbors=[ConfigsManager]
 - "configs_configsmanager_configsmanager_getinventoryconfigmanager": ".getInventoryConfigManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L50 | neighbors=[ConfigsManager]
 - "configs_configsmanager_configsmanager_getkitsconfigmanager": ".getKitsConfigManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L34 | neighbors=[ConfigsManager]
 - "configs_configsmanager_configsmanager_getmainconfigmanager": ".getMainConfigManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L42 | neighbors=[ConfigsManager]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "core_servicelocator_servicelocator_clearservices": ".clearServices()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/core/ServiceLocator.java:L153 | neighbors=[ServiceLocator]
 - "core_servicelocator_servicelocator_getservicestats": ".getServiceStats()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/core/ServiceLocator.java:L138 | neighbors=[ServiceLocator]
 - "core_servicelocator_servicelocator_servicelocator": ".ServiceLocator()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/core/ServiceLocator.java:L27 | neighbors=[ServiceLocator]
-- "crypto_ecdhkeymanager_ecdhkeymanager_cacheremotepublickey": ".cacheRemotePublicKey()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L95 | neighbors=[ECDHKeyManager]
-- "crypto_ecdhkeymanager_ecdhkeymanager_checkrotations": ".checkRotations()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L289 | neighbors=[ECDHKeyManager]
-- "crypto_ecdhkeymanager_ecdhkeymanager_ecdhkeymanager": ".ECDHKeyManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L46 | neighbors=[ECDHKeyManager]
-- "crypto_ecdhkeymanager_ecdhkeymanager_encryptchannel": ".encryptChannel()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L116 | neighbors=[ECDHKeyManager]
 
 ## Instructions
 

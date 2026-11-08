@@ -1,4 +1,4 @@
-# Node Description Batch 73 of 118
+# Node Description Batch 73 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_settings_settings_dailyrequiredkills": ".dailyRequiredKills()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L28 | neighbors=[Settings]
+- "config_settings_settings_dailyreward": ".dailyReward()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L27 | neighbors=[Settings]
+- "config_settings_settings_maxbounty": ".maxBounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L13 | neighbors=[Settings]
+- "config_settings_settings_maxclaimspertargetperday": ".maxClaimsPerTargetPerDay()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L21 | neighbors=[Settings]
 - "config_settings_settings_minbounty": ".minBounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L12 | neighbors=[Settings]
 - "config_settings_settings_minimumcombatmillis": ".minimumCombatMillis()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L18 | neighbors=[Settings]
 - "config_settings_settings_preventsameipclaims": ".preventSameIpClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L19 | neighbors=[Settings]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_socialconfig_socialconfig_isemotesenabled": ".isEmotesEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L202 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_isencryptionenabled": ".isEncryptionEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L195 | neighbors=[SocialConfig]
 - "config_socialconfig_socialconfig_socialconfig": ".SocialConfig()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L49 | neighbors=[SocialConfig]
-- "confighandler": "ConfigHandler" | kind=code-symbol | neighbors=[ConfigManager]
-- "configmigrator": "ConfigMigrator" | kind=code-symbol | neighbors=[ConfigManager]
-- "configs_configsmanager_configsmanager_configsmanager": ".ConfigsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L15 | neighbors=[ConfigsManager]
-- "configs_configsmanager_configsmanager_configure": ".configure()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L24 | neighbors=[ConfigsManager]
 
 ## Instructions
 

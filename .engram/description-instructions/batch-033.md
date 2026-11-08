@@ -1,4 +1,4 @@
-# Node Description Batch 34 of 118
+# Node Description Batch 34 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commit:repo:github.com/brdshado/BharatMC@e0a34d3b96baeba0a0d21e37db647512e5597a87": "e0a34d3 chore: update bmc submodule pointer to 1747af76 (Database Activity Logs…" | kind=Commit | source=git | neighbors=[8d17042 chore: update bmc submodule wit…, BharatMC, 01912da Update bmc submodule: Generate …]
+- "commit:repo:github.com/brdshado/BharatMC@e43f462acb334eb0136188b4228d3f22de8221dc": "e43f462 Fix missing listener block for VOTE_STATUS_RESPONSE in RedisSyncManager" | kind=Commit | source=git | neighbors=[a3d4290 Sync: SEO improvements and vari…, core-split, 042e133 Add Data Import/Export feature]
+- "commit:repo:github.com/brdshado/BharatMC@e6d9d75caf75ef9f1f988b18d176e6f13d07309f": "e6d9d75 update bmc submodule with GlobalAirdropWidget" | kind=Commit | source=git | neighbors=[ac16c8f update bmc submodule with user …, BharatMC, f6f11de chore(submodules): update Bhara…]
+- "commit:repo:github.com/brdshado/BharatMC@ea058f93b65c69186588e42b9baa4a78116e2aee": "ea058f9 chore(submodule): update bmc reference to 6853f648" | kind=Commit | source=git | neighbors=[3dddfc8 chore(submodule): update bmc re…, BharatMC, 4904b30 chore: update bmc submodule to …]
 - "commit:repo:github.com/brdshado/BharatMC@eab8cee0068d51372840a044dfd71e20894104d5": "eab8cee Refactor RolesManagementPage permissions UI" | kind=Commit | source=git | neighbors=[923c343 feat: complete visitor intellig…, BharatMC, 0bd9921 Fix RoleManagementPage UI sizin…]
 - "commit:repo:github.com/brdshado/BharatMC@eea89836a1546e1ea71807f18226f1ab8d355412": "eea8983 chore: cleanup scrap files, update bmc submodule pointer and sync core …" | kind=Commit | source=git | neighbors=[bacf14d feat(ticketing): unified multi-…, core-split, b19e2ca feat(core): implement vanish pr…]
 - "commit:repo:github.com/brdshado/BharatMC@f0d45cb680221b561e236c379a9becc7d2f82cd6": "f0d45cb fix: update bmc submodule pointer for donation announcement polish" | kind=Commit | source=git | neighbors=[BharatMC, cb51ebd fix: update bmc submodule point…, fbf144d feat: link bmc submodule with d…]
@@ -60,10 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "configs_playersconfigmanager_playersconfigmanager_saveconfig": ".saveConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/PlayersConfigManager.java:L74 | neighbors=[PlayersConfigManager, .resetKitForAllPlayers(), .saveConfigs()]
 - "core_servicelocator_servicelocator_getservice": ".getService()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/core/ServiceLocator.java:L53 | neighbors=[ServiceLocator, .initializeServices(), .shutdownServices()]
 - "core_servicelocator_servicelocator_shutdownservices": ".shutdownServices()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/core/ServiceLocator.java:L115 | neighbors=[ServiceLocator, .getService(), .hasService()]
-- "crypto_ecdhkeymanager_ecdhkeymanager_decrypt": ".decrypt()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L205 | neighbors=[ECDHKeyManager, .deriveAesKey(), .getOrGenerateKeyPair()]
-- "crypto_ecdhkeymanager_ecdhkeymanager_deriveaeskey": ".deriveAesKey()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L370 | neighbors=[ECDHKeyManager, .decrypt(), .encrypt()]
-- "crypto_ecdhkeymanager_ecdhkeymanager_encrypt": ".encrypt()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L150 | neighbors=[ECDHKeyManager, .deriveAesKey(), .getOrGenerateKeyPair()]
-- "crypto_ecdhkeymanager_ecdhkeymanager_generateandsavekeypair": ".generateAndSaveKeyPair()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L328 | neighbors=[ECDHKeyManager, .getOrGenerateKeyPair(), .loadKeyPair()]
 
 ## Instructions
 

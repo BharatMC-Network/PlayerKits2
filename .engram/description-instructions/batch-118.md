@@ -17,19 +17,6 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "tpamanager": "TpaManager" | kind=code-symbol
-- "tparequest": "TpaRequest" | kind=code-symbol
-- "versionmigration": "VersionMigration" | kind=code-symbol
-- "visualmanager": "VisualManager" | kind=code-symbol
-- "votemodule": "VoteModule" | kind=code-symbol
-- "wandmanager": "WandManager" | kind=code-symbol
-- "warpsmanager": "WarpsManager" | kind=code-symbol
-- "warrantmanager": "WarrantManager" | kind=code-symbol
-- "websocket": "WebSocket" | kind=code-symbol
-- "worldguardhook": "WorldGuardHook" | kind=code-symbol
-- "worldmanager": "WorldManager" | kind=code-symbol
-- "zone": "Zone" | kind=code-symbol
-- "zonemanager": "ZoneManager" | kind=code-symbol
 - "zoneportalmanager": "ZonePortalManager" | kind=code-symbol
 
 ## Instructions

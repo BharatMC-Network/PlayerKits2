@@ -1,4 +1,4 @@
-# Node Description Batch 36 of 118
+# Node Description Batch 36 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_databasemanager_databasemanager_removevpnwhitelist": ".removeVpnWhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1363 | neighbors=[DatabaseManager, .err(), .getConnection()]
+- "database_databasemanager_databasemanager_savedailymission": ".saveDailyMission()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L371 | neighbors=[DatabaseManager, .dailyMission(), .connection()]
+- "database_databasemanager_databasemanager_set2fasecret": ".set2FASecret()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L712 | neighbors=[DatabaseManager, .err(), .getConnection()]
+- "database_databasemanager_databasemanager_setaccounttype": ".setAccountType()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L884 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_setemail": ".setEmail()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L838 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_topbounties": ".topBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L115 | neighbors=[DatabaseManager, .connection(), .readBounty()]
 - "database_databasemanager_databasemanager_unregister": ".unregister()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L732 | neighbors=[DatabaseManager, .err(), .getConnection()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "edit_inventoryeditdisplaymanager_inventoryeditdisplaymanager_getkitdisplayitemfromtype": ".getKitDisplayItemFromType()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditDisplayManager.java:L166 | neighbors=[InventoryEditDisplayManager, .getKitActionsFromType(), .openInventory()]
 - "edit_inventoryeditdisplaymanager_inventoryeditdisplaymanager_openinventory": ".openInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditDisplayManager.java:L31 | neighbors=[InventoryEditDisplayManager, .clickInventory(), .getKitDisplayItemFromType()]
 - "edit_inventoryeditdisplaymanager_inventoryeditdisplaymanager_savekititem": ".saveKitItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditDisplayManager.java:L107 | neighbors=[InventoryEditDisplayManager, .clickInventory(), .getKitActionsFromType()]
-- "edit_inventoryeditkititemsmanager_inventoryeditkititemsmanager_openinventory": ".openInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditKitItemsManager.java:L30 | neighbors=[InventoryEditKitItemsManager, .clickInventory(), .setItemOffHand()]
-- "edit_inventoryeditkititemsmanager_inventoryeditkititemsmanager_setitemoffhand": ".setItemOffHand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditKitItemsManager.java:L119 | neighbors=[InventoryEditKitItemsManager, .clickOffHand(), .openInventory()]
-- "edit_inventoryeditmanager_inventoryeditmanager_setautoarmor": ".setAutoArmor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L313 | neighbors=[InventoryEditManager, .clickInventory(), .openInventory()]
-- "edit_inventoryeditmanager_inventoryeditmanager_setonetime": ".setOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L306 | neighbors=[InventoryEditManager, .clickInventory(), .openInventory()]
 
 ## Instructions
 

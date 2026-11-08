@@ -1,4 +1,4 @@
-# Node Description Batch 61 of 118
+# Node Description Batch 61 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getopenscreenpacketid": ".getOpenScreenPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L46 | neighbors=[Modern26xProtocolAdapter, .shift()]
+- "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getplayerabilitiespacketid": ".getPlayerAbilitiesPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L56 | neighbors=[Modern26xProtocolAdapter, .shift()]
+- "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L61 | neighbors=[Modern26xProtocolAdapter, .shift()]
+- "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getupdatetimepacketid": ".getUpdateTimePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L157 | neighbors=[Modern26xProtocolAdapter, .shift()]
 - "protocol_presentationpacketbuilder_presentationpacketbuilder_createitemframespawnpacket": ".createItemFrameSpawnPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PresentationPacketBuilder.java:L49 | neighbors=[PresentationPacketBuilder, .getYawAngleForFacing()]
 - "protocol_presentationpacketbuilder_presentationpacketbuilder_getfilledmapitemid": ".getFilledMapItemId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PresentationPacketBuilder.java:L148 | neighbors=[PresentationPacketBuilder, .createItemFrameMetadataPacket()]
 - "protocol_presentationpacketbuilder_presentationpacketbuilder_getmapidcomponenttype": ".getMapIdComponentType()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PresentationPacketBuilder.java:L167 | neighbors=[PresentationPacketBuilder, .createItemFrameMetadataPacket()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_search_format_output": "format_output()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/search.py:L44 | neighbors=[search.py, Format results for Claude consumption (…]
 - "scripts_validate_data_check_app_interface_contract": "_check_app_interface_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L740 | neighbors=[validate_data.py, _check_core_data_contract()]
 - "scripts_validate_data_check_chart_contract": "_check_chart_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L417 | neighbors=[validate_data.py, _check_core_data_contract()]
-- "scripts_validate_data_check_landing_claims": "_check_landing_claims()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L758 | neighbors=[validate_data.py, _check_core_data_contract()]
-- "scripts_validate_data_check_motion_contract": "_check_motion_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L733 | neighbors=[validate_data.py, _check_core_data_contract()]
-- "scripts_validate_data_check_react_contract": "_check_react_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L747 | neighbors=[validate_data.py, _check_core_data_contract()]
-- "scripts_validate_data_check_reasoning_contract": "_check_reasoning_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L331 | neighbors=[validate_data.py, validate()]
 
 ## Instructions
 

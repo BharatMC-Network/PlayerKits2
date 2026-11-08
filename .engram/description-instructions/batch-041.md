@@ -1,4 +1,4 @@
-# Node Description Batch 42 of 118
+# Node Description Batch 42 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_reasoning_contract_parse_decision_rules": "parse_decision_rules()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py:L67 | neighbors=[reasoning_contract.py, _validate_action(), Parse the canonical condition -> action…]
+- "scripts_validate_data_check_color_contract": "_check_color_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L387 | neighbors=[validate_data.py, contrast_ratio(), _check_core_data_contract()]
+- "scripts_validate_data_check_file": "_check_file()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L169 | neighbors=[validate_data.py, _read_rows(), validate()]
+- "scripts_validate_data_check_icon_contract": "_check_icon_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L702 | neighbors=[validate_data.py, _check_core_data_contract(), _split()]
 - "scripts_validate_data_check_phosphor_catalog": "_check_phosphor_catalog()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L600 | neighbors=[validate_data.py, _check_catalog_contract(), _catalog_date()]
 - "scripts_validate_data_check_style_contract": "_check_style_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L231 | neighbors=[validate_data.py, _split(), validate()]
 - "scripts_validate_data_font_families": "_font_families()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L436 | neighbors=[validate_data.py, _check_font_catalog(), _check_typography_contract()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_catalog_refresh_catalogrefreshtest_test_live_font_refresh_requires_environment_key": ".test_live_font_refresh_requires_environment_key()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L65 | neighbors=[CatalogRefreshTest, .font_args(), .run_command()]
 - "tests_test_catalog_refresh_catalogrefreshtest_test_official_metadata_checkout_is_strict_and_reusable": ".test_official_metadata_checkout_is_strict_and_reusable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L173 | neighbors=[CatalogRefreshTest, .font_args(), .run_command()]
 - "tests_test_catalog_summary_line_endings": "test_catalog_summary_line_endings.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, CatalogSummaryLineEndingsTest, _load_generator()]
-- "tests_test_catalog_summary_line_endings_catalogsummarylineendingstest_test_crlf_checkout_produces_the_committed_hashes": ".test_crlf_checkout_produces_the_committed_hashes()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L62 | neighbors=[CatalogSummaryLineEndingsTest, _load_generator(), Simulate a Windows checkout: the record…]
-- "tests_test_catalog_summary_line_endings_load_generator": "_load_generator()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L30 | neighbors=[test_catalog_summary_line_endings.py, .test_crlf_checkout_produces_the_commit…, .test_digest_is_identical_for_lf_and_cr…]
-- "tests_test_core_data_quality_testsemanticcolors": "TestSemanticColors" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L39 | neighbors=[test_core_data_quality.py, .test_declared_text_and_ui_pairs_meet_r…, .test_destructive_tokens_are_not_succes…]
-- "tests_test_data_contracts_style_identities": "style_identities()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L34 | neighbors=[test_data_contracts.py, split_values(), .test_every_product_and_reasoning_style…]
 
 ## Instructions
 

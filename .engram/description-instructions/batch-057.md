@@ -1,4 +1,4 @@
-# Node Description Batch 58 of 118
+# Node Description Batch 58 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "messages_velocitymessagesender_velocitymessagesender_sendmessagetoplayeronserver": ".sendMessageToPlayerOnServer()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L274 | neighbors=[VelocityMessageSender, .sendMessage()]
+- "messages_velocitymessagesender_velocitymessagesender_sendtoserver": ".sendToServer()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L173 | neighbors=[VelocityMessageSender, .sendMessage()]
+- "messagesender": "MessageSender" | kind=code-symbol | neighbors=[BackendMessageSender, VelocityMessageSender]
+- "messagetobyteencoder": "MessageToByteEncoder" | kind=code-symbol | neighbors=[MinecraftFrameEncoder.java, MinecraftFrameEncoder]
 - "methodhandle": "MethodHandle" | kind=code-symbol | neighbors=[EmbeddedAuthSession.java, EmbeddedAuthSession]
 - "model_bountycontribution": "BountyContribution.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/BountyContribution.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, 85d4ed9 Add Data Import/Export feature]
 - "model_claimrecord": "ClaimRecord.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/ClaimRecord.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, 85d4ed9 Add Data Import/Export feature]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "pinata_pinataconfigmanager_pinataconfigmanager_getlootchance": ".getLootChance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L157 | neighbors=[PinataConfigManager, .getConfig()]
 - "pinata_pinataconfigmanager_pinataconfigmanager_getlootcoinsamounts": ".getLootCoinsAmounts()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L175 | neighbors=[PinataConfigManager, .getConfig()]
 - "pinata_pinataconfigmanager_pinataconfigmanager_getlootshardsamounts": ".getLootShardsAmounts()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L171 | neighbors=[PinataConfigManager, .getConfig()]
-- "pinata_pinataconfigmanager_pinataconfigmanager_getmaxhits": ".getMaxHits()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L125 | neighbors=[PinataConfigManager, .getConfig()]
-- "pinata_pinataconfigmanager_pinataconfigmanager_getpinataname": ".getPinataName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L68 | neighbors=[PinataConfigManager, .getConfig()]
-- "pinata_pinataconfigmanager_pinataconfigmanager_getpos1": ".getPos1()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L88 | neighbors=[PinataConfigManager, .getConfig()]
-- "pinata_pinataconfigmanager_pinataconfigmanager_getpos2": ".getPos2()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L98 | neighbors=[PinataConfigManager, .getConfig()]
 
 ## Instructions
 

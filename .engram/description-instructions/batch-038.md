@@ -1,4 +1,4 @@
-# Node Description Batch 39 of 118
+# Node Description Batch 39 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "listeners_playertrackinglistener_playertrackinglistener_ondisconnect": ".onDisconnect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/PlayerTrackingListener.java:L57 | neighbors=[PlayerTrackingListener, .getPlayerType(), .sendPlayerUpdate()]
+- "listeners_playertrackinglistener_playertrackinglistener_onserverconnected": ".onServerConnected()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/PlayerTrackingListener.java:L27 | neighbors=[PlayerTrackingListener, .getPlayerType(), .sendPlayerUpdate()]
+- "login_bharatlogin_bharatlogin_getauthfallbackservers": ".getAuthFallbackServers()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2226 | neighbors=[BharatLogin, .findAuthFallbackServer(), .getMap()]
+- "login_bharatlogin_bharatlogin_isauthfallbackenabled": ".isAuthFallbackEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2219 | neighbors=[BharatLogin, .findAuthFallbackServer(), .getMap()]
 - "login_bharatlogin_bharatlogin_isdebugenabled": ".isDebugEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2257 | neighbors=[BharatLogin, .debug(), .onProxyInitialize()]
 - "login_bharatlogin_bharatlogin_loadconfig": ".loadConfig()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L415 | neighbors=[BharatLogin, .onProxyInitialize(), .setDebugMode()]
 - "login_bharatlogin_bharatlogin_onchat": ".onChat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1706 | neighbors=[BharatLogin, .getPlayer(), .isPlayerInLimbo()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_playerdatakit": "PlayerDataKit.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerDataKit.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PlayerDataKit, e77f6ba Permanent backup of BharatMC V5…]
 - "mysqlconnection": "MySQLConnection" | kind=code-symbol | neighbors=[PlayerKits2.java, PlayerKits2, PlayerDataManager.java]
 - "pinata_pinataconfigmanager_pinataconfigmanager_isenabled": ".isEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L49 | neighbors=[PinataConfigManager, .getConfig(), .toggleEnabled()]
-- "pinata_pinataconfigmanager_pinataconfigmanager_pinataconfigmanager": ".PinataConfigManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L20 | neighbors=[PinataConfigManager, .reloadConfig(), .saveDefaultConfig()]
-- "pinata_pinataconfigmanager_pinataconfigmanager_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L26 | neighbors=[PinataConfigManager, .getConfig(), .PinataConfigManager()]
-- "pinata_pinataconfigmanager_pinataconfigmanager_setpos1": ".setPos1()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L72 | neighbors=[PinataConfigManager, .getConfig(), .saveConfig()]
-- "pinata_pinataconfigmanager_pinataconfigmanager_setpos2": ".setPos2()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L80 | neighbors=[PinataConfigManager, .getConfig(), .saveConfig()]
 
 ## Instructions
 

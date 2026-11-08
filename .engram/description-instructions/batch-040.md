@@ -1,4 +1,4 @@
-# Node Description Batch 41 of 118
+# Node Description Batch 41 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_preconfigprotocoladapter_preconfigprotocoladapter_writeemptycodec": ".writeEmptyCodec()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L345 | neighbors=[PreConfigProtocolAdapter, .writeCodecNbt(), .writeDimensionNbt()]
+- "protocol_presentationpacketbuilder_presentationpacketbuilder_createitemframemetadatapacket": ".createItemFrameMetadataPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PresentationPacketBuilder.java:L175 | neighbors=[PresentationPacketBuilder, .getFilledMapItemId(), .getMapIdComponentType()]
+- "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest_testplaypacketsagainstvelocitydecoder": ".testPlayPacketsAgainstVelocityDecoder()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L24 | neighbors=[ProtocolCompatibilityInspectionTest, .testPacket(), .testTypedPacketEncoding()]
+- "redis_redissyncmanager_redissyncmanager_initialize": ".initialize()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L53 | neighbors=[RedisSyncManager, .startListener(), .RedisSyncManager()]
 - "redis_socialeventenvelope": "SocialEventEnvelope.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, SocialEventEnvelope, 57f7de0 Phase 2A: BharatMCSocial - Lett…]
 - "redis_socialstreamconsumer_socialstreamconsumer_consumeloop": ".consumeLoop()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L80 | neighbors=[SocialStreamConsumer, .processMessage(), .waitForLoginApi()]
 - "redismanager": "RedisManager" | kind=code-symbol | neighbors=[BharatLoginProviderImpl.java, BharatLogin.java, BharatLogin]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_jq_shim_flattenoptionalfield": "flattenOptionalField()" | kind=code-symbol | source=.agents/skills/minecraft-world-generation/scripts/jq-shim.mjs:L75 | neighbors=[jq-shim.mjs, evaluateFilter(), present()]
 - "scripts_jq_shim_ispackversion": "isPackVersion()" | kind=code-symbol | source=.agents/skills/minecraft-resource-pack/scripts/jq-shim.mjs:L135 | neighbors=[jq-shim.mjs, evaluateFilter(), isInteger()]
 - "scripts_jq_shim_packhasfield": "packHasField()" | kind=code-symbol | source=.agents/skills/minecraft-resource-pack/scripts/jq-shim.mjs:L140 | neighbors=[jq-shim.mjs, evaluateFilter(), isObject()]
-- "scripts_reasoning_contract_parse_decision_rules": "parse_decision_rules()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py:L67 | neighbors=[reasoning_contract.py, _validate_action(), Parse the canonical condition -> action…]
-- "scripts_validate_data_check_color_contract": "_check_color_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L387 | neighbors=[validate_data.py, contrast_ratio(), _check_core_data_contract()]
-- "scripts_validate_data_check_file": "_check_file()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L169 | neighbors=[validate_data.py, _read_rows(), validate()]
-- "scripts_validate_data_check_icon_contract": "_check_icon_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L702 | neighbors=[validate_data.py, _check_core_data_contract(), _split()]
 
 ## Instructions
 

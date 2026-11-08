@@ -1,4 +1,4 @@
-# Node Description Batch 60 of 118
+# Node Description Batch 60 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "presentation_authpresentationmanager_authstate": "AuthState()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L30 | neighbors=[AuthPresentationManager.java, AuthPresentationManager]
+- "presentation_authpresentationmanager_getfilename": "getFilename()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/AuthPresentationManager.java:L33 | neighbors=[AuthPresentationManager.java, .loadAllImages()]
+- "presentation_generateauthimages_generateauthimages_drawcommandbox": ".drawCommandBox()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L295 | neighbors=[GenerateAuthImages, .createAuthImage()]
+- "presentation_generateauthimages_generateauthimages_drawcompactkeybind": ".drawCompactKeybind()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L267 | neighbors=[GenerateAuthImages, .createAuthImage()]
 - "presentation_generateauthimages_generateauthimages_drawinfobadge": ".drawInfoBadge()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L285 | neighbors=[GenerateAuthImages, .createAuthImage()]
 - "presentation_generateauthimages_generateauthimages_main": ".main()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateAuthImages.java:L47 | neighbors=[GenerateAuthImages, .createAuthImage()]
 - "presentation_generatediagnosticimage_generatediagnosticimage": "GenerateDiagnosticImage" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/GenerateDiagnosticImage.java:L8 | neighbors=[GenerateDiagnosticImage.java, .main()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getlevelchunkpacketid": ".getLevelChunkPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L71 | neighbors=[Modern26xProtocolAdapter, .shift()]
 - "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getmapdatapacketid": ".getMapDataPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L132 | neighbors=[Modern26xProtocolAdapter, .shift()]
 - "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getopenbookpacketid": ".getOpenBookPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L51 | neighbors=[Modern26xProtocolAdapter, .shift()]
-- "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getopenscreenpacketid": ".getOpenScreenPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L46 | neighbors=[Modern26xProtocolAdapter, .shift()]
-- "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getplayerabilitiespacketid": ".getPlayerAbilitiesPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L56 | neighbors=[Modern26xProtocolAdapter, .shift()]
-- "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L61 | neighbors=[Modern26xProtocolAdapter, .shift()]
-- "protocol_modern26xprotocoladapter_modern26xprotocoladapter_getupdatetimepacketid": ".getUpdateTimePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern26xProtocolAdapter.java:L157 | neighbors=[Modern26xProtocolAdapter, .shift()]
 
 ## Instructions
 

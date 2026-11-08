@@ -1,4 +1,4 @@
-# Node Description Batch 62 of 118
+# Node Description Batch 62 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_validate_data_check_landing_claims": "_check_landing_claims()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L758 | neighbors=[validate_data.py, _check_core_data_contract()]
+- "scripts_validate_data_check_motion_contract": "_check_motion_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L733 | neighbors=[validate_data.py, _check_core_data_contract()]
+- "scripts_validate_data_check_react_contract": "_check_react_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L747 | neighbors=[validate_data.py, _check_core_data_contract()]
+- "scripts_validate_data_check_reasoning_contract": "_check_reasoning_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L331 | neighbors=[validate_data.py, validate()]
 - "scripts_validate_data_check_ux_contract": "_check_ux_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L722 | neighbors=[validate_data.py, _check_core_data_contract()]
 - "scripts_validate_data_configured_font_names": "_configured_font_names()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L445 | neighbors=[validate_data.py, _check_typography_contract()]
 - "scripts_validate_data_declared_weights": "_declared_weights()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L461 | neighbors=[validate_data.py, _check_typography_contract()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "social_bharatmcsocial_bharatmcsocial_registercommands": ".registerCommands()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/BharatMCSocial.java:L189 | neighbors=[BharatMCSocial, .onProxyInitialize()]
 - "socialstreamconsumer": "SocialStreamConsumer" | kind=code-symbol | neighbors=[BharatMCSocial.java, BharatMCSocial]
 - "socialwebsocketclient": "SocialWebSocketClient" | kind=code-symbol | neighbors=[BharatMCSocial.java, BharatMCSocial]
-- "sync_bharatsync_bharatsync_registerserver": ".registerServer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L281 | neighbors=[BharatSync, .onEnable()]
-- "sync_bharatsync_bharatsync_reloadpluginconfig": ".reloadPluginConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L317 | neighbors=[BharatSync, .startScheduledTask()]
-- "tests_test_catalog_refresh": "test_catalog_refresh.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, CatalogRefreshTest]
-- "tests_test_catalog_summary_line_endings_catalogsummarylineendingstest_test_digest_is_identical_for_lf_and_crlf": ".test_digest_is_identical_for_lf_and_crlf()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L39 | neighbors=[CatalogSummaryLineEndingsTest, _load_generator()]
 
 ## Instructions
 

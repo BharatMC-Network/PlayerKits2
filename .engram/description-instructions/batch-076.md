@@ -1,4 +1,4 @@
-# Node Description Batch 77 of 118
+# Node Description Batch 77 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L581 | neighbors=[EmbeddedAuthCoordinator]
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createactionbarpacket": ".createActionBarPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L286 | neighbors=[EmbeddedAuthPacketCodec]
+- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createsystemchatpacket": ".createSystemChatPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L274 | neighbors=[EmbeddedAuthPacketCodec]
+- "embedded_embeddedauthserver_embeddedauthserver_embeddedauthserver": ".EmbeddedAuthServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L38 | neighbors=[EmbeddedAuthServer]
 - "embedded_embeddedauthserver_embeddedauthserver_getboundport": ".getBoundPort()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L128 | neighbors=[EmbeddedAuthServer]
 - "embedded_embeddedauthserver_embeddedauthserver_getcoordinator": ".getCoordinator()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L50 | neighbors=[EmbeddedAuthServer]
 - "embedded_embeddedauthserver_embeddedauthserver_getproxyserver": ".getProxyServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthServer.java:L42 | neighbors=[EmbeddedAuthServer]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_packetwriter_packetwriter_writeboolean": ".writeBoolean()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L73 | neighbors=[PacketWriter]
 - "embedded_packetwriter_packetwriter_writedouble": ".writeDouble()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L98 | neighbors=[PacketWriter]
 - "embedded_packetwriter_packetwriter_writefloat": ".writeFloat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L93 | neighbors=[PacketWriter]
-- "embedded_packetwriter_packetwriter_writeint": ".writeInt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L83 | neighbors=[PacketWriter]
-- "embedded_packetwriter_packetwriter_writeshort": ".writeShort()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L78 | neighbors=[PacketWriter]
-- "embeddedauthcoordinator": "EmbeddedAuthCoordinator" | kind=code-symbol | neighbors=[EmbeddedAuthServer]
-- "env_var_context7_api_key": "CONTEXT7_API_KEY" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[context7]
 
 ## Instructions
 

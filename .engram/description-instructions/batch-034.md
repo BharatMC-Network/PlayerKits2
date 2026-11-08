@@ -1,4 +1,4 @@
-# Node Description Batch 35 of 118
+# Node Description Batch 35 of 119
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "crypto_ecdhkeymanager_ecdhkeymanager_decrypt": ".decrypt()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L205 | neighbors=[ECDHKeyManager, .deriveAesKey(), .getOrGenerateKeyPair()]
+- "crypto_ecdhkeymanager_ecdhkeymanager_deriveaeskey": ".deriveAesKey()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L370 | neighbors=[ECDHKeyManager, .decrypt(), .encrypt()]
+- "crypto_ecdhkeymanager_ecdhkeymanager_encrypt": ".encrypt()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L150 | neighbors=[ECDHKeyManager, .deriveAesKey(), .getOrGenerateKeyPair()]
+- "crypto_ecdhkeymanager_ecdhkeymanager_generateandsavekeypair": ".generateAndSaveKeyPair()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L328 | neighbors=[ECDHKeyManager, .getOrGenerateKeyPair(), .loadKeyPair()]
 - "crypto_ecdhkeymanager_ecdhkeymanager_loadkeypair": ".loadKeyPair()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L345 | neighbors=[ECDHKeyManager, .getOrGenerateKeyPair(), .generateAndSaveKeyPair()]
 - "database_databasemanager_databasemanager_addblacklist": ".addBlacklist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1445 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_addipwhitelist": ".addIpWhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1248 | neighbors=[DatabaseManager, .err(), .getConnection()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_databasemanager_databasemanager_newestbounties": ".newestBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L133 | neighbors=[DatabaseManager, .connection(), .readBounty()]
 - "database_databasemanager_databasemanager_removeblacklist": ".removeBlacklist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1458 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_removeipwhitelist": ".removeIpWhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1272 | neighbors=[DatabaseManager, .err(), .getConnection()]
-- "database_databasemanager_databasemanager_removevpnwhitelist": ".removeVpnWhitelist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1363 | neighbors=[DatabaseManager, .err(), .getConnection()]
-- "database_databasemanager_databasemanager_savedailymission": ".saveDailyMission()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L371 | neighbors=[DatabaseManager, .dailyMission(), .connection()]
-- "database_databasemanager_databasemanager_set2fasecret": ".set2FASecret()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L712 | neighbors=[DatabaseManager, .err(), .getConnection()]
-- "database_databasemanager_databasemanager_setaccounttype": ".setAccountType()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L884 | neighbors=[DatabaseManager, .err(), .getConnection()]
 
 ## Instructions
 
