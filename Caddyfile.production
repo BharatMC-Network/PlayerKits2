@@ -1,0 +1,155 @@
+{
+	admin off
+}
+
+# 1. Navinseva Service
+navinseva.com, www.navinseva.com {
+	tls /etc/caddy/ssl/navinseva.crt /etc/caddy/ssl/navinseva.key
+
+	@sitemap path /sitemap.xml
+	handle @sitemap {
+		root * /var/www/navinseva/public
+		file_server
+		header Cache-Control "public, max-age=86400"
+	}
+
+	@robots path /robots.txt
+	handle @robots {
+		root * /var/www/navinseva/public
+		file_server
+		header Cache-Control "public, max-age=86400"
+	}
+
+	@ads path /ads.txt
+	handle @ads {
+		root * /var/www/navinseva/public
+		file_server
+		header Cache-Control "public, max-age=86400"
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:3000 {
+			header_up Host {host}
+			header_up X-Real-IP {http.request.header.CF-Connecting-IP}
+			header_up X-Forwarded-For {http.request.header.CF-Connecting-IP}
+			header_up X-Forwarded-Proto https
+		}
+	}
+}
+
+# 2. Teldrive Stream
+:8086 {
+	reverse_proxy 127.0.0.1:8085 {
+		transport http {
+			read_timeout 600s
+			write_timeout 600s
+		}
+	}
+}
+
+# 3. BMC Shortlinks (bmc.best)
+bmc.best, www.bmc.best {
+
+	@www host www.bmc.best
+	redir @www https://bmc.best{uri} permanent
+
+	@root path /
+	redir @root https://bharatmc.net temporary
+
+	@slug path_regexp link ^/([a-zA-Z0-9_-]+)/?$
+	handle @slug {
+		rewrite * /api/shortlinks/r/{re.link.1}
+		reverse_proxy 127.0.0.1:8888 {
+			header_up Host api.bharatmc.net
+			header_up X-Real-IP {http.request.header.CF-Connecting-IP}
+			header_up X-Forwarded-For {http.request.header.CF-Connecting-IP}
+			header_up X-Forwarded-Proto https
+		}
+	}
+
+	handle {
+		redir https://bharatmc.net temporary
+	}
+}
+
+# 4. BharatMC API
+api.bharatmc.net {
+	tls /etc/ssl/cloudflare/cloudflare-origin.crt /etc/ssl/cloudflare/cloudflare-origin.key
+
+	request_body {
+		max_size 100mb
+	}
+
+	reverse_proxy 127.0.0.1:8888 {
+		header_up Host {host}
+		header_up X-Real-IP {http.request.header.CF-Connecting-IP}
+		header_up X-Forwarded-For {http.request.header.CF-Connecting-IP}
+		header_up X-Forwarded-Proto https
+		header_up CF-Connecting-IP {http.request.header.CF-Connecting-IP}
+		header_up CF-IPCountry {http.request.header.CF-IPCountry}
+		transport http {
+			read_timeout 300s
+			write_timeout 300s
+			dial_timeout 300s
+		}
+	}
+}
+
+# 5. BharatMC Frontend & Main Domain
+bharatmc.net, www.bharatmc.net {
+	tls /etc/ssl/cloudflare/cloudflare-origin.crt /etc/ssl/cloudflare/cloudflare-origin.key
+
+	@seo path /sitemap.xml /robots.txt
+	handle @seo {
+		reverse_proxy 127.0.0.1:8888
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8888 {
+			header_up Host {host}
+			header_up X-Real-IP {http.request.header.CF-Connecting-IP}
+			header_up X-Forwarded-For {http.request.header.CF-Connecting-IP}
+			header_up X-Forwarded-Proto https
+			header_up CF-Connecting-IP {http.request.header.CF-Connecting-IP}
+			header_up CF-IPCountry {http.request.header.CF-IPCountry}
+		}
+	}
+
+	handle /socket.io/* {
+		reverse_proxy 127.0.0.1:8888 {
+			header_up Host {host}
+			header_up X-Real-IP {http.request.header.CF-Connecting-IP}
+			header_up X-Forwarded-For {http.request.header.CF-Connecting-IP}
+			header_up X-Forwarded-Proto https
+			header_up CF-Connecting-IP {http.request.header.CF-Connecting-IP}
+			header_up CF-IPCountry {http.request.header.CF-IPCountry}
+		}
+	}
+
+	# Route Social Media Preview Crawlers to Backend Dynamic OpenGraph Engine
+	@socialBots {
+		header_regexp User-Agent (?i)(whatsapp|facebookexternalhit|facebot|discordbot|twitterbot|telegrambot|slackbot|linkedinbot|pinterest)
+	}
+	handle @socialBots {
+		reverse_proxy 127.0.0.1:8888 {
+			header_up Host {host}
+			header_up X-Real-IP {http.request.header.CF-Connecting-IP}
+			header_up X-Forwarded-For {http.request.header.CF-Connecting-IP}
+			header_up X-Forwarded-Proto https
+			header_up CF-Connecting-IP {http.request.header.CF-Connecting-IP}
+			header_up CF-IPCountry {http.request.header.CF-IPCountry}
+		}
+	}
+
+	# Regular Players -> High-performance React SPA
+	handle {
+		reverse_proxy 127.0.0.1:5500 {
+			header_up Host {host}
+			header_up X-Real-IP {http.request.header.CF-Connecting-IP}
+			header_up X-Forwarded-For {http.request.header.CF-Connecting-IP}
+			header_up X-Forwarded-Proto https
+			header_up CF-Connecting-IP {http.request.header.CF-Connecting-IP}
+			header_up CF-IPCountry {http.request.header.CF-IPCountry}
+		}
+	}
+}
