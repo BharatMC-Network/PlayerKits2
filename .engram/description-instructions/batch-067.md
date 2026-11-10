@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_copydefaultconfigfromresources": ".copyDefaultConfigFromResources()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L532 | neighbors=[BharatMCVoteVelocity, .loadConfig()]
 - "velocity_bharatmcvotevelocity_bharatmcvotevelocity_initializeredis": ".initializeRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L185 | neighbors=[BharatMCVoteVelocity, .onProxyInitialization()]
 - "velocity_bharatmcvotevelocity_bharatmcvotevelocity_loadsimpleyaml": ".loadSimpleYaml()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L546 | neighbors=[BharatMCVoteVelocity, .loadConfig()]
 - "velocity_bharatmcvotevelocity_bharatmcvotevelocity_parsecsvset": ".parseCsvSet()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L575 | neighbors=[BharatMCVoteVelocity, .loadConfig()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "antivpn_antivpnmanager_antivpnmanager_antivpnmanager": ".AntiVpnManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L50 | neighbors=[AntiVpnManager]
 - "antivpn_antivpnmanager_antivpnmanager_getkickmessage": ".getKickMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L191 | neighbors=[AntiVpnManager]
 - "antivpn_antivpnmanager_antivpnmanager_getregistrationkickmessage": ".getRegistrationKickMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L283 | neighbors=[AntiVpnManager]
-- "antivpn_antivpnmanager_antivpnmanager_isblockvpnonregistration": ".isBlockVpnOnRegistration()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L287 | neighbors=[AntiVpnManager]
 
 ## Instructions
 

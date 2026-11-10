@@ -26,6 +26,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_design_system_rationale_471": "Extract results list from search result dict." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L471 | neighbors=[._extract_results()] | lang=en
 - "scripts_design_system_rationale_476": "Generate complete design system recommendation.\r \r         variance/motion/densi" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L476 | neighbors=[.generate()] | lang=en
 - "scripts_design_system_rationale_637": "Convert hex color to ANSI True Color swatch (██) with fallback." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L637 | neighbors=[hex_to_ansi()] | lang=en
 - "scripts_design_system_rationale_651": "Like str.ljust but accounts for zero-width ANSI escape sequences." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L651 | neighbors=[ansi_ljust()] | lang=en
@@ -65,7 +66,6 @@ one-sentence description — no prose, no markdown fences.
 - "service_bountyservice_bountyservice_bountyservice": ".BountyService()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L41 | neighbors=[BountyService] | lang=en
 - "service_bountyservice_bountyservice_isselfbountied": ".isSelfBountied()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L64 | neighbors=[BountyService] | lang=en
 - "service_bountyservice_bountyservice_newestbounties": ".newestBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L265 | neighbors=[BountyService] | lang=en
-- "service_bountyservice_bountyservice_recentclaims": ".recentClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L425 | neighbors=[BountyService] | lang=en
 
 ## Instructions
 

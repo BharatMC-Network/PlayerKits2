@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_databasemanager_databasemanager_getactivecrackedplayersbyip": ".getActiveCrackedPlayersByIP()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1061 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_getactiveplayersbyip": ".getActivePlayersByIP()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1043 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_getallplayersbyip": ".getAllPlayersByIP()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1080 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_getaltnetworkbreakdown": ".getAltNetworkBreakdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1097 | neighbors=[DatabaseManager, .err(), .getConnection()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_redismanager_redismanager_refreshownerheartbeat": ".refreshOwnerHeartbeat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L544 | neighbors=[RedisManager, .isClosed(), .withCommands()]
 - "database_redismanager_redismanager_refreshsessionexpiry": ".refreshSessionExpiry()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L298 | neighbors=[RedisManager, .execute(), .isClosed()]
 - "database_redismanager_redismanager_releaseownership": ".releaseOwnership()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L489 | neighbors=[RedisManager, .isClosed(), .withCommands()]
-- "database_redismanager_redismanager_removeplayerserver": ".removePlayerServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L641 | neighbors=[RedisManager, .execute(), .isClosed()]
 
 ## Instructions
 

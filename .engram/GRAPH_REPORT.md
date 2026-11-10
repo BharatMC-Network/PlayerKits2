@@ -1,13 +1,13 @@
 # Graph Report - .  (2026-11-10)
 
 ## Corpus Check
-- Large corpus: 2803 files · ~3,813,971 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.
+- Large corpus: 2803 files · ~3,814,218 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.
 
 ## Summary
-- 4799 nodes · 8767 edges · 438 communities detected
+- 4800 nodes · 8769 edges · 436 communities detected
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 26 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
-- Edge kinds: method: 3163 · calls: 1818 · imports: 1051 · MODIFIES: 906 · references: 545 · contains: 510 · ON_BRANCH: 289 · PARENT_OF: 287 · rationale_for: 71 · implements: 53 · inherits: 45 · uses: 26 · requires_env: 3
+- Edge kinds: method: 3163 · calls: 1818 · imports: 1051 · MODIFIES: 906 · references: 545 · contains: 510 · ON_BRANCH: 290 · PARENT_OF: 288 · rationale_for: 71 · implements: 53 · inherits: 45 · uses: 26 · requires_env: 3
 
 
 ## Input Scope
@@ -18,7 +18,7 @@
 - Recommendation: Use --scope all or graphify.yaml inputs.corpus for a knowledge-base folder.
 
 ## Graph Freshness
-- Built from Git commit: `56eb65c`
+- Built from Git commit: `e38001c`
 - Compare this hash to `git rev-parse HEAD` before trusting freshness-sensitive graph output.
 ## God Nodes (most connected - your core abstractions)
 1. `ConfigManager` - 116 edges
@@ -52,15 +52,15 @@ Nodes (15): encoded, BukkitTask, 4dabe73 ci: update BharatMCSocial build path to
 
 ### Community 1 - "Community 1"
 Cohesion: 0.04
-Nodes (99): BharatMC, 0454170 chore(submodule): update Bharat-core submodule pointer, 0656f0a chore(submodule): update bmc pointer with og whitelist fix, 06ab01c chore(submodule): bump bmc submodule to include heap limit build fix, 0907cde chore: update bmc submodule for 3-tier social notification system, 0a3c249 chore: update bmc submodule for store order automated fulfillment steps, 0b67c5a chore(submodule): update bmc pointer with 27-slot full chest GUI, 0bd9921 Fix RoleManagementPage UI sizing and performance lag (+91 more)
+Nodes (102): BharatMC, 0454170 chore(submodule): update Bharat-core submodule pointer, 0656f0a chore(submodule): update bmc pointer with og whitelist fix, 06ab01c chore(submodule): bump bmc submodule to include heap limit build fix, 0907cde chore: update bmc submodule for 3-tier social notification system, 0a3c249 chore: update bmc submodule for store order automated fulfillment steps, 0b67c5a chore(submodule): update bmc pointer with 27-slot full chest GUI, 0bd9921 Fix RoleManagementPage UI sizing and performance lag (+94 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.05
 Nodes (3): DatabaseManager, HikariConnection, HikariDataSource
 
 ### Community 3 - "Community 3"
-Cohesion: 0.05
-Nodes (30): BaseAuthCommand, BharatLogin, UserCommandRouter, CommandJob, 101d30f Optimize reflection, fix concurrency starvation, and recursive CTE limits in bharatmc-login, 2a33a33 feat: redesign status monitor and implement exact command tracking, 6404f60 feat(core): implement robust limbo failover, redis telemetry and glist visibility, 8020bf4 feat(core): implement vanish privacy tab/mention protection, persistent nickname resolution, and sync bmc pointer (+22 more)
+Cohesion: 0.04
+Nodes (31): BaseAuthCommand, BharatLogin, BaseAuthCommand, UserCommandRouter, CommandJob, 101d30f Optimize reflection, fix concurrency starvation, and recursive CTE limits in bharatmc-login, 2a33a33 feat: redesign status monitor and implement exact command tracking, 6404f60 feat(core): implement robust limbo failover, redis telemetry and glist visibility (+23 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.04
@@ -267,144 +267,144 @@ Cohesion: 0.11
 Nodes (5): ChannelIdentifier, DebugLogger, RedisSyncManager, ServiceLocator, BharatSyncVelocity
 
 ### Community 55 - "Community 55"
+Cohesion: 0.08
+Nodes (24): 01912da Update bmc submodule: Generate Redeem Code title, 0cf9f08 Update bmc submodule: unlinked topup orders on purchase, 1832a1d Update bmc submodule: premium redeem code UI, 26d8f8c chore: update bmc submodule pointer, 38da94a chore(submodule): sync bmc pointer to e2b062bc (prevent social chat viewport scroll jump), 402de98 chore(submodule): update bmc pointer with discord oauth sync and redis linking, 4075e73 chore(submodule): update bmc pointer to ab3e2d9d (receipt UI enhancements), 43865fd chore(submodule): update bmc pointer to 6ddb72d8 (topup receipt page) (+16 more)
+
+### Community 56 - "Community 56"
 Cohesion: 0.17
 Nodes (3): EmbeddedAuthCoordinator, EmbeddedAuthSession, PlayerLifecycleState
 
-### Community 56 - "Community 56"
+### Community 57 - "Community 57"
 Cohesion: 0.16
 Nodes (1): EmbeddedAuthPacketCodec
 
-### Community 57 - "Community 57"
+### Community 58 - "Community 58"
 Cohesion: 0.13
 Nodes (4): ErrorHandler, ErrorStats, getDescription(), ErrorStats
 
-### Community 59 - "Community 59"
+### Community 60 - "Community 60"
 Cohesion: 0.08
 Nodes (1): Config1202ProtocolAdapter
 
-### Community 60 - "Community 60"
+### Community 61 - "Community 61"
 Cohesion: 0.08
 Nodes (1): Config1205ProtocolAdapter
 
-### Community 61 - "Community 61"
+### Community 62 - "Community 62"
 Cohesion: 0.10
 Nodes (7): BM25, BM25 ranking algorithm for text search, TestBm25CoreBehavior, TestDiagnosticsContracts, TestPersistence, TestReasoningMatch, TestTokenizer
 
-### Community 62 - "Community 62"
+### Community 63 - "Community 63"
 Cohesion: 0.11
 Nodes (1): PreConfigProtocolAdapter
 
-### Community 63 - "Community 63"
+### Community 64 - "Community 64"
 Cohesion: 0.09
 Nodes (5): The exact reproduction from issue #428., TestAntiPatternGating, TestEndToEndCoherence, TestLuminance, TestModeResolution
 
-### Community 64 - "Community 64"
+### Community 65 - "Community 65"
 Cohesion: 0.16
 Nodes (1): PlayerDataManager
 
-### Community 65 - "Community 65"
+### Community 66 - "Community 66"
 Cohesion: 0.11
 Nodes (3): BharatLoginAPI, BharatLoginProviderImpl, BharatLoginProvider
 
-### Community 66 - "Community 66"
+### Community 67 - "Community 67"
 Cohesion: 0.15
 Nodes (1): PluginConfig
 
-### Community 67 - "Community 67"
+### Community 68 - "Community 68"
 Cohesion: 0.10
 Nodes (1): CommandJob
 
-### Community 68 - "Community 68"
+### Community 69 - "Community 69"
 Cohesion: 0.28
 Nodes (1): MessageManager
 
-### Community 69 - "Community 69"
+### Community 70 - "Community 70"
 Cohesion: 0.13
 Nodes (4): AntiVpnManager, CidrRange, CidrRange, InetAddress
 
-### Community 70 - "Community 70"
+### Community 71 - "Community 71"
 Cohesion: 0.15
 Nodes (7): BmcBountyPlugin, BountyService, ConfigManager, ContractService, DatabaseManager, EconomyManager, TrackingService
 
-### Community 71 - "Community 71"
+### Community 72 - "Community 72"
 Cohesion: 0.22
 Nodes (2): BountyCommand, Cooldowns
 
-### Community 72 - "Community 72"
+### Community 73 - "Community 73"
 Cohesion: 0.15
 Nodes (2): InventoryRequirementsManager, InventoryManager
 
-### Community 73 - "Community 73"
+### Community 74 - "Community 74"
 Cohesion: 0.19
 Nodes (1): MainCommand
 
-### Community 74 - "Community 74"
+### Community 75 - "Community 75"
 Cohesion: 0.13
 Nodes (3): KitsConfigManager, PlayersConfigManager, DataFolderConfigManager
 
-### Community 75 - "Community 75"
+### Community 76 - "Community 76"
 Cohesion: 0.11
 Nodes (5): BountyMenuHolder, CoinFlipHolder, GuiType, InventoryHolder, MenuType
 
-### Community 76 - "Community 76"
+### Community 77 - "Community 77"
 Cohesion: 0.17
 Nodes (2): KitSyncManager, KitScanner
 
-### Community 77 - "Community 77"
+### Community 78 - "Community 78"
 Cohesion: 0.20
 Nodes (1): MessageRouter
 
-### Community 78 - "Community 78"
+### Community 79 - "Community 79"
 Cohesion: 0.11
 Nodes (1): MessagesManager
 
-### Community 79 - "Community 79"
+### Community 80 - "Community 80"
 Cohesion: 0.15
 Nodes (1): PlayerData
 
-### Community 80 - "Community 80"
+### Community 81 - "Community 81"
 Cohesion: 0.11
 Nodes (2): AbstractProtocolAdapter, LegacyProtocolAdapter
 
-### Community 81 - "Community 81"
+### Community 82 - "Community 82"
 Cohesion: 0.14
 Nodes (5): Channel, EmbeddedAuthServer, EmbeddedAuthCoordinator, EventLoopGroup, ServerInfo
 
-### Community 82 - "Community 82"
+### Community 83 - "Community 83"
 Cohesion: 0.11
 Nodes (18): 1dccd5f chore(submodule): update bmc pointer to 2353d4d4 and add performance engineering skill, 29a7478 chore(submodule): bump Bharat-core with /dailyrewards command alias, 464c847 feat: integrate blinkit-grade sales analytics dashboard into BharatMC, 5661f82 chore(submodule): update bmc pointer to 4e53f1e3, 5c8c813 fix: resolve lower-resolution horizontal scrolling and mobile toast overflow, 7464fb0 chore(submodule): bump Bharat-core with Location import fix, 771d2cf chore(submodule): bump Bharat-core with H2 SQL syntax fix for getUUIDFromName, 8489201 fix(notifications): update bmc submodule with streamlined notifications UI and 30-day retention (+10 more)
 
-### Community 84 - "Community 84"
+### Community 85 - "Community 85"
 Cohesion: 0.11
 Nodes (1): ClassicProtocolAdapter
 
-### Community 85 - "Community 85"
+### Community 86 - "Community 86"
 Cohesion: 0.14
 Nodes (14): _get_bm25(), _passes_threshold(), _query_coverage(), Lowercase, normalize synonyms, split, remove punctuation, filter stopwords, Build BM25 index from documents, Score all documents against query, All indexed terms, for suggestion/typo-recovery purposes., Fitted index with cache identity covering fields and scorer version. (+6 more)
 
-### Community 86 - "Community 86"
+### Community 87 - "Community 87"
 Cohesion: 0.18
 Nodes (9): CoinFlipPlugin, CoinFlipApi, CoinFlipManager, EconomyHook, GuiManager, JavaPlugin, PluginConfig, PluginScheduler (+1 more)
 
-### Community 87 - "Community 87"
+### Community 88 - "Community 88"
 Cohesion: 0.18
 Nodes (5): ECDHKeyManager, KeyFactory, KeyPair, KeyPairGenerator, PublicKey
 
-### Community 88 - "Community 88"
+### Community 89 - "Community 89"
 Cohesion: 0.12
 Nodes (1): HunterStats
 
-### Community 89 - "Community 89"
+### Community 90 - "Community 90"
 Cohesion: 0.19
 Nodes (5): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors
 
-### Community 90 - "Community 90"
-Cohesion: 0.13
-Nodes (3): TestFixtureValidation, TestMetricMath, TestThresholdGate
-
 ### Community 91 - "Community 91"
 Cohesion: 0.13
-Nodes (16): 01912da Update bmc submodule: Generate Redeem Code title, 1832a1d Update bmc submodule: premium redeem code UI, 184eb02 docs(rules): enforce continuous remote git sync after every task and deploy, 38da94a chore(submodule): sync bmc pointer to e2b062bc (prevent social chat viewport scroll jump), 51b5c06 feat(social): bridge in-game /msg and /r to web chat even when recipient is offline in-game, 5750c12 chore(submodule): update bmc pointer to c7dec89f (player activity tracking system), 5da1835 chore(submodule): update bmc pointer with chatbox height limit fix, 8d17042 chore: update bmc submodule with AI article detection and callout fixes (+8 more)
+Nodes (3): TestFixtureValidation, TestMetricMath, TestThresholdGate
 
 ### Community 93 - "Community 93"
 Cohesion: 0.17
@@ -443,1358 +443,1350 @@ Cohesion: 0.17
 Nodes (2): _rows(), TestWebStackFreshness
 
 ### Community 102 - "Community 102"
+Cohesion: 0.14
+Nodes (14): 2411bf3 chore: update bmc submodule pointer to 806bd775, 31ae42e chore(BharatMC V5.0): automated sync updates on 2026-11-04 00:21:11, 324e66f chore(rules): reinforce multi-repo auto-push mandate and task completion checklist, 3dddfc8 chore(submodule): update bmc reference to 0121fe35, 4904b30 chore: update bmc submodule to 029e6664, 4c4bf75 chore: update bmc submodule pointer to 9b0dc8d3, 6ffdbda chore: update bmc submodule pointer to 6a3e5e2b, 769161e chore: update bmc submodule pointer to d6f06a4c (+6 more)
+
+### Community 103 - "Community 103"
 Cohesion: 0.18
 Nodes (2): ConnectionPoolManager, ApiClient
 
-### Community 104 - "Community 104"
+### Community 105 - "Community 105"
 Cohesion: 0.14
 Nodes (1): ItemKitInventory
 
-### Community 105 - "Community 105"
+### Community 106 - "Community 106"
 Cohesion: 0.20
 Nodes (1): SocialStreamConsumer
 
-### Community 106 - "Community 106"
+### Community 107 - "Community 107"
 Cohesion: 0.15
 Nodes (2): CoinFlipStatus, CoinFlip
 
-### Community 107 - "Community 107"
+### Community 108 - "Community 108"
 Cohesion: 0.28
 Nodes (1): BMCVCommand
 
-### Community 108 - "Community 108"
+### Community 109 - "Community 109"
 Cohesion: 0.26
 Nodes (1): FriendCommand
 
-### Community 109 - "Community 109"
+### Community 110 - "Community 110"
 Cohesion: 0.15
 Nodes (11): 109e09f chore(submodule): bump bmc pointer to ac6efadc (Minecraft chest GUI), 3165132 chore(submodule): bump bmc pointer to 529eddea, 86ea2ca chore(submodule): bump bmc pointer to 80e7c59f and update Caddyfile, 956363a fix(store): bump submodule pointer with fixed modal image layout and clean placeholder, aaad62a chore(submodule): bump bmc pointer to 23117e25 (clean chest GUI), ab85db3 chore(submodule): bump bmc pointer to latest 3D isometric chest gui, b907790 chore(submodule): bump bmc pointer to db66e215, e3491d6 chore(submodule): bump bmc pointer to bb6ef8e9 (+3 more)
 
-### Community 110 - "Community 110"
+### Community 111 - "Community 111"
 Cohesion: 0.19
 Nodes (2): KitIntegrationManager, KitResult
 
-### Community 111 - "Community 111"
+### Community 112 - "Community 112"
 Cohesion: 0.15
 Nodes (1): KitItemPotionData
 
-### Community 112 - "Community 112"
+### Community 113 - "Community 113"
 Cohesion: 0.18
 Nodes (1): RedisSyncManager
 
-### Community 113 - "Community 113"
+### Community 114 - "Community 114"
 Cohesion: 0.27
 Nodes (3): ServerVersion, Version, NMSManager
 
-### Community 114 - "Community 114"
+### Community 115 - "Community 115"
 Cohesion: 0.15
 Nodes (1): TestDomainDetection
 
-### Community 115 - "Community 115"
+### Community 116 - "Community 116"
 Cohesion: 0.15
 Nodes (1): TestSearchDomains
 
-### Community 116 - "Community 116"
+### Community 117 - "Community 117"
 Cohesion: 0.15
 Nodes (1): MiniMessageUtils
 
-### Community 117 - "Community 117"
-Cohesion: 0.17
-Nodes (12): 0cf9f08 Update bmc submodule: unlinked topup orders on purchase, 26d8f8c chore: update bmc submodule pointer, 402de98 chore(submodule): update bmc pointer with discord oauth sync and redis linking, 4075e73 chore(submodule): update bmc pointer to ab3e2d9d (receipt UI enhancements), 43865fd chore(submodule): update bmc pointer to 6ddb72d8 (topup receipt page), 4495ce6 Update bmc submodule with order history linking, 5112554 chore(submodule): update bmc pointer to 2fbca7b5 (receipt-first topup flow), 6d10f53 chore: update bmc submodule pointer (+4 more)
-
 ### Community 118 - "Community 118"
-Cohesion: 0.17
-Nodes (12): 2411bf3 chore: update bmc submodule pointer to 806bd775, 31ae42e chore(BharatMC V5.0): automated sync updates on 2026-11-04 00:21:11, 324e66f chore(rules): reinforce multi-repo auto-push mandate and task completion checklist, 3dddfc8 chore(submodule): update bmc reference to 0121fe35, 4c4bf75 chore: update bmc submodule pointer to 9b0dc8d3, 6ffdbda chore: update bmc submodule pointer to 6a3e5e2b, 769161e chore: update bmc submodule pointer to d6f06a4c, 9a95d9f chore: update bmc submodule pointer to 4f971222 (+4 more)
-
-### Community 119 - "Community 119"
 Cohesion: 0.17
 Nodes (4): ConfigsManager, InventoryConfigManager, KitsConfigManager, MessagesConfigManager
 
-### Community 120 - "Community 120"
+### Community 119 - "Community 119"
 Cohesion: 0.20
 Nodes (1): PacketReader
 
-### Community 121 - "Community 121"
+### Community 120 - "Community 120"
 Cohesion: 0.17
 Nodes (1): InventoryPlayer
 
-### Community 122 - "Community 122"
+### Community 121 - "Community 121"
 Cohesion: 0.18
 Nodes (1): KitInventory
 
-### Community 123 - "Community 123"
+### Community 122 - "Community 122"
 Cohesion: 0.17
 Nodes (1): MessageSender
 
-### Community 124 - "Community 124"
+### Community 123 - "Community 123"
 Cohesion: 0.17
 Nodes (1): KitRequirements
 
-### Community 125 - "Community 125"
+### Community 124 - "Community 124"
 Cohesion: 0.21
 Nodes (2): _rows(), TestNativeDesktopStackFreshness
 
-### Community 126 - "Community 126"
+### Community 125 - "Community 125"
 Cohesion: 0.18
 Nodes (2): read_rows(), TestStyleTaxonomy
 
-### Community 127 - "Community 127"
+### Community 126 - "Community 126"
 Cohesion: 0.21
 Nodes (1): BharatMCBanner
 
-### Community 128 - "Community 128"
+### Community 127 - "Community 127"
 Cohesion: 0.29
 Nodes (1): ServerDetector
 
-### Community 129 - "Community 129"
+### Community 128 - "Community 128"
 Cohesion: 0.24
 Nodes (2): MySQLConnection, HikariConnection
 
-### Community 130 - "Community 130"
+### Community 129 - "Community 129"
 Cohesion: 0.33
 Nodes (2): InventoryEditActionsManager, InventoryEditActionsEditManager
 
-### Community 131 - "Community 131"
+### Community 130 - "Community 130"
 Cohesion: 0.18
 Nodes (1): KitItemBookData
 
-### Community 132 - "Community 132"
+### Community 131 - "Community 131"
 Cohesion: 0.18
 Nodes (1): KitItemCustomModelComponentData
 
-### Community 133 - "Community 133"
+### Community 132 - "Community 132"
 Cohesion: 0.18
 Nodes (1): KitAction
 
-### Community 134 - "Community 134"
+### Community 133 - "Community 133"
 Cohesion: 0.27
 Nodes (3): ScheduledTask, ReminderMessage, VoteReminderManager
 
-### Community 135 - "Community 135"
+### Community 134 - "Community 134"
 Cohesion: 0.18
 Nodes (1): PluginStatus
 
-### Community 136 - "Community 136"
+### Community 135 - "Community 135"
 Cohesion: 0.24
 Nodes (5): ApiClient, BharatSyncVelocity, BMCVelocityCommand, MessageManager, SecurityManager
 
-### Community 137 - "Community 137"
+### Community 136 - "Community 136"
 Cohesion: 0.27
 Nodes (2): AutoCloseable, RedisConnectionPool
 
-### Community 138 - "Community 138"
+### Community 137 - "Community 137"
 Cohesion: 0.20
 Nodes (10): 26afc4f chore(submodule): update bmc reference to a8ef25b5, 37f8cfc style(ui): update bmc submodule with redesigned UserProfile drawer, 3f741db docs(architecture): archive completed prisma migration and resilience refactor spec, 460b631 chore(submodule): update bmc reference for strict dot bedrock prefix, 4d9220e chore(submodule): update bmc reference for db indexes, 522d2ca chore(submodule): update bmc reference for distributed lock and health probes, 6c91cda feat(ui): update bmc submodule with redesigned global navbar and motion graphics loader, a60a901 chore(submodule): update bmc reference for atomic plugin transaction (+2 more)
 
-### Community 139 - "Community 139"
+### Community 138 - "Community 138"
 Cohesion: 0.31
 Nodes (1): ServiceLocator
 
-### Community 140 - "Community 140"
+### Community 139 - "Community 139"
 Cohesion: 0.27
 Nodes (2): Exception, ApiException
 
-### Community 141 - "Community 141"
+### Community 140 - "Community 140"
 Cohesion: 0.20
 Nodes (1): GiveKitInstructions
 
-### Community 142 - "Community 142"
+### Community 141 - "Community 141"
 Cohesion: 0.20
 Nodes (1): PlayerKitsMessageResult
 
-### Community 143 - "Community 143"
+### Community 142 - "Community 142"
 Cohesion: 0.27
 Nodes (1): MessageManager
 
-### Community 144 - "Community 144"
+### Community 143 - "Community 143"
 Cohesion: 0.24
 Nodes (1): CommonConfig
 
-### Community 145 - "Community 145"
+### Community 144 - "Community 144"
 Cohesion: 0.20
 Nodes (1): Contract
 
-### Community 146 - "Community 146"
+### Community 145 - "Community 145"
 Cohesion: 0.20
 Nodes (1): PlayerDataKit
 
-### Community 147 - "Community 147"
+### Community 146 - "Community 146"
 Cohesion: 0.29
 Nodes (1): SocialRedisManager
 
-### Community 148 - "Community 148"
+### Community 147 - "Community 147"
 Cohesion: 0.24
 Nodes (1): ExternalLimboRoutingTest
 
-### Community 149 - "Community 149"
+### Community 148 - "Community 148"
 Cohesion: 0.22
 Nodes (3): read_rows(), TestTextLayoutDataContracts, TestTextLayoutRetrieval
 
-### Community 150 - "Community 150"
+### Community 149 - "Community 149"
 Cohesion: 0.22
 Nodes (1): ActionUtils
 
-### Community 151 - "Community 151"
+### Community 150 - "Community 150"
 Cohesion: 0.28
 Nodes (2): BossBar, TrackingService
 
-### Community 152 - "Community 152"
+### Community 151 - "Community 151"
 Cohesion: 0.28
 Nodes (1): ClusterCoordinator
 
-### Community 153 - "Community 153"
+### Community 152 - "Community 152"
 Cohesion: 0.33
 Nodes (1): MailCommand
 
-### Community 154 - "Community 154"
+### Community 153 - "Community 153"
 Cohesion: 0.25
 Nodes (2): ComprehensivePlaceholderExpansion, LegacyPlaceholderExpansion
 
-### Community 155 - "Community 155"
+### Community 154 - "Community 154"
 Cohesion: 0.31
 Nodes (1): DataFolderConfigManager
 
-### Community 156 - "Community 156"
+### Community 155 - "Community 155"
 Cohesion: 0.47
 Nodes (1): InventoryConfigManager
 
-### Community 157 - "Community 157"
+### Community 156 - "Community 156"
 Cohesion: 0.47
 Nodes (1): BMCCoinApiClient
 
-### Community 158 - "Community 158"
+### Community 157 - "Community 157"
 Cohesion: 0.22
 Nodes (1): KitItemFireworkData
 
-### Community 159 - "Community 159"
+### Community 158 - "Community 158"
 Cohesion: 0.22
 Nodes (1): KitItemSkullData
 
-### Community 160 - "Community 160"
+### Community 159 - "Community 159"
 Cohesion: 0.22
 Nodes (1): OrderInfo
 
-### Community 161 - "Community 161"
+### Community 160 - "Community 160"
 Cohesion: 0.28
 Nodes (1): GuiListener
 
-### Community 162 - "Community 162"
+### Community 161 - "Community 161"
 Cohesion: 0.28
 Nodes (1): BountyExpansion
 
-### Community 163 - "Community 163"
+### Community 162 - "Community 162"
 Cohesion: 0.25
 Nodes (1): Scheduler
 
-### Community 164 - "Community 164"
+### Community 163 - "Community 163"
 Cohesion: 0.22
 Nodes (1): InventoryItem
 
-### Community 165 - "Community 165"
+### Community 164 - "Community 164"
 Cohesion: 0.39
 Nodes (2): BharatMCAPIImpl, BharatMCAPI
 
-### Community 166 - "Community 166"
+### Community 165 - "Community 165"
 Cohesion: 0.25
 Nodes (1): ExpansionPlayerKits
 
-### Community 167 - "Community 167"
+### Community 166 - "Community 166"
 Cohesion: 0.25
 Nodes (7): AsyncSaver, BackendMessageSender, DonationManager, KitIntegrationManager, PlayerKits2Hook, PluginMessageListener, ThreadManager
 
-### Community 168 - "Community 168"
+### Community 167 - "Community 167"
 Cohesion: 0.25
 Nodes (2): ConcurrentLinkedQueue, ServerAnalyticsTask
 
-### Community 170 - "Community 170"
+### Community 169 - "Community 169"
 Cohesion: 0.46
 Nodes (1): InventoryEditKitItemsManager
 
-### Community 171 - "Community 171"
+### Community 170 - "Community 170"
 Cohesion: 0.50
 Nodes (1): PlayerKits2Hook
 
-### Community 172 - "Community 172"
+### Community 171 - "Community 171"
 Cohesion: 0.25
 Nodes (1): KitItemManager
 
-### Community 173 - "Community 173"
+### Community 172 - "Community 172"
 Cohesion: 0.25
 Nodes (1): DailyMission
 
-### Community 174 - "Community 174"
+### Community 173 - "Community 173"
 Cohesion: 0.29
 Nodes (8): _domain_keywords(), _file_signature(), _load_csv(), _load_csv_snapshot(), _load_product_keywords(), Return rows and the verified signature of the bytes they came from., Load CSV rows from a stable, signature-verified snapshot., Return high-signal product labels/aliases, never every corpus keyword.
 
-### Community 175 - "Community 175"
+### Community 174 - "Community 174"
 Cohesion: 0.25
 Nodes (1): OtherUtils
 
-### Community 176 - "Community 176"
+### Community 175 - "Community 175"
 Cohesion: 0.29
 Nodes (1): TransactionResult
 
-### Community 177 - "Community 177"
+### Community 176 - "Community 176"
 Cohesion: 0.29
 Nodes (2): BharatMCVoteVelocity, VoteRedisManager
 
-### Community 178 - "Community 178"
+### Community 177 - "Community 177"
 Cohesion: 0.48
 Nodes (1): CoinFlipCommand
 
-### Community 179 - "Community 179"
+### Community 178 - "Community 178"
 Cohesion: 0.52
 Nodes (1): LinkCommand
 
-### Community 180 - "Community 180"
+### Community 179 - "Community 179"
 Cohesion: 0.52
 Nodes (1): MessagesConfigManager
 
-### Community 181 - "Community 181"
+### Community 180 - "Community 180"
 Cohesion: 0.52
 Nodes (1): InventoryEditDisplayManager
 
-### Community 182 - "Community 182"
+### Community 181 - "Community 181"
 Cohesion: 0.43
 Nodes (2): InventoryEditPositionManager, InventoryEditManager
 
-### Community 183 - "Community 183"
+### Community 182 - "Community 182"
 Cohesion: 0.52
 Nodes (1): InventoryEditRequirementsManager
 
-### Community 184 - "Community 184"
+### Community 183 - "Community 183"
 Cohesion: 0.33
 Nodes (1): InsufficientBalanceException
 
-### Community 185 - "Community 185"
+### Community 184 - "Community 184"
 Cohesion: 0.43
 Nodes (1): ExcellentCratesHook
 
-### Community 186 - "Community 186"
+### Community 185 - "Community 185"
 Cohesion: 0.33
 Nodes (1): ConnectionPoolManager
 
-### Community 187 - "Community 187"
+### Community 186 - "Community 186"
 Cohesion: 0.38
 Nodes (2): InventoryManager, InventoryRequirementsManager
 
-### Community 188 - "Community 188"
+### Community 187 - "Community 187"
 Cohesion: 0.29
 Nodes (1): KitItemBannerData
 
-### Community 189 - "Community 189"
+### Community 188 - "Community 188"
 Cohesion: 0.29
 Nodes (1): KitItemTrimData
 
-### Community 190 - "Community 190"
+### Community 189 - "Community 189"
 Cohesion: 0.52
 Nodes (1): PlayerTrackingListener
 
-### Community 191 - "Community 191"
+### Community 190 - "Community 190"
 Cohesion: 0.43
 Nodes (1): PresentationPacketBuilder
 
-### Community 192 - "Community 192"
+### Community 191 - "Community 191"
 Cohesion: 0.38
 Nodes (1): ProtocolCompatibilityInspectionTest
 
-### Community 193 - "Community 193"
+### Community 192 - "Community 192"
 Cohesion: 0.33
 Nodes (2): SaveTask, AsyncSaver
 
-### Community 194 - "Community 194"
+### Community 193 - "Community 193"
 Cohesion: 0.33
 Nodes (5): apply_decision_rules(), parse_decision_rules(), Return deterministic mutations and an audit trail; never execute data., Parse the canonical condition -> action-array representation., _validate_action()
 
-### Community 195 - "Community 195"
+### Community 194 - "Community 194"
 Cohesion: 0.38
 Nodes (3): CatalogSummaryLineEndingsTest, _load_generator(), Simulate a Windows checkout: the recorded hashes must still validate.
 
-### Community 196 - "Community 196"
+### Community 195 - "Community 195"
 Cohesion: 0.29
 Nodes (2): A light result that avoids dark mode must not also call dark "supported"., TestLightResultOutputCoherence
 
-### Community 197 - "Community 197"
+### Community 196 - "Community 196"
 Cohesion: 0.38
 Nodes (5): Every script invocation in the shipped skill markdown resolves from the skill di, Return (target, None) for a skill-relative path, or (None, reason)., resolve(), shipped_invocations(), SkillScriptPathsTest
 
-### Community 198 - "Community 198"
+### Community 197 - "Community 197"
 Cohesion: 0.29
 Nodes (1): AuthDebug
 
-### Community 199 - "Community 199"
+### Community 198 - "Community 198"
 Cohesion: 0.29
 Nodes (1): PlayerUtils
 
-### Community 200 - "Community 200"
+### Community 199 - "Community 199"
 Cohesion: 0.40
 Nodes (2): CommandJobManager, ServerSwitchListener
 
-### Community 201 - "Community 201"
+### Community 200 - "Community 200"
 Cohesion: 0.40
 Nodes (1): StatusCommand
 
-### Community 202 - "Community 202"
+### Community 201 - "Community 201"
 Cohesion: 0.33
 Nodes (6): 347fb9e chore: update bmc submodule reference with store fix and view on store button, 47211af fix(analytics): accurately classify read timeouts and disconnect reasons with Velocity scheduler dispatch, 56d68d5 chore: update bmc submodule with numeric product_id fixes, b404a0a chore: update bmc submodule with LoginPage fix, cfe2dc1 chore: update bmc submodule to include cart and checkout fixes, fbbca45 chore: update bmc submodule with logged-in cart fixes
 
-### Community 203 - "Community 203"
+### Community 202 - "Community 202"
 Cohesion: 0.33
 Nodes (5): client, { Client, GatewayIntentBits, ActionRowBuilder, ButtonBuilder, ButtonStyle }, config, Redis, sub
 
-### Community 204 - "Community 204"
+### Community 203 - "Community 203"
 Cohesion: 0.33
 Nodes (1): EconomyHook
 
-### Community 205 - "Community 205"
+### Community 204 - "Community 204"
 Cohesion: 0.47
 Nodes (1): TwoFactorCommand
 
-### Community 206 - "Community 206"
+### Community 205 - "Community 205"
 Cohesion: 0.33
 Nodes (1): KitPosition
 
-### Community 207 - "Community 207"
+### Community 206 - "Community 206"
 Cohesion: 0.33
 Nodes (1): KitVariable
 
-### Community 208 - "Community 208"
+### Community 207 - "Community 207"
 Cohesion: 0.33
 Nodes (1): UpdateCheckerResult
 
-### Community 209 - "Community 209"
+### Community 208 - "Community 208"
 Cohesion: 0.53
 Nodes (1): CombatListener
 
-### Community 210 - "Community 210"
+### Community 209 - "Community 209"
 Cohesion: 0.40
 Nodes (1): MigrationManager
 
-### Community 211 - "Community 211"
+### Community 210 - "Community 210"
 Cohesion: 0.40
 Nodes (1): RedisManager
 
-### Community 212 - "Community 212"
+### Community 211 - "Community 211"
 Cohesion: 0.60
 Nodes (1): GenerateAuthImages
 
-### Community 213 - "Community 213"
+### Community 212 - "Community 212"
 Cohesion: 0.40
 Nodes (1): BukkitSchedulerImpl
 
-### Community 214 - "Community 214"
+### Community 213 - "Community 213"
 Cohesion: 0.33
 Nodes (1): FoliaSchedulerImpl
 
-### Community 215 - "Community 215"
+### Community 214 - "Community 214"
 Cohesion: 0.33
 Nodes (6): _exact_row_identity(), Suggest complete public identities so a retry can bypass score thresholds., Return non-empty public identities from ordinary and alias fields., Return one row whose stable public identity exactly matches the query., _row_identities(), _suggest_identities()
 
-### Community 216 - "Community 216"
+### Community 215 - "Community 215"
 Cohesion: 0.33
 Nodes (6): _query_wants_dark(), True when a styles.csv row describes itself as dark-first., True when the query explicitly asks for a dark theme., Resolve the mode the rest of the output has to agree with., _resolve_color_mode(), _style_is_dark_primary()
 
-### Community 217 - "Community 217"
+### Community 216 - "Community 216"
 Cohesion: 0.33
 Nodes (5): args, changesDir, fs, openspecDir, path
 
-### Community 218 - "Community 218"
+### Community 217 - "Community 217"
 Cohesion: 0.33
 Nodes (1): StoreSyncManager
 
-### Community 219 - "Community 219"
+### Community 218 - "Community 218"
 Cohesion: 0.33
 Nodes (1): TestPaletteSelection
 
-### Community 220 - "Community 220"
+### Community 219 - "Community 219"
 Cohesion: 0.53
 Nodes (1): TestStackFlagWithDesignSystem
 
-### Community 221 - "Community 221"
+### Community 220 - "Community 220"
 Cohesion: 0.40
 Nodes (1): Text
 
-### Community 222 - "Community 222"
+### Community 221 - "Community 221"
 Cohesion: 0.40
 Nodes (1): CommandValidator
 
-### Community 223 - "Community 223"
+### Community 222 - "Community 222"
 Cohesion: 0.33
 Nodes (1): VoteCommand
 
-### Community 224 - "Community 224"
+### Community 223 - "Community 223"
 Cohesion: 0.33
 Nodes (1): Version
 
-### Community 225 - "Community 225"
+### Community 224 - "Community 224"
 Cohesion: 0.40
 Nodes (1): PlayerKitsAPI
 
-### Community 226 - "Community 226"
+### Community 225 - "Community 225"
 Cohesion: 0.60
 Nodes (2): ByteToMessageDecoder, MinecraftFrameDecoder
 
-### Community 227 - "Community 227"
+### Community 226 - "Community 226"
 Cohesion: 0.40
 Nodes (3): ChannelInitializer, EmbeddedAuthChannelInitializer, EmbeddedAuthServer
 
-### Community 228 - "Community 228"
-Cohesion: 0.50
-Nodes (1): BaseAuthCommand
-
-### Community 229 - "Community 229"
+### Community 227 - "Community 227"
 Cohesion: 0.60
 Nodes (1): SocialCommand
 
-### Community 230 - "Community 230"
+### Community 228 - "Community 228"
 Cohesion: 0.40
 Nodes (5): 23c57b5 build: set targetJavaVersion to 21 for cloud runner compatibility, 4a89de1 build: track gradle-wrapper.jar for CI/CD runners, 88d8c4f build: upgrade CI runner and build config to Java 25, d1ffa97 chore: ignore build and gradle cache artifacts across repository, dc98594 build: configure repo.velocityctd.com repository and 4.1.2-SNAPSHOT
 
-### Community 231 - "Community 231"
+### Community 229 - "Community 229"
 Cohesion: 0.50
 Nodes (1): ContractService
 
-### Community 232 - "Community 232"
+### Community 230 - "Community 230"
 Cohesion: 0.60
 Nodes (1): DonationManager
 
-### Community 233 - "Community 233"
+### Community 231 - "Community 231"
 Cohesion: 0.60
 Nodes (2): MinecraftFrameEncoder, MessageToByteEncoder
 
-### Community 234 - "Community 234"
+### Community 232 - "Community 232"
 Cohesion: 0.40
 Nodes (1): SocialEventEnvelope
 
-### Community 235 - "Community 235"
+### Community 233 - "Community 233"
 Cohesion: 0.40
 Nodes (1): PluginScheduler
 
-### Community 236 - "Community 236"
+### Community 234 - "Community 234"
 Cohesion: 0.40
 Nodes (1): PlayerDataSaveTask
 
-### Community 237 - "Community 237"
+### Community 235 - "Community 235"
 Cohesion: 0.40
 Nodes (1): Cooldowns
 
-### Community 238 - "Community 238"
+### Community 236 - "Community 236"
 Cohesion: 0.40
 Nodes (1): ThreadManager
 
-### Community 239 - "Community 239"
+### Community 237 - "Community 237"
 Cohesion: 0.40
 Nodes (1): ValidationResult
 
-### Community 240 - "Community 240"
+### Community 238 - "Community 238"
 Cohesion: 0.50
 Nodes (1): BharatMCAPI
 
-### Community 241 - "Community 241"
+### Community 239 - "Community 239"
 Cohesion: 0.50
 Nodes (1): CoinFlipApi
 
-### Community 242 - "Community 242"
+### Community 240 - "Community 240"
 Cohesion: 0.67
 Nodes (2): createHandler(), main()
 
-### Community 243 - "Community 243"
+### Community 241 - "Community 241"
 Cohesion: 0.50
 Nodes (1): UpdateCheckerManager
 
-### Community 244 - "Community 244"
+### Community 242 - "Community 242"
 Cohesion: 1.00
 Nodes (1): TitleAPI
 
-### Community 245 - "Community 245"
+### Community 243 - "Community 243"
 Cohesion: 0.50
 Nodes (1): AsyncHelper
 
-### Community 246 - "Community 246"
+### Community 244 - "Community 244"
 Cohesion: 0.50
 Nodes (1): CancellableTask
 
-### Community 247 - "Community 247"
+### Community 245 - "Community 245"
 Cohesion: 0.50
 Nodes (1): Items
 
-### Community 248 - "Community 248"
+### Community 246 - "Community 246"
 Cohesion: 0.50
 Nodes (1): PlayerUtil
 
-### Community 249 - "Community 249"
+### Community 247 - "Community 247"
 Cohesion: 0.83
 Nodes (1): RedirectUtil
 
-### Community 250 - "Community 250"
+### Community 248 - "Community 248"
 Cohesion: 0.50
 Nodes (1): PKBaseError
 
-### Community 253 - "Community 253"
+### Community 251 - "Community 251"
 Cohesion: 0.67
 Nodes (1): MapPalette
 
-### Community 254 - "Community 254"
+### Community 252 - "Community 252"
 Cohesion: 0.67
 Nodes (1): JoinGameCompatibilityTest
 
-### Community 255 - "Community 255"
+### Community 253 - "Community 253"
 Cohesion: 0.67
 Nodes (2): format_output(), Format results for Claude consumption (token-optimized)
 
-### Community 256 - "Community 256"
+### Community 254 - "Community 254"
 Cohesion: 0.67
 Nodes (1): LoggerUtil
 
-### Community 257 - "Community 257"
+### Community 255 - "Community 255"
 Cohesion: 0.67
 Nodes (1): RedisNumberUtils
 
-### Community 260 - "Community 260"
+### Community 258 - "Community 258"
 Cohesion: 1.00
 Nodes (1): AbstractInventory
 
-### Community 261 - "Community 261"
+### Community 259 - "Community 259"
 Cohesion: 1.00
 Nodes (1): Action
 
-### Community 262 - "Community 262"
+### Community 260 - "Community 260"
 Cohesion: 1.00
 Nodes (1): ActionManager
 
-### Community 263 - "Community 263"
+### Community 261 - "Community 261"
 Cohesion: 1.00
 Nodes (1): ActiveMatch
 
-### Community 264 - "Community 264"
+### Community 262 - "Community 262"
 Cohesion: 1.00
 Nodes (1): ActivePrompt
 
-### Community 265 - "Community 265"
+### Community 263 - "Community 263"
 Cohesion: 1.00
 Nodes (1): AFKManager
 
-### Community 266 - "Community 266"
+### Community 264 - "Community 264"
 Cohesion: 1.00
 Nodes (1): AFKRegion
 
-### Community 267 - "Community 267"
+### Community 265 - "Community 265"
 Cohesion: 1.00
 Nodes (1): AFKZoneManager
 
-### Community 268 - "Community 268"
+### Community 266 - "Community 266"
 Cohesion: 1.00
 Nodes (1): ArenaTemplate
 
-### Community 269 - "Community 269"
+### Community 267 - "Community 267"
 Cohesion: 1.00
 Nodes (1): ArmorStand
 
-### Community 270 - "Community 270"
+### Community 268 - "Community 268"
 Cohesion: 1.00
 Nodes (1): AuditManager
 
-### Community 271 - "Community 271"
+### Community 269 - "Community 269"
 Cohesion: 1.00
 Nodes (1): BaseCommand
 
-### Community 272 - "Community 272"
+### Community 270 - "Community 270"
 Cohesion: 1.00
 Nodes (1): BaseMenu
 
-### Community 273 - "Community 273"
+### Community 271 - "Community 271"
 Cohesion: 1.00
 Nodes (1): BharatPolice
 
-### Community 274 - "Community 274"
+### Community 272 - "Community 272"
 Cohesion: 1.00
 Nodes (1): BlackMarketItem
 
-### Community 275 - "Community 275"
+### Community 273 - "Community 273"
 Cohesion: 1.00
 Nodes (1): BlackMarketManager
 
-### Community 276 - "Community 276"
+### Community 274 - "Community 274"
 Cohesion: 1.00
 Nodes (1): BlockFace
 
-### Community 277 - "Community 277"
+### Community 275 - "Community 275"
 Cohesion: 1.00
 Nodes (1): BMCOrders
 
-### Community 278 - "Community 278"
+### Community 276 - "Community 276"
 Cohesion: 1.00
 Nodes (1): BMCToolsPlugin
 
-### Community 279 - "Community 279"
+### Community 277 - "Community 277"
 Cohesion: 1.00
 Nodes (1): BountyEntry
 
-### Community 280 - "Community 280"
+### Community 278 - "Community 278"
 Cohesion: 1.00
 Nodes (1): BountyManager
 
-### Community 281 - "Community 281"
+### Community 279 - "Community 279"
 Cohesion: 1.00
 Nodes (1): BukkitCommandActor
 
-### Community 282 - "Community 282"
+### Community 280 - "Community 280"
 Cohesion: 1.00
 Nodes (1): BungeeChannelListener
 
-### Community 283 - "Community 283"
+### Community 281 - "Community 281"
 Cohesion: 1.00
 Nodes (1): CacheEntry
 
-### Community 284 - "Community 284"
+### Community 282 - "Community 282"
 Cohesion: 1.00
 Nodes (1): CacheManager
 
-### Community 285 - "Community 285"
+### Community 283 - "Community 283"
 Cohesion: 1.00
 Nodes (1): CameraPath
 
-### Community 286 - "Community 286"
+### Community 284 - "Community 284"
 Cohesion: 1.00
 Nodes (1): ChatColorManager
 
-### Community 287 - "Community 287"
+### Community 285 - "Community 285"
 Cohesion: 1.00
 Nodes (1): ClickAction
 
-### Community 288 - "Community 288"
+### Community 286 - "Community 286"
 Cohesion: 1.00
 Nodes (1): CoinShopCategory
 
-### Community 289 - "Community 289"
+### Community 287 - "Community 287"
 Cohesion: 1.00
 Nodes (1): CoinShopItem
 
-### Community 290 - "Community 290"
+### Community 288 - "Community 288"
 Cohesion: 1.00
 Nodes (1): CoinShopManager
 
-### Community 291 - "Community 291"
+### Community 289 - "Community 289"
 Cohesion: 1.00
 Nodes (1): CoinShopMessageListener
 
-### Community 292 - "Community 292"
+### Community 290 - "Community 290"
 Cohesion: 1.00
 Nodes (1): CombatManager
 
-### Community 293 - "Community 293"
+### Community 291 - "Community 291"
 Cohesion: 1.00
 Nodes (1): CombatTagManager
 
-### Community 294 - "Community 294"
+### Community 292 - "Community 292"
 Cohesion: 1.00
 Nodes (1): CommandGuardManager
 
-### Community 295 - "Community 295"
+### Community 293 - "Community 293"
 Cohesion: 1.00
 Nodes (1): CommandManager
 
-### Community 296 - "Community 296"
+### Community 294 - "Community 294"
 Cohesion: 1.00
 Nodes (1): CommandsManager
 
-### Community 297 - "Community 297"
+### Community 295 - "Community 295"
 Cohesion: 1.00
 Nodes (1): CommandsManagerRegistration
 
-### Community 298 - "Community 298"
+### Community 296 - "Community 296"
 Cohesion: 1.00
 Nodes (1): Comparable
 
-### Community 299 - "Community 299"
+### Community 297 - "Community 297"
 Cohesion: 1.00
 Nodes (1): Constructor
 
-### Community 300 - "Community 300"
+### Community 298 - "Community 298"
 Cohesion: 1.00
 Nodes (1): CooldownManager
 
-### Community 301 - "Community 301"
+### Community 299 - "Community 299"
 Cohesion: 1.00
 Nodes (1): CooldownType
 
-### Community 302 - "Community 302"
+### Community 300 - "Community 300"
 Cohesion: 1.00
 Nodes (1): CosmeticManager
 
-### Community 303 - "Community 303"
+### Community 301 - "Community 301"
 Cohesion: 1.00
 Nodes (1): CustomCommand
 
-### Community 304 - "Community 304"
+### Community 302 - "Community 302"
 Cohesion: 1.00
 Nodes (1): CustomCommandHandler
 
-### Community 305 - "Community 305"
+### Community 303 - "Community 303"
 Cohesion: 1.00
 Nodes (1): CustomCommandManager
 
-### Community 306 - "Community 306"
+### Community 304 - "Community 304"
 Cohesion: 1.00
 Nodes (1): CustomItemService
 
-### Community 307 - "Community 307"
+### Community 305 - "Community 305"
 Cohesion: 1.00
 Nodes (1): DailyRewardManager
 
-### Community 308 - "Community 308"
+### Community 306 - "Community 306"
 Cohesion: 1.00
 Nodes (1): RFC-5903
 
-### Community 309 - "Community 309"
+### Community 307 - "Community 307"
 Cohesion: 1.00
 Nodes (1): DuelMatch
 
-### Community 310 - "Community 310"
+### Community 308 - "Community 308"
 Cohesion: 1.00
 Nodes (1): DuelRequest
 
-### Community 311 - "Community 311"
+### Community 309 - "Community 309"
 Cohesion: 1.00
 Nodes (1): DuelRequestManager
 
-### Community 312 - "Community 312"
+### Community 310 - "Community 310"
 Cohesion: 1.00
 Nodes (1): Event
 
-### Community 313 - "Community 313"
+### Community 311 - "Community 311"
 Cohesion: 1.00
 Nodes (1): ExpirationTracker
 
-### Community 314 - "Community 314"
+### Community 312 - "Community 312"
 Cohesion: 1.00
 Nodes (1): FastBoard
 
-### Community 315 - "Community 315"
+### Community 313 - "Community 313"
 Cohesion: 1.00
 Nodes (1): FFAManager
 
-### Community 316 - "Community 316"
+### Community 314 - "Community 314"
 Cohesion: 1.00
 Nodes (1): FirManager
 
-### Community 317 - "Community 317"
+### Community 315 - "Community 315"
 Cohesion: 1.00
 Nodes (1): FlightState
 
-### Community 318 - "Community 318"
+### Community 316 - "Community 316"
 Cohesion: 1.00
 Nodes (1): FlyManager
 
-### Community 319 - "Community 319"
+### Community 317 - "Community 317"
 Cohesion: 1.00
 Nodes (1): FreezeManager
 
-### Community 320 - "Community 320"
+### Community 318 - "Community 318"
 Cohesion: 1.00
 Nodes (1): GameMode
 
-### Community 321 - "Community 321"
+### Community 319 - "Community 319"
 Cohesion: 1.00
 Nodes (1): GlowManager
 
-### Community 322 - "Community 322"
+### Community 320 - "Community 320"
 Cohesion: 1.00
 Nodes (1): GodManager
 
-### Community 323 - "Community 323"
+### Community 321 - "Community 321"
 Cohesion: 1.00
 Nodes (1): GuiItem
 
-### Community 324 - "Community 324"
+### Community 322 - "Community 322"
 Cohesion: 1.00
 Nodes (1): HandlerList
 
-### Community 325 - "Community 325"
+### Community 323 - "Community 323"
 Cohesion: 1.00
 Nodes (1): HeadDatabaseAPI
 
-### Community 326 - "Community 326"
+### Community 324 - "Community 324"
 Cohesion: 1.00
 Nodes (1): HeadHook
 
-### Community 327 - "Community 327"
+### Community 325 - "Community 325"
 Cohesion: 1.00
 Nodes (1): HomeSlot
 
-### Community 328 - "Community 328"
+### Community 326 - "Community 326"
 Cohesion: 1.00
 Nodes (1): HomesManager
 
-### Community 329 - "Community 329"
+### Community 327 - "Community 327"
 Cohesion: 1.00
 Nodes (1): HooksManager
 
-### Community 330 - "Community 330"
+### Community 328 - "Community 328"
 Cohesion: 1.00
 Nodes (1): HotbarItem
 
-### Community 331 - "Community 331"
+### Community 329 - "Community 329"
 Cohesion: 1.00
 Nodes (1): HotbarManager
 
-### Community 332 - "Community 332"
+### Community 330 - "Community 330"
 Cohesion: 1.00
 Nodes (1): InventoryBuilder
 
-### Community 333 - "Community 333"
+### Community 331 - "Community 331"
 Cohesion: 1.00
 Nodes (1): InventorySnapshot
 
-### Community 334 - "Community 334"
+### Community 332 - "Community 332"
 Cohesion: 1.00
 Nodes (1): Jail
 
-### Community 335 - "Community 335"
+### Community 333 - "Community 333"
 Cohesion: 1.00
 Nodes (1): JailedPlayer
 
-### Community 336 - "Community 336"
+### Community 334 - "Community 334"
 Cohesion: 1.00
 Nodes (1): JailManager
 
-### Community 337 - "Community 337"
+### Community 335 - "Community 335"
 Cohesion: 1.00
 Nodes (1): KBProfile
 
-### Community 338 - "Community 338"
+### Community 336 - "Community 336"
 Cohesion: 1.00
 Nodes (1): KeyallManager
 
-### Community 339 - "Community 339"
+### Community 337 - "Community 337"
 Cohesion: 1.00
 Nodes (1): KeyallMode
 
-### Community 340 - "Community 340"
+### Community 338 - "Community 338"
 Cohesion: 1.00
 Nodes (1): KitEditorManager
 
-### Community 341 - "Community 341"
+### Community 339 - "Community 339"
 Cohesion: 1.00
 Nodes (1): KitManager
 
-### Community 342 - "Community 342"
+### Community 340 - "Community 340"
 Cohesion: 1.00
 Nodes (1): KnockbackManager
 
-### Community 343 - "Community 343"
+### Community 341 - "Community 341"
 Cohesion: 1.00
 Nodes (1): Lamp
 
-### Community 344 - "Community 344"
+### Community 342 - "Community 342"
 Cohesion: 1.00
 Nodes (1): LandsHelper
 
-### Community 345 - "Community 345"
+### Community 343 - "Community 343"
 Cohesion: 1.00
 Nodes (1): LandsIntegration
 
-### Community 346 - "Community 346"
+### Community 344 - "Community 344"
 Cohesion: 1.00
 Nodes (1): LandsIntegrationHandler
 
-### Community 347 - "Community 347"
+### Community 345 - "Community 345"
 Cohesion: 1.00
 Nodes (1): LeaderboardEntry
 
-### Community 348 - "Community 348"
+### Community 346 - "Community 346"
 Cohesion: 1.00
 Nodes (1): LeaderboardManager
 
-### Community 349 - "Community 349"
+### Community 347 - "Community 347"
 Cohesion: 1.00
 Nodes (1): LobbyHotbarManager
 
-### Community 350 - "Community 350"
+### Community 348 - "Community 348"
 Cohesion: 1.00
 Nodes (1): LuckPermsHook
 
-### Community 351 - "Community 351"
+### Community 349 - "Community 349"
 Cohesion: 1.00
 Nodes (1): MalwareScannerManager
 
-### Community 352 - "Community 352"
+### Community 350 - "Community 350"
 Cohesion: 1.00
 Nodes (1): MapManager
 
-### Community 353 - "Community 353"
+### Community 351 - "Community 351"
 Cohesion: 1.00
 Nodes (1): MatchmakingManager
 
-### Community 354 - "Community 354"
+### Community 352 - "Community 352"
 Cohesion: 1.00
 Nodes (1): MemberStats
 
-### Community 355 - "Community 355"
+### Community 353 - "Community 353"
 Cohesion: 1.00
 Nodes (1): MessageUtil
 
-### Community 356 - "Community 356"
+### Community 354 - "Community 354"
 Cohesion: 1.00
 Nodes (1): messaging
 
-### Community 357 - "Community 357"
+### Community 355 - "Community 355"
 Cohesion: 1.00
 Nodes (1): MigrationFunction
 
-### Community 358 - "Community 358"
+### Community 356 - "Community 356"
 Cohesion: 1.00
 Nodes (1): MilestoneTier
 
-### Community 359 - "Community 359"
+### Community 357 - "Community 357"
 Cohesion: 1.00
 Nodes (1): ModerationManager
 
-### Community 360 - "Community 360"
+### Community 358 - "Community 358"
 Cohesion: 1.00
 Nodes (1): ModeStats
 
-### Community 361 - "Community 361"
+### Community 359 - "Community 359"
 Cohesion: 1.00
 Nodes (1): Module
 
-### Community 362 - "Community 362"
+### Community 360 - "Community 360"
 Cohesion: 1.00
 Nodes (1): ModuleManager
 
-### Community 363 - "Community 363"
+### Community 361 - "Community 361"
 Cohesion: 1.00
 Nodes (1): ModuleType
 
-### Community 364 - "Community 364"
+### Community 362 - "Community 362"
 Cohesion: 1.00
 Nodes (1): MovementTracker
 
-### Community 365 - "Community 365"
+### Community 363 - "Community 363"
 Cohesion: 1.00
 Nodes (1): NameColorManager
 
-### Community 366 - "Community 366"
+### Community 364 - "Community 364"
 Cohesion: 1.00
 Nodes (1): NewOrderMenu
 
-### Community 367 - "Community 367"
+### Community 365 - "Community 365"
 Cohesion: 1.00
 Nodes (1): NickManager
 
-### Community 368 - "Community 368"
+### Community 366 - "Community 366"
 Cohesion: 1.00
 Nodes (1): NightVisionManager
 
-### Community 369 - "Community 369"
+### Community 367 - "Community 367"
 Cohesion: 1.00
 Nodes (1): Order
 
-### Community 370 - "Community 370"
+### Community 368 - "Community 368"
 Cohesion: 1.00
 Nodes (1): OrderDatabase
 
-### Community 371 - "Community 371"
+### Community 369 - "Community 369"
 Cohesion: 1.00
 Nodes (1): OrderLogger
 
-### Community 372 - "Community 372"
+### Community 370 - "Community 370"
 Cohesion: 1.00
 Nodes (1): OrderManager
 
-### Community 373 - "Community 373"
+### Community 371 - "Community 371"
 Cohesion: 1.00
 Nodes (1): org
 
-### Community 374 - "Community 374"
+### Community 372 - "Community 372"
 Cohesion: 1.00
 Nodes (1): PaperCommandManager
 
-### Community 375 - "Community 375"
+### Community 373 - "Community 373"
 Cohesion: 1.00
 Nodes (1): Party
 
-### Community 376 - "Community 376"
+### Community 374 - "Community 374"
 Cohesion: 1.00
 Nodes (1): PartyManager
 
-### Community 377 - "Community 377"
+### Community 375 - "Community 375"
 Cohesion: 1.00
 Nodes (1): PendingChallenge
 
-### Community 378 - "Community 378"
+### Community 376 - "Community 376"
 Cohesion: 1.00
 Nodes (1): PendingPurchase
 
-### Community 379 - "Community 379"
+### Community 377 - "Community 377"
 Cohesion: 1.00
 Nodes (1): PendingThrow
 
-### Community 380 - "Community 380"
+### Community 378 - "Community 378"
 Cohesion: 1.00
 Nodes (1): PerkCommands
 
-### Community 381 - "Community 381"
+### Community 379 - "Community 379"
 Cohesion: 1.00
 Nodes (1): PerkCooldownManager
 
-### Community 382 - "Community 382"
+### Community 380 - "Community 380"
 Cohesion: 1.00
 Nodes (1): Permission
 
-### Community 383 - "Community 383"
+### Community 381 - "Community 381"
 Cohesion: 1.00
 Nodes (1): PlaceholderCache
 
-### Community 384 - "Community 384"
+### Community 382 - "Community 382"
 Cohesion: 1.00
 Nodes (1): PluginHook
 
-### Community 385 - "Community 385"
+### Community 383 - "Community 383"
 Cohesion: 1.00
 Nodes (1): PoliceManager
 
-### Community 386 - "Community 386"
+### Community 384 - "Community 384"
 Cohesion: 1.00
 Nodes (1): ProfileManager
 
-### Community 387 - "Community 387"
+### Community 385 - "Community 385"
 Cohesion: 1.00
 Nodes (1): ProxyManager
 
-### Community 388 - "Community 388"
+### Community 386 - "Community 386"
 Cohesion: 1.00
 Nodes (1): PublicHome
 
-### Community 389 - "Community 389"
+### Community 387 - "Community 387"
 Cohesion: 1.00
 Nodes (1): PvPItemType
 
-### Community 390 - "Community 390"
+### Community 388 - "Community 388"
 Cohesion: 1.00
 Nodes (1): PvPSwitcherState
 
-### Community 391 - "Community 391"
+### Community 389 - "Community 389"
 Cohesion: 1.00
 Nodes (1): QueuedPlayer
 
-### Community 392 - "Community 392"
+### Community 390 - "Community 390"
 Cohesion: 1.00
 Nodes (1): QueueEntry
 
-### Community 393 - "Community 393"
+### Community 391 - "Community 391"
 Cohesion: 1.00
 Nodes (1): QueueManager
 
-### Community 394 - "Community 394"
+### Community 392 - "Community 392"
 Cohesion: 1.00
 Nodes (1): RankingManager
 
-### Community 395 - "Community 395"
+### Community 393 - "Community 393"
 Cohesion: 1.00
 Nodes (1): Relational
 
-### Community 396 - "Community 396"
+### Community 394 - "Community 394"
 Cohesion: 1.00
 Nodes (1): RematchManager
 
-### Community 397 - "Community 397"
+### Community 395 - "Community 395"
 Cohesion: 1.00
 Nodes (1): ReportData
 
-### Community 398 - "Community 398"
+### Community 396 - "Community 396"
 Cohesion: 1.00
 Nodes (1): return
 
-### Community 399 - "Community 399"
+### Community 397 - "Community 397"
 Cohesion: 1.00
 Nodes (1): RoleFlag
 
-### Community 400 - "Community 400"
+### Community 398 - "Community 398"
 Cohesion: 1.00
 Nodes (1): RtpGui
 
-### Community 401 - "Community 401"
+### Community 399 - "Community 399"
 Cohesion: 1.00
 Nodes (1): Runnable
 
-### Community 402 - "Community 402"
+### Community 400 - "Community 400"
 Cohesion: 1.00
 Nodes (1): SavedLocation
 
-### Community 403 - "Community 403"
+### Community 401 - "Community 401"
 Cohesion: 1.00
 Nodes (1): Scoreboard
 
-### Community 404 - "Community 404"
+### Community 402 - "Community 402"
 Cohesion: 1.00
 Nodes (1): ServerKitData
 
-### Community 405 - "Community 405"
+### Community 403 - "Community 403"
 Cohesion: 1.00
 Nodes (1): ShardShopManager
 
-### Community 406 - "Community 406"
+### Community 404 - "Community 404"
 Cohesion: 1.00
 Nodes (1): ShardsManager
 
-### Community 407 - "Community 407"
+### Community 405 - "Community 405"
 Cohesion: 1.00
 Nodes (1): ShopItem
 
-### Community 408 - "Community 408"
+### Community 406 - "Community 406"
 Cohesion: 1.00
 Nodes (1): SlimeLoader
 
-### Community 409 - "Community 409"
+### Community 407 - "Community 407"
 Cohesion: 1.00
 Nodes (1): SlimePlugin
 
-### Community 410 - "Community 410"
+### Community 408 - "Community 408"
 Cohesion: 1.00
 Nodes (1): SlimeWorld
 
-### Community 411 - "Community 411"
+### Community 409 - "Community 409"
 Cohesion: 1.00
 Nodes (1): SocialManager
 
-### Community 412 - "Community 412"
+### Community 410 - "Community 410"
 Cohesion: 1.00
 Nodes (1): SpamEntry
 
-### Community 413 - "Community 413"
+### Community 411 - "Community 411"
 Cohesion: 1.00
 Nodes (1): SpectateData
 
-### Community 414 - "Community 414"
+### Community 412 - "Community 412"
 Cohesion: 1.00
 Nodes (1): SpectateManager
 
-### Community 415 - "Community 415"
+### Community 413 - "Community 413"
 Cohesion: 1.00
 Nodes (1): StaffManager
 
-### Community 416 - "Community 416"
+### Community 414 - "Community 414"
 Cohesion: 1.00
 Nodes (1): Status
 
-### Community 417 - "Community 417"
+### Community 415 - "Community 415"
 Cohesion: 1.00
 Nodes (1): StoreCommandManager
 
-### Community 418 - "Community 418"
+### Community 416 - "Community 416"
 Cohesion: 1.00
 Nodes (1): StoreMessageManager
 
-### Community 419 - "Community 419"
+### Community 417 - "Community 417"
 Cohesion: 1.00
 Nodes (1): StoreModule
 
-### Community 420 - "Community 420"
+### Community 418 - "Community 418"
 Cohesion: 1.00
 Nodes (1): Table
 
-### Community 421 - "Community 421"
+### Community 419 - "Community 419"
 Cohesion: 1.00
 Nodes (1): TagsManager
 
-### Community 422 - "Community 422"
+### Community 420 - "Community 420"
 Cohesion: 1.00
 Nodes (1): Team
 
-### Community 423 - "Community 423"
+### Community 421 - "Community 421"
 Cohesion: 1.00
 Nodes (1): TeamLevel
 
-### Community 424 - "Community 424"
+### Community 422 - "Community 422"
 Cohesion: 1.00
 Nodes (1): TeamManager
 
-### Community 425 - "Community 425"
+### Community 423 - "Community 423"
 Cohesion: 1.00
 Nodes (1): TeamRole
 
-### Community 426 - "Community 426"
+### Community 424 - "Community 424"
 Cohesion: 1.00
 Nodes (1): TeleportManager
 
-### Community 427 - "Community 427"
+### Community 425 - "Community 425"
 Cohesion: 1.00
 Nodes (1): ThemeManager
 
-### Community 428 - "Community 428"
+### Community 426 - "Community 426"
 Cohesion: 1.00
 Nodes (1): TickListener
 
-### Community 429 - "Community 429"
+### Community 427 - "Community 427"
 Cohesion: 1.00
 Nodes (1): TickManager
 
-### Community 430 - "Community 430"
+### Community 428 - "Community 428"
 Cohesion: 1.00
 Nodes (1): TierProgress
 
-### Community 431 - "Community 431"
+### Community 429 - "Community 429"
 Cohesion: 1.00
 Nodes (1): TierState
 
-### Community 432 - "Community 432"
+### Community 430 - "Community 430"
 Cohesion: 1.00
 Nodes (1): Timestamp
 
-### Community 433 - "Community 433"
+### Community 431 - "Community 431"
 Cohesion: 1.00
 Nodes (1): TpaManager
 
-### Community 434 - "Community 434"
+### Community 432 - "Community 432"
 Cohesion: 1.00
 Nodes (1): TpaRequest
 
-### Community 435 - "Community 435"
+### Community 433 - "Community 433"
 Cohesion: 1.00
 Nodes (1): VersionMigration
 
-### Community 436 - "Community 436"
+### Community 434 - "Community 434"
 Cohesion: 1.00
 Nodes (1): VisualManager
 
-### Community 437 - "Community 437"
+### Community 435 - "Community 435"
 Cohesion: 1.00
 Nodes (1): VoteModule
 
-### Community 438 - "Community 438"
+### Community 436 - "Community 436"
 Cohesion: 1.00
 Nodes (1): WandManager
 
-### Community 439 - "Community 439"
+### Community 437 - "Community 437"
 Cohesion: 1.00
 Nodes (1): WarpsManager
 
-### Community 440 - "Community 440"
+### Community 438 - "Community 438"
 Cohesion: 1.00
 Nodes (1): WarrantManager
 
-### Community 441 - "Community 441"
+### Community 439 - "Community 439"
 Cohesion: 1.00
 Nodes (1): WebSocket
 
-### Community 442 - "Community 442"
+### Community 440 - "Community 440"
 Cohesion: 1.00
 Nodes (1): WorldGuardHook
 
-### Community 443 - "Community 443"
+### Community 441 - "Community 441"
 Cohesion: 1.00
 Nodes (1): WorldManager
 
-### Community 444 - "Community 444"
+### Community 442 - "Community 442"
 Cohesion: 1.00
 Nodes (1): Zone
 
-### Community 445 - "Community 445"
+### Community 443 - "Community 443"
 Cohesion: 1.00
 Nodes (1): ZoneManager
 
-### Community 446 - "Community 446"
+### Community 444 - "Community 444"
 Cohesion: 1.00
 Nodes (1): ZonePortalManager
 
@@ -1833,41 +1825,41 @@ Nodes (1): ZonePortalManager
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 51`** (1 nodes): `Modern12111ProtocolAdapter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 56`** (1 nodes): `EmbeddedAuthPacketCodec`
+- **Thin community `Community 57`** (1 nodes): `EmbeddedAuthPacketCodec`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 59`** (1 nodes): `Config1202ProtocolAdapter`
+- **Thin community `Community 60`** (1 nodes): `Config1202ProtocolAdapter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 60`** (1 nodes): `Config1205ProtocolAdapter`
+- **Thin community `Community 61`** (1 nodes): `Config1205ProtocolAdapter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 62`** (1 nodes): `PreConfigProtocolAdapter`
+- **Thin community `Community 63`** (1 nodes): `PreConfigProtocolAdapter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 64`** (1 nodes): `PlayerDataManager`
+- **Thin community `Community 65`** (1 nodes): `PlayerDataManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 66`** (1 nodes): `PluginConfig`
+- **Thin community `Community 67`** (1 nodes): `PluginConfig`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 67`** (1 nodes): `CommandJob`
+- **Thin community `Community 68`** (1 nodes): `CommandJob`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 68`** (1 nodes): `MessageManager`
+- **Thin community `Community 69`** (1 nodes): `MessageManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 71`** (2 nodes): `BountyCommand`, `Cooldowns`
+- **Thin community `Community 72`** (2 nodes): `BountyCommand`, `Cooldowns`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 72`** (2 nodes): `InventoryRequirementsManager`, `InventoryManager`
+- **Thin community `Community 73`** (2 nodes): `InventoryRequirementsManager`, `InventoryManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 73`** (1 nodes): `MainCommand`
+- **Thin community `Community 74`** (1 nodes): `MainCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 76`** (2 nodes): `KitSyncManager`, `KitScanner`
+- **Thin community `Community 77`** (2 nodes): `KitSyncManager`, `KitScanner`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 77`** (1 nodes): `MessageRouter`
+- **Thin community `Community 78`** (1 nodes): `MessageRouter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 78`** (1 nodes): `MessagesManager`
+- **Thin community `Community 79`** (1 nodes): `MessagesManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 79`** (1 nodes): `PlayerData`
+- **Thin community `Community 80`** (1 nodes): `PlayerData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 80`** (2 nodes): `AbstractProtocolAdapter`, `LegacyProtocolAdapter`
+- **Thin community `Community 81`** (2 nodes): `AbstractProtocolAdapter`, `LegacyProtocolAdapter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 84`** (1 nodes): `ClassicProtocolAdapter`
+- **Thin community `Community 85`** (1 nodes): `ClassicProtocolAdapter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 88`** (1 nodes): `HunterStats`
+- **Thin community `Community 89`** (1 nodes): `HunterStats`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 93`** (1 nodes): `PacketWriter`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -1883,657 +1875,655 @@ Nodes (1): ZonePortalManager
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 101`** (2 nodes): `_rows()`, `TestWebStackFreshness`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 102`** (2 nodes): `ConnectionPoolManager`, `ApiClient`
+- **Thin community `Community 103`** (2 nodes): `ConnectionPoolManager`, `ApiClient`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 104`** (1 nodes): `ItemKitInventory`
+- **Thin community `Community 105`** (1 nodes): `ItemKitInventory`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 105`** (1 nodes): `SocialStreamConsumer`
+- **Thin community `Community 106`** (1 nodes): `SocialStreamConsumer`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 106`** (2 nodes): `CoinFlipStatus`, `CoinFlip`
+- **Thin community `Community 107`** (2 nodes): `CoinFlipStatus`, `CoinFlip`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 107`** (1 nodes): `BMCVCommand`
+- **Thin community `Community 108`** (1 nodes): `BMCVCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 108`** (1 nodes): `FriendCommand`
+- **Thin community `Community 109`** (1 nodes): `FriendCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 110`** (2 nodes): `KitIntegrationManager`, `KitResult`
+- **Thin community `Community 111`** (2 nodes): `KitIntegrationManager`, `KitResult`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 111`** (1 nodes): `KitItemPotionData`
+- **Thin community `Community 112`** (1 nodes): `KitItemPotionData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 112`** (1 nodes): `RedisSyncManager`
+- **Thin community `Community 113`** (1 nodes): `RedisSyncManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 114`** (1 nodes): `TestDomainDetection`
+- **Thin community `Community 115`** (1 nodes): `TestDomainDetection`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 115`** (1 nodes): `TestSearchDomains`
+- **Thin community `Community 116`** (1 nodes): `TestSearchDomains`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 116`** (1 nodes): `MiniMessageUtils`
+- **Thin community `Community 117`** (1 nodes): `MiniMessageUtils`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 120`** (1 nodes): `PacketReader`
+- **Thin community `Community 119`** (1 nodes): `PacketReader`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 121`** (1 nodes): `InventoryPlayer`
+- **Thin community `Community 120`** (1 nodes): `InventoryPlayer`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 122`** (1 nodes): `KitInventory`
+- **Thin community `Community 121`** (1 nodes): `KitInventory`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 123`** (1 nodes): `MessageSender`
+- **Thin community `Community 122`** (1 nodes): `MessageSender`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 124`** (1 nodes): `KitRequirements`
+- **Thin community `Community 123`** (1 nodes): `KitRequirements`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 125`** (2 nodes): `_rows()`, `TestNativeDesktopStackFreshness`
+- **Thin community `Community 124`** (2 nodes): `_rows()`, `TestNativeDesktopStackFreshness`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 126`** (2 nodes): `read_rows()`, `TestStyleTaxonomy`
+- **Thin community `Community 125`** (2 nodes): `read_rows()`, `TestStyleTaxonomy`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 127`** (1 nodes): `BharatMCBanner`
+- **Thin community `Community 126`** (1 nodes): `BharatMCBanner`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 128`** (1 nodes): `ServerDetector`
+- **Thin community `Community 127`** (1 nodes): `ServerDetector`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 129`** (2 nodes): `MySQLConnection`, `HikariConnection`
+- **Thin community `Community 128`** (2 nodes): `MySQLConnection`, `HikariConnection`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 130`** (2 nodes): `InventoryEditActionsManager`, `InventoryEditActionsEditManager`
+- **Thin community `Community 129`** (2 nodes): `InventoryEditActionsManager`, `InventoryEditActionsEditManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 131`** (1 nodes): `KitItemBookData`
+- **Thin community `Community 130`** (1 nodes): `KitItemBookData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 132`** (1 nodes): `KitItemCustomModelComponentData`
+- **Thin community `Community 131`** (1 nodes): `KitItemCustomModelComponentData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 133`** (1 nodes): `KitAction`
+- **Thin community `Community 132`** (1 nodes): `KitAction`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 135`** (1 nodes): `PluginStatus`
+- **Thin community `Community 134`** (1 nodes): `PluginStatus`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 137`** (2 nodes): `AutoCloseable`, `RedisConnectionPool`
+- **Thin community `Community 136`** (2 nodes): `AutoCloseable`, `RedisConnectionPool`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 139`** (1 nodes): `ServiceLocator`
+- **Thin community `Community 138`** (1 nodes): `ServiceLocator`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 140`** (2 nodes): `Exception`, `ApiException`
+- **Thin community `Community 139`** (2 nodes): `Exception`, `ApiException`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 141`** (1 nodes): `GiveKitInstructions`
+- **Thin community `Community 140`** (1 nodes): `GiveKitInstructions`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 142`** (1 nodes): `PlayerKitsMessageResult`
+- **Thin community `Community 141`** (1 nodes): `PlayerKitsMessageResult`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 143`** (1 nodes): `MessageManager`
+- **Thin community `Community 142`** (1 nodes): `MessageManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 144`** (1 nodes): `CommonConfig`
+- **Thin community `Community 143`** (1 nodes): `CommonConfig`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 145`** (1 nodes): `Contract`
+- **Thin community `Community 144`** (1 nodes): `Contract`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 146`** (1 nodes): `PlayerDataKit`
+- **Thin community `Community 145`** (1 nodes): `PlayerDataKit`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 147`** (1 nodes): `SocialRedisManager`
+- **Thin community `Community 146`** (1 nodes): `SocialRedisManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 148`** (1 nodes): `ExternalLimboRoutingTest`
+- **Thin community `Community 147`** (1 nodes): `ExternalLimboRoutingTest`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 150`** (1 nodes): `ActionUtils`
+- **Thin community `Community 149`** (1 nodes): `ActionUtils`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 151`** (2 nodes): `BossBar`, `TrackingService`
+- **Thin community `Community 150`** (2 nodes): `BossBar`, `TrackingService`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 152`** (1 nodes): `ClusterCoordinator`
+- **Thin community `Community 151`** (1 nodes): `ClusterCoordinator`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 153`** (1 nodes): `MailCommand`
+- **Thin community `Community 152`** (1 nodes): `MailCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 154`** (2 nodes): `ComprehensivePlaceholderExpansion`, `LegacyPlaceholderExpansion`
+- **Thin community `Community 153`** (2 nodes): `ComprehensivePlaceholderExpansion`, `LegacyPlaceholderExpansion`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 155`** (1 nodes): `DataFolderConfigManager`
+- **Thin community `Community 154`** (1 nodes): `DataFolderConfigManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 156`** (1 nodes): `InventoryConfigManager`
+- **Thin community `Community 155`** (1 nodes): `InventoryConfigManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 157`** (1 nodes): `BMCCoinApiClient`
+- **Thin community `Community 156`** (1 nodes): `BMCCoinApiClient`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 158`** (1 nodes): `KitItemFireworkData`
+- **Thin community `Community 157`** (1 nodes): `KitItemFireworkData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 159`** (1 nodes): `KitItemSkullData`
+- **Thin community `Community 158`** (1 nodes): `KitItemSkullData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 160`** (1 nodes): `OrderInfo`
+- **Thin community `Community 159`** (1 nodes): `OrderInfo`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 161`** (1 nodes): `GuiListener`
+- **Thin community `Community 160`** (1 nodes): `GuiListener`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 162`** (1 nodes): `BountyExpansion`
+- **Thin community `Community 161`** (1 nodes): `BountyExpansion`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 163`** (1 nodes): `Scheduler`
+- **Thin community `Community 162`** (1 nodes): `Scheduler`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 164`** (1 nodes): `InventoryItem`
+- **Thin community `Community 163`** (1 nodes): `InventoryItem`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 165`** (2 nodes): `BharatMCAPIImpl`, `BharatMCAPI`
+- **Thin community `Community 164`** (2 nodes): `BharatMCAPIImpl`, `BharatMCAPI`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 166`** (1 nodes): `ExpansionPlayerKits`
+- **Thin community `Community 165`** (1 nodes): `ExpansionPlayerKits`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 168`** (2 nodes): `ConcurrentLinkedQueue`, `ServerAnalyticsTask`
+- **Thin community `Community 167`** (2 nodes): `ConcurrentLinkedQueue`, `ServerAnalyticsTask`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 170`** (1 nodes): `InventoryEditKitItemsManager`
+- **Thin community `Community 169`** (1 nodes): `InventoryEditKitItemsManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 171`** (1 nodes): `PlayerKits2Hook`
+- **Thin community `Community 170`** (1 nodes): `PlayerKits2Hook`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 172`** (1 nodes): `KitItemManager`
+- **Thin community `Community 171`** (1 nodes): `KitItemManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 173`** (1 nodes): `DailyMission`
+- **Thin community `Community 172`** (1 nodes): `DailyMission`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 175`** (1 nodes): `OtherUtils`
+- **Thin community `Community 174`** (1 nodes): `OtherUtils`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 176`** (1 nodes): `TransactionResult`
+- **Thin community `Community 175`** (1 nodes): `TransactionResult`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 177`** (2 nodes): `BharatMCVoteVelocity`, `VoteRedisManager`
+- **Thin community `Community 176`** (2 nodes): `BharatMCVoteVelocity`, `VoteRedisManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 178`** (1 nodes): `CoinFlipCommand`
+- **Thin community `Community 177`** (1 nodes): `CoinFlipCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 179`** (1 nodes): `LinkCommand`
+- **Thin community `Community 178`** (1 nodes): `LinkCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 180`** (1 nodes): `MessagesConfigManager`
+- **Thin community `Community 179`** (1 nodes): `MessagesConfigManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 181`** (1 nodes): `InventoryEditDisplayManager`
+- **Thin community `Community 180`** (1 nodes): `InventoryEditDisplayManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 182`** (2 nodes): `InventoryEditPositionManager`, `InventoryEditManager`
+- **Thin community `Community 181`** (2 nodes): `InventoryEditPositionManager`, `InventoryEditManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 183`** (1 nodes): `InventoryEditRequirementsManager`
+- **Thin community `Community 182`** (1 nodes): `InventoryEditRequirementsManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 184`** (1 nodes): `InsufficientBalanceException`
+- **Thin community `Community 183`** (1 nodes): `InsufficientBalanceException`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 185`** (1 nodes): `ExcellentCratesHook`
+- **Thin community `Community 184`** (1 nodes): `ExcellentCratesHook`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 186`** (1 nodes): `ConnectionPoolManager`
+- **Thin community `Community 185`** (1 nodes): `ConnectionPoolManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 187`** (2 nodes): `InventoryManager`, `InventoryRequirementsManager`
+- **Thin community `Community 186`** (2 nodes): `InventoryManager`, `InventoryRequirementsManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 188`** (1 nodes): `KitItemBannerData`
+- **Thin community `Community 187`** (1 nodes): `KitItemBannerData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 189`** (1 nodes): `KitItemTrimData`
+- **Thin community `Community 188`** (1 nodes): `KitItemTrimData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 190`** (1 nodes): `PlayerTrackingListener`
+- **Thin community `Community 189`** (1 nodes): `PlayerTrackingListener`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 191`** (1 nodes): `PresentationPacketBuilder`
+- **Thin community `Community 190`** (1 nodes): `PresentationPacketBuilder`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 192`** (1 nodes): `ProtocolCompatibilityInspectionTest`
+- **Thin community `Community 191`** (1 nodes): `ProtocolCompatibilityInspectionTest`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 193`** (2 nodes): `SaveTask`, `AsyncSaver`
+- **Thin community `Community 192`** (2 nodes): `SaveTask`, `AsyncSaver`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 196`** (2 nodes): `A light result that avoids dark mode must not also call dark "supported".`, `TestLightResultOutputCoherence`
+- **Thin community `Community 195`** (2 nodes): `A light result that avoids dark mode must not also call dark "supported".`, `TestLightResultOutputCoherence`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 198`** (1 nodes): `AuthDebug`
+- **Thin community `Community 197`** (1 nodes): `AuthDebug`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 199`** (1 nodes): `PlayerUtils`
+- **Thin community `Community 198`** (1 nodes): `PlayerUtils`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 200`** (2 nodes): `CommandJobManager`, `ServerSwitchListener`
+- **Thin community `Community 199`** (2 nodes): `CommandJobManager`, `ServerSwitchListener`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 201`** (1 nodes): `StatusCommand`
+- **Thin community `Community 200`** (1 nodes): `StatusCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 204`** (1 nodes): `EconomyHook`
+- **Thin community `Community 203`** (1 nodes): `EconomyHook`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 205`** (1 nodes): `TwoFactorCommand`
+- **Thin community `Community 204`** (1 nodes): `TwoFactorCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 206`** (1 nodes): `KitPosition`
+- **Thin community `Community 205`** (1 nodes): `KitPosition`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 207`** (1 nodes): `KitVariable`
+- **Thin community `Community 206`** (1 nodes): `KitVariable`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 208`** (1 nodes): `UpdateCheckerResult`
+- **Thin community `Community 207`** (1 nodes): `UpdateCheckerResult`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 209`** (1 nodes): `CombatListener`
+- **Thin community `Community 208`** (1 nodes): `CombatListener`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 210`** (1 nodes): `MigrationManager`
+- **Thin community `Community 209`** (1 nodes): `MigrationManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 211`** (1 nodes): `RedisManager`
+- **Thin community `Community 210`** (1 nodes): `RedisManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 212`** (1 nodes): `GenerateAuthImages`
+- **Thin community `Community 211`** (1 nodes): `GenerateAuthImages`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 213`** (1 nodes): `BukkitSchedulerImpl`
+- **Thin community `Community 212`** (1 nodes): `BukkitSchedulerImpl`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 214`** (1 nodes): `FoliaSchedulerImpl`
+- **Thin community `Community 213`** (1 nodes): `FoliaSchedulerImpl`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 218`** (1 nodes): `StoreSyncManager`
+- **Thin community `Community 217`** (1 nodes): `StoreSyncManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 219`** (1 nodes): `TestPaletteSelection`
+- **Thin community `Community 218`** (1 nodes): `TestPaletteSelection`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 220`** (1 nodes): `TestStackFlagWithDesignSystem`
+- **Thin community `Community 219`** (1 nodes): `TestStackFlagWithDesignSystem`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 221`** (1 nodes): `Text`
+- **Thin community `Community 220`** (1 nodes): `Text`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 222`** (1 nodes): `CommandValidator`
+- **Thin community `Community 221`** (1 nodes): `CommandValidator`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 223`** (1 nodes): `VoteCommand`
+- **Thin community `Community 222`** (1 nodes): `VoteCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 224`** (1 nodes): `Version`
+- **Thin community `Community 223`** (1 nodes): `Version`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 225`** (1 nodes): `PlayerKitsAPI`
+- **Thin community `Community 224`** (1 nodes): `PlayerKitsAPI`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 226`** (2 nodes): `ByteToMessageDecoder`, `MinecraftFrameDecoder`
+- **Thin community `Community 225`** (2 nodes): `ByteToMessageDecoder`, `MinecraftFrameDecoder`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 228`** (1 nodes): `BaseAuthCommand`
+- **Thin community `Community 227`** (1 nodes): `SocialCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 229`** (1 nodes): `SocialCommand`
+- **Thin community `Community 229`** (1 nodes): `ContractService`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 231`** (1 nodes): `ContractService`
+- **Thin community `Community 230`** (1 nodes): `DonationManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 232`** (1 nodes): `DonationManager`
+- **Thin community `Community 231`** (2 nodes): `MinecraftFrameEncoder`, `MessageToByteEncoder`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 233`** (2 nodes): `MinecraftFrameEncoder`, `MessageToByteEncoder`
+- **Thin community `Community 232`** (1 nodes): `SocialEventEnvelope`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 234`** (1 nodes): `SocialEventEnvelope`
+- **Thin community `Community 233`** (1 nodes): `PluginScheduler`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 235`** (1 nodes): `PluginScheduler`
+- **Thin community `Community 234`** (1 nodes): `PlayerDataSaveTask`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 236`** (1 nodes): `PlayerDataSaveTask`
+- **Thin community `Community 235`** (1 nodes): `Cooldowns`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 237`** (1 nodes): `Cooldowns`
+- **Thin community `Community 236`** (1 nodes): `ThreadManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 238`** (1 nodes): `ThreadManager`
+- **Thin community `Community 237`** (1 nodes): `ValidationResult`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 239`** (1 nodes): `ValidationResult`
+- **Thin community `Community 238`** (1 nodes): `BharatMCAPI`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 240`** (1 nodes): `BharatMCAPI`
+- **Thin community `Community 239`** (1 nodes): `CoinFlipApi`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 241`** (1 nodes): `CoinFlipApi`
+- **Thin community `Community 240`** (2 nodes): `createHandler()`, `main()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 242`** (2 nodes): `createHandler()`, `main()`
+- **Thin community `Community 241`** (1 nodes): `UpdateCheckerManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 243`** (1 nodes): `UpdateCheckerManager`
+- **Thin community `Community 242`** (1 nodes): `TitleAPI`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 244`** (1 nodes): `TitleAPI`
+- **Thin community `Community 243`** (1 nodes): `AsyncHelper`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 245`** (1 nodes): `AsyncHelper`
+- **Thin community `Community 244`** (1 nodes): `CancellableTask`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 246`** (1 nodes): `CancellableTask`
+- **Thin community `Community 245`** (1 nodes): `Items`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 247`** (1 nodes): `Items`
+- **Thin community `Community 246`** (1 nodes): `PlayerUtil`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 248`** (1 nodes): `PlayerUtil`
+- **Thin community `Community 247`** (1 nodes): `RedirectUtil`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 249`** (1 nodes): `RedirectUtil`
+- **Thin community `Community 248`** (1 nodes): `PKBaseError`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 250`** (1 nodes): `PKBaseError`
+- **Thin community `Community 251`** (1 nodes): `MapPalette`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 253`** (1 nodes): `MapPalette`
+- **Thin community `Community 252`** (1 nodes): `JoinGameCompatibilityTest`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 254`** (1 nodes): `JoinGameCompatibilityTest`
+- **Thin community `Community 253`** (2 nodes): `format_output()`, `Format results for Claude consumption (token-optimized)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 255`** (2 nodes): `format_output()`, `Format results for Claude consumption (token-optimized)`
+- **Thin community `Community 254`** (1 nodes): `LoggerUtil`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 256`** (1 nodes): `LoggerUtil`
+- **Thin community `Community 255`** (1 nodes): `RedisNumberUtils`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 257`** (1 nodes): `RedisNumberUtils`
+- **Thin community `Community 258`** (1 nodes): `AbstractInventory`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 260`** (1 nodes): `AbstractInventory`
+- **Thin community `Community 259`** (1 nodes): `Action`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 261`** (1 nodes): `Action`
+- **Thin community `Community 260`** (1 nodes): `ActionManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 262`** (1 nodes): `ActionManager`
+- **Thin community `Community 261`** (1 nodes): `ActiveMatch`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 263`** (1 nodes): `ActiveMatch`
+- **Thin community `Community 262`** (1 nodes): `ActivePrompt`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 264`** (1 nodes): `ActivePrompt`
+- **Thin community `Community 263`** (1 nodes): `AFKManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 265`** (1 nodes): `AFKManager`
+- **Thin community `Community 264`** (1 nodes): `AFKRegion`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 266`** (1 nodes): `AFKRegion`
+- **Thin community `Community 265`** (1 nodes): `AFKZoneManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 267`** (1 nodes): `AFKZoneManager`
+- **Thin community `Community 266`** (1 nodes): `ArenaTemplate`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 268`** (1 nodes): `ArenaTemplate`
+- **Thin community `Community 267`** (1 nodes): `ArmorStand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 269`** (1 nodes): `ArmorStand`
+- **Thin community `Community 268`** (1 nodes): `AuditManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 270`** (1 nodes): `AuditManager`
+- **Thin community `Community 269`** (1 nodes): `BaseCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 271`** (1 nodes): `BaseCommand`
+- **Thin community `Community 270`** (1 nodes): `BaseMenu`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 272`** (1 nodes): `BaseMenu`
+- **Thin community `Community 271`** (1 nodes): `BharatPolice`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 273`** (1 nodes): `BharatPolice`
+- **Thin community `Community 272`** (1 nodes): `BlackMarketItem`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 274`** (1 nodes): `BlackMarketItem`
+- **Thin community `Community 273`** (1 nodes): `BlackMarketManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 275`** (1 nodes): `BlackMarketManager`
+- **Thin community `Community 274`** (1 nodes): `BlockFace`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 276`** (1 nodes): `BlockFace`
+- **Thin community `Community 275`** (1 nodes): `BMCOrders`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 277`** (1 nodes): `BMCOrders`
+- **Thin community `Community 276`** (1 nodes): `BMCToolsPlugin`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 278`** (1 nodes): `BMCToolsPlugin`
+- **Thin community `Community 277`** (1 nodes): `BountyEntry`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 279`** (1 nodes): `BountyEntry`
+- **Thin community `Community 278`** (1 nodes): `BountyManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 280`** (1 nodes): `BountyManager`
+- **Thin community `Community 279`** (1 nodes): `BukkitCommandActor`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 281`** (1 nodes): `BukkitCommandActor`
+- **Thin community `Community 280`** (1 nodes): `BungeeChannelListener`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 282`** (1 nodes): `BungeeChannelListener`
+- **Thin community `Community 281`** (1 nodes): `CacheEntry`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 283`** (1 nodes): `CacheEntry`
+- **Thin community `Community 282`** (1 nodes): `CacheManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 284`** (1 nodes): `CacheManager`
+- **Thin community `Community 283`** (1 nodes): `CameraPath`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 285`** (1 nodes): `CameraPath`
+- **Thin community `Community 284`** (1 nodes): `ChatColorManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 286`** (1 nodes): `ChatColorManager`
+- **Thin community `Community 285`** (1 nodes): `ClickAction`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 287`** (1 nodes): `ClickAction`
+- **Thin community `Community 286`** (1 nodes): `CoinShopCategory`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 288`** (1 nodes): `CoinShopCategory`
+- **Thin community `Community 287`** (1 nodes): `CoinShopItem`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 289`** (1 nodes): `CoinShopItem`
+- **Thin community `Community 288`** (1 nodes): `CoinShopManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 290`** (1 nodes): `CoinShopManager`
+- **Thin community `Community 289`** (1 nodes): `CoinShopMessageListener`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 291`** (1 nodes): `CoinShopMessageListener`
+- **Thin community `Community 290`** (1 nodes): `CombatManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 292`** (1 nodes): `CombatManager`
+- **Thin community `Community 291`** (1 nodes): `CombatTagManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 293`** (1 nodes): `CombatTagManager`
+- **Thin community `Community 292`** (1 nodes): `CommandGuardManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 294`** (1 nodes): `CommandGuardManager`
+- **Thin community `Community 293`** (1 nodes): `CommandManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 295`** (1 nodes): `CommandManager`
+- **Thin community `Community 294`** (1 nodes): `CommandsManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 296`** (1 nodes): `CommandsManager`
+- **Thin community `Community 295`** (1 nodes): `CommandsManagerRegistration`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 297`** (1 nodes): `CommandsManagerRegistration`
+- **Thin community `Community 296`** (1 nodes): `Comparable`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 298`** (1 nodes): `Comparable`
+- **Thin community `Community 297`** (1 nodes): `Constructor`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 299`** (1 nodes): `Constructor`
+- **Thin community `Community 298`** (1 nodes): `CooldownManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 300`** (1 nodes): `CooldownManager`
+- **Thin community `Community 299`** (1 nodes): `CooldownType`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 301`** (1 nodes): `CooldownType`
+- **Thin community `Community 300`** (1 nodes): `CosmeticManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 302`** (1 nodes): `CosmeticManager`
+- **Thin community `Community 301`** (1 nodes): `CustomCommand`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 303`** (1 nodes): `CustomCommand`
+- **Thin community `Community 302`** (1 nodes): `CustomCommandHandler`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 304`** (1 nodes): `CustomCommandHandler`
+- **Thin community `Community 303`** (1 nodes): `CustomCommandManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 305`** (1 nodes): `CustomCommandManager`
+- **Thin community `Community 304`** (1 nodes): `CustomItemService`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 306`** (1 nodes): `CustomItemService`
+- **Thin community `Community 305`** (1 nodes): `DailyRewardManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 307`** (1 nodes): `DailyRewardManager`
+- **Thin community `Community 306`** (1 nodes): `RFC-5903`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 308`** (1 nodes): `RFC-5903`
+- **Thin community `Community 307`** (1 nodes): `DuelMatch`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 309`** (1 nodes): `DuelMatch`
+- **Thin community `Community 308`** (1 nodes): `DuelRequest`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 310`** (1 nodes): `DuelRequest`
+- **Thin community `Community 309`** (1 nodes): `DuelRequestManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 311`** (1 nodes): `DuelRequestManager`
+- **Thin community `Community 310`** (1 nodes): `Event`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 312`** (1 nodes): `Event`
+- **Thin community `Community 311`** (1 nodes): `ExpirationTracker`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 313`** (1 nodes): `ExpirationTracker`
+- **Thin community `Community 312`** (1 nodes): `FastBoard`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 314`** (1 nodes): `FastBoard`
+- **Thin community `Community 313`** (1 nodes): `FFAManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 315`** (1 nodes): `FFAManager`
+- **Thin community `Community 314`** (1 nodes): `FirManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 316`** (1 nodes): `FirManager`
+- **Thin community `Community 315`** (1 nodes): `FlightState`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 317`** (1 nodes): `FlightState`
+- **Thin community `Community 316`** (1 nodes): `FlyManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 318`** (1 nodes): `FlyManager`
+- **Thin community `Community 317`** (1 nodes): `FreezeManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 319`** (1 nodes): `FreezeManager`
+- **Thin community `Community 318`** (1 nodes): `GameMode`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 320`** (1 nodes): `GameMode`
+- **Thin community `Community 319`** (1 nodes): `GlowManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 321`** (1 nodes): `GlowManager`
+- **Thin community `Community 320`** (1 nodes): `GodManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 322`** (1 nodes): `GodManager`
+- **Thin community `Community 321`** (1 nodes): `GuiItem`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 323`** (1 nodes): `GuiItem`
+- **Thin community `Community 322`** (1 nodes): `HandlerList`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 324`** (1 nodes): `HandlerList`
+- **Thin community `Community 323`** (1 nodes): `HeadDatabaseAPI`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 325`** (1 nodes): `HeadDatabaseAPI`
+- **Thin community `Community 324`** (1 nodes): `HeadHook`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 326`** (1 nodes): `HeadHook`
+- **Thin community `Community 325`** (1 nodes): `HomeSlot`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 327`** (1 nodes): `HomeSlot`
+- **Thin community `Community 326`** (1 nodes): `HomesManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 328`** (1 nodes): `HomesManager`
+- **Thin community `Community 327`** (1 nodes): `HooksManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 329`** (1 nodes): `HooksManager`
+- **Thin community `Community 328`** (1 nodes): `HotbarItem`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 330`** (1 nodes): `HotbarItem`
+- **Thin community `Community 329`** (1 nodes): `HotbarManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 331`** (1 nodes): `HotbarManager`
+- **Thin community `Community 330`** (1 nodes): `InventoryBuilder`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 332`** (1 nodes): `InventoryBuilder`
+- **Thin community `Community 331`** (1 nodes): `InventorySnapshot`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 333`** (1 nodes): `InventorySnapshot`
+- **Thin community `Community 332`** (1 nodes): `Jail`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 334`** (1 nodes): `Jail`
+- **Thin community `Community 333`** (1 nodes): `JailedPlayer`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 335`** (1 nodes): `JailedPlayer`
+- **Thin community `Community 334`** (1 nodes): `JailManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 336`** (1 nodes): `JailManager`
+- **Thin community `Community 335`** (1 nodes): `KBProfile`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 337`** (1 nodes): `KBProfile`
+- **Thin community `Community 336`** (1 nodes): `KeyallManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 338`** (1 nodes): `KeyallManager`
+- **Thin community `Community 337`** (1 nodes): `KeyallMode`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 339`** (1 nodes): `KeyallMode`
+- **Thin community `Community 338`** (1 nodes): `KitEditorManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 340`** (1 nodes): `KitEditorManager`
+- **Thin community `Community 339`** (1 nodes): `KitManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 341`** (1 nodes): `KitManager`
+- **Thin community `Community 340`** (1 nodes): `KnockbackManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 342`** (1 nodes): `KnockbackManager`
+- **Thin community `Community 341`** (1 nodes): `Lamp`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 343`** (1 nodes): `Lamp`
+- **Thin community `Community 342`** (1 nodes): `LandsHelper`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 344`** (1 nodes): `LandsHelper`
+- **Thin community `Community 343`** (1 nodes): `LandsIntegration`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 345`** (1 nodes): `LandsIntegration`
+- **Thin community `Community 344`** (1 nodes): `LandsIntegrationHandler`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 346`** (1 nodes): `LandsIntegrationHandler`
+- **Thin community `Community 345`** (1 nodes): `LeaderboardEntry`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 347`** (1 nodes): `LeaderboardEntry`
+- **Thin community `Community 346`** (1 nodes): `LeaderboardManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 348`** (1 nodes): `LeaderboardManager`
+- **Thin community `Community 347`** (1 nodes): `LobbyHotbarManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 349`** (1 nodes): `LobbyHotbarManager`
+- **Thin community `Community 348`** (1 nodes): `LuckPermsHook`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 350`** (1 nodes): `LuckPermsHook`
+- **Thin community `Community 349`** (1 nodes): `MalwareScannerManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 351`** (1 nodes): `MalwareScannerManager`
+- **Thin community `Community 350`** (1 nodes): `MapManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 352`** (1 nodes): `MapManager`
+- **Thin community `Community 351`** (1 nodes): `MatchmakingManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 353`** (1 nodes): `MatchmakingManager`
+- **Thin community `Community 352`** (1 nodes): `MemberStats`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 354`** (1 nodes): `MemberStats`
+- **Thin community `Community 353`** (1 nodes): `MessageUtil`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 355`** (1 nodes): `MessageUtil`
+- **Thin community `Community 354`** (1 nodes): `messaging`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 356`** (1 nodes): `messaging`
+- **Thin community `Community 355`** (1 nodes): `MigrationFunction`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 357`** (1 nodes): `MigrationFunction`
+- **Thin community `Community 356`** (1 nodes): `MilestoneTier`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 358`** (1 nodes): `MilestoneTier`
+- **Thin community `Community 357`** (1 nodes): `ModerationManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 359`** (1 nodes): `ModerationManager`
+- **Thin community `Community 358`** (1 nodes): `ModeStats`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 360`** (1 nodes): `ModeStats`
+- **Thin community `Community 359`** (1 nodes): `Module`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 361`** (1 nodes): `Module`
+- **Thin community `Community 360`** (1 nodes): `ModuleManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 362`** (1 nodes): `ModuleManager`
+- **Thin community `Community 361`** (1 nodes): `ModuleType`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 363`** (1 nodes): `ModuleType`
+- **Thin community `Community 362`** (1 nodes): `MovementTracker`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 364`** (1 nodes): `MovementTracker`
+- **Thin community `Community 363`** (1 nodes): `NameColorManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 365`** (1 nodes): `NameColorManager`
+- **Thin community `Community 364`** (1 nodes): `NewOrderMenu`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 366`** (1 nodes): `NewOrderMenu`
+- **Thin community `Community 365`** (1 nodes): `NickManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 367`** (1 nodes): `NickManager`
+- **Thin community `Community 366`** (1 nodes): `NightVisionManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 368`** (1 nodes): `NightVisionManager`
+- **Thin community `Community 367`** (1 nodes): `Order`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 369`** (1 nodes): `Order`
+- **Thin community `Community 368`** (1 nodes): `OrderDatabase`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 370`** (1 nodes): `OrderDatabase`
+- **Thin community `Community 369`** (1 nodes): `OrderLogger`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 371`** (1 nodes): `OrderLogger`
+- **Thin community `Community 370`** (1 nodes): `OrderManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 372`** (1 nodes): `OrderManager`
+- **Thin community `Community 371`** (1 nodes): `org`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 373`** (1 nodes): `org`
+- **Thin community `Community 372`** (1 nodes): `PaperCommandManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 374`** (1 nodes): `PaperCommandManager`
+- **Thin community `Community 373`** (1 nodes): `Party`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 375`** (1 nodes): `Party`
+- **Thin community `Community 374`** (1 nodes): `PartyManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 376`** (1 nodes): `PartyManager`
+- **Thin community `Community 375`** (1 nodes): `PendingChallenge`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 377`** (1 nodes): `PendingChallenge`
+- **Thin community `Community 376`** (1 nodes): `PendingPurchase`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 378`** (1 nodes): `PendingPurchase`
+- **Thin community `Community 377`** (1 nodes): `PendingThrow`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 379`** (1 nodes): `PendingThrow`
+- **Thin community `Community 378`** (1 nodes): `PerkCommands`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 380`** (1 nodes): `PerkCommands`
+- **Thin community `Community 379`** (1 nodes): `PerkCooldownManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 381`** (1 nodes): `PerkCooldownManager`
+- **Thin community `Community 380`** (1 nodes): `Permission`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 382`** (1 nodes): `Permission`
+- **Thin community `Community 381`** (1 nodes): `PlaceholderCache`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 383`** (1 nodes): `PlaceholderCache`
+- **Thin community `Community 382`** (1 nodes): `PluginHook`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 384`** (1 nodes): `PluginHook`
+- **Thin community `Community 383`** (1 nodes): `PoliceManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 385`** (1 nodes): `PoliceManager`
+- **Thin community `Community 384`** (1 nodes): `ProfileManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 386`** (1 nodes): `ProfileManager`
+- **Thin community `Community 385`** (1 nodes): `ProxyManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 387`** (1 nodes): `ProxyManager`
+- **Thin community `Community 386`** (1 nodes): `PublicHome`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 388`** (1 nodes): `PublicHome`
+- **Thin community `Community 387`** (1 nodes): `PvPItemType`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 389`** (1 nodes): `PvPItemType`
+- **Thin community `Community 388`** (1 nodes): `PvPSwitcherState`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 390`** (1 nodes): `PvPSwitcherState`
+- **Thin community `Community 389`** (1 nodes): `QueuedPlayer`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 391`** (1 nodes): `QueuedPlayer`
+- **Thin community `Community 390`** (1 nodes): `QueueEntry`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 392`** (1 nodes): `QueueEntry`
+- **Thin community `Community 391`** (1 nodes): `QueueManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 393`** (1 nodes): `QueueManager`
+- **Thin community `Community 392`** (1 nodes): `RankingManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 394`** (1 nodes): `RankingManager`
+- **Thin community `Community 393`** (1 nodes): `Relational`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 395`** (1 nodes): `Relational`
+- **Thin community `Community 394`** (1 nodes): `RematchManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 396`** (1 nodes): `RematchManager`
+- **Thin community `Community 395`** (1 nodes): `ReportData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 397`** (1 nodes): `ReportData`
+- **Thin community `Community 396`** (1 nodes): `return`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 398`** (1 nodes): `return`
+- **Thin community `Community 397`** (1 nodes): `RoleFlag`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 399`** (1 nodes): `RoleFlag`
+- **Thin community `Community 398`** (1 nodes): `RtpGui`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 400`** (1 nodes): `RtpGui`
+- **Thin community `Community 399`** (1 nodes): `Runnable`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 401`** (1 nodes): `Runnable`
+- **Thin community `Community 400`** (1 nodes): `SavedLocation`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 402`** (1 nodes): `SavedLocation`
+- **Thin community `Community 401`** (1 nodes): `Scoreboard`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 403`** (1 nodes): `Scoreboard`
+- **Thin community `Community 402`** (1 nodes): `ServerKitData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 404`** (1 nodes): `ServerKitData`
+- **Thin community `Community 403`** (1 nodes): `ShardShopManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 405`** (1 nodes): `ShardShopManager`
+- **Thin community `Community 404`** (1 nodes): `ShardsManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 406`** (1 nodes): `ShardsManager`
+- **Thin community `Community 405`** (1 nodes): `ShopItem`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 407`** (1 nodes): `ShopItem`
+- **Thin community `Community 406`** (1 nodes): `SlimeLoader`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 408`** (1 nodes): `SlimeLoader`
+- **Thin community `Community 407`** (1 nodes): `SlimePlugin`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 409`** (1 nodes): `SlimePlugin`
+- **Thin community `Community 408`** (1 nodes): `SlimeWorld`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 410`** (1 nodes): `SlimeWorld`
+- **Thin community `Community 409`** (1 nodes): `SocialManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 411`** (1 nodes): `SocialManager`
+- **Thin community `Community 410`** (1 nodes): `SpamEntry`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 412`** (1 nodes): `SpamEntry`
+- **Thin community `Community 411`** (1 nodes): `SpectateData`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 413`** (1 nodes): `SpectateData`
+- **Thin community `Community 412`** (1 nodes): `SpectateManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 414`** (1 nodes): `SpectateManager`
+- **Thin community `Community 413`** (1 nodes): `StaffManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 415`** (1 nodes): `StaffManager`
+- **Thin community `Community 414`** (1 nodes): `Status`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 416`** (1 nodes): `Status`
+- **Thin community `Community 415`** (1 nodes): `StoreCommandManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 417`** (1 nodes): `StoreCommandManager`
+- **Thin community `Community 416`** (1 nodes): `StoreMessageManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 418`** (1 nodes): `StoreMessageManager`
+- **Thin community `Community 417`** (1 nodes): `StoreModule`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 419`** (1 nodes): `StoreModule`
+- **Thin community `Community 418`** (1 nodes): `Table`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 420`** (1 nodes): `Table`
+- **Thin community `Community 419`** (1 nodes): `TagsManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 421`** (1 nodes): `TagsManager`
+- **Thin community `Community 420`** (1 nodes): `Team`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 422`** (1 nodes): `Team`
+- **Thin community `Community 421`** (1 nodes): `TeamLevel`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 423`** (1 nodes): `TeamLevel`
+- **Thin community `Community 422`** (1 nodes): `TeamManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 424`** (1 nodes): `TeamManager`
+- **Thin community `Community 423`** (1 nodes): `TeamRole`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 425`** (1 nodes): `TeamRole`
+- **Thin community `Community 424`** (1 nodes): `TeleportManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 426`** (1 nodes): `TeleportManager`
+- **Thin community `Community 425`** (1 nodes): `ThemeManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 427`** (1 nodes): `ThemeManager`
+- **Thin community `Community 426`** (1 nodes): `TickListener`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 428`** (1 nodes): `TickListener`
+- **Thin community `Community 427`** (1 nodes): `TickManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 429`** (1 nodes): `TickManager`
+- **Thin community `Community 428`** (1 nodes): `TierProgress`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 430`** (1 nodes): `TierProgress`
+- **Thin community `Community 429`** (1 nodes): `TierState`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 431`** (1 nodes): `TierState`
+- **Thin community `Community 430`** (1 nodes): `Timestamp`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 432`** (1 nodes): `Timestamp`
+- **Thin community `Community 431`** (1 nodes): `TpaManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 433`** (1 nodes): `TpaManager`
+- **Thin community `Community 432`** (1 nodes): `TpaRequest`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 434`** (1 nodes): `TpaRequest`
+- **Thin community `Community 433`** (1 nodes): `VersionMigration`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 435`** (1 nodes): `VersionMigration`
+- **Thin community `Community 434`** (1 nodes): `VisualManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 436`** (1 nodes): `VisualManager`
+- **Thin community `Community 435`** (1 nodes): `VoteModule`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 437`** (1 nodes): `VoteModule`
+- **Thin community `Community 436`** (1 nodes): `WandManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 438`** (1 nodes): `WandManager`
+- **Thin community `Community 437`** (1 nodes): `WarpsManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 439`** (1 nodes): `WarpsManager`
+- **Thin community `Community 438`** (1 nodes): `WarrantManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 440`** (1 nodes): `WarrantManager`
+- **Thin community `Community 439`** (1 nodes): `WebSocket`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 441`** (1 nodes): `WebSocket`
+- **Thin community `Community 440`** (1 nodes): `WorldGuardHook`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 442`** (1 nodes): `WorldGuardHook`
+- **Thin community `Community 441`** (1 nodes): `WorldManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 443`** (1 nodes): `WorldManager`
+- **Thin community `Community 442`** (1 nodes): `Zone`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 444`** (1 nodes): `Zone`
+- **Thin community `Community 443`** (1 nodes): `ZoneManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 445`** (1 nodes): `ZoneManager`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 446`** (1 nodes): `ZonePortalManager`
+- **Thin community `Community 444`** (1 nodes): `ZonePortalManager`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ConfigManager` connect `Community 8` to `Community 29`, `Community 20`, `Community 136`, `Community 83`, `Community 92`, `Community 169`, `Community 258`, `Community 259`, `Community 86`, `Community 5`?**
+- **Why does `ConfigManager` connect `Community 8` to `Community 29`, `Community 20`, `Community 135`, `Community 84`, `Community 92`, `Community 168`, `Community 256`, `Community 257`, `Community 87`, `Community 5`?**
   _High betweenness centrality (0.045) - this node is a cross-community bridge._
-- **Why does `DatabaseManager` connect `Community 2` to `Community 3`, `Community 86`, `Community 5`?**
+- **Why does `DatabaseManager` connect `Community 2` to `Community 3`, `Community 87`, `Community 5`?**
   _High betweenness centrality (0.036) - this node is a cross-community bridge._
-- **Why does `KitItem` connect `Community 30` to `Community 6`, `Community 58`, `Community 252`, `Community 29`?**
+- **Why does `KitItem` connect `Community 30` to `Community 6`, `Community 59`, `Community 250`, `Community 29`?**
   _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **What connects `mcp-remote`, `uvx`, `serena-mcp-server` to the rest of the system?**
   _105 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.03409484250605746 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.03813646670789528 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0370801786060959 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
   _Cohesion score 0.053019145802650956 - nodes in this community are weakly interconnected._

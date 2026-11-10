@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "redis_socialredismanager_socialredismanager_buffersocialmessage": ".bufferSocialMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L75 | neighbors=[SocialRedisManager, .withConnection()]
 - "redis_socialredismanager_socialredismanager_ensureconsumergroupexists": ".ensureConsumerGroupExists()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L36 | neighbors=[SocialRedisManager, .withConnection()]
 - "redis_socialredismanager_socialredismanager_generatelinkcodedirect": ".generateLinkCodeDirect()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L156 | neighbors=[SocialRedisManager, .withConnection()]
 - "redis_socialredismanager_socialredismanager_isplayerwebonline": ".isPlayerWebOnline()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L106 | neighbors=[SocialRedisManager, .withConnection()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_validate_data_load_catalog_json": "_load_catalog_json()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L492 | neighbors=[validate_data.py, _check_catalog_contract()]
 - "scripts_validate_data_main": "main()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L1081 | neighbors=[validate_data.py, validate()]
 - "scripts_validate_data_relative_luminance": "_relative_luminance()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L148 | neighbors=[validate_data.py, contrast_ratio()]
-- "scripts_validate_data_valid_confidence": "_valid_confidence()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L219 | neighbors=[validate_data.py, _check_provenance()]
 
 ## Instructions
 

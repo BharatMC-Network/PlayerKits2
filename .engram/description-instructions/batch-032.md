@@ -23,6 +23,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commit:repo:github.com/brdshado/BharatMC@5da1835934bcb64ef4425378b812cda9becda54f": "5da1835 chore(submodule): update bmc pointer with chatbox height limit fix" | kind=Commit | source=git | neighbors=[51b5c06 feat(social): bridge in-game /m…, BharatMC, 5750c12 chore(submodule): update bmc po…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@5e6d5b02e6ade7d797ae40143ad2c5a608b0bebf": "5e6d5b0 chore(submodule): update bmc pointer with category and server og genera…" | kind=Commit | source=git | neighbors=[BharatMC, eebbc65 chore(submodule): update bmc po…, 67a8b02 chore(submodule): update bmc po…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@61ac0de278f9d31958e94b1777348b085ce8ba56": "61ac0de chore(submodule): update bmc pointer with platform-aware OG image gener…" | kind=Commit | source=git | neighbors=[BharatMC, 0ec74bf chore(submodule): update bmc po…, cc5a5e7 chore(submodule): update bmc po…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@62850dd941ea1a462d13126912197aebc02cbc12": "62850dd style(topup): update submodule bmc with transparent badge pill and stor…" | kind=Commit | source=git | neighbors=[243643c chore: update bmc submodule poi…, BharatMC, c103a89 chore(BharatMC V5.0): automated…] | lang=en
@@ -62,7 +63,6 @@ one-sentence description — no prose, no markdown fences.
 - "commit:repo:github.com/brdshado/BharatMC@941c992f7024b6047c300107e49b417404d766e0": "941c992 chore(submodules): update Bharat-core submodule pointer to 3383eac" | kind=Commit | source=git | neighbors=[6b66196 chore(submodules): update Bhara…, BharatMC, b60b16e chore(submodules): update BMC-O…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@95ba54b1a7437c971bd8de61197f4b3a670c24a1": "95ba54b chore: update bmc submodule pointer" | kind=Commit | source=git | neighbors=[7cfc39d chore(submodule): update bmc po…, BharatMC, 73363e8 chore(submodule): update bmc po…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@963a40aed84cf2361c02e70c2f1f00411523a219": "963a40a chore(submodule): bump Bharat-core with kit-linking and PlayerKits2 sto…" | kind=Commit | source=git | neighbors=[BharatMC, 29a7478 chore(submodule): bump Bharat-c…, 99270cb chore(submodule): update bmc su…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@99270cbbdb6e6131ad7696a37a8dea1e4b96157d": "99270cb chore(submodule): update bmc submodule to 5d53b1c6" | kind=Commit | source=git | neighbors=[BharatMC, 963a40a chore(submodule): bump Bharat-c…, aad2374 chore(submodules): update bmc a…] | lang=en
 
 ## Instructions
 

@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_redismanager_redismanager_removeplayerserver": ".removePlayerServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L641 | neighbors=[RedisManager, .execute(), .isClosed()]
 - "database_redismanager_redismanager_setplayerserver": ".setPlayerServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L602 | neighbors=[RedisManager, .execute(), .isClosed()]
 - "dependencies_metrics_advancedbarchart_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L554 | neighbors=[AdvancedBarChart, .appendField(), .build()]
 - "dependencies_metrics_advancedpie_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L664 | neighbors=[AdvancedPie, .appendField(), .build()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthsession_embeddedauthsession_handleloginstartdirect": ".handleLoginStartDirect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L455 | neighbors=[EmbeddedAuthSession, .handleLoginStart(), .handleLoginPluginResponseDirect()]
 - "embedded_embeddedauthsession_embeddedauthsession_placebookinhand": ".placeBookInHand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L1041 | neighbors=[EmbeddedAuthSession, .enterPlay(), .getTutorialPages()]
 - "embedded_embeddedauthsession_embeddedauthsession_readstring": ".readString()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L1224 | neighbors=[EmbeddedAuthSession, .handleLoginPluginResponseDirect(), .readVarInt()]
-- "embedded_embeddedauthsession_embeddedauthsession_sendtutorialbook": ".sendTutorialBook()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L1070 | neighbors=[EmbeddedAuthSession, .getTutorialPages(), .triggerTutorialBook()]
 
 ## Instructions
 

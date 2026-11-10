@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_triggerbackgroundvotepartyrefresh": ".triggerBackgroundVotePartyRefresh()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L807 | neighbors=[ComprehensivePlaceholderExpansion, .getVotePartyStatus(), .invalidateVotePartyCache()]
 - "placeholders_placeholdermanager_placeholdermanager_getplayerpackages": ".getPlayerPackages()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L190 | neighbors=[PlaceholderManager, .getCachedData(), .replaceBMCPlaceholders()]
 - "placeholders_placeholdermanager_placeholdermanager_getplayerrank": ".getPlayerRank()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L236 | neighbors=[PlaceholderManager, .getCachedData(), .replaceBMCPlaceholders()]
 - "placeholders_placeholdermanager_placeholdermanager_getservertotalcoins": ".getServerTotalCoins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/PlaceholderManager.java:L308 | neighbors=[PlaceholderManager, .getCachedData(), .replaceBMCPlaceholders()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_design_system_designsystemgenerator_load_reasoning": "._load_reasoning()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L292 | neighbors=[DesignSystemGenerator, .__init__(), Load reasoning rules from CSV.]
 - "scripts_design_system_designsystemgenerator_multi_domain_search": "._multi_domain_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L344 | neighbors=[DesignSystemGenerator, .generate(), Execute searches across multiple domain…]
 - "scripts_design_system_designsystemgenerator_resolve_style": "._resolve_style()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L332 | neighbors=[DesignSystemGenerator, ._apply_reasoning(), ._select_best_match()]
-- "scripts_design_system_detect_page_type": "_detect_page_type()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1621 | neighbors=[design_system.py, _generate_intelligent_overrides(), Detect page type from context and searc…]
 
 ## Instructions
 

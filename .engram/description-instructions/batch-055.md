@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "integrations_kitintegrationmanager_kitresult_fail": ".fail()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L74 | neighbors=[.giveKit(), KitResult]
 - "integrations_kitintegrationmanager_kitresult_fallback": ".fallback()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L75 | neighbors=[.giveKit(), KitResult]
 - "integrations_kitintegrationmanager_kitresult_success": ".success()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L73 | neighbors=[.giveKit(), KitResult]
 - "integrations_kitscanner_kitscanner": "KitScanner" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitScanner.java:L17 | neighbors=[KitScanner.java, .serializeItems()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititem_kititem_setpotiondata": ".setPotionData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L155 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setpreviewslot": ".setPreviewSlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L274 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setskulldata": ".setSkullData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L147 | neighbors=[KitItem, .clone()]
-- "item_kititem_kititem_settooltipstyle": ".setTooltipStyle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L250 | neighbors=[KitItem, .clone()]
 
 ## Instructions
 

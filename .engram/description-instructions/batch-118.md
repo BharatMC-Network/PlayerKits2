@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "nickmanager": "NickManager" | kind=code-symbol
 - "nightvisionmanager": "NightVisionManager" | kind=code-symbol
 - "order": "Order" | kind=code-symbol
 - "orderdatabase": "OrderDatabase" | kind=code-symbol
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "serverkitdata": "ServerKitData" | kind=code-symbol
 - "shardshopmanager": "ShardShopManager" | kind=code-symbol
 - "shardsmanager": "ShardsManager" | kind=code-symbol
-- "shopitem": "ShopItem" | kind=code-symbol
 
 ## Instructions
 

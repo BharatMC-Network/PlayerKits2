@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "command_authcommand_authcommand_handleforcedestroysession": ".handleForceDestroySession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L720 | neighbors=[AuthCommand, .execute()]
 - "command_authcommand_authcommand_handleforcehistory": ".handleForceHistory()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L733 | neighbors=[AuthCommand, .execute()]
 - "command_authcommand_authcommand_handleforcekick": ".handleForceKick()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L769 | neighbors=[AuthCommand, .execute()]
 - "command_authcommand_authcommand_handleforcestartsession": ".handleForceStartSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L709 | neighbors=[AuthCommand, .execute()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "commands_bmccommand_bmccommand_handlesyncproductscommand": ".handleSyncProductsCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1779 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handlesyncstatuscommand": ".handleSyncStatusCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L303 | neighbors=[BMCCommand, .onCommand()]
 - "commands_bmccommand_bmccommand_handletestbroadcastcommand": ".handleTestBroadcastCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1459 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmccommand_bmccommand_handletestcolorscommand": ".handleTestColorsCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1473 | neighbors=[BMCCommand, .onCommand()]
 
 ## Instructions
 

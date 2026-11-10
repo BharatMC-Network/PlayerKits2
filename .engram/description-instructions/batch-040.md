@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_updatecheckermanager": "UpdateCheckerManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/UpdateCheckerManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, UpdateCheckerManager, e77f6ba Permanent backup of BharatMC V5…]
 - "managers_verifymanager_verifymanager_verify": ".verify()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L42 | neighbors=[VerifyManager, .verifyInventory(), .verifyKit()]
 - "managers_verifymanager_verifymanager_verifyinventory": ".verifyInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L123 | neighbors=[VerifyManager, .verify(), .verifyItem()]
 - "managers_verifymanager_verifymanager_verifyitem": ".verifyItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L172 | neighbors=[VerifyManager, .verifyInventory(), .verifyKit()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_triggerbackgroundleaderboarddonatorsrefresh": ".triggerBackgroundLeaderboardDonatorsRefresh()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1127 | neighbors=[ComprehensivePlaceholderExpansion, .getTopDonator(), .syncNpcs()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_triggerbackgroundleaderboardvotersrefresh": ".triggerBackgroundLeaderboardVotersRefresh()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L943 | neighbors=[ComprehensivePlaceholderExpansion, .getTopVoter(), .syncNpcs()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_triggerbackgroundmonthlydonatorsrefresh": ".triggerBackgroundMonthlyDonatorsRefresh()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1224 | neighbors=[ComprehensivePlaceholderExpansion, .getMonthlyDonator(), .syncNpcs()]
-- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_triggerbackgroundvotepartyrefresh": ".triggerBackgroundVotePartyRefresh()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L807 | neighbors=[ComprehensivePlaceholderExpansion, .getVotePartyStatus(), .invalidateVotePartyCache()]
 
 ## Instructions
 

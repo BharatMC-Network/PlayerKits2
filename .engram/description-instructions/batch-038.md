@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_embeddedauthsession_embeddedauthsession_sendtutorialbook": ".sendTutorialBook()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L1070 | neighbors=[EmbeddedAuthSession, .getTutorialPages(), .triggerTutorialBook()]
 - "embedded_embeddedauthsession_embeddedauthsession_triggerdiscordbook": ".triggerDiscordBook()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L360 | neighbors=[EmbeddedAuthSession, .handlePlayRawPacket(), .sendDiscordBook()]
 - "embedded_embeddedauthsession_embeddedauthsession_triggertutorialbook": ".triggerTutorialBook()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L342 | neighbors=[EmbeddedAuthSession, .handlePlayRawPacket(), .sendTutorialBook()]
 - "embedded_embeddedauthsession_embeddedauthsession_triggerwebsitebook": ".triggerWebsiteBook()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L351 | neighbors=[EmbeddedAuthSession, .handlePlayRawPacket(), .sendWebsiteBook()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititemfireworkdata": "KitItemFireworkData.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitItemFireworkData, e77f6ba Permanent backup of BharatMC V5…]
 - "item_kititempotiondata": "KitItemPotionData.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemPotionData.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitItemPotionData, e77f6ba Permanent backup of BharatMC V5…]
 - "item_kititemskulldata": "KitItemSkullData.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemSkullData.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitItemSkullData, e77f6ba Permanent backup of BharatMC V5…]
-- "item_kititemtrimdata": "KitItemTrimData.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, KitItemTrimData, e77f6ba Permanent backup of BharatMC V5…]
 
 ## Instructions
 

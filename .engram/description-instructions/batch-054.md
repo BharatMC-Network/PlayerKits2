@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "error_errorhandler_errorstats_setlasterror": ".setLastError()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L194 | neighbors=[.handleError(), ErrorStats]
 - "error_errorhandler_getdescription": "getDescription()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L32 | neighbors=[ErrorHandler.java, .handleError()]
 - "eventloopgroup": "EventLoopGroup" | kind=code-symbol | neighbors=[EmbeddedAuthServer.java, EmbeddedAuthServer]
 - "exceptions_apiexception_apiexception_getcurrentbalance": ".getCurrentBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L50 | neighbors=[ApiException, .getUserFriendlyMessage()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "impl_twofactorcommand_twofactorcommand_sendfallbackqr": ".sendFallbackQR()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/TwoFactorCommand.java:L118 | neighbors=[TwoFactorCommand, .executeCommand()]
 - "inetaddress": "InetAddress" | kind=code-symbol | neighbors=[AntiVpnManager.java, CidrRange]
 - "integrations_kitintegrationmanager_kitintegrationmanager_isinventoryfull": ".isInventoryFull()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L58 | neighbors=[KitIntegrationManager, .giveKit()]
-- "integrations_kitintegrationmanager_kitresult_fail": ".fail()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L74 | neighbors=[.giveKit(), KitResult]
 
 ## Instructions
 

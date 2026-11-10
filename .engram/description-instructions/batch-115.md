@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "version": "Version" | kind=code-symbol | neighbors=[NMSManager]
 - "versions_nmsmanager_nmsmanager_getattributes": ".getAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L321 | neighbors=[NMSManager]
 - "versions_nmsmanager_nmsmanager_getnbt": ".getNBT()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L217 | neighbors=[NMSManager]
 - "versions_version_version_addclass": ".addClass()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L15 | neighbors=[Version]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "cachemanager": "CacheManager" | kind=code-symbol
 - "camerapath": "CameraPath" | kind=code-symbol
 - "chatcolormanager": "ChatColorManager" | kind=code-symbol
-- "clickaction": "ClickAction" | kind=code-symbol
 
 ## Instructions
 

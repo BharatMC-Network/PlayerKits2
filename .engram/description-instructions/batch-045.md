@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "ajneb97_maincommand_maincommand_edit": ".edit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L382 | neighbors=[MainCommand, .onCommand()]
 - "ajneb97_maincommand_maincommand_getinventorycompletions": ".getInventoryCompletions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L506 | neighbors=[MainCommand, .onTabComplete()]
 - "ajneb97_maincommand_maincommand_getkitcompletions": ".getKitCompletions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L487 | neighbors=[MainCommand, .onTabComplete()]
 - "ajneb97_maincommand_maincommand_give": ".give()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L222 | neighbors=[MainCommand, .onCommand()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "api_socialapiclient_socialapiclient_getunreadmailcount": ".getUnreadMailCount()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L142 | neighbors=[SocialApiClient, .get()]
 - "api_socialapiclient_socialapiclient_ispurged": ".isPurged()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L288 | neighbors=[SocialApiClient, .get()]
 - "api_socialapiclient_socialapiclient_removefriend": ".removeFriend()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L184 | neighbors=[SocialApiClient, .delete()]
-- "api_socialapiclient_socialapiclient_resolveplayer": ".resolvePlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L323 | neighbors=[SocialApiClient, .get()]
 
 ## Instructions
 

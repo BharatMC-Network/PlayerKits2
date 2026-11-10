@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_contract_contract_contract": ".Contract()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L14 | neighbors=[Contract]
 - "model_contract_contract_getbonus": ".getBonus()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L28 | neighbors=[Contract]
 - "model_contract_contract_getexpiresat": ".getExpiresAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L29 | neighbors=[Contract]
 - "model_contract_contract_gethunterid": ".getHunterId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L25 | neighbors=[Contract]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_kit_kit_issaveoriginalitems": ".isSaveOriginalItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L160 | neighbors=[Kit]
 - "model_kit_kit_kit": ".Kit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L31 | neighbors=[Kit]
 - "model_kit_kit_playerhaspermission": ".playerHasPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L184 | neighbors=[Kit]
-- "model_kit_kit_setallowplaceholdersonoriginalitems": ".setAllowPlaceholdersOnOriginalItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L180 | neighbors=[Kit]
 
 ## Instructions
 
