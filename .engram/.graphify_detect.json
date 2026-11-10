@@ -318,6 +318,7 @@
       "Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java",
       "TabSocial.tsx",
       "check_vps_order75.js",
+      "deploy_frontend_vps.js",
       "deploy_vps_donations.js",
       "extract_jsx.py",
       "graphify-out/assets/index-DPuV5bz5.js",
@@ -2811,10 +2812,10 @@
     ],
     "video": []
   },
-  "total_files": 2802,
-  "total_words": 3810530,
+  "total_files": 2803,
+  "total_words": 3813548,
   "needs_graph": true,
-  "warning": "Large corpus: 2802 files · ~3,810,530 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.",
+  "warning": "Large corpus: 2803 files · ~3,813,548 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.",
   "skipped_sensitive": [
     ".agents/skills/iris-development/references/setup-auth-token.md",
     ".agents/skills/redis-search/references/text-tokenization.md",
@@ -2829,7 +2830,7 @@
   "graphifyignore_patterns": 23,
   "git": {
     "source_owner": "git",
-    "source_hash": "5661f829e87217db07fc684719d167183525902e",
+    "source_hash": "90d0c4d1a6c4e7f810cb1685d5670e919ace979e",
     "branches": [
       "BharatMC",
       "core-split"
@@ -2843,11 +2844,11 @@
     "source": "default-auto",
     "root": ".",
     "git_root": ".",
-    "head": "5661f829e87217db07fc684719d167183525902e",
-    "candidate_count": 27674,
-    "included_count": 2802,
-    "excluded_untracked_count": 135,
-    "excluded_ignored_count": 7328,
+    "head": "90d0c4d1a6c4e7f810cb1685d5670e919ace979e",
+    "candidate_count": 27676,
+    "included_count": 2803,
+    "excluded_untracked_count": 197,
+    "excluded_ignored_count": 7332,
     "excluded_sensitive_count": 9,
     "missing_committed_count": 30,
     "warnings": [],
