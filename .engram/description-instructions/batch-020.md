@@ -1,4 +1,4 @@
-# Node Description Batch 21 of 119
+# Node Description Batch 21 of 120
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_core_style_identity": "_style_identity()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L664 | neighbors=[core.py, Resolve an explicit style identity with…, search(), _normalize(), _row_identities()]
+- "scripts_design_system_contrast_ratio": "_contrast_ratio()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L153 | neighbors=[design_system.py, _button_outline_text_color(), _relative_luminance(), _derive_dark_palette(), WCAG contrast ratio for two hex colors,…]
+- "scripts_design_system_designsystemgenerator_apply_reasoning": "._apply_reasoning()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L390 | neighbors=[DesignSystemGenerator, ._find_reasoning_rule(), ._resolve_style(), .generate(), Apply reasoning rules to search results.]
 - "scripts_design_system_designsystemgenerator_init": ".__init__()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L286 | neighbors=[DesignSystemGenerator, ._build_style_lookup(), ._load_landing_patterns(), ._load_reasoning(), ._load_styles()]
 - "scripts_design_system_resolve_color_mode": "_resolve_color_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L186 | neighbors=[design_system.py, .generate(), Resolve the mode the rest of the output…, _query_wants_dark(), _style_is_dark_primary()]
 - "scripts_design_system_select_palette_for_mode": "_select_palette_for_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L220 | neighbors=[design_system.py, .generate(), Pick the highest-ranked palette matchin…, _derive_dark_palette(), _palette_is_dark()]
@@ -28,6 +31,7 @@ one-sentence description — no prose, no markdown fences.
 - "security_securitymanager": "SecurityManager.java" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, SecureRandom, FailedAttempt, SecurityManager, e77f6ba Permanent backup of BharatMC V5…]
 - "security_securitymanager_securitymanager_validateapikey": ".validateApiKey()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L51 | neighbors=[SecurityManager, .clearFailedAttempts(), .getClientIdentifier(), .isRateLimited(), .recordFailedAttempt()]
 - "serverversion": "ServerVersion" | kind=code-symbol | neighbors=[PlayerKits2.java, PlayerKits2, KitItemManager.java, NMSManager.java, NMSManager]
+- "service_bountyservice_bountyservice_processbountyclaim": ".processBountyClaim()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L302 | neighbors=[BountyService, .checkClaimEligibility(), .finishClaim(), .releaseClaimLock(), .unmarkSelfBountied()]
 - "service_coinflipmanager_coinflipmanager_create": ".create()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L77 | neighbors=[CoinFlipManager, .isOnCooldown(), .play(), .refund(), .saveActiveFlips()]
 - "service_coinflipmanager_coinflipmanager_loadactiveflips": ".loadActiveFlips()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L364 | neighbors=[CoinFlipManager, .readStoredFlips(), .refund(), .saveActiveFlips(), .loadAndRefundPreviousFlips()]
 - "service_coinflipmanager_coinflipmanager_loadandrefundpreviousflips": ".loadAndRefundPreviousFlips()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L277 | neighbors=[CoinFlipManager, .loadActiveFlips(), .readStoredFlips(), .refund(), .saveActiveFlips()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_messagemanager_messagemanager_sendmessagelist": ".sendMessageList()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L427 | neighbors=[MessageManager, .getMessage(), .getRawMessageList(), .replacePlaceholders(), .sendMessage()]
 - "util_text": "Text.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, DecimalFormat, Text, 85d4ed9 Add Data Import/Export feature, ChatColor]
 - "validation_commandvalidator": "CommandValidator.java" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Pattern, CommandValidator, ValidationResult, e77f6ba Permanent backup of BharatMC V5…]
-- "validation_commandvalidator_validationresult": "ValidationResult" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/validation/CommandValidator.java:L179 | neighbors=[CommandValidator.java, .getMessage(), .isValid(), .toString(), .ValidationResult()]
-- "versions_nmsmanager_nmsmanager_serverversiongreaterequalthan": ".serverVersionGreaterEqualThan()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L408 | neighbors=[NMSManager, .getTagStringItem(), .NMSManager(), .removeTagItem(), .setTagStringItem()]
-- "wrappedtask": "WrappedTask" | kind=code-symbol | neighbors=[BroadcastManager.java, BroadcastManager, PinataManager, BharatSync, SaveTask]
-- "agents_mcp_mcp_server_context7": "context7" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, CONTEXT7_API_KEY, npx, @upstash/context7-mcp]
 
 ## Instructions
 

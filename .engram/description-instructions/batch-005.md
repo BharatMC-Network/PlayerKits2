@@ -1,4 +1,4 @@
-# Node Description Batch 6 of 119
+# Node Description Batch 6 of 120
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,11 +24,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "coinflip_coinflipplugin_coinflipplugin": "CoinFlipPlugin" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/CoinFlipPlugin.java:L17 | neighbors=[CoinFlipPlugin.java, .getApi(), .getScheduler(), .onDisable(), .onEnable(), .reloadCoinFlip()]
 - "commands_bmccommand": "BMCCommand.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1 | neighbors=[ApiException, BharatSync, BMCCoinApiClient, CommandExecutor, BMCCommand, JsonObject]
 - "config_serverdetector_serverdetector": "ServerDetector" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ServerDetector.java:L16 | neighbors=[ServerDetector.java, .detectCurrentServer(), .getAvailableServerNames(), .getDetectedServerName(), .getServerAddress(), .initialize()]
 - "edit_inventoryeditactionsmanager_inventoryeditactionsmanager": "InventoryEditActionsManager" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L21 | neighbors=[InventoryEditActionsManager.java, .addAction(), .clickAddAction(), .clickInventory(), .getInventoryEditActionsEditManager(), .getInventoryEditManager()]
 - "embedded_packetreader_packetreader": "PacketReader" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L10 | neighbors=[PacketReader.java, ByteBuf, .getBuf(), .PacketReader(), .readBoolean(), .readFloat()]
-- "gui_guimanager_guimanager_openbounties": ".openBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L57 | neighbors=[GuiManager, .handleClick(), .openBedrockBounties(), .openBedrockMain(), .contentSlots(), .decorate()]
+- "gui_guimanager_guimanager_openbounties": ".openBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L58 | neighbors=[GuiManager, .handleClick(), .openBedrockBounties(), .openBedrockMain(), .contentSlots(), .decorate()]
 - "http_apiclient": "ApiClient.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, CommandJob, ConfigManager, Gson, ApiClient, HttpClient]
 - "http_bmccoinapiclient_bmccoinapiclient": "BMCCoinApiClient" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/BMCCoinApiClient.java:L25 | neighbors=[BMCCoinApiClient.java, ConfigManager, Gson, .BMCCoinApiClient(), .get(), .getAsync()]
 - "inventory_kitinventory_kitinventory": "KitInventory" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L6 | neighbors=[KitInventory.java, .addKitItemOnFirstEmptySlot(), .addKitItemOnSlot(), .getItems(), .getName(), .getSlots()]
@@ -46,7 +47,6 @@ one-sentence description — no prose, no markdown fences.
 - "utils_minimessageutils_minimessageutils": "MiniMessageUtils" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L24 | neighbors=[MiniMessageUtils.java, .actionbar(), .createInventory(), .message(), .messagePrefix(), .setCommonItemLore()]
 - "agents_mcp": "mcp.json" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[context7, docker, filesystem, github, memory-bank, playwright]
 - "ajneb97_playerkits2": "PlayerKits2.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L1 | neighbors=[PlayerKits2, ConfigsManager, InventoryEditManager, InventoryUpdateTaskManager, JavaPlugin, MySQLConnection]
-- "api_socialapiclient_socialapiclient_post": ".post()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L382 | neighbors=[SocialApiClient, .acceptFriendRequest(), .blockPlayer(), .declineFriendRequest(), .generateLinkCode(), .signRequest()]
 - "bounty_bmcbountyplugin": "BmcBountyPlugin.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L1 | neighbors=[BmcBountyPlugin, BountyService, ConfigManager, ContractService, DatabaseManager, EconomyManager]
 - "cache": "Cache" | kind=code-symbol | neighbors=[RedisManager.java, RedisManager, BharatLogin.java, BharatLogin, FriendManager.java, FriendManager]
 - "commandexecutor": "CommandExecutor" | kind=code-symbol | neighbors=[MainCommand.java, MainCommand, BountyCommand.java, BountyCommand, CoinFlipCommand.java, CoinFlipCommand]

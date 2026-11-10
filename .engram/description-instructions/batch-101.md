@@ -1,4 +1,4 @@
-# Node Description Batch 102 of 119
+# Node Description Batch 102 of 120
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -9,60 +9,54 @@ your JSON answer to the answer file.
 You are documenting nodes in a knowledge graph.
 For each entry below, write ONE concise factual plain-language sentence
 describing what it is or does. Use only the provided context.
-For an entity node (any other kind — e.g. a person, place, event, object),
-describe what the entity is and its role, grounded in its type, its
-relations (neighbors) and the provided citations/evidence — e.g.
-"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
-Ground entity descriptions in the citations/evidence when present; do not
-speculate beyond the context, so a node with no supporting context may be
-left out of the reply.
-LANGUAGE: each entry has a `lang=` marker giving the language of its source.
-Write that entry's description in EXACTLY that language. Do not translate to
-a single common language — match each node's source language individually.
+For a code symbol (kind=code-symbol — a function, class, or constant),
+describe what the function/symbol does based on its name, source location
+and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "scripts_core_rationale_417": "Calibrated search returning results, index, and internal diagnostics." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L417 | neighbors=[_search_csv_detailed()] | lang=en
-- "scripts_core_rationale_467": "Backward-compatible internal search tuple used by existing callers/tests." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L467 | neighbors=[_search_csv()] | lang=en
-- "scripts_core_rationale_484": "Nearest known vocabulary terms for a query that returned 0 hits,\r     so the cal" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L484 | neighbors=[_suggest_terms()] | lang=en
-- "scripts_core_rationale_505": "Suggest complete public identities so a retry can bypass score thresholds." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L505 | neighbors=[_suggest_identities()] | lang=pt
-- "scripts_core_rationale_526": "Return non-empty public identities from ordinary and alias fields." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L526 | neighbors=[_row_identities()] | lang=en
-- "scripts_core_rationale_539": "Return high-signal product labels/aliases, never every corpus keyword." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L539 | neighbors=[_load_product_keywords()] | lang=en
-- "scripts_core_rationale_596": "Apply only explicit, semantic rewrites for routing-only vocabulary." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L596 | neighbors=[_rewrite_query_for_domain()] | lang=en
-- "scripts_core_rationale_629": "Auto-detect the most relevant domain from query.\r \r     Matches are weighted by" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L629 | neighbors=[detect_domain()] | lang=en
-- "scripts_core_rationale_665": "Resolve an explicit style identity without opening generic variant ranking." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L665 | neighbors=[_style_identity()] | lang=en
-- "scripts_core_rationale_696": "Return one row whose stable public identity exactly matches the query." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L696 | neighbors=[_exact_row_identity()] | lang=en
-- "scripts_core_rationale_706": "Load rows for optional identity routing, leaving search to report I/O errors." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L706 | neighbors=[_load_rows_or_empty()] | lang=en
-- "scripts_core_rationale_737": "Resolve a deprecated in-domain alias, or expose a cross-domain redirect." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L737 | neighbors=[_style_search_destination()] | lang=pt
-- "scripts_core_rationale_756": "Main search function with auto-domain detection" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L756 | neighbors=[search()] | lang=en
-- "scripts_core_rationale_849": "Whether a stack query explicitly targets an older framework generation." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L849 | neighbors=[_stack_query_requests_legacy()] | lang=en
-- "scripts_core_rationale_889": "Choose one coherent applicability generation for stack retrieval." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L889 | neighbors=[_stack_row_filter()] | lang=en
-- "scripts_core_rationale_926": "Resolve a standalone API identifier even when its BM25 IDF is low." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L926 | neighbors=[_exact_stack_identifier()] | lang=en
-- "scripts_core_rationale_939": "Prefer the explicit successor row for a brand-new app on legacy-only stacks." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L939 | neighbors=[_legacy_successor_guidance()] | lang=en
-- "scripts_core_rationale_952": "Search stack-specific guidelines" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L952 | neighbors=[search_stack()] | lang=en
-- "scripts_design_system_rationale_1022": "Persist design system to design-system/<project>/ folder using Master + Override" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1022 | neighbors=[persist_design_system()] | lang=en
-- "scripts_design_system_rationale_1102": "Format design system as MASTER.md with hierarchical override logic." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1102 | neighbors=[format_master_md()] | lang=en
-- "scripts_design_system_rationale_130": "WCAG relative luminance of a #RRGGBB string, or None if unparseable." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L130 | neighbors=[_relative_luminance()] | lang=en
-- "scripts_design_system_rationale_1407": "Format a page-specific override file with intelligent AI-generated content." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1407 | neighbors=[format_page_override_md()] | lang=en
-- "scripts_design_system_rationale_148": "True when a colors.csv row's Background is a dark surface." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L148 | neighbors=[_palette_is_dark()] | lang=pt
-- "scripts_design_system_rationale_1516": "Generate intelligent overrides based on page type using layered search." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1516 | neighbors=[_generate_intelligent_overrides()] | lang=en
-- "scripts_design_system_rationale_154": "WCAG contrast ratio for two hex colors, or None if either is invalid." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L154 | neighbors=[_contrast_ratio()] | lang=en
-- "scripts_design_system_rationale_1622": "Detect page type from context and search results." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1622 | neighbors=[_detect_page_type()] | lang=en
-- "scripts_design_system_rationale_165": "True when a styles.csv row describes itself as dark-first." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L165 | neighbors=[_style_is_dark_primary()] | lang=pt
-- "scripts_design_system_rationale_181": "True when the query explicitly asks for a dark theme." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L181 | neighbors=[_query_wants_dark()] | lang=en
-- "scripts_design_system_rationale_187": "Resolve the mode the rest of the output has to agree with." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L187 | neighbors=[_resolve_color_mode()] | lang=en
-- "scripts_design_system_rationale_194": "Keep product brand tokens while deriving accessible dark surfaces." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L194 | neighbors=[_derive_dark_palette()] | lang=en
-- "scripts_design_system_rationale_222": "Pick the highest-ranked palette matching the resolved mode.\r \r     Only the dark" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L222 | neighbors=[_select_palette_for_mode()] | lang=en
-- "scripts_design_system_rationale_247": "Drop \"avoid dark mode\" advice once dark mode is the resolved answer." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L247 | neighbors=[_filter_anti_patterns_for_mode()] | lang=en
-- "scripts_design_system_rationale_258": "Light/dark support labels that agree with the product's anti-patterns.\r \r     A" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L258 | neighbors=[_mode_support_labels()] | lang=en
-- "scripts_design_system_rationale_274": "Primary for outline-button text when it is readable, else the foreground." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L274 | neighbors=[_button_outline_text_color()] | lang=en
-- "scripts_design_system_rationale_284": "Generates design system recommendations from aggregated searches." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L284 | neighbors=[DesignSystemGenerator] | lang=en
-- "scripts_design_system_rationale_293": "Load reasoning rules from CSV." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L293 | neighbors=[._load_reasoning()] | lang=en
-- "scripts_design_system_rationale_346": "Execute searches across multiple domains." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L346 | neighbors=[._multi_domain_search()] | lang=en
-- "scripts_design_system_rationale_383": "Find matching reasoning rule for a category." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L383 | neighbors=[._find_reasoning_rule()] | lang=en
-- "scripts_design_system_rationale_391": "Apply reasoning rules to search results." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L391 | neighbors=[._apply_reasoning()] | lang=en
-- "scripts_design_system_rationale_434": "Select best matching result based on priority keywords." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L434 | neighbors=[._select_best_match()] | lang=en
+- "protocol_protocoladapter_protocoladapter_getplayerpositionandlookpacketid": ".getPlayerPositionAndLookPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L77 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getprotocolversion": ".getProtocolVersion()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L16 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getregistrysyncpacketid": ".getRegistrySyncPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L32 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getserverdatapacketid": ".getServerDataPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L307 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getsetslotpacketid": ".getSetSlotPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L217 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getspawnentitypacketid": ".getSpawnEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L198 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L72 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_gettagsresource": ".getTagsResource()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L52 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_gettagsupdatepacketid": ".getTagsUpdatePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L37 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getupdatetimepacketid": ".getUpdateTimePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L300 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getuseentitypacketid": ".getUseEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L236 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_getuseitempacketid": ".getUseItemPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L242 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapter_protocoladapter_hasconfigurationphase": ".hasConfigurationPhase()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapter.java:L22 | neighbors=[ProtocolAdapter]
+- "protocol_protocoladapterregistry_protocoladapterregistry_get": ".get()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapterRegistry.java:L68 | neighbors=[ProtocolAdapterRegistry]
+- "protocol_protocoladapterregistry_protocoladapterregistry_protocoladapterregistry": ".ProtocolAdapterRegistry()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapterRegistry.java:L62 | neighbors=[ProtocolAdapterRegistry]
+- "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest_inspect113packetmappings": ".inspect113PacketMappings()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L290 | neighbors=[ProtocolCompatibilityInspectionTest]
+- "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest_supportedversions": ".supportedVersions()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L18 | neighbors=[ProtocolCompatibilityInspectionTest]
+- "protocol_protocolcompatibilityinspectiontest_protocolcompatibilityinspectiontest_testmodern1212packetidintegrity": ".testModern1212PacketIdIntegrity()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L228 | neighbors=[ProtocolCompatibilityInspectionTest]
+- "publickey": "PublicKey" | kind=code-symbol | neighbors=[ECDHKeyManager]
+- "redis_redissyncmanager_redissyncmanager_handlemessage": ".handleMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L176 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_processbroadcastmessage": ".processBroadcastMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/redis/RedisSyncManager.java:L69 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_processredismessage": ".processRedisMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/redis/RedisSyncManager.java:L83 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_requesteventsync": ".requestEventSync()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L143 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_requestvotestatus": ".requestVoteStatus()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L158 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_senddeliveryconfirmation": ".sendDeliveryConfirmation()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L313 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_sendglobalbroadcast": ".sendGlobalBroadcast()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L347 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_sendpersonalmessageacrossnetwork": ".sendPersonalMessageAcrossNetwork()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L363 | neighbors=[RedisSyncManager]
+- "redis_redissyncmanager_redissyncmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/redis/RedisSyncManager.java:L381 | neighbors=[RedisSyncManager]
+- "redis_socialeventenvelope_socialeventenvelope_istargetedtoproxy": ".isTargetedToProxy()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L121 | neighbors=[SocialEventEnvelope]
+- "redis_socialeventenvelope_socialeventenvelope_parse": ".parse()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L79 | neighbors=[SocialEventEnvelope]
+- "redis_socialeventenvelope_socialeventenvelope_socialeventenvelope": ".SocialEventEnvelope()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L56 | neighbors=[SocialEventEnvelope]
+- "redis_socialeventenvelope_socialeventenvelope_tostring": ".toString()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java:L125 | neighbors=[SocialEventEnvelope]
+- "redis_socialredismanager_linkcoderesult_linkcoderesult": ".LinkCodeResult()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L142 | neighbors=[LinkCodeResult]
+- "redis_socialredismanager_socialredismanager_connect": ".connect()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L28 | neighbors=[SocialRedisManager]
+- "redis_socialredismanager_socialredismanager_isclosed": ".isClosed()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L248 | neighbors=[SocialRedisManager]
+- "redis_socialredismanager_socialredismanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L243 | neighbors=[SocialRedisManager]
+- "redis_socialredismanager_socialredismanager_socialredismanager": ".SocialRedisManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L23 | neighbors=[SocialRedisManager]
+- "redis_socialstreamconsumer_socialstreamconsumer_gettotalacked": ".getTotalAcked()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L284 | neighbors=[SocialStreamConsumer]
+- "redis_socialstreamconsumer_socialstreamconsumer_gettotalnonfoundation": ".getTotalNonFoundation()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L286 | neighbors=[SocialStreamConsumer]
+- "redis_socialstreamconsumer_socialstreamconsumer_gettotalparseerrors": ".getTotalParseErrors()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L285 | neighbors=[SocialStreamConsumer]
 
 ## Instructions
 

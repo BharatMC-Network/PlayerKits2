@@ -1,4 +1,4 @@
-# Node Description Batch 118 of 119
+# Node Description Batch 118 of 120
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,46 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "shardsmanager": "ShardsManager" | kind=code-symbol
-- "shopitem": "ShopItem" | kind=code-symbol
-- "slimeloader": "SlimeLoader" | kind=code-symbol
-- "slimeplugin": "SlimePlugin" | kind=code-symbol
-- "slimeworld": "SlimeWorld" | kind=code-symbol
-- "socialmanager": "SocialManager" | kind=code-symbol
-- "spamentry": "SpamEntry" | kind=code-symbol
-- "spectatedata": "SpectateData" | kind=code-symbol
-- "spectatemanager": "SpectateManager" | kind=code-symbol
-- "staffmanager": "StaffManager" | kind=code-symbol
-- "status": "Status" | kind=code-symbol
-- "storecommandmanager": "StoreCommandManager" | kind=code-symbol
-- "storemessagemanager": "StoreMessageManager" | kind=code-symbol
-- "storemodule": "StoreModule" | kind=code-symbol
-- "table": "Table" | kind=code-symbol
-- "tagsmanager": "TagsManager" | kind=code-symbol
-- "team": "Team" | kind=code-symbol
-- "teamlevel": "TeamLevel" | kind=code-symbol
-- "teammanager": "TeamManager" | kind=code-symbol
-- "teamrole": "TeamRole" | kind=code-symbol
-- "teleportmanager": "TeleportManager" | kind=code-symbol
-- "thememanager": "ThemeManager" | kind=code-symbol
-- "ticklistener": "TickListener" | kind=code-symbol
-- "tickmanager": "TickManager" | kind=code-symbol
-- "tierprogress": "TierProgress" | kind=code-symbol
-- "tierstate": "TierState" | kind=code-symbol
-- "timestamp": "Timestamp" | kind=code-symbol
-- "tpamanager": "TpaManager" | kind=code-symbol
-- "tparequest": "TpaRequest" | kind=code-symbol
-- "versionmigration": "VersionMigration" | kind=code-symbol
-- "visualmanager": "VisualManager" | kind=code-symbol
-- "votemodule": "VoteModule" | kind=code-symbol
-- "wandmanager": "WandManager" | kind=code-symbol
-- "warpsmanager": "WarpsManager" | kind=code-symbol
-- "warrantmanager": "WarrantManager" | kind=code-symbol
-- "websocket": "WebSocket" | kind=code-symbol
-- "worldguardhook": "WorldGuardHook" | kind=code-symbol
-- "worldmanager": "WorldManager" | kind=code-symbol
-- "zone": "Zone" | kind=code-symbol
-- "zonemanager": "ZoneManager" | kind=code-symbol
+- "hotbarmanager": "HotbarManager" | kind=code-symbol
+- "inventorybuilder": "InventoryBuilder" | kind=code-symbol
+- "inventorysnapshot": "InventorySnapshot" | kind=code-symbol
+- "jail": "Jail" | kind=code-symbol
+- "jailedplayer": "JailedPlayer" | kind=code-symbol
+- "jailmanager": "JailManager" | kind=code-symbol
+- "kbprofile": "KBProfile" | kind=code-symbol
+- "keyallmanager": "KeyallManager" | kind=code-symbol
+- "keyallmode": "KeyallMode" | kind=code-symbol
+- "kiteditormanager": "KitEditorManager" | kind=code-symbol
+- "kitmanager": "KitManager" | kind=code-symbol
+- "knockbackmanager": "KnockbackManager" | kind=code-symbol
+- "lamp": "Lamp" | kind=code-symbol
+- "landshelper": "LandsHelper" | kind=code-symbol
+- "landsintegration": "LandsIntegration" | kind=code-symbol
+- "landsintegrationhandler": "LandsIntegrationHandler" | kind=code-symbol
+- "leaderboardentry": "LeaderboardEntry" | kind=code-symbol
+- "leaderboardmanager": "LeaderboardManager" | kind=code-symbol
+- "lobbyhotbarmanager": "LobbyHotbarManager" | kind=code-symbol
+- "luckpermshook": "LuckPermsHook" | kind=code-symbol
+- "malwarescannermanager": "MalwareScannerManager" | kind=code-symbol
+- "mapmanager": "MapManager" | kind=code-symbol
+- "matchmakingmanager": "MatchmakingManager" | kind=code-symbol
+- "memberstats": "MemberStats" | kind=code-symbol
+- "messageutil": "MessageUtil" | kind=code-symbol
+- "messaging": "messaging" | kind=code-symbol
+- "migrationfunction": "MigrationFunction" | kind=code-symbol
+- "milestonetier": "MilestoneTier" | kind=code-symbol
+- "moderationmanager": "ModerationManager" | kind=code-symbol
+- "modestats": "ModeStats" | kind=code-symbol
+- "module": "Module" | kind=code-symbol
+- "modulemanager": "ModuleManager" | kind=code-symbol
+- "moduletype": "ModuleType" | kind=code-symbol
+- "movementtracker": "MovementTracker" | kind=code-symbol
+- "namecolormanager": "NameColorManager" | kind=code-symbol
+- "newordermenu": "NewOrderMenu" | kind=code-symbol
+- "nickmanager": "NickManager" | kind=code-symbol
+- "nightvisionmanager": "NightVisionManager" | kind=code-symbol
+- "order": "Order" | kind=code-symbol
+- "orderdatabase": "OrderDatabase" | kind=code-symbol
 
 ## Instructions
 

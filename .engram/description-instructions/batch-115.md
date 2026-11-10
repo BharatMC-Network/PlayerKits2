@@ -1,4 +1,4 @@
-# Node Description Batch 116 of 119
+# Node Description Batch 116 of 120
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,46 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "headhook": "HeadHook" | kind=code-symbol
-- "homeslot": "HomeSlot" | kind=code-symbol
-- "homesmanager": "HomesManager" | kind=code-symbol
-- "hooksmanager": "HooksManager" | kind=code-symbol
-- "hotbaritem": "HotbarItem" | kind=code-symbol
-- "hotbarmanager": "HotbarManager" | kind=code-symbol
-- "inventorybuilder": "InventoryBuilder" | kind=code-symbol
-- "inventorysnapshot": "InventorySnapshot" | kind=code-symbol
-- "jail": "Jail" | kind=code-symbol
-- "jailedplayer": "JailedPlayer" | kind=code-symbol
-- "jailmanager": "JailManager" | kind=code-symbol
-- "kbprofile": "KBProfile" | kind=code-symbol
-- "keyallmanager": "KeyallManager" | kind=code-symbol
-- "keyallmode": "KeyallMode" | kind=code-symbol
-- "kiteditormanager": "KitEditorManager" | kind=code-symbol
-- "kitmanager": "KitManager" | kind=code-symbol
-- "knockbackmanager": "KnockbackManager" | kind=code-symbol
-- "lamp": "Lamp" | kind=code-symbol
-- "landshelper": "LandsHelper" | kind=code-symbol
-- "landsintegration": "LandsIntegration" | kind=code-symbol
-- "landsintegrationhandler": "LandsIntegrationHandler" | kind=code-symbol
-- "leaderboardentry": "LeaderboardEntry" | kind=code-symbol
-- "leaderboardmanager": "LeaderboardManager" | kind=code-symbol
-- "lobbyhotbarmanager": "LobbyHotbarManager" | kind=code-symbol
-- "luckpermshook": "LuckPermsHook" | kind=code-symbol
-- "malwarescannermanager": "MalwareScannerManager" | kind=code-symbol
-- "mapmanager": "MapManager" | kind=code-symbol
-- "matchmakingmanager": "MatchmakingManager" | kind=code-symbol
-- "memberstats": "MemberStats" | kind=code-symbol
-- "messageutil": "MessageUtil" | kind=code-symbol
-- "messaging": "messaging" | kind=code-symbol
-- "migrationfunction": "MigrationFunction" | kind=code-symbol
-- "milestonetier": "MilestoneTier" | kind=code-symbol
-- "moderationmanager": "ModerationManager" | kind=code-symbol
-- "modestats": "ModeStats" | kind=code-symbol
-- "module": "Module" | kind=code-symbol
-- "modulemanager": "ModuleManager" | kind=code-symbol
-- "moduletype": "ModuleType" | kind=code-symbol
-- "movementtracker": "MovementTracker" | kind=code-symbol
-- "namecolormanager": "NameColorManager" | kind=code-symbol
+- "versions_version_version_addmethod": ".addMethod()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L19 | neighbors=[Version]
+- "versions_version_version_getclassref": ".getClassRef()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L23 | neighbors=[Version]
+- "versions_version_version_getmethodref": ".getMethodRef()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L27 | neighbors=[Version]
+- "versions_version_version_version": ".Version()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L10 | neighbors=[Version]
+- "voteforwardconfig": "VoteForwardConfig" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "votepartycache": "VotePartyCache" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "voteredismanager": "VoteRedisManager" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "websocketclient": "WebSocketClient" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
+- "world": "World" | kind=code-symbol | neighbors=[PinataConfigManager.java]
+- "abstractinventory": "AbstractInventory" | kind=code-symbol
+- "action": "Action" | kind=code-symbol
+- "actionmanager": "ActionManager" | kind=code-symbol
+- "activematch": "ActiveMatch" | kind=code-symbol
+- "activeprompt": "ActivePrompt" | kind=code-symbol
+- "afkmanager": "AFKManager" | kind=code-symbol
+- "afkregion": "AFKRegion" | kind=code-symbol
+- "afkzonemanager": "AFKZoneManager" | kind=code-symbol
+- "arenatemplate": "ArenaTemplate" | kind=code-symbol
+- "armorstand": "ArmorStand" | kind=code-symbol
+- "auditmanager": "AuditManager" | kind=code-symbol
+- "basecommand": "BaseCommand" | kind=code-symbol
+- "basemenu": "BaseMenu" | kind=code-symbol
+- "bharatpolice": "BharatPolice" | kind=code-symbol
+- "blackmarketitem": "BlackMarketItem" | kind=code-symbol
+- "blackmarketmanager": "BlackMarketManager" | kind=code-symbol
+- "blockface": "BlockFace" | kind=code-symbol
+- "bmcorders": "BMCOrders" | kind=code-symbol
+- "bmctoolsplugin": "BMCToolsPlugin" | kind=code-symbol
+- "bountyentry": "BountyEntry" | kind=code-symbol
+- "bountymanager": "BountyManager" | kind=code-symbol
+- "bukkitcommandactor": "BukkitCommandActor" | kind=code-symbol
+- "bungeechannellistener": "BungeeChannelListener" | kind=code-symbol
+- "cacheentry": "CacheEntry" | kind=code-symbol
+- "cachemanager": "CacheManager" | kind=code-symbol
+- "camerapath": "CameraPath" | kind=code-symbol
+- "chatcolormanager": "ChatColorManager" | kind=code-symbol
+- "clickaction": "ClickAction" | kind=code-symbol
+- "coinshopcategory": "CoinShopCategory" | kind=code-symbol
+- "coinshopitem": "CoinShopItem" | kind=code-symbol
+- "coinshopmanager": "CoinShopManager" | kind=code-symbol
 
 ## Instructions
 

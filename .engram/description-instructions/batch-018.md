@@ -1,4 +1,4 @@
-# Node Description Batch 19 of 119
+# Node Description Batch 19 of 120
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_alternateexecutionbeforegivingitems": ".alternateExecutionBeforeGivingItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L120 | neighbors=[InventoryEditActionsEditManager, .getActionSlot(), .getType(), .openInventory(), .clickInventory()]
 - "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_getactionslot": ".getActionSlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L171 | neighbors=[InventoryEditActionsEditManager, .alternateCountAsItem(), .alternateExecutionBeforeGivingItems(), .clickEditAction(), .clickInventory()]
 - "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_gettype": ".getType()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L167 | neighbors=[InventoryEditActionsEditManager, .alternateCountAsItem(), .alternateExecutionBeforeGivingItems(), .clickEditAction(), .clickInventory()]
 - "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_openinventory": ".openInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L31 | neighbors=[InventoryEditActionsEditManager, .alternateCountAsItem(), .alternateExecutionBeforeGivingItems(), .clickInventory(), .editAction()]
@@ -33,9 +34,9 @@ one-sentence description — no prose, no markdown fences.
 - "gui_bountymenuholder": "BountyMenuHolder.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BountyMenuHolder, Inventory, InventoryHolder, 85d4ed9 Add Data Import/Export feature]
 - "gui_guimanager_guimanager_coinflipitem": ".coinFlipItem()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L237 | neighbors=[GuiManager, .head(), .replace(), .openConfirm(), .openMain()]
 - "gui_guimanager_guimanager_nameditem": ".namedItem()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L260 | neighbors=[GuiManager, .createAnimationInventory(), .fill(), .openConfirm(), .openMain()]
-- "gui_guimanager_guimanager_navigation": ".navigation()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L280 | neighbors=[GuiManager, .isBountyPage(), .openBounties(), .openHistory(), .openHunters()]
+- "gui_guimanager_guimanager_navigation": ".navigation()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L318 | neighbors=[GuiManager, .isBountyPage(), .openBounties(), .openHistory(), .openHunters()]
 - "gui_guimanager_guimanager_safeset": ".safeSet()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L279 | neighbors=[GuiManager, .createAnimationInventory(), .openConfirm(), .openMain(), .updateAnimation()]
-- "gui_guimanager_guimanager_wantedlabel": ".wantedLabel()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L315 | neighbors=[GuiManager, .openBedrockSearch(), .openBounties(), .openSearch(), .wantedStars()]
+- "gui_guimanager_guimanager_wantedlabel": ".wantedLabel()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L353 | neighbors=[GuiManager, .openBedrockSearch(), .openBounties(), .openSearch(), .wantedStars()]
 - "hooks_playerkits2hook_playerkits2hook_isenabled": ".isEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/hooks/PlayerKits2Hook.java:L89 | neighbors=[PlayerKits2Hook, .getKitItems(), .getKitNames(), .giveKit(), .initialize()]
 - "http_bmccoinapiclient_bmccoinapiclient_handleerrorresponse": ".handleErrorResponse()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/BMCCoinApiClient.java:L295 | neighbors=[BMCCoinApiClient, .get(), .getAsync(), .post(), .postAsync()]
 - "http_bmccoinapiclient_bmccoinapiclient_robustlyencodeendpoint": ".robustlyEncodeEndpoint()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/BMCCoinApiClient.java:L43 | neighbors=[BMCCoinApiClient, .get(), .getAsync(), .post(), .postAsync()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "listeners_diagnosticdisconnectlistener_diagnosticdisconnectlistener": "DiagnosticDisconnectListener" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/DiagnosticDisconnectListener.java:L8 | neighbors=[DiagnosticDisconnectListener.java, BharatLogin, .DiagnosticDisconnectListener(), .onDisconnectEarly(), .onDisconnectLate()]
 - "listeners_otherlistener": "OtherListener.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/OtherListener.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Listener, OtherListener, Player, e77f6ba Permanent backup of BharatMC V5…]
 - "location": "Location" | kind=code-symbol | neighbors=[DatabaseManager.java, PlayerListener.java, PinataConfigManager.java, PinataManager.java, TrackingService.java]
-- "login_bharatlogin_bharatlogin_applygraceperiodifeligible": ".applyGracePeriodIfEligible()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1598 | neighbors=[BharatLogin, .debug(), .findServer(), .getMap(), .onServerPreConnect()]
 
 ## Instructions
 

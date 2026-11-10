@@ -1,4 +1,4 @@
-# Node Description Batch 5 of 119
+# Node Description Batch 5 of 120
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "edit_inventoryeditactionseditmanager": "InventoryEditActionsEditManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, InventoryEditActionsEditManager, Inventory, InventoryPlayer, ItemMeta, ItemStack]
 - "edit_inventoryeditactionsmanager": "InventoryEditActionsManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, InventoryEditActionsManager, Inventory, InventoryPlayer, ItemMeta, ItemStack]
 - "edit_inventoryeditmanager": "InventoryEditManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, InventoryEditManager, Inventory, InventoryPlayer, ItemStack, Kit]
 - "inventory_itemkitinventory_itemkitinventory": "ItemKitInventory" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L8 | neighbors=[ItemKitInventory.java, .getClickActions(), .getItem(), .getOpenInventory(), .getSlots(), .getSlotsString()]
@@ -32,7 +33,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_messagerouter": "MessageRouter.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L1 | neighbors=[51b5c06 feat(social): bridge in-game /m…, 756b8cd docs: add comprehensive documen…, cb11ae4 feat(social): sync web online p…, f95cf5d feat(social): shared redis conn…, BharatMCSocial, ECDHKeyManager]
 - "model_bounty_bounty": "Bounty" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Bounty.java:L5 | neighbors=[Bounty.java, .Bounty(), .getAmount(), .getCreatedAt(), .getCreatorName(), .getTargetId()]
 - "plugin": "Plugin" | kind=code-symbol | neighbors=[Metrics.java, Metrics, BharatCoreHook.java, ExcellentCratesHook.java, PlayerKits2Hook.java, BharatLogin.java]
-- "redis_socialredismanager_socialredismanager": "SocialRedisManager" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L17 | neighbors=[SocialRedisManager.java, Logger, .bufferSocialMessage(), .connect(), .ensureConsumerGroupExists(), .isClosed()]
 - "service_bountyservice": "BountyService.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BmcBountyPlugin, Bounty, ConfigManager, DatabaseManager, EconomyManager]
 - "tests_test_catalog_refresh_catalogrefreshtest": "CatalogRefreshTest" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L24 | neighbors=[test_catalog_refresh.py, .font_args(), .icon_args(), .run_command(), .test_catalog_cross_check_uses_explicit…, .test_catalog_rejects_bool_rank_duplica…]
 - "tests_test_core_testdomaindetection": "TestDomainDetection" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core.py:L202 | neighbors=[test_core.py, BM25, DesignSystemGenerator, .test_accessibility_keywords_route_to_u…, .test_ambiguous_query_returns_runner_up…, .test_empty_query_falls_back_to_style()]
@@ -44,6 +44,7 @@ one-sentence description — no prose, no markdown fences.
 - "ajneb97_maincommand": "MainCommand.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L1 | neighbors=[MainCommand, CommandExecutor, FileConfiguration, InventoryPlayer, Kit, KitInventory]
 - "branch:repo:github.com/brdshado/BharatMC#core-split": "core-split" | kind=Branch | source=git | neighbors=[042e133 Add Data Import/Export feature, 20388cb fix: add SchedulerUtil.BCTask n…, 2bd990c revert: remove SchedulerUtil BC…, 3110073 fix: team getBaseLimit uses cor…, 6907bc2 feat: shortlink redirection sys…, 9b76097 fix: all staff/perk commands ac…]
 - "command_authcommand": "AuthCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L1 | neighbors=[BharatLogin, AuthCommand, Player, RegisteredServer, SimpleCommand, 756b8cd docs: add comprehensive documen…]
+- "command_bountycommand_bountycommand_oncommand": ".onCommand()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L37 | neighbors=[BountyCommand, .add(), .admin(), .help(), .inspect(), .reload()]
 - "command_coinflipcommand": "CoinFlipCommand.java" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/command/CoinFlipCommand.java:L1 | neighbors=[CoinFlipManager, CoinFlipPlugin, CoinFlipCommand, CommandExecutor, GuiManager, Player]
 - "command_coinflipcommand_coinflipcommand": "CoinFlipCommand" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/command/CoinFlipCommand.java:L19 | neighbors=[CoinFlipCommand.java, CoinFlipManager, CoinFlipPlugin, .CoinFlipCommand(), .handleCancel(), .handleCreate()]
 - "edit_inventoryeditdisplaymanager": "InventoryEditDisplayManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditDisplayManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, InventoryEditDisplayManager, Inventory, InventoryPlayer, ItemStack, Kit]
@@ -61,9 +62,8 @@ one-sentence description — no prose, no markdown fences.
 - "socialapiclient": "SocialApiClient" | kind=code-symbol | neighbors=[PlayerConnectionListener.java, PlayerConnectionListener, FriendManager.java, FriendManager, IgnoreManager.java, IgnoreManager]
 - "versions_nmsmanager_nmsmanager": "NMSManager" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L13 | neighbors=[NMSManager.java, PlayerKits2, ServerVersion, Version, .getAttributes(), .getNBT()]
 - "ajneb97_maincommand_maincommand_oncommand": ".onCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L30 | neighbors=[MainCommand, .claim(), .claimKitShortCommand(), .create(), .delete(), .edit()]
+- "api_socialapiclient_socialapiclient_post": ".post()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L407 | neighbors=[SocialApiClient, .acceptFriendRequest(), .blockPlayer(), .declineFriendRequest(), .generateLinkCode(), .signRequest()]
 - "cluster_clustercoordinator_clustercoordinator": "ClusterCoordinator" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L24 | neighbors=[ClusterCoordinator.java, BharatLogin, .acquireLease(), .broadcastDisconnect(), .ClusterCoordinator(), .handleClusterMessage()]
-- "coinflip_coinflipplugin_coinflipplugin": "CoinFlipPlugin" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/CoinFlipPlugin.java:L17 | neighbors=[CoinFlipPlugin.java, .getApi(), .getScheduler(), .onDisable(), .onEnable(), .reloadCoinFlip()]
-- "command_bountycommand_bountycommand_oncommand": ".onCommand()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L37 | neighbors=[BountyCommand, .add(), .admin(), .help(), .inspect(), .reload()]
 
 ## Instructions
 

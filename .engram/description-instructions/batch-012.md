@@ -1,4 +1,4 @@
-# Node Description Batch 13 of 119
+# Node Description Batch 13 of 120
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "command_baseauthcommand_baseauthcommand": "BaseAuthCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/BaseAuthCommand.java:L11 | neighbors=[BaseAuthCommand.java, BharatLogin, .BaseAuthCommand(), .execute(), .executeCommand(), .suggest()]
 - "command_usercommandrouter_usercommandrouter": "UserCommandRouter" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/UserCommandRouter.java:L11 | neighbors=[UserCommandRouter.java, BaseAuthCommand, .execute(), .hasPermission(), .suggest(), .UserCommandRouter()]
 - "commands_dndcommand_dndcommand": "DndCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/DndCommand.java:L9 | neighbors=[DndCommand.java, BharatMCSocial, .DndCommand(), .execute(), .hasPermission(), .suggest()]
 - "commands_emotecommand_emotecommand": "EmoteCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/EmoteCommand.java:L13 | neighbors=[EmoteCommand.java, BharatMCSocial, .EmoteCommand(), .execute(), .hasPermission(), .suggest()]
@@ -53,8 +54,9 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthsession_embeddedauthsession_handleloginpluginresponsedirect": ".handleLoginPluginResponseDirect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L487 | neighbors=[EmbeddedAuthSession, .handleLoginPluginResponse(), .advanceState(), .enterPlay(), .readString(), .readVarInt()]
 - "error_errorhandler": "ErrorHandler.java" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/error/ErrorHandler.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ErrorCategory(), ErrorHandler, ErrorSeverity(), ErrorStats, getDescription()]
 - "gui_guimanager_guimanager_createanimationinventory": ".createAnimationInventory()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L204 | neighbors=[GuiManager, .fill(), .namedItem(), .replace(), .safeSet(), .updateAnimation()]
+- "gui_guimanager_guimanager_openbedrockmain": ".openBedrockMain()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L374 | neighbors=[GuiManager, .openBedrockSelfBounty(), .openBounties(), .openHistory(), .openHunters(), .openStats()]
 - "gui_guimanager_guimanager_openconfirm": ".openConfirm()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L83 | neighbors=[GuiManager, .coinFlipItem(), .fill(), .namedItem(), .replace(), .safeSet()]
-- "gui_guimanager_guimanager_opensearch": ".openSearch()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L103 | neighbors=[GuiManager, .decorate(), .formatTime(), .openBedrockSearch(), .sound(), .value()]
+- "gui_guimanager_guimanager_opensearch": ".openSearch()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L104 | neighbors=[GuiManager, .decorate(), .formatTime(), .openBedrockSearch(), .sound(), .value()]
 - "http_enhancedapiclient_enhancedapiclient": "EnhancedApiClient" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L18 | neighbors=[EnhancedApiClient.java, Gson, .EnhancedApiClient(), .sendHeartbeat(), .sendStatusReport(), .testConnection()]
 - "impl_crackedcommand": "CrackedCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/CrackedCommand.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BaseAuthCommand, BharatLogin, CrackedCommand, Player, 85d4ed9 Add Data Import/Export feature]
 - "impl_premiumcommand": "PremiumCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BaseAuthCommand, BharatLogin, PremiumCommand, Player, 85d4ed9 Add Data Import/Export feature]
@@ -62,8 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "impl_unregistercommand": "UnregisterCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/UnregisterCommand.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BaseAuthCommand, BharatLogin, UnregisterCommand, Player, 85d4ed9 Add Data Import/Export feature]
 - "integrations_kitintegrationmanager": "KitIntegrationManager.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatSync, KitIntegrationManager, KitResult, Logger, Player]
 - "integrations_kitintegrationmanager_kitintegrationmanager": "KitIntegrationManager" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L13 | neighbors=[KitIntegrationManager.java, BharatSync, .getAvailableKits(), .giveKit(), .isInventoryFull(), .KitIntegrationManager()]
-- "item_kititembannerdata_kititembannerdata": "KitItemBannerData" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBannerData.java:L6 | neighbors=[KitItemBannerData.java, .clone(), .getBaseColor(), .getPatterns(), .KitItemBannerData(), .setBaseColor()]
-- "item_kititemtrimdata_kititemtrimdata": "KitItemTrimData" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemTrimData.java:L3 | neighbors=[KitItemTrimData.java, .clone(), .getMaterial(), .getPattern(), .KitItemTrimData(), .setMaterial()]
 
 ## Instructions
 

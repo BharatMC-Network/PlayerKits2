@@ -1,4 +1,4 @@
-# Node Description Batch 18 of 119
+# Node Description Batch 18 of 120
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,11 +24,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "api_bharatloginapi_bharatloginapi": "BharatLoginAPI" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginAPI.java:L6 | neighbors=[BharatLoginAPI.java, .get(), .isAvailable(), .setProvider(), BharatLoginProvider]
 - "api_bharatmcapi": "BharatMCAPI.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/BharatMCAPI.java:L1 | neighbors=[BharatMCAPI, Player, 756b8cd docs: add comprehensive documen…, 8020bf4 feat(core): implement vanish pr…, e77f6ba Permanent backup of BharatMC V5…]
 - "api_coinflipapi_coinflipapi": "CoinFlipApi" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/api/CoinFlipApi.java:L10 | neighbors=[CoinFlipApi.java, .CoinFlipApi(), .getActiveCoinFlips(), .getCoinFlip(), CoinFlipManager]
 - "channel": "Channel" | kind=code-symbol | neighbors=[EmbeddedAuthChannelInitializer.java, EmbeddedAuthServer.java, EmbeddedAuthServer, EmbeddedAuthSession.java, EmbeddedAuthSession]
 - "color": "Color" | kind=code-symbol | neighbors=[KitItemManager.java, AuthScene, GenerateDiagnosticImage.java, MapPalette.java, OtherUtils.java]
-- "command_bountycommand_bountycommand_use": ".use()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L207 | neighbors=[BountyCommand, .add(), .onCommand(), .search(), .track()]
+- "command_bountycommand_bountycommand_self": ".self()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L68 | neighbors=[BountyCommand, .onCommand(), .cooldown(), .parseAmount(), .use()]
 - "command_usercommandrouter": "UserCommandRouter.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/UserCommandRouter.java:L1 | neighbors=[BharatLogin, UserCommandRouter, SimpleCommand, 756b8cd docs: add comprehensive documen…, 85d4ed9 Add Data Import/Export feature]
 - "commands_bmccommand_bmccommand_notifyplayercoinchange": ".notifyPlayerCoinChange()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L988 | neighbors=[BMCCommand, .handleGiveCoins(), .handleTakeCoins(), .createPlaceholders(), .parseBalanceFromResponse()]
 - "commands_bmccommand_bmccommand_updateplayerdataandtab": ".updatePlayerDataAndTab()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1609 | neighbors=[BMCCommand, .handleGiveCoins(), .handlePayCommand(), .handleTakeCoins(), .clearAllPlaceholderCaches()]
@@ -63,7 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "economy": "Economy" | kind=code-symbol | neighbors=[EconomyHook.java, EconomyHook, DependencyManager.java, DependencyManager, KitsManager.java]
 - "economymanager": "EconomyManager" | kind=code-symbol | neighbors=[BmcBountyPlugin.java, BmcBountyPlugin, BountyService.java, BountyService, CoinFlipManager.java]
 - "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_alternatecountasitem": ".alternateCountAsItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L132 | neighbors=[InventoryEditActionsEditManager, .getActionSlot(), .getType(), .openInventory(), .clickInventory()]
-- "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_alternateexecutionbeforegivingitems": ".alternateExecutionBeforeGivingItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L120 | neighbors=[InventoryEditActionsEditManager, .getActionSlot(), .getType(), .openInventory(), .clickInventory()]
 
 ## Instructions
 

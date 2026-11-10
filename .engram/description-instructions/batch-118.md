@@ -1,4 +1,4 @@
-# Node Description Batch 119 of 119
+# Node Description Batch 119 of 120
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,7 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "zoneportalmanager": "ZonePortalManager" | kind=code-symbol
+- "orderlogger": "OrderLogger" | kind=code-symbol
+- "ordermanager": "OrderManager" | kind=code-symbol
+- "org": "org" | kind=code-symbol
+- "papercommandmanager": "PaperCommandManager" | kind=code-symbol
+- "party": "Party" | kind=code-symbol
+- "partymanager": "PartyManager" | kind=code-symbol
+- "pendingchallenge": "PendingChallenge" | kind=code-symbol
+- "pendingpurchase": "PendingPurchase" | kind=code-symbol
+- "pendingthrow": "PendingThrow" | kind=code-symbol
+- "perkcommands": "PerkCommands" | kind=code-symbol
+- "perkcooldownmanager": "PerkCooldownManager" | kind=code-symbol
+- "permission": "Permission" | kind=code-symbol
+- "placeholdercache": "PlaceholderCache" | kind=code-symbol
+- "pluginhook": "PluginHook" | kind=code-symbol
+- "policemanager": "PoliceManager" | kind=code-symbol
+- "profilemanager": "ProfileManager" | kind=code-symbol
+- "proxymanager": "ProxyManager" | kind=code-symbol
+- "publichome": "PublicHome" | kind=code-symbol
+- "pvpitemtype": "PvPItemType" | kind=code-symbol
+- "pvpswitcherstate": "PvPSwitcherState" | kind=code-symbol
+- "queuedplayer": "QueuedPlayer" | kind=code-symbol
+- "queueentry": "QueueEntry" | kind=code-symbol
+- "queuemanager": "QueueManager" | kind=code-symbol
+- "rankingmanager": "RankingManager" | kind=code-symbol
+- "relational": "Relational" | kind=code-symbol
+- "rematchmanager": "RematchManager" | kind=code-symbol
+- "reportdata": "ReportData" | kind=code-symbol
+- "return": "return" | kind=code-symbol
+- "roleflag": "RoleFlag" | kind=code-symbol
+- "rtpgui": "RtpGui" | kind=code-symbol
+- "runnable": "Runnable" | kind=code-symbol
+- "savedlocation": "SavedLocation" | kind=code-symbol
+- "scoreboard": "Scoreboard" | kind=code-symbol
+- "serverkitdata": "ServerKitData" | kind=code-symbol
+- "shardshopmanager": "ShardShopManager" | kind=code-symbol
+- "shardsmanager": "ShardsManager" | kind=code-symbol
+- "shopitem": "ShopItem" | kind=code-symbol
+- "slimeloader": "SlimeLoader" | kind=code-symbol
+- "slimeplugin": "SlimePlugin" | kind=code-symbol
+- "slimeworld": "SlimeWorld" | kind=code-symbol
 
 ## Instructions
 

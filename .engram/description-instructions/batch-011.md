@@ -1,4 +1,4 @@
-# Node Description Batch 12 of 119
+# Node Description Batch 12 of 120
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "messages_velocitymessagesender_velocitymessagesender_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L53 | neighbors=[VelocityMessageSender, .broadcastMessage(), .sendDelayedMessage(), .sendDelayedMessages(), .sendMessages(), .sendMessageToAllPlayersOnServer()]
 - "model_dailymission_dailymission": "DailyMission" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L6 | neighbors=[DailyMission.java, .DailyMission(), .getDay(), .getPlayerId(), .getProgress(), .isClaimed()]
 - "model_playerdata_playerdata_getkit": ".getKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L57 | neighbors=[PlayerData, .getName(), .getKitCooldown(), .getKitHasBought(), .getKitOneTime(), .setKitBought()]
 - "pinata_pinatamanager_pinatamanager_processhit": ".processHit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L334 | neighbors=[PinataManager, .onPinataDamage(), .createQuestScroll(), .despawnPinata(), .giveCash(), .giveCoins()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "ajneb97_playerkits2_playerkits2_onenable": ".onEnable()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L46 | neighbors=[PlayerKits2, .registerCommands(), .registerEvents(), .reloadPlayerDataSaveTask(), .setPrefix(), .setVersion()]
 - "api_transactionresult_transactionresult": "TransactionResult" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L8 | neighbors=[TransactionResult.java, .getAmount(), .getMessage(), .getNewBalance(), .getTransactionId(), .isSuccess()]
 - "bounty": "Bounty" | kind=code-symbol | neighbors=[BountyCommand.java, ContractService.java, DatabaseManager.java, GuiManager.java, BountyExpansion.java, BountyExpansion]
-- "command_baseauthcommand_baseauthcommand": "BaseAuthCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/BaseAuthCommand.java:L11 | neighbors=[BaseAuthCommand.java, BharatLogin, .BaseAuthCommand(), .execute(), .executeCommand(), .suggest()]
 
 ## Instructions
 

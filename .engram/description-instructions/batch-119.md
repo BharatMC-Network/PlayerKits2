@@ -1,4 +1,4 @@
-# Node Description Batch 120 of 206
+# Node Description Batch 120 of 120
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,46 +17,42 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "bharatcore_bharatcore_bharatcore_getdatabasemanager": ".getDatabaseManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L708 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getdonationmanager": ".getDonationManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L824 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_geteconomymanager": ".getEconomyManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L672 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getexcellentcrateshook": ".getExcellentCratesHook()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L112 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getflymanager": ".getFlyManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L84 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getfreezemanager": ".getFreezeManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L752 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getglowmanager": ".getGlowManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L704 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getgodmanager": ".getGodManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L80 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_gethomesmanager": ".getHomesManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L680 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_gethttpclient": ".getHttpClient()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L652 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getjailmanager": ".getJailManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L804 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getkitintegrationmanager": ".getKitIntegrationManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L820 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getmoderationmanager": ".getModerationManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L724 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getnamecolormanager": ".getNameColorManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L700 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getnickmanager": ".getNickManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L768 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getnightvisionmanager": ".getNightVisionManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L776 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getperkcommands": ".getPerkCommands()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L792 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getperkcooldownmanager": ".getPerkCooldownManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L784 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getpinatamanager": ".getPinataManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L828 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getprofilemanager": ".getProfileManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L720 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getredismanager": ".getRedisManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L712 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getreportmanager": ".getReportManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L736 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getshardshopmanager": ".getShardShopManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L664 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getshardsmanager": ".getShardsManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L760 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getsocialmanager": ".getSocialManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L748 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getspectatemanager": ".getSpectateManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L780 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getstaffmanager": ".getStaffManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L728 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getstorecommandmanager": ".getStoreCommandManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L72 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getstoremessagemanager": ".getStoreMessageManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L816 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getstoremodule": ".getStoreModule()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L808 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_gettagsmanager": ".getTagsManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L696 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getteammanager": ".getTeamManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L692 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getteleportmanager": ".getTeleportManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L772 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_gettpamanager": ".getTpaManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L676 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getvotemodule": ".getVoteModule()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L812 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getwarpsmanager": ".getWarpsManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L688 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getworldguardhook": ".getWorldGuardHook()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L88 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_getworldmanager": ".getWorldManager()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L684 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_giveitem": ".giveItem()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L1245 | neighbors=[BharatCore]
-- "bharatcore_bharatcore_bharatcore_ischatlocked": ".isChatLocked()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/BharatCore.java:L508 | neighbors=[BharatCore]
+- "socialmanager": "SocialManager" | kind=code-symbol
+- "spamentry": "SpamEntry" | kind=code-symbol
+- "spectatedata": "SpectateData" | kind=code-symbol
+- "spectatemanager": "SpectateManager" | kind=code-symbol
+- "staffmanager": "StaffManager" | kind=code-symbol
+- "status": "Status" | kind=code-symbol
+- "storecommandmanager": "StoreCommandManager" | kind=code-symbol
+- "storemessagemanager": "StoreMessageManager" | kind=code-symbol
+- "storemodule": "StoreModule" | kind=code-symbol
+- "table": "Table" | kind=code-symbol
+- "tagsmanager": "TagsManager" | kind=code-symbol
+- "team": "Team" | kind=code-symbol
+- "teamlevel": "TeamLevel" | kind=code-symbol
+- "teammanager": "TeamManager" | kind=code-symbol
+- "teamrole": "TeamRole" | kind=code-symbol
+- "teleportmanager": "TeleportManager" | kind=code-symbol
+- "thememanager": "ThemeManager" | kind=code-symbol
+- "ticklistener": "TickListener" | kind=code-symbol
+- "tickmanager": "TickManager" | kind=code-symbol
+- "tierprogress": "TierProgress" | kind=code-symbol
+- "tierstate": "TierState" | kind=code-symbol
+- "timestamp": "Timestamp" | kind=code-symbol
+- "tpamanager": "TpaManager" | kind=code-symbol
+- "tparequest": "TpaRequest" | kind=code-symbol
+- "versionmigration": "VersionMigration" | kind=code-symbol
+- "visualmanager": "VisualManager" | kind=code-symbol
+- "votemodule": "VoteModule" | kind=code-symbol
+- "wandmanager": "WandManager" | kind=code-symbol
+- "warpsmanager": "WarpsManager" | kind=code-symbol
+- "warrantmanager": "WarrantManager" | kind=code-symbol
+- "websocket": "WebSocket" | kind=code-symbol
+- "worldguardhook": "WorldGuardHook" | kind=code-symbol
+- "worldmanager": "WorldManager" | kind=code-symbol
+- "zone": "Zone" | kind=code-symbol
+- "zonemanager": "ZoneManager" | kind=code-symbol
+- "zoneportalmanager": "ZonePortalManager" | kind=code-symbol
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 27 of 119
+# Node Description Batch 27 of 120
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,15 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "presentation_mappalette": "MapPalette.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/presentation/MapPalette.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Color, MapPalette, b420254 Fix 1.21.11 Auth-Limbo visual p…]
+- "protocol_abstractprotocoladapter_abstractprotocoladapter_writewrittenbookcontentcomponent": ".writeWrittenBookContentComponent()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L929 | neighbors=[AbstractProtocolAdapter, .createSetSlotWrittenBook(), .componentToNbt(), .writeVarInt()]
+- "protocol_preconfigprotocoladapter_preconfigprotocoladapter_writecodecnbt": ".writeCodecNbt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L350 | neighbors=[PreConfigProtocolAdapter, .createJoinGame(), .getCodecResource(), .writeEmptyCodec()]
+- "protocol_preconfigprotocoladapter_preconfigprotocoladapter_writedimensionnbt": ".writeDimensionNbt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L313 | neighbors=[PreConfigProtocolAdapter, .createJoinGame(), .getCodecResource(), .writeEmptyCodec()]
+- "protocol_protocoladapterregistry": "ProtocolAdapterRegistry.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/ProtocolAdapterRegistry.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ProtocolAdapterRegistry, ProtocolVersion, f05fa83 fix(protocol): resolve 1.21.11 …]
+- "protocoladapter": "ProtocolAdapter" | kind=code-symbol | neighbors=[EmbeddedAuthPacketCodec.java, EmbeddedAuthSession.java, AbstractProtocolAdapter, ProtocolAdapterRegistry]
+- "redisclient": "RedisClient" | kind=code-symbol | neighbors=[RedisManager.java, RedisManager, SocialRedisManager.java, SocialRedisManager]
+- "redissyncmanager": "RedisSyncManager" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync, BharatSyncVelocity.java, BharatSyncVelocity]
+- "scheduler_schedulerprovider": "SchedulerProvider.java" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/SchedulerProvider.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Plugin, SchedulerProvider, e77f6ba Permanent backup of BharatMC V5…]
 - "scheduler_schedulerprovider_schedulerprovider": "SchedulerProvider" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/SchedulerProvider.java:L8 | neighbors=[SchedulerProvider.java, PluginScheduler, .getScheduler(), .isFolia()]
 - "scripts_core_bm25_fit": ".fit()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L302 | neighbors=[BM25, .tokenize(), _get_bm25(), Build BM25 index from documents]
 - "scripts_core_contains_phrase": "_contains_phrase()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L589 | neighbors=[core.py, search(), detect_domain(), _rewrite_query_for_domain()]
@@ -48,15 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "security_securitymanager_failedattempt": "FailedAttempt" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L207 | neighbors=[SecurityManager.java, .getCount(), .getLastAttempt(), .increment()]
 - "security_securitymanager_securitymanager_isratelimited": ".isRateLimited()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L112 | neighbors=[SecurityManager, .getCount(), .getLastAttempt(), .validateApiKey()]
 - "security_securitymanager_securitymanager_recordfailedattempt": ".recordFailedAttempt()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L130 | neighbors=[SecurityManager, .getCount(), .increment(), .validateApiKey()]
-- "securitymanager": "SecurityManager" | kind=code-symbol | neighbors=[BMCVCommand.java, ServiceLocator.java, ApiClient.java, ApiClient]
-- "service_bountyservice_bountyservice_processbountyclaim": ".processBountyClaim()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L167 | neighbors=[BountyService, .checkClaimEligibility(), .finishClaim(), .releaseClaimLock()]
-- "service_bountyservice_bountyservice_safename": ".safeName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L352 | neighbors=[BountyService, .addBounty(), .broadcastAdded(), .stats()]
-- "service_coinflipmanager_coinflipmanager_finish": ".finish()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L155 | neighbors=[CoinFlipManager, .play(), .replace(), .saveActiveFlips()]
-- "service_coinflipmanager_coinflipmanager_play": ".play()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L311 | neighbors=[CoinFlipManager, .create(), .finish(), .reserveForJoin()]
-- "statefulredisconnection": "StatefulRedisConnection" | kind=code-symbol | neighbors=[RedisManager.java, RedisManager, SocialRedisManager.java, SocialRedisManager]
-- "tests_test_catalog_summary_line_endings_catalogsummarylineendingstest": "CatalogSummaryLineEndingsTest" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L38 | neighbors=[test_catalog_summary_line_endings.py, .test_committed_snapshot_matches_normal…, .test_crlf_checkout_produces_the_commit…, .test_digest_is_identical_for_lf_and_cr…]
-- "tests_test_core_data_quality_testaccessibilityguidance": "TestAccessibilityGuidance" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L57 | neighbors=[test_core_data_quality.py, .test_motion_recipes_offer_reduced_moti…, .test_native_and_web_target_sizes_remai…, .test_wcag_22_topics_have_explicit_rows…]
-- "tests_test_data_contracts_split_values": "split_values()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L30 | neighbors=[test_data_contracts.py, style_identities(), .test_every_product_and_reasoning_style…, .test_ids_aliases_status_and_parents_ar…]
 
 ## Instructions
 
