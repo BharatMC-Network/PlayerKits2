@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_design_system_query_wants_dark": "_query_wants_dark()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L180 | neighbors=[design_system.py, True when the query explicitly asks for…, _resolve_color_mode()]
 - "scripts_design_system_resolve_dial": "_resolve_dial()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L90 | neighbors=[design_system.py, .generate(), Bucket a 1-10 dial value into its tier …]
 - "scripts_design_system_safe_slug": "safe_slug()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L986 | neighbors=[design_system.py, persist_design_system(), Slugify a name into a single safe path …]
 - "scripts_design_system_section_header": "section_header()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L658 | neighbors=[design_system.py, format_ascii_box(), Create a Unicode section separator: ├──…]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "service_coinflipmanager_coinflipmanager_readstoredflips": ".readStoredFlips()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L379 | neighbors=[CoinFlipManager, .loadActiveFlips(), .loadAndRefundPreviousFlips()]
 - "service_coinflipmanager_coinflipmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L293 | neighbors=[CoinFlipManager, .refund(), .saveActiveFlips()]
 - "servicelocator": "ServiceLocator" | kind=code-symbol | neighbors=[BMCVCommand.java, BharatSyncVelocity.java, BharatSyncVelocity]
-- "socialredismanager": "SocialRedisManager" | kind=code-symbol | neighbors=[SocialStreamConsumer, BharatMCSocial.java, BharatMCSocial]
 
 ## Instructions
 

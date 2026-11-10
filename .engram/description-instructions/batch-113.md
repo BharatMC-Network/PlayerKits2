@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "utils_minimessageutils_minimessageutils_setrequirementsmessage": ".setRequirementsMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L86 | neighbors=[MiniMessageUtils]
 - "utils_minimessageutils_minimessageutils_title": ".title()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L34 | neighbors=[MiniMessageUtils]
 - "utils_otherutils_otherutils_addrangetolist": ".addRangeToList()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L97 | neighbors=[OtherUtils]
 - "utils_otherutils_otherutils_getfireworkcolorfromname": ".getFireworkColorFromName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L74 | neighbors=[OtherUtils]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "velocity_bharatsyncvelocity_bharatsyncvelocity_getdebuglogger": ".getDebugLogger()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L295 | neighbors=[BharatSyncVelocity]
 - "velocity_bharatsyncvelocity_bharatsyncvelocity_getjobmanager": ".getJobManager()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L278 | neighbors=[BharatSyncVelocity]
 - "velocity_bharatsyncvelocity_bharatsyncvelocity_getlogger": ".getLogger()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L262 | neighbors=[BharatSyncVelocity]
-- "velocity_bharatsyncvelocity_bharatsyncvelocity_getmessagemanager": ".getMessageManager()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/BharatSyncVelocity.java:L299 | neighbors=[BharatSyncVelocity]
 
 ## Instructions
 

@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_parsecsvset": ".parseCsvSet()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L575 | neighbors=[BharatMCVoteVelocity, .loadConfig()]
 - "velocity_bharatmcvotevelocity_bharatmcvotevelocity_postvote": ".postVote()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L350 | neighbors=[BharatMCVoteVelocity, .handleVotifierEvent()]
 - "velocity_bharatmcvotevelocity_bharatmcvotevelocity_recordseenservice": ".recordSeenService()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L587 | neighbors=[BharatMCVoteVelocity, .handleVotifierEvent()]
 - "velocity_bharatmcvotevelocity_bharatmcvotevelocity_updatevotepartycache": ".updateVotePartyCache()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L176 | neighbors=[BharatMCVoteVelocity, .handleVotifierEvent()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "antivpn_antivpnmanager_antivpnmanager_isblockvpnonregistration": ".isBlockVpnOnRegistration()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L287 | neighbors=[AntiVpnManager]
 - "antivpn_antivpnmanager_antivpnmanager_isenabled": ".isEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L168 | neighbors=[AntiVpnManager]
 - "antivpn_antivpnmanager_antivpnmanager_setenabled": ".setEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L172 | neighbors=[AntiVpnManager]
-- "antivpn_antivpnmanager_cidrrange_cidrrange": ".CidrRange()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L392 | neighbors=[CidrRange]
 
 ## Instructions
 

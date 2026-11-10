@@ -24,6 +24,7 @@ Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
 - "commit:repo:github.com/brdshado/BharatMC@9b760970d837650c353507390288da9b02f1c44f": "9b76097 fix: all staff/perk commands accept CommandSender - console can now run…" | kind=Commit | source=git | neighbors=[3110073 fix: team getBaseLimit uses cor…, core-split, a3d4290 Sync: SEO improvements and vari…] | lang=en
+- "commit:repo:github.com/brdshado/BharatMC@9e5f1111688e9d1895ad878141d6a81b9bfcce0b": "9e5f111 chore: update bmc ticketing/redis pointer and Graphify AST graph" | kind=Commit | source=git | neighbors=[BharatMC, 40efca3 chore(graph): update engram & b…, cf6ba04 chore: update bmc ticketing/red…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@a3d42904270724a2ab53fb1f632aab92f32f1bf5": "a3d4290 Sync: SEO improvements and various plugin updates" | kind=Commit | source=git | neighbors=[9b76097 fix: all staff/perk commands ac…, core-split, e43f462 Fix missing listener block for …] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@a60a90111a1c88d4d15e43f9b40edd0de94cd983": "a60a901 chore(submodule): update bmc reference for atomic plugin transaction" | kind=Commit | source=git | neighbors=[522d2ca chore(submodule): update bmc re…, BharatMC, d56d872 chore(submodule): update bmc re…] | lang=pt
 - "commit:repo:github.com/brdshado/BharatMC@a63b8c323f9e225902549e9d79f30d19e30bc400": "a63b8c3 chore(submodule): update bmc pointer to 7b58ea9e" | kind=Commit | source=git | neighbors=[5750c12 chore(submodule): update bmc po…, BharatMC, 184eb02 docs(rules): enforce continuous…] | lang=en
@@ -62,7 +63,6 @@ one-sentence description — no prose, no markdown fences.
 - "commit:repo:github.com/brdshado/BharatMC@cc5a5e79fb2ebc2f09607dc06fb7b0bb5ab2d5ce": "cc5a5e7 chore(submodule): update bmc pointer with CIDR+UA scanner fixes" | kind=Commit | source=git | neighbors=[aa3f427 chore(submodule): update bmc po…, BharatMC, 61ac0de chore(submodule): update bmc po…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@cf6ba04bc660996247063ada0b8a524353d5da67": "cf6ba04 chore: update bmc ticketing/redis fixes and Graphify knowledge graph" | kind=Commit | source=git | neighbors=[90d0c4d chore(submodule): update bmc su…, BharatMC, 9e5f111 chore: update bmc ticketing/red…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@cf927e41345ae9a075b01dfe568db0f9b226f4f9": "cf927e4 docs(rules): document separate VPS architecture for web/db vs proxy/gam…" | kind=Commit | source=git | neighbors=[BharatMC, 51b5c06 feat(social): bridge in-game /m…, f2bd984 fix(social): sync bmc submodule…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@cfe2dc1bb6f85c32c0800ac0bc32b3a56f1040b9": "cfe2dc1 chore: update bmc submodule to include cart and checkout fixes" | kind=Commit | source=git | neighbors=[347fb9e chore: update bmc submodule ref…, BharatMC, b404a0a chore: update bmc submodule wit…] | lang=en
 
 ## Instructions
 

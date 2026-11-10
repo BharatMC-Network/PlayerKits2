@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_modern1212protocoladapter_modern1212protocoladapter_getlevelchunkpacketid": ".getLevelChunkPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern1212ProtocolAdapter.java:L80 | neighbors=[Modern1212ProtocolAdapter]
 - "protocol_modern1212protocoladapter_modern1212protocoladapter_getmapdatapacketid": ".getMapDataPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern1212ProtocolAdapter.java:L141 | neighbors=[Modern1212ProtocolAdapter]
 - "protocol_modern1212protocoladapter_modern1212protocoladapter_getopenbookpacketid": ".getOpenBookPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern1212ProtocolAdapter.java:L56 | neighbors=[Modern1212ProtocolAdapter]
 - "protocol_modern1212protocoladapter_modern1212protocoladapter_getopenscreenpacketid": ".getOpenScreenPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern1212ProtocolAdapter.java:L50 | neighbors=[Modern1212ProtocolAdapter]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_preconfigprotocoladapter_preconfigprotocoladapter_getplayerabilitiespacketid": ".getPlayerAbilitiesPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L116 | neighbors=[PreConfigProtocolAdapter]
 - "protocol_preconfigprotocoladapter_preconfigprotocoladapter_getplayerpositionandlookpacketid": ".getPlayerPositionAndLookPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L196 | neighbors=[PreConfigProtocolAdapter]
 - "protocol_preconfigprotocoladapter_preconfigprotocoladapter_getspawnentitypacketid": ".getSpawnEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L385 | neighbors=[PreConfigProtocolAdapter]
-- "protocol_preconfigprotocoladapter_preconfigprotocoladapter_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L137 | neighbors=[PreConfigProtocolAdapter]
 
 ## Instructions
 

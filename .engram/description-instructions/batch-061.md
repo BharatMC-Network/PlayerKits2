@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_abstractprotocoladapter_abstractprotocoladapter_getchunkbatchfinishedpacketid": ".getChunkBatchFinishedPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L592 | neighbors=[AbstractProtocolAdapter, .createChunkBatchFinished()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getchunkbatchstartpacketid": ".getChunkBatchStartPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L584 | neighbors=[AbstractProtocolAdapter, .createChunkBatchStart()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_gethelditemslotpacketid": ".getHeldItemSlotPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L760 | neighbors=[AbstractProtocolAdapter, .createHeldItemSlot()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getjoingamepacketid": ".getJoinGamePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L82 | neighbors=[AbstractProtocolAdapter, .fallbackJoinGamePacketId()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "redis_socialredismanager_socialredismanager_buffersocialmessage": ".bufferSocialMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L75 | neighbors=[SocialRedisManager, .withConnection()]
 - "redis_socialredismanager_socialredismanager_ensureconsumergroupexists": ".ensureConsumerGroupExists()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L36 | neighbors=[SocialRedisManager, .withConnection()]
 - "redis_socialredismanager_socialredismanager_generatelinkcodedirect": ".generateLinkCodeDirect()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L156 | neighbors=[SocialRedisManager, .withConnection()]
-- "redis_socialredismanager_socialredismanager_isplayerwebonline": ".isPlayerWebOnline()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L106 | neighbors=[SocialRedisManager, .withConnection()]
 
 ## Instructions
 

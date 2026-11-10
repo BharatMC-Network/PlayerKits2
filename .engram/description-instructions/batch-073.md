@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_configmanager_configmanager_isconsoleadminaccess": ".isConsoleAdminAccess()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L553 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isdebugmode": ".isDebugMode()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L536 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isenablecommandexecution": ".isEnableCommandExecution()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L593 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isenableofflinehandling": ".isEnableOfflineHandling()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L597 | neighbors=[ConfigManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_settings_settings_preventselfclaims": ".preventSelfClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L20 | neighbors=[Settings]
 - "config_settings_settings_samevictimwindowmillis": ".sameVictimWindowMillis()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L17 | neighbors=[Settings]
 - "config_settings_settings_selfbountybroadcastcoords": ".selfBountyBroadcastCoords()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L36 | neighbors=[Settings]
-- "config_settings_settings_selfbountybroadcastintervalticks": ".selfBountyBroadcastIntervalTicks()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L37 | neighbors=[Settings]
 
 ## Instructions
 

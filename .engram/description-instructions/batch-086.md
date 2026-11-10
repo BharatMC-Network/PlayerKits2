@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "jobs_commandjob_commandjob_getsource": ".getSource()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L152 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_getstatus": ".getStatus()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L148 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_isforceexecute": ".isForceExecute()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L153 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_setmetadata": ".setMetadata()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L157 | neighbors=[CommandJob]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "kitsmanager": "KitsManager" | kind=code-symbol | neighbors=[PlayerKits2]
 - "kitsyncmanager": "KitSyncManager" | kind=code-symbol | neighbors=[BharatSync]
 - "lang_langmanager_langmanager_getallmessages": ".getAllMessages()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L137 | neighbors=[LangManager]
-- "lang_langmanager_langmanager_getlanguage": ".getLanguage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L93 | neighbors=[LangManager]
 
 ## Instructions
 

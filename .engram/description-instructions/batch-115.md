@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "versions_version_version_addclass": ".addClass()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L15 | neighbors=[Version]
 - "versions_version_version_addmethod": ".addMethod()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L19 | neighbors=[Version]
 - "versions_version_version_getclassref": ".getClassRef()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L23 | neighbors=[Version]
 - "versions_version_version_getmethodref": ".getMethodRef()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L27 | neighbors=[Version]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "clickaction": "ClickAction" | kind=code-symbol
 - "coinshopcategory": "CoinShopCategory" | kind=code-symbol
 - "coinshopitem": "CoinShopItem" | kind=code-symbol
-- "coinshopmanager": "CoinShopManager" | kind=code-symbol
 
 ## Instructions
 

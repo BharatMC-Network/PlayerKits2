@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_abstractprotocoladapter_abstractprotocoladapter_gettagsupdatepacketid": ".getTagsUpdatePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L62 | neighbors=[AbstractProtocolAdapter]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getuseentitypacketid": ".getUseEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L782 | neighbors=[AbstractProtocolAdapter]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getuseitempacketid": ".getUseItemPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L801 | neighbors=[AbstractProtocolAdapter]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_hasconfigurationphase": ".hasConfigurationPhase()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L37 | neighbors=[AbstractProtocolAdapter]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_config1202protocoladapter_config1202protocoladapter_getopenscreenpacketid": ".getOpenScreenPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1202ProtocolAdapter.java:L32 | neighbors=[Config1202ProtocolAdapter]
 - "protocol_config1202protocoladapter_config1202protocoladapter_getplayerabilitiespacketid": ".getPlayerAbilitiesPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1202ProtocolAdapter.java:L42 | neighbors=[Config1202ProtocolAdapter]
 - "protocol_config1202protocoladapter_config1202protocoladapter_getplayerpositionandlookpacketid": ".getPlayerPositionAndLookPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1202ProtocolAdapter.java:L62 | neighbors=[Config1202ProtocolAdapter]
-- "protocol_config1202protocoladapter_config1202protocoladapter_getspawnentitypacketid": ".getSpawnEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Config1202ProtocolAdapter.java:L102 | neighbors=[Config1202ProtocolAdapter]
 
 ## Instructions
 

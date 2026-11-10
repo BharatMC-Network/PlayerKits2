@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_debuglogger_debuglogger_coins": ".coins()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L159 | neighbors=[DebugLogger, .info(), .coinsDebug()]
 - "util_debuglogger_debuglogger_coinsdebug": ".coinsDebug()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L166 | neighbors=[DebugLogger, .coins(), .debug()]
 - "util_debuglogger_debuglogger_command": ".command()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L388 | neighbors=[DebugLogger, .info(), .commandDebug()]
 - "util_debuglogger_debuglogger_commanddebug": ".commandDebug()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L395 | neighbors=[DebugLogger, .command(), .debug()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "ajneb97_maincommand_maincommand_edit": ".edit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L382 | neighbors=[MainCommand, .onCommand()]
 - "ajneb97_maincommand_maincommand_getinventorycompletions": ".getInventoryCompletions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L506 | neighbors=[MainCommand, .onTabComplete()]
 - "ajneb97_maincommand_maincommand_getkitcompletions": ".getKitCompletions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L487 | neighbors=[MainCommand, .onTabComplete()]
-- "ajneb97_maincommand_maincommand_give": ".give()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L222 | neighbors=[MainCommand, .onCommand()]
 
 ## Instructions
 

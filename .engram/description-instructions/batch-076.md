@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "customchart": "CustomChart" | kind=code-symbol | neighbors=[MetricsBase]
 - "database_databasemanager_databasemanager_close": ".close()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L61 | neighbors=[DatabaseManager]
 - "database_databasemanager_databasemanager_isavailable": ".isAvailable()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L327 | neighbors=[DatabaseManager]
 - "database_databasemanager_databasemanager_setlogger": ".setLogger()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L30 | neighbors=[DatabaseManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "deploy_frontend_vps_nodessh": "{ NodeSSH }" | kind=code-symbol | source=deploy_frontend_vps.js:L1 | neighbors=[deploy_frontend_vps.js]
 - "deploy_frontend_vps_path": "path" | kind=code-symbol | source=deploy_frontend_vps.js:L2 | neighbors=[deploy_frontend_vps.js]
 - "deploy_vps_donations_deploy": "deploy()" | kind=code-symbol | source=deploy_vps_donations.js:L3 | neighbors=[deploy_vps_donations.js]
-- "deploy_vps_donations_nodessh": "{ NodeSSH }" | kind=code-symbol | source=deploy_vps_donations.js:L1 | neighbors=[deploy_vps_donations.js]
 
 ## Instructions
 

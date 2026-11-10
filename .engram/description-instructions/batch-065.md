@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "threadmanager": "ThreadManager" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync]
 - "trackingservice": "TrackingService" | kind=code-symbol | neighbors=[BmcBountyPlugin.java, BmcBountyPlugin]
 - "util_asyncsaver_asyncsaver_flushall": ".flushAll()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L39 | neighbors=[AsyncSaver, .saveNow()]
 - "util_asyncsaver_asyncsaver_schedulesave": ".scheduleSave()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L31 | neighbors=[AsyncSaver, .schedule()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_debuglogger_debuglogger_proxy": ".proxy()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L217 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_security": ".security()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L484 | neighbors=[DebugLogger, .warning()]
 - "util_debuglogger_debuglogger_serverdetection": ".serverDetection()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L210 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L499 | neighbors=[DebugLogger, .info()]
 
 ## Instructions
 

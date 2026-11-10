@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_kit_kit_getdisplayitemonetime": ".getDisplayItemOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L128 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_getdisplayitemonetimerequirements": ".getDisplayItemOneTimeRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L136 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_geterroractions": ".getErrorActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L120 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_isautoarmor": ".isAutoArmor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L96 | neighbors=[Kit, .setDefaults()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "pinata_pinatamanager_pinatamanager_injectreward": ".injectReward()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L447 | neighbors=[PinataManager, .processHit()]
 - "placeholder_bountyexpansion_bountyexpansion_rank": ".rank()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L73 | neighbors=[BountyExpansion, .onPlaceholderRequest()]
 - "placeholder_bountyexpansion_bountyexpansion_targetname": ".targetName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L85 | neighbors=[BountyExpansion, .onPlaceholderRequest()]
-- "placeholders_comprehensiveplaceholderexpansion_cacheddata": "CachedData" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1315 | neighbors=[ComprehensivePlaceholderExpansion.java, .CachedData()]
 
 ## Instructions
 

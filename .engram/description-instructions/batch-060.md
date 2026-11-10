@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "placeholders_comprehensiveplaceholderexpansion_cacheddata": "CachedData" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1315 | neighbors=[ComprehensivePlaceholderExpansion.java, .CachedData()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_extractvotepartyfield": ".extractVotePartyField()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L850 | neighbors=[ComprehensivePlaceholderExpansion, .getVotePartyStatus()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getcacheddata": ".getCachedData()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L735 | neighbors=[ComprehensivePlaceholderExpansion, .getCacheDuration()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_getplayerrank": ".getPlayerRank()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L692 | neighbors=[ComprehensivePlaceholderExpansion, .onRequest()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_createstartwaitingforlevelchunks": ".createStartWaitingForLevelChunks()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L573 | neighbors=[AbstractProtocolAdapter, .getChangeGameStatePacketId()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_fallbackjoingamepacketid": ".fallbackJoinGamePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L92 | neighbors=[AbstractProtocolAdapter, .getJoinGamePacketId()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getchangegamestatepacketid": ".getChangeGameStatePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L555 | neighbors=[AbstractProtocolAdapter, .createStartWaitingForLevelChunks()]
-- "protocol_abstractprotocoladapter_abstractprotocoladapter_getchunkbatchfinishedpacketid": ".getChunkBatchFinishedPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L592 | neighbors=[AbstractProtocolAdapter, .createChunkBatchFinished()]
 
 ## Instructions
 

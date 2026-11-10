@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "slimeworld": "SlimeWorld" | kind=code-symbol
 - "socialmanager": "SocialManager" | kind=code-symbol
 - "spamentry": "SpamEntry" | kind=code-symbol
 - "spectatedata": "SpectateData" | kind=code-symbol
