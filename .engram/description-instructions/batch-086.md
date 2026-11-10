@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "jobs_commandjob_commandjob_getplayeruuid": ".getPlayerUuid()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJob.java:L97 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_getserver": ".getServer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L145 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_getsource": ".getSource()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L152 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_getstatus": ".getStatus()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L148 | neighbors=[CommandJob]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "kititemtrimdata": "KitItemTrimData" | kind=code-symbol | neighbors=[KitItem]
 - "kitscanner": "KitScanner" | kind=code-symbol | neighbors=[KitSyncManager]
 - "kitsmanager": "KitsManager" | kind=code-symbol | neighbors=[PlayerKits2]
-- "kitsyncmanager": "KitSyncManager" | kind=code-symbol | neighbors=[BharatSync]
 
 ## Instructions
 

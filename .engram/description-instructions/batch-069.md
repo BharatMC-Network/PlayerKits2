@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "api_expansionplayerkits_expansionplayerkits_getidentifier": ".getIdentifier()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L31 | neighbors=[ExpansionPlayerKits]
 - "api_expansionplayerkits_expansionplayerkits_getversion": ".getVersion()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L36 | neighbors=[ExpansionPlayerKits]
 - "api_expansionplayerkits_expansionplayerkits_onplaceholderrequest": ".onPlaceholderRequest()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L41 | neighbors=[ExpansionPlayerKits]
 - "api_expansionplayerkits_expansionplayerkits_persist": ".persist()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L16 | neighbors=[ExpansionPlayerKits]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "broadcastmanager": "BroadcastManager" | kind=code-symbol | neighbors=[BharatSync]
 - "bukkittask": "BukkitTask" | kind=code-symbol | neighbors=[BukkitSchedulerImpl.java]
 - "check_vps_order75_check": "check()" | kind=code-symbol | source=check_vps_order75.js:L4 | neighbors=[check_vps_order75.js]
-- "check_vps_order75_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_vps_order75.js:L1 | neighbors=[check_vps_order75.js]
 
 ## Instructions
 

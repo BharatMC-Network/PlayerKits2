@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "placeholder_bountyexpansion_bountyexpansion_rank": ".rank()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L73 | neighbors=[BountyExpansion, .onPlaceholderRequest()]
 - "placeholder_bountyexpansion_bountyexpansion_targetname": ".targetName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L85 | neighbors=[BountyExpansion, .onPlaceholderRequest()]
 - "placeholders_comprehensiveplaceholderexpansion_cacheddata": "CachedData" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1315 | neighbors=[ComprehensivePlaceholderExpansion.java, .CachedData()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_extractvotepartyfield": ".extractVotePartyField()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L850 | neighbors=[ComprehensivePlaceholderExpansion, .getVotePartyStatus()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_createserverdata": ".createServerData()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L1081 | neighbors=[AbstractProtocolAdapter, .getServerDataPacketId()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_createsetcenterchunk": ".createSetCenterChunk()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L190 | neighbors=[AbstractProtocolAdapter, .writeVarInt()]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_createstartwaitingforlevelchunks": ".createStartWaitingForLevelChunks()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L573 | neighbors=[AbstractProtocolAdapter, .getChangeGameStatePacketId()]
-- "protocol_abstractprotocoladapter_abstractprotocoladapter_fallbackjoingamepacketid": ".fallbackJoinGamePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L92 | neighbors=[AbstractProtocolAdapter, .getJoinGamePacketId()]
 
 ## Instructions
 

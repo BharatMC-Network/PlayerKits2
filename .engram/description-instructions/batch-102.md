@@ -24,6 +24,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "redis_socialstreamconsumer_socialstreamconsumer_gettotalacked": ".getTotalAcked()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L284 | neighbors=[SocialStreamConsumer]
 - "redis_socialstreamconsumer_socialstreamconsumer_gettotalnonfoundation": ".getTotalNonFoundation()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L286 | neighbors=[SocialStreamConsumer]
 - "redis_socialstreamconsumer_socialstreamconsumer_gettotalparseerrors": ".getTotalParseErrors()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L285 | neighbors=[SocialStreamConsumer]
 - "redis_socialstreamconsumer_socialstreamconsumer_gettotalreceived": ".getTotalReceived()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L283 | neighbors=[SocialStreamConsumer]
@@ -63,7 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_core_rationale_382": "Load CSV rows from a stable, signature-verified snapshot." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L382 | neighbors=[_load_csv()]
 - "scripts_core_rationale_387": "Fitted index with cache identity covering fields and scorer version." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L387 | neighbors=[_get_bm25()]
 - "scripts_core_rationale_417": "Calibrated search returning results, index, and internal diagnostics." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L417 | neighbors=[_search_csv_detailed()]
-- "scripts_core_rationale_467": "Backward-compatible internal search tuple used by existing callers/tests." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L467 | neighbors=[_search_csv()]
 
 ## Instructions
 

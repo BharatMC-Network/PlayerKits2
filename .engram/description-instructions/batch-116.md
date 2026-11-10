@@ -24,6 +24,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "coinshopcategory": "CoinShopCategory" | kind=code-symbol
 - "coinshopitem": "CoinShopItem" | kind=code-symbol
 - "coinshopmanager": "CoinShopManager" | kind=code-symbol
 - "coinshopmessagelistener": "CoinShopMessageListener" | kind=code-symbol
@@ -63,7 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "headdatabaseapi": "HeadDatabaseAPI" | kind=code-symbol
 - "headhook": "HeadHook" | kind=code-symbol
 - "homeslot": "HomeSlot" | kind=code-symbol
-- "homesmanager": "HomesManager" | kind=code-symbol
 
 ## Instructions
 

@@ -23,6 +23,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commit:repo:github.com/brdshado/BharatMC@9a95d9f860c2d74e2c578a812523ffcd2dea2fee": "9a95d9f chore: update bmc submodule pointer to 4f971222" | kind=Commit | source=git | neighbors=[324e66f chore(rules): reinforce multi-r…, BharatMC, 4c4bf75 chore: update bmc submodule poi…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@9b37567ade5bab25f2e9280f4b86b576ed0f9544": "9b37567 docs(rules): strengthen no_jar_deploy with strict local artifact isolat…" | kind=Commit | source=git | neighbors=[38da94a chore(submodule): sync bmc poin…, BharatMC, f2bd984 fix(social): sync bmc submodule…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@9b760970d837650c353507390288da9b02f1c44f": "9b76097 fix: all staff/perk commands accept CommandSender - console can now run…" | kind=Commit | source=git | neighbors=[3110073 fix: team getBaseLimit uses cor…, core-split, a3d4290 Sync: SEO improvements and vari…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@9e5f1111688e9d1895ad878141d6a81b9bfcce0b": "9e5f111 chore: update bmc ticketing/redis pointer and Graphify AST graph" | kind=Commit | source=git | neighbors=[BharatMC, 40efca3 chore(graph): update engram & b…, cf6ba04 chore: update bmc ticketing/red…] | lang=en
@@ -62,7 +63,6 @@ one-sentence description — no prose, no markdown fences.
 - "commit:repo:github.com/brdshado/BharatMC@cb51ebd7d27bb34fc7f1e2be550600da3855ed72": "cb51ebd fix: update bmc submodule pointer for redis subscriber auth" | kind=Commit | source=git | neighbors=[BharatMC, de35608 fix: update bmc submodule point…, f0d45cb fix: update bmc submodule point…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@cc5505e63c908437eeda1fb50a6f320a0486b1d2": "cc5505e chore(submodule): bump bmc pointer to e5b2601e" | kind=Commit | source=git | neighbors=[BharatMC, 0656f0a chore(submodule): update bmc po…, fc5731f chore(submodule): bump bmc poin…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@cc5a5e79fb2ebc2f09607dc06fb7b0bb5ab2d5ce": "cc5a5e7 chore(submodule): update bmc pointer with CIDR+UA scanner fixes" | kind=Commit | source=git | neighbors=[aa3f427 chore(submodule): update bmc po…, BharatMC, 61ac0de chore(submodule): update bmc po…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@cf6ba04bc660996247063ada0b8a524353d5da67": "cf6ba04 chore: update bmc ticketing/redis fixes and Graphify knowledge graph" | kind=Commit | source=git | neighbors=[90d0c4d chore(submodule): update bmc su…, BharatMC, 9e5f111 chore: update bmc ticketing/red…] | lang=en
 
 ## Instructions
 

@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_settings_settings_samevictimwindowmillis": ".sameVictimWindowMillis()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L17 | neighbors=[Settings]
 - "config_settings_settings_selfbountybroadcastcoords": ".selfBountyBroadcastCoords()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L36 | neighbors=[Settings]
 - "config_settings_settings_selfbountybroadcastintervalticks": ".selfBountyBroadcastIntervalTicks()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L37 | neighbors=[Settings]
 - "config_settings_settings_selfbountybroadcastsound": ".selfBountyBroadcastSound()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L38 | neighbors=[Settings]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "configmigrator": "ConfigMigrator" | kind=code-symbol | neighbors=[ConfigManager]
 - "configs_configsmanager_configsmanager_configsmanager": ".ConfigsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L15 | neighbors=[ConfigsManager]
 - "configs_configsmanager_configsmanager_configure": ".configure()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L24 | neighbors=[ConfigsManager]
-- "configs_configsmanager_configsmanager_getinventoryconfigmanager": ".getInventoryConfigManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L50 | neighbors=[ConfigsManager]
 
 ## Instructions
 

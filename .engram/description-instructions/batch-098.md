@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "protocol_legacyprotocoladapter_legacyprotocoladapter_getplayerabilitiespacketid": ".getPlayerAbilitiesPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L36 | neighbors=[LegacyProtocolAdapter]
 - "protocol_legacyprotocoladapter_legacyprotocoladapter_getplayerpositionandlookpacketid": ".getPlayerPositionAndLookPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L56 | neighbors=[LegacyProtocolAdapter]
 - "protocol_legacyprotocoladapter_legacyprotocoladapter_getspawnentitypacketid": ".getSpawnEntityPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L83 | neighbors=[LegacyProtocolAdapter]
 - "protocol_legacyprotocoladapter_legacyprotocoladapter_getspawnpositionpacketid": ".getSpawnPositionPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/LegacyProtocolAdapter.java:L41 | neighbors=[LegacyProtocolAdapter]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_modern1212protocoladapter_modern1212protocoladapter_getconfirmteleportationpacketid": ".getConfirmTeleportationPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern1212ProtocolAdapter.java:L225 | neighbors=[Modern1212ProtocolAdapter]
 - "protocol_modern1212protocoladapter_modern1212protocoladapter_getentitymetadatapacketid": ".getEntityMetadataPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern1212ProtocolAdapter.java:L152 | neighbors=[Modern1212ProtocolAdapter]
 - "protocol_modern1212protocoladapter_modern1212protocoladapter_gethelditemslotpacketid": ".getHeldItemSlotPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern1212ProtocolAdapter.java:L175 | neighbors=[Modern1212ProtocolAdapter]
-- "protocol_modern1212protocoladapter_modern1212protocoladapter_getinitializeworldborderpacketid": ".getInitializeWorldBorderPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/Modern1212ProtocolAdapter.java:L165 | neighbors=[Modern1212ProtocolAdapter]
 
 ## Instructions
 

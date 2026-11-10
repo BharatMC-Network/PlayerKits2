@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "listeners_voteremindermanager_voteremindermanager_onplayerjoin": ".onPlayerJoin()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/VoteReminderManager.java:L20 | neighbors=[VoteReminderManager]
 - "listeners_voteremindermanager_voteremindermanager_triggerreminder": ".triggerReminder()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/VoteReminderManager.java:L42 | neighbors=[VoteReminderManager]
 - "listeners_voteremindermanager_voteremindermanager_voteremindermanager": ".VoteReminderManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/VoteReminderManager.java:L16 | neighbors=[VoteReminderManager]
 - "login_bharatlogin_bharatlogin_bharatlogin": ".BharatLogin()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L177 | neighbors=[BharatLogin]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_kitsmanager_kitsmanager_getkits": ".getKits()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L42 | neighbors=[KitsManager]
 - "managers_kitsmanager_kitsmanager_getplugin": ".getPlugin()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L34 | neighbors=[KitsManager]
 - "managers_kitsmanager_kitsmanager_kitsmanager": ".KitsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L30 | neighbors=[KitsManager]
-- "managers_kitsmanager_kitsmanager_setkits": ".setKits()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L46 | neighbors=[KitsManager]
 
 ## Instructions
 

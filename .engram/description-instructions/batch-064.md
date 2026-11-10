@@ -24,6 +24,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_core_data_quality_testaccessibilityguidance_test_native_and_web_target_sizes_remain_distinct": ".test_native_and_web_target_sizes_remain_distinct()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L82 | neighbors=[TestAccessibilityGuidance, read_rows()]
 - "tests_test_core_data_quality_testaccessibilityguidance_test_wcag_22_topics_have_explicit_rows_and_are_retrievable": ".test_wcag_22_topics_have_explicit_rows_and_are_retrievable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L58 | neighbors=[TestAccessibilityGuidance, read_rows()]
 - "tests_test_core_data_quality_testchartstypographyandicons_test_chart_risk_is_not_a_conformance_grade": ".test_chart_risk_is_not_a_conformance_grade()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L126 | neighbors=[TestChartsTypographyAndIcons, read_rows()]
 - "tests_test_core_data_quality_testchartstypographyandicons_test_icon_semantics_are_explicit_and_imports_are_concrete": ".test_icon_semantics_are_explicit_and_imports_are_concrete()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L158 | neighbors=[TestChartsTypographyAndIcons, read_rows()]
@@ -63,7 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_text_layout_resilience_testtextlayoutdatacontracts_setupclass": ".setUpClass()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L70 | neighbors=[TestTextLayoutDataContracts, read_rows()]
 - "tests_test_web_stack_freshness_testwebstackfreshness_test_active_rows_use_the_verified_current_applicability": ".test_active_rows_use_the_verified_current_applicability()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L60 | neighbors=[TestWebStackFreshness, _rows()]
 - "tests_test_web_stack_freshness_testwebstackfreshness_test_high_impact_rows_use_official_sources": ".test_high_impact_rows_use_official_sources()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L50 | neighbors=[TestWebStackFreshness, _rows()]
-- "tests_test_web_stack_freshness_testwebstackfreshness_test_stale_apis_are_not_recommended_by_active_rows": ".test_stale_apis_are_not_recommended_by_active_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L145 | neighbors=[TestWebStackFreshness, _rows()]
 
 ## Instructions
 

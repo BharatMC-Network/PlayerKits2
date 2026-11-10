@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "crypto_ecdhkeymanager_ecdhkeymanager_evictfromcache": ".evictFromCache()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L321 | neighbors=[ECDHKeyManager]
 - "crypto_ecdhkeymanager_encryptedmessage_encryptedmessage": ".EncryptedMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L385 | neighbors=[EncryptedMessage]
 - "customchart": "CustomChart" | kind=code-symbol | neighbors=[MetricsBase]
 - "database_databasemanager_databasemanager_close": ".close()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L61 | neighbors=[DatabaseManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "dependencymanager": "DependencyManager" | kind=code-symbol | neighbors=[PlayerKits2]
 - "deploy_frontend_vps_main": "main()" | kind=code-symbol | source=deploy_frontend_vps.js:L4 | neighbors=[deploy_frontend_vps.js]
 - "deploy_frontend_vps_nodessh": "{ NodeSSH }" | kind=code-symbol | source=deploy_frontend_vps.js:L1 | neighbors=[deploy_frontend_vps.js]
-- "deploy_frontend_vps_path": "path" | kind=code-symbol | source=deploy_frontend_vps.js:L2 | neighbors=[deploy_frontend_vps.js]
 
 ## Instructions
 

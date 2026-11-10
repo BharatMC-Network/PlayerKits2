@@ -23,6 +23,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commit:repo:github.com/brdshado/BharatMC@3dddfc8a83b23178447ae72f67af33fa4b437116": "3dddfc8 chore(submodule): update bmc reference to 0121fe35" | kind=Commit | source=git | neighbors=[BharatMC, ea058f9 chore(submodule): update bmc re…, f376b17 chore(submodule): update bmc re…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@3f741db58707e9ba28329b0b4a627104acc20d32": "3f741db docs(architecture): archive completed prisma migration and resilience r…" | kind=Commit | source=git | neighbors=[BharatMC, 6c91cda feat(ui): update bmc submodule …, d56d872 chore(submodule): update bmc re…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@3fa6ff17dbf2756ebe291509c1d478df0bda7d54": "3fa6ff1 feat(admin): update bmc with redeem code status and user tracking in or…" | kind=Commit | source=git | neighbors=[0d9e022 fix(payment-status): update bmc…, BharatMC, 49caf6b chore: update bmc submodule poi…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@402de98413c8bc2173b8cf9edf6c92aefe4ca40b": "402de98 chore(submodule): update bmc pointer with discord oauth sync and redis …" | kind=Commit | source=git | neighbors=[BharatMC, 7d7e6ea chore(submodule): sync bmc poin…, dbd84ba Update bmc submodule: currency …] | lang=en
@@ -62,7 +63,6 @@ one-sentence description — no prose, no markdown fences.
 - "commit:repo:github.com/brdshado/BharatMC@5c8c813c4d2aff8a66d15222165d9d821fb5b7f7": "5c8c813 fix: resolve lower-resolution horizontal scrolling and mobile toast ove…" | kind=Commit | source=git | neighbors=[464c847 feat: integrate blinkit-grade s…, BharatMC, aad2374 chore(submodules): update bmc a…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@5c99b0d6c8cd523e9418f57d54543334310b8189": "5c99b0d chore(submodule): update bmc pointer with v=t2 tag" | kind=Commit | source=git | neighbors=[371ca47 chore(submodule): update bmc po…, BharatMC, 4a2c580 chore(submodule): update bmc po…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@5da1835934bcb64ef4425378b812cda9becda54f": "5da1835 chore(submodule): update bmc pointer with chatbox height limit fix" | kind=Commit | source=git | neighbors=[51b5c06 feat(social): bridge in-game /m…, BharatMC, 5750c12 chore(submodule): update bmc po…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@5e6d5b02e6ade7d797ae40143ad2c5a608b0bebf": "5e6d5b0 chore(submodule): update bmc pointer with category and server og genera…" | kind=Commit | source=git | neighbors=[BharatMC, eebbc65 chore(submodule): update bmc po…, 67a8b02 chore(submodule): update bmc po…] | lang=en
 
 ## Instructions
 

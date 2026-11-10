@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "homesmanager": "HomesManager" | kind=code-symbol
 - "hooksmanager": "HooksManager" | kind=code-symbol
 - "hotbaritem": "HotbarItem" | kind=code-symbol
 - "hotbarmanager": "HotbarManager" | kind=code-symbol
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "namecolormanager": "NameColorManager" | kind=code-symbol
 - "newordermenu": "NewOrderMenu" | kind=code-symbol
 - "nickmanager": "NickManager" | kind=code-symbol
-- "nightvisionmanager": "NightVisionManager" | kind=code-symbol
 
 ## Instructions
 
