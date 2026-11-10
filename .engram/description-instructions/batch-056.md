@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "jobs_commandjobmanager_commandjobmanager_executeinstantcommandforplayer": ".executeInstantCommandForPlayer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L870 | neighbors=[CommandJobManager, .executeCommand()]
 - "jobs_commandjobmanager_commandjobmanager_extractvoteid": ".extractVoteId()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1219 | neighbors=[CommandJobManager, .buildSuccessMessageKey()]
 - "jobs_commandjobmanager_commandjobmanager_getonlineplayersdata": ".getOnlinePlayersData()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L934 | neighbors=[CommandJobManager, .fetchAndProcessJobs()]
 - "jobs_commandjobmanager_commandjobmanager_getqueuedjobscountforplayer": ".getQueuedJobsCountForPlayer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1001 | neighbors=[CommandJobManager, .getJob()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "login_bharatlogin_bharatlogin_onprelogin": ".onPreLogin()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L516 | neighbors=[BharatLogin, .doPreLogin()]
 - "login_bharatlogin_bharatlogin_onproxyping": ".onProxyPing()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1129 | neighbors=[BharatLogin, .debug()]
 - "login_bharatlogin_bharatlogin_publishimmediatedisconnect": ".publishImmediateDisconnect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2411 | neighbors=[BharatLogin, .debug()]
-- "login_bharatlogin_bharatlogin_queryashcon": ".queryAshcon()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L876 | neighbors=[BharatLogin, .fetchPremiumUUID()]
 
 ## Instructions
 

@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "api_socialapiclient_socialapiclient_sendfriendrequest": ".sendFriendRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L156 | neighbors=[SocialApiClient, .post()]
 - "api_socialapiclient_socialapiclient_sendmail": ".sendMail()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L126 | neighbors=[SocialApiClient, .post()]
 - "api_socialapiclient_socialapiclient_sendreport": ".sendReport()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L270 | neighbors=[SocialApiClient, .post()]
 - "api_socialapiclient_socialapiclient_unblockplayer": ".unblockPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L225 | neighbors=[SocialApiClient, .delete()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "command_authcommand_authcommand_handleforcechangeemail": ".handleForceChangeEmail()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L612 | neighbors=[AuthCommand, .execute()]
 - "command_authcommand_authcommand_handleforcedestroysession": ".handleForceDestroySession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L720 | neighbors=[AuthCommand, .execute()]
 - "command_authcommand_authcommand_handleforcehistory": ".handleForceHistory()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L733 | neighbors=[AuthCommand, .execute()]
-- "command_authcommand_authcommand_handleforcekick": ".handleForceKick()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L769 | neighbors=[AuthCommand, .execute()]
 
 ## Instructions
 

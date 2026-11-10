@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "inventory_itemkitinventory_itemkitinventory_setitem": ".setItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L51 | neighbors=[ItemKitInventory]
 - "inventory_itemkitinventory_itemkitinventory_setopeninventory": ".setOpenInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L59 | neighbors=[ItemKitInventory]
 - "inventory_itemkitinventory_itemkitinventory_setslots": ".setSlots()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L43 | neighbors=[ItemKitInventory]
 - "inventory_itemkitinventory_itemkitinventory_setslotsstring": ".setSlotsString()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/ItemKitInventory.java:L75 | neighbors=[ItemKitInventory]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititem_kititem_getnbt": ".getNbt()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L167 | neighbors=[KitItem]
 - "item_kititem_kititem_getoriginalitem": ".getOriginalItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L63 | neighbors=[KitItem]
 - "item_kititem_kititem_getpotiondata": ".getPotionData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L151 | neighbors=[KitItem]
-- "item_kititem_kititem_getpreviewslot": ".getPreviewSlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L270 | neighbors=[KitItem]
 
 ## Instructions
 

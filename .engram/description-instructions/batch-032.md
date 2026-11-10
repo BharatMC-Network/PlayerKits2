@@ -23,6 +23,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commit:repo:github.com/brdshado/BharatMC@61ac0de278f9d31958e94b1777348b085ce8ba56": "61ac0de chore(submodule): update bmc pointer with platform-aware OG image gener…" | kind=Commit | source=git | neighbors=[BharatMC, 0ec74bf chore(submodule): update bmc po…, cc5a5e7 chore(submodule): update bmc po…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@62850dd941ea1a462d13126912197aebc02cbc12": "62850dd style(topup): update submodule bmc with transparent badge pill and stor…" | kind=Commit | source=git | neighbors=[243643c chore: update bmc submodule poi…, BharatMC, c103a89 chore(BharatMC V5.0): automated…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@634f343df500b057fc1ceed3e71a561263c3d1fa": "634f343 ci(core): add automated GitHub Actions build and release workflow for B…" | kind=Commit | source=git | neighbors=[BharatMC, 756b8cd docs: add comprehensive documen…, d00c268 feat(core): fix Bedrock forms, …] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@6393c8c209e5875d22554f98f86e0ffbfd30b7b7": "6393c8c chore(submodule): update bmc pointer with social meta fix" | kind=Commit | source=git | neighbors=[BharatMC, aa3f427 chore(submodule): update bmc po…, b3564c2 chore(submodule): update bmc po…] | lang=en
@@ -62,7 +63,6 @@ one-sentence description — no prose, no markdown fences.
 - "commit:repo:github.com/brdshado/BharatMC@963a40aed84cf2361c02e70c2f1f00411523a219": "963a40a chore(submodule): bump Bharat-core with kit-linking and PlayerKits2 sto…" | kind=Commit | source=git | neighbors=[BharatMC, 29a7478 chore(submodule): bump Bharat-c…, 99270cb chore(submodule): update bmc su…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@99270cbbdb6e6131ad7696a37a8dea1e4b96157d": "99270cb chore(submodule): update bmc submodule to 5d53b1c6" | kind=Commit | source=git | neighbors=[BharatMC, 963a40a chore(submodule): bump Bharat-c…, aad2374 chore(submodules): update bmc a…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@9a95d9f860c2d74e2c578a812523ffcd2dea2fee": "9a95d9f chore: update bmc submodule pointer to 4f971222" | kind=Commit | source=git | neighbors=[324e66f chore(rules): reinforce multi-r…, BharatMC, 4c4bf75 chore: update bmc submodule poi…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@9b37567ade5bab25f2e9280f4b86b576ed0f9544": "9b37567 docs(rules): strengthen no_jar_deploy with strict local artifact isolat…" | kind=Commit | source=git | neighbors=[38da94a chore(submodule): sync bmc poin…, BharatMC, f2bd984 fix(social): sync bmc submodule…] | lang=en
 
 ## Instructions
 

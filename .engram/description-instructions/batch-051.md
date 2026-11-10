@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_databasemanager_databasemanager_addcontribution": ".addContribution()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L162 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_completecontract": ".completeContract()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L346 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_countclaims": ".countClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L219 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_countrecentkillerclaims": ".countRecentKillerClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L232 | neighbors=[DatabaseManager, .connection()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_redismanager_redismanager_setsession": ".setSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L309 | neighbors=[RedisManager, .execute()]
 - "database_redismanager_redismanager_validatesession": ".validateSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L376 | neighbors=[RedisManager, .getSessionData()]
 - "database_redismanager_serialize": "serialize()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L422 | neighbors=[RedisManager.java, .claimOwnership()]
-- "databaserepository": "DatabaseRepository" | kind=code-symbol | neighbors=[CoinFlipManager.java, CoinFlipManager]
 
 ## Instructions
 

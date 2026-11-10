@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_databasemanager_databasemanager_getallplayersbyip": ".getAllPlayersByIP()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1080 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_getaltnetworkbreakdown": ".getAltNetworkBreakdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1097 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_getawaitingthreads": ".getAwaitingThreads()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L135 | neighbors=[DatabaseManager, .checkPoolStarvation(), .getConnection()]
 - "database_databasemanager_databasemanager_getmaximumpoolsize": ".getMaximumPoolSize()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L128 | neighbors=[DatabaseManager, .checkPoolStarvation(), .getConnection()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_redismanager_redismanager_releaseownership": ".releaseOwnership()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L489 | neighbors=[RedisManager, .isClosed(), .withCommands()]
 - "database_redismanager_redismanager_removeplayerserver": ".removePlayerServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L641 | neighbors=[RedisManager, .execute(), .isClosed()]
 - "database_redismanager_redismanager_setplayerserver": ".setPlayerServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L602 | neighbors=[RedisManager, .execute(), .isClosed()]
-- "dependencies_metrics_advancedbarchart_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L554 | neighbors=[AdvancedBarChart, .appendField(), .build()]
 
 ## Instructions
 

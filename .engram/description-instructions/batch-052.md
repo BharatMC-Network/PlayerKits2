@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "databaserepository": "DatabaseRepository" | kind=code-symbol | neighbors=[CoinFlipManager.java, CoinFlipManager]
 - "datafolderconfigmanager": "DataFolderConfigManager" | kind=code-symbol | neighbors=[KitsConfigManager, PlayersConfigManager]
 - "dependencies_metrics_jsonobjectbuilder_appendnull": ".appendNull()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L737 | neighbors=[JsonObjectBuilder, .appendFieldUnescaped()]
 - "dependencies_metrics_metrics_appendservicedata": ".appendServiceData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L169 | neighbors=[Metrics, .appendField()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getfinishconfigurationpacketid": ".getFinishConfigurationPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L66 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getjoingamepacketid": ".getJoinGamePacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L73 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getopenscreenpacketid": ".getOpenScreenPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L80 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
-- "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_getplayerabilitiespacketid": ".getPlayerAbilitiesPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L87 | neighbors=[EmbeddedAuthPacketCodec, .getAdapter()]
 
 ## Instructions
 

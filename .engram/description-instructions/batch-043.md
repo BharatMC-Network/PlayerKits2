@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "servicelocator": "ServiceLocator" | kind=code-symbol | neighbors=[BMCVCommand.java, BharatSyncVelocity.java, BharatSyncVelocity]
 - "socialredismanager": "SocialRedisManager" | kind=code-symbol | neighbors=[SocialStreamConsumer, BharatMCSocial.java, BharatMCSocial]
 - "status_pluginstatus": "PluginStatus.java" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/status/PluginStatus.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, PluginStatus, e77f6ba Permanent backup of BharatMC V5…]
 - "sync_bharatsync_bharatsync_onenable": ".onEnable()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L73 | neighbors=[BharatSync, .registerServer(), .startScheduledTask()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_asyncsaver_savetask_schedule": ".schedule()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L59 | neighbors=[.scheduleSave(), SaveTask, .saveNow()]
 - "util_authutils_authutils_verifyjpremiumsha256": ".verifyJPremiumSHA256()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L108 | neighbors=[AuthUtils, .sha256(), .verifyPassword()]
 - "util_authutils_authutils_verifypassword": ".verifyPassword()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L83 | neighbors=[AuthUtils, .verifyJPremiumSHA256(), .verifyPasswordAsync()]
-- "util_cooldowns": "Cooldowns.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Cooldowns, 85d4ed9 Add Data Import/Export feature]
 
 ## Instructions
 

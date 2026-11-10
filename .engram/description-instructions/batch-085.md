@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititemfireworkdata_kititemfireworkdata_kititemfireworkdata": ".KitItemFireworkData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L11 | neighbors=[KitItemFireworkData]
 - "item_kititemfireworkdata_kititemfireworkdata_setfireworkpower": ".setFireworkPower()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L32 | neighbors=[KitItemFireworkData]
 - "item_kititemfireworkdata_kititemfireworkdata_setfireworkrocketeffects": ".setFireworkRocketEffects()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L20 | neighbors=[KitItemFireworkData]
 - "item_kititemfireworkdata_kititemfireworkdata_setfireworkstareffect": ".setFireworkStarEffect()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L26 | neighbors=[KitItemFireworkData]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "jobs_commandjob_commandjob_getpackagename": ".getPackageName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L149 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L144 | neighbors=[CommandJob]
 - "jobs_commandjob_commandjob_getplayeruuid": ".getPlayerUuid()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJob.java:L97 | neighbors=[CommandJob]
-- "jobs_commandjob_commandjob_getserver": ".getServer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJob.java:L145 | neighbors=[CommandJob]
 
 ## Instructions
 

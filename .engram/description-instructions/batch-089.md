@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_kitsmanager_kitsmanager_setplugin": ".setPlugin()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L38 | neighbors=[KitsManager]
 - "managers_mailmanager_mailmanager_clearinbox": ".clearInbox()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MailManager.java:L33 | neighbors=[MailManager]
 - "managers_mailmanager_mailmanager_getinbox": ".getInbox()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MailManager.java:L20 | neighbors=[MailManager]
 - "managers_mailmanager_mailmanager_mailmanager": ".MailManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MailManager.java:L15 | neighbors=[MailManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_redismanager_redismanager_handleincomingmessage": ".handleIncomingMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L120 | neighbors=[RedisManager]
 - "managers_redismanager_redismanager_redismanager": ".RedisManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L30 | neighbors=[RedisManager]
 - "managers_redismanager_redismanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L195 | neighbors=[RedisManager]
-- "managers_updatecheckermanager_updatecheckermanager_check": ".check()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/UpdateCheckerManager.java:L20 | neighbors=[UpdateCheckerManager]
 
 ## Instructions
 

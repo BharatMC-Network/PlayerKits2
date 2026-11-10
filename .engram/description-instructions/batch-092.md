@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_contract_contract_getexpiresat": ".getExpiresAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L29 | neighbors=[Contract]
 - "model_contract_contract_gethunterid": ".getHunterId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L25 | neighbors=[Contract]
 - "model_contract_contract_getid": ".getId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L24 | neighbors=[Contract]
 - "model_contract_contract_gettargetid": ".getTargetId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L26 | neighbors=[Contract]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_kit_kit_playerhaspermission": ".playerHasPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L184 | neighbors=[Kit]
 - "model_kit_kit_setallowplaceholdersonoriginalitems": ".setAllowPlaceholdersOnOriginalItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L180 | neighbors=[Kit]
 - "model_kit_kit_setautoarmor": ".setAutoArmor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L100 | neighbors=[Kit]
-- "model_kit_kit_setclaimactions": ".setClaimActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L116 | neighbors=[Kit]
 
 ## Instructions
 
