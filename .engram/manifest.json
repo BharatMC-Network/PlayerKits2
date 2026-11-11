@@ -6936,8 +6936,8 @@
     "hash": "6243060f570647f3af5726d774e591b0"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/PlayerCacheManager.java": {
-    "mtime": 1794022703852.4824,
-    "hash": "4ee0c14d9361be734137fa49c3aaa4d0"
+    "mtime": 1794419253872.1145,
+    "hash": "56f5a0eb2704426d056865ac09084ac4"
   },
   "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialEventEnvelope.java": {
     "mtime": 1790198191045.2505,
@@ -7664,8 +7664,8 @@
     "hash": "c8f9980e9e796e520182b32865e8500c"
   },
   "D:/BharatMC/BharatMC V5.0/scripts/sync_all_repos.ps1": {
-    "mtime": 1793300971634.855,
-    "hash": "f37f0916bef050974c70a8aef621f796"
+    "mtime": 1794418803014.8994,
+    "hash": "87bcfae33be64b1cb9e095d12cb0d5fe"
   },
   "D:/BharatMC/BharatMC V5.0/.agents/rules/admin_permissions.md": {
     "mtime": 1793046454014.7114,
@@ -7680,8 +7680,8 @@
     "hash": "a0e4d192b9e2e17256124dbfc8e24e6a"
   },
   "D:/BharatMC/BharatMC V5.0/.agents/rules/multi_repo_auto_push.md": {
-    "mtime": 1793650991417.8337,
-    "hash": "ef4a5d4b5c09f53b64b9859586926436"
+    "mtime": 1794418757335.394,
+    "hash": "8317e60816fb1ab9416d7311afc717de"
   },
   "D:/BharatMC/BharatMC V5.0/.agents/skills/ai-employees/SKILL.md": {
     "mtime": 1792537892978.8413,
@@ -17554,5 +17554,745 @@
   "D:/BharatMC/BharatMC V5.0/deploy_frontend_vps.js": {
     "mtime": 1794258516797.1047,
     "hash": "f715120a6ab341b604900c58ebc8d596"
+  },
+  "D:/BharatMC/BharatMC V5.0/Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/UnlinkCommand.java": {
+    "mtime": 1794172446482.6338,
+    "hash": "5448efc77904c0b01a1521bb5cc46385"
+  },
+  "D:/BharatMC/BharatMC V5.0/add_dedicated_category.js": {
+    "mtime": 1794093749899.0808,
+    "hash": "b917d7041adb505c3533c432b5471807"
+  },
+  "D:/BharatMC/BharatMC V5.0/annotate_guide.py": {
+    "mtime": 1794288978877.3503,
+    "hash": "ff7c5a8ae0b36d35f5dd38d1f0bc2513"
+  },
+  "D:/BharatMC/BharatMC V5.0/capture_guide.js": {
+    "mtime": 1794288830072.84,
+    "hash": "431d051a3045cd52f7a07f1741b45f42"
+  },
+  "D:/BharatMC/BharatMC V5.0/capture_guide.py": {
+    "mtime": 1794288868070.0825,
+    "hash": "621661ced64d38c4d2cdf731733c7b6e"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_account_rows.js": {
+    "mtime": 1794172409722.746,
+    "hash": "e8888c9a82c993cddbd9a97ab6f9a129"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_backend_config.js": {
+    "mtime": 1794087379296.7368,
+    "hash": "90364e5d61d724fdc14e97ec8af0e4bb"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_bundle.js": {
+    "mtime": 1794277564782.365,
+    "hash": "59529c3ebbd9af237da786a5ffc78d89"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_caddy.js": {
+    "mtime": 1794088927856.9888,
+    "hash": "90469126659b7c6ad17b98b50fa157e6"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_coupon_debug.py": {
+    "mtime": 1794277564898.8354,
+    "hash": "3780570450c3a9c9bc38d890cbf43bae"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_creator_status.js": {
+    "mtime": 1794170309804.7896,
+    "hash": "1722ff9533a87a5303a982d4ca81538d"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_frontend_bundle.js": {
+    "mtime": 1794089864874.4736,
+    "hash": "4c5de08441ace9bd4b952398c292f25d"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_frontend_port.js": {
+    "mtime": 1794089864951.3237,
+    "hash": "ddc464f9f149bb8c2d8e9544dc0d6798"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_guest_stats.js": {
+    "mtime": 1794170309868.2358,
+    "hash": "5fe6a1c375808f5327b3327a60974ff6"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_missing_usecallback.js": {
+    "mtime": 1794090743836.8247,
+    "hash": "47f035f293b7e0eae34d8e755c056777"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_pm2_port.js": {
+    "mtime": 1794087357377.1775,
+    "hash": "a6936d692e68b6e685e26e384e708dad"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_pools.js": {
+    "mtime": 1794092514941.9663,
+    "hash": "e057bc257c0c7648c0ec9b265b02a93c"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_prods.js": {
+    "mtime": 1794092515057.0786,
+    "hash": "e6bbe63c6a058a16792c527e385ef88e"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_recent_orders.js": {
+    "mtime": 1794151011283.506,
+    "hash": "047cd868f2f859a741acea08b8a9823b"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_servers.js": {
+    "mtime": 1794092515157.6843,
+    "hash": "4a8099137e2c60d8e9d8c5b785264fe0"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_vps_data.js": {
+    "mtime": 1794092515323.9128,
+    "hash": "fe9db6b605ae70565f7711d729cbf8f1"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_whois.js": {
+    "mtime": 1794149165486.0608,
+    "hash": "5ff4ef017a98551cd79558c387b25c27"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_zodi.js": {
+    "mtime": 1794087209358.5496,
+    "hash": "2d5a06c90d75f37a17a8e1efdbd8f610"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_zodi_days.js": {
+    "mtime": 1794087432311.0283,
+    "hash": "e419dced9420d162e174abdca6ca044a"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_zodi_stats.js": {
+    "mtime": 1794087414364.9507,
+    "hash": "a5adfdbdfb0163c78cf5111220c70766"
+  },
+  "D:/BharatMC/BharatMC V5.0/check_zodi_status.js": {
+    "mtime": 1794162587002.36,
+    "hash": "76a1cacbe8570f4a30c7e7b164c791db"
+  },
+  "D:/BharatMC/BharatMC V5.0/debug_dossier.js": {
+    "mtime": 1794087531110.4587,
+    "hash": "f1ec843da89d88c11867ce1c659d2bbe"
+  },
+  "D:/BharatMC/BharatMC V5.0/debug_layout.js": {
+    "mtime": 1794093530860.3267,
+    "hash": "36caaacdb01d78e1d0c5d03a34c5e04b"
+  },
+  "D:/BharatMC/BharatMC V5.0/debug_vps_service.js": {
+    "mtime": 1794087339296.769,
+    "hash": "416e65999f8e938cb841dd4f2569ff7c"
+  },
+  "D:/BharatMC/BharatMC V5.0/deploy_and_trigger_zodi.js": {
+    "mtime": 1794087262888.2832,
+    "hash": "ac301d166acdcaeac15f3281f2d3d8e6"
+  },
+  "D:/BharatMC/BharatMC V5.0/ensure_plugin_tables.js": {
+    "mtime": 1794169319380.603,
+    "hash": "0f5ee490a5896fb8c78f7693ceed9d29"
+  },
+  "D:/BharatMC/BharatMC V5.0/find_usecallback.js": {
+    "mtime": 1794090459077.5332,
+    "hash": "12ea40ebc61ee2ce9348b079b8166596"
+  },
+  "D:/BharatMC/BharatMC V5.0/fix_postgres_permissions.js": {
+    "mtime": 1794299443687.254,
+    "hash": "51ce4b0b2b5f3545ff5689eb2826f503"
+  },
+  "D:/BharatMC/BharatMC V5.0/generate_backend_vps.js": {
+    "mtime": 1794087559763.3496,
+    "hash": "1e50be5e68c0a2c7baef4ac49f3859d9"
+  },
+  "D:/BharatMC/BharatMC V5.0/get_server_configs.js": {
+    "mtime": 1794327773953.2424,
+    "hash": "2fb7805e2a897ecf4f7db39f84be899f"
+  },
+  "D:/BharatMC/BharatMC V5.0/inspect_accounts.js": {
+    "mtime": 1794172395980.1338,
+    "hash": "8402db2e81b34e832498d08e52d06e6b"
+  },
+  "D:/BharatMC/BharatMC V5.0/patch_checkout.js": {
+    "mtime": 1794152242977.864,
+    "hash": "2caa1759f37f3a8e08f22a210442ebcc"
+  },
+  "D:/BharatMC/BharatMC V5.0/patch_checkout_lines.js": {
+    "mtime": 1794152243063.9722,
+    "hash": "f9d529750d185043bceb8ded66e260a3"
+  },
+  "D:/BharatMC/BharatMC V5.0/patch_checkout_wallet_ui.js": {
+    "mtime": 1794163005212.459,
+    "hash": "00a4984897b5b5dcd73d0b62fcbaea4e"
+  },
+  "D:/BharatMC/BharatMC V5.0/patch_order_controller.js": {
+    "mtime": 1794162116531.9175,
+    "hash": "6cf750e2d55c98409700a6fb8e7c5e07"
+  },
+  "D:/BharatMC/BharatMC V5.0/patch_order_wallet_security.js": {
+    "mtime": 1794163595136.7385,
+    "hash": "6896181f6e6b1b027360689cf1b44840"
+  },
+  "D:/BharatMC/BharatMC V5.0/patch_server.js": {
+    "mtime": 1794152243133.0352,
+    "hash": "902f79c17036b9e11a0b9ccdcd09fb15"
+  },
+  "D:/BharatMC/BharatMC V5.0/query_vps_db.js": {
+    "mtime": 1794277657238.1277,
+    "hash": "12c5f492f8bc28322826905cd3f68a9c"
+  },
+  "D:/BharatMC/BharatMC V5.0/query_zodi_db.js": {
+    "mtime": 1794161677014.931,
+    "hash": "ae2ab8e5ea0023114eb4b960854006a0"
+  },
+  "D:/BharatMC/BharatMC V5.0/real_annotate.py": {
+    "mtime": 1794290736334.095,
+    "hash": "fc3ca5426b89a352da71e91210356cd3"
+  },
+  "D:/BharatMC/BharatMC V5.0/refresh_zodi_offer.js": {
+    "mtime": 1794092648466.8066,
+    "hash": "a2f845cc9fd7cd069df51ff6ebc527e9"
+  },
+  "D:/BharatMC/BharatMC V5.0/reset_dossier.js": {
+    "mtime": 1794092648531.8425,
+    "hash": "c0d33d1a6437155ad4803fcb07cd18e5"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_check_127_128.js": {
+    "mtime": 1794411872212.7932,
+    "hash": "4447e88c48ab80913ded9f8c5d01c7ac"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_check_all_prepaid.js": {
+    "mtime": 1794411897567.0984,
+    "hash": "6ca02bb2a216f69c66ba23d33c8f76cf"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_check_giftcards.js": {
+    "mtime": 1794411669103.5554,
+    "hash": "cc13503f9d872c2e55a78328ae365aea"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_check_receipts.js": {
+    "mtime": 1794318054416.2896,
+    "hash": "4da9927343ac6f095b3b95cc08fde1a7"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_check_tables.js": {
+    "mtime": 1794318054453.8618,
+    "hash": "2704c88ded8b89e03e165334fdbfb186"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/dump_products.py": {
+    "mtime": 1794273323606.705,
+    "hash": "5c237aee218177d6c27186eb0504d58e"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/generate_svg.js": {
+    "mtime": 1794268576237.3484,
+    "hash": "b3c24ffacb82bee968f8946ca8144958"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/update_caddy.py": {
+    "mtime": 1794271372759.348,
+    "hash": "96be54f3b4a3b01641ab8b26a34f266b"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_test_vps_decrypt.js": {
+    "mtime": 1794412002114.8328,
+    "hash": "6856dfa38fb92148ccd64ec812c13cf7"
+  },
+  "D:/BharatMC/BharatMC V5.0/test_api_host.js": {
+    "mtime": 1794089019271.8486,
+    "hash": "c7943dcf4ffd23669369fd6db9dd11b7"
+  },
+  "D:/BharatMC/BharatMC V5.0/test_api_route.js": {
+    "mtime": 1794089019719.9753,
+    "hash": "02a469cdeb6a04ec11c1ad2f18eb118d"
+  },
+  "D:/BharatMC/BharatMC V5.0/test_lot_insert.js": {
+    "mtime": 1794299496830.8347,
+    "hash": "7014701d33320f7a2597396ef11530be"
+  },
+  "D:/BharatMC/BharatMC V5.0/test_vps_sharp.js": {
+    "mtime": 1794269541291.5369,
+    "hash": "155076f567b7e9d80743300f847c3999"
+  },
+  "D:/BharatMC/BharatMC V5.0/trigger_live_zodi.js": {
+    "mtime": 1794087397827.6301,
+    "hash": "773400706a8d91aabaee8bd7c6a91179"
+  },
+  "D:/BharatMC/BharatMC V5.0/update_admin_nav.js": {
+    "mtime": 1794092907464.087,
+    "hash": "328df97fab0936cc1a7dae510a9c9ed0"
+  },
+  "D:/BharatMC/BharatMC V5.0/update_app_routes.js": {
+    "mtime": 1794092907555.4211,
+    "hash": "9669fe94a0ccfadb9e336c8a3c2c15a3"
+  },
+  "D:/BharatMC/BharatMC V5.0/update_coupon_flag.js": {
+    "mtime": 1794277619976.653,
+    "hash": "26c6a8c730097e8c40defb56f2e22b9c"
+  },
+  "D:/BharatMC/BharatMC V5.0/openspec/changes/personalized-monetization-engine/proposal.md": {
+    "mtime": 1794079619932.4744,
+    "hash": "b4416c91d568252e079b873286a8400b"
+  },
+  "D:/BharatMC/BharatMC V5.0/openspec/changes/personalized-monetization-engine/tasks.md": {
+    "mtime": 1794079628296.8623,
+    "hash": "94a8fb0330d9d8175a8e21450f4e51c3"
+  },
+  "D:/BharatMC/BharatMC V5.0/diamond_test.png": {
+    "mtime": 1794260289974.8928,
+    "hash": "c420ecaab09078b1519cb5b327671fdd"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/cobweb.png": {
+    "mtime": 1794268518393.9678,
+    "hash": "a20772d367fe810959d2dbf19ae09137"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/cooked_beef.png": {
+    "mtime": 1794268518611.025,
+    "hash": "2c63ef585d850b72912d68f13242caf9"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/diamond_axe.png": {
+    "mtime": 1794268516383.4766,
+    "hash": "3e6dc5f689abe7b9015414b4cc381f3a"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/diamond_block.png": {
+    "mtime": 1794268519066.196,
+    "hash": "c420ecaab09078b1519cb5b327671fdd"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/diamond_boots.png": {
+    "mtime": 1794268517033.2449,
+    "hash": "b3911b03f6181b480e21fee84ea02dff"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/diamond_chestplate.png": {
+    "mtime": 1794268517493.4976,
+    "hash": "ab7303e4888fae88edc55554c2ba01ab"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/diamond_helmet.png": {
+    "mtime": 1794268517717.35,
+    "hash": "b0ab508f83966fb672d450b88cfb6291"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/diamond_leggings.png": {
+    "mtime": 1794268517249.79,
+    "hash": "cc8151f027ffc1b1c0d9e5103e68e527"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/diamond_pickaxe.png": {
+    "mtime": 1794268516603.7124,
+    "hash": "7f7ce521fc44c518996fb168d4015fe0"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/diamond_shovel.png": {
+    "mtime": 1794268516175.432,
+    "hash": "e2a9dffc36a28f61944795d8d39d69d0"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/diamond_sword.png": {
+    "mtime": 1794268516815.6501,
+    "hash": "5dcee3491cbd59b101395e9be99a916d"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/elite_rank_composite.svg": {
+    "mtime": 1794268561321.4956,
+    "hash": "51342013b0b57b7a04aa3f9b9161650b"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/emblem.png": {
+    "mtime": 1794268515194.7502,
+    "hash": "78e48a0a8b0ee4adaa432f4110dfc1a0"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/emerald_block.png": {
+    "mtime": 1794268519288.02,
+    "hash": "290fd8e993b04e517a6924d770886d45"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/experience_bottle.png": {
+    "mtime": 1794268518839.254,
+    "hash": "f9a302186866d763d4d036db6d3e062d"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/golden_carrot.png": {
+    "mtime": 1794268518169.962,
+    "hash": "d2cc746eea4f261cd404c550aad0e57d"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/shield.png": {
+    "mtime": 1794268515948.889,
+    "hash": "c68c26e1f0d0f5c18f323544472c5b43"
+  },
+  "D:/BharatMC/BharatMC V5.0/scratch_og/totem_of_undying.png": {
+    "mtime": 1794268517948.8672,
+    "hash": "602d411758da1d391fdddd45c54e4730"
+  },
+  "D:/BharatMC/BharatMC V5.0/shield_test.png": {
+    "mtime": 1794260295494.805,
+    "hash": "c68c26e1f0d0f5c18f323544472c5b43"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_000.jpg": {
+    "mtime": 1794151726484.194,
+    "hash": "d3a2f42693013ecbdf5ad21ceb86d3ca"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_001.jpg": {
+    "mtime": 1794151726503.4531,
+    "hash": "0096a6c11807f10f05b6e8ed4f87a30f"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_002.jpg": {
+    "mtime": 1794151726518.9792,
+    "hash": "f2439f8e3d5d992c6554b8101fb84e8b"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_003.jpg": {
+    "mtime": 1794151726539.7524,
+    "hash": "bc0a94e6d4f0c7b20289fae8b1d13939"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_004.jpg": {
+    "mtime": 1794151726549.337,
+    "hash": "029506cdec42382ed16c0d285f3b55ae"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_005.jpg": {
+    "mtime": 1794151726563.4568,
+    "hash": "b9b0051ae3c3eb626ea506a153f89ed5"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_006.jpg": {
+    "mtime": 1794151726574.476,
+    "hash": "705147abb8a5e5b18215938b8fdbf65a"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_007.jpg": {
+    "mtime": 1794151726587.5144,
+    "hash": "d2f2194413c8e927f1faefc98e0e52df"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_008.jpg": {
+    "mtime": 1794151726598.4758,
+    "hash": "273a73a6146bbd3482eeb09e0fbf67ad"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_009.jpg": {
+    "mtime": 1794151726615.3215,
+    "hash": "7685c70ea5abbcab5112754ebbab56b2"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_010.jpg": {
+    "mtime": 1794151726625.869,
+    "hash": "0b0f02c76ef7f64cf40fd30346dc6694"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_011.jpg": {
+    "mtime": 1794151726636.9087,
+    "hash": "b2927792e195680d4fa6fb6a83a1cd4e"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_012.jpg": {
+    "mtime": 1794151726650.925,
+    "hash": "2b228397f558f3d20604eaf1802285c3"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_013.jpg": {
+    "mtime": 1794151726668.3357,
+    "hash": "40391e84155cd71318f0f6f71b245e24"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_014.jpg": {
+    "mtime": 1794151726687.2937,
+    "hash": "928fef24e3f204eab01ab8e9fe14c331"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_015.jpg": {
+    "mtime": 1794151726707.3303,
+    "hash": "f83ca96ad27fde878e0632b28582f470"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_016.jpg": {
+    "mtime": 1794151726722.8677,
+    "hash": "cd5d0ed283e7098a968066ac6b2bce6a"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_017.jpg": {
+    "mtime": 1794151726749.9243,
+    "hash": "ffa64493960fbf9b63e5d89011c47d4b"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_018.jpg": {
+    "mtime": 1794151726775.478,
+    "hash": "3c716144dec31daaf36954249cc90479"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_019.jpg": {
+    "mtime": 1794151726792.1128,
+    "hash": "b2bd15ab3a9e2dee727bc19009586fed"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_020.jpg": {
+    "mtime": 1794151726804.6873,
+    "hash": "ecc89e928f994cc48b9157f3c23dad21"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_021.jpg": {
+    "mtime": 1794151726828.6145,
+    "hash": "ac748f4f7452d681f3b6f08c3e1393e7"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_022.jpg": {
+    "mtime": 1794151726842.2498,
+    "hash": "cac016f03cef3342aaca3484ba86229f"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_023.jpg": {
+    "mtime": 1794151726854.7612,
+    "hash": "7627464b0c39e29ac41c3af5ab56b1c9"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_024.jpg": {
+    "mtime": 1794151726867.2915,
+    "hash": "dbc37d0a75acea84c1797ddac967a328"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_025.jpg": {
+    "mtime": 1794151726884.385,
+    "hash": "1af7a2ab9db92e3c08f77bdd313bd408"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_026.jpg": {
+    "mtime": 1794151726898.4297,
+    "hash": "b65f8753d3cb510c2ad6699dada6a8b0"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_027.jpg": {
+    "mtime": 1794151726909.8523,
+    "hash": "eddaee430529898ad74c1083f44d9bcb"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_028.jpg": {
+    "mtime": 1794151726918.3606,
+    "hash": "00151e91d1c38492da4880c9b796066b"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_029.jpg": {
+    "mtime": 1794151726928.943,
+    "hash": "1501d6db4e4d27ecc3b18f2859fe51c7"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_030.jpg": {
+    "mtime": 1794151726943.302,
+    "hash": "d57a2c884b69aa88919368ee2a1f6390"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_031.jpg": {
+    "mtime": 1794151726960.416,
+    "hash": "27f9c4fb4ea797911b1f89887341c80f"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_032.jpg": {
+    "mtime": 1794151726971.6604,
+    "hash": "6a06bc3a7a98c16c76b76778a411a5c3"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_033.jpg": {
+    "mtime": 1794151726984.298,
+    "hash": "7719d3e6fe2644373029e6cc27e5a334"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_034.jpg": {
+    "mtime": 1794151726995.8696,
+    "hash": "84fdfc2d65ff51fa781e4ea24cbf67f5"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_035.jpg": {
+    "mtime": 1794151727012.5115,
+    "hash": "74507151aa7fa2a99a63f158cf226b15"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_036.jpg": {
+    "mtime": 1794151727029.8713,
+    "hash": "ab923f2a2ad19bc8073593afd2b78bee"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_037.jpg": {
+    "mtime": 1794151727046.1003,
+    "hash": "0aada11f9e14c8bc8563c6f8b6851db8"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_038.jpg": {
+    "mtime": 1794151727060.64,
+    "hash": "96f2ee02a87510911ed0b6b8165a2d5b"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_039.jpg": {
+    "mtime": 1794151727077.327,
+    "hash": "1d2f2ea788e93547c16e0d5b0105ced8"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_040.jpg": {
+    "mtime": 1794151727090.6284,
+    "hash": "aba2c4b277b9040011f85c7c581f103f"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_041.jpg": {
+    "mtime": 1794151727104.6545,
+    "hash": "8d196df953dab479ee7aae3e0b6460c2"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_042.jpg": {
+    "mtime": 1794151727122.4849,
+    "hash": "b778618acd0ce4cb3151c4b99b2c2969"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_043.jpg": {
+    "mtime": 1794151727135.1064,
+    "hash": "060231d572608bcaae4ecc1cc1ef1b6c"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_044.jpg": {
+    "mtime": 1794151727148.8044,
+    "hash": "c1be8f45bbef3764928969af37f0a6f0"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_045.jpg": {
+    "mtime": 1794151727159.3235,
+    "hash": "1662ff27c4022c6032852cad40f9ed82"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_046.jpg": {
+    "mtime": 1794151727171.4995,
+    "hash": "e3fac18f9c7f23b892a9cbd1dcc0b118"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_047.jpg": {
+    "mtime": 1794151727186.2573,
+    "hash": "952729640d56de4c6b9d8bd63019d709"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_048.jpg": {
+    "mtime": 1794151727198.3108,
+    "hash": "60c8aa8f83e64eb27f07e79058d2bba4"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_049.jpg": {
+    "mtime": 1794151727210.7883,
+    "hash": "d415e1a8a609e36cd8fbbfbe562538f0"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_050.jpg": {
+    "mtime": 1794151727223.9636,
+    "hash": "1a618fbd6139e80eb9b08b11dbd57ffd"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_051.jpg": {
+    "mtime": 1794151727241.011,
+    "hash": "b947dd96c121207ef69316e2205a6d14"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_052.jpg": {
+    "mtime": 1794151727254.6968,
+    "hash": "937a24f030fe3c61928ab7e5dc76fdfa"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_053.jpg": {
+    "mtime": 1794151727264.7188,
+    "hash": "5ec7fe9904594273eacd8fb3ed00f7d5"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_054.jpg": {
+    "mtime": 1794151727275.7566,
+    "hash": "ab46347229a8ad7be061fae1e01ecb85"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_055.jpg": {
+    "mtime": 1794151727286.9019,
+    "hash": "3a8a1ae31a300e35c8b1dd5dbd7db577"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_056.jpg": {
+    "mtime": 1794151727297.9224,
+    "hash": "ddbed206fee397a3deea415b42cb1660"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_057.jpg": {
+    "mtime": 1794151727307.9448,
+    "hash": "b13f194439b206eafa0373cad332d70b"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_058.jpg": {
+    "mtime": 1794151727321.47,
+    "hash": "ca0b9d60436a7224a1c019488e7488c4"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_059.jpg": {
+    "mtime": 1794151727332.2048,
+    "hash": "53e072a2d9bfda2767ea8a0b2e03f6b9"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_060.jpg": {
+    "mtime": 1794151727347.2344,
+    "hash": "54d10ca56a3268055d28ade2f5075dc0"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_061.jpg": {
+    "mtime": 1794151727360.7026,
+    "hash": "8d7160212551531456086d98a8351aa2"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_062.jpg": {
+    "mtime": 1794151727370.7263,
+    "hash": "a410f5250137d7c5c3bfc5e3e23b9c55"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_063.jpg": {
+    "mtime": 1794151727388.8674,
+    "hash": "36bde16ab931fcafd22d9591085f51dd"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_064.jpg": {
+    "mtime": 1794151727404.775,
+    "hash": "ac7d43207bfbefe832a8ce24cba44400"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_065.jpg": {
+    "mtime": 1794151727416.3418,
+    "hash": "5f4a09d793ddd6f6aea2e8a8a6922b17"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_066.jpg": {
+    "mtime": 1794151727428.8818,
+    "hash": "4340baed9047aa24f2b2c35861e4416a"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_067.jpg": {
+    "mtime": 1794151727444.471,
+    "hash": "f0ffee6e88a8b5000b72fcaf2db445b3"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_068.jpg": {
+    "mtime": 1794151727454.4878,
+    "hash": "6bdff931547d3555a0b52176408119b6"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_069.jpg": {
+    "mtime": 1794151727466.2466,
+    "hash": "b3f6391406091316f5de73c71b4c832c"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_070.jpg": {
+    "mtime": 1794151727481.1748,
+    "hash": "0decdb0efb3312ea0f830aa6d760bd72"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_071.jpg": {
+    "mtime": 1794151727492.3103,
+    "hash": "136f2f3d21f8333b3ca352d0d895bbc3"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_072.jpg": {
+    "mtime": 1794151727508.3489,
+    "hash": "f39462f3ee648a8bb04ad19450e173a9"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_073.jpg": {
+    "mtime": 1794151727526.947,
+    "hash": "0fc8b281aeaa8570af734b534e20c563"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_074.jpg": {
+    "mtime": 1794151727540.5564,
+    "hash": "a36d8de1805a97a8984e16357aecfab1"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_075.jpg": {
+    "mtime": 1794151727555.0706,
+    "hash": "3d42165de88b3ffa48e00216b1781fef"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_076.jpg": {
+    "mtime": 1794151727574.4575,
+    "hash": "c9447aeb07d2227044371996e5202e45"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_077.jpg": {
+    "mtime": 1794151727590.5557,
+    "hash": "0da7a0c3ae81366a2027eee0a93516c7"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_078.jpg": {
+    "mtime": 1794151727606.1477,
+    "hash": "87881fec24dcdc49f764422aeea38383"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_079.jpg": {
+    "mtime": 1794151727620.7324,
+    "hash": "5dbef9aef667c5895f9bc28a98329b28"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_080.jpg": {
+    "mtime": 1794151727638.3784,
+    "hash": "0d5435b35a6f227b3597e113df55bcdb"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_081.jpg": {
+    "mtime": 1794151727653.5862,
+    "hash": "df4553122c0699078697c69a6ce2b02d"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_082.jpg": {
+    "mtime": 1794151727667.115,
+    "hash": "214fa4e01d12912a3b12292cb51da238"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_083.jpg": {
+    "mtime": 1794151727680.7114,
+    "hash": "77342a6823e1c792d83bd952accf72f4"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_084.jpg": {
+    "mtime": 1794151727699.3267,
+    "hash": "d4be2a4c2e093afde7bd97142252a384"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_085.jpg": {
+    "mtime": 1794151727712.2014,
+    "hash": "65e5892ceb63125a0147addfb826f9e2"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_086.jpg": {
+    "mtime": 1794151727726.3,
+    "hash": "5c69a3378b565fe2e8487c49dbcb76b6"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_087.jpg": {
+    "mtime": 1794151727741.6064,
+    "hash": "a0c322aa1edd53ef3c78fa6a2bed9501"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_088.jpg": {
+    "mtime": 1794151727756.1392,
+    "hash": "d5f9edf0278e9b35d4a6fdcf8df374c3"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_089.jpg": {
+    "mtime": 1794151727769.1636,
+    "hash": "cee8bc491ec7ae85737c81728b7cc1af"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_090.jpg": {
+    "mtime": 1794151727784.5842,
+    "hash": "b1713da61f9b739a20e211d260bcc9ed"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_091.jpg": {
+    "mtime": 1794151727802.2024,
+    "hash": "b8c0ad8e1ec1ce661306cf3122ff4e2d"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_092.jpg": {
+    "mtime": 1794151727814.7131,
+    "hash": "d1ea8a72b6b7800976086a0a598f68ca"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_093.jpg": {
+    "mtime": 1794151727834.676,
+    "hash": "472757a360a42bc9fa301798e663f91e"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_094.jpg": {
+    "mtime": 1794151727853.746,
+    "hash": "1d293c4e40e89ff4d2d88a97ff434a1e"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_095.jpg": {
+    "mtime": 1794151727866.2876,
+    "hash": "8ec1abab19fbbb722782717c04a8506e"
+  },
+  "D:/BharatMC/BharatMC V5.0/video_frames/frame_096.jpg": {
+    "mtime": 1794151727878.7993,
+    "hash": "2abd1829cde8be2950af92fa4eab03d5"
+  },
+  "D:/BharatMC/BharatMC V5.0/yt_thumb.jpg": {
+    "mtime": 1794151639640.7168,
+    "hash": "e3f746882533e001c09f1ab011aa0203"
+  },
+  "D:/BharatMC/BharatMC V5.0/short_video.mp4.webm": {
+    "mtime": 1794151681827.0422,
+    "hash": "c926b54fc0083e4ed295ce6f31e66781"
   }
 }
