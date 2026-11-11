@@ -21,9 +21,9 @@ In BharatMC, developers and AI agents must NEVER conflate real fiat money with i
 ### B. Store Commission Tiers (Tier 1, Tier 2, Tier 3)
 - **Basis**: **100% Automated by Store Order Volume** (verified completed orders).
 - **Authority**: Untouchable by Media Managers (they cannot manually alter commission percentages). Global rates/caps are configurable by Super Admins.
-  - **Tier 1 (Orders 1 – 50)**: 5% Commission (Cap: 500 BMC / ₹50 INR) | 5% Buyer Discount (Cap: ₹50 INR off).
-  - **Tier 2 (Orders 51 – 100)**: 7% Commission (Cap: 700 BMC / ₹70 INR) | 7% Buyer Discount (Cap: ₹70 INR off).
-  - **Tier 3 (Orders 101+)**: 10% Commission (Cap: 1,000 BMC / ₹100 INR) | 10% Buyer Discount (Cap: ₹100 INR off).
+  - **Tier 1 (Orders 1 – 50)**: 5% Commission | 5% Buyer Discount.
+  - **Tier 2 (Orders 51 – 100)**: 7% Commission | 7% Buyer Discount.
+  - **Tier 3 (Orders 101+)**: 10% Commission | 10% Buyer Discount.
 
 ---
 

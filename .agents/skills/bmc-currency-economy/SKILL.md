@@ -26,9 +26,9 @@ This skill enforces strict boundaries between real-world fiat money (INR/USD) an
 ## 2. Progressive Creator Tiers, Coin Caps & Fiat Discount Caps
 
 ```
-Orders 1 – 50:    5% Commission (Cap: 500 BMC)   |  5% Discount (Cap: ₹50 INR)
-Orders 51 – 100:  7% Commission (Cap: 700 BMC)   |  7% Discount (Cap: ₹70 INR)
-Orders 101+:     10% Commission (Cap: 1000 BMC)  | 10% Discount (Cap: ₹100 INR)
+Orders 1 – 50:    5% Commission   |  5% Discount
+Orders 51 – 100:  7% Commission   |  7% Discount
+Orders 101+:     10% Commission  | 10% Discount
 ```
 
 ### Calculation Implementation
