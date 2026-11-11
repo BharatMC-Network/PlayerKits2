@@ -1,4 +1,4 @@
-# Node Description Batch 52 of 120
+# Node Description Batch 52 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "crypto_ecdhkeymanager_ecdhkeymanager_getpublickeybase64": ".getPublicKeyBase64()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L86 | neighbors=[ECDHKeyManager, .getOrGenerateKeyPair()]
 - "crypto_ecdhkeymanager_encryptedmessage": "EncryptedMessage" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L380 | neighbors=[ECDHKeyManager.java, .EncryptedMessage()]
 - "database_databasemanager_databasemanager_activecontract": ".activeContract()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L330 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_addcontribution": ".addContribution()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L162 | neighbors=[DatabaseManager, .connection()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_redismanager_redismanager_marktotpcodeused": ".markTotpCodeUsed()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L756 | neighbors=[RedisManager, .setWithFallback()]
 - "database_redismanager_redismanager_pipeline": ".pipeline()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L260 | neighbors=[RedisManager, .isClosed()]
 - "database_redismanager_redismanager_savegraceperiod": ".saveGracePeriod()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L667 | neighbors=[RedisManager, .setWithFallback()]
-- "database_redismanager_redismanager_setsession": ".setSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L309 | neighbors=[RedisManager, .execute()]
 
 ## Instructions
 

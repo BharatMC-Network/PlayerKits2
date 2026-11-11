@@ -1,4 +1,4 @@
-# Node Description Batch 113 of 120
+# Node Description Batch 113 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "utils_bharatmcbanner_bharatmcbanner_displayerrorbanner": ".displayErrorBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L94 | neighbors=[BharatMCBanner]
 - "utils_bharatmcbanner_bharatmcbanner_displaymessagebanner": ".displayMessageBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L101 | neighbors=[BharatMCBanner]
 - "utils_bharatmcbanner_bharatmcbanner_displayprogressstep": ".displayProgressStep()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L108 | neighbors=[BharatMCBanner]
 - "utils_bharatmcbanner_bharatmcbanner_forbackend": ".forBackend()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L130 | neighbors=[BharatMCBanner]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "utils_minimessageutils_minimessageutils_messageprefix": ".messagePrefix()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L26 | neighbors=[MiniMessageUtils]
 - "utils_minimessageutils_minimessageutils_setcommonitemlore": ".setCommonItemLore()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L57 | neighbors=[MiniMessageUtils]
 - "utils_minimessageutils_minimessageutils_setcommonitemlorelegacy": ".setCommonItemLoreLegacy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L67 | neighbors=[MiniMessageUtils]
-- "utils_minimessageutils_minimessageutils_setcommonitemname": ".setCommonItemName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L53 | neighbors=[MiniMessageUtils]
 
 ## Instructions
 

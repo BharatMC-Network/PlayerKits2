@@ -1,4 +1,4 @@
-# Node Description Batch 73 of 120
+# Node Description Batch 73 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_statuscommand_statuscommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L59 | neighbors=[StatusCommand]
 - "commands_votecommand_votecommand_oncommand": ".onCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/VoteCommand.java:L25 | neighbors=[VoteCommand]
 - "commands_votecommand_votecommand_votecommand": ".VoteCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/VoteCommand.java:L21 | neighbors=[VoteCommand]
 - "concurrentlinkedqueue": "ConcurrentLinkedQueue" | kind=code-symbol | neighbors=[ServerAnalyticsTask]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_getwebsocketmaxreconnectattempts": ".getWebsocketMaxReconnectAttempts()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L629 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getwebsocketreconnectdelay": ".getWebsocketReconnectDelay()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L633 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_getwebsocketurl": ".getWebsocketUrl()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L617 | neighbors=[ConfigManager]
-- "config_configmanager_configmanager_gui": ".gui()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L39 | neighbors=[ConfigManager]
 
 ## Instructions
 

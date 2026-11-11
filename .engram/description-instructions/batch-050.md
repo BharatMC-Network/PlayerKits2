@@ -1,4 +1,4 @@
-# Node Description Batch 51 of 120
+# Node Description Batch 51 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_pluginconfig_pluginconfig_soundsenabled": ".soundsEnabled()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L73 | neighbors=[PluginConfig, .getBoolean()]
 - "config_pluginconfig_pluginconfig_text": ".text()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L39 | neighbors=[PluginConfig, .color()]
 - "config_serverdetector_serverdetector_detectcurrentserver": ".detectCurrentServer()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ServerDetector.java:L96 | neighbors=[ServerDetector, .initialize()]
 - "config_serverdetector_serverdetector_getavailableservernames": ".getAvailableServerNames()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ServerDetector.java:L121 | neighbors=[ServerDetector, .logServerInfo()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "core_servicelocator_servicelocator_getinstance": ".getInstance()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/core/ServiceLocator.java:L35 | neighbors=[ServiceLocator, .initializeServices()]
 - "core_servicelocator_servicelocator_hasservice": ".hasService()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/core/ServiceLocator.java:L65 | neighbors=[ServiceLocator, .shutdownServices()]
 - "core_servicelocator_servicelocator_registerservice": ".registerService()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/core/ServiceLocator.java:L45 | neighbors=[ServiceLocator, .initializeServices()]
-- "crypto_ecdhkeymanager_ecdhkeymanager_getpublickeybase64": ".getPublicKeyBase64()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L86 | neighbors=[ECDHKeyManager, .getOrGenerateKeyPair()]
 
 ## Instructions
 

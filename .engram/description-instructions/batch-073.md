@@ -1,4 +1,4 @@
-# Node Description Batch 74 of 120
+# Node Description Batch 74 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_configmanager_configmanager_gui": ".gui()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L39 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_help": ".help()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L53 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isadminuuid": ".isAdminUuid()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L564 | neighbors=[ConfigManager]
 - "config_configmanager_configmanager_isautocreateaccountsenabled": ".isAutoCreateAccountsEnabled()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L687 | neighbors=[ConfigManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_settings_settings_dailyreward": ".dailyReward()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L27 | neighbors=[Settings]
 - "config_settings_settings_maxclaimspertargetperday": ".maxClaimsPerTargetPerDay()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L21 | neighbors=[Settings]
 - "config_settings_settings_minimumcombatmillis": ".minimumCombatMillis()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L18 | neighbors=[Settings]
-- "config_settings_settings_preventsameipclaims": ".preventSameIpClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L19 | neighbors=[Settings]
 
 ## Instructions
 

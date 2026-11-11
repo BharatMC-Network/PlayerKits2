@@ -1,4 +1,4 @@
-# Node Description Batch 16 of 120
+# Node Description Batch 16 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -56,7 +56,7 @@ one-sentence description — no prose, no markdown fences.
 - "managers_ignoremanager": "IgnoreManager.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/IgnoreManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Cache, Logger, IgnoreManager, SocialApiClient, e77f6ba Permanent backup of BharatMC V5…]
 - "managers_kitsmanager_kitsmanager_givekit": ".giveKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L153 | neighbors=[KitsManager, .giveFirstJoinKit(), .executeAction(), .getKitByName(), .passPrice(), .sendKitActions()]
 - "managers_mailmanager": "MailManager.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MailManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Gson, Logger, MailManager, SocialApiClient, e77f6ba Permanent backup of BharatMC V5…]
-- "managers_messagerouter_messagerouter_sendchat": ".sendChat()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L388 | neighbors=[MessageRouter, .deliverDecryptedMessageToPlayer(), .deliverUnencryptedMessage(), .routePrivateMessage(), .routeReply(), .sendActionBarAndChat()]
+- "managers_messagerouter_messagerouter_sendchat": ".sendChat()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L362 | neighbors=[MessageRouter, .deliverDecryptedMessageToPlayer(), .deliverUnencryptedMessage(), .routePrivateMessage(), .routeReply(), .sendActionBarAndChat()]
 
 ## Instructions
 

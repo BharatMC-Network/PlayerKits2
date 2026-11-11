@@ -1,4 +1,4 @@
-# Node Description Batch 93 of 120
+# Node Description Batch 93 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_commonconfig_commonconfig_setfirsttime": ".setFirstTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L111 | neighbors=[CommonConfig]
 - "model_contract_contract_contract": ".Contract()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L14 | neighbors=[Contract]
 - "model_contract_contract_getbonus": ".getBonus()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L28 | neighbors=[Contract]
 - "model_contract_contract_getexpiresat": ".getExpiresAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/Contract.java:L29 | neighbors=[Contract]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_kit_kit_isallowplaceholdersonoriginalitems": ".isAllowPlaceholdersOnOriginalItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L176 | neighbors=[Kit]
 - "model_kit_kit_issaveoriginalitems": ".isSaveOriginalItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L160 | neighbors=[Kit]
 - "model_kit_kit_kit": ".Kit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L31 | neighbors=[Kit]
-- "model_kit_kit_playerhaspermission": ".playerHasPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L184 | neighbors=[Kit]
 
 ## Instructions
 

@@ -90,6 +90,7 @@ mail:
   usage:              "&cUsage: &f/mail send <player> <message>"
   received-notify:    "&e📬 &7You have a mail from &f{player}&7! &8(/mail inbox)"
   deliver-notify:     "&7You have &e{count}&7 unread mail(s). Use &e/mail inbox&7 to read."
+  unread-notify:      "&e📬 &7You have &e{count}&7 unread mail(s)! &8(/mail inbox)"
   unread-badge:       "&e📬 &7{count} unread mail(s)"
 
 # ─── Ignore / Block (/ignore /unignore /ignorelist) ───────────

@@ -1,4 +1,4 @@
-# Node Description Batch 75 of 120
+# Node Description Batch 75 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_settings_settings_preventsameipclaims": ".preventSameIpClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L19 | neighbors=[Settings]
 - "config_settings_settings_preventselfclaims": ".preventSelfClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L20 | neighbors=[Settings]
 - "config_settings_settings_samevictimwindowmillis": ".sameVictimWindowMillis()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L17 | neighbors=[Settings]
 - "config_settings_settings_selfbountybroadcastcoords": ".selfBountyBroadcastCoords()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/Settings.java:L36 | neighbors=[Settings]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_socialconfig_socialconfig_socialconfig": ".SocialConfig()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L49 | neighbors=[SocialConfig]
 - "confighandler": "ConfigHandler" | kind=code-symbol | neighbors=[ConfigManager]
 - "configmigrator": "ConfigMigrator" | kind=code-symbol | neighbors=[ConfigManager]
-- "configs_configsmanager_configsmanager_configsmanager": ".ConfigsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L15 | neighbors=[ConfigsManager]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 106 of 120
+# Node Description Batch 106 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "service_bountyservice_bountyservice_newestbounties": ".newestBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L265 | neighbors=[BountyService]
 - "service_bountyservice_bountyservice_recentclaims": ".recentClaims()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L425 | neighbors=[BountyService]
 - "service_bountyservice_bountyservice_topbounties": ".topBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L254 | neighbors=[BountyService]
 - "service_bountyservice_bountyservice_tophunters": ".topHunters()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L276 | neighbors=[BountyService]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "status_pluginstatus_pluginstatus_getserverinfo": ".getServerInfo()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/status/PluginStatus.java:L66 | neighbors=[PluginStatus]
 - "status_pluginstatus_pluginstatus_getservername": ".getServerName()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/status/PluginStatus.java:L46 | neighbors=[PluginStatus]
 - "status_pluginstatus_pluginstatus_getstatus": ".getStatus()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/status/PluginStatus.java:L54 | neighbors=[PluginStatus]
-- "status_pluginstatus_pluginstatus_gettimestamp": ".getTimestamp()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/status/PluginStatus.java:L70 | neighbors=[PluginStatus]
 
 ## Instructions
 

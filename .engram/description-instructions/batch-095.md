@@ -1,4 +1,4 @@
-# Node Description Batch 96 of 120
+# Node Description Batch 96 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "placeholders_legacyplaceholderexpansion_legacyplaceholderexpansion_getidentifier": ".getIdentifier()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/LegacyPlaceholderExpansion.java:L16 | neighbors=[LegacyPlaceholderExpansion]
 - "placeholders_legacyplaceholderexpansion_legacyplaceholderexpansion_getversion": ".getVersion()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/LegacyPlaceholderExpansion.java:L26 | neighbors=[LegacyPlaceholderExpansion]
 - "placeholders_legacyplaceholderexpansion_legacyplaceholderexpansion_legacyplaceholderexpansion": ".LegacyPlaceholderExpansion()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/LegacyPlaceholderExpansion.java:L11 | neighbors=[LegacyPlaceholderExpansion]
 - "placeholders_legacyplaceholderexpansion_legacyplaceholderexpansion_persist": ".persist()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/LegacyPlaceholderExpansion.java:L31 | neighbors=[LegacyPlaceholderExpansion]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getmapdatapacketid": ".getMapDataPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L630 | neighbors=[AbstractProtocolAdapter]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getplayercommandpacketid": ".getPlayerCommandPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L817 | neighbors=[AbstractProtocolAdapter]
 - "protocol_abstractprotocoladapter_abstractprotocoladapter_getplayerdiggingpacketid": ".getPlayerDiggingPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L845 | neighbors=[AbstractProtocolAdapter]
-- "protocol_abstractprotocoladapter_abstractprotocoladapter_getplayerinputpacketid": ".getPlayerInputPacketId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/AbstractProtocolAdapter.java:L836 | neighbors=[AbstractProtocolAdapter]
 
 ## Instructions
 

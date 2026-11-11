@@ -1,4 +1,4 @@
-# Node Description Batch 81 of 120
+# Node Description Batch 81 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "gui_coinflipholder_coinflipholder_coinflipholder": ".CoinFlipHolder()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L17 | neighbors=[CoinFlipHolder]
 - "gui_coinflipholder_coinflipholder_getboundcoinflip": ".getBoundCoinFlip()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L48 | neighbors=[CoinFlipHolder]
 - "gui_coinflipholder_coinflipholder_getcoinflipid": ".getCoinFlipId()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L40 | neighbors=[CoinFlipHolder]
 - "gui_coinflipholder_coinflipholder_getinventory": ".getInventory()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L23 | neighbors=[CoinFlipHolder]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "impl_crackedcommand_crackedcommand_crackedcommand": ".CrackedCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/CrackedCommand.java:L10 | neighbors=[CrackedCommand]
 - "impl_crackedcommand_crackedcommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/CrackedCommand.java:L14 | neighbors=[CrackedCommand]
 - "impl_glistcommand_glistcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/GlistCommand.java:L29 | neighbors=[GlistCommand]
-- "impl_glistcommand_glistcommand_glistcommand": ".GlistCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/GlistCommand.java:L20 | neighbors=[GlistCommand]
 
 ## Instructions
 

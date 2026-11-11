@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Syncs and pushes git changes across all connected repositories in the BharatMC Ecosystem.
 .DESCRIPTION
@@ -79,6 +79,13 @@ foreach ($repo in $TargetRepos) {
 
         git -C $repo commit -m "$msg"
         Write-Host "  [+] Committed with message: '$msg'" -ForegroundColor Cyan
+    }
+
+    # Mandate: Always pull remote changes with rebase first before pushing
+    Write-Host "  [↓] Pulling latest changes from origin/$currentBranch before push..." -ForegroundColor Yellow
+    $pullOut = git -C $repo pull --rebase origin $currentBranch 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "  [!] Notice during pull --rebase on $($repoName): $pullOut" -ForegroundColor DarkYellow
     }
 
     Write-Host "  [Pushing] Pushing branch '$currentBranch' to remote..." -ForegroundColor Cyan

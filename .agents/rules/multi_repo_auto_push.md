@@ -37,21 +37,27 @@ The BharatMC ecosystem consists of multiple independently maintained repositorie
 ## Autonomous Agent Mandate
 1. **Never leave completed changes uncommitted or unpushed:**
    Whenever any task, code edit, bug fix, or documentation update is finished, verify which repositories were affected.
-2. **Trigger Ecosystem Push:**
-   Execute the automated sync runner:
+2. **Pull Changes Before Pushing Every Time (Mandatory):**
+   When pushing changes to `Bharat-core` or any plugin / repository inside `BharatMC-Network` organization and the root repos, ALWAYS execute a pull with rebase first:
+   ```bash
+   git pull --rebase origin <branch>
+   ```
+   This ensures local branches integrate any remote updates or team commits before staging and pushing, preventing non-fast-forward push rejections and divergence.
+3. **Trigger Ecosystem Push:**
+   Execute the automated sync runner (which enforces pull-before-push across all organization repos):
    ```powershell
    powershell -ExecutionPolicy Bypass -File "D:\BharatMC\BharatMC V5.0\scripts\sync_all_repos.ps1" -CommitMessage "<descriptive message>"
    ```
    Or navigate to the respective directory and commit/push using standard semantic messages (`feat:`, `fix:`, `docs:`, `chore:`).
-3. **Rebase Before Force:**
-   Always use `git pull --rebase` if remote commits have been merged by other team members, avoiding broken history.
+4. **Rebase Before Force:**
+   Always use `git pull --rebase` if remote commits have been merged by other team members, avoiding broken history. Never use destructive force pushes.
 
 ---
 
 ## Mandatory Task Completion Checklist
 Before presenting the final response of ANY turn where code, configs, or documents were modified:
 1. **Verify Build / Health:** Ensure project compiles, tests pass, and sanity checks succeed.
-2. **Execute Multi-Repo Auto-Push:**
+2. **Execute Multi-Repo Auto-Push (Pull First, Then Push):**
    Run:
    ```powershell
    powershell -ExecutionPolicy Bypass -File "D:\BharatMC\BharatMC V5.0\scripts\sync_all_repos.ps1" -CommitMessage "<descriptive message>"

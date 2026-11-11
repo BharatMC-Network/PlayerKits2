@@ -1,4 +1,4 @@
-# Node Description Batch 78 of 120
+# Node Description Batch 78 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "deploy_frontend_vps_main": "main()" | kind=code-symbol | source=deploy_frontend_vps.js:L4 | neighbors=[deploy_frontend_vps.js]
 - "deploy_frontend_vps_nodessh": "{ NodeSSH }" | kind=code-symbol | source=deploy_frontend_vps.js:L1 | neighbors=[deploy_frontend_vps.js]
 - "deploy_frontend_vps_path": "path" | kind=code-symbol | source=deploy_frontend_vps.js:L2 | neighbors=[deploy_frontend_vps.js]
 - "deploy_vps_donations_deploy": "deploy()" | kind=code-symbol | source=deploy_vps_donations.js:L3 | neighbors=[deploy_vps_donations.js]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthcoordinator_embeddedauthcoordinator_getplugin": ".getPlugin()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L62 | neighbors=[EmbeddedAuthCoordinator]
 - "embedded_embeddedauthcoordinator_embeddedauthcoordinator_getsession": ".getSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L128 | neighbors=[EmbeddedAuthCoordinator]
 - "embedded_embeddedauthcoordinator_embeddedauthcoordinator_iswaiting": ".isWaiting()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L162 | neighbors=[EmbeddedAuthCoordinator]
-- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_markauthenticated": ".markAuthenticated()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L287 | neighbors=[EmbeddedAuthCoordinator]
 
 ## Instructions
 

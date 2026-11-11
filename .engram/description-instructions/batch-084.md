@@ -1,4 +1,4 @@
-# Node Description Batch 85 of 120
+# Node Description Batch 85 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "item_kititem_kititem_getnbt": ".getNbt()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L167 | neighbors=[KitItem]
 - "item_kititem_kititem_getoriginalitem": ".getOriginalItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L63 | neighbors=[KitItem]
 - "item_kititem_kititem_getpotiondata": ".getPotionData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L151 | neighbors=[KitItem]
 - "item_kititem_kititem_getpreviewslot": ".getPreviewSlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L270 | neighbors=[KitItem]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_setfloats": ".setFloats()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L39 | neighbors=[KitItemCustomModelComponentData]
 - "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata_setstrings": ".setStrings()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L47 | neighbors=[KitItemCustomModelComponentData]
 - "item_kititemfireworkdata_kititemfireworkdata_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L36 | neighbors=[KitItemFireworkData]
-- "item_kititemfireworkdata_kititemfireworkdata_getfireworkpower": ".getFireworkPower()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemFireworkData.java:L29 | neighbors=[KitItemFireworkData]
 
 ## Instructions
 

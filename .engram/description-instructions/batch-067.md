@@ -1,4 +1,4 @@
-# Node Description Batch 68 of 120
+# Node Description Batch 68 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "velocity_bharatmcvotevelocity_bharatmcvotevelocity_broadcastvote": ".broadcastVote()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L325 | neighbors=[BharatMCVoteVelocity, .handleVotifierEvent()]
 - "velocity_bharatmcvotevelocity_bharatmcvotevelocity_copydefaultconfigfromresources": ".copyDefaultConfigFromResources()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L532 | neighbors=[BharatMCVoteVelocity, .loadConfig()]
 - "velocity_bharatmcvotevelocity_bharatmcvotevelocity_initializeredis": ".initializeRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L185 | neighbors=[BharatMCVoteVelocity, .onProxyInitialization()]
 - "velocity_bharatmcvotevelocity_bharatmcvotevelocity_loadsimpleyaml": ".loadSimpleYaml()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/BharatMCVoteVelocity.java:L546 | neighbors=[BharatMCVoteVelocity, .loadConfig()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "ajneb97_playerkits2_playerkits2_setmessagesmanager": ".setMessagesManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L177 | neighbors=[PlayerKits2]
 - "antivpn_antivpnmanager_antivpnmanager_antivpnmanager": ".AntiVpnManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L50 | neighbors=[AntiVpnManager]
 - "antivpn_antivpnmanager_antivpnmanager_getkickmessage": ".getKickMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L191 | neighbors=[AntiVpnManager]
-- "antivpn_antivpnmanager_antivpnmanager_getregistrationkickmessage": ".getRegistrationKickMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L283 | neighbors=[AntiVpnManager]
 
 ## Instructions
 

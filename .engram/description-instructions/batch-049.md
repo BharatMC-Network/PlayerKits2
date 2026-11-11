@@ -1,4 +1,4 @@
-# Node Description Batch 50 of 120
+# Node Description Batch 50 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "config_configmanager_configmanager_copydefaultconfigfromresources": ".copyDefaultConfigFromResources()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L289 | neighbors=[ConfigManager, .loadConfig()]
 - "config_configmanager_configmanager_findendofsection": ".findEndOfSection()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L1068 | neighbors=[ConfigManager, .autoMerge()]
 - "config_configmanager_configmanager_getadminusers": ".getAdminUsers()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L934 | neighbors=[ConfigManager, .getCoinsConfig()]
 - "config_configmanager_configmanager_getbalancecachetime": ".getBalanceCacheTime()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L929 | neighbors=[ConfigManager, .getCoinsConfig()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_pluginconfig_pluginconfig_pluginconfig": ".PluginConfig()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L20 | neighbors=[PluginConfig, .reload()]
 - "config_pluginconfig_pluginconfig_rawmessage": ".rawMessage()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L35 | neighbors=[PluginConfig, .color()]
 - "config_pluginconfig_pluginconfig_reload": ".reload()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L25 | neighbors=[PluginConfig, .PluginConfig()]
-- "config_pluginconfig_pluginconfig_soundsenabled": ".soundsEnabled()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L73 | neighbors=[PluginConfig, .getBoolean()]
 
 ## Instructions
 

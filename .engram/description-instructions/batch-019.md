@@ -1,4 +1,4 @@
-# Node Description Batch 20 of 120
+# Node Description Batch 20 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -28,8 +28,8 @@ one-sentence description — no prose, no markdown fences.
 - "login_bharatlogin_bharatlogin_onserverpreconnect": ".onServerPreConnect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1391 | neighbors=[BharatLogin, .applyGracePeriodIfEligible(), .debug(), .getLimboServerName(), .getPlayer()]
 - "login_bharatlogin_bharatlogin_startexternallimboauthprompt": ".startExternalLimboAuthPrompt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2134 | neighbors=[BharatLogin, .onServerConnected(), .cancelExternalLimboTimeout(), .getMap(), .isAuthenticated()]
 - "mainconfigmanager": "MainConfigManager" | kind=code-symbol | neighbors=[MainCommand.java, ConfigsManager, InventoryEditPositionManager.java, InventoryManager.java, KitsManager.java]
-- "managers_messagerouter_messagerouter_deliverunencryptedmessage": ".deliverUnencryptedMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L435 | neighbors=[MessageRouter, .isPurged(), .sendActionBar(), .sendChat(), .routePrivateMessage()]
-- "managers_messagerouter_messagerouter_sendactionbar": ".sendActionBar()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L392 | neighbors=[MessageRouter, .deliverDecryptedMessageToPlayer(), .deliverUnencryptedMessage(), .routePrivateMessage(), .sendActionBarAndChat()]
+- "managers_messagerouter_messagerouter_deliverunencryptedmessage": ".deliverUnencryptedMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L409 | neighbors=[MessageRouter, .isPurged(), .sendActionBar(), .sendChat(), .routePrivateMessage()]
+- "managers_messagerouter_messagerouter_sendactionbar": ".sendActionBar()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L366 | neighbors=[MessageRouter, .deliverDecryptedMessageToPlayer(), .deliverUnencryptedMessage(), .routePrivateMessage(), .sendActionBarAndChat()]
 - "managers_messagesmanager": "MessagesManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, MessagesManager, Pattern, e77f6ba Permanent backup of BharatMC V5…, ChatColor]
 - "messages_backendmessagesender_backendmessagesender_sendmessagetoallonlineplayers": ".sendMessageToAllOnlinePlayers()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L159 | neighbors=[BackendMessageSender, .sendMessagesToAllOnlinePlayers(), .sendMessagesToAllOnlinePlayersDelayed(), .sendMessage(), .sendMessageToAllOnlinePlayersDelayed()]
 - "pattern": "Pattern" | kind=code-symbol | neighbors=[AntiVpnManager.java, MessagesManager.java, ItemUtils.java, CommandValidator.java, CommandValidator]

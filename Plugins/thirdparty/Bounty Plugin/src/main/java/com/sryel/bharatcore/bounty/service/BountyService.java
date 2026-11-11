@@ -20,6 +20,7 @@ import org.bukkit.entity.Player;
 import java.sql.SQLException;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -34,12 +35,79 @@ public class BountyService {
     private final EconomyManager economy;
     private final ConfigManager config;
     private final Set<UUID> claimLocks = ConcurrentHashMap.newKeySet();
+    private final Set<UUID> selfBounties = ConcurrentHashMap.newKeySet();
+    private Object selfBountyTaskObj = null;
 
     public BountyService(BmcBountyPlugin plugin, DatabaseManager database, EconomyManager economy, ConfigManager config) {
         this.plugin = plugin;
         this.database = database;
         this.economy = economy;
         this.config = config;
+    }
+
+    public void startSelfBountyTask() {
+        stopSelfBountyTask();
+        if (!config.settings().selfBountyEnabled() || !config.settings().selfBountyBroadcastCoords()) {
+            return;
+        }
+        long interval = config.settings().selfBountyBroadcastIntervalTicks();
+        selfBountyTaskObj = Scheduler.runTaskTimer(plugin, this::broadcastSelfBountyCoords, interval, interval);
+    }
+
+    public void stopSelfBountyTask() {
+        if (selfBountyTaskObj != null) {
+            Scheduler.cancelTask(selfBountyTaskObj);
+            selfBountyTaskObj = null;
+        }
+    }
+
+    public boolean isSelfBountied(UUID playerId) {
+        return selfBounties.contains(playerId);
+    }
+
+    public void markSelfBountied(UUID playerId) {
+        selfBounties.add(playerId);
+    }
+
+    public void unmarkSelfBountied(UUID playerId) {
+        selfBounties.remove(playerId);
+    }
+
+    private void broadcastSelfBountyCoords() {
+        if (selfBounties.isEmpty()) return;
+        for (UUID uuid : selfBounties) {
+            Player player = Bukkit.getPlayer(uuid);
+            if (player == null || !player.isOnline()) continue;
+
+            bounty(uuid).thenAccept(optional -> {
+                if (optional.isEmpty()) {
+                    selfBounties.remove(uuid);
+                    return;
+                }
+                Bounty b = optional.get();
+                Scheduler.runTaskForEntity(plugin, player, () -> {
+                    if (!player.isOnline()) return;
+                    org.bukkit.Location loc = player.getLocation();
+                    String msg = config.message("self-bounty-coords-broadcast", Map.of(
+                            "%player%", player.getName(),
+                            "%amount%", economy.format(b.getAmount()),
+                            "%world%", loc.getWorld() != null ? loc.getWorld().getName() : "world",
+                            "%x%", String.valueOf(loc.getBlockX()),
+                            "%y%", String.valueOf(loc.getBlockY()),
+                            "%z%", String.valueOf(loc.getBlockZ())
+                    ));
+                    Bukkit.broadcastMessage(msg);
+
+                    String soundName = config.settings().selfBountyBroadcastSound();
+                    try {
+                        Sound sound = Sound.valueOf(soundName.toUpperCase(Locale.ROOT));
+                        for (Player online : Bukkit.getOnlinePlayers()) {
+                            online.playSound(online.getLocation(), sound, 0.6f, 1.0f);
+                        }
+                    } catch (Exception ignored) {}
+                });
+            });
+        }
     }
 
     public boolean acquireClaimLock(UUID targetId) {
@@ -93,10 +161,77 @@ public class BountyService {
         }, plugin.databaseExecutor());
     }
 
+    public CompletableFuture<Boolean> addSelfBounty(Player player, double amount) {
+        Settings settings = config.settings();
+        if (!settings.selfBountyEnabled()) {
+            player.sendMessage(config.message("self-bounty-disabled"));
+            return CompletableFuture.completedFuture(false);
+        }
+        if (amount < settings.selfBountyMin()) {
+            player.sendMessage(config.message("amount-too-low", Map.of("%min%", economy.format(settings.selfBountyMin()))));
+            return CompletableFuture.completedFuture(false);
+        }
+        if (amount > settings.selfBountyMax()) {
+            player.sendMessage(config.message("amount-too-high", Map.of("%max%", economy.format(settings.selfBountyMax()))));
+            return CompletableFuture.completedFuture(false);
+        }
+        double tax = amount * (settings.selfBountyTaxPercent() / 100.0);
+        double totalCost = amount + tax;
+        if (!economy.has(player.getUniqueId(), totalCost)) {
+            player.sendMessage(config.message("not-enough-money", Map.of("%amount%", economy.format(totalCost))));
+            return CompletableFuture.completedFuture(false);
+        }
+
+        economy.withdraw(player.getUniqueId(), totalCost, "SELF_BOUNTY_PLACE", null);
+
+        return CompletableFuture.supplyAsync(() -> {
+            try {
+                Optional<Bounty> existing = database.findBounty(player.getUniqueId());
+                Bounty bounty = existing.orElse(new Bounty(player.getUniqueId(), player.getName(), 0.0, System.currentTimeMillis()));
+                bounty.setTargetName(player.getName());
+                bounty.setAmount(bounty.getAmount() + amount);
+                bounty.setUpdatedAt(System.currentTimeMillis());
+                database.saveBounty(bounty);
+                database.addContribution(player.getUniqueId(), player.getName(), player.getUniqueId(), player.getName(), amount);
+
+                markSelfBountied(player.getUniqueId());
+
+                Scheduler.runTask(plugin, () -> {
+                    if (settings.selfBountyGlowing()) {
+                        player.setGlowing(true);
+                    }
+                    Bukkit.broadcastMessage(config.message("self-bounty-placed", Map.of(
+                            "%player%", player.getName(),
+                            "%amount%", economy.format(bounty.getAmount())
+                    )));
+                    player.playSound(player.getLocation(), Sound.ENTITY_ENDER_DRAGON_GROWL, 0.9f, 1.0f);
+
+                    // Immediate coordinate broadcast
+                    org.bukkit.Location loc = player.getLocation();
+                    String coordsMsg = config.message("self-bounty-coords-broadcast", Map.of(
+                            "%player%", player.getName(),
+                            "%amount%", economy.format(bounty.getAmount()),
+                            "%world%", loc.getWorld() != null ? loc.getWorld().getName() : "world",
+                            "%x%", String.valueOf(loc.getBlockX()),
+                            "%y%", String.valueOf(loc.getBlockY()),
+                            "%z%", String.valueOf(loc.getBlockZ())
+                    ));
+                    Bukkit.broadcastMessage(coordsMsg);
+                });
+                return true;
+            } catch (SQLException exception) {
+                plugin.getLogger().log(Level.SEVERE, "Could not add self bounty", exception);
+                economy.deposit(player.getUniqueId(), totalCost, "SELF_BOUNTY_REFUND", null);
+                return false;
+            }
+        }, plugin.databaseExecutor());
+    }
+
     public CompletableFuture<Boolean> removeBounty(OfflinePlayer target) {
         return CompletableFuture.supplyAsync(() -> {
             try {
                 database.deleteBounty(target.getUniqueId());
+                unmarkSelfBountied(target.getUniqueId());
                 return true;
             } catch (SQLException exception) {
                 plugin.getLogger().log(Level.SEVERE, "Could not remove bounty", exception);
@@ -188,6 +323,7 @@ public class BountyService {
 
                 // 3. ATOMIC DELETION FIRST — prevents duplicate claims
                 database.deleteBounty(targetId);
+                unmarkSelfBountied(targetId);
 
                 // 4. Exact bounty payout
                 double payout = bounty.getAmount();

@@ -1,4 +1,4 @@
-# Node Description Batch 43 of 120
+# Node Description Batch 43 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_design_system_designsystemgenerator_resolve_style": "._resolve_style()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L332 | neighbors=[DesignSystemGenerator, ._apply_reasoning(), ._select_best_match()]
 - "scripts_design_system_detect_page_type": "_detect_page_type()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L1621 | neighbors=[design_system.py, _generate_intelligent_overrides(), Detect page type from context and searc…]
 - "scripts_design_system_filter_anti_patterns_for_mode": "_filter_anti_patterns_for_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L246 | neighbors=[design_system.py, .generate(), Drop "avoid dark mode" advice once dark…]
 - "scripts_design_system_hex_to_ansi": "hex_to_ansi()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L636 | neighbors=[design_system.py, format_ascii_box(), Convert hex color to ANSI True Color sw…]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "service_bountyservice_bountyservice_unmarkselfbountied": ".unmarkSelfBountied()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L72 | neighbors=[BountyService, .processBountyClaim(), .removeBounty()]
 - "service_coinflipmanager_coinflipmanager_cancel": ".cancel()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L232 | neighbors=[CoinFlipManager, .refund(), .saveActiveFlips()]
 - "service_coinflipmanager_coinflipmanager_cancelallfor": ".cancelAllFor()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L246 | neighbors=[CoinFlipManager, .refund(), .saveActiveFlips()]
-- "service_coinflipmanager_coinflipmanager_isoncooldown": ".isOnCooldown()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L55 | neighbors=[CoinFlipManager, .create(), .reserveForJoin()]
 
 ## Instructions
 

@@ -47,6 +47,7 @@ public class GuiManager {
         inventory.setItem(12, Items.item(Material.COMPASS, "&c&lNewest Contracts", List.of("&8Fresh targets", "&7View recently posted bounties.", "", "&eClick to open")));
         inventory.setItem(14, Items.item(Material.DIAMOND_SWORD, "&4&lTop Hunters", List.of("&8Leaderboard", "&7See the most profitable hunters.", "", "&eClick to open")));
         inventory.setItem(16, Items.item(Material.PLAYER_HEAD, "&a&lYour Profile", List.of("&8Stats", "&7Kills, streak, earnings, and best claim.", "", "&eClick to open")));
+        inventory.setItem(22, Items.item(Material.NETHER_STAR, "&c&lSelf Bounty", List.of("&8Dare the server!", "&7Place a bounty on yourself.", "&7Your coords will be broadcast publicly!", "", "&eClick to place self bounty")));
         inventory.setItem(30, Items.item(Material.SPYGLASS, "&b&lSearch Player", List.of("&8Fast lookup", "&7Use &f/bounty search <player>&7.", "&7Shows active bounty details.")));
         inventory.setItem(32, Items.item(Material.CLOCK, "&5&lPersonal Contracts", List.of("&8Hitman missions", "&7Secret contracts are assigned automatically.", "&7Complete them before they expire.")));
         inventory.setItem(40, Items.item(Material.BOOK, "&7&lClaim History", List.of("&8Audit trail", "&7Use &f/bounty top &7for current leaders.")));
@@ -211,6 +212,25 @@ public class GuiManager {
         }));
     }
 
+    public void openSelfBountyMenu(Player player) {
+        BountyMenuHolder holder = new BountyMenuHolder(MenuType.SELF_BOUNTY, 0);
+        Inventory inventory = Bukkit.createInventory(holder, 27, Text.color("&c&lSelf Bounty &7| &8Select Amount"));
+        holder.setInventory(inventory);
+        decorate(inventory);
+
+        inventory.setItem(10, Items.item(Material.GOLD_NUGGET, "&e&l$1,000", List.of("&7Place a $1,000 bounty on yourself.", "", "&eClick to place")));
+        inventory.setItem(11, Items.item(Material.GOLD_INGOT, "&6&l$10,000", List.of("&7Place a $10,000 bounty on yourself.", "", "&eClick to place")));
+        inventory.setItem(12, Items.item(Material.GOLD_BLOCK, "&6&l$50,000", List.of("&7Place a $50,000 bounty on yourself.", "", "&eClick to place")));
+        inventory.setItem(13, Items.item(Material.DIAMOND, "&b&l$100,000", List.of("&7Place a $100,000 bounty on yourself.", "", "&eClick to place")));
+        inventory.setItem(14, Items.item(Material.NETHERITE_INGOT, "&5&l$500,000", List.of("&7Place a $500,000 bounty on yourself.", "", "&eClick to place")));
+        inventory.setItem(15, Items.item(Material.NETHER_STAR, "&4&l$1,000,000", List.of("&7Place a $1,000,000 bounty on yourself.", "", "&eClick to place")));
+        inventory.setItem(16, Items.item(Material.PAPER, "&a&lCustom Amount", List.of("&7Use command: &e/bounty self <amount>", "", "&7Example: &f/bounty self 250k")));
+
+        inventory.setItem(22, Items.item(Material.BARRIER, "&c&lBack to Main Menu", List.of("&7Return to hunt board.")));
+        player.openInventory(inventory);
+        sound(player, Sound.UI_BUTTON_CLICK);
+    }
+
     public void openAdmin(Player player) {
         BountyMenuHolder holder = new BountyMenuHolder(MenuType.ADMIN, 0);
         Inventory inventory = Bukkit.createInventory(holder, 27, Text.color("&4BMC-Bounty Admin"));
@@ -230,9 +250,27 @@ public class GuiManager {
                 case 12 -> openNewestBounties(player, 0);
                 case 14 -> openHunters(player, 0);
                 case 16 -> openStats(player);
+                case 22 -> openSelfBountyMenu(player);
                 case 30 -> player.sendMessage(Text.color("&6&lBMC-Bounty &8» &7Search with &f/bounty search <player>&7."));
                 case 32 -> player.sendMessage(Text.color("&6&lBMC-Bounty &8» &eContracts are assigned automatically when targets are available."));
                 case 40 -> openHistory(player, 0);
+                default -> sound(player, Sound.UI_BUTTON_CLICK);
+            }
+            return;
+        }
+        if (holder.type() == MenuType.SELF_BOUNTY) {
+            switch (slot) {
+                case 10 -> { player.closeInventory(); bountyService.addSelfBounty(player, 1_000.0); }
+                case 11 -> { player.closeInventory(); bountyService.addSelfBounty(player, 10_000.0); }
+                case 12 -> { player.closeInventory(); bountyService.addSelfBounty(player, 50_000.0); }
+                case 13 -> { player.closeInventory(); bountyService.addSelfBounty(player, 100_000.0); }
+                case 14 -> { player.closeInventory(); bountyService.addSelfBounty(player, 500_000.0); }
+                case 15 -> { player.closeInventory(); bountyService.addSelfBounty(player, 1_000_000.0); }
+                case 16 -> {
+                    player.closeInventory();
+                    player.sendMessage(Text.color("&6&lBMC-Bounty &8» &7Use command: &e/bounty self <amount>&7 to place custom self bounty."));
+                }
+                case 22 -> openMain(player);
                 default -> sound(player, Sound.UI_BUTTON_CLICK);
             }
             return;
@@ -341,6 +379,7 @@ public class GuiManager {
             .button("Newest Contracts\nFresh targets")
             .button("Top Hunters\nLeaderboard")
             .button("Your Profile\nStats")
+            .button("Self Bounty\nDare the server!")
             .button("Search Player\nFast lookup")
             .button("Personal Contracts\nHitman missions")
             .button("Claim History\nAudit trail");
@@ -351,9 +390,10 @@ public class GuiManager {
                 case 1 -> openBounties(player, 0, MenuType.BOUNTIES_NEWEST);
                 case 2 -> openHunters(player, 0);
                 case 3 -> openStats(player);
-                case 4 -> player.performCommand("bounty search");
-                case 5 -> player.sendMessage(Text.color("&6&lBMC-Bounty &8» &eContracts are assigned automatically when targets are available."));
-                case 6 -> openHistory(player, 0);
+                case 4 -> openBedrockSelfBounty(player);
+                case 5 -> player.performCommand("bounty search");
+                case 6 -> player.sendMessage(Text.color("&6&lBMC-Bounty &8» &eContracts are assigned automatically when targets are available."));
+                case 7 -> openHistory(player, 0);
             }
         });
 
@@ -491,5 +531,31 @@ public class GuiManager {
 
             FloodgateUtil.sendForm(player, form.build());
         }));
+    }
+
+    private void openBedrockSelfBounty(Player player) {
+        SimpleForm.Builder form = SimpleForm.builder()
+            .title("Self Bounty")
+            .content("Place a bounty on yourself!\nYour coordinates will be broadcast until you die.")
+            .button("$1,000")
+            .button("$10,000")
+            .button("$50,000")
+            .button("$100,000")
+            .button("$500,000")
+            .button("$1,000,000")
+            .button("Cancel");
+
+        form.validResultHandler((f, response) -> {
+            switch (response.clickedButtonId()) {
+                case 0 -> bountyService.addSelfBounty(player, 1_000.0);
+                case 1 -> bountyService.addSelfBounty(player, 10_000.0);
+                case 2 -> bountyService.addSelfBounty(player, 50_000.0);
+                case 3 -> bountyService.addSelfBounty(player, 100_000.0);
+                case 4 -> bountyService.addSelfBounty(player, 500_000.0);
+                case 5 -> bountyService.addSelfBounty(player, 1_000_000.0);
+            }
+        });
+
+        FloodgateUtil.sendForm(player, form.build());
     }
 }

@@ -7,5 +7,6 @@ public enum MenuType {
     HUNTERS,
     HISTORY,
     CONTRACTS,
+    SELF_BOUNTY,
     ADMIN
 }

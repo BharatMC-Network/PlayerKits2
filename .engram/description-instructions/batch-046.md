@@ -1,4 +1,4 @@
-# Node Description Batch 47 of 120
+# Node Description Batch 47 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "api_socialapiclient_socialapiclient_removefriend": ".removeFriend()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L184 | neighbors=[SocialApiClient, .delete()]
 - "api_socialapiclient_socialapiclient_resolveplayer": ".resolvePlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L323 | neighbors=[SocialApiClient, .get()]
 - "api_socialapiclient_socialapiclient_sendencryptedmessage": ".sendEncryptedMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L79 | neighbors=[SocialApiClient, .post()]
 - "api_socialapiclient_socialapiclient_sendfriendrequest": ".sendFriendRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L156 | neighbors=[SocialApiClient, .post()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "coinflipstatus": "CoinFlipStatus" | kind=code-symbol | neighbors=[CoinFlip, CoinFlipManager.java]
 - "command_authcommand_authcommand_handledebugtoggle": ".handleDebugToggle()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L1087 | neighbors=[AuthCommand, .execute()]
 - "command_authcommand_authcommand_handleforceantivpn": ".handleForceAntiVpn()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L877 | neighbors=[AuthCommand, .execute()]
-- "command_authcommand_authcommand_handleforcechangeemail": ".handleForceChangeEmail()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L612 | neighbors=[AuthCommand, .execute()]
 
 ## Instructions
 

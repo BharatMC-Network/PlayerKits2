@@ -17,6 +17,9 @@ permissions:
   bmcbounty.use:
     description: Use player bounty commands and GUI.
     default: true
+  bmcbounty.self:
+    description: Place a self bounty and challenge the server.
+    default: true
   bmcbounty.admin:
     description: Use all BMC-Bounty admin features.
     default: op

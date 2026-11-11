@@ -1,4 +1,4 @@
-# Node Description Batch 41 of 120
+# Node Description Batch 41 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_playerdatamanager_playerdatamanager_resetkitforplayer": ".resetKitForPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L139 | neighbors=[PlayerDataManager, .getPlayer(), .getPlayerByName()]
 - "managers_updatecheckermanager": "UpdateCheckerManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/UpdateCheckerManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, UpdateCheckerManager, e77f6ba Permanent backup of BharatMC V5…]
 - "managers_verifymanager_verifymanager_verify": ".verify()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L42 | neighbors=[VerifyManager, .verifyInventory(), .verifyKit()]
 - "managers_verifymanager_verifymanager_verifyinventory": ".verifyInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L123 | neighbors=[VerifyManager, .verify(), .verifyItem()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_triggerbackgroundleaderboardcoinsrefresh": ".triggerBackgroundLeaderboardCoinsRefresh()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1033 | neighbors=[ComprehensivePlaceholderExpansion, .getTopCoinHolder(), .syncNpcs()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_triggerbackgroundleaderboarddonatorsrefresh": ".triggerBackgroundLeaderboardDonatorsRefresh()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1127 | neighbors=[ComprehensivePlaceholderExpansion, .getTopDonator(), .syncNpcs()]
 - "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_triggerbackgroundleaderboardvotersrefresh": ".triggerBackgroundLeaderboardVotersRefresh()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L943 | neighbors=[ComprehensivePlaceholderExpansion, .getTopVoter(), .syncNpcs()]
-- "placeholders_comprehensiveplaceholderexpansion_comprehensiveplaceholderexpansion_triggerbackgroundmonthlydonatorsrefresh": ".triggerBackgroundMonthlyDonatorsRefresh()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/placeholders/ComprehensivePlaceholderExpansion.java:L1224 | neighbors=[ComprehensivePlaceholderExpansion, .getMonthlyDonator(), .syncNpcs()]
 
 ## Instructions
 

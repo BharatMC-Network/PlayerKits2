@@ -1,12 +1,14 @@
 net\bharatmc\social\commands\LinkCommand.class
 net\bharatmc\social\managers\IgnoreManager.class
 net\bharatmc\social\redis\SocialStreamConsumer.class
+net\bharatmc\social\redis\SocialRedisManager$LinkCodeResult.class
 net\bharatmc\social\config\PluginCredentials.class
 net\bharatmc\social\config\SocialConfig.class
 net\bharatmc\social\managers\FriendManager.class
 net\bharatmc\social\managers\PlayerCacheManager.class
 net\bharatmc\social\commands\DndCommand.class
 net\bharatmc\social\commands\StatusCommand.class
+net\bharatmc\social\commands\UnlinkCommand.class
 net\bharatmc\social\redis\SocialEventEnvelope.class
 net\bharatmc\social\commands\MsgCommand.class
 net\bharatmc\social\commands\FriendCommand.class

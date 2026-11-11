@@ -1,4 +1,4 @@
-# Node Description Batch 59 of 120
+# Node Description Batch 59 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_redismanager_redismanager_connect": ".connect()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L34 | neighbors=[RedisManager, .startSubscriber()]
 - "managers_redismanager_redismanager_startsubscriber": ".startSubscriber()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L68 | neighbors=[RedisManager, .connect()]
 - "managers_verifymanager_verifymanager_verifyactions": ".verifyActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L108 | neighbors=[VerifyManager, .verifyKit()]
 - "messagerouter": "MessageRouter" | kind=code-symbol | neighbors=[BharatMCSocial.java, BharatMCSocial]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_commonconfig_commonconfig_registerconfig": ".registerConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L34 | neighbors=[CommonConfig, .getPath()]
 - "model_commonconfig_commonconfig_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L85 | neighbors=[CommonConfig, .getConfig()]
 - "model_kit_kit_getclaimactions": ".getClaimActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L112 | neighbors=[Kit, .setDefaults()]
-- "model_kit_kit_getcooldown": ".getCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L47 | neighbors=[Kit, .setDefaults()]
 
 ## Instructions
 

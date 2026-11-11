@@ -1,4 +1,4 @@
-# Node Description Batch 26 of 120
+# Node Description Batch 26 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -35,8 +35,8 @@ one-sentence description — no prose, no markdown fences.
 - "mailmanager": "MailManager" | kind=code-symbol | neighbors=[PlayerConnectionListener.java, PlayerConnectionListener, BharatMCSocial.java, BharatMCSocial]
 - "managers_inventorymanager_inventorymanager_clickinventory": ".clickInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryManager.java:L192 | neighbors=[InventoryManager, .clickOnActionItem(), .clickOnKitItem(), .clickOnOpenInventoryItem()]
 - "managers_kitsmanager_kitsmanager_getkitbyname": ".getKitByName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L50 | neighbors=[KitsManager, .createKit(), .deleteKit(), .giveKit()]
-- "managers_messagerouter_messagerouter_deliverdecryptedmessagetoplayer": ".deliverDecryptedMessageToPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L353 | neighbors=[MessageRouter, .isPurged(), .sendActionBar(), .sendChat()]
-- "managers_messagerouter_messagerouter_ispurged": ".isPurged()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L408 | neighbors=[MessageRouter, .deliverDecryptedMessageToPlayer(), .deliverUnencryptedMessage(), .routePrivateMessage()]
+- "managers_messagerouter_messagerouter_deliverdecryptedmessagetoplayer": ".deliverDecryptedMessageToPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L327 | neighbors=[MessageRouter, .isPurged(), .sendActionBar(), .sendChat()]
+- "managers_messagerouter_messagerouter_ispurged": ".isPurged()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L382 | neighbors=[MessageRouter, .deliverDecryptedMessageToPlayer(), .deliverUnencryptedMessage(), .routePrivateMessage()]
 - "managers_playerdatamanager_playerdatamanager_getplayerbyuuid": ".getPlayerByUUID()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L56 | neighbors=[PlayerDataManager, .getKitCooldown(), .isKitBought(), .isKitOneTime()]
 - "managers_playerdatamanager_playerdatamanager_managejoin": ".manageJoin()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L186 | neighbors=[PlayerDataManager, .addPlayer(), .getPlayer(), .updatePlayerName()]
 - "managers_updatecheckermanager_updatecheckermanager": "UpdateCheckerManager" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/UpdateCheckerManager.java:L11 | neighbors=[UpdateCheckerManager.java, .check(), .getLatestVersion(), .UpdateCheckerManager()]

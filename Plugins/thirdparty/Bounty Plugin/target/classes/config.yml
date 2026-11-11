@@ -28,6 +28,17 @@ security:
   require-killer-player: true
   max-claims-per-target-per-day: 3
 
+self-bounty:
+  enabled: true
+  min-amount: 1000.0
+  max-amount: 10000000.0
+  tax-percent: 5.0
+  glowing: true
+  coordinate-broadcast:
+    enabled: true
+    interval-seconds: 60
+    sound: "ENTITY_ENDER_DRAGON_GROWL"
+
 wanted:
   enabled: true
   glowing: true

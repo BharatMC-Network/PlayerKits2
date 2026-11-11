@@ -1,4 +1,4 @@
-# Node Description Batch 90 of 120
+# Node Description Batch 90 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_kitsmanager_kitsmanager_getplugin": ".getPlugin()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L34 | neighbors=[KitsManager]
 - "managers_kitsmanager_kitsmanager_kitsmanager": ".KitsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L30 | neighbors=[KitsManager]
 - "managers_kitsmanager_kitsmanager_setkits": ".setKits()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L46 | neighbors=[KitsManager]
 - "managers_kitsmanager_kitsmanager_setplugin": ".setPlugin()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L38 | neighbors=[KitsManager]
@@ -24,14 +25,14 @@ one-sentence description — no prose, no markdown fences.
 - "managers_mailmanager_mailmanager_getinbox": ".getInbox()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MailManager.java:L20 | neighbors=[MailManager]
 - "managers_mailmanager_mailmanager_mailmanager": ".MailManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MailManager.java:L15 | neighbors=[MailManager]
 - "managers_mailmanager_mailmanager_markallread": ".markAllRead()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MailManager.java:L28 | neighbors=[MailManager]
-- "managers_messagerouter_messagerouter_cleanup": ".cleanup()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L417 | neighbors=[MessageRouter]
-- "managers_messagerouter_messagerouter_getlastsender": ".getLastSender()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L413 | neighbors=[MessageRouter]
-- "managers_messagerouter_messagerouter_isdnd": ".isDnd()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L398 | neighbors=[MessageRouter]
-- "managers_messagerouter_messagerouter_ismsgdisabled": ".isMsgDisabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L403 | neighbors=[MessageRouter]
+- "managers_messagerouter_messagerouter_cleanup": ".cleanup()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L391 | neighbors=[MessageRouter]
+- "managers_messagerouter_messagerouter_getlastsender": ".getLastSender()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L387 | neighbors=[MessageRouter]
+- "managers_messagerouter_messagerouter_isdnd": ".isDnd()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L372 | neighbors=[MessageRouter]
+- "managers_messagerouter_messagerouter_ismsgdisabled": ".isMsgDisabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L377 | neighbors=[MessageRouter]
 - "managers_messagerouter_messagerouter_messagerouter": ".MessageRouter()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L55 | neighbors=[MessageRouter]
-- "managers_messagerouter_messagerouter_setdnd": ".setDnd()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L399 | neighbors=[MessageRouter]
-- "managers_messagerouter_messagerouter_setmsgdisabled": ".setMsgDisabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L404 | neighbors=[MessageRouter]
-- "managers_messagerouter_messagerouter_setpurged": ".setPurged()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L409 | neighbors=[MessageRouter]
+- "managers_messagerouter_messagerouter_setdnd": ".setDnd()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L373 | neighbors=[MessageRouter]
+- "managers_messagerouter_messagerouter_setmsgdisabled": ".setMsgDisabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L378 | neighbors=[MessageRouter]
+- "managers_messagerouter_messagerouter_setpurged": ".setPurged()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L383 | neighbors=[MessageRouter]
 - "managers_messagesmanager_messagesmanager_getcooldownplaceholderready": ".getCooldownPlaceholderReady()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L80 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_getprefix": ".getPrefix()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L56 | neighbors=[MessagesManager]
 - "managers_messagesmanager_messagesmanager_getrequirementsmessagestatussymbolfalse": ".getRequirementsMessageStatusSymbolFalse()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L72 | neighbors=[MessagesManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_playerdatamanager_playerdatamanager_playerdatamanager": ".PlayerDataManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L25 | neighbors=[PlayerDataManager]
 - "managers_playerdatamanager_playerdatamanager_removeplayerbyuuid": ".removePlayerByUUID()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L74 | neighbors=[PlayerDataManager]
 - "managers_playerdatamanager_playerdatamanager_resetkitforallplayers": ".resetKitForAllPlayers()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L161 | neighbors=[PlayerDataManager]
-- "managers_redismanager_redismanager_handleincomingmessage": ".handleIncomingMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L120 | neighbors=[RedisManager]
 
 ## Instructions
 

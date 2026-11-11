@@ -379,6 +379,31 @@ public class SocialApiClient {
                 });
     }
 
+    /**
+     * Unlink a player's Discord account (/unlink in-game)
+     */
+    public CompletableFuture<JsonObject> unlinkAccount(String username) {
+        JsonObject body = new JsonObject();
+        body.addProperty("username", username);
+
+        return post("/internal/link/unlink", body.toString())
+                .thenApply(resp -> {
+                    if (resp.statusCode() == 200) {
+                        return gson.fromJson(resp.body(), JsonObject.class);
+                    }
+                    JsonObject err = new JsonObject();
+                    err.addProperty("success", false);
+                    err.addProperty("message", "HTTP " + resp.statusCode() + ": " + resp.body());
+                    return err;
+                })
+                .exceptionally(e -> {
+                    JsonObject err = new JsonObject();
+                    err.addProperty("success", false);
+                    err.addProperty("message", e.getMessage());
+                    return err;
+                });
+    }
+
     private CompletableFuture<HttpResponse<String>> post(String path, String json) {
         try {
             long timestamp = System.currentTimeMillis();

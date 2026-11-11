@@ -1,4 +1,4 @@
-# Node Description Batch 80 of 120
+# Node Description Batch 80 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_packetwriter_packetwriter_writefloat": ".writeFloat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L93 | neighbors=[PacketWriter]
 - "embedded_packetwriter_packetwriter_writeint": ".writeInt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L83 | neighbors=[PacketWriter]
 - "embedded_packetwriter_packetwriter_writeshort": ".writeShort()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L78 | neighbors=[PacketWriter]
 - "embeddedauthcoordinator": "EmbeddedAuthCoordinator" | kind=code-symbol | neighbors=[EmbeddedAuthServer]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "gui_bountymenuholder_bountymenuholder_setinventory": ".setInventory()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L24 | neighbors=[BountyMenuHolder]
 - "gui_bountymenuholder_bountymenuholder_type": ".type()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L16 | neighbors=[BountyMenuHolder]
 - "gui_coinflipholder_coinflipholder_bind": ".bind()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L44 | neighbors=[CoinFlipHolder]
-- "gui_coinflipholder_coinflipholder_coinflipholder": ".CoinFlipHolder()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/CoinFlipHolder.java:L17 | neighbors=[CoinFlipHolder]
 
 ## Instructions
 

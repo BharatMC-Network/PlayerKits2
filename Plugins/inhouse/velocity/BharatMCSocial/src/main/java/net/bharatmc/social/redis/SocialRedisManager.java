@@ -131,6 +131,115 @@ public class SocialRedisManager {
         }
     }
 
+    public static class LinkCodeResult {
+        public final boolean success;
+        public final boolean alreadyLinked;
+        public final String code;
+        public final int expiresInSeconds;
+        public final String discordUsername;
+        public final String message;
+
+        public LinkCodeResult(boolean success, boolean alreadyLinked, String code, int expiresInSeconds, String discordUsername, String message) {
+            this.success = success;
+            this.alreadyLinked = alreadyLinked;
+            this.code = code;
+            this.expiresInSeconds = expiresInSeconds;
+            this.discordUsername = discordUsername;
+            this.message = message;
+        }
+    }
+
+    /**
+     * Generates or retrieves an active Discord link OTP directly via Redis (sub-millisecond latency).
+     * Eliminates HTTP 502/Cloudflare outages from blocking in-game /link commands.
+     */
+    public LinkCodeResult generateLinkCodeDirect(String username, UUID uuid) {
+        if (closed || !BharatLoginAPI.isAvailable()) {
+            return new LinkCodeResult(false, false, null, 0, null, "Redis pool unavailable");
+        }
+
+        try {
+            return withConnection(cmds -> {
+                String userLower = username.toLowerCase();
+                String cacheKeyPlayer = "bmc:link:cache:player:" + userLower;
+                String cacheKeyUuid = uuid != null ? "bmc:link:cache:uuid:" + uuid.toString().toLowerCase() : null;
+
+                // 1. Check if user is cached as linked
+                String cachedJson = cmds.get(cacheKeyPlayer);
+                if (cachedJson == null && cacheKeyUuid != null) {
+                    cachedJson = cmds.get(cacheKeyUuid);
+                }
+
+                if (cachedJson != null && !cachedJson.contains("\"__notFound\":true")) {
+                    try {
+                        com.google.gson.JsonObject obj = com.google.gson.JsonParser.parseString(cachedJson).getAsJsonObject();
+                        if (obj.has("discord_id") && !obj.get("discord_id").isJsonNull() && !obj.get("discord_id").getAsString().isEmpty()) {
+                            String dTag = obj.has("discord_username") && !obj.get("discord_username").isJsonNull()
+                                    ? obj.get("discord_username").getAsString()
+                                    : obj.get("discord_id").getAsString();
+                            return new LinkCodeResult(true, true, null, 0, dTag, "Account already linked");
+                        }
+                    } catch (Exception ignored) {}
+                }
+
+                // 2. Check if an active link OTP already exists in Redis for this player
+                String existingCode = cmds.get("bmc:link:user:" + userLower);
+                if (existingCode != null && !existingCode.isEmpty()) {
+                    Long ttl = cmds.ttl("bmc:link:code:" + existingCode);
+                    if (ttl != null && ttl > 0) {
+                        return new LinkCodeResult(true, false, existingCode, ttl.intValue(), null, "Existing code retrieved");
+                    } else {
+                        // Orphaned or expired reverse mapping - clean it up
+                        cmds.del("bmc:link:user:" + userLower);
+                    }
+                }
+
+                // 3. Generate a new secure 6-character OTP (e.g. BMC-4K9W2M) using cryptographically secure RNG
+                final String chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+                StringBuilder sb = new StringBuilder("BMC-");
+                java.security.SecureRandom rng = new java.security.SecureRandom();
+                for (int i = 0; i < 6; i++) {
+                    sb.append(chars.charAt(rng.nextInt(chars.length())));
+                }
+                String newCode = sb.toString();
+                int expirySeconds = 300;
+
+                com.google.gson.JsonObject payload = new com.google.gson.JsonObject();
+                payload.addProperty("username", username);
+                payload.addProperty("uuid", uuid != null ? uuid.toString() : null);
+                payload.addProperty("createdAt", System.currentTimeMillis());
+
+                // Atomic store using Redis transaction (MULTI/EXEC) to prevent orphaned reverse keys
+                try {
+                    cmds.multi();
+                    cmds.setex("bmc:link:code:" + newCode, expirySeconds, payload.toString());
+                    cmds.setex("bmc:link:user:" + userLower, expirySeconds, newCode);
+                    cmds.exec();
+                } catch (Exception mEx) {
+                    // Fallback to sequential setex if cluster/proxy limits MULTI
+                    cmds.setex("bmc:link:code:" + newCode, expirySeconds, payload.toString());
+                    cmds.setex("bmc:link:user:" + userLower, expirySeconds, newCode);
+                }
+
+                // Publish generation event for audit/staff visibility
+                try {
+                    com.google.gson.JsonObject evt = new com.google.gson.JsonObject();
+                    evt.addProperty("type", "CODE_GENERATED");
+                    evt.addProperty("username", username);
+                    evt.addProperty("uuid", uuid != null ? uuid.toString() : null);
+                    evt.addProperty("code", newCode);
+                    evt.addProperty("timestamp", new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").format(new java.util.Date()));
+                    cmds.publish("bmc:discord:link_events", evt.toString());
+                } catch (Exception ignored) {}
+
+                return new LinkCodeResult(true, false, newCode, expirySeconds, null, "Generated link code");
+            });
+        } catch (Exception e) {
+            logger.warn("[SocialRedisManager] Direct link code generation error: {}", e.getMessage());
+            return new LinkCodeResult(false, false, null, 0, null, e.getMessage());
+        }
+    }
+
     public void shutdown() {
         closed = true;
         logger.info("[SocialRedisManager] Released (managed by BharatLogin)");

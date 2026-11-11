@@ -1,4 +1,4 @@
-# Node Description Batch 38 of 120
+# Node Description Batch 38 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_redismanager_redismanager_releaseownership": ".releaseOwnership()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L489 | neighbors=[RedisManager, .isClosed(), .withCommands()]
 - "database_redismanager_redismanager_removeplayerserver": ".removePlayerServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L641 | neighbors=[RedisManager, .execute(), .isClosed()]
 - "database_redismanager_redismanager_setplayerserver": ".setPlayerServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L602 | neighbors=[RedisManager, .execute(), .isClosed()]
 - "dependencies_metrics_advancedbarchart_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L554 | neighbors=[AdvancedBarChart, .appendField(), .build()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthsession_embeddedauthsession_handleloginpluginresponse": ".handleLoginPluginResponse()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L584 | neighbors=[EmbeddedAuthSession, .channelRead(), .handleLoginPluginResponseDirect()]
 - "embedded_embeddedauthsession_embeddedauthsession_handleloginstartdirect": ".handleLoginStartDirect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L455 | neighbors=[EmbeddedAuthSession, .handleLoginStart(), .handleLoginPluginResponseDirect()]
 - "embedded_embeddedauthsession_embeddedauthsession_placebookinhand": ".placeBookInHand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L1041 | neighbors=[EmbeddedAuthSession, .enterPlay(), .getTutorialPages()]
-- "embedded_embeddedauthsession_embeddedauthsession_readstring": ".readString()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L1224 | neighbors=[EmbeddedAuthSession, .handleLoginPluginResponseDirect(), .readVarInt()]
 
 ## Instructions
 

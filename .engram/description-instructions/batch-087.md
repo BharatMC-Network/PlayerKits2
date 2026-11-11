@@ -1,4 +1,4 @@
-# Node Description Batch 88 of 120
+# Node Description Batch 88 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "kitscanner": "KitScanner" | kind=code-symbol | neighbors=[KitSyncManager]
 - "kitsmanager": "KitsManager" | kind=code-symbol | neighbors=[PlayerKits2]
 - "kitsyncmanager": "KitSyncManager" | kind=code-symbol | neighbors=[BharatSync]
 - "lang_langmanager_langmanager_getallmessages": ".getAllMessages()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L137 | neighbors=[LangManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "listeners_playerlistener_playerlistener_playerlistener": ".PlayerListener()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/PlayerListener.java:L20 | neighbors=[PlayerListener]
 - "listeners_playertrackinglistener_playertrackinglistener_playertrackinglistener": ".PlayerTrackingListener()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/listeners/PlayerTrackingListener.java:L23 | neighbors=[PlayerTrackingListener]
 - "listeners_serverswitchlistener_serverswitchlistener_onpluginmessage": ".onPluginMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/listeners/ServerSwitchListener.java:L64 | neighbors=[ServerSwitchListener]
-- "listeners_serverswitchlistener_serverswitchlistener_onserverpostconnect": ".onServerPostConnect()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/listeners/ServerSwitchListener.java:L24 | neighbors=[ServerSwitchListener]
 
 ## Instructions
 

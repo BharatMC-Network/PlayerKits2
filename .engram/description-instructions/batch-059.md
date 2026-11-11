@@ -1,4 +1,4 @@
-# Node Description Batch 60 of 120
+# Node Description Batch 60 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_kit_kit_getcooldown": ".getCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L47 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_getdisplayitemcooldown": ".getDisplayItemCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L88 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_getdisplayitemdefault": ".getDisplayItemDefault()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L72 | neighbors=[Kit, .setDefaults()]
 - "model_kit_kit_getdisplayitemnopermission": ".getDisplayItemNoPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L80 | neighbors=[Kit, .setDefaults()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "pinata_pinataconfigmanager_pinataconfigmanager_savedefaultconfig": ".saveDefaultConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataConfigManager.java:L40 | neighbors=[PinataConfigManager, .PinataConfigManager()]
 - "pinata_pinatamanager_pinatamanager_givecash": ".giveCash()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L415 | neighbors=[PinataManager, .processHit()]
 - "pinata_pinatamanager_pinatamanager_givecoins": ".giveCoins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L443 | neighbors=[PinataManager, .processHit()]
-- "pinata_pinatamanager_pinatamanager_giveshards": ".giveShards()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/pinata/PinataManager.java:L429 | neighbors=[PinataManager, .processHit()]
 
 ## Instructions
 

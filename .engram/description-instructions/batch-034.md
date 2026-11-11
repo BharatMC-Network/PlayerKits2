@@ -1,4 +1,4 @@
-# Node Description Batch 35 of 120
+# Node Description Batch 35 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -44,6 +44,7 @@ one-sentence description — no prose, no markdown fences.
 - "commit:repo:github.com/brdshado/BharatMC@e031f6657ad77e58a749caf37e948afe2d2707b0": "e031f66 chore(submodule): update bmc reference" | kind=Commit | source=git | neighbors=[89322c9 fix(core): migrate to native pr…, BharatMC, 26afc4f chore(submodule): update bmc re…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@e0a34d3b96baeba0a0d21e37db647512e5597a87": "e0a34d3 chore: update bmc submodule pointer to 1747af76 (Database Activity Logs…" | kind=Commit | source=git | neighbors=[8d17042 chore: update bmc submodule wit…, BharatMC, 01912da Update bmc submodule: Generate …] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@e3491d66048e84c3ef88db9fe949593d7dc3c3fc": "e3491d6 chore(submodule): bump bmc pointer to bb6ef8e9" | kind=Commit | source=git | neighbors=[b907790 chore(submodule): bump bmc poin…, BharatMC, 3165132 chore(submodule): bump bmc poin…] | lang=en
+- "commit:repo:github.com/brdshado/BharatMC@e38001c0c543cb2b8be9e95000ded01e4e957e75": "e38001c chore(tickets): update bmc ticket creation polling and graphify index" | kind=Commit | source=git | neighbors=[56eb65c chore(graph): update engram for…, BharatMC, f3a885d chore(tickets): update bmc tick…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@e43f462acb334eb0136188b4228d3f22de8221dc": "e43f462 Fix missing listener block for VOTE_STATUS_RESPONSE in RedisSyncManager" | kind=Commit | source=git | neighbors=[a3d4290 Sync: SEO improvements and vari…, core-split, 042e133 Add Data Import/Export feature] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@e6d9d75caf75ef9f1f988b18d176e6f13d07309f": "e6d9d75 update bmc submodule with GlobalAirdropWidget" | kind=Commit | source=git | neighbors=[ac16c8f update bmc submodule with user …, BharatMC, f6f11de chore(submodules): update Bhara…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@ea058f93b65c69186588e42b9baa4a78116e2aee": "ea058f9 chore(submodule): update bmc reference to 6853f648" | kind=Commit | source=git | neighbors=[3dddfc8 chore(submodule): update bmc re…, BharatMC, 4904b30 chore: update bmc submodule to …] | lang=en
@@ -65,7 +66,6 @@ one-sentence description — no prose, no markdown fences.
 - "commit:repo:github.com/brdshado/BharatMC@ffb95271573e401e01b9d0d879c922041326f2dd": "ffb9527 chore: update bmc submodule for wallet stats and pagination" | kind=Commit | source=git | neighbors=[5220e6a chore: update bmc submodule for…, BharatMC, 8124ffb chore: update bmc submodule wit…] | lang=en
 - "config_configkeys": "ConfigKeys.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigKeys.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ConfigKeys, e77f6ba Permanent backup of BharatMC V5…] | lang=en
 - "config_configmanager_configmanager_loadconfigfile": ".loadConfigFile()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L302 | neighbors=[ConfigManager, .loadConfig(), .cleanConfigValue()] | lang=en
-- "config_configmanager_configmanager_requirekey": ".requireKey()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L75 | neighbors=[ConfigManager, .loadCoinsConfig(), .loadVerificationConfig()] | lang=en
 
 ## Instructions
 

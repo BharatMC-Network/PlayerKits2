@@ -1,4 +1,4 @@
-# Node Description Batch 72 of 120
+# Node Description Batch 72 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_friendcommand_friendcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L250 | neighbors=[FriendCommand]
 - "commands_ignorecommand_ignorecommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreCommand.java:L24 | neighbors=[IgnoreCommand]
 - "commands_ignorecommand_ignorecommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreCommand.java:L76 | neighbors=[IgnoreCommand]
 - "commands_ignorecommand_ignorecommand_ignorecommand": ".IgnoreCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreCommand.java:L19 | neighbors=[IgnoreCommand]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "commands_staffproofcommand_staffproofcommand_staffproofcommand": ".StaffProofCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/StaffProofCommand.java:L35 | neighbors=[StaffProofCommand]
 - "commands_statuscommand_statuscommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L65 | neighbors=[StatusCommand]
 - "commands_statuscommand_statuscommand_statuscommand": ".StatusCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L14 | neighbors=[StatusCommand]
-- "commands_statuscommand_statuscommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L59 | neighbors=[StatusCommand]
 
 ## Instructions
 

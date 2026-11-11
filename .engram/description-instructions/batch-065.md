@@ -1,4 +1,4 @@
-# Node Description Batch 66 of 120
+# Node Description Batch 66 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_web_stack_freshness_testwebstackfreshness_test_active_rows_use_the_verified_current_applicability": ".test_active_rows_use_the_verified_current_applicability()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L60 | neighbors=[TestWebStackFreshness, _rows()]
 - "tests_test_web_stack_freshness_testwebstackfreshness_test_high_impact_rows_use_official_sources": ".test_high_impact_rows_use_official_sources()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L50 | neighbors=[TestWebStackFreshness, _rows()]
 - "tests_test_web_stack_freshness_testwebstackfreshness_test_stale_apis_are_not_recommended_by_active_rows": ".test_stale_apis_are_not_recommended_by_active_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L145 | neighbors=[TestWebStackFreshness, _rows()]
 - "tests_test_web_stack_freshness_testwebstackfreshness_test_web_rows_have_explicit_freshness_metadata": ".test_web_rows_have_explicit_freshness_metadata()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L38 | neighbors=[TestWebStackFreshness, _rows()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_debuglogger_debuglogger_logwarningwithcontext": ".logWarningWithContext()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L323 | neighbors=[DebugLogger, .warning()]
 - "util_debuglogger_debuglogger_logwebsocket": ".logWebSocket()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L194 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_performance": ".performance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L452 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_placeholder": ".placeholder()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L418 | neighbors=[DebugLogger, .info()]
 
 ## Instructions
 

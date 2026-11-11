@@ -1,4 +1,4 @@
-# Node Description Batch 110 of 120
+# Node Description Batch 110 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_design_system_mode_testluminance_test_parses_six_and_three_digit_hex": ".test_parses_six_and_three_digit_hex()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L61 | neighbors=[TestLuminance]
 - "tests_test_design_system_mode_testluminance_test_returns_none_for_unparseable": ".test_returns_none_for_unparseable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L66 | neighbors=[TestLuminance]
 - "tests_test_design_system_mode_testmoderesolution_test_dark_primary_style_detected": ".test_dark_primary_style_detected()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L81 | neighbors=[TestModeResolution]
 - "tests_test_design_system_mode_testmoderesolution_test_dual_mode_style_is_not_dark_primary": ".test_dual_mode_style_is_not_dark_primary()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L84 | neighbors=[TestModeResolution]
@@ -63,7 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_text_layout_resilience_testtextlayoutdatacontracts_test_new_tailwind_rows_are_unique_current_and_keep_required_utilities": ".test_new_tailwind_rows_are_unique_current_and_keep_required_utilities()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L86 | neighbors=[TestTextLayoutDataContracts]
 - "tests_test_text_layout_resilience_testtextlayoutdatacontracts_test_new_ux_rows_are_unique_sequential_and_keep_critical_guidance": ".test_new_ux_rows_are_unique_sequential_and_keep_critical_guidance()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L74 | neighbors=[TestTextLayoutDataContracts]
 - "tests_test_text_layout_resilience_testtextlayoutdatacontracts_test_refined_rows_are_context_sensitive_not_universal_recipes": ".test_refined_rows_are_context_sensitive_not_universal_recipes()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L100 | neighbors=[TestTextLayoutDataContracts]
-- "tests_test_text_layout_resilience_testtextlayoutretrieval_test_locked_queries_return_the_canonical_identity_first": ".test_locked_queries_return_the_canonical_identity_first()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L42 | neighbors=[TestTextLayoutRetrieval]
 
 ## Instructions
 

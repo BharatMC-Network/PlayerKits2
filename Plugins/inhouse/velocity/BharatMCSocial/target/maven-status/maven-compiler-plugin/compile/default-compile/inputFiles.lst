@@ -20,6 +20,7 @@ D:\BharatMC\BharatMC V5.0\Plugins\inhouse\velocity\BharatMCSocial\src\main\java\
 D:\BharatMC\BharatMC V5.0\Plugins\inhouse\velocity\BharatMCSocial\src\main\java\net\bharatmc\social\redis\SocialStreamConsumer.java
 D:\BharatMC\BharatMC V5.0\Plugins\inhouse\velocity\BharatMCSocial\src\main\java\net\bharatmc\social\commands\ProfileCommand.java
 D:\BharatMC\BharatMC V5.0\Plugins\inhouse\velocity\BharatMCSocial\src\main\java\net\bharatmc\social\managers\IgnoreManager.java
+D:\BharatMC\BharatMC V5.0\Plugins\inhouse\velocity\BharatMCSocial\src\main\java\net\bharatmc\social\commands\UnlinkCommand.java
 D:\BharatMC\BharatMC V5.0\Plugins\inhouse\velocity\BharatMCSocial\src\main\java\net\bharatmc\social\commands\SocialCommand.java
 D:\BharatMC\BharatMC V5.0\Plugins\inhouse\velocity\BharatMCSocial\src\main\java\net\bharatmc\social\lang\LangManager.java
 D:\BharatMC\BharatMC V5.0\Plugins\inhouse\velocity\BharatMCSocial\src\main\java\net\bharatmc\social\commands\LastSeenCommand.java

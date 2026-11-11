@@ -9,7 +9,11 @@ import java.util.UUID;
 public final class AuthDebug {
 
     private static final Logger log = LoggerFactory.getLogger("AuthDebug");
-    private static volatile boolean debugEnabled = true;
+    private static volatile boolean debugEnabled = false;
+
+    // ANSI escape codes for debug coloration
+    private static final String PURPLE = "\u001b[35m";
+    private static final String RESET = "\u001b[0m";
 
     private AuthDebug() {}
 
@@ -47,11 +51,11 @@ public final class AuthDebug {
     }
 
     /**
-     * Emits structured [AuthDebug] log.
+     * Emits structured [AuthDebug] log in PURPLE when debug mode is enabled.
      */
     public static void log(String stage, Map<String, Object> fields) {
         if (!debugEnabled) return;
-        StringBuilder sb = new StringBuilder("[AuthDebug] stage=").append(stage);
+        StringBuilder sb = new StringBuilder(PURPLE).append("[AuthDebug] stage=").append(stage);
         if (fields != null) {
             for (Map.Entry<String, Object> entry : fields.entrySet()) {
                 if (entry.getValue() != null) {
@@ -59,15 +63,16 @@ public final class AuthDebug {
                 }
             }
         }
+        sb.append(RESET);
         log.info(sb.toString());
     }
 
     /**
-     * Emits structured [BedrockDebug] log.
+     * Emits structured [BedrockDebug] log in PURPLE when debug mode is enabled.
      */
     public static void logBedrockDebug(Map<String, Object> fields) {
         if (!debugEnabled) return;
-        StringBuilder sb = new StringBuilder("[BedrockDebug]");
+        StringBuilder sb = new StringBuilder(PURPLE).append("[BedrockDebug]");
         if (fields != null) {
             for (Map.Entry<String, Object> entry : fields.entrySet()) {
                 if (entry.getValue() != null) {
@@ -75,12 +80,13 @@ public final class AuthDebug {
                 }
             }
         }
+        sb.append(RESET);
         log.info(sb.toString());
     }
 
     /**
      * Emits structured [AuthInvariantViolation] log.
-     * Always emitted regardless of debug mode.
+     * Always emitted regardless of debug mode (critical safety event).
      */
     public static void invariantViolation(String stage, String connId, Long generation, String username,
                                            String oldState, String newState,

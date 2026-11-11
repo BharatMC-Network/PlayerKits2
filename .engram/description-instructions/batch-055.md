@@ -1,4 +1,4 @@
-# Node Description Batch 56 of 120
+# Node Description Batch 56 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "integrations_kitintegrationmanager_kitintegrationmanager_isinventoryfull": ".isInventoryFull()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L58 | neighbors=[KitIntegrationManager, .giveKit()]
 - "integrations_kitintegrationmanager_kitresult_fail": ".fail()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L74 | neighbors=[.giveKit(), KitResult]
 - "integrations_kitintegrationmanager_kitresult_fallback": ".fallback()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L75 | neighbors=[.giveKit(), KitResult]
 - "integrations_kitintegrationmanager_kitresult_success": ".success()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L73 | neighbors=[.giveKit(), KitResult]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititem_kititem_setoffhand": ".setOffhand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L266 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setpotiondata": ".setPotionData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L155 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setpreviewslot": ".setPreviewSlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L274 | neighbors=[KitItem, .clone()]
-- "item_kititem_kititem_setskulldata": ".setSkullData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L147 | neighbors=[KitItem, .clone()]
 
 ## Instructions
 

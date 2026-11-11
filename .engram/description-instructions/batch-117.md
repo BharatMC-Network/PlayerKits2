@@ -1,4 +1,4 @@
-# Node Description Batch 118 of 120
+# Node Description Batch 118 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "headhook": "HeadHook" | kind=code-symbol
 - "homeslot": "HomeSlot" | kind=code-symbol
 - "homesmanager": "HomesManager" | kind=code-symbol
 - "hooksmanager": "HooksManager" | kind=code-symbol
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "moduletype": "ModuleType" | kind=code-symbol
 - "movementtracker": "MovementTracker" | kind=code-symbol
 - "namecolormanager": "NameColorManager" | kind=code-symbol
-- "newordermenu": "NewOrderMenu" | kind=code-symbol
 
 ## Instructions
 

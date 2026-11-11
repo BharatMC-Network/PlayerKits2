@@ -1,4 +1,4 @@
-# Node Description Batch 77 of 120
+# Node Description Batch 77 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "crypto_ecdhkeymanager_ecdhkeymanager_ecdhkeymanager": ".ECDHKeyManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L46 | neighbors=[ECDHKeyManager]
 - "crypto_ecdhkeymanager_ecdhkeymanager_encryptchannel": ".encryptChannel()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L116 | neighbors=[ECDHKeyManager]
 - "crypto_ecdhkeymanager_ecdhkeymanager_evictfromcache": ".evictFromCache()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L321 | neighbors=[ECDHKeyManager]
 - "crypto_ecdhkeymanager_encryptedmessage_encryptedmessage": ".EncryptedMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/crypto/ECDHKeyManager.java:L385 | neighbors=[EncryptedMessage]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "dependencies_metrics_simplepie_simplepie": ".SimplePie()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L699 | neighbors=[SimplePie]
 - "dependencies_metrics_singlelinechart_singlelinechart": ".SingleLineChart()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L479 | neighbors=[SingleLineChart]
 - "dependencymanager": "DependencyManager" | kind=code-symbol | neighbors=[PlayerKits2]
-- "deploy_frontend_vps_main": "main()" | kind=code-symbol | source=deploy_frontend_vps.js:L4 | neighbors=[deploy_frontend_vps.js]
 
 ## Instructions
 

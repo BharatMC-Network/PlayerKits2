@@ -49,6 +49,7 @@ public class BountyCommand implements CommandExecutor, TabCompleter {
         String sub = args[0].toLowerCase(Locale.ROOT);
         switch (sub) {
             case "add"     -> add(sender, args);
+            case "self"    -> self(sender, args);
             case "remove"  -> remove(sender, args);
             case "top"     -> top(sender);
             case "stats"   -> stats(sender, args);
@@ -62,6 +63,17 @@ public class BountyCommand implements CommandExecutor, TabCompleter {
             default        -> sender.sendMessage(plugin.configs().message("unknown-command"));
         }
         return true;
+    }
+
+    private void self(CommandSender sender, String[] args) {
+        if (!(sender instanceof Player player)) { sender.sendMessage(plugin.configs().message("player-only")); return; }
+        if (!use(player) || !cooldown(player)) return;
+        if (!player.hasPermission("bmcbounty.self")) { player.sendMessage(plugin.configs().message("no-permission")); return; }
+        if (args.length < 2) { player.sendMessage(Text.color("&cUsage: /bounty self <amount>")); return; }
+        double amount = parseAmount(args[1]);
+        if (amount <= 0) { player.sendMessage(plugin.configs().message("invalid-number")); return; }
+        cooldowns.mark(player.getUniqueId(), "command");
+        bountyService.addSelfBounty(player, amount);
     }
 
     private void add(CommandSender sender, String[] args) {
@@ -237,7 +249,7 @@ public class BountyCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         List<String> values = new ArrayList<>();
         if (args.length == 1) {
-            values.addAll(List.of("add", "remove", "top", "gui", "stats", "help", "reload", "track", "search", "admin", "inspect", "wipe"));
+            values.addAll(List.of("add", "self", "remove", "top", "gui", "stats", "help", "reload", "track", "search", "admin", "inspect", "wipe"));
         } else if (args.length == 2 && List.of("add", "remove", "track", "search", "inspect", "wipe", "stats").contains(args[0].toLowerCase(Locale.ROOT))) {
             Bukkit.getOnlinePlayers().forEach(p -> values.add(p.getName()));
         }

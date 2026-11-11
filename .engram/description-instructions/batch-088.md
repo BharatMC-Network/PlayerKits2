@@ -1,4 +1,4 @@
-# Node Description Batch 89 of 120
+# Node Description Batch 89 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "listeners_serverswitchlistener_serverswitchlistener_onserverpostconnect": ".onServerPostConnect()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/listeners/ServerSwitchListener.java:L24 | neighbors=[ServerSwitchListener]
 - "listeners_serverswitchlistener_serverswitchlistener_serverswitchlistener": ".ServerSwitchListener()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/listeners/ServerSwitchListener.java:L19 | neighbors=[ServerSwitchListener]
 - "listeners_voteremindermanager_voteremindermanager_onplayerjoin": ".onPlayerJoin()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/VoteReminderManager.java:L20 | neighbors=[VoteReminderManager]
 - "listeners_voteremindermanager_voteremindermanager_triggerreminder": ".triggerReminder()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/VoteReminderManager.java:L42 | neighbors=[VoteReminderManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_kititemmanager_kititemmanager_replacevariables": ".replaceVariables()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitItemManager.java:L814 | neighbors=[KitItemManager]
 - "managers_kititemmanager_kititemmanager_savekititemonconfig": ".saveKitItemOnConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitItemManager.java:L386 | neighbors=[KitItemManager]
 - "managers_kitsmanager_kitsmanager_getkits": ".getKits()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L42 | neighbors=[KitsManager]
-- "managers_kitsmanager_kitsmanager_getplugin": ".getPlugin()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L34 | neighbors=[KitsManager]
 
 ## Instructions
 

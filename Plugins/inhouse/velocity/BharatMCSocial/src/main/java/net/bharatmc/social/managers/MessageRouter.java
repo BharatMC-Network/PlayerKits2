@@ -231,35 +231,9 @@ public class MessageRouter {
             EncryptedMessage effectiveWebEnc = (webEncrypted != null) ? webEncrypted : createFallbackEncryption(plaintext);
 
             // 1. Buffer directly into Redis (Fast, in-memory, zero DB lag)
-            if (plugin.getRedisManager() != null) {
-                try {
-                    com.google.gson.JsonObject redisObj = new com.google.gson.JsonObject();
-                    redisObj.addProperty("sender_uuid", senderUuid.toString());
-                    redisObj.addProperty("sender_name", senderName);
-                    redisObj.addProperty("receiver_uuid", finalRecipientUuid.toString());
-                    redisObj.addProperty("receiver_name", recipientName);
+            // NOTE: Do not duplicate bufferSocialMessage here; apiClient.sendEncryptedMessage already
+            // records the DM and streams it to recipients who are not on this local proxy instance.
 
-                    com.google.gson.JsonObject gPay = new com.google.gson.JsonObject();
-                    gPay.addProperty("ciphertext", effectiveGameEnc.ciphertext);
-                    gPay.addProperty("iv", effectiveGameEnc.iv);
-                    gPay.addProperty("auth_tag", effectiveGameEnc.authTag);
-                    redisObj.add("game_payload", gPay);
-
-                    com.google.gson.JsonObject wPay = new com.google.gson.JsonObject();
-                    wPay.addProperty("ciphertext", effectiveWebEnc.ciphertext);
-                    wPay.addProperty("iv", effectiveWebEnc.iv);
-                    wPay.addProperty("auth_tag", effectiveWebEnc.authTag);
-                    redisObj.add("web_payload", wPay);
-
-                    com.google.gson.JsonObject ctxObj = new com.google.gson.JsonObject();
-                    ctxObj.addProperty("server", serverContext);
-                    ctxObj.addProperty("timestamp", System.currentTimeMillis());
-                    redisObj.add("context", ctxObj);
-                    plugin.getRedisManager().bufferSocialMessage(redisObj.toString(), senderUuid, finalRecipientUuid);
-                } catch (Exception ex) {
-                    logger.warn("[MessageRouter] Redis buffering failed: {}", ex.getMessage());
-                }
-            }
 
             // 2. Also forward to API for persistent delivery to Postgres social_messages
             apiClient.sendEncryptedMessage(

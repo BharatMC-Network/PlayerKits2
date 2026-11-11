@@ -435,6 +435,7 @@ public class BharatLogin {
             try (InputStream in = Files.newInputStream(configFile)) {
                 this.config = yaml.load(in);
             }
+            com.bharatmc.login.util.AuthDebug.setDebugEnabled(isDebugEnabled());
         } catch (Exception e) {
             logger.error("Failed to load configuration!", e);
         }
@@ -448,6 +449,7 @@ public class BharatLogin {
                 try (InputStream in = Files.newInputStream(configFile)) {
                     this.config = yaml.load(in);
                 }
+                com.bharatmc.login.util.AuthDebug.setDebugEnabled(isDebugEnabled());
                 logger.info("[BharatLogin] Configuration reloaded successfully from disk.");
             }
             if (this.antiVpnManager != null) {
@@ -471,6 +473,7 @@ public class BharatLogin {
             this.config = new java.util.HashMap<>();
         }
         this.config.put("debug", enabled);
+        com.bharatmc.login.util.AuthDebug.setDebugEnabled(enabled);
 
         // 2. Persist to config.yml on disk preserving comments
         try {

@@ -1,4 +1,4 @@
-# Node Description Batch 91 of 120
+# Node Description Batch 91 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_redismanager_redismanager_handleincomingmessage": ".handleIncomingMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L120 | neighbors=[RedisManager]
 - "managers_redismanager_redismanager_redismanager": ".RedisManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L30 | neighbors=[RedisManager]
 - "managers_redismanager_redismanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L195 | neighbors=[RedisManager]
 - "managers_updatecheckermanager_updatecheckermanager_check": ".check()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/UpdateCheckerManager.java:L20 | neighbors=[UpdateCheckerManager]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "messages_messagesender_messagesender_senddelayedmessage": ".sendDelayedMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageSender.java:L63 | neighbors=[MessageSender]
 - "messages_messagesender_messagesender_senddelayedmessages": ".sendDelayedMessages()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageSender.java:L72 | neighbors=[MessageSender]
 - "messages_messagesender_messagesender_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageSender.java:L16 | neighbors=[MessageSender]
-- "messages_messagesender_messagesender_sendmessages": ".sendMessages()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageSender.java:L24 | neighbors=[MessageSender]
 
 ## Instructions
 

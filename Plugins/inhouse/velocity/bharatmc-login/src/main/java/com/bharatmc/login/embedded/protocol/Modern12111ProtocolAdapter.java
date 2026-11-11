@@ -6,7 +6,8 @@ import io.netty.buffer.ByteBuf;
 
 /**
  * Protocol adapter for Minecraft 1.21.9 - 1.21.11 (protocols 773 - 774).
- * Shifted packet IDs: JoinGame 0x30, OpenScreen 0x39, PlayerAbilities 0x3E, Position 0x46, Spawn 0x5F.
+ * Packet IDs: JoinGame 0x30, OpenScreen 0x39, PlayerAbilities 0x3E, Position 0x46,
+ * SetCenterChunk 0x5E, SpawnPosition 0x61, EntityMetadata 0x63, HeldItemSlot 0x69, UpdateTime 0x71.
  */
 public class Modern12111ProtocolAdapter extends AbstractProtocolAdapter {
 
@@ -52,12 +53,12 @@ public class Modern12111ProtocolAdapter extends AbstractProtocolAdapter {
 
     @Override
     public int getSpawnPositionPacketId() {
-        return 0x5F;
+        return 0x61;
     }
 
     @Override
     public int getCenterChunkPacketId() {
-        return 0x5C; // Set Center Chunk (Update View Position) — 1.21.9–1.21.11
+        return 0x5E; // Set Center Chunk (Update View Position) — 1.21.9–1.21.11
     }
 
     @Override
@@ -125,7 +126,7 @@ public class Modern12111ProtocolAdapter extends AbstractProtocolAdapter {
     public int getSpawnEntityPacketId() { return 0x01; }
 
     @Override
-    public int getEntityMetadataPacketId() { return 0x61; }
+    public int getEntityMetadataPacketId() { return 0x63; }
 
     @Override
     public int getItemFrameEntityTypeId() {
@@ -136,7 +137,7 @@ public class Modern12111ProtocolAdapter extends AbstractProtocolAdapter {
     public int getInitializeWorldBorderPacketId() { return 0x2A; } // initialize_world_border
 
     @Override
-    public int getUpdateTimePacketId() { return 0x6F; } // update_time
+    public int getUpdateTimePacketId() { return 0x71; } // update_time
 
     @Override
     public int getChunkBatchStartPacketId() {

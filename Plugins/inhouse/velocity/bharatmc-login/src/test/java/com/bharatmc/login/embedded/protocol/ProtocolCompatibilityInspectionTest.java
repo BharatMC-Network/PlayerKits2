@@ -285,6 +285,52 @@ public class ProtocolCompatibilityInspectionTest {
             org.junit.jupiter.api.Assertions.assertEquals(0x25, adapter.getInitializeWorldBorderPacketId(), "WorldBorder for " + v.getName());
             org.junit.jupiter.api.Assertions.assertEquals(0x6A, adapter.getUpdateTimePacketId(), "UpdateTime for " + v.getName());
         }
+
+        ProtocolVersion[] modern12111Versions = {
+                ProtocolVersion.MINECRAFT_1_21_9,
+                ProtocolVersion.MINECRAFT_1_21_11
+        };
+
+        for (ProtocolVersion v : modern12111Versions) {
+            ProtocolAdapter adapter = ProtocolAdapterRegistry.get(v);
+            org.junit.jupiter.api.Assertions.assertEquals(0x69, adapter.getHeldItemSlotPacketId(), "HeldItemSlot for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x14, adapter.getSetSlotPacketId(), "SetSlot for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x38, adapter.getOpenBookPacketId(), "OpenBook for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x39, adapter.getOpenScreenPacketId(), "OpenScreen for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x3E, adapter.getPlayerAbilitiesPacketId(), "Abilities for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x61, adapter.getSpawnPositionPacketId(), "SpawnPosition for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x5E, adapter.getCenterChunkPacketId(), "CenterChunk for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x2C, adapter.getLevelChunkPacketId(), "LevelChunk for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x46, adapter.getPlayerPositionAndLookPacketId(), "PositionAndLook for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x26, adapter.getChangeGameStatePacketId(), "ChangeGameState for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x31, adapter.getMapDataPacketId(), "MapData for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x63, adapter.getEntityMetadataPacketId(), "EntityMetadata for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x2A, adapter.getInitializeWorldBorderPacketId(), "WorldBorder for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x71, adapter.getUpdateTimePacketId(), "UpdateTime for " + v.getName());
+        }
+
+        ProtocolVersion[] modern26xVersions = {
+                ProtocolVersion.MINECRAFT_26_1,
+                ProtocolVersion.MINECRAFT_26_2
+        };
+
+        for (ProtocolVersion v : modern26xVersions) {
+            ProtocolAdapter adapter = ProtocolAdapterRegistry.get(v);
+            org.junit.jupiter.api.Assertions.assertEquals(0x69, adapter.getHeldItemSlotPacketId(), "HeldItemSlot for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x14, adapter.getSetSlotPacketId(), "SetSlot for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x3A, adapter.getOpenBookPacketId(), "OpenBook for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x3B, adapter.getOpenScreenPacketId(), "OpenScreen for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x40, adapter.getPlayerAbilitiesPacketId(), "Abilities for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x61, adapter.getSpawnPositionPacketId(), "SpawnPosition for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x5E, adapter.getCenterChunkPacketId(), "CenterChunk for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x2D, adapter.getLevelChunkPacketId(), "LevelChunk for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x48, adapter.getPlayerPositionAndLookPacketId(), "PositionAndLook for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x26, adapter.getChangeGameStatePacketId(), "ChangeGameState for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x33, adapter.getMapDataPacketId(), "MapData for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x63, adapter.getEntityMetadataPacketId(), "EntityMetadata for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x2B, adapter.getInitializeWorldBorderPacketId(), "WorldBorder for " + v.getName());
+            org.junit.jupiter.api.Assertions.assertEquals(0x71, adapter.getUpdateTimePacketId(), "UpdateTime for " + v.getName());
+        }
     }
 
     @Test

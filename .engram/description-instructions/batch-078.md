@@ -1,4 +1,4 @@
-# Node Description Batch 79 of 120
+# Node Description Batch 79 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_markauthenticated": ".markAuthenticated()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L287 | neighbors=[EmbeddedAuthCoordinator]
 - "embedded_embeddedauthcoordinator_embeddedauthcoordinator_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L581 | neighbors=[EmbeddedAuthCoordinator]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createactionbarpacket": ".createActionBarPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L286 | neighbors=[EmbeddedAuthPacketCodec]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec_createsystemchatpacket": ".createSystemChatPacket()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L274 | neighbors=[EmbeddedAuthPacketCodec]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_packetwriter_packetwriter_getbuf": ".getBuf()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L23 | neighbors=[PacketWriter]
 - "embedded_packetwriter_packetwriter_writeboolean": ".writeBoolean()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L73 | neighbors=[PacketWriter]
 - "embedded_packetwriter_packetwriter_writedouble": ".writeDouble()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L98 | neighbors=[PacketWriter]
-- "embedded_packetwriter_packetwriter_writefloat": ".writeFloat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L93 | neighbors=[PacketWriter]
 
 ## Instructions
 

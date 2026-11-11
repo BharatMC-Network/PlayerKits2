@@ -26,4 +26,14 @@ public class Settings {
     public int compassUnlockWantedLevel() { return config.getInt("tracking.compass-unlock-wanted-level", 3); }
     public double dailyReward() { return config.getDouble("contracts.daily-reward", 50000.0); }
     public int dailyRequiredKills() { return config.getInt("contracts.daily-required-kills", 3); }
+
+    // Self Bounty Settings
+    public boolean selfBountyEnabled() { return config.getBoolean("self-bounty.enabled", true); }
+    public double selfBountyMin() { return config.getDouble("self-bounty.min-amount", minBounty()); }
+    public double selfBountyMax() { return config.getDouble("self-bounty.max-amount", maxBounty()); }
+    public double selfBountyTaxPercent() { return config.getDouble("self-bounty.tax-percent", taxPercent()); }
+    public boolean selfBountyGlowing() { return config.getBoolean("self-bounty.glowing", true); }
+    public boolean selfBountyBroadcastCoords() { return config.getBoolean("self-bounty.coordinate-broadcast.enabled", true); }
+    public long selfBountyBroadcastIntervalTicks() { return Math.max(200L, config.getLong("self-bounty.coordinate-broadcast.interval-seconds", 60L) * 20L); }
+    public String selfBountyBroadcastSound() { return config.getString("self-bounty.coordinate-broadcast.sound", "ENTITY_ENDER_DRAGON_GROWL"); }
 }

@@ -760,7 +760,7 @@ public abstract class AbstractProtocolAdapter implements ProtocolAdapter {
     @Override
     public int getHeldItemSlotPacketId() {
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_1))  return 0x69;
-        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x67;
+        if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_9)) return 0x69;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_5)) return 0x62;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_21_2)) return 0x63;
         if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_1_20_5)) return 0x53;

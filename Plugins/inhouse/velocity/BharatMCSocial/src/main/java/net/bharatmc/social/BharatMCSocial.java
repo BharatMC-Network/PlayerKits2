@@ -276,6 +276,12 @@ public class BharatMCSocial {
             commandManager.metaBuilder("link").aliases("discordlink", "dclink").build(),
             new LinkCommand(this)
         );
+
+        // /unlink — Discord Account Unlinking
+        commandManager.register(
+            commandManager.metaBuilder("unlink").aliases("discordunlink", "dcunlink").build(),
+            new UnlinkCommand(this)
+        );
     }
 
     // ── Getters ──────────────────────────────────────────────

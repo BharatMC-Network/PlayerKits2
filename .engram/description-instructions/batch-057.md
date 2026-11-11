@@ -1,4 +1,4 @@
-# Node Description Batch 58 of 120
+# Node Description Batch 58 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "login_bharatlogin_bharatlogin_onprelogin": ".onPreLogin()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L516 | neighbors=[BharatLogin, .doPreLogin()]
 - "login_bharatlogin_bharatlogin_onproxyping": ".onProxyPing()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1129 | neighbors=[BharatLogin, .debug()]
 - "login_bharatlogin_bharatlogin_publishimmediatedisconnect": ".publishImmediateDisconnect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2411 | neighbors=[BharatLogin, .debug()]
 - "login_bharatlogin_bharatlogin_queryashcon": ".queryAshcon()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L876 | neighbors=[BharatLogin, .fetchPremiumUUID()]
@@ -37,8 +38,8 @@ one-sentence description — no prose, no markdown fences.
 - "managers_kitsmanager_kitsmanager_givefirstjoinkit": ".giveFirstJoinKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L374 | neighbors=[KitsManager, .giveKit()]
 - "managers_kitsmanager_kitsmanager_passprice": ".passPrice()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L429 | neighbors=[KitsManager, .giveKit()]
 - "managers_kitsmanager_kitsmanager_removekit": ".removeKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L59 | neighbors=[KitsManager, .deleteKit()]
-- "managers_messagerouter_messagerouter_createfallbackencryption": ".createFallbackEncryption()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L452 | neighbors=[MessageRouter, .routePrivateMessage()]
-- "managers_messagerouter_messagerouter_isratelimited": ".isRateLimited()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L428 | neighbors=[MessageRouter, .routePrivateMessage()]
+- "managers_messagerouter_messagerouter_createfallbackencryption": ".createFallbackEncryption()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L426 | neighbors=[MessageRouter, .routePrivateMessage()]
+- "managers_messagerouter_messagerouter_isratelimited": ".isRateLimited()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L402 | neighbors=[MessageRouter, .routePrivateMessage()]
 - "managers_messagesmanager_messagesmanager_getlegacycoloredmessage": ".getLegacyColoredMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L102 | neighbors=[MessagesManager, .sendMessage()]
 - "managers_messagesmanager_messagesmanager_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L88 | neighbors=[MessagesManager, .getLegacyColoredMessage()]
 - "managers_migrationmanager_migrationmanager_getdisplayitem": ".getDisplayItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MigrationManager.java:L160 | neighbors=[MigrationManager, .migrateKits()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_playerdatamanager_playerdatamanager_setkitcooldown": ".setKitCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L78 | neighbors=[PlayerDataManager, .getPlayer()]
 - "managers_playerdatamanager_playerdatamanager_setkitonetime": ".setKitOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L103 | neighbors=[PlayerDataManager, .getPlayer()]
 - "managers_playerdatamanager_playerdatamanager_updateplayername": ".updatePlayerName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L49 | neighbors=[PlayerDataManager, .manageJoin()]
-- "managers_redismanager_redismanager_connect": ".connect()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L34 | neighbors=[RedisManager, .startSubscriber()]
 
 ## Instructions
 

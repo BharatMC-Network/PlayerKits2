@@ -1,4 +1,4 @@
-# Node Description Batch 45 of 120
+# Node Description Batch 45 of 121
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_asyncsaver_savetask_schedule": ".schedule()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L59 | neighbors=[.scheduleSave(), SaveTask, .saveNow()]
 - "util_authutils_authutils_verifyjpremiumsha256": ".verifyJPremiumSHA256()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L108 | neighbors=[AuthUtils, .sha256(), .verifyPassword()]
 - "util_authutils_authutils_verifypassword": ".verifyPassword()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L83 | neighbors=[AuthUtils, .verifyJPremiumSHA256(), .verifyPasswordAsync()]
 - "util_cooldowns": "Cooldowns.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Cooldowns, 85d4ed9 Add Data Import/Export feature]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "actionbar_actionbarapi_actionbarapi": "ActionBarAPI" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/actionbar/ActionBarAPI.java:L17 | neighbors=[ActionBarAPI.java, .sendActionBar()]
 - "agents_mcp_mcp_server_docker": "docker" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, docker]
 - "ajneb97_maincommand_maincommand_create": ".create()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L340 | neighbors=[MainCommand, .onCommand()]
-- "ajneb97_maincommand_maincommand_delete": ".delete()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L367 | neighbors=[MainCommand, .onCommand()]
 
 ## Instructions
 

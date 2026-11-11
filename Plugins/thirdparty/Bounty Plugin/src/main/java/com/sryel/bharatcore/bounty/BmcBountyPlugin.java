@@ -71,11 +71,15 @@ public class BmcBountyPlugin extends JavaPlugin {
         registerPlaceholderApi();
         trackingService.start();
         contractService.start();
+        bountyService.startSelfBountyTask();
         getLogger().info("BMC-Bounty enabled.");
     }
 
     @Override
     public void onDisable() {
+        if (bountyService != null) {
+            bountyService.stopSelfBountyTask();
+        }
         if (contractService != null) {
             contractService.stop();
         }
@@ -95,6 +99,7 @@ public class BmcBountyPlugin extends JavaPlugin {
         configs.load();
         trackingService.start();
         contractService.start();
+        bountyService.startSelfBountyTask();
     }
 
     private void registerCommands() {
