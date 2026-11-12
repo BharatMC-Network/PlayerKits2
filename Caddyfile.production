@@ -56,7 +56,7 @@ bmc.best, www.bmc.best {
 	@root path /
 	redir @root https://bharatmc.net temporary
 
-	@slug path_regexp link ^/([a-zA-Z0-9_-]+)/?$
+	@slug path_regexp link ^/(?:(?:r|go)/)?([a-zA-Z0-9_-]+)/?$
 	handle @slug {
 		rewrite * /api/shortlinks/r/{re.link.1}
 		reverse_proxy 127.0.0.1:8888 {
