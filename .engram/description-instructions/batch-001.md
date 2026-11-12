@@ -1,4 +1,4 @@
-# Node Description Batch 2 of 121
+# Node Description Batch 2 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_core": "core.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BM25, _contains_phrase(), detect_domain(), _domain_keywords(), _exact_match_diagnostic()]
 - "commit:repo:github.com/brdshado/BharatMC@b4202546710c918291179eac71186f9b83b0f0e2": "b420254 Fix 1.21.11 Auth-Limbo visual presentation, chunks, and entity metadata" | kind=Commit | source=git | neighbors=[BharatMC, c3dabcb fix(protocol): remove redundant…, f05fa83 fix(protocol): resolve 1.21.11 …, BharatLoginProviderImpl.java, build.gradle, AuthCommand.java]
 - "config_socialconfig_socialconfig": "SocialConfig" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L13 | neighbors=[SocialConfig.java, .getApiBaseUrl(), .getApiKey(), .getApiSecret(), .getApiTimeoutSeconds(), .getEmoteCooldown()]
 - "fileconfiguration": "FileConfiguration" | kind=code-symbol | neighbors=[MainCommand.java, BroadcastManager.java, BroadcastManager, ConfigManager.java, ConfigManager, PluginConfig.java]
@@ -60,10 +61,9 @@ one-sentence description — no prose, no markdown fences.
 - "commit:repo:github.com/brdshado/BharatMC@89322c9769902ba077876f0ad1ebcab416865d11": "89322c9 fix(core): migrate to native prisma transactions, resolve stuck queued …" | kind=Commit | source=git | neighbors=[BharatMC, e031f66 chore(submodule): update bmc re…, a848100 fix(login): add 400ms fail-safe…, build.gradle, DatabaseManager.java, RedisManager.java]
 - "config_pluginconfig_pluginconfig": "PluginConfig" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L14 | neighbors=[PluginConfig.java, .animationSize(), .applyPlaceholders(), .color(), .confirmSize(), .getBoolean()]
 - "embedded_embeddedauthpacketcodec_embeddedauthpacketcodec": "EmbeddedAuthPacketCodec" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthPacketCodec.java:L34 | neighbors=[EmbeddedAuthPacketCodec.java, .createActionBarPacket(), .createChunkBatchFinished(), .createChunkBatchStart(), .createJoinGame(), .createKnownPacks()]
+- "gui_guimanager": "GuiManager.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, 9265454 feat(store): debounce reward re…, BmcBountyPlugin, Bounty, BountyService, CoinFlip]
 - "listener": "Listener" | kind=code-symbol | neighbors=[CombatListener.java, CombatListener, GuiListener.java, GuiListener, PlayerListener.java, PlayerListener]
 - "managers_playerdatamanager_playerdatamanager": "PlayerDataManager" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L19 | neighbors=[PlayerDataManager.java, .addPlayer(), .getKitCooldown(), .getKitCooldownString(), .getPlayer(), .getPlayerByName()]
-- "protocol_preconfigprotocoladapter_preconfigprotocoladapter": "PreConfigProtocolAdapter" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PreConfigProtocolAdapter.java:L18 | neighbors=[PreConfigProtocolAdapter.java, AbstractProtocolAdapter, .createJoinGame(), .fallbackJoinGamePacketId(), .getCenterChunkPacketId(), .getChangeGameStatePacketId()]
-- "bytebuf": "ByteBuf" | kind=code-symbol | neighbors=[EmbeddedAuthChannelInitializer.java, EmbeddedAuthCoordinator.java, EmbeddedAuthPacketCodec.java, EmbeddedAuthSession.java, MinecraftFrameDecoder.java, MinecraftFrameEncoder.java]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 30 of 121
+# Node Description Batch 30 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -12,60 +12,51 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
-For an entity node (any other kind — e.g. a person, place, event, object),
-describe what the entity is and its role, grounded in its type, its
-relations (neighbors) and the provided citations/evidence — e.g.
-"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
-Ground entity descriptions in the citations/evidence when present; do not
-speculate beyond the context, so a node with no supporting context may be
-left out of the reply.
-LANGUAGE: each entry has a `lang=` marker giving the language of its source.
-Write that entry's description in EXACTLY that language. Do not translate to
-a single common language — match each node's source language individually.
+Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "bufferedimage": "BufferedImage" | kind=code-symbol | neighbors=[AuthPresentationManager.java, GenerateAuthImages.java, GenerateDiagnosticImage.java] | lang=en
-- "cluster_clustercoordinator_clustercoordinator_start": ".start()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L81 | neighbors=[ClusterCoordinator, .startHeartbeat(), .startPubSubListener()] | lang=en
-- "command_authcommand_authcommand_handle2faoff": ".handle2FAOff()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L469 | neighbors=[AuthCommand, .execute(), .resolveUUID()] | lang=en
-- "command_authcommand_authcommand_handlealts": ".handleAlts()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L635 | neighbors=[AuthCommand, .execute(), .resolveUUID()] | lang=en
-- "command_authcommand_authcommand_handleforceaccounttype": ".handleForceAccountType()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L511 | neighbors=[AuthCommand, .execute(), .resolveUUID()] | lang=en
-- "command_authcommand_authcommand_handleforceblacklist": ".handleForceBlacklist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L1042 | neighbors=[AuthCommand, .execute(), .resolveUUID()] | lang=en
-- "command_authcommand_authcommand_handleforcechangepassword": ".handleForceChangePassword()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L482 | neighbors=[AuthCommand, .execute(), .resolveUUID()] | lang=en
-- "command_authcommand_authcommand_handleforcelogin": ".handleForceLogin()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L387 | neighbors=[AuthCommand, .execute(), .releaseAndRedirect()] | lang=en
-- "command_authcommand_authcommand_handleforcepurge": ".handleForcePurge()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L673 | neighbors=[AuthCommand, .execute(), .resolveUUID()] | lang=en
-- "command_authcommand_authcommand_handleforceregister": ".handleForceRegister()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L439 | neighbors=[AuthCommand, .execute(), .releaseAndRedirect()] | lang=en
-- "command_authcommand_authcommand_handleforceunblacklist": ".handleForceUnblacklist()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L1070 | neighbors=[AuthCommand, .execute(), .resolveUUID()] | lang=en
-- "command_authcommand_authcommand_handleunregister": ".handleUnregister()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L402 | neighbors=[AuthCommand, .execute(), .resolveUUID()] | lang=en
-- "command_authcommand_authcommand_releaseandredirect": ".releaseAndRedirect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L1018 | neighbors=[AuthCommand, .handleForceLogin(), .handleForceRegister()] | lang=en
-- "command_bountycommand_bountycommand_cooldown": ".cooldown()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L224 | neighbors=[BountyCommand, .add(), .self()] | lang=en
-- "command_bountycommand_bountycommand_inspect": ".inspect()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L185 | neighbors=[BountyCommand, .stats(), .onCommand()] | lang=en
-- "command_bountycommand_bountycommand_parseamount": ".parseAmount()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L235 | neighbors=[BountyCommand, .add(), .self()] | lang=en
-- "command_bountycommand_bountycommand_search": ".search()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L170 | neighbors=[BountyCommand, .onCommand(), .use()] | lang=en
-- "command_bountycommand_bountycommand_stats": ".stats()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L124 | neighbors=[BountyCommand, .inspect(), .onCommand()] | lang=en
-- "command_bountycommand_bountycommand_track": ".track()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/command/BountyCommand.java:L151 | neighbors=[BountyCommand, .onCommand(), .use()] | lang=en
-- "command_coinflipcommand_coinflipcommand_handlecreate": ".handleCreate()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/command/CoinFlipCommand.java:L128 | neighbors=[CoinFlipCommand, .parseAmount(), .onCommand()] | lang=en
-- "command_coinflipcommand_coinflipcommand_parseamount": ".parseAmount()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/command/CoinFlipCommand.java:L187 | neighbors=[CoinFlipCommand, .handleCreate(), .onCommand()] | lang=en
-- "commands_bmccommand_bmccommand_checkandregisteroperation": ".checkAndRegisterOperation()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L919 | neighbors=[BMCCommand, .handleGiveCoins(), .handleTakeCoins()] | lang=en
-- "commands_bmccommand_bmccommand_handlelinkcommand": ".handleLinkCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L764 | neighbors=[BMCCommand, .generateLinkingCode(), .onCommand()] | lang=en
-- "commands_bmccommand_bmccommand_handlepaycommand": ".handlePayCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L510 | neighbors=[BMCCommand, .updatePlayerDataAndTab(), .onCommand()] | lang=en
-- "commands_bmccommand_bmccommand_hasadminaccess": ".hasAdminAccess()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L39 | neighbors=[BMCCommand, .onCommand(), .onTabComplete()] | lang=en
-- "commands_bmccommand_bmccommand_releasependingoperation": ".releasePendingOperation()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L940 | neighbors=[BMCCommand, .handleGiveCoins(), .handleTakeCoins()] | lang=en
-- "commands_bmccommand_bmccommand_senderrormessage": ".sendErrorMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L979 | neighbors=[BMCCommand, .handleGiveCoins(), .handleTakeCoins()] | lang=en
-- "commands_linkcommand_linkcommand_sendalreadylinkedmessage": ".sendAlreadyLinkedMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LinkCommand.java:L85 | neighbors=[LinkCommand, .execute(), .fallbackToRedis()] | lang=en
-- "commands_linkcommand_linkcommand_sendlinkcodemessage": ".sendLinkCodeMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LinkCommand.java:L102 | neighbors=[LinkCommand, .execute(), .fallbackToRedis()] | lang=en
-- "commands_socialcommand_socialcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/SocialCommand.java:L60 | neighbors=[SocialCommand, .execute(), .suggest()] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@01912da5136d9dac7849d2c9c1789063adb1a58c": "01912da Update bmc submodule: Generate Redeem Code title" | kind=Commit | source=git | neighbors=[BharatMC, b4d978c fix(social): add missing msg.fo…, e0a34d3 chore: update bmc submodule poi…] | lang=pt
-- "commit:repo:github.com/brdshado/BharatMC@042e133ed0d1e1f79dd888b94a2a07becd227ade": "042e133 Add Data Import/Export feature" | kind=Commit | source=git | neighbors=[core-split, bacf14d feat(ticketing): unified multi-…, e43f462 Fix missing listener block for …] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@0454170cc2cdf8b175589e0f654f26c0bf9711b2": "0454170 chore(submodule): update Bharat-core submodule pointer" | kind=Commit | source=git | neighbors=[BharatMC, 90d0c4d chore(submodule): update bmc su…, 0d280e4 chore(submodule): bump Bharat-c…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@0656f0a0cb3cf9aa93d9ae870131edaa9f05dbd5": "0656f0a chore(submodule): update bmc pointer with og whitelist fix" | kind=Commit | source=git | neighbors=[BharatMC, b3564c2 chore(submodule): update bmc po…, cc5505e chore(submodule): bump bmc poin…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@06ab01c49993d0e7474dbae145122e64f30c8bf4": "06ab01c chore(submodule): bump bmc submodule to include heap limit build fix" | kind=Commit | source=git | neighbors=[BharatMC, 7610384 chore: update bmc submodule to …, 1f8650a chore(submodule): bump bmc subm…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@0907cde6559a235070f6a63fad018032d73de885": "0907cde chore: update bmc submodule for 3-tier social notification system" | kind=Commit | source=git | neighbors=[BharatMC, 1ebad78 chore: update bmc submodule for…, cb11ae4 feat(social): sync web online p…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@0a3c24902e065eda7af5c63ffddf20f688545d17": "0a3c249 chore: update bmc submodule for store order automated fulfillment steps" | kind=Commit | source=git | neighbors=[BharatMC, d681d98 chore: update bmc submodule for…, 20cb3a4 chore: update bmc submodule for…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@0b67c5af53423937e3e21f6904b6873f49cd2c53": "0b67c5a chore(submodule): update bmc pointer with 27-slot full chest GUI" | kind=Commit | source=git | neighbors=[BharatMC, 67a8b02 chore(submodule): update bmc po…, 4c2a7e8 chore(submodule): update bmc po…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@0bd99210abf181924fb7322db73ef3ac6671998b": "0bd9921 Fix RoleManagementPage UI sizing and performance lag" | kind=Commit | source=git | neighbors=[BharatMC, f14d151 Increase Role Management modal …, eab8cee Refactor RolesManagementPage pe…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@0cf9f0887abca54a16d4b0f234e60080cfeac315": "0cf9f08 Update bmc submodule: unlinked topup orders on purchase" | kind=Commit | source=git | neighbors=[BharatMC, dbd84ba Update bmc submodule: currency …, 4495ce6 Update bmc submodule with order…] | lang=en
+- "agents_mcp_mcp_server_filesystem": "filesystem" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, npx, @modelcontextprotocol/server-filesystem]
+- "agents_mcp_mcp_server_playwright": "playwright" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, npx, @playwright/mcp]
+- "agents_mcp_mcp_server_postgres": "postgres" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, npx, @modelcontextprotocol/server-postgres]
+- "agents_mcp_mcp_server_puppeteer": "puppeteer" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, npx, @modelcontextprotocol/server-puppeteer]
+- "agents_mcp_mcp_server_sequential_thinking": "sequential-thinking" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, npx, @modelcontextprotocol/server-sequential…]
+- "agents_mcp_mcp_server_serena": "serena" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, uvx, serena-mcp-server]
+- "agents_mcp_mcp_server_stitchmcp": "StitchMCP" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[mcp.json, npx, mcp-remote]
+- "ajneb97_maincommand_maincommand_claim": ".claim()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L252 | neighbors=[MainCommand, .claimKitShortCommand(), .onCommand()]
+- "ajneb97_maincommand_maincommand_claimkitshortcommand": ".claimKitShortCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L322 | neighbors=[MainCommand, .claim(), .onCommand()]
+- "ajneb97_maincommand_maincommand_ontabcomplete": ".onTabComplete()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L406 | neighbors=[MainCommand, .getInventoryCompletions(), .getKitCompletions()]
+- "antivpn_antivpnmanager_antivpnmanager_fetchcloudflarerangesasync": ".fetchCloudflareRangesAsync()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L330 | neighbors=[AntiVpnManager, .downloadCidrs(), .load()]
+- "antivpn_antivpnmanager_antivpnmanager_isregistrationvpnblocked": ".isRegistrationVpnBlocked()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L243 | neighbors=[AntiVpnManager, .isVpnOrProxy(), .matches()]
+- "antivpn_antivpnmanager_cidrrange_matches": ".matches()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L406 | neighbors=[.isExempt(), .isRegistrationVpnBlocked(), CidrRange]
+- "api_bharatloginproviderimpl_bharatloginproviderimpl_hasactivesession": ".hasActiveSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L28 | neighbors=[BharatLoginProviderImpl, .isAuthenticated(), .isOnlineNetworkWide()]
+- "api_bharatmcapiimpl_bharatmcapiimpl_checkaccess": ".checkAccess()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/BharatMCAPIImpl.java:L48 | neighbors=[BharatMCAPIImpl, .giveCoins(), .takeCoins()]
+- "api_bharatmcapiimpl_bharatmcapiimpl_executetransaction": ".executeTransaction()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/BharatMCAPIImpl.java:L193 | neighbors=[BharatMCAPIImpl, .giveCoins(), .takeCoins()]
+- "api_bharatmcapiimpl_bharatmcapiimpl_givecoins": ".giveCoins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/BharatMCAPIImpl.java:L162 | neighbors=[BharatMCAPIImpl, .checkAccess(), .executeTransaction()]
+- "api_bharatmcapiimpl_bharatmcapiimpl_takecoins": ".takeCoins()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/BharatMCAPIImpl.java:L178 | neighbors=[BharatMCAPIImpl, .checkAccess(), .executeTransaction()]
+- "assets_graceful_server_test": "graceful-server.test.ts" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.test.ts:L1 | neighbors=[createHandler(), getPort(), 756b8cd docs: add comprehensive documen…]
+- "basecomponent": "BaseComponent" | kind=code-symbol | neighbors=[ItemUtils.java, JSONMessage.java, JSONMessage]
+- "bctask": "BCTask" | kind=code-symbol | neighbors=[GuiManager.java, PinataManager.java, PinataManager]
+- "bharatmcapi": "BharatMCAPI" | kind=code-symbol | neighbors=[BharatMCAPIImpl, BharatSync.java, BharatSync]
+- "bharatmcsocial_encode": "encode.js" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/encode.js:L1 | neighbors=[encoded, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
+- "bharatmcvotevelocity": "BharatMCVoteVelocity" | kind=code-symbol | neighbors=[VoteCommand, VoteRedisManager, VoteReminderManager]
+- "broadcast_broadcastmanager_broadcastmanager_broadcastmanager": ".BroadcastManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L104 | neighbors=[BroadcastManager, .loadConfig(), .startAutoBroadcast()]
+- "broadcast_broadcastmanager_broadcastmanager_loadconfig": ".loadConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L122 | neighbors=[BroadcastManager, .BroadcastManager(), .reload()]
+- "broadcast_broadcastmanager_broadcastmanager_reload": ".reload()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L206 | neighbors=[BroadcastManager, .loadConfig(), .startAutoBroadcast()]
+- "broadcast_broadcastmanager_cachedevent": "CachedEvent" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L33 | neighbors=[BroadcastManager.java, BroadcastManager, .CachedEvent()]
+- "bufferedimage": "BufferedImage" | kind=code-symbol | neighbors=[AuthPresentationManager.java, GenerateAuthImages.java, GenerateDiagnosticImage.java]
+- "check_account_rows": "check_account_rows.js" | kind=code-symbol | source=check_account_rows.js:L1 | neighbors=[checkAccountRows(), { NodeSSH }, 9265454 feat(store): debounce reward re…]
+- "check_backend_config": "check_backend_config.js" | kind=code-symbol | source=check_backend_config.js:L1 | neighbors=[main(), { NodeSSH }, 9265454 feat(store): debounce reward re…]
+- "check_caddy": "check_caddy.js" | kind=code-symbol | source=check_caddy.js:L1 | neighbors=[main(), { NodeSSH }, 9265454 feat(store): debounce reward re…]
+- "check_creator_status": "check_creator_status.js" | kind=code-symbol | source=check_creator_status.js:L1 | neighbors=[main(), { NodeSSH }, 9265454 feat(store): debounce reward re…]
+- "check_frontend_bundle": "check_frontend_bundle.js" | kind=code-symbol | source=check_frontend_bundle.js:L1 | neighbors=[main(), { NodeSSH }, 9265454 feat(store): debounce reward re…]
+- "check_frontend_port": "check_frontend_port.js" | kind=code-symbol | source=check_frontend_port.js:L1 | neighbors=[main(), { NodeSSH }, 9265454 feat(store): debounce reward re…]
+- "check_guest_stats": "check_guest_stats.js" | kind=code-symbol | source=check_guest_stats.js:L1 | neighbors=[main(), { NodeSSH }, 9265454 feat(store): debounce reward re…]
+- "check_pm2_port": "check_pm2_port.js" | kind=code-symbol | source=check_pm2_port.js:L1 | neighbors=[main(), { NodeSSH }, 9265454 feat(store): debounce reward re…]
+- "check_pools": "check_pools.js" | kind=code-symbol | source=check_pools.js:L1 | neighbors=[check(), { NodeSSH }, 9265454 feat(store): debounce reward re…]
+- "check_prods": "check_prods.js" | kind=code-symbol | source=check_prods.js:L1 | neighbors=[check(), { NodeSSH }, 9265454 feat(store): debounce reward re…]
+- "check_recent_orders": "check_recent_orders.js" | kind=code-symbol | source=check_recent_orders.js:L1 | neighbors=[checkRecentOrders(), { NodeSSH }, 9265454 feat(store): debounce reward re…]
 
 ## Instructions
 

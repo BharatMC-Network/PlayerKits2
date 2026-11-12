@@ -1,4 +1,4 @@
-# Node Description Batch 116 of 121
+# Node Description Batch 116 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,46 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "verifymanager": "VerifyManager" | kind=code-symbol | neighbors=[PlayerKits2]
-- "version": "Version" | kind=code-symbol | neighbors=[NMSManager]
-- "versions_nmsmanager_nmsmanager_getattributes": ".getAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L321 | neighbors=[NMSManager]
-- "versions_nmsmanager_nmsmanager_getnbt": ".getNBT()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L217 | neighbors=[NMSManager]
-- "versions_version_version_addclass": ".addClass()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L15 | neighbors=[Version]
-- "versions_version_version_addmethod": ".addMethod()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L19 | neighbors=[Version]
-- "versions_version_version_getclassref": ".getClassRef()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L23 | neighbors=[Version]
-- "versions_version_version_getmethodref": ".getMethodRef()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L27 | neighbors=[Version]
-- "versions_version_version_version": ".Version()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/Version.java:L10 | neighbors=[Version]
-- "voteforwardconfig": "VoteForwardConfig" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
-- "votepartycache": "VotePartyCache" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
-- "voteredismanager": "VoteRedisManager" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
-- "websocketclient": "WebSocketClient" | kind=code-symbol | neighbors=[BharatMCVoteVelocity]
-- "world": "World" | kind=code-symbol | neighbors=[PinataConfigManager.java]
-- "abstractinventory": "AbstractInventory" | kind=code-symbol
-- "action": "Action" | kind=code-symbol
-- "actionmanager": "ActionManager" | kind=code-symbol
-- "activematch": "ActiveMatch" | kind=code-symbol
-- "activeprompt": "ActivePrompt" | kind=code-symbol
-- "afkmanager": "AFKManager" | kind=code-symbol
-- "afkregion": "AFKRegion" | kind=code-symbol
-- "afkzonemanager": "AFKZoneManager" | kind=code-symbol
-- "arenatemplate": "ArenaTemplate" | kind=code-symbol
-- "armorstand": "ArmorStand" | kind=code-symbol
-- "auditmanager": "AuditManager" | kind=code-symbol
-- "basecommand": "BaseCommand" | kind=code-symbol
-- "basemenu": "BaseMenu" | kind=code-symbol
-- "bharatpolice": "BharatPolice" | kind=code-symbol
-- "blackmarketitem": "BlackMarketItem" | kind=code-symbol
-- "blackmarketmanager": "BlackMarketManager" | kind=code-symbol
-- "blockface": "BlockFace" | kind=code-symbol
-- "bmcorders": "BMCOrders" | kind=code-symbol
-- "bmctoolsplugin": "BMCToolsPlugin" | kind=code-symbol
-- "bountyentry": "BountyEntry" | kind=code-symbol
-- "bountymanager": "BountyManager" | kind=code-symbol
-- "bukkitcommandactor": "BukkitCommandActor" | kind=code-symbol
-- "bungeechannellistener": "BungeeChannelListener" | kind=code-symbol
-- "cacheentry": "CacheEntry" | kind=code-symbol
-- "cachemanager": "CacheManager" | kind=code-symbol
-- "camerapath": "CameraPath" | kind=code-symbol
+- "tests_test_data_contracts_testreasoningcontract_test_must_have_and_explicit_signals_are_applied_and_reported": ".test_must_have_and_explicit_signals_are_applied_and_reported()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L119 | neighbors=[TestReasoningContract]
+- "tests_test_data_contracts_testreasoningcontract_test_style_aliases_have_one_exact_owner": ".test_style_aliases_have_one_exact_owner()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L248 | neighbors=[TestReasoningContract]
+- "tests_test_design_system_mode_testantipatterngating_test_dark_clause_dropped_others_kept": ".test_dark_clause_dropped_others_kept()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L127 | neighbors=[TestAntiPatternGating]
+- "tests_test_design_system_mode_testantipatterngating_test_empty_input": ".test_empty_input()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L140 | neighbors=[TestAntiPatternGating]
+- "tests_test_design_system_mode_testantipatterngating_test_light_mode_is_a_no_op": ".test_light_mode_is_a_no_op()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L132 | neighbors=[TestAntiPatternGating]
+- "tests_test_design_system_mode_testantipatterngating_test_unrelated_anti_patterns_survive_dark_mode": ".test_unrelated_anti_patterns_survive_dark_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L136 | neighbors=[TestAntiPatternGating]
+- "tests_test_design_system_mode_testendtoendcoherence_test_dark_query_does_not_advise_against_dark_mode": ".test_dark_query_does_not_advise_against_dark_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L185 | neighbors=[TestEndToEndCoherence]
+- "tests_test_design_system_mode_testendtoendcoherence_test_dark_query_foreground_is_lighter_than_background": ".test_dark_query_foreground_is_lighter_than_background()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L177 | neighbors=[TestEndToEndCoherence]
+- "tests_test_design_system_mode_testendtoendcoherence_test_dark_query_gets_a_dark_background": ".test_dark_query_gets_a_dark_background()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L149 | neighbors=[TestEndToEndCoherence]
+- "tests_test_design_system_mode_testendtoendcoherence_test_generator_exports_every_semantic_foreground_pair": ".test_generator_exports_every_semantic_foreground_pair()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L157 | neighbors=[TestEndToEndCoherence]
+- "tests_test_design_system_mode_testendtoendcoherence_test_light_query_keeps_a_light_background": ".test_light_query_keeps_a_light_background()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L189 | neighbors=[TestEndToEndCoherence]
+- "tests_test_design_system_mode_testlightresultoutputcoherence_setupclass": ".setUpClass()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L200 | neighbors=[TestLightResultOutputCoherence]
+- "tests_test_design_system_mode_testlightresultoutputcoherence_test_ascii_box_lines_never_overflow_the_border": ".test_ascii_box_lines_never_overflow_the_border()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L215 | neighbors=[TestLightResultOutputCoherence]
+- "tests_test_design_system_mode_testlightresultoutputcoherence_test_dark_support_is_qualified_when_the_product_avoids_dark_mode": ".test_dark_support_is_qualified_when_the_product_avoids_dark_mode()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L203 | neighbors=[TestLightResultOutputCoherence]
+- "tests_test_design_system_mode_testlightresultoutputcoherence_test_labels_unchanged_when_dark_mode_is_not_avoided": ".test_labels_unchanged_when_dark_mode_is_not_avoided()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L210 | neighbors=[TestLightResultOutputCoherence]
+- "tests_test_design_system_mode_testlightresultoutputcoherence_test_master_button_text_meets_contrast_on_its_background": ".test_master_button_text_meets_contrast_on_its_background()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L223 | neighbors=[TestLightResultOutputCoherence]
+- "tests_test_design_system_mode_testluminance_test_classifies_backgrounds_from_the_shipped_data": ".test_classifies_backgrounds_from_the_shipped_data()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L70 | neighbors=[TestLuminance]
+- "tests_test_design_system_mode_testluminance_test_missing_background_is_not_dark": ".test_missing_background_is_not_dark()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L75 | neighbors=[TestLuminance]
+- "tests_test_design_system_mode_testluminance_test_parses_six_and_three_digit_hex": ".test_parses_six_and_three_digit_hex()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L61 | neighbors=[TestLuminance]
+- "tests_test_design_system_mode_testluminance_test_returns_none_for_unparseable": ".test_returns_none_for_unparseable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L66 | neighbors=[TestLuminance]
+- "tests_test_design_system_mode_testmoderesolution_test_dark_primary_style_detected": ".test_dark_primary_style_detected()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L81 | neighbors=[TestModeResolution]
+- "tests_test_design_system_mode_testmoderesolution_test_dual_mode_style_is_not_dark_primary": ".test_dual_mode_style_is_not_dark_primary()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L84 | neighbors=[TestModeResolution]
+- "tests_test_design_system_mode_testmoderesolution_test_either_signal_resolves_dark": ".test_either_signal_resolves_dark()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L94 | neighbors=[TestModeResolution]
+- "tests_test_design_system_mode_testmoderesolution_test_query_keywords": ".test_query_keywords()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L88 | neighbors=[TestModeResolution]
+- "tests_test_design_system_mode_testpaletteselection_test_category_identity_wins_over_unrelated_dark_palette": ".test_category_identity_wins_over_unrelated_dark_palette()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L116 | neighbors=[TestPaletteSelection]
+- "tests_test_design_system_mode_testpaletteselection_test_dark_mode_falls_back_to_top_hit_when_no_dark_ramp_exists": ".test_dark_mode_falls_back_to_top_hit_when_no_dark_ramp_exists()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L105 | neighbors=[TestPaletteSelection]
+- "tests_test_design_system_mode_testpaletteselection_test_dark_mode_skips_light_palettes": ".test_dark_mode_skips_light_palettes()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L101 | neighbors=[TestPaletteSelection]
+- "tests_test_design_system_mode_testpaletteselection_test_empty_results": ".test_empty_results()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L113 | neighbors=[TestPaletteSelection]
+- "tests_test_design_system_mode_testpaletteselection_test_light_mode_keeps_the_existing_top_hit_behaviour": ".test_light_mode_keeps_the_existing_top_hit_behaviour()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L109 | neighbors=[TestPaletteSelection]
+- "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_current_mobile_contracts": ".test_current_mobile_contracts()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L52 | neighbors=[TestNativeDesktopStackFreshness]
+- "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_current_threejs_uses_supported_module_and_color_apis": ".test_current_threejs_uses_supported_module_and_color_apis()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L135 | neighbors=[TestNativeDesktopStackFreshness]
+- "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_migration_intent_returns_current_replacements": ".test_migration_intent_returns_current_replacements()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L99 | neighbors=[TestNativeDesktopStackFreshness]
+- "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_old_version_without_curated_rows_abstains": ".test_old_version_without_curated_rows_abstains()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L84 | neighbors=[TestNativeDesktopStackFreshness]
+- "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_standalone_current_and_deprecated_identifiers_resolve_replacement": ".test_standalone_current_and_deprecated_identifiers_resolve_replacement()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L122 | neighbors=[TestNativeDesktopStackFreshness]
+- "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_windows_current_and_maintenance_lanes_are_visible": ".test_windows_current_and_maintenance_lanes_are_visible()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L69 | neighbors=[TestNativeDesktopStackFreshness]
+- "tests_test_relevance_evaluator_testmetricmath_test_ndcg_uses_graded_gain_and_handles_empty_ideal": ".test_ndcg_uses_graded_gain_and_handles_empty_ideal()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L29 | neighbors=[TestMetricMath]
+- "tests_test_relevance_evaluator_testmetricmath_test_precision_counts_missing_ranks_as_non_relevant": ".test_precision_counts_missing_ranks_as_non_relevant()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L18 | neighbors=[TestMetricMath]
+- "tests_test_relevance_evaluator_testmetricmath_test_reciprocal_rank_stops_at_k": ".test_reciprocal_rank_stops_at_k()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L24 | neighbors=[TestMetricMath]
+- "tests_test_relevance_evaluator_testmetricmath_test_result_grades_match_identity_subsets": ".test_result_grades_match_identity_subsets()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L34 | neighbors=[TestMetricMath]
+- "tests_test_relevance_evaluator_testthresholdgate_test_manifest_binds_oracle_and_validates_baseline_revision": ".test_manifest_binds_oracle_and_validates_baseline_revision()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L156 | neighbors=[TestThresholdGate]
 
 ## Instructions
 

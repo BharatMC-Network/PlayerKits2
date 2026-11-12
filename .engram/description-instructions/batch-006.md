@@ -1,4 +1,4 @@
-# Node Description Batch 7 of 121
+# Node Description Batch 7 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,11 +17,13 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_kititemmanager": "KitItemManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitItemManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Color, FileConfiguration, ItemMeta, ItemStack, Kit]
+- "messages_messagesender_messagesender": "MessageSender" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageSender.java:L8 | neighbors=[MessageSender.java, .broadcastMessage(), .broadcastMessages(), .getServerName(), .isPlayerOnline(), .sendActionBar()]
 - "messages_velocitymessagesender": "VelocityMessageSender.java" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, LegacyComponentSerializer, MessageManager, VelocityMessageSender, MinecraftChannelIdentifier, Player]
 - "model_commonconfig_commonconfig": "CommonConfig" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/model/CommonConfig.java:L11 | neighbors=[CommonConfig.java, FileConfiguration, .CommonConfig(), .getConfig(), .getPath(), .getRoute()]
 - "model_kitaction_kitaction": "KitAction" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L5 | neighbors=[KitAction.java, KitItem, .clone(), .getAction(), .getDisplayItem(), .isCountAsItem()]
 - "model_kitrequirements_kitrequirements": "KitRequirements" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L6 | neighbors=[KitRequirements.java, .getActionsOnBuy(), .getExtraRequirements(), .getMessage(), .getPrice(), .isOneTimeRequirements()]
-- "redis_socialredismanager": "SocialRedisManager.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialRedisManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, cb11ae4 feat(social): sync web online p…, f95cf5d feat(social): shared redis conn…, Logger, LinkCodeResult, SocialRedisManager]
+- "patch_order_controller": "patch_order_controller.js" | kind=code-symbol | source=patch_order_controller.js:L1 | neighbors=[9265454 feat(store): debounce reward re…, checkStartIdx, content, deductStartIdx, fs, isCRLF]
 - "routing_externallimboroutingtest_externallimboroutingtest": "ExternalLimboRoutingTest" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L22 | neighbors=[ExternalLimboRoutingTest.java, Player, RegisteredServer, .createMockPlayer(), .createMockServer(), .setUp()]
 - "scheduledtask": "ScheduledTask" | kind=code-symbol | neighbors=[ClusterCoordinator.java, ClusterCoordinator, EmbeddedAuthCoordinator.java, EmbeddedAuthCoordinator, BharatLogin, VelocityMessageSender.java]
 - "scripts_core_normalize": "_normalize()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L273 | neighbors=[core.py, .tokenize(), detect_domain(), _exact_match_diagnostic(), _legacy_successor_guidance(), Apply longest-first synonym substitutio…]
@@ -55,8 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata": "KitItemCustomModelComponentData" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L6 | neighbors=[KitItemCustomModelComponentData.java, .clone(), .getColors(), .getFlags(), .getFloats(), .getStrings()]
 - "listeners_playerjoinlistener": "PlayerJoinListener.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatSync, BMCCoinApiClient, CommandJobManager, JsonObject, Listener]
 - "login_bharatlogin_bharatlogin_getmap": ".getMap()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1918 | neighbors=[BharatLogin, .applyGracePeriodIfEligible(), .doPreLogin(), .getAuthFallbackServers(), .isAuthFallbackEnabled(), .isEmbeddedAuthEnabled()]
-- "login_bharatlogin_bharatlogin_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2283 | neighbors=[BharatLogin, .checkAlreadyOnline(), .isPlayerInLimbo(), .onChat(), .onKickedFromServer(), .onLogin()]
-- "managers_playerdatamanager": "PlayerDataManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, FileConfiguration, PlayerDataManager, MySQLConnection, Player, PlayerData]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 117 of 121
+# Node Description Batch 117 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,46 +24,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "chatcolormanager": "ChatColorManager" | kind=code-symbol
-- "clickaction": "ClickAction" | kind=code-symbol
-- "coinshopcategory": "CoinShopCategory" | kind=code-symbol
-- "coinshopitem": "CoinShopItem" | kind=code-symbol
-- "coinshopmanager": "CoinShopManager" | kind=code-symbol
-- "coinshopmessagelistener": "CoinShopMessageListener" | kind=code-symbol
-- "combatmanager": "CombatManager" | kind=code-symbol
-- "combattagmanager": "CombatTagManager" | kind=code-symbol
-- "commandguardmanager": "CommandGuardManager" | kind=code-symbol
-- "commandmanager": "CommandManager" | kind=code-symbol
-- "commandsmanager": "CommandsManager" | kind=code-symbol
-- "commandsmanagerregistration": "CommandsManagerRegistration" | kind=code-symbol
-- "comparable": "Comparable" | kind=code-symbol
-- "constructor": "Constructor" | kind=code-symbol
-- "cooldownmanager": "CooldownManager" | kind=code-symbol
-- "cooldowntype": "CooldownType" | kind=code-symbol
-- "cosmeticmanager": "CosmeticManager" | kind=code-symbol
-- "customcommand": "CustomCommand" | kind=code-symbol
-- "customcommandhandler": "CustomCommandHandler" | kind=code-symbol
-- "customcommandmanager": "CustomCommandManager" | kind=code-symbol
-- "customitemservice": "CustomItemService" | kind=code-symbol
-- "dailyrewardmanager": "DailyRewardManager" | kind=code-symbol
-- "docref_rfc_5903": "RFC-5903" | kind=entity | source=test_kdf.js:L6
-- "duelmatch": "DuelMatch" | kind=code-symbol
-- "duelrequest": "DuelRequest" | kind=code-symbol
-- "duelrequestmanager": "DuelRequestManager" | kind=code-symbol
-- "event": "Event" | kind=code-symbol
-- "expirationtracker": "ExpirationTracker" | kind=code-symbol
-- "fastboard": "FastBoard" | kind=code-symbol
-- "ffamanager": "FFAManager" | kind=code-symbol
-- "firmanager": "FirManager" | kind=code-symbol
-- "flightstate": "FlightState" | kind=code-symbol
-- "flymanager": "FlyManager" | kind=code-symbol
-- "freezemanager": "FreezeManager" | kind=code-symbol
-- "gamemode": "GameMode" | kind=code-symbol
-- "glowmanager": "GlowManager" | kind=code-symbol
-- "godmanager": "GodManager" | kind=code-symbol
-- "guiitem": "GuiItem" | kind=code-symbol
-- "handlerlist": "HandlerList" | kind=code-symbol
-- "headdatabaseapi": "HeadDatabaseAPI" | kind=code-symbol
+- "tests_test_relevance_evaluator_testthresholdgate_test_manifest_rejects_missing_contract_sections": ".test_manifest_rejects_missing_contract_sections()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L127 | neighbors=[TestThresholdGate]
+- "tests_test_relevance_evaluator_testthresholdgate_test_manifest_rejects_non_finite_and_invalid_sample_values": ".test_manifest_rejects_non_finite_and_invalid_sample_values()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L132 | neighbors=[TestThresholdGate]
+- "tests_test_relevance_evaluator_testthresholdgate_test_metric_sample_and_locked_case_failures_are_actionable": ".test_metric_sample_and_locked_case_failures_are_actionable()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L108 | neighbors=[TestThresholdGate]
+- "tests_test_relevance_evaluator_testthresholdgate_test_oracle_fingerprint_hashes_the_selected_cases_file": ".test_oracle_fingerprint_hashes_the_selected_cases_file()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L97 | neighbors=[TestThresholdGate]
+- "tests_test_relevance_evaluator_testthresholdgate_test_runtime_fingerprint_binds_reasoning_contract": ".test_runtime_fingerprint_binds_reasoning_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L78 | neighbors=[TestThresholdGate]
+- "tests_test_skill_script_paths_rationale_1": "Every script invocation in the shipped skill markdown resolves from the skill di" | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L1 | neighbors=[test_skill_script_paths.py]
+- "tests_test_skill_script_paths_rationale_50": "Return (target, None) for a skill-relative path, or (None, reason)." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L50 | neighbors=[resolve()]
+- "tests_test_style_taxonomy_teststyletaxonomy_test_claim_fields_use_controlled_non_guarantee_language": ".test_claim_fields_use_controlled_non_guarantee_language()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L120 | neighbors=[TestStyleTaxonomy]
+- "tests_test_style_taxonomy_teststyletaxonomy_test_curated_state_distribution_is_explicit": ".test_curated_state_distribution_is_explicit()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L30 | neighbors=[TestStyleTaxonomy]
+- "tests_test_style_taxonomy_teststyletaxonomy_test_deprecated_rows_never_appear_in_generic_results": ".test_deprecated_rows_never_appear_in_generic_results()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L64 | neighbors=[TestStyleTaxonomy]
+- "tests_test_style_taxonomy_teststyletaxonomy_test_every_style_name_and_alias_has_a_deterministic_destination": ".test_every_style_name_and_alias_has_a_deterministic_destination()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L39 | neighbors=[TestStyleTaxonomy]
+- "tests_test_style_taxonomy_teststyletaxonomy_test_family_variants_and_mobile_intent_remain_distinct": ".test_family_variants_and_mobile_intent_remain_distinct()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L76 | neighbors=[TestStyleTaxonomy]
+- "tests_test_style_taxonomy_teststyletaxonomy_test_new_rows_have_first_party_provenance": ".test_new_rows_have_first_party_provenance()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L154 | neighbors=[TestStyleTaxonomy]
+- "tests_test_style_taxonomy_teststyletaxonomy_test_searchable_prompt_lengths_are_balanced": ".test_searchable_prompt_lengths_are_balanced()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L144 | neighbors=[TestStyleTaxonomy]
+- "tests_test_style_taxonomy_teststyletaxonomy_test_style_arbitration_does_not_steal_product_intent": ".test_style_arbitration_does_not_steal_product_intent()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L72 | neighbors=[TestStyleTaxonomy]
+- "tests_test_text_layout_resilience_testtextlayoutdatacontracts_test_new_tailwind_rows_are_unique_current_and_keep_required_utilities": ".test_new_tailwind_rows_are_unique_current_and_keep_required_utilities()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L86 | neighbors=[TestTextLayoutDataContracts]
+- "tests_test_text_layout_resilience_testtextlayoutdatacontracts_test_new_ux_rows_are_unique_sequential_and_keep_critical_guidance": ".test_new_ux_rows_are_unique_sequential_and_keep_critical_guidance()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L74 | neighbors=[TestTextLayoutDataContracts]
+- "tests_test_text_layout_resilience_testtextlayoutdatacontracts_test_refined_rows_are_context_sensitive_not_universal_recipes": ".test_refined_rows_are_context_sensitive_not_universal_recipes()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L100 | neighbors=[TestTextLayoutDataContracts]
+- "tests_test_text_layout_resilience_testtextlayoutretrieval_test_locked_queries_return_the_canonical_identity_first": ".test_locked_queries_return_the_canonical_identity_first()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L42 | neighbors=[TestTextLayoutRetrieval]
+- "tests_test_text_layout_resilience_testtextlayoutretrieval_test_tailwind_query_returns_compact_label_layout_first": ".test_tailwind_query_returns_compact_label_layout_first()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L58 | neighbors=[TestTextLayoutRetrieval]
+- "tests_test_web_stack_freshness_testwebstackfreshness_test_common_old_major_syntaxes_select_legacy_guidance": ".test_common_old_major_syntaxes_select_legacy_guidance()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L104 | neighbors=[TestWebStackFreshness]
+- "tests_test_web_stack_freshness_testwebstackfreshness_test_current_high_drift_queries_return_current_contracts": ".test_current_high_drift_queries_return_current_contracts()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L124 | neighbors=[TestWebStackFreshness]
+- "tests_test_web_stack_freshness_testwebstackfreshness_test_current_major_migration_query_stays_on_current_guidance": ".test_current_major_migration_query_stays_on_current_guidance()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L91 | neighbors=[TestWebStackFreshness]
+- "tests_test_web_stack_freshness_testwebstackfreshness_test_explicit_old_major_uses_only_curated_legacy_rows": ".test_explicit_old_major_uses_only_curated_legacy_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L77 | neighbors=[TestWebStackFreshness]
+- "tests_test_web_stack_freshness_testwebstackfreshness_test_old_major_without_curated_legacy_guidance_abstains": ".test_old_major_without_curated_legacy_guidance_abstains()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L119 | neighbors=[TestWebStackFreshness]
+- "tests_test_web_stack_freshness_testwebstackfreshness_test_shadcn_named_base_excludes_incompatible_composition_apis": ".test_shadcn_named_base_excludes_incompatible_composition_apis()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L96 | neighbors=[TestWebStackFreshness]
+- "tests_test_web_stack_freshness_testwebstackfreshness_test_stack_without_curated_legacy_rows_keeps_nonlegacy_fallback": ".test_stack_without_curated_legacy_rows_keeps_nonlegacy_fallback()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L138 | neighbors=[TestWebStackFreshness]
+- "tests_test_web_stack_freshness_testwebstackfreshness_test_svelte_current_and_legacy_queries_do_not_mix_generations": ".test_svelte_current_and_legacy_queries_do_not_mix_generations()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L68 | neighbors=[TestWebStackFreshness]
+- "threadpoolexecutor": "ThreadPoolExecutor" | kind=code-symbol | neighbors=[AuthUtils]
+- "trigger_live_zodi_main": "main()" | kind=code-symbol | source=trigger_live_zodi.js:L3 | neighbors=[trigger_live_zodi.js]
+- "trigger_live_zodi_nodessh": "{ NodeSSH }" | kind=code-symbol | source=trigger_live_zodi.js:L1 | neighbors=[trigger_live_zodi.js]
+- "type": "Type" | kind=code-symbol | neighbors=[ItemUtils.java]
+- "update_admin_nav_content": "content" | kind=code-symbol | source=update_admin_nav.js:L3 | neighbors=[update_admin_nav.js]
+- "update_admin_nav_fs": "fs" | kind=code-symbol | source=update_admin_nav.js:L1 | neighbors=[update_admin_nav.js]
+- "update_app_routes_content": "content" | kind=code-symbol | source=update_app_routes.js:L3 | neighbors=[update_app_routes.js]
+- "update_app_routes_fs": "fs" | kind=code-symbol | source=update_app_routes.js:L1 | neighbors=[update_app_routes.js]
+- "update_coupon_flag_main": "main()" | kind=code-symbol | source=update_coupon_flag.js:L4 | neighbors=[update_coupon_flag.js]
+- "update_coupon_flag_nodessh": "{ NodeSSH }" | kind=code-symbol | source=update_coupon_flag.js:L1 | neighbors=[update_coupon_flag.js]
+- "update_coupon_flag_path": "path" | kind=code-symbol | source=update_coupon_flag.js:L2 | neighbors=[update_coupon_flag.js]
+- "updatecheckermanager": "UpdateCheckerManager" | kind=code-symbol | neighbors=[PlayerKits2]
 
 ## Instructions
 

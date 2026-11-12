@@ -1,4 +1,4 @@
-# Node Description Batch 49 of 121
+# Node Description Batch 49 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -12,58 +12,51 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
-For an entity node (any other kind — e.g. a person, place, event, object),
-describe what the entity is and its role, grounded in its type, its
-relations (neighbors) and the provided citations/evidence — e.g.
-"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
-Ground entity descriptions in the citations/evidence when present; do not
-speculate beyond the context, so a node with no supporting context may be
-left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "commands_bmccommand_bmccommand_handletestbroadcastcommand": ".handleTestBroadcastCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1459 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmccommand_bmccommand_handletestcolorscommand": ".handleTestColorsCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1473 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmccommand_bmccommand_handleunlinkkitcommand": ".handleUnlinkKitCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1699 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmccommand_bmccommand_handlevotecommand": ".handleVoteCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L711 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmccommand_bmccommand_ontabcomplete": ".onTabComplete()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L1495 | neighbors=[BMCCommand, .hasAdminAccess()]
-- "commands_bmccommand_bmccommand_parsebalancefromresponse": ".parseBalanceFromResponse()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L958 | neighbors=[BMCCommand, .notifyPlayerCoinChange()]
-- "commands_bmccommand_bmccommand_sendmainhelp": ".sendMainHelp()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L273 | neighbors=[BMCCommand, .onCommand()]
-- "commands_bmcvcommand_bmcvcommand_handlecleanup": ".handleCleanup()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L125 | neighbors=[BMCVCommand, .createCommand()]
-- "commands_bmcvcommand_bmcvcommand_handleerrors": ".handleErrors()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L153 | neighbors=[BMCVCommand, .createCommand()]
-- "commands_bmcvcommand_bmcvcommand_handlefetch": ".handleFetch()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L112 | neighbors=[BMCVCommand, .createCommand()]
-- "commands_bmcvcommand_bmcvcommand_handlehelp": ".handleHelp()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L186 | neighbors=[BMCVCommand, .createCommand()]
-- "commands_bmcvcommand_bmcvcommand_handlereload": ".handleReload()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L63 | neighbors=[BMCVCommand, .createCommand()]
-- "commands_bmcvcommand_bmcvcommand_handlesecurity": ".handleSecurity()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L164 | neighbors=[BMCVCommand, .createCommand()]
-- "commands_bmcvcommand_bmcvcommand_handleservices": ".handleServices()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L175 | neighbors=[BMCVCommand, .createCommand()]
-- "commands_bmcvcommand_bmcvcommand_handlestats": ".handleStats()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L138 | neighbors=[BMCVCommand, .createCommand()]
-- "commands_bmcvcommand_bmcvcommand_handlestatus": ".handleStatus()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L80 | neighbors=[BMCVCommand, .createCommand()]
-- "commands_bmcvcommand_bmcvcommand_handletest": ".handleTest()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVCommand.java:L94 | neighbors=[BMCVCommand, .createCommand()]
-- "commands_friendcommand_friendcommand_handleaccept": ".handleAccept()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L200 | neighbors=[FriendCommand, .execute()]
-- "commands_friendcommand_friendcommand_handleadd": ".handleAdd()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L64 | neighbors=[FriendCommand, .execute()]
-- "commands_friendcommand_friendcommand_handledeny": ".handleDeny()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L223 | neighbors=[FriendCommand, .execute()]
-- "commands_friendcommand_friendcommand_handlelist": ".handleList()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L129 | neighbors=[FriendCommand, .execute()]
-- "commands_friendcommand_friendcommand_handleonline": ".handleOnline()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L159 | neighbors=[FriendCommand, .execute()]
-- "commands_friendcommand_friendcommand_handleremove": ".handleRemove()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L111 | neighbors=[FriendCommand, .execute()]
-- "commands_friendcommand_friendcommand_handlerequests": ".handleRequests()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L180 | neighbors=[FriendCommand, .execute()]
-- "commands_friendcommand_friendcommand_sendhelp": ".sendHelp()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L236 | neighbors=[FriendCommand, .execute()]
-- "commands_mailcommand_mailcommand_handleclear": ".handleClear()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L109 | neighbors=[MailCommand, .execute()]
-- "commands_mailcommand_mailcommand_handleinbox": ".handleInbox()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L52 | neighbors=[MailCommand, .execute()]
-- "commands_mailcommand_mailcommand_handlesend": ".handleSend()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L82 | neighbors=[MailCommand, .execute()]
-- "commands_mailcommand_mailcommand_sendhelp": ".sendHelp()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L116 | neighbors=[MailCommand, .execute()]
-- "commands_socialcommand_socialcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/SocialCommand.java:L15 | neighbors=[SocialCommand, .hasPermission()]
-- "commands_socialcommand_socialcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/SocialCommand.java:L53 | neighbors=[SocialCommand, .hasPermission()]
-- "commands_statuscommand_statuscommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L16 | neighbors=[StatusCommand, .sendHelp()]
-- "commands_statuscommand_statuscommand_sendhelp": ".sendHelp()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L49 | neighbors=[StatusCommand, .execute()]
-- "commandvalidator": "CommandValidator" | kind=code-symbol | neighbors=[CommandJobManager.java, CommandJobManager]
-- "commit:repo:github.com/brdshado/BharatMC@a7f86cd62b15b749d9c3efcd88718e8e359399f5": "a7f86cd Permanent backup of BharatMC V5.0" | kind=Commit | source=git | neighbors=[core-split, 20388cb fix: add SchedulerUtil.BCTask n…]
-- "commit:repo:github.com/brdshado/BharatMC@acb3f8769e34307cb9a28863ce588e0a3c3bbc48": "acb3f87 feat(core): fix Bedrock forms, Caffeine cache, vote/store configs separ…" | kind=Commit | source=git | neighbors=[core-split, db7a43a fix(core): migrate to native pr…]
-- "commit:repo:github.com/brdshado/BharatMC@f3a885d9c1b25d856c42fcfd6e17e11912d22146": "f3a885d chore(tickets): update bmc ticket alignment fix and graphify index" | kind=Commit | source=git | neighbors=[e38001c chore(tickets): update bmc tick…, BharatMC]
-- "config_configkeys_configkeys": "ConfigKeys" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigKeys.java:L3 | neighbors=[ConfigKeys.java, .ConfigKeys()]
-- "config_configmanager_configmanager_cleanconfigvalue": ".cleanConfigValue()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L338 | neighbors=[ConfigManager, .loadConfigFile()]
-- "config_configmanager_configmanager_compareversions": ".compareVersions()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L292 | neighbors=[ConfigManager, .checkConfigVersion()]
+- "api_socialapiclient_socialapiclient_blockplayer": ".blockPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L216 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_declinefriendrequest": ".declineFriendRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L175 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_fetchpublickeys": ".fetchPublicKeys()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L59 | neighbors=[SocialApiClient, .get()]
+- "api_socialapiclient_socialapiclient_generatelinkcode": ".generateLinkCode()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L357 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_getallplayernames": ".getAllPlayerNames()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L302 | neighbors=[SocialApiClient, .get()]
+- "api_socialapiclient_socialapiclient_getblocklist": ".getBlockList()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L231 | neighbors=[SocialApiClient, .get()]
+- "api_socialapiclient_socialapiclient_getfriendlist": ".getFriendList()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L190 | neighbors=[SocialApiClient, .get()]
+- "api_socialapiclient_socialapiclient_getpendingrequests": ".getPendingRequests()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L202 | neighbors=[SocialApiClient, .get()]
+- "api_socialapiclient_socialapiclient_getplayerstatus": ".getPlayerStatus()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L245 | neighbors=[SocialApiClient, .get()]
+- "api_socialapiclient_socialapiclient_getunreadmailcount": ".getUnreadMailCount()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L142 | neighbors=[SocialApiClient, .get()]
+- "api_socialapiclient_socialapiclient_ispurged": ".isPurged()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L288 | neighbors=[SocialApiClient, .get()]
+- "api_socialapiclient_socialapiclient_removefriend": ".removeFriend()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L184 | neighbors=[SocialApiClient, .delete()]
+- "api_socialapiclient_socialapiclient_resolveplayer": ".resolvePlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L323 | neighbors=[SocialApiClient, .get()]
+- "api_socialapiclient_socialapiclient_sendencryptedmessage": ".sendEncryptedMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L79 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_sendfriendrequest": ".sendFriendRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L156 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_sendmail": ".sendMail()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L126 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_sendreport": ".sendReport()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L270 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_unblockplayer": ".unblockPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L225 | neighbors=[SocialApiClient, .delete()]
+- "api_socialapiclient_socialapiclient_unlinkaccount": ".unlinkAccount()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L385 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_updatestatus": ".updateStatus()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L256 | neighbors=[SocialApiClient, .post()]
+- "api_socialapiclient_socialapiclient_uploadpublickey": ".uploadPublicKey()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L42 | neighbors=[SocialApiClient, .post()]
+- "argon2": "Argon2" | kind=code-symbol | neighbors=[AuthUtils.java, AuthUtils]
+- "assets_graceful_server_createhandler": "createHandler()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.ts:L11 | neighbors=[graceful-server.ts, main()]
+- "assets_graceful_server_main": "main()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.ts:L56 | neighbors=[graceful-server.ts, createHandler()]
+- "asyncsaver": "AsyncSaver" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync]
+- "authcommand": "AuthCommand" | kind=code-symbol | neighbors=[BharatLogin.java, BharatLogin]
+- "backendmessagesender": "BackendMessageSender" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync]
+- "bharatkeyall": "BharatKeyall" | kind=code-symbol | neighbors=[PlayerJoinListener.java, PlayerJoinListener]
+- "bharatloginprovider": "BharatLoginProvider" | kind=code-symbol | neighbors=[BharatLoginAPI, BharatLoginProviderImpl]
+- "bharatrtp": "BharatRTP" | kind=code-symbol | neighbors=[PlayerListener.java, PlayerListener]
+- "bossbar": "BossBar" | kind=code-symbol | neighbors=[TrackingService.java, TrackingService]
+- "bounty_bmcbountyplugin_bmcbountyplugin_registercommands": ".registerCommands()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L105 | neighbors=[BmcBountyPlugin, .onEnable()]
+- "bounty_bmcbountyplugin_bmcbountyplugin_registerlisteners": ".registerListeners()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L116 | neighbors=[BmcBountyPlugin, .onEnable()]
+- "bounty_bmcbountyplugin_bmcbountyplugin_registerplaceholderapi": ".registerPlaceholderApi()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L122 | neighbors=[BmcBountyPlugin, .onEnable()]
+- "broadcast_broadcastmanager_broadcastmanager_broadcastcachedevent": ".broadcastCachedEvent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L242 | neighbors=[BroadcastManager, .startAutoBroadcast()]
+- "broadcast_broadcastmanager_broadcastmanager_broadcastevent": ".broadcastEvent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L211 | neighbors=[BroadcastManager, .saveEventsToFile()]
+- "broadcast_broadcastmanager_broadcastmanager_cleareventcache": ".clearEventCache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L55 | neighbors=[BroadcastManager, .saveEventsToFile()]
+- "broadcast_broadcastmanager_broadcastmanager_syncevent": ".syncEvent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L44 | neighbors=[BroadcastManager, .saveEventsToFile()]
+- "bytetomessagedecoder": "ByteToMessageDecoder" | kind=code-symbol | neighbors=[MinecraftFrameDecoder.java, MinecraftFrameDecoder]
+- "cacheddata": "CachedData" | kind=code-symbol | neighbors=[ComprehensivePlaceholderExpansion, PlaceholderManager]
 
 ## Instructions
 

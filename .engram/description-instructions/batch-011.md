@@ -1,4 +1,4 @@
-# Node Description Batch 12 of 121
+# Node Description Batch 12 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_playerdatamanager_playerdatamanager_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L40 | neighbors=[PlayerDataManager, .addPlayer(), .manageJoin(), .manageLeave(), .resetKitForPlayer(), .setKitBought()]
+- "managers_redismanager": "RedisManager.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatSync, JedisPool, JedisPubSub, JsonObject, RedisManager]
+- "managers_redismanager_redismanager": "RedisManager" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L17 | neighbors=[RedisManager.java, BharatSync, JedisPool, .connect(), .handleIncomingMessage(), .RedisManager()]
+- "messages_backendmessagesender_backendmessagesender_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/BackendMessageSender.java:L33 | neighbors=[BackendMessageSender, .broadcastMessage(), .sendDelayedMessage(), .sendDelayedMessages(), .sendMessages(), .sendMessagesWithDelay()]
 - "messages_velocitymessagesender_velocitymessagesender_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L53 | neighbors=[VelocityMessageSender, .broadcastMessage(), .sendDelayedMessage(), .sendDelayedMessages(), .sendMessages(), .sendMessageToAllPlayersOnServer()]
 - "model_dailymission_dailymission": "DailyMission" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L6 | neighbors=[DailyMission.java, .DailyMission(), .getDay(), .getPlayerId(), .getProgress(), .isClaimed()]
 - "model_playerdata_playerdata_getkit": ".getKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerData.java:L57 | neighbors=[PlayerData, .getName(), .getKitCooldown(), .getKitHasBought(), .getKitOneTime(), .setKitBought()]
@@ -25,7 +29,6 @@ one-sentence description — no prose, no markdown fences.
 - "placeholder_bountyexpansion": "BountyExpansion.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/placeholder/BountyExpansion.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BmcBountyPlugin, Bounty, HunterStats, BountyExpansion, PlaceholderExpansion]
 - "placeholderexpansion": "PlaceholderExpansion" | kind=code-symbol | neighbors=[ExpansionPlayerKits.java, ExpansionPlayerKits, BountyExpansion.java, BountyExpansion, ComprehensivePlaceholderExpansion.java, ComprehensivePlaceholderExpansion]
 - "protocol_presentationpacketbuilder": "PresentationPacketBuilder.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/protocol/PresentationPacketBuilder.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ByteBuf, PresentationPacketBuilder, ProtocolVersion, 44f2d67 fix(login): resolve auth-limbo …, 5b9f34e Fix ItemFrame entity IDs, metad…]
-- "protocol_protocolcompatibilityinspectiontest": "ProtocolCompatibilityInspectionTest.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/embedded/protocol/ProtocolCompatibilityInspectionTest.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ByteBuf, ProtocolCompatibilityInspectionTest, ProtocolVersion, 44f2d67 fix(login): resolve auth-limbo …, 84960bb Fix 1.21.2-1.21.4 held_item_slo…]
 - "redis_socialstreamconsumer": "SocialStreamConsumer.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, cfd4cbc chore(BharatMC V5.0): automated…, f95cf5d feat(social): shared redis conn…, Logger, SocialStreamConsumer, SocialConfig]
 - "scheduler": "Scheduler" | kind=code-symbol | neighbors=[BountyCommand.java, ContractService.java, GuiManager.java, PlayerListener.java, VelocityMessageSender.java, VelocityMessageSender]
 - "scheduler_bukkitschedulerimpl_bukkitschedulerimpl": "BukkitSchedulerImpl" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/BukkitSchedulerImpl.java:L10 | neighbors=[BukkitSchedulerImpl.java, Plugin, PluginScheduler, .BukkitSchedulerImpl(), .runTask(), .runTaskForEntity()]
@@ -54,9 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "velocity_voteredismanager_voteredismanager": "VoteRedisManager" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L10 | neighbors=[VoteRedisManager.java, BharatMCVoteVelocity, Logger, .connect(), .isConnected(), .publishVote()]
 - "versions_nmsmanager": "NMSManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ItemMeta, ItemStack, NamespacedKey, PlayerKits2, ServerVersion]
 - "yamlconfiguration": "YamlConfiguration" | kind=code-symbol | neighbors=[BroadcastManager.java, ConfigManager.java, Metrics.java, KitSyncManager.java, MigrationManager.java, CommonConfig.java]
-- "ajneb97_playerkits2_playerkits2_onenable": ".onEnable()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L46 | neighbors=[PlayerKits2, .registerCommands(), .registerEvents(), .reloadPlayerDataSaveTask(), .setPrefix(), .setVersion()]
-- "api_transactionresult_transactionresult": "TransactionResult" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L8 | neighbors=[TransactionResult.java, .getAmount(), .getMessage(), .getNewBalance(), .getTransactionId(), .isSuccess()]
-- "bounty": "Bounty" | kind=code-symbol | neighbors=[BountyCommand.java, ContractService.java, DatabaseManager.java, GuiManager.java, BountyExpansion.java, BountyExpansion]
 
 ## Instructions
 

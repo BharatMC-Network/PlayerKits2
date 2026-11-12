@@ -1,4 +1,4 @@
-# Node Description Batch 126 of 206
+# Node Description Batch 126 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,46 +17,46 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "commands_chatcolorcommand_chatcolorcommand_chatcolor": ".chatColor()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/ChatColorCommand.java:L19 | neighbors=[ChatColorCommand]
-- "commands_chatcolorcommand_chatcolorcommand_chatcolorcommand": ".ChatColorCommand()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/ChatColorCommand.java:L15 | neighbors=[ChatColorCommand]
-- "commands_chatcolorcommand_chatcolorcommand_resetchatcolor": ".resetChatColor()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/ChatColorCommand.java:L47 | neighbors=[ChatColorCommand]
-- "commands_chatcolorcommand_chatcolorcommand_setchatcolor": ".setChatColor()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/ChatColorCommand.java:L34 | neighbors=[ChatColorCommand]
-- "commands_chatcommands_chatcommands_chatcommands": ".ChatCommands()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/ChatCommands.java:L17 | neighbors=[ChatCommands]
-- "commands_chatmanagementcommands_chatmanagementcommands_chatmanagementcommands": ".ChatManagementCommands()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/ChatManagementCommands.java:L18 | neighbors=[ChatManagementCommands]
-- "commands_chatmanagementcommands_chatmanagementcommands_lockchat": ".lockChat()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/ChatManagementCommands.java:L22 | neighbors=[ChatManagementCommands]
-- "commands_corecommands_corecommands_corecommands": ".CoreCommands()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/CoreCommands.java:L19 | neighbors=[CoreCommands]
-- "commands_corecommands_corecommands_debugperms": ".debugPerms()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/CoreCommands.java:L29 | neighbors=[CoreCommands]
-- "commands_corecommands_corecommands_settings": ".settings()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/CoreCommands.java:L23 | neighbors=[CoreCommands]
-- "commands_corecommands_corecommands_synccommands": ".syncCommands()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/CoreCommands.java:L36 | neighbors=[CoreCommands]
-- "commands_cosmeticscommand_cosmeticscommand_cosmetics": ".cosmetics()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/CosmeticsCommand.java:L9 | neighbors=[CosmeticsCommand]
-- "commands_cosmeticscommand_cosmeticscommand_killeffects": ".killEffects()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/CosmeticsCommand.java:L19 | neighbors=[CosmeticsCommand]
-- "commands_cosmeticscommand_cosmeticscommand_killmessages": ".killMessages()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/CosmeticsCommand.java:L29 | neighbors=[CosmeticsCommand]
-- "commands_deluxehubcommand_deluxehubcommand_deluxehubcommand": ".DeluxeHubCommand()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/command/commands/DeluxeHubCommand.java:L31 | neighbors=[DeluxeHubCommand]
-- "commands_deluxehubcommand_deluxehubcommand_main": ".main()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/command/commands/DeluxeHubCommand.java:L35 | neighbors=[DeluxeHubCommand]
-- "commands_deluxehubcommand_deluxehubcommand_tabcomplete": ".tabComplete()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/command/commands/DeluxeHubCommand.java:L195 | neighbors=[DeluxeHubCommand]
-- "commands_dndcommand_dndcommand_dndcommand": ".DndCommand()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/DndCommand.java:L13 | neighbors=[DndCommand]
-- "commands_dndcommand_dndcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/DndCommand.java:L15 | neighbors=[DndCommand]
-- "commands_dndcommand_dndcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/DndCommand.java:L33 | neighbors=[DndCommand]
-- "commands_dndcommand_dndcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/DndCommand.java:L31 | neighbors=[DndCommand]
-- "commands_duelcommand_duelcommand_acceptduel": ".acceptDuel()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/DuelCommand.java:L100 | neighbors=[DuelCommand]
-- "commands_duelcommand_duelcommand_challengeplayer": ".challengePlayer()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/DuelCommand.java:L72 | neighbors=[DuelCommand]
-- "commands_duelcommand_duelcommand_duelcommand": ".DuelCommand()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/DuelCommand.java:L19 | neighbors=[DuelCommand]
-- "commands_duelcommand_duelcommand_help": ".help()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/DuelCommand.java:L23 | neighbors=[DuelCommand]
-- "commands_duelcommand_duelcommand_leavequeue": ".leaveQueue()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/DuelCommand.java:L111 | neighbors=[DuelCommand]
-- "commands_duelcommand_duelcommand_openleaderboard": ".openLeaderboard()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/DuelCommand.java:L117 | neighbors=[DuelCommand]
-- "commands_duelcommand_duelcommand_queuematch": ".queueMatch()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/DuelCommand.java:L34 | neighbors=[DuelCommand]
-- "commands_duelcommand_duelcommand_rejectduel": ".rejectDuel()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/DuelCommand.java:L105 | neighbors=[DuelCommand]
-- "commands_duelcommand_duelcommand_showstats": ".showStats()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/DuelCommand.java:L122 | neighbors=[DuelCommand]
-- "commands_economycommands_economycommands_ecobase": ".ecoBase()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/EconomyCommands.java:L223 | neighbors=[EconomyCommands]
-- "commands_economycommands_economycommands_ecogive": ".ecoGive()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/EconomyCommands.java:L237 | neighbors=[EconomyCommands]
-- "commands_economycommands_economycommands_ecogiveall": ".ecoGiveAll()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/EconomyCommands.java:L315 | neighbors=[EconomyCommands]
-- "commands_economycommands_economycommands_ecoinfo": ".ecoInfo()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/EconomyCommands.java:L335 | neighbors=[EconomyCommands]
-- "commands_economycommands_economycommands_economycommands": ".EconomyCommands()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/EconomyCommands.java:L17 | neighbors=[EconomyCommands]
-- "commands_economycommands_economycommands_ecotake": ".ecoTake()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/EconomyCommands.java:L255 | neighbors=[EconomyCommands]
-- "commands_economycommands_economycommands_history": ".history()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/EconomyCommands.java:L351 | neighbors=[EconomyCommands]
-- "commands_economycommands_economycommands_pay": ".pay()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/EconomyCommands.java:L103 | neighbors=[EconomyCommands]
-- "commands_economycommands_economycommands_paytoggle": ".payToggle()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/EconomyCommands.java:L206 | neighbors=[EconomyCommands]
-- "commands_economycommands_economycommands_rollback": ".rollback()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/EconomyCommands.java:L373 | neighbors=[EconomyCommands]
+- "pendingthrow": "PendingThrow" | kind=code-symbol
+- "perkcommands": "PerkCommands" | kind=code-symbol
+- "perkcooldownmanager": "PerkCooldownManager" | kind=code-symbol
+- "permission": "Permission" | kind=code-symbol
+- "placeholdercache": "PlaceholderCache" | kind=code-symbol
+- "pluginhook": "PluginHook" | kind=code-symbol
+- "policemanager": "PoliceManager" | kind=code-symbol
+- "profilemanager": "ProfileManager" | kind=code-symbol
+- "proxymanager": "ProxyManager" | kind=code-symbol
+- "publichome": "PublicHome" | kind=code-symbol
+- "pvpitemtype": "PvPItemType" | kind=code-symbol
+- "pvpswitcherstate": "PvPSwitcherState" | kind=code-symbol
+- "queuedplayer": "QueuedPlayer" | kind=code-symbol
+- "queueentry": "QueueEntry" | kind=code-symbol
+- "queuemanager": "QueueManager" | kind=code-symbol
+- "rankingmanager": "RankingManager" | kind=code-symbol
+- "relational": "Relational" | kind=code-symbol
+- "rematchmanager": "RematchManager" | kind=code-symbol
+- "reportdata": "ReportData" | kind=code-symbol
+- "return": "return" | kind=code-symbol
+- "roleflag": "RoleFlag" | kind=code-symbol
+- "rtpgui": "RtpGui" | kind=code-symbol
+- "runnable": "Runnable" | kind=code-symbol
+- "savedlocation": "SavedLocation" | kind=code-symbol
+- "scoreboard": "Scoreboard" | kind=code-symbol
+- "serverkitdata": "ServerKitData" | kind=code-symbol
+- "shardshopmanager": "ShardShopManager" | kind=code-symbol
+- "shardsmanager": "ShardsManager" | kind=code-symbol
+- "shopitem": "ShopItem" | kind=code-symbol
+- "slimeloader": "SlimeLoader" | kind=code-symbol
+- "slimeplugin": "SlimePlugin" | kind=code-symbol
+- "slimeworld": "SlimeWorld" | kind=code-symbol
+- "socialmanager": "SocialManager" | kind=code-symbol
+- "spamentry": "SpamEntry" | kind=code-symbol
+- "spectatedata": "SpectateData" | kind=code-symbol
+- "spectatemanager": "SpectateManager" | kind=code-symbol
+- "staffmanager": "StaffManager" | kind=code-symbol
+- "status": "Status" | kind=code-symbol
+- "storecommandmanager": "StoreCommandManager" | kind=code-symbol
+- "storemessagemanager": "StoreMessageManager" | kind=code-symbol
 
 ## Instructions
 
