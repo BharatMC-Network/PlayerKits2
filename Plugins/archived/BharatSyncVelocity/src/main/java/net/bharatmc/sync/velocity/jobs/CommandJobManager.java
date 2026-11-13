@@ -588,6 +588,18 @@ public class CommandJobManager {
      */
     public void processBroadcastEvent(String eventType, com.google.gson.JsonObject eventData) {
         try {
+            // Personal messages should only be delivered directly to the target player on proxy/network,
+            // never routed as a broadcast to all game servers.
+            if ("achievement_personal".equals(eventType) || "personal_message".equals(eventType)
+                    || (eventData.has("subType") && "personal_message".equalsIgnoreCase(eventData.get("subType").getAsString()))) {
+                String message = eventData.has("message") ? eventData.get("message").getAsString() : null;
+                String targetPlayer = eventData.has("targetPlayer") ? eventData.get("targetPlayer").getAsString() : null;
+                if (message != null && targetPlayer != null) {
+                    plugin.getMessageSender().sendMessage(targetPlayer, message);
+                }
+                return;
+            }
+
             // Convert event to JSON string for plugin messaging
             String jsonData = eventData.toString();
 
@@ -603,12 +615,6 @@ public class CommandJobManager {
                 String message = eventData.has("message") ? eventData.get("message").getAsString() : null;
                 if (message != null) {
                     plugin.getMessageSender().broadcastMessage(message);
-                }
-            } else if ("achievement_personal".equals(eventType)) {
-                String message = eventData.has("message") ? eventData.get("message").getAsString() : null;
-                String targetPlayer = eventData.has("targetPlayer") ? eventData.get("targetPlayer").getAsString() : null;
-                if (message != null && targetPlayer != null) {
-                    plugin.getMessageSender().sendMessage(targetPlayer, message);
                 }
             }
 

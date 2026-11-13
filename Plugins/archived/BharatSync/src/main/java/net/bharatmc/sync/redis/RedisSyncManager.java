@@ -272,8 +272,8 @@ public class RedisSyncManager {
                                     }
                                 }
                             }
-                        } else if ("personal_message".equalsIgnoreCase(subType)) {
-                            // Backward compatibility: If an older node sends a personal message on the global broadcast channel
+                        } else if ("personal_message".equalsIgnoreCase(subType) || "achievement_personal".equalsIgnoreCase(typeStr)) {
+                            // Only send to the target player, never broadcast
                             if (data.has("targetPlayer") && coloredMsg != null) {
                                 String targetName = data.get("targetPlayer").getAsString();
                                 org.bukkit.entity.Player p = net.bharatmc.sync.util.PlayerUtil.getPlayerWithVariations(targetName);
