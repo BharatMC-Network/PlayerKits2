@@ -1,4 +1,4 @@
-# Node Description Batch 28 of 127
+# Node Description Batch 28 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scratch_test_vps_decrypt": "scratch_test_vps_decrypt.js" | kind=code-symbol | source=scratch_test_vps_decrypt.js:L1 | neighbors=[9265454 feat(store): debounce reward re…, main(), { NodeSSH }, path]
+- "scratch_trigger_demo_article": "scratch_trigger_demo_article.js" | kind=code-symbol | source=scratch_trigger_demo_article.js:L1 | neighbors=[13fe33d chore: update bharatmc-docs and…, main(), { NodeSSH }, path]
+- "scripts_core_bm25_fit": ".fit()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L302 | neighbors=[BM25, .tokenize(), _get_bm25(), Build BM25 index from documents]
+- "scripts_core_contains_phrase": "_contains_phrase()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L589 | neighbors=[core.py, search(), detect_domain(), _rewrite_query_for_domain()]
+- "scripts_core_exact_match_diagnostic": "_exact_match_diagnostic()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L721 | neighbors=[core.py, _normalize(), search(), search_stack()]
+- "scripts_core_exact_row_identity": "_exact_row_identity()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L695 | neighbors=[core.py, _row_identities(), Return one row whose stable public iden…, search()]
 - "scripts_core_exact_stack_identifier": "_exact_stack_identifier()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L925 | neighbors=[core.py, search(), Resolve a standalone API identifier eve…, search_stack()]
 - "scripts_core_file_signature": "_file_signature()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L358 | neighbors=[core.py, _domain_keywords(), _get_bm25(), _load_csv_snapshot()]
 - "scripts_core_load_product_keywords": "_load_product_keywords()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L538 | neighbors=[core.py, _domain_keywords(), _load_csv(), Return high-signal product labels/alias…]
@@ -48,15 +54,9 @@ one-sentence description — no prose, no markdown fences.
 - "service_coinflipmanager_coinflipmanager_finish": ".finish()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L155 | neighbors=[CoinFlipManager, .play(), .replace(), .saveActiveFlips()]
 - "service_coinflipmanager_coinflipmanager_play": ".play()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L311 | neighbors=[CoinFlipManager, .create(), .finish(), .reserveForJoin()]
 - "statefulredisconnection": "StatefulRedisConnection" | kind=code-symbol | neighbors=[RedisManager.java, RedisManager, SocialRedisManager.java, SocialRedisManager]
-- "test_lot_insert": "test_lot_insert.js" | kind=code-symbol | source=test_lot_insert.js:L1 | neighbors=[9265454 feat(store): debounce reward re…, { NodeSSH }, path, testLot()]
 - "tests_test_catalog_summary_line_endings_catalogsummarylineendingstest": "CatalogSummaryLineEndingsTest" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L38 | neighbors=[test_catalog_summary_line_endings.py, .test_committed_snapshot_matches_normal…, .test_crlf_checkout_produces_the_commit…, .test_digest_is_identical_for_lf_and_cr…]
 - "tests_test_core_data_quality_testaccessibilityguidance": "TestAccessibilityGuidance" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L57 | neighbors=[test_core_data_quality.py, .test_motion_recipes_offer_reduced_moti…, .test_native_and_web_target_sizes_remai…, .test_wcag_22_topics_have_explicit_rows…]
 - "tests_test_data_contracts_split_values": "split_values()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L30 | neighbors=[test_data_contracts.py, style_identities(), .test_every_product_and_reasoning_style…, .test_ids_aliases_status_and_parents_ar…]
-- "tests_test_data_contracts_testgeneratedcatalogcontract_load_json": ".load_json()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L356 | neighbors=[TestGeneratedCatalogContract, .test_curated_icon_and_summary_drift_fa…, .test_font_license_and_typography_drift…, .test_font_source_revision_and_exclusio…]
-- "tests_test_data_contracts_teststyleidentitycontract_test_every_product_and_reasoning_style_reference_resolves": ".test_every_product_and_reasoning_style_reference_resolves()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L66 | neighbors=[TestStyleIdentityContract, read_rows(), split_values(), style_identities()]
-- "tests_test_design_system_stack_teststackflagwithdesignsystem_run_search": ".run_search()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L31 | neighbors=[TestStackFlagWithDesignSystem, .test_design_system_with_stack_succeeds…, .test_design_system_without_stack_stays…, .test_stack_search_alone_never_warns()]
-- "tests_test_native_desktop_stack_freshness_rows": "_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L24 | neighbors=[test_native_desktop_stack_freshness.py, .test_deprecated_symbols_are_not_recomm…, .test_high_impact_rows_use_official_sou…, .test_rows_have_final_freshness_metadat…]
-- "tests_test_relevance_evaluator": "test_relevance_evaluator.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, TestFixtureValidation, TestMetricMath, TestThresholdGate]
 
 ## Instructions
 

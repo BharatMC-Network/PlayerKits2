@@ -1,4 +1,4 @@
-# Node Description Batch 67 of 127
+# Node Description Batch 67 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "service_coinflipmanager_joinresult_owncoinflip": ".ownCoinFlip()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L477 | neighbors=[.reserveForJoin(), JoinResult]
+- "service_coinflipmanager_joinresult_unavailable": ".unavailable()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L473 | neighbors=[.reserveForJoin(), JoinResult]
+- "service_trackingservice_trackingservice_removebar": ".removeBar()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/TrackingService.java:L85 | neighbors=[TrackingService, .tick()]
+- "service_trackingservice_trackingservice_start": ".start()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/TrackingService.java:L29 | neighbors=[TrackingService, .stop()]
 - "service_trackingservice_trackingservice_stop": ".stop()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/TrackingService.java:L34 | neighbors=[TrackingService, .start()]
 - "service_trackingservice_trackingservice_tick": ".tick()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/TrackingService.java:L52 | neighbors=[TrackingService, .removeBar()]
 - "settings": "Settings" | kind=code-symbol | neighbors=[ConfigManager, BountyService.java]
@@ -34,8 +38,7 @@ one-sentence description — no prose, no markdown fences.
 - "socialwebsocketclient": "SocialWebSocketClient" | kind=code-symbol | neighbors=[BharatMCSocial.java, BharatMCSocial]
 - "sync_bharatsync_bharatsync_registerserver": ".registerServer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L281 | neighbors=[BharatSync, .onEnable()]
 - "sync_bharatsync_bharatsync_reloadpluginconfig": ".reloadPluginConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/BharatSync.java:L317 | neighbors=[BharatSync, .startScheduledTask()]
-- "test_vps_sharp": "test_vps_sharp.js" | kind=code-symbol | source=test_vps_sharp.js:L1 | neighbors=[9265454 feat(store): debounce reward re…, sharp]
-- "tests_test_catalog_refresh": "test_catalog_refresh.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, CatalogRefreshTest]
+- "tests_test_catalog_refresh": "test_catalog_refresh.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py:L1 | neighbors=[CatalogRefreshTest, 756b8cd docs: add comprehensive documen…]
 - "tests_test_catalog_summary_line_endings_catalogsummarylineendingstest_test_digest_is_identical_for_lf_and_crlf": ".test_digest_is_identical_for_lf_and_crlf()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L39 | neighbors=[CatalogSummaryLineEndingsTest, _load_generator()]
 - "tests_test_core_data_quality_testaccessibilityguidance_test_motion_recipes_offer_reduced_motion_or_user_control": ".test_motion_recipes_offer_reduced_motion_or_user_control()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L93 | neighbors=[TestAccessibilityGuidance, read_rows()]
 - "tests_test_core_data_quality_testaccessibilityguidance_test_native_and_web_target_sizes_remain_distinct": ".test_native_and_web_target_sizes_remain_distinct()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L82 | neighbors=[TestAccessibilityGuidance, read_rows()]
@@ -61,9 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_data_contracts_teststyleidentitycontract_test_ids_aliases_status_and_parents_are_unambiguous": ".test_ids_aliases_status_and_parents_are_unambiguous()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L45 | neighbors=[TestStyleIdentityContract, split_values()]
 - "tests_test_design_system_mode_rationale_145": "The exact reproduction from issue #428." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L145 | neighbors=[DesignSystemGenerator, TestEndToEndCoherence]
 - "tests_test_design_system_mode_rationale_195": "A light result that avoids dark mode must not also call dark \"supported\"." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L195 | neighbors=[DesignSystemGenerator, TestLightResultOutputCoherence]
-- "tests_test_design_system_stack": "test_design_system_stack.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, TestStackFlagWithDesignSystem]
-- "tests_test_design_system_stack_teststackflagwithdesignsystem_test_design_system_with_stack_succeeds_and_says_stack_is_ignored": ".test_design_system_with_stack_succeeds_and_says_stack_is_ignored()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L43 | neighbors=[TestStackFlagWithDesignSystem, .run_search()]
-- "tests_test_design_system_stack_teststackflagwithdesignsystem_test_design_system_without_stack_stays_quiet": ".test_design_system_without_stack_stays_quiet()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L49 | neighbors=[TestStackFlagWithDesignSystem, .run_search()]
 
 ## Instructions
 

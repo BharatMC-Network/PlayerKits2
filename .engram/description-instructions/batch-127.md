@@ -1,4 +1,4 @@
-# Node Description Batch 128 of 206
+# Node Description Batch 128 of 130
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,51 +17,51 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "commands_historycommand_historycommand_historycommand": ".HistoryCommand()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/HistoryCommand.java:L22 | neighbors=[HistoryCommand]
-- "commands_homescommands_homescommands_delhome": ".delHome()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/HomesCommands.java:L108 | neighbors=[HomesCommands]
-- "commands_homescommands_homescommands_homescommands": ".HomesCommands()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/HomesCommands.java:L18 | neighbors=[HomesCommands]
-- "commands_homescommands_homescommands_phome": ".phome()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/HomesCommands.java:L128 | neighbors=[HomesCommands]
-- "commands_homescommands_homescommands_sethome": ".setHome()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/HomesCommands.java:L73 | neighbors=[HomesCommands]
-- "commands_homescommands_homescommands_setpublic": ".setPublic()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/HomesCommands.java:L150 | neighbors=[HomesCommands]
-- "commands_ignorecommand_ignorecommand_execute": ".execute()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreCommand.java:L24 | neighbors=[IgnoreCommand]
-- "commands_ignorecommand_ignorecommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreCommand.java:L76 | neighbors=[IgnoreCommand]
-- "commands_ignorecommand_ignorecommand_ignorecommand": ".IgnoreCommand()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreCommand.java:L19 | neighbors=[IgnoreCommand]
-- "commands_ignorecommand_ignorecommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreCommand.java:L70 | neighbors=[IgnoreCommand]
-- "commands_ignorelistcommand_ignorelistcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreListCommand.java:L15 | neighbors=[IgnoreListCommand]
-- "commands_ignorelistcommand_ignorelistcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreListCommand.java:L39 | neighbors=[IgnoreListCommand]
-- "commands_ignorelistcommand_ignorelistcommand_ignorelistcommand": ".IgnoreListCommand()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreListCommand.java:L13 | neighbors=[IgnoreListCommand]
-- "commands_ignorelistcommand_ignorelistcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/IgnoreListCommand.java:L37 | neighbors=[IgnoreListCommand]
-- "commands_jailcommands_jailcommands_createjail": ".createJail()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/JailCommands.java:L97 | neighbors=[JailCommands]
-- "commands_jailcommands_jailcommands_jailcommand": ".jailCommand()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/JailCommands.java:L23 | neighbors=[JailCommands]
-- "commands_jailcommands_jailcommands_jailcommands": ".JailCommands()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/JailCommands.java:L19 | neighbors=[JailCommands]
-- "commands_jailcommands_jailcommands_jailmenu": ".jailMenu()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/JailCommands.java:L117 | neighbors=[JailCommands]
-- "commands_jailcommands_jailcommands_jailwand": ".jailWand()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/JailCommands.java:L85 | neighbors=[JailCommands]
-- "commands_jailcommands_jailcommands_setjailspawn": ".setJailSpawn()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/JailCommands.java:L104 | neighbors=[JailCommands]
-- "commands_jailcommands_jailcommands_unjailcommand": ".unjailCommand()" | kind=code-symbol | source=Plugins/Bharat-core/src/main/java/com/sryel/bharatcore/commands/JailCommands.java:L65 | neighbors=[JailCommands]
-- "commands_keyallcommand_keyallcommand_keyallcommand": ".KeyallCommand()" | kind=code-symbol | source=Plugins/BharatKeyall/src/main/java/com/sryel/bharatkeyall/commands/KeyallCommand.java:L13 | neighbors=[KeyallCommand]
-- "commands_keyallcommand_keyallcommand_oncommand": ".onCommand()" | kind=code-symbol | source=Plugins/BharatKeyall/src/main/java/com/sryel/bharatkeyall/commands/KeyallCommand.java:L17 | neighbors=[KeyallCommand]
-- "commands_kiteditorcommand_kiteditorcommand_openeditor": ".openEditor()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/KitEditorCommand.java:L10 | neighbors=[KitEditorCommand]
-- "commands_kitsavecommand_kitsavecommand_kitsavecommand": ".KitSaveCommand()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/KitSaveCommand.java:L15 | neighbors=[KitSaveCommand]
-- "commands_kitsavecommand_kitsavecommand_savekit": ".saveKit()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/KitSaveCommand.java:L19 | neighbors=[KitSaveCommand]
-- "commands_lastseencommand_lastseencommand_execute": ".execute()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LastSeenCommand.java:L16 | neighbors=[LastSeenCommand]
-- "commands_lastseencommand_lastseencommand_lastseencommand": ".LastSeenCommand()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LastSeenCommand.java:L14 | neighbors=[LastSeenCommand]
-- "commands_lastseencommand_lastseencommand_leg": ".leg()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LastSeenCommand.java:L53 | neighbors=[LastSeenCommand]
-- "commands_lastseencommand_lastseencommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LastSeenCommand.java:L47 | neighbors=[LastSeenCommand]
-- "commands_leavecommand_leavecommand_leavecommand": ".LeaveCommand()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/LeaveCommand.java:L14 | neighbors=[LeaveCommand]
-- "commands_leavecommand_leavecommand_leavematch": ".leaveMatch()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/LeaveCommand.java:L18 | neighbors=[LeaveCommand]
-- "commands_linkcommand_linkcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LinkCommand.java:L24 | neighbors=[LinkCommand]
-- "commands_linkcommand_linkcommand_haspermission": ".hasPermission()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LinkCommand.java:L93 | neighbors=[LinkCommand]
-- "commands_linkcommand_linkcommand_linkcommand": ".LinkCommand()" | kind=code-symbol | source=Plugins/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LinkCommand.java:L20 | neighbors=[LinkCommand]
-- "commands_lobbycommand_lobbycommand_lobby": ".lobby()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/command/commands/LobbyCommand.java:L23 | neighbors=[LobbyCommand]
-- "commands_lobbycommand_lobbycommand_lobbycommand": ".LobbyCommand()" | kind=code-symbol | source=Plugins/BharatHub/src/main/java/dev/strafbefehl/BharatHub/command/commands/LobbyCommand.java:L19 | neighbors=[LobbyCommand]
-- "commands_lobbyitemcommand_lobbyitemcommand_clear": ".clear()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/LobbyItemCommand.java:L55 | neighbors=[LobbyItemCommand]
-- "commands_lobbyitemcommand_lobbyitemcommand_lobbyitemcommand": ".LobbyItemCommand()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/LobbyItemCommand.java:L18 | neighbors=[LobbyItemCommand]
-- "commands_lobbyitemcommand_lobbyitemcommand_setitem": ".setItem()" | kind=code-symbol | source=Plugins/BharatPVP/src/main/java/net/bharatmc/pvp/commands/LobbyItemCommand.java:L22 | neighbors=[LobbyItemCommand]
+- "landsintegration": "LandsIntegration" | kind=code-symbol
+- "landsintegrationhandler": "LandsIntegrationHandler" | kind=code-symbol
+- "leaderboardentry": "LeaderboardEntry" | kind=code-symbol
+- "leaderboardmanager": "LeaderboardManager" | kind=code-symbol
+- "lobbyhotbarmanager": "LobbyHotbarManager" | kind=code-symbol
+- "luckpermshook": "LuckPermsHook" | kind=code-symbol
+- "malwarescannermanager": "MalwareScannerManager" | kind=code-symbol
+- "mapmanager": "MapManager" | kind=code-symbol
+- "matchmakingmanager": "MatchmakingManager" | kind=code-symbol
+- "memberstats": "MemberStats" | kind=code-symbol
+- "messageutil": "MessageUtil" | kind=code-symbol
+- "messaging": "messaging" | kind=code-symbol
+- "migrationfunction": "MigrationFunction" | kind=code-symbol
+- "milestonetier": "MilestoneTier" | kind=code-symbol
+- "moderationmanager": "ModerationManager" | kind=code-symbol
+- "modestats": "ModeStats" | kind=code-symbol
+- "module": "Module" | kind=code-symbol
+- "modulemanager": "ModuleManager" | kind=code-symbol
+- "moduletype": "ModuleType" | kind=code-symbol
+- "movementtracker": "MovementTracker" | kind=code-symbol
+- "namecolormanager": "NameColorManager" | kind=code-symbol
+- "newordermenu": "NewOrderMenu" | kind=code-symbol
+- "nickmanager": "NickManager" | kind=code-symbol
+- "nightvisionmanager": "NightVisionManager" | kind=code-symbol
+- "order": "Order" | kind=code-symbol
+- "orderdatabase": "OrderDatabase" | kind=code-symbol
+- "orderlogger": "OrderLogger" | kind=code-symbol
+- "ordermanager": "OrderManager" | kind=code-symbol
+- "org": "org" | kind=code-symbol
+- "papercommandmanager": "PaperCommandManager" | kind=code-symbol
+- "party": "Party" | kind=code-symbol
+- "partymanager": "PartyManager" | kind=code-symbol
+- "pendingchallenge": "PendingChallenge" | kind=code-symbol
+- "pendingpurchase": "PendingPurchase" | kind=code-symbol
+- "pendingthrow": "PendingThrow" | kind=code-symbol
+- "perkcommands": "PerkCommands" | kind=code-symbol
+- "perkcooldownmanager": "PerkCooldownManager" | kind=code-symbol
+- "permission": "Permission" | kind=code-symbol
+- "placeholdercache": "PlaceholderCache" | kind=code-symbol
+- "pluginhook": "PluginHook" | kind=code-symbol
 
 ## Instructions
 
 Write a single JSON object mapping each node id to a one-sentence description
-to: D:\BharatMC\BharatMC V5.0\.engram\description-instructions\batch-127.json
+to: d:\BharatMC\BharatMC V5.0\.engram\description-instructions\batch-127.json
 
 Keep each description factual and concise (one sentence). No markdown, no prose
 outside the JSON object. It is acceptable to omit a node if context is

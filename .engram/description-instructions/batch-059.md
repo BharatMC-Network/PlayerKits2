@@ -1,4 +1,4 @@
-# Node Description Batch 60 of 127
+# Node Description Batch 60 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "lang_langmanager_langmanager_langmanager": ".LangManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L38 | neighbors=[LangManager, .resolveLang()]
+- "lang_langmanager_langmanager_raw": ".raw()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L111 | neighbors=[LangManager, .leg()]
+- "lang_langmanager_langmanager_reload": ".reload()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L83 | neighbors=[LangManager, .load()]
+- "langmanager": "LangManager" | kind=code-symbol | neighbors=[BharatMCSocial.java, BharatMCSocial]
 - "listener_combatlistener_combatlistener_asplayer": ".asPlayer()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/CombatListener.java:L59 | neighbors=[CombatListener, .onDamage()]
 - "listener_combatlistener_combatlistener_ondeath": ".onDeath()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/listener/CombatListener.java:L34 | neighbors=[CombatListener, .key()]
 - "listener_guilistener_guilistener_handleconfirmclick": ".handleConfirmClick()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/listener/GuiListener.java:L108 | neighbors=[GuiListener, .onInventoryClick()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "managers_messagesmanager_messagesmanager_getlegacycoloredmessage": ".getLegacyColoredMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L102 | neighbors=[MessagesManager, .sendMessage()]
 - "managers_messagesmanager_messagesmanager_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MessagesManager.java:L88 | neighbors=[MessagesManager, .getLegacyColoredMessage()]
 - "managers_migrationmanager_migrationmanager_getdisplayitem": ".getDisplayItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MigrationManager.java:L160 | neighbors=[MigrationManager, .migrateKits()]
-- "managers_migrationmanager_migrationmanager_migratekits": ".migrateKits()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MigrationManager.java:L37 | neighbors=[MigrationManager, .getDisplayItem()]
-- "managers_playercachemanager_playercachemanager_getprioritizedsuggestions": ".getPrioritizedSuggestions()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/PlayerCacheManager.java:L52 | neighbors=[PlayerCacheManager, .getSuggestions()]
-- "managers_playercachemanager_playercachemanager_getsuggestions": ".getSuggestions()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/PlayerCacheManager.java:L41 | neighbors=[PlayerCacheManager, .getPrioritizedSuggestions()]
-- "managers_playercachemanager_playercachemanager_playercachemanager": ".PlayerCacheManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/PlayerCacheManager.java:L31 | neighbors=[PlayerCacheManager, .startTask()]
 
 ## Instructions
 

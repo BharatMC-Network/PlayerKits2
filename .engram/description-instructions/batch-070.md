@@ -1,4 +1,4 @@
-# Node Description Batch 71 of 127
+# Node Description Batch 71 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "add_tier_permissions_run": "run()" | kind=code-symbol | source=add_tier_permissions.js:L3 | neighbors=[add_tier_permissions.js]
+- "ajneb97_maincommand_maincommand_maincommand": ".MainCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L26 | neighbors=[MainCommand]
+- "ajneb97_maincommand_maincommand_open": ".open()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L191 | neighbors=[MainCommand]
+- "ajneb97_playerkits2_playerkits2_getconfigsmanager": ".getConfigsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L181 | neighbors=[PlayerKits2]
+- "ajneb97_playerkits2_playerkits2_getdependencymanager": ".getDependencyManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L185 | neighbors=[PlayerKits2]
+- "ajneb97_playerkits2_playerkits2_getinventoryeditmanager": ".getInventoryEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L197 | neighbors=[PlayerKits2]
 - "ajneb97_playerkits2_playerkits2_getinventorymanager": ".getInventoryManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L193 | neighbors=[PlayerKits2]
 - "ajneb97_playerkits2_playerkits2_getkititemmanager": ".getKitItemManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L165 | neighbors=[PlayerKits2]
 - "ajneb97_playerkits2_playerkits2_getkitsmanager": ".getKitsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L169 | neighbors=[PlayerKits2]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "api_bharatloginprovider_bharatloginprovider_hasactivesession": ".hasActiveSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L17 | neighbors=[BharatLoginProvider]
 - "api_bharatloginprovider_bharatloginprovider_isauthenticated": ".isAuthenticated()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L12 | neighbors=[BharatLoginProvider]
 - "api_bharatloginprovider_bharatloginprovider_isonlinenetworkwide": ".isOnlineNetworkWide()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L67 | neighbors=[BharatLoginProvider]
-- "api_bharatloginprovider_bharatloginprovider_ispremium": ".isPremium()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L37 | neighbors=[BharatLoginProvider]
-- "api_bharatloginprovider_bharatloginprovider_isregistered": ".isRegistered()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L32 | neighbors=[BharatLoginProvider]
-- "api_bharatloginprovider_bharatloginprovider_runredis": ".runRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L77 | neighbors=[BharatLoginProvider]
-- "api_bharatloginprovider_bharatloginprovider_withredis": ".withRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L72 | neighbors=[BharatLoginProvider]
-- "api_bharatloginproviderimpl_bharatloginproviderimpl_bharatloginproviderimpl": ".BharatLoginProviderImpl()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L15 | neighbors=[BharatLoginProviderImpl]
-- "api_bharatloginproviderimpl_bharatloginproviderimpl_forceendsession": ".forceEndSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L52 | neighbors=[BharatLoginProviderImpl]
 
 ## Instructions
 

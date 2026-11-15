@@ -1,4 +1,4 @@
-# Node Description Batch 54 of 127
+# Node Description Batch 54 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "configs_messagesconfigmanager_messagesconfigmanager_messagesconfigmanager": ".MessagesConfigManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MessagesConfigManager.java:L18 | neighbors=[MessagesConfigManager, .checkUpdate()]
+- "configs_messagesconfigmanager_messagesconfigmanager_reloadconfig": ".reloadConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MessagesConfigManager.java:L46 | neighbors=[MessagesConfigManager, .configure()]
+- "configs_messagesconfigmanager_messagesconfigmanager_saveconfig": ".saveConfig()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MessagesConfigManager.java:L42 | neighbors=[MessagesConfigManager, .checkUpdate()]
+- "configs_playersconfigmanager_playersconfigmanager_resetkitforallplayers": ".resetKitForAllPlayers()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/PlayersConfigManager.java:L107 | neighbors=[PlayersConfigManager, .saveConfig()]
 - "configs_playersconfigmanager_playersconfigmanager_saveconfigs": ".saveConfigs()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/PlayersConfigManager.java:L92 | neighbors=[PlayersConfigManager, .saveConfig()]
 - "configsmanager": "ConfigsManager" | kind=code-symbol | neighbors=[PlayerKits2.java, PlayerKits2]
 - "connectioncontext": "ConnectionContext" | kind=code-symbol | neighbors=[EmbeddedAuthCoordinator.java, BharatLogin]
@@ -49,14 +53,10 @@ one-sentence description — no prose, no markdown fences.
 - "database_databasemanager_databasemanager_savecontract": ".saveContract()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L316 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_savestats": ".saveStats()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L264 | neighbors=[DatabaseManager, .connection()]
 - "database_databasemanager_databasemanager_topstats": ".topStats()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L280 | neighbors=[DatabaseManager, .connection()]
-- "database_redisconnectionpool": "RedisConnectionPool.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java:L1 | neighbors=[f95cf5d feat(social): shared redis conn…, RedisConnectionPool]
+- "database_redisconnectionpool": "RedisConnectionPool.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java:L1 | neighbors=[RedisConnectionPool, f95cf5d feat(social): shared redis conn…]
 - "database_redisconnectionpool_redisconnectionpool_getnumactive": ".getNumActive()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java:L107 | neighbors=[RedisConnectionPool, .borrowObject()]
 - "database_redisconnectionpool_redisconnectionpool_returnobject": ".returnObject()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisConnectionPool.java:L96 | neighbors=[RedisConnectionPool, .close()]
 - "database_redismanager_parse": "parse()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L406 | neighbors=[RedisManager.java, .getOwner()]
-- "database_redismanager_redismanager_canswitchmode": ".canSwitchMode()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L729 | neighbors=[RedisManager, .withCommands()]
-- "database_redismanager_redismanager_clear2fapending": ".clear2FAPending()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L570 | neighbors=[RedisManager, .execute()]
-- "database_redismanager_redismanager_clearallsessions": ".clearAllSessions()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L579 | neighbors=[RedisManager, .execute()]
-- "database_redismanager_redismanager_cleargraceperiod": ".clearGracePeriod()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L683 | neighbors=[RedisManager, .delWithFallback()]
 
 ## Instructions
 

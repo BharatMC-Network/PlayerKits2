@@ -1,4 +1,4 @@
-# Node Description Batch 72 of 127
+# Node Description Batch 72 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "api_bharatloginprovider_bharatloginprovider_ispremium": ".isPremium()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L37 | neighbors=[BharatLoginProvider]
+- "api_bharatloginprovider_bharatloginprovider_isregistered": ".isRegistered()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L32 | neighbors=[BharatLoginProvider]
+- "api_bharatloginprovider_bharatloginprovider_runredis": ".runRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L77 | neighbors=[BharatLoginProvider]
+- "api_bharatloginprovider_bharatloginprovider_withredis": ".withRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L72 | neighbors=[BharatLoginProvider]
+- "api_bharatloginproviderimpl_bharatloginproviderimpl_bharatloginproviderimpl": ".BharatLoginProviderImpl()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L15 | neighbors=[BharatLoginProviderImpl]
+- "api_bharatloginproviderimpl_bharatloginproviderimpl_forceendsession": ".forceEndSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L52 | neighbors=[BharatLoginProviderImpl]
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_forcestartsession": ".forceStartSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L38 | neighbors=[BharatLoginProviderImpl]
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_getplayername": ".getPlayerName()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L110 | neighbors=[BharatLoginProviderImpl]
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_getrole": ".getRole()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L90 | neighbors=[BharatLoginProviderImpl]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "api_transactionresult_transactionresult_transactionresult": ".TransactionResult()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L15 | neighbors=[TransactionResult]
 - "assets_eslint_template": "eslint-template.js" | kind=code-symbol | source=.agents/skills/mastering-typescript/assets/eslint-template.js:L1 | neighbors=[756b8cd docs: add comprehensive documen…]
 - "assets_graceful_server_closeserver": "closeServer()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.ts:L36 | neighbors=[graceful-server.ts]
-- "assets_graceful_server_test_createhandler": "createHandler()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.test.ts:L9 | neighbors=[graceful-server.test.ts]
-- "assets_graceful_server_test_getport": "getPort()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.test.ts:L40 | neighbors=[graceful-server.test.ts]
-- "authpresentationmanager": "AuthPresentationManager" | kind=code-symbol | neighbors=[BharatLogin]
-- "authstate": "AuthState" | kind=code-symbol | neighbors=[EmbeddedAuthSession]
-- "autocloseable": "AutoCloseable" | kind=code-symbol | neighbors=[RedisConnectionPool]
-- "bharatcorehook": "BharatCoreHook" | kind=code-symbol | neighbors=[BharatSync]
 
 ## Instructions
 

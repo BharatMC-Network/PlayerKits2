@@ -1,4 +1,4 @@
-# Node Description Batch 55 of 127
+# Node Description Batch 55 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_redismanager_redismanager_canswitchmode": ".canSwitchMode()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L729 | neighbors=[RedisManager, .withCommands()]
+- "database_redismanager_redismanager_clear2fapending": ".clear2FAPending()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L570 | neighbors=[RedisManager, .execute()]
+- "database_redismanager_redismanager_clearallsessions": ".clearAllSessions()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L579 | neighbors=[RedisManager, .execute()]
+- "database_redismanager_redismanager_cleargraceperiod": ".clearGracePeriod()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L683 | neighbors=[RedisManager, .delWithFallback()]
 - "database_redismanager_redismanager_close": ".close()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L777 | neighbors=[RedisManager, .isClosed()]
 - "database_redismanager_redismanager_deletesession": ".deleteSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L396 | neighbors=[RedisManager, .delWithFallback()]
 - "database_redismanager_redismanager_getgraceperiodserver": ".getGracePeriodServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L675 | neighbors=[RedisManager, .getWithFallback()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "edit_inventoryeditpositionmanager_inventoryeditpositionmanager_closeinventory": ".closeInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditPositionManager.java:L163 | neighbors=[InventoryEditPositionManager, .setPosition()]
 - "edit_inventoryeditpositionmanager_inventoryeditpositionmanager_openinventory": ".openInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditPositionManager.java:L37 | neighbors=[InventoryEditPositionManager, .clickInventory()]
 - "edit_inventoryeditrequirementsmanager_inventoryeditrequirementsmanager_clickprice": ".clickPrice()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditRequirementsManager.java:L88 | neighbors=[InventoryEditRequirementsManager, .clickInventory()]
-- "edit_inventoryeditrequirementsmanager_inventoryeditrequirementsmanager_setprice": ".setPrice()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditRequirementsManager.java:L97 | neighbors=[InventoryEditRequirementsManager, .openInventory()]
-- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_detachsession": ".detachSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L112 | neighbors=[EmbeddedAuthCoordinator, .cleanupWaiting()]
-- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_isinlimbo": ".isInLimbo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L155 | neighbors=[EmbeddedAuthCoordinator, .onPlayReady()]
-- "embedded_embeddedauthcoordinator_embeddedauthcoordinator_sendactionbar": ".sendActionBar()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L316 | neighbors=[EmbeddedAuthCoordinator, .onPlayReady()]
 
 ## Instructions
 

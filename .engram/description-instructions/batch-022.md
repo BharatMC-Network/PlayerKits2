@@ -1,4 +1,4 @@
-# Node Description Batch 23 of 127
+# Node Description Batch 23 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -61,7 +61,7 @@ one-sentence description — no prose, no markdown fences.
 - "config_pluginconfig_pluginconfig_normalizeinventorysize": ".normalizeInventorySize()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/config/PluginConfig.java:L125 | neighbors=[PluginConfig, .animationSize(), .confirmSize(), .mainSize()]
 - "config_serverdetector_serverdetector_logserverinfo": ".logServerInfo()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ServerDetector.java:L142 | neighbors=[ServerDetector, .initialize(), .getAvailableServerNames(), .getDetectedServerName()]
 - "config_socialconfig_socialconfig_load": ".load()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L54 | neighbors=[SocialConfig, .loadDefaults(), .overrideCredentials(), .parseValues()]
-- "configs_configsmanager": "ConfigsManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, ConfigsManager, PlayerKits2, e77f6ba Permanent backup of BharatMC V5…]
+- "configs_configsmanager": "ConfigsManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/ConfigsManager.java:L1 | neighbors=[ConfigsManager, PlayerKits2, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
 - "configs_messagesconfigmanager_messagesconfigmanager_checkupdate": ".checkUpdate()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MessagesConfigManager.java:L58 | neighbors=[MessagesConfigManager, .getConfig(), .saveConfig(), .MessagesConfigManager()]
 - "core_servicelocator_servicelocator_initializeservices": ".initializeServices()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/core/ServiceLocator.java:L72 | neighbors=[ServiceLocator, .getInstance(), .getService(), .registerService()]
 

@@ -1,4 +1,4 @@
-# Node Description Batch 39 of 127
+# Node Description Batch 39 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "database_databasemanager_databasemanager_getactiveplayersbyip": ".getActivePlayersByIP()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1043 | neighbors=[DatabaseManager, .err(), .getConnection()]
+- "database_databasemanager_databasemanager_getallplayersbyip": ".getAllPlayersByIP()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1080 | neighbors=[DatabaseManager, .err(), .getConnection()]
+- "database_databasemanager_databasemanager_getaltnetworkbreakdown": ".getAltNetworkBreakdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1097 | neighbors=[DatabaseManager, .err(), .getConnection()]
+- "database_databasemanager_databasemanager_getawaitingthreads": ".getAwaitingThreads()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L135 | neighbors=[DatabaseManager, .checkPoolStarvation(), .getConnection()]
+- "database_databasemanager_databasemanager_getmaximumpoolsize": ".getMaximumPoolSize()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L128 | neighbors=[DatabaseManager, .checkPoolStarvation(), .getConnection()]
+- "database_databasemanager_databasemanager_getoriginalcaseusername": ".getOriginalCaseUsername()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L404 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_getpasswordhash": ".getPasswordHash()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L390 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_getpremiumuuid": ".getPremiumUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L430 | neighbors=[DatabaseManager, .err(), .getConnection()]
 - "database_databasemanager_databasemanager_getprofiledata": ".getProfileData()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L864 | neighbors=[DatabaseManager, .err(), .getConnection()]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "database_redismanager_redismanager_refreshsessionexpiry": ".refreshSessionExpiry()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L298 | neighbors=[RedisManager, .execute(), .isClosed()]
 - "database_redismanager_redismanager_releaseownership": ".releaseOwnership()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L489 | neighbors=[RedisManager, .isClosed(), .withCommands()]
 - "database_redismanager_redismanager_removeplayerserver": ".removePlayerServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L641 | neighbors=[RedisManager, .execute(), .isClosed()]
-- "database_redismanager_redismanager_setplayerserver": ".setPlayerServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L602 | neighbors=[RedisManager, .execute(), .isClosed()]
-- "debug_dossier": "debug_dossier.js" | kind=code-symbol | source=debug_dossier.js:L1 | neighbors=[9265454 feat(store): debounce reward re…, main(), { NodeSSH }]
-- "debug_vps_service": "debug_vps_service.js" | kind=code-symbol | source=debug_vps_service.js:L1 | neighbors=[9265454 feat(store): debounce reward re…, main(), { NodeSSH }]
-- "dependencies_metrics_advancedbarchart_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L554 | neighbors=[AdvancedBarChart, .appendField(), .build()]
-- "dependencies_metrics_advancedpie_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L664 | neighbors=[AdvancedPie, .appendField(), .build()]
-- "dependencies_metrics_drilldownpie_getchartdata": ".getChartData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L510 | neighbors=[DrilldownPie, .appendField(), .build()]
 
 ## Instructions
 

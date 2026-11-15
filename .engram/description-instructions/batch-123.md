@@ -1,4 +1,4 @@
-# Node Description Batch 124 of 127
+# Node Description Batch 124 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -12,46 +12,11 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
-For an entity node (any other kind — e.g. a person, place, event, object),
-describe what the entity is and its role, grounded in its type, its
-relations (neighbors) and the provided citations/evidence — e.g.
-"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
-Ground entity descriptions in the citations/evidence when present; do not
-speculate beyond the context, so a node with no supporting context may be
-left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "constructor": "Constructor" | kind=code-symbol
-- "cooldownmanager": "CooldownManager" | kind=code-symbol
-- "cooldowntype": "CooldownType" | kind=code-symbol
-- "cosmeticmanager": "CosmeticManager" | kind=code-symbol
-- "customcommand": "CustomCommand" | kind=code-symbol
-- "customcommandhandler": "CustomCommandHandler" | kind=code-symbol
-- "customcommandmanager": "CustomCommandManager" | kind=code-symbol
-- "customitemservice": "CustomItemService" | kind=code-symbol
-- "dailyrewardmanager": "DailyRewardManager" | kind=code-symbol
-- "docref_rfc_5903": "RFC-5903" | kind=entity | source=test_kdf.js:L6
-- "duelmatch": "DuelMatch" | kind=code-symbol
-- "duelrequest": "DuelRequest" | kind=code-symbol
-- "duelrequestmanager": "DuelRequestManager" | kind=code-symbol
-- "event": "Event" | kind=code-symbol
-- "expirationtracker": "ExpirationTracker" | kind=code-symbol
-- "fastboard": "FastBoard" | kind=code-symbol
-- "ffamanager": "FFAManager" | kind=code-symbol
-- "firmanager": "FirManager" | kind=code-symbol
-- "flightstate": "FlightState" | kind=code-symbol
-- "flymanager": "FlyManager" | kind=code-symbol
-- "freezemanager": "FreezeManager" | kind=code-symbol
-- "gamemode": "GameMode" | kind=code-symbol
-- "glowmanager": "GlowManager" | kind=code-symbol
-- "godmanager": "GodManager" | kind=code-symbol
-- "guiitem": "GuiItem" | kind=code-symbol
-- "handlerlist": "HandlerList" | kind=code-symbol
-- "headdatabaseapi": "HeadDatabaseAPI" | kind=code-symbol
-- "headhook": "HeadHook" | kind=code-symbol
 - "homeslot": "HomeSlot" | kind=code-symbol
 - "homesmanager": "HomesManager" | kind=code-symbol
 - "hooksmanager": "HooksManager" | kind=code-symbol
@@ -64,6 +29,34 @@ one-sentence description — no prose, no markdown fences.
 - "jailmanager": "JailManager" | kind=code-symbol
 - "kbprofile": "KBProfile" | kind=code-symbol
 - "keyallmanager": "KeyallManager" | kind=code-symbol
+- "keyallmode": "KeyallMode" | kind=code-symbol
+- "kiteditormanager": "KitEditorManager" | kind=code-symbol
+- "kitmanager": "KitManager" | kind=code-symbol
+- "knockbackmanager": "KnockbackManager" | kind=code-symbol
+- "lamp": "Lamp" | kind=code-symbol
+- "landshelper": "LandsHelper" | kind=code-symbol
+- "landsintegration": "LandsIntegration" | kind=code-symbol
+- "landsintegrationhandler": "LandsIntegrationHandler" | kind=code-symbol
+- "leaderboardentry": "LeaderboardEntry" | kind=code-symbol
+- "leaderboardmanager": "LeaderboardManager" | kind=code-symbol
+- "lobbyhotbarmanager": "LobbyHotbarManager" | kind=code-symbol
+- "luckpermshook": "LuckPermsHook" | kind=code-symbol
+- "malwarescannermanager": "MalwareScannerManager" | kind=code-symbol
+- "mapmanager": "MapManager" | kind=code-symbol
+- "matchmakingmanager": "MatchmakingManager" | kind=code-symbol
+- "memberstats": "MemberStats" | kind=code-symbol
+- "messageutil": "MessageUtil" | kind=code-symbol
+- "messaging": "messaging" | kind=code-symbol
+- "migrationfunction": "MigrationFunction" | kind=code-symbol
+- "milestonetier": "MilestoneTier" | kind=code-symbol
+- "moderationmanager": "ModerationManager" | kind=code-symbol
+- "modestats": "ModeStats" | kind=code-symbol
+- "module": "Module" | kind=code-symbol
+- "modulemanager": "ModuleManager" | kind=code-symbol
+- "moduletype": "ModuleType" | kind=code-symbol
+- "movementtracker": "MovementTracker" | kind=code-symbol
+- "namecolormanager": "NameColorManager" | kind=code-symbol
+- "newordermenu": "NewOrderMenu" | kind=code-symbol
 
 ## Instructions
 

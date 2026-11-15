@@ -1,4 +1,4 @@
-# Node Description Batch 45 of 127
+# Node Description Batch 45 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scheduler_taskhandle": "TaskHandle.java" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/TaskHandle.java:L1 | neighbors=[TaskHandle, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
+- "scratch_query_roiz": "scratch_query_roiz.js" | kind=code-symbol | source=scratch_query_roiz.js:L1 | neighbors=[cff486a feat(perks): add zero-lag /getp…, { NodeSSH }, run()]
+- "scripts_core_project_row": "_project_row()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L713 | neighbors=[core.py, search(), search_stack()]
+- "scripts_core_search_csv": "_search_csv()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L466 | neighbors=[core.py, Backward-compatible internal search tup…, _search_csv_detailed()]
+- "scripts_core_style_search_destination": "_style_search_destination()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L736 | neighbors=[core.py, Resolve a deprecated in-domain alias, o…, search()]
+- "scripts_core_valid_max_results": "_valid_max_results()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L717 | neighbors=[core.py, search(), search_stack()]
 - "scripts_design_system_ansi_ljust": "ansi_ljust()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L650 | neighbors=[design_system.py, format_ascii_box(), Like str.ljust but accounts for zero-wi…]
 - "scripts_design_system_designsystemgenerator_extract_results": "._extract_results()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L470 | neighbors=[DesignSystemGenerator, .generate(), Extract results list from search result…]
 - "scripts_design_system_designsystemgenerator_find_reasoning_rule": "._find_reasoning_rule()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L382 | neighbors=[DesignSystemGenerator, ._apply_reasoning(), Find matching reasoning rule for a cate…]
@@ -51,12 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_validate_data_font_families": "_font_families()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L436 | neighbors=[validate_data.py, _check_font_catalog(), _check_typography_contract()]
 - "scripts_validate_data_imported_weights": "_imported_weights()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L449 | neighbors=[validate_data.py, _check_font_catalog(), _check_typography_contract()]
 - "scripts_validate_data_valid_catalog_source_key": "_valid_catalog_source_key()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L873 | neighbors=[validate_data.py, _check_provenance(), _read_rows()]
-- "scripts_validate_data_valid_dataset_source_key": "_valid_dataset_source_key()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L842 | neighbors=[validate_data.py, _check_provenance(), _read_rows()]
-- "security_securitymanager_failedattempt_getcount": ".getCount()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L216 | neighbors=[FailedAttempt, .isRateLimited(), .recordFailedAttempt()]
-- "serverinfo": "ServerInfo" | kind=code-symbol | neighbors=[EmbeddedAuthServer.java, EmbeddedAuthServer, ExternalLimboRoutingTest.java]
-- "service_bountyservice_bountyservice_addbounty": ".addBounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L121 | neighbors=[BountyService, .broadcastAdded(), .safeName()]
-- "service_bountyservice_bountyservice_broadcastadded": ".broadcastAdded()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L474 | neighbors=[BountyService, .addBounty(), .safeName()]
-- "service_bountyservice_bountyservice_checkclaimeligibility": ".checkClaimEligibility()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L385 | neighbors=[BountyService, .sameAddress(), .processBountyClaim()]
 
 ## Instructions
 

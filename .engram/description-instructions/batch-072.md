@@ -1,4 +1,4 @@
-# Node Description Batch 73 of 127
+# Node Description Batch 73 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,12 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "assets_graceful_server_test_createhandler": "createHandler()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.test.ts:L9 | neighbors=[graceful-server.test.ts]
+- "assets_graceful_server_test_getport": "getPort()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.test.ts:L40 | neighbors=[graceful-server.test.ts]
+- "authpresentationmanager": "AuthPresentationManager" | kind=code-symbol | neighbors=[BharatLogin]
+- "authstate": "AuthState" | kind=code-symbol | neighbors=[EmbeddedAuthSession]
+- "autocloseable": "AutoCloseable" | kind=code-symbol | neighbors=[RedisConnectionPool]
+- "bharatcorehook": "BharatCoreHook" | kind=code-symbol | neighbors=[BharatSync]
 - "bharatmcsocial_encode_encoded": "encoded" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/encode.js:L14 | neighbors=[encode.js]
 - "bounty_bmcbountyplugin_bmcbountyplugin_bountyservice": ".bountyService()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L146 | neighbors=[BmcBountyPlugin]
 - "bounty_bmcbountyplugin_bmcbountyplugin_configs": ".configs()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L134 | neighbors=[BmcBountyPlugin]
@@ -37,26 +43,20 @@ one-sentence description — no prose, no markdown fences.
 - "capture_guide_chromium": "{ chromium }" | kind=code-symbol | source=capture_guide.js:L1 | neighbors=[capture_guide.py]
 - "capture_guide_fs": "fs" | kind=code-symbol | source=capture_guide.js:L3 | neighbors=[capture_guide.py]
 - "capture_guide_path": "path" | kind=code-symbol | source=capture_guide.js:L2 | neighbors=[capture_guide.py]
-- "check_account_rows_checkaccountrows": "checkAccountRows()" | kind=code-symbol | source=check_account_rows.js:L3 | neighbors=[check_account_rows.js]
-- "check_account_rows_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_account_rows.js:L1 | neighbors=[check_account_rows.js]
-- "check_backend_config_main": "main()" | kind=code-symbol | source=check_backend_config.js:L3 | neighbors=[check_backend_config.js]
-- "check_backend_config_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_backend_config.js:L1 | neighbors=[check_backend_config.js]
-- "check_bundle_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_bundle.js:L1 | neighbors=[check_bundle.js]
-- "check_bundle_path": "path" | kind=code-symbol | source=check_bundle.js:L2 | neighbors=[check_bundle.js]
-- "check_bundle_test": "test()" | kind=code-symbol | source=check_bundle.js:L3 | neighbors=[check_bundle.js]
-- "check_caddy_main": "main()" | kind=code-symbol | source=check_caddy.js:L3 | neighbors=[check_caddy.js]
-- "check_caddy_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_caddy.js:L1 | neighbors=[check_caddy.js]
 - "check_coupon_debug": "check_coupon_debug.py" | kind=code-symbol | source=check_coupon_debug.py:L1 | neighbors=[9265454 feat(store): debounce reward re…]
-- "check_creator_status_main": "main()" | kind=code-symbol | source=check_creator_status.js:L3 | neighbors=[check_creator_status.js]
-- "check_creator_status_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_creator_status.js:L1 | neighbors=[check_creator_status.js]
-- "check_frontend_bundle_main": "main()" | kind=code-symbol | source=check_frontend_bundle.js:L3 | neighbors=[check_frontend_bundle.js]
-- "check_frontend_bundle_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_frontend_bundle.js:L1 | neighbors=[check_frontend_bundle.js]
-- "check_frontend_port_main": "main()" | kind=code-symbol | source=check_frontend_port.js:L3 | neighbors=[check_frontend_port.js]
-- "check_frontend_port_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_frontend_port.js:L1 | neighbors=[check_frontend_port.js]
-- "check_guest_stats_main": "main()" | kind=code-symbol | source=check_guest_stats.js:L3 | neighbors=[check_guest_stats.js]
-- "check_guest_stats_nodessh": "{ NodeSSH }" | kind=code-symbol | source=check_guest_stats.js:L1 | neighbors=[check_guest_stats.js]
-- "check_missing_usecallback_allfiles": "allFiles" | kind=code-symbol | source=check_missing_usecallback.js:L19 | neighbors=[check_missing_usecallback.js]
-- "check_missing_usecallback_fs": "fs" | kind=code-symbol | source=check_missing_usecallback.js:L1 | neighbors=[check_missing_usecallback.js]
+- "cidrrange": "CidrRange" | kind=code-symbol | neighbors=[AntiVpnManager]
+- "cluster_clustercoordinator_clustercoordinator_acquirelease": ".acquireLease()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L48 | neighbors=[ClusterCoordinator]
+- "cluster_clustercoordinator_clustercoordinator_broadcastdisconnect": ".broadcastDisconnect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L185 | neighbors=[ClusterCoordinator]
+- "cluster_clustercoordinator_clustercoordinator_clustercoordinator": ".ClusterCoordinator()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L38 | neighbors=[ClusterCoordinator]
+- "cluster_clustercoordinator_clustercoordinator_handleclustermessage": ".handleClusterMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L138 | neighbors=[ClusterCoordinator]
+- "cluster_clustercoordinator_clustercoordinator_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L203 | neighbors=[ClusterCoordinator]
+- "clustercoordinator": "ClusterCoordinator" | kind=code-symbol | neighbors=[BharatLogin]
+- "coinflip_coinflipplugin_coinflipplugin_getapi": ".getApi()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/CoinFlipPlugin.java:L134 | neighbors=[CoinFlipPlugin]
+- "coinflip_coinflipplugin_coinflipplugin_ondisable": ".onDisable()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/CoinFlipPlugin.java:L119 | neighbors=[CoinFlipPlugin]
+- "coinflip_coinflipplugin_coinflipplugin_reloadcoinflip": ".reloadCoinFlip()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/CoinFlipPlugin.java:L126 | neighbors=[CoinFlipPlugin]
+- "command_authcommand_authcommand_authcommand": ".AuthCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L17 | neighbors=[AuthCommand]
+- "command_authcommand_authcommand_findserver": ".findServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L1022 | neighbors=[AuthCommand]
+- "command_authcommand_authcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L26 | neighbors=[AuthCommand]
 
 ## Instructions
 

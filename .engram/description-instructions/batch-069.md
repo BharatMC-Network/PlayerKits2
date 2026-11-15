@@ -1,4 +1,4 @@
-# Node Description Batch 70 of 127
+# Node Description Batch 70 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "utils_bharatmcbanner_bharatmcbanner_displaystartupbanner": ".displayStartupBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L79 | neighbors=[BharatMCBanner, .displayFullStartupSequence()]
+- "utils_bharatmcbanner_bharatmcbanner_displayversionbanner": ".displayVersionBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L59 | neighbors=[BharatMCBanner, .displayFullStartupSequence()]
+- "utils_inventoryutils_inventoryutils": "InventoryUtils" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryUtils.java:L10 | neighbors=[InventoryUtils.java, .getTopInventory()]
 - "utils_itemutils_itemutils_adddummyattribute": ".addDummyAttribute()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L620 | neighbors=[ItemUtils, .getAttributeByName()]
 - "utils_itemutils_itemutils_getattributename": ".getAttributeName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L775 | neighbors=[ItemUtils, .getAttributes()]
 - "utils_itemutils_itemutils_getattributes": ".getAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L523 | neighbors=[ItemUtils, .getAttributeName()]
@@ -52,11 +55,8 @@ one-sentence description — no prose, no markdown fences.
 - "actionbar_actionbarapi_actionbarapi_sendactionbar": ".sendActionBar()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/actionbar/ActionBarAPI.java:L21 | neighbors=[ActionBarAPI]
 - "add_dedicated_category_content": "content" | kind=code-symbol | source=add_dedicated_category.js:L3 | neighbors=[add_dedicated_category.js]
 - "add_dedicated_category_fs": "fs" | kind=code-symbol | source=add_dedicated_category.js:L1 | neighbors=[add_dedicated_category.js]
-- "ajneb97_maincommand_maincommand_maincommand": ".MainCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L26 | neighbors=[MainCommand]
-- "ajneb97_maincommand_maincommand_open": ".open()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L191 | neighbors=[MainCommand]
-- "ajneb97_playerkits2_playerkits2_getconfigsmanager": ".getConfigsManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L181 | neighbors=[PlayerKits2]
-- "ajneb97_playerkits2_playerkits2_getdependencymanager": ".getDependencyManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L185 | neighbors=[PlayerKits2]
-- "ajneb97_playerkits2_playerkits2_getinventoryeditmanager": ".getInventoryEditManager()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L197 | neighbors=[PlayerKits2]
+- "add_tier_permissions_p": "p" | kind=code-symbol | source=add_tier_permissions.js:L2 | neighbors=[add_tier_permissions.js]
+- "add_tier_permissions_prismaclient": "{ PrismaClient }" | kind=code-symbol | source=add_tier_permissions.js:L1 | neighbors=[add_tier_permissions.js]
 
 ## Instructions
 

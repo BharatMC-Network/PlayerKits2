@@ -1,4 +1,4 @@
-# Node Description Batch 66 of 127
+# Node Description Batch 66 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scripts_reasoning_contract_validate_action": "_validate_action()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py:L87 | neighbors=[reasoning_contract.py, parse_decision_rules()]
+- "scripts_search": "search.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/search.py:L1 | neighbors=[format_output(), 756b8cd docs: add comprehensive documen…]
+- "scripts_search_format_output": "format_output()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/search.py:L44 | neighbors=[search.py, Format results for Claude consumption (…]
+- "scripts_validate_data_check_app_interface_contract": "_check_app_interface_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L740 | neighbors=[validate_data.py, _check_core_data_contract()]
 - "scripts_validate_data_check_chart_contract": "_check_chart_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L417 | neighbors=[validate_data.py, _check_core_data_contract()]
 - "scripts_validate_data_check_landing_claims": "_check_landing_claims()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L758 | neighbors=[validate_data.py, _check_core_data_contract()]
 - "scripts_validate_data_check_motion_contract": "_check_motion_contract()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L733 | neighbors=[validate_data.py, _check_core_data_contract()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "service_coinflipmanager_joinresult_insufficientfunds": ".insufficientFunds()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L481 | neighbors=[.reserveForJoin(), JoinResult]
 - "service_coinflipmanager_joinresult_joined": ".joined()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L469 | neighbors=[.reserveForJoin(), JoinResult]
 - "service_coinflipmanager_joinresult_oncooldown": ".onCooldown()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L489 | neighbors=[.reserveForJoin(), JoinResult]
-- "service_coinflipmanager_joinresult_owncoinflip": ".ownCoinFlip()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L477 | neighbors=[.reserveForJoin(), JoinResult]
-- "service_coinflipmanager_joinresult_unavailable": ".unavailable()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L473 | neighbors=[.reserveForJoin(), JoinResult]
-- "service_trackingservice_trackingservice_removebar": ".removeBar()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/TrackingService.java:L85 | neighbors=[TrackingService, .tick()]
-- "service_trackingservice_trackingservice_start": ".start()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/TrackingService.java:L29 | neighbors=[TrackingService, .stop()]
 
 ## Instructions
 

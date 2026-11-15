@@ -1,4 +1,4 @@
-# Node Description Batch 52 of 127
+# Node Description Batch 52 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commands_mailcommand_mailcommand_handleclear": ".handleClear()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L109 | neighbors=[MailCommand, .execute()]
+- "commands_mailcommand_mailcommand_handleinbox": ".handleInbox()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L52 | neighbors=[MailCommand, .execute()]
+- "commands_mailcommand_mailcommand_handlesend": ".handleSend()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L82 | neighbors=[MailCommand, .execute()]
+- "commands_mailcommand_mailcommand_sendhelp": ".sendHelp()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/MailCommand.java:L116 | neighbors=[MailCommand, .execute()]
 - "commands_socialcommand_socialcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/SocialCommand.java:L15 | neighbors=[SocialCommand, .hasPermission()]
 - "commands_socialcommand_socialcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/SocialCommand.java:L53 | neighbors=[SocialCommand, .hasPermission()]
 - "commands_statuscommand_statuscommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/StatusCommand.java:L16 | neighbors=[StatusCommand, .sendHelp()]
@@ -31,7 +35,7 @@ one-sentence description — no prose, no markdown fences.
 - "commandvalidator": "CommandValidator" | kind=code-symbol | neighbors=[CommandJobManager.java, CommandJobManager]
 - "commit:repo:github.com/brdshado/BharatMC@a7f86cd62b15b749d9c3efcd88718e8e359399f5": "a7f86cd Permanent backup of BharatMC V5.0" | kind=Commit | source=git | neighbors=[core-split, 20388cb fix: add SchedulerUtil.BCTask n…]
 - "commit:repo:github.com/brdshado/BharatMC@acb3f8769e34307cb9a28863ce588e0a3c3bbc48": "acb3f87 feat(core): fix Bedrock forms, Caffeine cache, vote/store configs separ…" | kind=Commit | source=git | neighbors=[core-split, db7a43a fix(core): migrate to native pr…]
-- "commit:repo:github.com/brdshado/BharatMC@ef1e87211fe6afaa9f498bcb844e542546236d8d": "ef1e872 chore(submodule): advance bmc to 2c8e3e87 with video quota 0/2 fix" | kind=Commit | source=git | neighbors=[8f84650 chore(submodule): advance bmc t…, BharatMC]
+- "commit:repo:github.com/brdshado/BharatMC@bed4ad72ae3c764ff0df6c79619f707bde84e21c": "bed4ad7 ci: remove root build workflow to run actions only in org repositories" | kind=Commit | source=git | neighbors=[8ddd79a chore(submodule): sync Bharat-c…, BharatMC]
 - "config_configkeys_configkeys": "ConfigKeys" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigKeys.java:L3 | neighbors=[ConfigKeys.java, .ConfigKeys()]
 - "config_configmanager_configmanager_cleanconfigvalue": ".cleanConfigValue()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L338 | neighbors=[ConfigManager, .loadConfigFile()]
 - "config_configmanager_configmanager_compareversions": ".compareVersions()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L292 | neighbors=[ConfigManager, .checkConfigVersion()]
@@ -60,10 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "config_configmanager_configmanager_ispaymentconfirmationrequired": ".isPaymentConfirmationRequired()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L876 | neighbors=[ConfigManager, .getCoinsConfig()]
 - "config_configmanager_configmanager_isvalidurl": ".isValidUrl()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/config/ConfigManager.java:L424 | neighbors=[ConfigManager, .validateConfig()]
 - "config_configmanager_configmanager_isverificationcodereuseallowed": ".isVerificationCodeReuseAllowed()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L831 | neighbors=[ConfigManager, .getVerificationConfig()]
-- "config_configmanager_configmanager_load": ".load()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L22 | neighbors=[ConfigManager, .saveResource()]
-- "config_configmanager_configmanager_message": ".message()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L45 | neighbors=[ConfigManager, .prefix()]
-- "config_configmanager_configmanager_migrateconfig": ".migrateConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/config/ConfigManager.java:L313 | neighbors=[ConfigManager, .checkConfigVersion()]
-- "config_configmanager_configmanager_prefix": ".prefix()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/config/ConfigManager.java:L41 | neighbors=[ConfigManager, .message()]
 
 ## Instructions
 

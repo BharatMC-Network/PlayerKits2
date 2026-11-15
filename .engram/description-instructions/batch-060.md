@@ -1,4 +1,4 @@
-# Node Description Batch 61 of 127
+# Node Description Batch 61 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,10 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_migrationmanager_migrationmanager_migratekits": ".migrateKits()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MigrationManager.java:L37 | neighbors=[MigrationManager, .getDisplayItem()]
+- "managers_playercachemanager_playercachemanager_getprioritizedsuggestions": ".getPrioritizedSuggestions()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/PlayerCacheManager.java:L52 | neighbors=[PlayerCacheManager, .getSuggestions()]
+- "managers_playercachemanager_playercachemanager_getsuggestions": ".getSuggestions()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/PlayerCacheManager.java:L41 | neighbors=[PlayerCacheManager, .getPrioritizedSuggestions()]
+- "managers_playercachemanager_playercachemanager_playercachemanager": ".PlayerCacheManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/PlayerCacheManager.java:L31 | neighbors=[PlayerCacheManager, .startTask()]
 - "managers_playercachemanager_playercachemanager_updatecache": ".updateCache()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/PlayerCacheManager.java:L58 | neighbors=[PlayerCacheManager, .startTask()]
 - "managers_playerdatamanager_playerdatamanager_getkitcooldown": ".getKitCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L87 | neighbors=[PlayerDataManager, .getPlayerByUUID()]
 - "managers_playerdatamanager_playerdatamanager_getplayeruuid": ".getPlayerUUID()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L60 | neighbors=[PlayerDataManager, .getPlayerByName()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "messages_velocitymessagesender_velocitymessagesender_senddelayedmessage": ".sendDelayedMessage()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L203 | neighbors=[VelocityMessageSender, .sendMessage()]
 - "messages_velocitymessagesender_velocitymessagesender_senddelayedmessages": ".sendDelayedMessages()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L210 | neighbors=[VelocityMessageSender, .sendMessage()]
 - "messages_velocitymessagesender_velocitymessagesender_sendmessages": ".sendMessages()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L92 | neighbors=[VelocityMessageSender, .sendMessage()]
-- "messages_velocitymessagesender_velocitymessagesender_sendmessagestoallplayersonserverdelayed": ".sendMessagesToAllPlayersOnServerDelayed()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L321 | neighbors=[VelocityMessageSender, .sendMessageToAllPlayersOnServer()]
-- "messages_velocitymessagesender_velocitymessagesender_sendmessagetoallplayersonserverdelayed": ".sendMessageToAllPlayersOnServerDelayed()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L311 | neighbors=[VelocityMessageSender, .sendMessageToAllPlayersOnServer()]
-- "messages_velocitymessagesender_velocitymessagesender_sendmessagetoplayeronserver": ".sendMessageToPlayerOnServer()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L274 | neighbors=[VelocityMessageSender, .sendMessage()]
-- "messages_velocitymessagesender_velocitymessagesender_sendtoserver": ".sendToServer()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L173 | neighbors=[VelocityMessageSender, .sendMessage()]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 126 of 127
+# Node Description Batch 126 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,34 +17,6 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "pendingthrow": "PendingThrow" | kind=code-symbol
-- "perkcommands": "PerkCommands" | kind=code-symbol
-- "perkcooldownmanager": "PerkCooldownManager" | kind=code-symbol
-- "permission": "Permission" | kind=code-symbol
-- "placeholdercache": "PlaceholderCache" | kind=code-symbol
-- "pluginhook": "PluginHook" | kind=code-symbol
-- "policemanager": "PoliceManager" | kind=code-symbol
-- "profilemanager": "ProfileManager" | kind=code-symbol
-- "proxymanager": "ProxyManager" | kind=code-symbol
-- "publichome": "PublicHome" | kind=code-symbol
-- "pvpitemtype": "PvPItemType" | kind=code-symbol
-- "pvpswitcherstate": "PvPSwitcherState" | kind=code-symbol
-- "queuedplayer": "QueuedPlayer" | kind=code-symbol
-- "queueentry": "QueueEntry" | kind=code-symbol
-- "queuemanager": "QueueManager" | kind=code-symbol
-- "rankingmanager": "RankingManager" | kind=code-symbol
-- "relational": "Relational" | kind=code-symbol
-- "rematchmanager": "RematchManager" | kind=code-symbol
-- "reportdata": "ReportData" | kind=code-symbol
-- "return": "return" | kind=code-symbol
-- "roleflag": "RoleFlag" | kind=code-symbol
-- "rtpgui": "RtpGui" | kind=code-symbol
-- "runnable": "Runnable" | kind=code-symbol
-- "savedlocation": "SavedLocation" | kind=code-symbol
-- "scoreboard": "Scoreboard" | kind=code-symbol
-- "serverkitdata": "ServerKitData" | kind=code-symbol
-- "shardshopmanager": "ShardShopManager" | kind=code-symbol
-- "shardsmanager": "ShardsManager" | kind=code-symbol
 - "shopitem": "ShopItem" | kind=code-symbol
 - "slimeloader": "SlimeLoader" | kind=code-symbol
 - "slimeplugin": "SlimePlugin" | kind=code-symbol
@@ -57,6 +29,34 @@ one-sentence description — no prose, no markdown fences.
 - "status": "Status" | kind=code-symbol
 - "storecommandmanager": "StoreCommandManager" | kind=code-symbol
 - "storemessagemanager": "StoreMessageManager" | kind=code-symbol
+- "storemodule": "StoreModule" | kind=code-symbol
+- "table": "Table" | kind=code-symbol
+- "tagsmanager": "TagsManager" | kind=code-symbol
+- "team": "Team" | kind=code-symbol
+- "teamlevel": "TeamLevel" | kind=code-symbol
+- "teammanager": "TeamManager" | kind=code-symbol
+- "teamrole": "TeamRole" | kind=code-symbol
+- "teleportmanager": "TeleportManager" | kind=code-symbol
+- "thememanager": "ThemeManager" | kind=code-symbol
+- "ticklistener": "TickListener" | kind=code-symbol
+- "tickmanager": "TickManager" | kind=code-symbol
+- "tierprogress": "TierProgress" | kind=code-symbol
+- "tierstate": "TierState" | kind=code-symbol
+- "timestamp": "Timestamp" | kind=code-symbol
+- "tpamanager": "TpaManager" | kind=code-symbol
+- "tparequest": "TpaRequest" | kind=code-symbol
+- "versionmigration": "VersionMigration" | kind=code-symbol
+- "visualmanager": "VisualManager" | kind=code-symbol
+- "votemodule": "VoteModule" | kind=code-symbol
+- "wandmanager": "WandManager" | kind=code-symbol
+- "warpsmanager": "WarpsManager" | kind=code-symbol
+- "warrantmanager": "WarrantManager" | kind=code-symbol
+- "websocket": "WebSocket" | kind=code-symbol
+- "worldguardhook": "WorldGuardHook" | kind=code-symbol
+- "worldmanager": "WorldManager" | kind=code-symbol
+- "zone": "Zone" | kind=code-symbol
+- "zonemanager": "ZoneManager" | kind=code-symbol
+- "zoneportalmanager": "ZonePortalManager" | kind=code-symbol
 
 ## Instructions
 

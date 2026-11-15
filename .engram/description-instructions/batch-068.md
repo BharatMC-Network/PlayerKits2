@@ -1,4 +1,4 @@
-# Node Description Batch 69 of 127
+# Node Description Batch 69 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_debuglogger_debuglogger_logdatabase": ".logDatabase()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L158 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_logdebugwithcontext": ".logDebugWithContext()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L347 | neighbors=[DebugLogger, .info()]
+- "util_debuglogger_debuglogger_loginfowithcontext": ".logInfoWithContext()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L335 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_loglifecycle": ".logLifecycle()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L283 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_logperformance": ".logPerformance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L135 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_logplayerevent": ".logPlayerEvent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L215 | neighbors=[DebugLogger, .info()]
@@ -45,7 +48,7 @@ one-sentence description — no prose, no markdown fences.
 - "util_minimessageutil_minimessageutil_sendtitlecomponents": ".sendTitleComponents()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L937 | neighbors=[MiniMessageUtil, .sendTitle()]
 - "util_redirectutil_redirectutil_buildcandidatelist": ".buildCandidateList()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedirectUtil.java:L60 | neighbors=[RedirectUtil, .releaseAndRedirect()]
 - "util_redirectutil_redirectutil_trynextcandidate": ".tryNextCandidate()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedirectUtil.java:L109 | neighbors=[RedirectUtil, .releaseAndRedirect()]
-- "util_redisnumberutils": "RedisNumberUtils.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedisNumberUtils.java:L1 | neighbors=[f95cf5d feat(social): shared redis conn…, RedisNumberUtils]
+- "util_redisnumberutils": "RedisNumberUtils.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedisNumberUtils.java:L1 | neighbors=[RedisNumberUtils, f95cf5d feat(social): shared redis conn…]
 - "util_redisnumberutils_redisnumberutils": "RedisNumberUtils" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedisNumberUtils.java:L3 | neighbors=[RedisNumberUtils.java, .toLong()]
 - "util_scheduler_scheduler_runtask": ".runTask()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L32 | neighbors=[Scheduler, .runTaskForEntity()]
 - "util_scheduler_scheduler_runtaskforentity": ".runTaskForEntity()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L92 | neighbors=[Scheduler, .runTask()]
@@ -54,9 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "utils_actionutils_actionutils_getsoundbyname": ".getSoundByName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L57 | neighbors=[ActionUtils, .playSound()]
 - "utils_actionutils_actionutils_playsound": ".playSound()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L39 | neighbors=[ActionUtils, .getSoundByName()]
 - "utils_bharatmcbanner_bharatmcbanner_displaymainbanner": ".displayMainBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L27 | neighbors=[BharatMCBanner, .displayFullStartupSequence()]
-- "utils_bharatmcbanner_bharatmcbanner_displaystartupbanner": ".displayStartupBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L79 | neighbors=[BharatMCBanner, .displayFullStartupSequence()]
-- "utils_bharatmcbanner_bharatmcbanner_displayversionbanner": ".displayVersionBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L59 | neighbors=[BharatMCBanner, .displayFullStartupSequence()]
-- "utils_inventoryutils_inventoryutils": "InventoryUtils" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/InventoryUtils.java:L10 | neighbors=[InventoryUtils.java, .getTopInventory()]
 
 ## Instructions
 

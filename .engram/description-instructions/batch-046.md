@@ -1,4 +1,4 @@
-# Node Description Batch 47 of 127
+# Node Description Batch 47 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,20 +17,24 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_relevance_evaluator_testfixturevalidation_valid_fixture": ".valid_fixture()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L48 | neighbors=[TestFixtureValidation, .test_rejects_bad_count_duplicate_id_an…, .test_valid_schema()]
+- "tests_test_skill_script_paths_resolve": "resolve()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L49 | neighbors=[test_skill_script_paths.py, Return (target, None) for a skill-relat…, .test_every_shipped_markdown_invocation…]
+- "tests_test_skill_script_paths_skillscriptpathstest_test_every_shipped_markdown_invocation_resolves_from_the_skill_directory": ".test_every_shipped_markdown_invocation_resolves_from_the_skill_directory()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L66 | neighbors=[SkillScriptPathsTest, resolve(), shipped_invocations()]
+- "tests_test_style_taxonomy": "test_style_taxonomy.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py:L1 | neighbors=[read_rows(), TestStyleTaxonomy, 756b8cd docs: add comprehensive documen…]
 - "tests_test_text_layout_resilience_testtextlayoutretrieval": "TestTextLayoutRetrieval" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L41 | neighbors=[test_text_layout_resilience.py, .test_locked_queries_return_the_canonic…, .test_tailwind_query_returns_compact_la…]
-- "tests_test_web_stack_freshness": "test_web_stack_freshness.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L1 | neighbors=[756b8cd docs: add comprehensive documen…, _rows(), TestWebStackFreshness]
+- "tests_test_web_stack_freshness": "test_web_stack_freshness.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L1 | neighbors=[_rows(), TestWebStackFreshness, 756b8cd docs: add comprehensive documen…]
 - "titles_titleapi_titleapi_getnmsclass": ".getNMSClass()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/titles/TitleAPI.java:L27 | neighbors=[TitleAPI, .sendPacket(), .sendTitle()]
 - "titles_titleapi_titleapi_sendpacket": ".sendPacket()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/titles/TitleAPI.java:L17 | neighbors=[TitleAPI, .getNMSClass(), .sendTitle()]
 - "titles_titleapi_titleapi_sendtitle": ".sendTitle()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/libs/titles/TitleAPI.java:L37 | neighbors=[TitleAPI, .getNMSClass(), .sendPacket()]
 - "trigger_live_zodi": "trigger_live_zodi.js" | kind=code-symbol | source=trigger_live_zodi.js:L1 | neighbors=[9265454 feat(store): debounce reward re…, main(), { NodeSSH }]
 - "update_admin_nav": "update_admin_nav.js" | kind=code-symbol | source=update_admin_nav.js:L1 | neighbors=[9265454 feat(store): debounce reward re…, content, fs]
 - "update_app_routes": "update_app_routes.js" | kind=code-symbol | source=update_app_routes.js:L1 | neighbors=[9265454 feat(store): debounce reward re…, content, fs]
-- "util_asynchelper": "AsyncHelper.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, AsyncHelper, e77f6ba Permanent backup of BharatMC V5…]
+- "util_asynchelper": "AsyncHelper.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncHelper.java:L1 | neighbors=[AsyncHelper, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
 - "util_asyncsaver_savetask_savenow": ".saveNow()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L74 | neighbors=[.flushAll(), SaveTask, .schedule()]
 - "util_asyncsaver_savetask_schedule": ".schedule()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L59 | neighbors=[.scheduleSave(), SaveTask, .saveNow()]
 - "util_authutils_authutils_verifyjpremiumsha256": ".verifyJPremiumSHA256()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L108 | neighbors=[AuthUtils, .sha256(), .verifyPassword()]
 - "util_authutils_authutils_verifypassword": ".verifyPassword()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L83 | neighbors=[AuthUtils, .verifyJPremiumSHA256(), .verifyPasswordAsync()]
-- "util_cooldowns": "Cooldowns.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, Cooldowns, 85d4ed9 Add Data Import/Export feature]
+- "util_cooldowns": "Cooldowns.java" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L1 | neighbors=[Cooldowns, 756b8cd docs: add comprehensive documen…, 85d4ed9 Add Data Import/Export feature]
 - "util_debuglogger_debuglogger_coins": ".coins()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L159 | neighbors=[DebugLogger, .info(), .coinsDebug()]
 - "util_debuglogger_debuglogger_coinsdebug": ".coinsDebug()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L166 | neighbors=[DebugLogger, .coins(), .debug()]
 - "util_debuglogger_debuglogger_command": ".command()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L388 | neighbors=[DebugLogger, .info(), .commandDebug()]
@@ -39,7 +43,7 @@ one-sentence description — no prose, no markdown fences.
 - "util_debuglogger_debuglogger_donorannouncementdebug": ".donorAnnouncementDebug()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L410 | neighbors=[DebugLogger, .debug(), .donorAnnouncement()]
 - "util_debuglogger_debuglogger_verification": ".verification()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L144 | neighbors=[DebugLogger, .info(), .verificationDebug()]
 - "util_debuglogger_debuglogger_verificationdebug": ".verificationDebug()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/DebugLogger.java:L151 | neighbors=[DebugLogger, .debug(), .verification()]
-- "util_loggerutil": "LoggerUtil.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/LoggerUtil.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, LoggerUtil, e77f6ba Permanent backup of BharatMC V5…]
+- "util_loggerutil": "LoggerUtil.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/LoggerUtil.java:L1 | neighbors=[LoggerUtil, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
 - "util_loggerutil_loggerutil": "LoggerUtil" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/LoggerUtil.java:L8 | neighbors=[LoggerUtil.java, .createDebugLogger(), .createErrorLogger()]
 - "util_messagemanager_messagemanager_copydefaultmessages": ".copyDefaultMessages()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/util/MessageManager.java:L60 | neighbors=[MessageManager, .getMessage(), .loadMessages()]
 - "util_messagemanager_messagemanager_sendcustommessage": ".sendCustomMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MessageManager.java:L579 | neighbors=[MessageManager, .getPrefixedMessage(), .sendMessage()]
@@ -53,10 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_minimessageutil_minimessageutil_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L135 | neighbors=[MiniMessageUtil, .broadcast(), .sendComponentToPlayer()]
 - "util_minimessageutil_minimessageutil_sendtitle": ".sendTitle()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/MiniMessageUtil.java:L894 | neighbors=[MiniMessageUtil, .parseLegacyOrMiniMessage(), .sendTitleComponents()]
 - "util_ratelimiter_ratelimiter": "RateLimiter" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RateLimiter.java:L9 | neighbors=[RateLimiter.java, Cache, .tryConsume()]
-- "util_redirectutil_redirectutil_releaseandredirect": ".releaseAndRedirect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/RedirectUtil.java:L13 | neighbors=[RedirectUtil, .buildCandidateList(), .tryNextCandidate()]
-- "utils_bharatmcbanner": "BharatMCBanner.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, BharatMCBanner, e77f6ba Permanent backup of BharatMC V5…]
-- "utils_itemutils_itemutils_getattributebyname": ".getAttributeByName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L765 | neighbors=[ItemUtils, .addDummyAttribute(), .setAttributes()]
-- "utils_serverversion": "ServerVersion.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ServerVersion.java:L1 | neighbors=[756b8cd docs: add comprehensive documen…, serverVersionGreaterEqualThan(), e77f6ba Permanent backup of BharatMC V5…]
 
 ## Instructions
 

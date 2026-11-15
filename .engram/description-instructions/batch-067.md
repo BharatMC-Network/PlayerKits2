@@ -1,4 +1,4 @@
-# Node Description Batch 68 of 127
+# Node Description Batch 68 of 126
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_design_system_stack": "test_design_system_stack.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L1 | neighbors=[TestStackFlagWithDesignSystem, 756b8cd docs: add comprehensive documen…]
+- "tests_test_design_system_stack_teststackflagwithdesignsystem_test_design_system_with_stack_succeeds_and_says_stack_is_ignored": ".test_design_system_with_stack_succeeds_and_says_stack_is_ignored()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L43 | neighbors=[TestStackFlagWithDesignSystem, .run_search()]
+- "tests_test_design_system_stack_teststackflagwithdesignsystem_test_design_system_without_stack_stays_quiet": ".test_design_system_without_stack_stays_quiet()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L49 | neighbors=[TestStackFlagWithDesignSystem, .run_search()]
 - "tests_test_design_system_stack_teststackflagwithdesignsystem_test_stack_search_alone_never_warns": ".test_stack_search_alone_never_warns()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L54 | neighbors=[TestStackFlagWithDesignSystem, .run_search()]
 - "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_deprecated_symbols_are_not_recommended_by_current_rows": ".test_deprecated_symbols_are_not_recommended_by_current_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L151 | neighbors=[TestNativeDesktopStackFreshness, _rows()]
 - "tests_test_native_desktop_stack_freshness_testnativedesktopstackfreshness_test_high_impact_rows_use_official_sources": ".test_high_impact_rows_use_official_sources()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py:L42 | neighbors=[TestNativeDesktopStackFreshness, _rows()]
@@ -54,9 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_debuglogger_debuglogger_logcache": ".logCache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L170 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_logcommand": ".logCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L206 | neighbors=[DebugLogger, .info()]
 - "util_debuglogger_debuglogger_logconfig": ".logConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L276 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_logdatabase": ".logDatabase()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L158 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_logdebugwithcontext": ".logDebugWithContext()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L347 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_loginfowithcontext": ".logInfoWithContext()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L335 | neighbors=[DebugLogger, .info()]
 
 ## Instructions
 
