@@ -1,0 +1,14 @@
+name: BharatQR
+version: 1.0.0
+main: com.bharatmc.qr.BharatQRPlugin
+api-version: '1.20'
+author: BharatMC
+description: Test and render dynamic QR codes directly in Minecraft chat.
+
+commands:
+  qr:
+    description: Main QR command
+    usage: /qr <test|discord|store|upi|custom> [args]
+    permission: bharatmc.qr
+    permission-message: "§cYou do not have permission to use this command."
+

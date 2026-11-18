@@ -1,4 +1,4 @@
-# Node Description Batch 85 of 126
+# Node Description Batch 85 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,25 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "hooks_bharatcorehook_bharatcorehook_giveitem": ".giveItem()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/hooks/BharatCoreHook.java:L54 | neighbors=[BharatCoreHook]
+- "hooks_excellentcrateshook_excellentcrateshook_givecrate": ".giveCrate()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/hooks/ExcellentCratesHook.java:L97 | neighbors=[ExcellentCratesHook]
+- "http_apiclient_apiclient_apiclient": ".ApiClient()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L35 | neighbors=[ApiClient]
+- "http_apiclient_apiclient_fetchplayerdailystatus": ".fetchPlayerDailyStatus()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L469 | neighbors=[ApiClient]
+- "http_apiclient_apiclient_fetchplayervotes": ".fetchPlayerVotes()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L498 | neighbors=[ApiClient]
+- "http_apiclient_apiclient_ingestmanualvote": ".ingestManualVote()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L62 | neighbors=[ApiClient]
+- "http_apiclient_apiclient_post": ".post()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ApiClient.java:L344 | neighbors=[ApiClient]
+- "http_apiclient_apiclient_testconnection": ".testConnection()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L443 | neighbors=[ApiClient]
+- "http_apiclient_apiclient_updatecommandstatus": ".updateCommandStatus()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L268 | neighbors=[ApiClient]
+- "http_apiclient_apiclient_updateconfig": ".updateConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/ApiClient.java:L54 | neighbors=[ApiClient]
+- "http_bmccoinapiclient_bmccoinapiclient_bmccoinapiclient": ".BMCCoinApiClient()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/BMCCoinApiClient.java:L32 | neighbors=[BMCCoinApiClient]
+- "http_connectionpoolmanager_connectionpoolmanager_gethttpclient": ".getHttpClient()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ConnectionPoolManager.java:L64 | neighbors=[ConnectionPoolManager]
+- "http_connectionpoolmanager_connectionpoolmanager_getinstance": ".getInstance()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ConnectionPoolManager.java:L54 | neighbors=[ConnectionPoolManager]
+- "http_connectionpoolmanager_connectionpoolmanager_getpoolstats": ".getPoolStats()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ConnectionPoolManager.java:L87 | neighbors=[ConnectionPoolManager]
+- "http_connectionpoolmanager_connectionpoolmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/http/ConnectionPoolManager.java:L96 | neighbors=[ConnectionPoolManager]
+- "http_enhancedapiclient_enhancedapiclient_enhancedapiclient": ".EnhancedApiClient()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L27 | neighbors=[EnhancedApiClient]
+- "http_enhancedapiclient_enhancedapiclient_sendheartbeat": ".sendHeartbeat()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L77 | neighbors=[EnhancedApiClient]
+- "http_enhancedapiclient_enhancedapiclient_sendstatusreport": ".sendStatusReport()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L49 | neighbors=[EnhancedApiClient]
+- "http_enhancedapiclient_enhancedapiclient_testconnection": ".testConnection()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L107 | neighbors=[EnhancedApiClient]
 - "http_enhancedapiclient_heartbeatrequest_heartbeatrequest": ".HeartbeatRequest()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L135 | neighbors=[HeartbeatRequest]
 - "impl_crackedcommand_crackedcommand_crackedcommand": ".CrackedCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/CrackedCommand.java:L10 | neighbors=[CrackedCommand]
 - "impl_crackedcommand_crackedcommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/CrackedCommand.java:L14 | neighbors=[CrackedCommand]
@@ -38,25 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "impl_twofactorcommand_twofactorcommand_suggest": ".suggest()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/TwoFactorCommand.java:L23 | neighbors=[TwoFactorCommand]
 - "impl_twofactorcommand_twofactorcommand_twofactorcommand": ".TwoFactorCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/TwoFactorCommand.java:L19 | neighbors=[TwoFactorCommand]
 - "impl_unregistercommand_unregistercommand_executecommand": ".executeCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/UnregisterCommand.java:L15 | neighbors=[UnregisterCommand]
-- "impl_unregistercommand_unregistercommand_unregistercommand": ".UnregisterCommand()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/UnregisterCommand.java:L11 | neighbors=[UnregisterCommand]
-- "inspect_accounts_inspectaccounts": "inspectAccounts()" | kind=code-symbol | source=inspect_accounts.js:L3 | neighbors=[inspect_accounts.js]
-- "inspect_accounts_nodessh": "{ NodeSSH }" | kind=code-symbol | source=inspect_accounts.js:L1 | neighbors=[inspect_accounts.js]
-- "integrations_kitintegrationmanager_kitintegrationmanager_getavailablekits": ".getAvailableKits()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L54 | neighbors=[KitIntegrationManager]
-- "integrations_kitintegrationmanager_kitintegrationmanager_kitintegrationmanager": ".KitIntegrationManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L19 | neighbors=[KitIntegrationManager]
-- "integrations_kitintegrationmanager_kitresult_getmessage": ".getMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L79 | neighbors=[KitResult]
-- "integrations_kitintegrationmanager_kitresult_issuccess": ".isSuccess()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L77 | neighbors=[KitResult]
-- "integrations_kitintegrationmanager_kitresult_kitresult": ".KitResult()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L67 | neighbors=[KitResult]
-- "integrations_kitintegrationmanager_kitresult_shouldfallback": ".shouldFallback()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L78 | neighbors=[KitResult]
-- "integrations_kitscanner_kitscanner_serializeitems": ".serializeItems()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitScanner.java:L22 | neighbors=[KitScanner]
-- "integrations_kitsyncmanager_kitsyncmanager_getlinkedkits": ".getLinkedKits()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L77 | neighbors=[KitSyncManager]
-- "integrations_kitsyncmanager_kitsyncmanager_getlinksconfig": ".getLinksConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L56 | neighbors=[KitSyncManager]
-- "integrations_kitsyncmanager_kitsyncmanager_getoverrides": ".getOverrides()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L101 | neighbors=[KitSyncManager]
-- "integrations_kitsyncmanager_kitsyncmanager_getproductsuggestions": ".getProductSuggestions()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L259 | neighbors=[KitSyncManager]
-- "internal_genericcallback_genericcallback_ondone": ".onDone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GenericCallback.java:L5 | neighbors=[GenericCallback]
-- "internal_givekitinstructions_givekitinstructions_givekitinstructions": ".GiveKitInstructions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GiveKitInstructions.java:L10 | neighbors=[GiveKitInstructions]
-- "internal_givekitinstructions_givekitinstructions_isfromcommand": ".isFromCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GiveKitInstructions.java:L24 | neighbors=[GiveKitInstructions]
-- "internal_givekitinstructions_givekitinstructions_isignorepermission": ".isIgnorePermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GiveKitInstructions.java:L40 | neighbors=[GiveKitInstructions]
-- "internal_givekitinstructions_givekitinstructions_isignorerequirements": ".isIgnoreRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GiveKitInstructions.java:L48 | neighbors=[GiveKitInstructions]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 123 of 126
+# Node Description Batch 123 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -12,18 +12,30 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
-For an entity node (any other kind — e.g. a person, place, event, object),
-describe what the entity is and its role, grounded in its type, its
-relations (neighbors) and the provided citations/evidence — e.g.
-"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
-Ground entity descriptions in the citations/evidence when present; do not
-speculate beyond the context, so a node with no supporting context may be
-left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "arenatemplate": "ArenaTemplate" | kind=code-symbol
+- "armorstand": "ArmorStand" | kind=code-symbol
+- "auditmanager": "AuditManager" | kind=code-symbol
+- "basecommand": "BaseCommand" | kind=code-symbol
+- "basemenu": "BaseMenu" | kind=code-symbol
+- "bharatpolice": "BharatPolice" | kind=code-symbol
+- "blackmarketitem": "BlackMarketItem" | kind=code-symbol
+- "blackmarketmanager": "BlackMarketManager" | kind=code-symbol
+- "blockface": "BlockFace" | kind=code-symbol
+- "bmcorders": "BMCOrders" | kind=code-symbol
+- "bmctoolsplugin": "BMCToolsPlugin" | kind=code-symbol
+- "bountyentry": "BountyEntry" | kind=code-symbol
+- "bountymanager": "BountyManager" | kind=code-symbol
+- "bukkitcommandactor": "BukkitCommandActor" | kind=code-symbol
+- "bungeechannellistener": "BungeeChannelListener" | kind=code-symbol
+- "cacheentry": "CacheEntry" | kind=code-symbol
+- "cachemanager": "CacheManager" | kind=code-symbol
+- "camerapath": "CameraPath" | kind=code-symbol
+- "chatcolormanager": "ChatColorManager" | kind=code-symbol
 - "clickaction": "ClickAction" | kind=code-symbol
 - "coinshopcategory": "CoinShopCategory" | kind=code-symbol
 - "coinshopitem": "CoinShopItem" | kind=code-symbol
@@ -45,25 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "customcommandmanager": "CustomCommandManager" | kind=code-symbol
 - "customitemservice": "CustomItemService" | kind=code-symbol
 - "dailyrewardmanager": "DailyRewardManager" | kind=code-symbol
-- "docref_rfc_5903": "RFC-5903" | kind=entity | source=test_kdf.js:L6
-- "duelmatch": "DuelMatch" | kind=code-symbol
-- "duelrequest": "DuelRequest" | kind=code-symbol
-- "duelrequestmanager": "DuelRequestManager" | kind=code-symbol
-- "event": "Event" | kind=code-symbol
-- "expirationtracker": "ExpirationTracker" | kind=code-symbol
-- "fastboard": "FastBoard" | kind=code-symbol
-- "ffamanager": "FFAManager" | kind=code-symbol
-- "firmanager": "FirManager" | kind=code-symbol
-- "flightstate": "FlightState" | kind=code-symbol
-- "flymanager": "FlyManager" | kind=code-symbol
-- "freezemanager": "FreezeManager" | kind=code-symbol
-- "gamemode": "GameMode" | kind=code-symbol
-- "glowmanager": "GlowManager" | kind=code-symbol
-- "godmanager": "GodManager" | kind=code-symbol
-- "guiitem": "GuiItem" | kind=code-symbol
-- "handlerlist": "HandlerList" | kind=code-symbol
-- "headdatabaseapi": "HeadDatabaseAPI" | kind=code-symbol
-- "headhook": "HeadHook" | kind=code-symbol
 
 ## Instructions
 

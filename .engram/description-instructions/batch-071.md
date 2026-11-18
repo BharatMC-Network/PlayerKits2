@@ -1,4 +1,4 @@
-# Node Description Batch 72 of 126
+# Node Description Batch 72 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,26 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "antivpn_antivpnmanager_antivpnmanager_getkickmessage": ".getKickMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L191 | neighbors=[AntiVpnManager]
+- "antivpn_antivpnmanager_antivpnmanager_getregistrationkickmessage": ".getRegistrationKickMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L283 | neighbors=[AntiVpnManager]
+- "antivpn_antivpnmanager_antivpnmanager_isblockvpnonregistration": ".isBlockVpnOnRegistration()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L287 | neighbors=[AntiVpnManager]
+- "antivpn_antivpnmanager_antivpnmanager_isenabled": ".isEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L168 | neighbors=[AntiVpnManager]
+- "antivpn_antivpnmanager_antivpnmanager_setenabled": ".setEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L172 | neighbors=[AntiVpnManager]
+- "antivpn_antivpnmanager_cidrrange_cidrrange": ".CidrRange()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L392 | neighbors=[CidrRange]
+- "antivpnmanager": "AntiVpnManager" | kind=code-symbol | neighbors=[BharatLogin]
+- "api_bharatloginapi_bharatloginapi_get": ".get()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginAPI.java:L30 | neighbors=[BharatLoginAPI]
+- "api_bharatloginapi_bharatloginapi_isavailable": ".isAvailable()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginAPI.java:L22 | neighbors=[BharatLoginAPI]
+- "api_bharatloginapi_bharatloginapi_setprovider": ".setProvider()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginAPI.java:L12 | neighbors=[BharatLoginAPI]
+- "api_bharatloginprovider_bharatloginprovider_forceendsession": ".forceEndSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L27 | neighbors=[BharatLoginProvider]
+- "api_bharatloginprovider_bharatloginprovider_forcestartsession": ".forceStartSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L22 | neighbors=[BharatLoginProvider]
+- "api_bharatloginprovider_bharatloginprovider_getofflineuuid": ".getOfflineUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L52 | neighbors=[BharatLoginProvider]
+- "api_bharatloginprovider_bharatloginprovider_getplayername": ".getPlayerName()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L57 | neighbors=[BharatLoginProvider]
+- "api_bharatloginprovider_bharatloginprovider_getplayeruuid": ".getPlayerUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L62 | neighbors=[BharatLoginProvider]
+- "api_bharatloginprovider_bharatloginprovider_getrole": ".getRole()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L47 | neighbors=[BharatLoginProvider]
+- "api_bharatloginprovider_bharatloginprovider_has2faenabled": ".has2FAEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L42 | neighbors=[BharatLoginProvider]
+- "api_bharatloginprovider_bharatloginprovider_hasactivesession": ".hasActiveSession()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L17 | neighbors=[BharatLoginProvider]
+- "api_bharatloginprovider_bharatloginprovider_isauthenticated": ".isAuthenticated()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L12 | neighbors=[BharatLoginProvider]
+- "api_bharatloginprovider_bharatloginprovider_isonlinenetworkwide": ".isOnlineNetworkWide()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L67 | neighbors=[BharatLoginProvider]
 - "api_bharatloginprovider_bharatloginprovider_ispremium": ".isPremium()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L37 | neighbors=[BharatLoginProvider]
 - "api_bharatloginprovider_bharatloginprovider_isregistered": ".isRegistered()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L32 | neighbors=[BharatLoginProvider]
 - "api_bharatloginprovider_bharatloginprovider_runredis": ".runRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProvider.java:L77 | neighbors=[BharatLoginProvider]
@@ -37,26 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "api_coinflipapi_coinflipapi_coinflipapi": ".CoinFlipApi()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/api/CoinFlipApi.java:L13 | neighbors=[CoinFlipApi]
 - "api_coinflipapi_coinflipapi_getactivecoinflips": ".getActiveCoinFlips()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/api/CoinFlipApi.java:L17 | neighbors=[CoinFlipApi]
 - "api_coinflipapi_coinflipapi_getcoinflip": ".getCoinFlip()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/api/CoinFlipApi.java:L21 | neighbors=[CoinFlipApi]
-- "api_expansionplayerkits_expansionplayerkits_canregister": ".canRegister()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L21 | neighbors=[ExpansionPlayerKits]
-- "api_expansionplayerkits_expansionplayerkits_expansionplayerkits": ".ExpansionPlayerKits()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L12 | neighbors=[ExpansionPlayerKits]
-- "api_expansionplayerkits_expansionplayerkits_getauthor": ".getAuthor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L26 | neighbors=[ExpansionPlayerKits]
-- "api_expansionplayerkits_expansionplayerkits_getidentifier": ".getIdentifier()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L31 | neighbors=[ExpansionPlayerKits]
-- "api_expansionplayerkits_expansionplayerkits_getversion": ".getVersion()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L36 | neighbors=[ExpansionPlayerKits]
-- "api_expansionplayerkits_expansionplayerkits_onplaceholderrequest": ".onPlaceholderRequest()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L41 | neighbors=[ExpansionPlayerKits]
-- "api_expansionplayerkits_expansionplayerkits_persist": ".persist()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/ExpansionPlayerKits.java:L16 | neighbors=[ExpansionPlayerKits]
-- "api_playerkitsapi_playerkitsapi_getkitcooldown": ".getKitCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/PlayerKitsAPI.java:L21 | neighbors=[PlayerKitsAPI]
-- "api_playerkitsapi_playerkitsapi_getonetimeready": ".getOneTimeReady()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/PlayerKitsAPI.java:L41 | neighbors=[PlayerKitsAPI]
-- "api_playerkitsapi_playerkitsapi_getplugin": ".getPlugin()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/PlayerKitsAPI.java:L17 | neighbors=[PlayerKitsAPI]
-- "api_playerkitsapi_playerkitsapi_playerkitsapi": ".PlayerKitsAPI()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/api/PlayerKitsAPI.java:L13 | neighbors=[PlayerKitsAPI]
-- "api_socialapiclient_socialapiclient_socialapiclient": ".SocialApiClient()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L30 | neighbors=[SocialApiClient]
-- "api_transactionresult_transactionresult_getamount": ".getAmount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L35 | neighbors=[TransactionResult]
-- "api_transactionresult_transactionresult_getmessage": ".getMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L27 | neighbors=[TransactionResult]
-- "api_transactionresult_transactionresult_getnewbalance": ".getNewBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L31 | neighbors=[TransactionResult]
-- "api_transactionresult_transactionresult_gettransactionid": ".getTransactionId()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L39 | neighbors=[TransactionResult]
-- "api_transactionresult_transactionresult_issuccess": ".isSuccess()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L23 | neighbors=[TransactionResult]
-- "api_transactionresult_transactionresult_transactionresult": ".TransactionResult()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L15 | neighbors=[TransactionResult]
-- "assets_eslint_template": "eslint-template.js" | kind=code-symbol | source=.agents/skills/mastering-typescript/assets/eslint-template.js:L1 | neighbors=[756b8cd docs: add comprehensive documen…]
-- "assets_graceful_server_closeserver": "closeServer()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.ts:L36 | neighbors=[graceful-server.ts]
 
 ## Instructions
 

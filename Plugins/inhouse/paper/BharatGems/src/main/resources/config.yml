@@ -1,0 +1,163 @@
+# ==============================================================================
+#                      BHARATGEMS CONFIGURATION (Paper 1.21+)
+# ==============================================================================
+# BharatGems is a production-ready gem plugin featuring off-hand-only potion effects,
+# secure PersistentDataContainer verification, exploit-proof preview GUI, and
+# custom model data support for resource packs.
+#
+# Server: PLAY.BHARATMC.NET
+# ==============================================================================
+
+# Centralized effect refresh rate in Minecraft ticks (20 ticks = 1 second).
+# The centralized scheduler checks players holding gems and safely maintains their active effects.
+effect-refresh-interval-ticks: 20
+
+# ------------------------------------------------------------------------------
+# GEM DEFINITIONS
+# Exactly four gems: Speed, Strength, Fire Resistance, and Regeneration.
+#
+# Supported Settings per Gem:
+#   enabled: (true/false) Whether the gem and its off-hand effect are active.
+#   display-name: Tooltip title (Line 1 of the tooltip).
+#   material: Vanilla item material (Default: AMETHYST_SHARD for fantasy purple crystal look).
+#   custom-model-data: Optional integer ID for custom resource pack item models.
+#   potion-effect: The Bukkit PotionEffectType applied while held in the off-hand.
+#   amplifier: The effect amplifier (0 = Level I, 1 = Level II).
+#   duration-ticks: Potion duration applied on each tick pulse (e.g. 60 ticks / 3 seconds).
+#   particles: (true/false) Whether to show potion particles around the player.
+#   icon: (true/false) Whether to show the potion icon in the top right of the player's screen.
+#   enchantment-glint: (true/false) Whether to display the visual enchanted purple shimmer.
+#   gui-slot: Slot index in the /gems preview GUI (0 to size-1).
+#   lore: Exact lore lines shown in the item tooltip.
+# ------------------------------------------------------------------------------
+gems:
+  speed:
+    enabled: true
+    display-name: "&#FFD700Speed Gem"
+    material: "AMETHYST_SHARD"
+    custom-model-data: 10001
+    potion-effect: "SPEED"
+    amplifier: 1 # Speed II
+    duration-ticks: 60
+    particles: false
+    icon: false
+    enchantment-glint: true
+    gui-slot: 10
+    lore:
+      - "&#808080GEM"
+      - ""
+      - "&#FFA500| &#FFFFFFGives Speed II"
+      - "&#FFA500| &#FFFFFFwhen offhanded."
+      - ""
+      - "&#FFA500| &#FFFFFFPurchase Keys from:"
+      - "&#FFA500\"» &#FFD700PLAY.BHARATMC.NET"
+
+  strength:
+    enabled: true
+    display-name: "&#FFD700Strength Gem"
+    material: "AMETHYST_SHARD"
+    custom-model-data: 10002
+    potion-effect: "STRENGTH"
+    amplifier: 1 # Strength II
+    duration-ticks: 60
+    particles: false
+    icon: false
+    enchantment-glint: true
+    gui-slot: 12
+    lore:
+      - "&#808080GEM"
+      - ""
+      - "&#FFA500| &#FFFFFFGives Strength II"
+      - "&#FFA500| &#FFFFFFwhen offhanded."
+      - ""
+      - "&#FFA500| &#FFFFFFPurchase Keys from:"
+      - "&#FFA500\"» &#FFD700PLAY.BHARATMC.NET"
+
+  fire_res:
+    enabled: true
+    display-name: "&#FFD700Fire Resistance Gem"
+    material: "AMETHYST_SHARD"
+    custom-model-data: 10003
+    potion-effect: "FIRE_RESISTANCE"
+    amplifier: 0 # Fire Resistance I
+    duration-ticks: 60
+    particles: false
+    icon: false
+    enchantment-glint: true
+    gui-slot: 14
+    lore:
+      - "&#808080GEM"
+      - ""
+      - "&#FFA500| &#FFFFFFGives Fire Resistance I"
+      - "&#FFA500| &#FFFFFFwhen offhanded."
+      - ""
+      - "&#FFA500| &#FFFFFFPurchase Keys from:"
+      - "&#FFA500\"» &#FFD700PLAY.BHARATMC.NET"
+
+  regeneration:
+    enabled: true
+    display-name: "&#FFD700Regeneration Gem"
+    material: "AMETHYST_SHARD"
+    custom-model-data: 10004
+    potion-effect: "REGENERATION"
+    amplifier: 1 # Regeneration II
+    duration-ticks: 60
+    particles: false
+    icon: false
+    enchantment-glint: true
+    gui-slot: 16
+    lore:
+      - "&#808080GEM"
+      - ""
+      - "&#FFA500| &#FFFFFFGives Regeneration II"
+      - "&#FFA500| &#FFFFFFwhen offhanded."
+      - ""
+      - "&#FFA500| &#FFFFFFPurchase Keys from:"
+      - "&#FFA500\"» &#FFD700PLAY.BHARATMC.NET"
+
+# ------------------------------------------------------------------------------
+# PREVIEW GUI CONFIGURATION (/gems)
+# Displays the genuine gems in an exploit-proof preview inventory.
+# ------------------------------------------------------------------------------
+gui:
+  title: "&#FFD700BharatGems Preview"
+  size: 27 # Must be a multiple of 9 (9, 18, 27, 36, 45, 54)
+  fill-empty-slots: true
+  filler-material: "GRAY_STAINED_GLASS_PANE"
+  filler-name: " "
+  info-book:
+    enabled: true
+    slot: 22
+    material: "BOOK"
+    display-name: "&#FFD700About BharatGems"
+    lore:
+      - "&#808080SERVER INFORMATION"
+      - ""
+      - "&#FFA500| &#FFFFFFEquip any gem in your &#FFA500OFF-HAND"
+      - "&#FFA500| &#FFFFFFto unlock its permanent passive power!"
+      - ""
+      - "&#FFA500| &#FFFFFFServer Store:"
+      - "&#FFA500\"» &#FFD700PLAY.BHARATMC.NET"
+  close-button:
+    enabled: true
+    slot: 26
+    material: "BARRIER"
+    display-name: "&#FF4C4C&lClose Menu"
+    lore:
+      - "&#808080Click to close this preview."
+
+# ------------------------------------------------------------------------------
+# SYSTEM MESSAGES & LOCALIZATION
+# ------------------------------------------------------------------------------
+messages:
+  prefix: "&#FFA500[&#FFD700BharatGems&#FFA500] &r"
+  no-permission: "&#FF4C4CYou do not have permission to execute this command."
+  only-players: "&#FF4C4CThis command can only be executed by in-game players."
+  player-not-found: "&#FF4C4CPlayer '%player%' was not found or is currently offline."
+  invalid-gem: "&#FF4C4CInvalid gem type '%gem%'. Valid types: &e%valid_gems%"
+  invalid-amount: "&#FF4C4CAmount must be a positive integer greater than 0."
+  give-success: "&#70E000Successfully gave &e%amount%x %gem_name% &#70E000to &f%player%&#70E000."
+  give-received: "&#70E000You received &e%amount%x %gem_name%&#70E000! Place it in your off-hand to activate."
+  inventory-full: "&#FFA500Your inventory was full, so &e%amount%x %gem_name% &#FFA500was dropped at your feet."
+  reload-success: "&#70E000Configuration reloaded successfully. Updated all online player gem effects."
+  usage-admin: "&#FFA500Usage: &#FFFFFF/bharatgems give <player> <speed|strength|fire_res|regeneration> [amount] &#FFA500or &#FFFFFF/bharatgems reload"

@@ -1,4 +1,4 @@
-# Node Description Batch 118 of 126
+# Node Description Batch 118 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,25 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_authdebug_authdebug_log": ".log()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthDebug.java:L56 | neighbors=[AuthDebug]
+- "util_authdebug_authdebug_logbedrockdebug": ".logBedrockDebug()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthDebug.java:L73 | neighbors=[AuthDebug]
+- "util_authdebug_authdebug_setdebugenabled": ".setDebugEnabled()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthDebug.java:L20 | neighbors=[AuthDebug]
+- "util_authutils_authutils_color": ".color()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L57 | neighbors=[AuthUtils]
+- "util_authutils_authutils_generateconnectionid": ".generateConnectionId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L271 | neighbors=[AuthUtils]
+- "util_authutils_authutils_getbedrockdeviceid": ".getBedrockDeviceId()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L256 | neighbors=[AuthUtils]
+- "util_authutils_authutils_getmaskedip": ".getMaskedIP()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L239 | neighbors=[AuthUtils]
+- "util_authutils_authutils_isofflineuuid": ".isOfflineUuid()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L279 | neighbors=[AuthUtils]
+- "util_authutils_authutils_shutdowncryptopool": ".shutdownCryptoPool()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L43 | neighbors=[AuthUtils]
+- "util_authutils_authutils_stripbedrockprefix": ".stripBedrockPrefix()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L173 | neighbors=[AuthUtils]
+- "util_cancellabletask_cancellabletask_cancelall": ".cancelAll()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/CancellableTask.java:L77 | neighbors=[CancellableTask]
+- "util_cancellabletask_cancellabletask_canceltask": ".cancelTask()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/CancellableTask.java:L62 | neighbors=[CancellableTask]
+- "util_cancellabletask_cancellabletask_runasync": ".runAsync()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/CancellableTask.java:L22 | neighbors=[CancellableTask]
+- "util_cooldowns_cooldowns_clear": ".clear()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L28 | neighbors=[Cooldowns]
+- "util_cooldowns_cooldowns_iscooling": ".isCooling()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L10 | neighbors=[Cooldowns]
+- "util_cooldowns_cooldowns_mark": ".mark()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L24 | neighbors=[Cooldowns]
+- "util_cooldowns_cooldowns_remaining": ".remaining()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Cooldowns.java:L16 | neighbors=[Cooldowns]
+- "util_debuglogger_debuglogger_debuglogger": ".DebugLogger()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L17 | neighbors=[DebugLogger]
+- "util_debuglogger_debuglogger_error": ".error()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L41 | neighbors=[DebugLogger]
 - "util_debuglogger_debuglogger_logerrorwithcontext": ".logErrorWithContext()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L295 | neighbors=[DebugLogger]
 - "util_items_items_head": ".head()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Items.java:L31 | neighbors=[Items]
 - "util_items_items_item": ".item()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Items.java:L16 | neighbors=[Items]
@@ -38,25 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "util_scheduler_scheduler_isclasspresent": ".isClassPresent()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L16 | neighbors=[Scheduler]
 - "util_scheduler_scheduler_isfolia": ".isFolia()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L25 | neighbors=[Scheduler]
 - "util_scheduler_scheduler_runtaskasync": ".runTaskAsync()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L112 | neighbors=[Scheduler]
-- "util_scheduler_scheduler_runtasklater": ".runTaskLater()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L50 | neighbors=[Scheduler]
-- "util_scheduler_scheduler_runtasktimer": ".runTaskTimer()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L71 | neighbors=[Scheduler]
-- "util_text_text_money": ".money()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L22 | neighbors=[Text]
-- "util_text_text_placeholders": ".placeholders()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L26 | neighbors=[Text]
-- "util_text_text_text": ".Text()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L11 | neighbors=[Text]
-- "util_threadmanager_threadmanager_runasync": ".runAsync()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L36 | neighbors=[ThreadManager]
-- "util_threadmanager_threadmanager_schedule": ".schedule()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L43 | neighbors=[ThreadManager]
-- "util_threadmanager_threadmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L50 | neighbors=[ThreadManager]
-- "util_threadmanager_threadmanager_threadmanager": ".ThreadManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L19 | neighbors=[ThreadManager]
-- "utils_actionutils_actionutils_actionbar": ".actionbar()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L67 | neighbors=[ActionUtils]
-- "utils_actionutils_actionutils_closeinventory": ".closeInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L142 | neighbors=[ActionUtils]
-- "utils_actionutils_actionutils_consolecommand": ".consoleCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L30 | neighbors=[ActionUtils]
-- "utils_actionutils_actionutils_firework": ".firework()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L91 | neighbors=[ActionUtils]
-- "utils_actionutils_actionutils_message": ".message()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L22 | neighbors=[ActionUtils]
-- "utils_actionutils_actionutils_playercommand": ".playerCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L35 | neighbors=[ActionUtils]
-- "utils_actionutils_actionutils_title": ".title()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L74 | neighbors=[ActionUtils]
-- "utils_bharatmcbanner_bharatmcbanner_bharatmcbanner": ".BharatMCBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L17 | neighbors=[BharatMCBanner]
-- "utils_bharatmcbanner_bharatmcbanner_displaycompletionbanner": ".displayCompletionBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L86 | neighbors=[BharatMCBanner]
-- "utils_bharatmcbanner_bharatmcbanner_displayerrorbanner": ".displayErrorBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L94 | neighbors=[BharatMCBanner]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 108 of 126
+# Node Description Batch 108 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,25 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "redisconnectionpool": "RedisConnectionPool" | kind=code-symbol | neighbors=[RedisManager]
+- "refresh_zodi_offer_nodessh": "{ NodeSSH }" | kind=code-symbol | source=refresh_zodi_offer.js:L1 | neighbors=[refresh_zodi_offer.js]
+- "refresh_zodi_offer_trigger": "trigger()" | kind=code-symbol | source=refresh_zodi_offer.js:L3 | neighbors=[refresh_zodi_offer.js]
+- "reportmanager": "ReportManager" | kind=code-symbol | neighbors=[ReportCommand.java]
+- "reset_dossier_nodessh": "{ NodeSSH }" | kind=code-symbol | source=reset_dossier.js:L1 | neighbors=[reset_dossier.js]
+- "reset_dossier_trigger": "trigger()" | kind=code-symbol | source=reset_dossier.js:L3 | neighbors=[reset_dossier.js]
+- "routing_externallimboroutingtest_externallimboroutingtest_testauthcommandsinterceptedanddeniedfrombackend": ".testAuthCommandsInterceptedAndDeniedFromBackend()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L164 | neighbors=[ExternalLimboRoutingTest]
+- "routing_externallimboroutingtest_externallimboroutingtest_testbedrockplayerbypasseslimbo": ".testBedrockPlayerBypassesLimbo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L122 | neighbors=[ExternalLimboRoutingTest]
+- "routing_externallimboroutingtest_externallimboroutingtest_testfailclosedgatedenieswhenlimbounavailable": ".testFailClosedGateDeniesWhenLimboUnavailable()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L150 | neighbors=[ExternalLimboRoutingTest]
+- "routing_externallimboroutingtest_externallimboroutingtest_testfailclosedgateredirectstolimbo": ".testFailClosedGateRedirectsToLimbo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L135 | neighbors=[ExternalLimboRoutingTest]
+- "routing_externallimboroutingtest_externallimboroutingtest_testpremiumplayerbypasseslimbo": ".testPremiumPlayerBypassesLimbo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L109 | neighbors=[ExternalLimboRoutingTest]
+- "routing_externallimboroutingtest_externallimboroutingtest_testunauthenticatedplayerroutedtolimbo": ".testUnauthenticatedPlayerRoutedToLimbo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L95 | neighbors=[ExternalLimboRoutingTest]
+- "savetask": "SaveTask" | kind=code-symbol | neighbors=[AsyncSaver]
+- "scheduler_bukkitschedulerimpl_bukkitschedulerimpl_bukkitschedulerimpl": ".BukkitSchedulerImpl()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/BukkitSchedulerImpl.java:L13 | neighbors=[BukkitSchedulerImpl]
+- "scheduler_bukkitschedulerimpl_bukkitschedulerimpl_runtasklater": ".runTaskLater()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/BukkitSchedulerImpl.java:L23 | neighbors=[BukkitSchedulerImpl]
+- "scheduler_bukkitschedulerimpl_bukkitschedulerimpl_runtasktimer": ".runTaskTimer()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/BukkitSchedulerImpl.java:L17 | neighbors=[BukkitSchedulerImpl]
+- "scheduler_foliaschedulerimpl_foliaschedulerimpl_foliaschedulerimpl": ".FoliaSchedulerImpl()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/FoliaSchedulerImpl.java:L13 | neighbors=[FoliaSchedulerImpl]
+- "scheduler_foliaschedulerimpl_foliaschedulerimpl_runtask": ".runTask()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/FoliaSchedulerImpl.java:L41 | neighbors=[FoliaSchedulerImpl]
+- "scheduler_foliaschedulerimpl_foliaschedulerimpl_runtaskforentity": ".runTaskForEntity()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/FoliaSchedulerImpl.java:L49 | neighbors=[FoliaSchedulerImpl]
 - "scheduler_foliaschedulerimpl_foliaschedulerimpl_runtasklater": ".runTaskLater()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/FoliaSchedulerImpl.java:L30 | neighbors=[FoliaSchedulerImpl]
 - "scheduler_foliaschedulerimpl_foliaschedulerimpl_runtasktimer": ".runTaskTimer()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/FoliaSchedulerImpl.java:L17 | neighbors=[FoliaSchedulerImpl]
 - "scheduler_pluginscheduler_pluginscheduler_runtask": ".runTask()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/PluginScheduler.java:L31 | neighbors=[PluginScheduler]
@@ -38,25 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scratch_check_articles_path": "path" | kind=code-symbol | source=scratch_check_articles.js:L2 | neighbors=[scratch_check_articles.js]
 - "scratch_check_duplicates_nodessh": "{ NodeSSH }" | kind=code-symbol | source=scratch_check_duplicates.js:L1 | neighbors=[scratch_check_duplicates.js]
 - "scratch_check_duplicates_path": "path" | kind=code-symbol | source=scratch_check_duplicates.js:L2 | neighbors=[scratch_check_duplicates.js]
-- "scratch_check_duplicates_test": "test()" | kind=code-symbol | source=scratch_check_duplicates.js:L4 | neighbors=[scratch_check_duplicates.js]
-- "scratch_check_giftcards_main": "main()" | kind=code-symbol | source=scratch_check_giftcards.js:L4 | neighbors=[scratch_check_giftcards.js]
-- "scratch_check_giftcards_nodessh": "{ NodeSSH }" | kind=code-symbol | source=scratch_check_giftcards.js:L1 | neighbors=[scratch_check_giftcards.js]
-- "scratch_check_giftcards_path": "path" | kind=code-symbol | source=scratch_check_giftcards.js:L2 | neighbors=[scratch_check_giftcards.js]
-- "scratch_check_receipts_main": "main()" | kind=code-symbol | source=scratch_check_receipts.js:L4 | neighbors=[scratch_check_receipts.js]
-- "scratch_check_receipts_nodessh": "{ NodeSSH }" | kind=code-symbol | source=scratch_check_receipts.js:L1 | neighbors=[scratch_check_receipts.js]
-- "scratch_check_receipts_path": "path" | kind=code-symbol | source=scratch_check_receipts.js:L2 | neighbors=[scratch_check_receipts.js]
-- "scratch_check_redis_nodessh": "{ NodeSSH }" | kind=code-symbol | source=scratch_check_redis.js:L1 | neighbors=[scratch_check_redis.js]
-- "scratch_check_redis_path": "path" | kind=code-symbol | source=scratch_check_redis.js:L2 | neighbors=[scratch_check_redis.js]
-- "scratch_check_redis_test": "test()" | kind=code-symbol | source=scratch_check_redis.js:L4 | neighbors=[scratch_check_redis.js]
-- "scratch_check_tables_main": "main()" | kind=code-symbol | source=scratch_check_tables.js:L4 | neighbors=[scratch_check_tables.js]
-- "scratch_check_tables_nodessh": "{ NodeSSH }" | kind=code-symbol | source=scratch_check_tables.js:L1 | neighbors=[scratch_check_tables.js]
-- "scratch_check_tables_path": "path" | kind=code-symbol | source=scratch_check_tables.js:L2 | neighbors=[scratch_check_tables.js]
-- "scratch_check_vps_git_nodessh": "{ NodeSSH }" | kind=code-symbol | source=scratch_check_vps_git.js:L1 | neighbors=[scratch_check_vps_git.js]
-- "scratch_check_vps_git_path": "path" | kind=code-symbol | source=scratch_check_vps_git.js:L2 | neighbors=[scratch_check_vps_git.js]
-- "scratch_check_vps_git_test": "test()" | kind=code-symbol | source=scratch_check_vps_git.js:L4 | neighbors=[scratch_check_vps_git.js]
-- "scratch_find_lp_nodessh": "{ NodeSSH }" | kind=code-symbol | source=scratch_find_lp.js:L1 | neighbors=[scratch_find_lp.js]
-- "scratch_find_lp_path": "path" | kind=code-symbol | source=scratch_find_lp.js:L2 | neighbors=[scratch_find_lp.js]
-- "scratch_find_lp_test": "test()" | kind=code-symbol | source=scratch_find_lp.js:L4 | neighbors=[scratch_find_lp.js]
 
 ## Instructions
 

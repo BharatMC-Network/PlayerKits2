@@ -1,4 +1,4 @@
-# Node Description Batch 119 of 126
+# Node Description Batch 119 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,25 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "util_scheduler_scheduler_runtasklater": ".runTaskLater()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L50 | neighbors=[Scheduler]
+- "util_scheduler_scheduler_runtasktimer": ".runTaskTimer()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Scheduler.java:L71 | neighbors=[Scheduler]
+- "util_text_text_money": ".money()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L22 | neighbors=[Text]
+- "util_text_text_placeholders": ".placeholders()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L26 | neighbors=[Text]
+- "util_text_text_text": ".Text()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/util/Text.java:L11 | neighbors=[Text]
+- "util_threadmanager_threadmanager_runasync": ".runAsync()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L36 | neighbors=[ThreadManager]
+- "util_threadmanager_threadmanager_schedule": ".schedule()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L43 | neighbors=[ThreadManager]
+- "util_threadmanager_threadmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L50 | neighbors=[ThreadManager]
+- "util_threadmanager_threadmanager_threadmanager": ".ThreadManager()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/ThreadManager.java:L19 | neighbors=[ThreadManager]
+- "utils_actionutils_actionutils_actionbar": ".actionbar()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L67 | neighbors=[ActionUtils]
+- "utils_actionutils_actionutils_closeinventory": ".closeInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L142 | neighbors=[ActionUtils]
+- "utils_actionutils_actionutils_consolecommand": ".consoleCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L30 | neighbors=[ActionUtils]
+- "utils_actionutils_actionutils_firework": ".firework()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L91 | neighbors=[ActionUtils]
+- "utils_actionutils_actionutils_message": ".message()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L22 | neighbors=[ActionUtils]
+- "utils_actionutils_actionutils_playercommand": ".playerCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L35 | neighbors=[ActionUtils]
+- "utils_actionutils_actionutils_title": ".title()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ActionUtils.java:L74 | neighbors=[ActionUtils]
+- "utils_bharatmcbanner_bharatmcbanner_bharatmcbanner": ".BharatMCBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L17 | neighbors=[BharatMCBanner]
+- "utils_bharatmcbanner_bharatmcbanner_displaycompletionbanner": ".displayCompletionBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L86 | neighbors=[BharatMCBanner]
+- "utils_bharatmcbanner_bharatmcbanner_displayerrorbanner": ".displayErrorBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L94 | neighbors=[BharatMCBanner]
 - "utils_bharatmcbanner_bharatmcbanner_displaymessagebanner": ".displayMessageBanner()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L101 | neighbors=[BharatMCBanner]
 - "utils_bharatmcbanner_bharatmcbanner_displayprogressstep": ".displayProgressStep()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L108 | neighbors=[BharatMCBanner]
 - "utils_bharatmcbanner_bharatmcbanner_forbackend": ".forBackend()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/utils/BharatMCBanner.java:L130 | neighbors=[BharatMCBanner]
@@ -38,25 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "utils_itemutils_itemutils_getpotiondata": ".getPotionData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L225 | neighbors=[ItemUtils]
 - "utils_itemutils_itemutils_getskulldata": ".getSkullData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L87 | neighbors=[ItemUtils]
 - "utils_itemutils_itemutils_gettagstringitem": ".getTagStringItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L68 | neighbors=[ItemUtils]
-- "utils_itemutils_itemutils_removetagitem": ".removeTagItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L75 | neighbors=[ItemUtils]
-- "utils_itemutils_itemutils_setarmortrimdata": ".setArmorTrimData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L723 | neighbors=[ItemUtils]
-- "utils_itemutils_itemutils_setbookdata": ".setBookData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L667 | neighbors=[ItemUtils]
-- "utils_itemutils_itemutils_setnbt": ".setNBT()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L83 | neighbors=[ItemUtils]
-- "utils_itemutils_itemutils_setpotiondata": ".setPotionData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L275 | neighbors=[ItemUtils]
-- "utils_itemutils_itemutils_setskulldata": ".setSkullData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L160 | neighbors=[ItemUtils]
-- "utils_itemutils_itemutils_settagstringitem": ".setTagStringItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/ItemUtils.java:L64 | neighbors=[ItemUtils]
-- "utils_jsonmessage_jsonmessage_hover": ".hover()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/JSONMessage.java:L26 | neighbors=[JSONMessage]
-- "utils_jsonmessage_jsonmessage_jsonmessage": ".JSONMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/JSONMessage.java:L20 | neighbors=[JSONMessage]
-- "utils_jsonmessage_jsonmessage_send": ".send()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/JSONMessage.java:L50 | neighbors=[JSONMessage]
-- "utils_jsonmessage_jsonmessage_setexecutecommand": ".setExecuteCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/JSONMessage.java:L45 | neighbors=[JSONMessage]
-- "utils_jsonmessage_jsonmessage_setsuggestcommand": ".setSuggestCommand()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/JSONMessage.java:L40 | neighbors=[JSONMessage]
-- "utils_minimessageutils_minimessageutils_actionbar": ".actionbar()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L41 | neighbors=[MiniMessageUtils]
-- "utils_minimessageutils_minimessageutils_createinventory": ".createInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L49 | neighbors=[MiniMessageUtils]
-- "utils_minimessageutils_minimessageutils_message": ".message()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L45 | neighbors=[MiniMessageUtils]
-- "utils_minimessageutils_minimessageutils_messageprefix": ".messagePrefix()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L26 | neighbors=[MiniMessageUtils]
-- "utils_minimessageutils_minimessageutils_setcommonitemlore": ".setCommonItemLore()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L57 | neighbors=[MiniMessageUtils]
-- "utils_minimessageutils_minimessageutils_setcommonitemlorelegacy": ".setCommonItemLoreLegacy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L67 | neighbors=[MiniMessageUtils]
-- "utils_minimessageutils_minimessageutils_setcommonitemname": ".setCommonItemName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/MiniMessageUtils.java:L53 | neighbors=[MiniMessageUtils]
 
 ## Instructions
 

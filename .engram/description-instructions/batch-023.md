@@ -1,4 +1,4 @@
-# Node Description Batch 24 of 126
+# Node Description Batch 24 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,15 +17,16 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "configs_messagesconfigmanager_messagesconfigmanager_checkupdate": ".checkUpdate()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/MessagesConfigManager.java:L58 | neighbors=[MessagesConfigManager, .getConfig(), .saveConfig(), .MessagesConfigManager()]
+- "core_servicelocator_servicelocator_initializeservices": ".initializeServices()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/core/ServiceLocator.java:L72 | neighbors=[ServiceLocator, .getInstance(), .getService(), .registerService()]
 - "database_databasemanager_databasemanager_get2fasecret": ".get2FASecret()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L698 | neighbors=[DatabaseManager, .err(), .getConnection(), .has2FA()]
 - "database_databasemanager_databasemanager_getaccounthistory": ".getAccountHistory()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1149 | neighbors=[DatabaseManager, .err(), .getConnection(), .getSafeTimestamp()]
-- "database_databasemanager_databasemanager_getallipwhitelisted": ".getAllIpWhitelisted()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1313 | neighbors=[DatabaseManager, .err(), .getConnection(), .getSafeTimestamp()]
-- "database_databasemanager_databasemanager_getallvpnwhitelisted": ".getAllVpnWhitelisted()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1421 | neighbors=[DatabaseManager, .err(), .getConnection(), .getSafeTimestamp()]
-- "database_databasemanager_databasemanager_getiphistory": ".getIpHistory()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1171 | neighbors=[DatabaseManager, .err(), .getConnection(), .getSafeTimestamp()]
-- "database_databasemanager_databasemanager_getipwhitelistinfo": ".getIpWhitelistInfo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1288 | neighbors=[DatabaseManager, .err(), .getConnection(), .getSafeTimestamp()]
+- "database_databasemanager_databasemanager_getallipwhitelisted": ".getAllIpWhitelisted()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1335 | neighbors=[DatabaseManager, .err(), .getConnection(), .getSafeTimestamp()]
+- "database_databasemanager_databasemanager_getallvpnwhitelisted": ".getAllVpnWhitelisted()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1443 | neighbors=[DatabaseManager, .err(), .getConnection(), .getSafeTimestamp()]
+- "database_databasemanager_databasemanager_getipwhitelistinfo": ".getIpWhitelistInfo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1310 | neighbors=[DatabaseManager, .err(), .getConnection(), .getSafeTimestamp()]
 - "database_databasemanager_databasemanager_getprofile": ".getProfile()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1007 | neighbors=[DatabaseManager, .err(), .getConnection(), .getSafeTimestamp()]
-- "database_databasemanager_databasemanager_getvpnwhitelistinfo": ".getVpnWhitelistInfo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1396 | neighbors=[DatabaseManager, .err(), .getConnection(), .getSafeTimestamp()]
-- "database_databasemanager_databasemanager_getwebpasswordhash": ".getWebPasswordHash()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1220 | neighbors=[DatabaseManager, .err(), .getConnection(), .hasWebAccount()]
+- "database_databasemanager_databasemanager_getvpnwhitelistinfo": ".getVpnWhitelistInfo()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1418 | neighbors=[DatabaseManager, .err(), .getConnection(), .getSafeTimestamp()]
+- "database_databasemanager_databasemanager_getwebpasswordhash": ".getWebPasswordHash()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1242 | neighbors=[DatabaseManager, .err(), .getConnection(), .hasWebAccount()]
 - "database_databasemanager_databasemanager_initializetables": ".initializeTables()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L226 | neighbors=[DatabaseManager, .DatabaseManager(), .err(), .getConnection()]
 - "database_databasemanager_databasemanager_initializewebaccountpassword": ".initializeWebAccountPassword()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L494 | neighbors=[DatabaseManager, .err(), .getConnection(), .logHistoricalIp()]
 - "database_databasemanager_databasemanager_migrate": ".migrate()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/database/DatabaseManager.java:L71 | neighbors=[DatabaseManager, .connect(), .execute(), .idColumn()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "dependencies_metrics_singlelinechart": "SingleLineChart" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/dependencies/Metrics.java:L469 | neighbors=[Metrics.java, CustomChart, .getChartData(), .SingleLineChart()]
 - "deploy_frontend_vps": "deploy_frontend_vps.js" | kind=code-symbol | source=deploy_frontend_vps.js:L1 | neighbors=[956363a fix(store): bump submodule poin…, main(), { NodeSSH }, path]
 - "economyhook": "EconomyHook" | kind=code-symbol | neighbors=[CoinFlipPlugin.java, CoinFlipPlugin, CoinFlipManager.java, CoinFlipManager]
-- "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_clickeditaction": ".clickEditAction()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L144 | neighbors=[InventoryEditActionsEditManager, .getActionSlot(), .getType(), .clickInventory()]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 19 of 126
+# Node Description Batch 19 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -31,6 +31,8 @@ one-sentence description — no prose, no markdown fences.
 - "config_socialconfig": "SocialConfig.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/config/SocialConfig.java:L1 | neighbors=[SocialConfig, Logger, 756b8cd docs: add comprehensive documen…, 57f7de0 Phase 2A: BharatMCSocial - Lett…, e77f6ba Permanent backup of BharatMC V5…]
 - "configs_datafolderconfigmanager": "DataFolderConfigManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/configs/DataFolderConfigManager.java:L1 | neighbors=[CommonConfig, DataFolderConfigManager, PlayerKits2, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
 - "database_databasemanager_databasemanager_checkpoolstarvation": ".checkPoolStarvation()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L142 | neighbors=[DatabaseManager, .getActiveConnections(), .getAwaitingThreads(), .getMaximumPoolSize(), .getConnection()]
+- "database_databasemanager_databasemanager_getiphistory": ".getIpHistory()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1214 | neighbors=[DatabaseManager, .getIpHistoryPaginated(), .err(), .getConnection(), .getSafeTimestamp()]
+- "database_databasemanager_databasemanager_getiphistorypaginated": ".getIpHistoryPaginated()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/DatabaseManager.java:L1185 | neighbors=[DatabaseManager, .getIpHistory(), .err(), .getConnection(), .getSafeTimestamp()]
 - "database_hikariconnection": "HikariConnection.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/HikariConnection.java:L1 | neighbors=[HikariConnection, FileConfiguration, HikariDataSource, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
 - "database_hikariconnection_hikariconnection": "HikariConnection" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/database/HikariConnection.java:L7 | neighbors=[HikariConnection.java, .disable(), .getHikari(), .HikariConnection(), HikariDataSource]
 - "database_redismanager_redismanager_getwithfallback": ".getWithFallback()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L132 | neighbors=[RedisManager, .getGracePeriodServer(), .getPlayerServer(), .isClosed(), .isTotpCodeUsed()]
@@ -62,8 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "http_bmccoinapiclient_bmccoinapiclient_robustlyencodeendpoint": ".robustlyEncodeEndpoint()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/BMCCoinApiClient.java:L43 | neighbors=[BMCCoinApiClient, .get(), .getAsync(), .post(), .postAsync()]
 - "impl_premiumcommand_premiumcommand": "PremiumCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L11 | neighbors=[PremiumCommand.java, BaseAuthCommand, .checkMojang(), .executeCommand(), .PremiumCommand()]
 - "impl_supportcommand": "SupportCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/SupportCommand.java:L1 | neighbors=[SupportCommand, Player, SimpleCommand, 756b8cd docs: add comprehensive documen…, b420254 Fix 1.21.11 Auth-Limbo visual p…]
-- "impl_supportcommand_supportcommand": "SupportCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/SupportCommand.java:L10 | neighbors=[SupportCommand.java, .execute(), .hasPermission(), .suggest(), SimpleCommand]
-- "integrations_kitintegrationmanager_kitintegrationmanager_givekit": ".giveKit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitIntegrationManager.java:L31 | neighbors=[KitIntegrationManager, .isInventoryFull(), .fail(), .fallback(), .success()]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 25 of 126
+# Node Description Batch 25 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "edit_inventoryeditactionseditmanager_inventoryeditactionseditmanager_clickeditaction": ".clickEditAction()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsEditManager.java:L144 | neighbors=[InventoryEditActionsEditManager, .getActionSlot(), .getType(), .clickInventory()]
 - "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_clickinventory": ".clickInventory()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L133 | neighbors=[InventoryEditActionsManager, .clickAddAction(), .openInventory(), .removeAction()]
 - "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_getkitactionsfromtype": ".getKitActionsFromType()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L148 | neighbors=[InventoryEditActionsManager, .addAction(), .openInventory(), .removeAction()]
 - "edit_inventoryeditactionsmanager_inventoryeditactionsmanager_removeaction": ".removeAction()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/edit/InventoryEditActionsManager.java:L98 | neighbors=[InventoryEditActionsManager, .clickInventory(), .getKitActionsFromType(), .openInventory()]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "gui_guimanager_guimanager_openbedrocksearch": ".openBedrockSearch()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L437 | neighbors=[GuiManager, .value(), .wantedLabel(), .openSearch()]
 - "gui_guimanager_guimanager_opennewestbounties": ".openNewestBounties()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L62 | neighbors=[GuiManager, .handleClick(), .openBounties(), .reopenPaged()]
 - "gui_guimanager_guimanager_openselfbountymenu": ".openSelfBountyMenu()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L215 | neighbors=[GuiManager, .handleClick(), .decorate(), .sound()]
-- "gui_guimanager_guimanager_replace": ".replace()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L296 | neighbors=[GuiManager, .coinFlipItem(), .createAnimationInventory(), .openConfirm()]
 
 ## Instructions
 

@@ -1168,29 +1168,51 @@ public UUID getUUIDByUsername(String username) {
         return history;
     }
 
-    public List<Map<String, Object>> getIpHistory(String username) {
-        List<Map<String, Object>> history = new ArrayList<>();
-        String sql = "SELECT u.id AS user_id, u.status, i.ip_address, i.first_seen, i.last_seen " +
-                     "FROM users u JOIN user_ips i ON u.id = i.user_id " +
-                     "WHERE LOWER(u.minecraft_username) = LOWER(?) ORDER BY u.created_at ASC, i.last_seen DESC";
+    public int getIpHistoryCount(String username) {
+        String sql = "SELECT COUNT(*) FROM users u JOIN user_ips i ON u.id = i.user_id WHERE LOWER(u.minecraft_username) = LOWER(?)";
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, username);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            err("getIpHistoryCount", e);
+        }
+        return 0;
+    }
+
+    public List<Map<String, Object>> getIpHistoryPaginated(String username, int limit, int offset) {
+        List<Map<String, Object>> history = new ArrayList<>();
+        String sql = "SELECT u.id AS user_id, u.status, i.ip_address, i.first_seen, i.last_seen, i.masked_ip " +
+                     "FROM users u JOIN user_ips i ON u.id = i.user_id " +
+                     "WHERE LOWER(u.minecraft_username) = LOWER(?) " +
+                     "ORDER BY i.last_seen DESC LIMIT ? OFFSET ?";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            pstmt.setInt(2, Math.max(1, limit));
+            pstmt.setInt(3, Math.max(0, offset));
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     Map<String, Object> record = new HashMap<>();
                     record.put("user_id",    rs.getInt("user_id"));
                     record.put("status",     rs.getString("status"));
                     record.put("ip_address", rs.getString("ip_address"));
+                    record.put("masked_ip",  rs.getString("masked_ip"));
                     record.put("first_seen", getSafeTimestamp(rs, "first_seen"));
                     record.put("last_seen",  getSafeTimestamp(rs, "last_seen"));
                     history.add(record);
                 }
             }
         } catch (SQLException e) {
-            err("getIpHistory", e);
+            err("getIpHistoryPaginated", e);
         }
         return history;
+    }
+
+    public List<Map<String, Object>> getIpHistory(String username) {
+        return getIpHistoryPaginated(username, 50, 0);
     }
 
     // ──────────────────────────────────────────────────────────────────────────

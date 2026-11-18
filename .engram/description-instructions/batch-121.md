@@ -1,4 +1,4 @@
-# Node Description Batch 122 of 126
+# Node Description Batch 122 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,25 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "velocity_voteremindermanager_voteremindermanager_voteremindermanager": ".VoteReminderManager()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteReminderManager.java:L40 | neighbors=[VoteReminderManager]
+- "verify_pkbaseerror_pkbaseerror_getfixederrortext": ".getFixedErrorText()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKBaseError.java:L25 | neighbors=[PKBaseError]
+- "verify_pkbaseerror_pkbaseerror_pkbaseerror": ".PKBaseError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKBaseError.java:L15 | neighbors=[PKBaseError]
+- "verify_pkbaseerror_pkbaseerror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKBaseError.java:L44 | neighbors=[PKBaseError]
+- "verify_pkinvaliditem_pkinvaliditem_pkinvaliditem": ".PKInvalidItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInvalidItem.java:L13 | neighbors=[PKInvalidItem]
+- "verify_pkinvaliditem_pkinvaliditem_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInvalidItem.java:L18 | neighbors=[PKInvalidItem]
+- "verify_pkinventorydefaultnotexistserror_pkinventorydefaultnotexistserror_pkinventorydefaultnotexistserror": ".PKInventoryDefaultNotExistsError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryDefaultNotExistsError.java:L13 | neighbors=[PKInventoryDefaultNotExistsError]
+- "verify_pkinventorydefaultnotexistserror_pkinventorydefaultnotexistserror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryDefaultNotExistsError.java:L18 | neighbors=[PKInventoryDefaultNotExistsError]
+- "verify_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror": ".PKInventoryInvalidKitError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidKitError.java:L15 | neighbors=[PKInventoryInvalidKitError]
+- "verify_pkinventoryinvalidkiterror_pkinventoryinvalidkiterror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidKitError.java:L22 | neighbors=[PKInventoryInvalidKitError]
+- "verify_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror": ".PKInventoryInvalidSlotError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidSlotError.java:L15 | neighbors=[PKInventoryInvalidSlotError]
+- "verify_pkinventoryinvalidsloterror_pkinventoryinvalidsloterror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryInvalidSlotError.java:L22 | neighbors=[PKInventoryInvalidSlotError]
+- "verify_pkinventorynotexistserror_pkinventorynotexistserror_pkinventorynotexistserror": ".PKInventoryNotExistsError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryNotExistsError.java:L15 | neighbors=[PKInventoryNotExistsError]
+- "verify_pkinventorynotexistserror_pkinventorynotexistserror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKInventoryNotExistsError.java:L22 | neighbors=[PKInventoryNotExistsError]
+- "verify_pkkitactionerror_pkkitactionerror_pkkitactionerror": ".PKKitActionError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitActionError.java:L15 | neighbors=[PKKitActionError]
+- "verify_pkkitactionerror_pkkitactionerror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitActionError.java:L22 | neighbors=[PKKitActionError]
+- "verify_pkkitdisplayitemerror_pkkitdisplayitemerror_pkkitdisplayitemerror": ".PKKitDisplayItemError()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitDisplayItemError.java:L13 | neighbors=[PKKitDisplayItemError]
+- "verify_pkkitdisplayitemerror_pkkitdisplayitemerror_sendmessage": ".sendMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/verify/PKKitDisplayItemError.java:L18 | neighbors=[PKKitDisplayItemError]
+- "verifymanager": "VerifyManager" | kind=code-symbol | neighbors=[PlayerKits2]
 - "version": "Version" | kind=code-symbol | neighbors=[NMSManager]
 - "versions_nmsmanager_nmsmanager_getattributes": ".getAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L321 | neighbors=[NMSManager]
 - "versions_nmsmanager_nmsmanager_getnbt": ".getNBT()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L217 | neighbors=[NMSManager]
@@ -38,25 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "afkmanager": "AFKManager" | kind=code-symbol
 - "afkregion": "AFKRegion" | kind=code-symbol
 - "afkzonemanager": "AFKZoneManager" | kind=code-symbol
-- "arenatemplate": "ArenaTemplate" | kind=code-symbol
-- "armorstand": "ArmorStand" | kind=code-symbol
-- "auditmanager": "AuditManager" | kind=code-symbol
-- "basecommand": "BaseCommand" | kind=code-symbol
-- "basemenu": "BaseMenu" | kind=code-symbol
-- "bharatpolice": "BharatPolice" | kind=code-symbol
-- "blackmarketitem": "BlackMarketItem" | kind=code-symbol
-- "blackmarketmanager": "BlackMarketManager" | kind=code-symbol
-- "blockface": "BlockFace" | kind=code-symbol
-- "bmcorders": "BMCOrders" | kind=code-symbol
-- "bmctoolsplugin": "BMCToolsPlugin" | kind=code-symbol
-- "bountyentry": "BountyEntry" | kind=code-symbol
-- "bountymanager": "BountyManager" | kind=code-symbol
-- "bukkitcommandactor": "BukkitCommandActor" | kind=code-symbol
-- "bungeechannellistener": "BungeeChannelListener" | kind=code-symbol
-- "cacheentry": "CacheEntry" | kind=code-symbol
-- "cachemanager": "CacheManager" | kind=code-symbol
-- "camerapath": "CameraPath" | kind=code-symbol
-- "chatcolormanager": "ChatColorManager" | kind=code-symbol
 
 ## Instructions
 

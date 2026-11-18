@@ -1,4 +1,4 @@
-# Node Description Batch 66 of 126
+# Node Description Batch 66 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,26 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "redis_socialstreamconsumer_socialstreamconsumer_ack": ".ack()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L275 | neighbors=[SocialStreamConsumer, .processMessage()]
+- "redis_socialstreamconsumer_socialstreamconsumer_handlediscordlinkednotification": ".handleDiscordLinkedNotification()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L201 | neighbors=[SocialStreamConsumer, .processMessage()]
+- "redis_socialstreamconsumer_socialstreamconsumer_handledmdelivery": ".handleDmDelivery()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L159 | neighbors=[SocialStreamConsumer, .processMessage()]
+- "redis_socialstreamconsumer_socialstreamconsumer_waitforloginapi": ".waitForLoginApi()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/redis/SocialStreamConsumer.java:L251 | neighbors=[SocialStreamConsumer, .consumeLoop()]
+- "reentrantlock": "ReentrantLock" | kind=code-symbol | neighbors=[PinataManager.java, PinataManager]
+- "routing_externallimboroutingtest_externallimboroutingtest_createmockplayer": ".createMockPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L73 | neighbors=[ExternalLimboRoutingTest, .setUp()]
+- "routing_externallimboroutingtest_externallimboroutingtest_createmockserver": ".createMockServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/test/java/com/bharatmc/login/routing/ExternalLimboRoutingTest.java:L51 | neighbors=[ExternalLimboRoutingTest, .setUp()]
+- "scheduledfuture": "ScheduledFuture" | kind=code-symbol | neighbors=[EmbeddedAuthSession.java, EmbeddedAuthSession]
+- "scheduler_bukkitschedulerimpl_bukkitschedulerimpl_runtask": ".runTask()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/BukkitSchedulerImpl.java:L29 | neighbors=[BukkitSchedulerImpl, .runTaskForEntity()]
+- "scheduler_bukkitschedulerimpl_bukkitschedulerimpl_runtaskforentity": ".runTaskForEntity()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/BukkitSchedulerImpl.java:L34 | neighbors=[BukkitSchedulerImpl, .runTask()]
+- "scheduler_schedulerprovider_schedulerprovider_getscheduler": ".getScheduler()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/SchedulerProvider.java:L17 | neighbors=[SchedulerProvider, .isFolia()]
+- "scheduler_schedulerprovider_schedulerprovider_isfolia": ".isFolia()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/SchedulerProvider.java:L35 | neighbors=[SchedulerProvider, .getScheduler()]
+- "scheduler_taskhandle_taskhandle": "TaskHandle" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/scheduler/TaskHandle.java:L6 | neighbors=[TaskHandle.java, .cancel()]
+- "scripts_design_system_designsystemgenerator_build_style_lookup": "._build_style_lookup()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L322 | neighbors=[DesignSystemGenerator, .__init__()]
+- "scripts_design_system_designsystemgenerator_load_landing_patterns": "._load_landing_patterns()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L307 | neighbors=[DesignSystemGenerator, .__init__()]
+- "scripts_design_system_designsystemgenerator_load_styles": "._load_styles()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/design_system.py:L300 | neighbors=[DesignSystemGenerator, .__init__()]
+- "scripts_jq_shim_collecttagentries": "collectTagEntries()" | kind=code-symbol | source=.agents/skills/minecraft-datapack/scripts/jq-shim.mjs:L99 | neighbors=[jq-shim.mjs, evaluateFilter()]
+- "scripts_jq_shim_normalizefilter": "normalizeFilter()" | kind=code-symbol | source=.agents/skills/minecraft-world-generation/scripts/jq-shim.mjs:L105 | neighbors=[jq-shim.mjs, evaluateFilter()]
+- "scripts_jq_shim_packversionparts": "packVersionParts()" | kind=code-symbol | source=.agents/skills/minecraft-resource-pack/scripts/jq-shim.mjs:L144 | neighbors=[jq-shim.mjs, evaluateFilter()]
+- "scripts_reasoning_contract_apply_decision_rules": "apply_decision_rules()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py:L101 | neighbors=[reasoning_contract.py, Return deterministic mutations and an a…]
 - "scripts_reasoning_contract_validate_action": "_validate_action()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py:L87 | neighbors=[reasoning_contract.py, parse_decision_rules()]
 - "scripts_search": "search.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/search.py:L1 | neighbors=[format_output(), 756b8cd docs: add comprehensive documen…]
 - "scripts_search_format_output": "format_output()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/search.py:L44 | neighbors=[search.py, Format results for Claude consumption (…]
@@ -37,26 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "scripts_validate_data_valid_google_fonts_exclusion_source": "_valid_google_fonts_exclusion_source()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L512 | neighbors=[validate_data.py, _check_font_catalog()]
 - "scripts_validate_data_valid_provenance_source": "_valid_provenance_source()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/validate_data.py:L781 | neighbors=[validate_data.py, _check_provenance()]
 - "security_securitymanager_failedattempt_getlastattempt": ".getLastAttempt()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L220 | neighbors=[FailedAttempt, .isRateLimited()]
-- "security_securitymanager_failedattempt_increment": ".increment()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L211 | neighbors=[FailedAttempt, .recordFailedAttempt()]
-- "security_securitymanager_securitymanager_clearfailedattempts": ".clearFailedAttempts()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L143 | neighbors=[SecurityManager, .validateApiKey()]
-- "security_securitymanager_securitymanager_getclientidentifier": ".getClientIdentifier()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L150 | neighbors=[SecurityManager, .validateApiKey()]
-- "security_securitymanager_securitymanager_getinstance": ".getInstance()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L41 | neighbors=[SecurityManager, .hashApiKey()]
-- "security_securitymanager_securitymanager_hashapikey": ".hashApiKey()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/security/SecurityManager.java:L78 | neighbors=[SecurityManager, .getInstance()]
-- "service_bountyservice_bountyservice_addselfbounty": ".addSelfBounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L164 | neighbors=[BountyService, .markSelfBountied()]
-- "service_bountyservice_bountyservice_bounty": ".bounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L243 | neighbors=[BountyService, .broadcastSelfBountyCoords()]
-- "service_bountyservice_bountyservice_broadcastselfbountycoords": ".broadcastSelfBountyCoords()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L76 | neighbors=[BountyService, .bounty()]
-- "service_bountyservice_bountyservice_markselfbountied": ".markSelfBountied()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L68 | neighbors=[BountyService, .addSelfBounty()]
-- "service_bountyservice_bountyservice_removebounty": ".removeBounty()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L230 | neighbors=[BountyService, .unmarkSelfBountied()]
-- "service_bountyservice_bountyservice_sameaddress": ".sameAddress()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L483 | neighbors=[BountyService, .checkClaimEligibility()]
-- "service_bountyservice_bountyservice_startselfbountytask": ".startSelfBountyTask()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L48 | neighbors=[BountyService, .stopSelfBountyTask()]
-- "service_bountyservice_bountyservice_stats": ".stats()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L287 | neighbors=[BountyService, .safeName()]
-- "service_bountyservice_bountyservice_stopselfbountytask": ".stopSelfBountyTask()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/service/BountyService.java:L57 | neighbors=[BountyService, .startSelfBountyTask()]
-- "service_coinflipmanager_coinflipmanager_replace": ".replace()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L439 | neighbors=[CoinFlipManager, .finish()]
-- "service_coinflipmanager_coinflipmanager_writeflip": ".writeFlip()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L426 | neighbors=[CoinFlipManager, .saveActiveFlips()]
-- "service_coinflipmanager_joinresult_failed": ".failed()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L485 | neighbors=[.reserveForJoin(), JoinResult]
-- "service_coinflipmanager_joinresult_insufficientfunds": ".insufficientFunds()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L481 | neighbors=[.reserveForJoin(), JoinResult]
-- "service_coinflipmanager_joinresult_joined": ".joined()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L469 | neighbors=[.reserveForJoin(), JoinResult]
-- "service_coinflipmanager_joinresult_oncooldown": ".onCooldown()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L489 | neighbors=[.reserveForJoin(), JoinResult]
 
 ## Instructions
 

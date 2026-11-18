@@ -1,4 +1,4 @@
-# Node Description Batch 8 of 126
+# Node Description Batch 8 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,8 +24,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "login_bharatlogin_bharatlogin_getmap": ".getMap()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1918 | neighbors=[BharatLogin, .applyGracePeriodIfEligible(), .doPreLogin(), .getAuthFallbackServers(), .isAuthFallbackEnabled(), .isEmbeddedAuthEnabled()]
-- "login_bharatlogin_bharatlogin_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2283 | neighbors=[BharatLogin, .checkAlreadyOnline(), .isPlayerInLimbo(), .onChat(), .onKickedFromServer(), .onLogin()]
+- "listeners_playerjoinlistener": "PlayerJoinListener.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L1 | neighbors=[BharatSync, BMCCoinApiClient, CommandJobManager, JsonObject, Listener, PlayerJoinListener]
+- "login_bharatlogin_bharatlogin_getlimboservername": ".getLimboServerName()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2153 | neighbors=[BharatLogin, .captureToLimbo(), .findInitialServer(), .findServer(), .isPlayerInLimbo(), .onKickedFromServer()]
+- "login_bharatlogin_bharatlogin_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2440 | neighbors=[BharatLogin, .checkAlreadyOnline(), .isPlayerInLimbo(), .onChat(), .onKickedFromServer(), .onLogin()]
 - "managers_playerdatamanager": "PlayerDataManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L1 | neighbors=[FileConfiguration, PlayerDataManager, MySQLConnection, Player, PlayerData, PlayerKits2]
 - "managers_verifymanager": "VerifyManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L1 | neighbors=[InventoryPlayer, ItemKitInventory, Kit, KitAction, KitInventory, KitItem]
 - "managers_verifymanager_verifymanager": "VerifyManager" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/VerifyManager.java:L17 | neighbors=[VerifyManager.java, .isCriticalErrors(), .sendVerification(), .verify(), .verifyActions(), .verifyInventory()]
@@ -63,7 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "embedded_embeddedauthcoordinator_embeddedauthcoordinator_onplayready": ".onPlayReady()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthCoordinator.java:L174 | neighbors=[EmbeddedAuthCoordinator, .cancelAuthTimeout(), .getServer(), .isAuthenticated(), .isInLimbo(), .releaseAndRedirect()]
 - "gui_guimanager_guimanager_decorate": ".decorate()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L305 | neighbors=[GuiManager, .material(), .openAdmin(), .openBounties(), .openHistory(), .openHunters()]
 - "gui_guimanager_guimanager_openhistory": ".openHistory()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L164 | neighbors=[GuiManager, .handleClick(), .openBedrockHistory(), .openBedrockMain(), .contentSlots(), .decorate()]
-- "gui_guimanager_guimanager_sound": ".sound()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L368 | neighbors=[GuiManager, .handleClick(), .openAdmin(), .openBounties(), .openHistory(), .openHunters()]
 
 ## Instructions
 

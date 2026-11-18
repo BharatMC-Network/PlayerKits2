@@ -1,0 +1,26 @@
+name: BharatGems
+version: '1.0.0'
+main: net.bharatmc.bharatgems.BharatGems
+api-version: '1.21'
+author: BharatMC
+description: Production-ready fantasy Gem plugin for BharatMC with off-hand-only potion effects.
+
+commands:
+  bharatgems:
+    description: Primary administrative command for BharatGems.
+    permission: bharatgems.admin
+    usage: /bharatgems <give|reload>
+    aliases: [bgems, bg]
+  gems:
+    description: Open the BharatGems preview catalog GUI.
+    permission: bharatgems.use
+    usage: /gems
+    aliases: [gem, gemlist]
+
+permissions:
+  bharatgems.admin:
+    description: Allows administrative management of BharatGems (/bharatgems give, /bharatgems reload).
+    default: op
+  bharatgems.use:
+    description: Allows players to preview available gems via /gems.
+    default: true

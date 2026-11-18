@@ -1,4 +1,4 @@
-# Node Description Batch 83 of 126
+# Node Description Batch 83 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,25 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "embedded_embeddedauthsession_embeddedauthsession_setcachedhas2fa": ".setCachedHas2fa()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L145 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_setcachedregistered": ".setCachedRegistered()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L143 | neighbors=[EmbeddedAuthSession]
+- "embedded_embeddedauthsession_embeddedauthsession_updatepresentation": ".updatePresentation()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/EmbeddedAuthSession.java:L1209 | neighbors=[EmbeddedAuthSession]
+- "embedded_packetreader_packetreader_getbuf": ".getBuf()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L17 | neighbors=[PacketReader]
+- "embedded_packetreader_packetreader_packetreader": ".PacketReader()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L13 | neighbors=[PacketReader]
+- "embedded_packetreader_packetreader_readboolean": ".readBoolean()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L64 | neighbors=[PacketReader]
+- "embedded_packetreader_packetreader_readfloat": ".readFloat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L60 | neighbors=[PacketReader]
+- "embedded_packetreader_packetreader_readint": ".readInt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L52 | neighbors=[PacketReader]
+- "embedded_packetreader_packetreader_readremainingbytes": ".readRemainingBytes()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L72 | neighbors=[PacketReader]
+- "embedded_packetreader_packetreader_readunsignedshort": ".readUnsignedShort()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketReader.java:L48 | neighbors=[PacketReader]
+- "embedded_packetwriter_packetwriter_build": ".build()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L109 | neighbors=[PacketWriter]
+- "embedded_packetwriter_packetwriter_getbuf": ".getBuf()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L23 | neighbors=[PacketWriter]
+- "embedded_packetwriter_packetwriter_writeboolean": ".writeBoolean()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L73 | neighbors=[PacketWriter]
+- "embedded_packetwriter_packetwriter_writedouble": ".writeDouble()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L98 | neighbors=[PacketWriter]
+- "embedded_packetwriter_packetwriter_writefloat": ".writeFloat()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L93 | neighbors=[PacketWriter]
+- "embedded_packetwriter_packetwriter_writeint": ".writeInt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L83 | neighbors=[PacketWriter]
+- "embedded_packetwriter_packetwriter_writeshort": ".writeShort()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/embedded/PacketWriter.java:L78 | neighbors=[PacketWriter]
+- "embeddedauthcoordinator": "EmbeddedAuthCoordinator" | kind=code-symbol | neighbors=[EmbeddedAuthServer]
+- "ensure_plugin_tables_ensureplugintables": "ensurePluginTables()" | kind=code-symbol | source=ensure_plugin_tables.js:L3 | neighbors=[ensure_plugin_tables.js]
 - "ensure_plugin_tables_nodessh": "{ NodeSSH }" | kind=code-symbol | source=ensure_plugin_tables.js:L1 | neighbors=[ensure_plugin_tables.js]
 - "env_var_context7_api_key": "CONTEXT7_API_KEY" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[context7]
 - "env_var_github_personal_access_token": "GITHUB_PERSONAL_ACCESS_TOKEN" | kind=code-symbol | source=.agents/mcp.json:L1 | neighbors=[github]
@@ -38,25 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "excellentcrateshook": "ExcellentCratesHook" | kind=code-symbol | neighbors=[BharatSync]
 - "exception": "Exception" | kind=code-symbol | neighbors=[ApiException]
 - "exceptions_apiexception_apiexception_apiexception": ".ApiException()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L14 | neighbors=[ApiException]
-- "exceptions_apiexception_apiexception_geterrordata": ".getErrorData()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L29 | neighbors=[ApiException]
-- "exceptions_apiexception_apiexception_geterrormessage": ".getErrorMessage()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L33 | neighbors=[ApiException]
-- "exceptions_apiexception_apiexception_getstatuscode": ".getStatusCode()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/ApiException.java:L25 | neighbors=[ApiException]
-- "exceptions_insufficientbalanceexception_insufficientbalanceexception_getcurrentbalance": ".getCurrentBalance()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L24 | neighbors=[InsufficientBalanceException]
-- "exceptions_insufficientbalanceexception_insufficientbalanceexception_getplayername": ".getPlayerName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L20 | neighbors=[InsufficientBalanceException]
-- "exceptions_insufficientbalanceexception_insufficientbalanceexception_getrequestedamount": ".getRequestedAmount()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L28 | neighbors=[InsufficientBalanceException]
-- "exceptions_insufficientbalanceexception_insufficientbalanceexception_insufficientbalanceexception": ".InsufficientBalanceException()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/exceptions/InsufficientBalanceException.java:L12 | neighbors=[InsufficientBalanceException]
-- "extract_jsx": "extract_jsx.py" | kind=code-symbol | source=extract_jsx.py:L1 | neighbors=[93f0350 feat(achievements): move achiev…]
-- "failedattempt": "FailedAttempt" | kind=code-symbol | neighbors=[SecurityManager]
-- "find_text_fs": "fs" | kind=code-symbol | source=find_text.js:L1 | neighbors=[find_text.js]
-- "find_text_path": "path" | kind=code-symbol | source=find_text.js:L2 | neighbors=[find_text.js]
-- "find_text_searchdir": "searchDir()" | kind=code-symbol | source=find_text.js:L4 | neighbors=[find_text.js]
-- "find_usecallback_main": "main()" | kind=code-symbol | source=find_usecallback.js:L3 | neighbors=[find_usecallback.js]
-- "find_usecallback_nodessh": "{ NodeSSH }" | kind=code-symbol | source=find_usecallback.js:L1 | neighbors=[find_usecallback.js]
-- "folialib": "FoliaLib" | kind=code-symbol | neighbors=[BharatSync]
-- "generate_backend_vps_main": "main()" | kind=code-symbol | source=generate_backend_vps.js:L3 | neighbors=[generate_backend_vps.js]
-- "generate_backend_vps_nodessh": "{ NodeSSH }" | kind=code-symbol | source=generate_backend_vps.js:L1 | neighbors=[generate_backend_vps.js]
-- "gui_bountymenuholder_bountymenuholder_bountymenuholder": ".BountyMenuHolder()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L11 | neighbors=[BountyMenuHolder]
-- "gui_bountymenuholder_bountymenuholder_getinventory": ".getInventory()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/BountyMenuHolder.java:L28 | neighbors=[BountyMenuHolder]
 
 ## Instructions
 

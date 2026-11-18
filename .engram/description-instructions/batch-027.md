@@ -1,4 +1,4 @@
-# Node Description Batch 28 of 126
+# Node Description Batch 28 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,9 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "scratch_check_vps_git": "scratch_check_vps_git.js" | kind=code-symbol | source=scratch_check_vps_git.js:L1 | neighbors=[cff486a feat(perks): add zero-lag /getp…, { NodeSSH }, path, test()]
+- "scratch_find_lp": "scratch_find_lp.js" | kind=code-symbol | source=scratch_find_lp.js:L1 | neighbors=[13fe33d chore: update bharatmc-docs and…, { NodeSSH }, path, test()]
+- "scratch_test_ssh_query": "scratch_test_ssh_query.js" | kind=code-symbol | source=scratch_test_ssh_query.js:L1 | neighbors=[cff486a feat(perks): add zero-lag /getp…, { NodeSSH }, path, testKey()]
 - "scratch_test_vps_decrypt": "scratch_test_vps_decrypt.js" | kind=code-symbol | source=scratch_test_vps_decrypt.js:L1 | neighbors=[9265454 feat(store): debounce reward re…, main(), { NodeSSH }, path]
 - "scratch_trigger_demo_article": "scratch_trigger_demo_article.js" | kind=code-symbol | source=scratch_trigger_demo_article.js:L1 | neighbors=[13fe33d chore: update bharatmc-docs and…, main(), { NodeSSH }, path]
 - "scripts_core_bm25_fit": ".fit()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/core.py:L302 | neighbors=[BM25, .tokenize(), _get_bm25(), Build BM25 index from documents]
@@ -54,9 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "service_coinflipmanager_coinflipmanager_finish": ".finish()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L155 | neighbors=[CoinFlipManager, .play(), .replace(), .saveActiveFlips()]
 - "service_coinflipmanager_coinflipmanager_play": ".play()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/service/CoinFlipManager.java:L311 | neighbors=[CoinFlipManager, .create(), .finish(), .reserveForJoin()]
 - "statefulredisconnection": "StatefulRedisConnection" | kind=code-symbol | neighbors=[RedisManager.java, RedisManager, SocialRedisManager.java, SocialRedisManager]
-- "tests_test_catalog_summary_line_endings_catalogsummarylineendingstest": "CatalogSummaryLineEndingsTest" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py:L38 | neighbors=[test_catalog_summary_line_endings.py, .test_committed_snapshot_matches_normal…, .test_crlf_checkout_produces_the_commit…, .test_digest_is_identical_for_lf_and_cr…]
-- "tests_test_core_data_quality_testaccessibilityguidance": "TestAccessibilityGuidance" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L57 | neighbors=[test_core_data_quality.py, .test_motion_recipes_offer_reduced_moti…, .test_native_and_web_target_sizes_remai…, .test_wcag_22_topics_have_explicit_rows…]
-- "tests_test_data_contracts_split_values": "split_values()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L30 | neighbors=[test_data_contracts.py, style_identities(), .test_every_product_and_reasoning_style…, .test_ids_aliases_status_and_parents_ar…]
 
 ## Instructions
 

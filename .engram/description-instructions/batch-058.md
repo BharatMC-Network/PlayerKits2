@@ -1,4 +1,4 @@
-# Node Description Batch 59 of 126
+# Node Description Batch 59 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,26 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "integrations_kitsyncmanager_kitsyncmanager_linkkit": ".linkKit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L64 | neighbors=[KitSyncManager, .saveLinks()]
+- "integrations_kitsyncmanager_kitsyncmanager_loadlinks": ".loadLinks()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L45 | neighbors=[KitSyncManager, .KitSyncManager()]
+- "integrations_kitsyncmanager_kitsyncmanager_refreshproducts": ".refreshProducts()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L254 | neighbors=[KitSyncManager, .fetchProducts()]
+- "integrations_kitsyncmanager_kitsyncmanager_removeslotoverride": ".removeSlotOverride()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L93 | neighbors=[KitSyncManager, .saveLinks()]
+- "integrations_kitsyncmanager_kitsyncmanager_setslotoverride": ".setSlotOverride()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L85 | neighbors=[KitSyncManager, .saveLinks()]
+- "integrations_kitsyncmanager_kitsyncmanager_unlinkkit": ".unlinkKit()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/integrations/KitSyncManager.java:L72 | neighbors=[KitSyncManager, .saveLinks()]
+- "internal_genericcallback_genericcallback": "GenericCallback" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/GenericCallback.java:L3 | neighbors=[GenericCallback.java, .onDone()]
+- "internal_simplecallback_simplecallback": "SimpleCallback" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/internal/SimpleCallback.java:L3 | neighbors=[SimpleCallback.java, .onDone()]
+- "inventory_kitinventory_kitinventory_addkititemonfirstemptyslot": ".addKitItemOnFirstEmptySlot()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L52 | neighbors=[KitInventory, .getSlots()]
+- "inventory_kitinventory_kitinventory_getslots": ".getSlots()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/inventory/KitInventory.java:L28 | neighbors=[KitInventory, .addKitItemOnFirstEmptySlot()]
+- "inventoryeditactionsmanager": "InventoryEditActionsManager" | kind=code-symbol | neighbors=[InventoryEditActionsEditManager, InventoryEditManager]
+- "inventoryrequirementsmanager": "InventoryRequirementsManager" | kind=code-symbol | neighbors=[InventoryManager, MiniMessageUtils.java]
+- "inventoryupdatetaskmanager": "InventoryUpdateTaskManager" | kind=code-symbol | neighbors=[PlayerKits2.java, PlayerKits2]
+- "item_kititem_kititem_getlore": ".getLore()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L95 | neighbors=[KitItem, .removeOffHandFromEditInventory()]
+- "item_kititem_kititem_setamount": ".setAmount()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L83 | neighbors=[KitItem, .clone()]
+- "item_kititem_kititem_setattributes": ".setAttributes()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L179 | neighbors=[KitItem, .clone()]
+- "item_kititem_kititem_setbannerdata": ".setBannerData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L211 | neighbors=[KitItem, .clone()]
+- "item_kititem_kititem_setbookdata": ".setBookData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L219 | neighbors=[KitItem, .clone()]
+- "item_kititem_kititem_setbookenchants": ".setBookEnchants()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L163 | neighbors=[KitItem, .clone()]
+- "item_kititem_kititem_setcandestroy": ".setCanDestroy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L187 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setcolor": ".setColor()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L139 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setcustommodelcomponentdata": ".setCustomModelComponentData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L235 | neighbors=[KitItem, .clone()]
 - "item_kititem_kititem_setcustommodeldata": ".setCustomModelData()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItem.java:L115 | neighbors=[KitItem, .clone()]
@@ -37,26 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "jobs_commandjobmanager_commandjobmanager_executeinstantcommandforplayer": ".executeInstantCommandForPlayer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L870 | neighbors=[CommandJobManager, .executeCommand()]
 - "jobs_commandjobmanager_commandjobmanager_extractvoteid": ".extractVoteId()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1219 | neighbors=[CommandJobManager, .buildSuccessMessageKey()]
 - "jobs_commandjobmanager_commandjobmanager_getonlineplayersdata": ".getOnlinePlayersData()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L940 | neighbors=[CommandJobManager, .fetchAndProcessJobs()]
-- "jobs_commandjobmanager_commandjobmanager_getqueuedjobscountforplayer": ".getQueuedJobsCountForPlayer()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1001 | neighbors=[CommandJobManager, .getJob()]
-- "jobs_commandjobmanager_commandjobmanager_processannouncementnotification": ".processAnnouncementNotification()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L1033 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
-- "jobs_commandjobmanager_commandjobmanager_processchangelognotification": ".processChangelogNotification()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L1109 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
-- "jobs_commandjobmanager_commandjobmanager_processmilestone": ".processMilestone()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L816 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
-- "jobs_commandjobmanager_commandjobmanager_processpackagereceived": ".processPackageReceived()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L836 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
-- "jobs_commandjobmanager_commandjobmanager_processserverevent": ".processServerEvent()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L799 | neighbors=[CommandJobManager, .processBroadcastAnnouncement()]
-- "jobs_commandjobmanager_commandjobmanager_routebroadcasttoallservers": ".routeBroadcastToAllServers()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L390 | neighbors=[CommandJobManager, .executeCommandOnServer()]
-- "jobs_commandjobmanager_commandjobmanager_safeparseint": ".safeParseInt()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1177 | neighbors=[CommandJobManager, .executeCommand()]
-- "jobs_commandjobmanager_commandjobmanager_sanitizecommand": ".sanitizeCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1118 | neighbors=[CommandJobManager, .executeCommand()]
-- "jobs_commandjobmanager_commandjobmanager_sanitizeplayername": ".sanitizePlayerName()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1145 | neighbors=[CommandJobManager, .executeCommand()]
-- "jobs_commandjobmanager_commandjobmanager_sendbroadcastmessagetoserver": ".sendBroadcastMessageToServer()" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L705 | neighbors=[CommandJobManager, .routeBroadcastToRegisteredServers()]
-- "jobs_commandjobmanager_commandjobmanager_shutdown": ".shutdown()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1189 | neighbors=[CommandJobManager, .getJob()]
-- "jobs_commandjobmanager_offlineplayerjob_getqueuedtime": ".getQueuedTime()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1026 | neighbors=[.cleanupOldOfflineJobs(), OfflinePlayerJob]
-- "jobs_commandjobmanager_offlineplayerjob_incrementretry": ".incrementRetry()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/CommandJobManager.java:L1028 | neighbors=[.onPlayerJoin(), OfflinePlayerJob]
-- "jobs_commandjobmanager_playerdata": "PlayerData" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/jobs/CommandJobManager.java:L927 | neighbors=[CommandJobManager.java, .PlayerData()]
-- "kitintegrationmanager": "KitIntegrationManager" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync]
-- "kitsconfigmanager": "KitsConfigManager" | kind=code-symbol | neighbors=[ConfigsManager, MigrationManager.java]
-- "lang_langmanager_langmanager_exportresource": ".exportResource()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L167 | neighbors=[LangManager, .load()]
-- "lang_langmanager_langmanager_flatten": ".flatten()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L151 | neighbors=[LangManager, .load()]
-- "lang_langmanager_langmanager_get": ".get()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L101 | neighbors=[LangManager, .leg()]
 
 ## Instructions
 

@@ -145,7 +145,10 @@ public class BharatLogin {
     // Global connection generation counter and per-connection tracking map
     private final java.util.concurrent.atomic.AtomicLong globalGeneration = new java.util.concurrent.atomic.AtomicLong(1);
     private final ConcurrentHashMap<UUID, ConnectionContext> connectionContexts = new ConcurrentHashMap<>();
-    private final ConcurrentHashMap<String, ConnectionContext> preloginContexts = new ConcurrentHashMap<>();
+    private final Cache<String, ConnectionContext> preloginContexts = Caffeine.newBuilder()
+            .expireAfterWrite(5, TimeUnit.MINUTES)
+            .maximumSize(50_000)
+            .build();
 
     public record ConnectionContext(String connId, long generation, String ip, UUID uuid, long connectTime) {}
 
@@ -163,6 +166,17 @@ public class BharatLogin {
 
     // Active session ownership heartbeat tasks: mapped by player UUID
     private final ConcurrentHashMap<UUID, HeartbeatState> ownerHeartbeatTasks = new ConcurrentHashMap<>();
+
+    /**
+     * Tracks the actual backend server each player is currently connected to, keyed by UUID.
+     * Updated on every ServerConnectedEvent (after filtering limbo/excluded servers).
+     * Cleared on disconnect. Used exclusively for grace-period creation so we never rely
+     * on the historical Redis "player:last_group" key when deciding what grace destination to save.
+     *
+     * Value format: canonical server group name (stripped trailing digits / hex).
+     * Null / absent entry = player is in limbo, lobby, or an excluded server.
+     */
+    private final ConcurrentHashMap<UUID, String> currentGameplayServer = new ConcurrentHashMap<>();
 
     public record HeartbeatState(
         String username,
@@ -1004,7 +1018,7 @@ public class BharatLogin {
         String ip = player.getRemoteAddress().getAddress().getHostAddress();
 
         // Retrieve or generate connection context
-        ConnectionContext preCtx = preloginContexts.remove(player.getUsername().toLowerCase());
+        ConnectionContext preCtx = preloginContexts.asMap().remove(player.getUsername().toLowerCase());
         String connId = preCtx != null ? preCtx.connId() : AuthUtils.generateConnectionId();
         long generation = preCtx != null ? preCtx.generation() : globalGeneration.incrementAndGet();
         ConnectionContext ctx = new ConnectionContext(connId, generation, ip, player.getUniqueId(), System.currentTimeMillis());
@@ -1199,15 +1213,73 @@ public class BharatLogin {
                 embeddedAuthServer.getCoordinator().cleanup(player);
             }
             if (redisManager != null) {
-                // Save grace period: remember last server so player can fast-reconnect
-                Map<String, Object> graceCfg = getMap(config, "grace-period");
-                boolean graceEnabled = graceCfg != null && (boolean) graceCfg.getOrDefault("enabled", true);
-                if (graceEnabled && (!wasInLimbo || wasWaiting)) {
-                    String lastServer = redisManager.withCommands(
-                            cmd -> cmd.get("player:last_group:" + player.getUniqueId()));
-                    if (lastServer != null) {
-                        long graceSecs = ((Number) graceCfg.getOrDefault("seconds", 120)).longValue();
-                        redisManager.saveGracePeriod(player.getUsername(), lastServer, graceSecs);
+                // ── Grace Period: fast-reconnect to actual disconnect server ──────────────────
+                //
+                // FIX (RoizPlayz bug): We MUST use the in-memory currentGameplayServer map,
+                // NOT the Redis "player:last_group:<uuid>" key.
+                //
+                // Rationale:
+                //   "player:last_group" is a historical Redis key that persists across
+                //   sessions and is updated on every ServerConnectedEvent — including lobby
+                //   transitions. Crucially it is never cleared when a player switches FROM
+                //   a gameplay server TO lobby. So at disconnect it reflects the most recent
+                //   server event but NOT the actual server the player was on when they quit:
+                //   if the player went Survival → Lobby → quit, "player:last_group" = "lobby"
+                //   but we want to create NO grace period (they left survival intentionally).
+                //
+                //   The currentGameplayServer map is maintained locally and cleared whenever
+                //   the player transitions to any excluded server (lobby, hub, auth, limbo).
+                //   It is therefore always accurate at disconnect time.
+                //
+                // Additionally: we only create a grace period if:
+                //   1. The player was not in auth-limbo at disconnect time.
+                //   2. The disconnect reason is NOT PRE_SERVER_JOIN (player never confirmed a backend).
+                //   3. The server is grace-eligible per config.
+                //
+                Map<String, Object> graceCfg = getGraceCfg();
+                boolean graceEnabled = (boolean) graceCfg.getOrDefault("enabled", true);
+
+                // Determine if this disconnect is worth grace-persisting:
+                // wasInLimbo — player was stuck in auth/limbo and never played
+                // wasWaiting — player was in the authenticated waiting room (not a gameplay server)
+                // neverJoinedBackend — Velocity's login status says PRE_SERVER_JOIN
+                boolean neverJoinedBackend = false;
+                try {
+                    var loginStatus = event.getLoginStatus();
+                    if (loginStatus == com.velocitypowered.api.event.connection.DisconnectEvent.LoginStatus.PRE_SERVER_JOIN) {
+                        neverJoinedBackend = true;
+                    }
+                } catch (Throwable ignored) {}
+
+                if (graceEnabled && !wasInLimbo && !neverJoinedBackend) {
+                    // Pull the actual gameplay server from the in-memory map.
+                    // This is null if the player never connected to a grace-eligible server
+                    // in this session (e.g. they were only ever in lobby / hub).
+                    String actualGameplayServer = currentGameplayServer.remove(player.getUniqueId());
+
+                    if (actualGameplayServer != null) {
+                        // Final eligibility guard — config may have changed at runtime
+                        if (isGraceEligibleServer(actualGameplayServer)) {
+                            long graceSecs = ((Number) graceCfg.getOrDefault("seconds", 120)).longValue();
+                            redisManager.saveGracePeriod(player.getUsername(), actualGameplayServer, graceSecs);
+                            debug("[GracePeriod] Saved grace='{}' for {} (conn={})", actualGameplayServer, username, connId);
+                        } else {
+                            // Server became excluded after they connected (config reload?) — do not persist.
+                            redisManager.clearGracePeriod(player.getUsername());
+                        }
+                    } else {
+                        // Player disconnected from lobby, hub, or any excluded server.
+                        // Clear any stale grace period key so a previous session's grace
+                        // cannot silently survive into the next reconnect.
+                        redisManager.clearGracePeriod(player.getUsername());
+                        debug("[GracePeriod] Cleared stale grace for {} (disconnected from non-gameplay server, conn={})", username, connId);
+                    }
+                } else {
+                    // Player was in limbo, never finished joining, or grace is disabled.
+                    // Always clear: a limbo-disconnect must never create a grace period.
+                    currentGameplayServer.remove(player.getUniqueId());
+                    if (graceEnabled) {
+                        redisManager.clearGracePeriod(player.getUsername());
                     }
                 }
 
@@ -1246,7 +1318,19 @@ public class BharatLogin {
                     if (loginStatus == com.velocitypowered.api.event.connection.DisconnectEvent.LoginStatus.CONFLICTING_LOGIN) {
                         reason = "Conflicting Login (Logged in elsewhere)";
                     } else if (loginStatus == com.velocitypowered.api.event.connection.DisconnectEvent.LoginStatus.PRE_SERVER_JOIN) {
-                        reason = "Abandoned in Auth/Limbo (Never Joined Server)";
+                        // PRE_SERVER_JOIN means the Velocity auth phase completed but the backend
+                        // TCP handshake was not fully confirmed before disconnect.  This can happen
+                        // even for players who *visually* connected to a server (RoizPlayz incident):
+                        // Velocity's PRE_SERVER_JOIN refers to the proxy ↔ backend handshake phase,
+                        // not whether a game session was established.  Distinguish by checking whether
+                        // the player was ever tracked in a real backend vs only in limbo.
+                        boolean hadGameplayServer = serverName != null && !serverName.equals("proxy_drop")
+                                && !serverName.equalsIgnoreCase(getLimboServerName());
+                        if (hadGameplayServer) {
+                            reason = "User Cancelled / Quit";
+                        } else {
+                            reason = "Abandoned in Auth/Limbo (Never Joined Server)";
+                        }
                     } else {
                         reason = "Abandoned in Auth/Limbo";
                     }
@@ -1294,6 +1378,11 @@ public class BharatLogin {
             // Call tracking listener update method to publish telemetry & churn
             if (playerTrackingListener != null) {
                 playerTrackingListener.sendPlayerUpdate(player, serverName, "disconnect", playerTrackingListener.getPlayerType(player), reason);
+            }
+
+            // Clean up player active routing from Redis if disconnected
+            if (redisManager != null && !redisManager.isClosed()) {
+                redisManager.removePlayerServer(player.getUsername(), player.getUniqueId());
             }
 
             // Trigger immediate analytics update to refresh network player count
@@ -1591,6 +1680,66 @@ public class BharatLogin {
     }
 
 
+    // ─────────────────────────────────────────────────────────────────────────────
+    // Grace-Period Server Tracking Helpers
+    // ─────────────────────────────────────────────────────────────────────────────
+
+    /**
+     * Returns the grace-period configuration map from config.yml, never null.
+     */
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> getGraceCfg() {
+        Map<String, Object> m = getMap(config, "grace-period");
+        return m != null ? m : Map.of();
+    }
+
+    /**
+     * Returns true if the given server name is a valid grace-period destination:
+     *  - grace-period.enabled is true
+     *  - server is NOT in excluded-servers (lobby, hub, auth, limbo, etc.)
+     *  - server IS in servers list (or the list is empty, meaning all non-excluded are allowed)
+     *
+     * This is the single authoritative eligibility gate used both when SAVING and when APPLYING
+     * a grace period, so the two paths can never disagree.
+     */
+    @SuppressWarnings("unchecked")
+    public boolean isGraceEligibleServer(String serverName) {
+        if (serverName == null || serverName.isBlank()) return false;
+        Map<String, Object> graceCfg = getGraceCfg();
+        if (!(boolean) graceCfg.getOrDefault("enabled", true)) return false;
+
+        List<String> excluded = (List<String>) graceCfg.getOrDefault("excluded-servers", List.of());
+        boolean isExcluded = excluded.stream()
+                .anyMatch(ex -> serverName.toLowerCase().startsWith(ex.toLowerCase()));
+        if (isExcluded) return false;
+
+        List<String> allowed = (List<String>) graceCfg.getOrDefault("servers", List.of());
+        return allowed.isEmpty() || allowed.stream()
+                .anyMatch(al -> serverName.toLowerCase().startsWith(al.toLowerCase()));
+    }
+
+    /**
+     * Updates the in-memory currentGameplayServer map on every backend server transition.
+     * If the server is NOT grace-eligible (lobby, hub, auth, limbo, etc.) the entry is cleared
+     * so disconnect never creates a grace period for excluded destinations.
+     *
+     * Called synchronously from onServerConnected — always on the event-dispatch thread,
+     * so there is no race with onPlayerDisconnect which also runs on Velocity's event thread.
+     */
+    private void updateCurrentGameplayServer(UUID uuid, String serverName) {
+        if (isGraceEligibleServer(serverName)) {
+            // Strip trailing digits / hex suffix for the canonical group name
+            // (matches what RedisManager.setPlayerServer does for player:last_group)
+            String group = serverName.replaceAll("([\\d\\-]+|[0-9a-f]{4,8})$", "");
+            if (group.isBlank()) group = serverName;
+            currentGameplayServer.put(uuid, group);
+        } else {
+            // Player moved to lobby / hub / excluded server — wipe the tracked gameplay server
+            // so we do not create a grace period for a destination they left earlier this session.
+            currentGameplayServer.remove(uuid);
+        }
+    }
+
     /**
      * Checks if the player has an active grace period and redirects them to their last server.
      * Called after confirming the player is authenticated (premium/bedrock/session valid).
@@ -1663,11 +1812,19 @@ public class BharatLogin {
             if (!isEmbeddedAuthEnabled()) {
                 startExternalLimboAuthPrompt(player);
             }
+            // Player is in limbo — clear any in-memory gameplay server so we never create
+            // a stale grace period if they disconnect while in limbo.
+            currentGameplayServer.remove(player.getUniqueId());
             return;
         }
 
         // 2. Player connected to real game server — cancel any active limbo timers
         cancelExternalLimboTimeout(player.getUniqueId());
+
+        // Track whether this server is an eligible grace-period destination.
+        // We update the in-memory map here (synchronously on the event thread) so that
+        // onPlayerDisconnect can read a reliable value without touching Redis.
+        updateCurrentGameplayServer(player.getUniqueId(), serverName);
 
         if (redisManager == null || redisManager.isClosed()) return;
 

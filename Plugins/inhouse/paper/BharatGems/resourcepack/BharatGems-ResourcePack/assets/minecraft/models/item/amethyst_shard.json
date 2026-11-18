@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/amethyst_shard"
+  },
+  "overrides": [
+    { "predicate": { "custom_model_data": 10001 }, "model": "bharatgems:item/speed_gem" },
+    { "predicate": { "custom_model_data": 10002 }, "model": "bharatgems:item/strength_gem" },
+    { "predicate": { "custom_model_data": 10003 }, "model": "bharatgems:item/fire_res_gem" },
+    { "predicate": { "custom_model_data": 10004 }, "model": "bharatgems:item/regeneration_gem" }
+  ]
+}

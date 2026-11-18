@@ -1,4 +1,4 @@
-# Node Description Batch 7 of 126
+# Node Description Batch 7 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -18,6 +18,7 @@ Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
 - "listeners_playerlistener": "PlayerListener.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/PlayerListener.java:L1 | neighbors=[InventoryManager, InventoryPlayer, Listener, PlayerListener, MessagesManager, Player]
+- "login_bharatlogin_bharatlogin_getmap": ".getMap()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2075 | neighbors=[BharatLogin, .applyGracePeriodIfEligible(), .doPreLogin(), .getAuthFallbackServers(), .getGraceCfg(), .isAuthFallbackEnabled()]
 - "managers_kititemmanager": "KitItemManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitItemManager.java:L1 | neighbors=[Color, FileConfiguration, ItemMeta, ItemStack, Kit, KitItemManager]
 - "messages_messagesender_messagesender": "MessageSender" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/messages/MessageSender.java:L8 | neighbors=[MessageSender.java, .broadcastMessage(), .broadcastMessages(), .getServerName(), .isPlayerOnline(), .sendActionBar()]
 - "messages_velocitymessagesender": "VelocityMessageSender.java" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/messages/VelocityMessageSender.java:L1 | neighbors=[LegacyComponentSerializer, MessageManager, VelocityMessageSender, MinecraftChannelIdentifier, Player, ProxyServer]
@@ -56,7 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "impl_logincommand": "LoginCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/LoginCommand.java:L1 | neighbors=[BaseAuthCommand, BharatLogin, LoginCommand, Player, 756b8cd docs: add comprehensive documen…, 101d30f Optimize reflection, fix concur…]
 - "item_kititembookdata_kititembookdata": "KitItemBookData" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemBookData.java:L6 | neighbors=[KitItemBookData.java, .clone(), .getAuthor(), .getGeneration(), .getPages(), .getTitle()]
 - "item_kititemcustommodelcomponentdata_kititemcustommodelcomponentdata": "KitItemCustomModelComponentData" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/item/KitItemCustomModelComponentData.java:L6 | neighbors=[KitItemCustomModelComponentData.java, .clone(), .getColors(), .getFlags(), .getFloats(), .getStrings()]
-- "listeners_playerjoinlistener": "PlayerJoinListener.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L1 | neighbors=[BharatSync, BMCCoinApiClient, CommandJobManager, JsonObject, Listener, PlayerJoinListener]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 49 of 126
+# Node Description Batch 49 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,28 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "ajneb97_maincommand_maincommand_give": ".give()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L222 | neighbors=[MainCommand, .onCommand()]
+- "ajneb97_maincommand_maincommand_help": ".help()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L107 | neighbors=[MainCommand, .onCommand()]
+- "ajneb97_maincommand_maincommand_migrate": ".migrate()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L129 | neighbors=[MainCommand, .onCommand()]
+- "ajneb97_maincommand_maincommand_preview": ".preview()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L263 | neighbors=[MainCommand, .onCommand()]
+- "ajneb97_maincommand_maincommand_reload": ".reload()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L146 | neighbors=[MainCommand, .onCommand()]
+- "ajneb97_maincommand_maincommand_reset": ".reset()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L159 | neighbors=[MainCommand, .onCommand()]
+- "ajneb97_maincommand_maincommand_verify": ".verify()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/MainCommand.java:L138 | neighbors=[MainCommand, .onCommand()]
+- "ajneb97_playerkits2_playerkits2_registercommands": ".registerCommands()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L96 | neighbors=[PlayerKits2, .onEnable()]
+- "ajneb97_playerkits2_playerkits2_registerevents": ".registerEvents()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L100 | neighbors=[PlayerKits2, .onEnable()]
+- "ajneb97_playerkits2_playerkits2_reloadplayerdatasavetask": ".reloadPlayerDataSaveTask()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L107 | neighbors=[PlayerKits2, .onEnable()]
+- "ajneb97_playerkits2_playerkits2_setprefix": ".setPrefix()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L115 | neighbors=[PlayerKits2, .onEnable()]
+- "ajneb97_playerkits2_playerkits2_setversion": ".setVersion()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L119 | neighbors=[PlayerKits2, .onEnable()]
+- "ajneb97_playerkits2_playerkits2_updatemessage": ".updateMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L221 | neighbors=[PlayerKits2, .onEnable()]
+- "annotate_guide": "annotate_guide.py" | kind=code-symbol | source=annotate_guide.py:L1 | neighbors=[draw_highlight_box(), 9265454 feat(store): debounce reward re…]
+- "antivpn_antivpnmanager_antivpnmanager_downloadcidrs": ".downloadCidrs()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L359 | neighbors=[AntiVpnManager, .fetchCloudflareRangesAsync()]
+- "antivpn_antivpnmanager_antivpnmanager_getmap": ".getMap()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L377 | neighbors=[AntiVpnManager, .load()]
+- "antivpn_antivpnmanager_antivpnmanager_isexempt": ".isExempt()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L198 | neighbors=[AntiVpnManager, .matches()]
+- "antivpn_antivpnmanager_antivpnmanager_isvpnorproxy": ".isVpnOrProxy()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L294 | neighbors=[AntiVpnManager, .isRegistrationVpnBlocked()]
+- "antivpn_antivpnmanager_antivpnmanager_reload": ".reload()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/antivpn/AntiVpnManager.java:L164 | neighbors=[AntiVpnManager, .load()]
+- "api_bharatloginproviderimpl_bharatloginproviderimpl_getofflineuuid": ".getOfflineUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L99 | neighbors=[BharatLoginProviderImpl, .getPlayerUUID()]
+- "api_bharatloginproviderimpl_bharatloginproviderimpl_getplayeruuid": ".getPlayerUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L119 | neighbors=[BharatLoginProviderImpl, .getOfflineUUID()]
+- "api_bharatloginproviderimpl_bharatloginproviderimpl_isauthenticated": ".isAuthenticated()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L19 | neighbors=[BharatLoginProviderImpl, .hasActiveSession()]
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_isonlinenetworkwide": ".isOnlineNetworkWide()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L124 | neighbors=[BharatLoginProviderImpl, .hasActiveSession()]
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_runredis": ".runRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L136 | neighbors=[BharatLoginProviderImpl, .withRedis()]
 - "api_bharatloginproviderimpl_bharatloginproviderimpl_withredis": ".withRedis()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/api/BharatLoginProviderImpl.java:L129 | neighbors=[BharatLoginProviderImpl, .runRedis()]
@@ -35,28 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "api_socialapiclient_socialapiclient_removefriend": ".removeFriend()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L184 | neighbors=[SocialApiClient, .delete()]
 - "api_socialapiclient_socialapiclient_resolveplayer": ".resolvePlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L323 | neighbors=[SocialApiClient, .get()]
 - "api_socialapiclient_socialapiclient_sendencryptedmessage": ".sendEncryptedMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L79 | neighbors=[SocialApiClient, .post()]
-- "api_socialapiclient_socialapiclient_sendfriendrequest": ".sendFriendRequest()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L156 | neighbors=[SocialApiClient, .post()]
-- "api_socialapiclient_socialapiclient_sendmail": ".sendMail()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L126 | neighbors=[SocialApiClient, .post()]
-- "api_socialapiclient_socialapiclient_sendreport": ".sendReport()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L270 | neighbors=[SocialApiClient, .post()]
-- "api_socialapiclient_socialapiclient_unblockplayer": ".unblockPlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L225 | neighbors=[SocialApiClient, .delete()]
-- "api_socialapiclient_socialapiclient_unlinkaccount": ".unlinkAccount()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L385 | neighbors=[SocialApiClient, .post()]
-- "api_socialapiclient_socialapiclient_updatestatus": ".updateStatus()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L256 | neighbors=[SocialApiClient, .post()]
-- "api_socialapiclient_socialapiclient_uploadpublickey": ".uploadPublicKey()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/api/SocialApiClient.java:L42 | neighbors=[SocialApiClient, .post()]
-- "argon2": "Argon2" | kind=code-symbol | neighbors=[AuthUtils.java, AuthUtils]
-- "assets_graceful_server_createhandler": "createHandler()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.ts:L11 | neighbors=[graceful-server.ts, main()]
-- "assets_graceful_server_main": "main()" | kind=code-symbol | source=.agents/skills/node/rules/assets/graceful-server.ts:L56 | neighbors=[graceful-server.ts, createHandler()]
-- "asyncsaver": "AsyncSaver" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync]
-- "authcommand": "AuthCommand" | kind=code-symbol | neighbors=[BharatLogin.java, BharatLogin]
-- "backendmessagesender": "BackendMessageSender" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync]
-- "bharatkeyall": "BharatKeyall" | kind=code-symbol | neighbors=[PlayerJoinListener.java, PlayerJoinListener]
-- "bharatloginprovider": "BharatLoginProvider" | kind=code-symbol | neighbors=[BharatLoginAPI, BharatLoginProviderImpl]
-- "bharatrtp": "BharatRTP" | kind=code-symbol | neighbors=[PlayerListener.java, PlayerListener]
-- "bossbar": "BossBar" | kind=code-symbol | neighbors=[TrackingService.java, TrackingService]
-- "bounty_bmcbountyplugin_bmcbountyplugin_registercommands": ".registerCommands()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L105 | neighbors=[BmcBountyPlugin, .onEnable()]
-- "bounty_bmcbountyplugin_bmcbountyplugin_registerlisteners": ".registerListeners()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L116 | neighbors=[BmcBountyPlugin, .onEnable()]
-- "bounty_bmcbountyplugin_bmcbountyplugin_registerplaceholderapi": ".registerPlaceholderApi()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/BmcBountyPlugin.java:L122 | neighbors=[BmcBountyPlugin, .onEnable()]
-- "broadcast_broadcastmanager_broadcastmanager_broadcastcachedevent": ".broadcastCachedEvent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L242 | neighbors=[BroadcastManager, .startAutoBroadcast()]
-- "broadcast_broadcastmanager_broadcastmanager_broadcastevent": ".broadcastEvent()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L211 | neighbors=[BroadcastManager, .saveEventsToFile()]
 
 ## Instructions
 

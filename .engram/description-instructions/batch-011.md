@@ -1,4 +1,4 @@
-# Node Description Batch 12 of 126
+# Node Description Batch 12 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "managers_ignoremanager_ignoremanager": "IgnoreManager" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/IgnoreManager.java:L11 | neighbors=[IgnoreManager.java, Cache, Logger, .addToCache(), .IgnoreManager(), .isBlocked()]
+- "managers_inventoryrequirementsmanager_inventoryrequirementsmanager": "InventoryRequirementsManager" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryRequirementsManager.java:L19 | neighbors=[InventoryRequirementsManager.java, InventoryManager, .configureRequirementsItem(), .InventoryRequirementsManager(), .replaceRequirementsMessageVariable(), .requirementsInventoryBuy()]
 - "managers_messagerouter_messagerouter_routeprivatemessage": ".routePrivateMessage()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L67 | neighbors=[MessageRouter, .createFallbackEncryption(), .isPurged(), .isRateLimited(), .sendActionBar(), .sendChat()]
 - "managers_playerdatamanager_playerdatamanager_getplayer": ".getPlayer()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/PlayerDataManager.java:L40 | neighbors=[PlayerDataManager, .addPlayer(), .manageJoin(), .manageLeave(), .resetKitForPlayer(), .setKitBought()]
 - "managers_redismanager": "RedisManager.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/managers/RedisManager.java:L1 | neighbors=[BharatSync, JedisPool, JedisPubSub, JsonObject, RedisManager, 756b8cd docs: add comprehensive documen…]
@@ -55,8 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "utils_otherutils_otherutils": "OtherUtils" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/OtherUtils.java:L12 | neighbors=[OtherUtils.java, .addRangeToList(), .getFireworkColorFromName(), .getTime(), .isLegacy(), .isNew()]
 - "utils_playerutils": "PlayerUtils.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/utils/PlayerUtils.java:L1 | neighbors=[ItemStack, Player, PlayerKits2, PlayerUtils, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
 - "velocity_votecommand_votecommand": "VoteCommand" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteCommand.java:L15 | neighbors=[VoteCommand.java, BharatMCVoteVelocity, SimpleCommand, .execute(), .hasPermission(), .suggest()]
-- "velocity_voteredismanager_voteredismanager": "VoteRedisManager" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L10 | neighbors=[VoteRedisManager.java, BharatMCVoteVelocity, Logger, .connect(), .isConnected(), .publishVote()]
-- "versions_nmsmanager": "NMSManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L1 | neighbors=[ItemMeta, ItemStack, NamespacedKey, PlayerKits2, ServerVersion, NMSManager]
 
 ## Instructions
 

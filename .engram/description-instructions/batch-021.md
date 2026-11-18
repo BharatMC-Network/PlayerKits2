@@ -1,4 +1,4 @@
-# Node Description Batch 22 of 126
+# Node Description Batch 22 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_design_system_stack_teststackflagwithdesignsystem": "TestStackFlagWithDesignSystem" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L30 | neighbors=[test_design_system_stack.py, .run_search(), .test_design_system_with_stack_succeeds…, .test_design_system_without_stack_stays…, .test_stack_search_alone_never_warns()]
+- "tests_test_relevance_evaluator_testmetricmath": "TestMetricMath" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py:L17 | neighbors=[test_relevance_evaluator.py, .test_ndcg_uses_graded_gain_and_handles…, .test_precision_counts_missing_ranks_as…, .test_reciprocal_rank_stops_at_k(), .test_result_grades_match_identity_subs…]
 - "tests_test_skill_script_paths": "test_skill_script_paths.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py:L1 | neighbors=[resolve(), shipped_invocations(), SkillScriptPathsTest, Every script invocation in the shipped …, 756b8cd docs: add comprehensive documen…]
 - "tests_test_text_layout_resilience_testtextlayoutdatacontracts": "TestTextLayoutDataContracts" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py:L68 | neighbors=[test_text_layout_resilience.py, .setUpClass(), .test_new_tailwind_rows_are_unique_curr…, .test_new_ux_rows_are_unique_sequential…, .test_refined_rows_are_context_sensitiv…]
 - "tests_test_web_stack_freshness_rows": "_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L31 | neighbors=[test_web_stack_freshness.py, .test_active_rows_use_the_verified_curr…, .test_high_impact_rows_use_official_sou…, .test_stale_apis_are_not_recommended_by…, .test_web_rows_have_explicit_freshness_…]
@@ -55,8 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "broadcast_broadcastmanager_broadcastmanager_startautobroadcast": ".startAutoBroadcast()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L166 | neighbors=[BroadcastManager, .BroadcastManager(), .reload(), .broadcastCachedEvent()]
 - "command_coinflipcommand_coinflipcommand_oncommand": ".onCommand()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/command/CoinFlipCommand.java:L32 | neighbors=[CoinFlipCommand, .handleCancel(), .handleCreate(), .parseAmount()]
 - "commandjob": "CommandJob" | kind=code-symbol | neighbors=[ApiClient.java, OfflinePlayerJob, OrderInfo, RedisSyncManager.java]
-- "commands_bmccommand_bmccommand_createplaceholders": ".createPlaceholders()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/commands/BMCCommand.java:L948 | neighbors=[BMCCommand, .handleGiveCoins(), .handleTakeCoins(), .notifyPlayerCoinChange()]
-- "commands_bmcvelocitycommand": "BMCVelocityCommand.java" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/commands/BMCVelocityCommand.java:L1 | neighbors=[BharatSyncVelocity, BMCVelocityCommand, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
 
 ## Instructions
 

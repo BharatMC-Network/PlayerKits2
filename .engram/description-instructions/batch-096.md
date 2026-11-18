@@ -1,4 +1,4 @@
-# Node Description Batch 97 of 126
+# Node Description Batch 97 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,25 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_dailymission_dailymission_setclaimed": ".setClaimed()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L39 | neighbors=[DailyMission]
+- "model_dailymission_dailymission_setprogress": ".setProgress()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/DailyMission.java:L31 | neighbors=[DailyMission]
+- "model_hunterstats_hunterstats_getbeststreak": ".getBestStreak()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L48 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getbiggestclaim": ".getBiggestClaim()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L64 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getearned": ".getEarned()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L56 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getkills": ".getKills()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L32 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getplayerid": ".getPlayerId()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L20 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getplayername": ".getPlayerName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L24 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getstreak": ".getStreak()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L40 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_getupdatedat": ".getUpdatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L72 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_hunterstats": ".HunterStats()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L15 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setbeststreak": ".setBestStreak()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L52 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setbiggestclaim": ".setBiggestClaim()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L68 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setearned": ".setEarned()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L60 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setkills": ".setKills()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L36 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setplayername": ".setPlayerName()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L28 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setstreak": ".setStreak()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L44 | neighbors=[HunterStats]
+- "model_hunterstats_hunterstats_setupdatedat": ".setUpdatedAt()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/model/HunterStats.java:L76 | neighbors=[HunterStats]
+- "model_kit_kit_getcustompermission": ".getCustomPermission()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L152 | neighbors=[Kit]
 - "model_kit_kit_getitems": ".getItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L64 | neighbors=[Kit]
 - "model_kit_kit_getname": ".getName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L39 | neighbors=[Kit]
 - "model_kit_kit_getrequirements": ".getRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L144 | neighbors=[Kit]
@@ -38,25 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_kit_kit_seterroractions": ".setErrorActions()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L124 | neighbors=[Kit]
 - "model_kit_kit_setitems": ".setItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L68 | neighbors=[Kit]
 - "model_kit_kit_setname": ".setName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L43 | neighbors=[Kit]
-- "model_kit_kit_setonetime": ".setOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L108 | neighbors=[Kit]
-- "model_kit_kit_setpermissionrequired": ".setPermissionRequired()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L60 | neighbors=[Kit]
-- "model_kit_kit_setrequirements": ".setRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L148 | neighbors=[Kit]
-- "model_kit_kit_setsaveoriginalitems": ".setSaveOriginalItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L164 | neighbors=[Kit]
-- "model_kitaction_kitaction_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L50 | neighbors=[KitAction]
-- "model_kitaction_kitaction_getaction": ".getAction()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L18 | neighbors=[KitAction]
-- "model_kitaction_kitaction_getdisplayitem": ".getDisplayItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L26 | neighbors=[KitAction]
-- "model_kitaction_kitaction_iscountasitem": ".isCountAsItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L42 | neighbors=[KitAction]
-- "model_kitaction_kitaction_isexecutebeforeitems": ".isExecuteBeforeItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L34 | neighbors=[KitAction]
-- "model_kitaction_kitaction_kitaction": ".KitAction()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L11 | neighbors=[KitAction]
-- "model_kitaction_kitaction_setaction": ".setAction()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L22 | neighbors=[KitAction]
-- "model_kitaction_kitaction_setcountasitem": ".setCountAsItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L46 | neighbors=[KitAction]
-- "model_kitaction_kitaction_setdisplayitem": ".setDisplayItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L30 | neighbors=[KitAction]
-- "model_kitaction_kitaction_setexecutebeforeitems": ".setExecuteBeforeItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L38 | neighbors=[KitAction]
-- "model_kitrequirements_kitrequirements_getactionsonbuy": ".getActionsOnBuy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L48 | neighbors=[KitRequirements]
-- "model_kitrequirements_kitrequirements_getextrarequirements": ".getExtraRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L64 | neighbors=[KitRequirements]
-- "model_kitrequirements_kitrequirements_getmessage": ".getMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L40 | neighbors=[KitRequirements]
-- "model_kitrequirements_kitrequirements_getprice": ".getPrice()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L56 | neighbors=[KitRequirements]
-- "model_kitrequirements_kitrequirements_isonetimerequirements": ".isOneTimeRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L31 | neighbors=[KitRequirements]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 16 of 126
+# Node Description Batch 16 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -54,9 +54,9 @@ one-sentence description — no prose, no markdown fences.
 - "listeners_donationwebhooklistener_donationwebhooklistener": "DonationWebhookListener" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/DonationWebhookListener.java:L13 | neighbors=[DonationWebhookListener.java, BharatSync, Listener, .DonationWebhookListener(), .onServerCommand(), .processDonationWebhook()]
 - "listeners_serverswitchlistener_serverswitchlistener": "ServerSwitchListener" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/sync/velocity/listeners/ServerSwitchListener.java:L14 | neighbors=[ServerSwitchListener.java, BharatSyncVelocity, CommandJobManager, .onPluginMessage(), .onServerPostConnect(), .ServerSwitchListener()]
 - "listeners_voteremindermanager_voteremindermanager": "VoteReminderManager" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/VoteReminderManager.java:L13 | neighbors=[VoteReminderManager.java, BharatSync, Listener, .onPlayerJoin(), .triggerReminder(), .VoteReminderManager()]
-- "login_bharatlogin_bharatlogin_doprelogin": ".doPreLogin()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L521 | neighbors=[BharatLogin, .checkAlreadyOnline(), .debug(), .fetchPremiumUUID(), .getMap(), .onPreLogin()]
-- "login_bharatlogin_bharatlogin_findinitialserver": ".findInitialServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1970 | neighbors=[BharatLogin, .findServer(), .getLimboServerName(), .isServerOnline(), .onKickedFromServer(), .onPlayerChooseInitialServer()]
-- "login_bharatlogin_bharatlogin_findserver": ".findServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1944 | neighbors=[BharatLogin, .applyGracePeriodIfEligible(), .findAuthFallbackServer(), .findInitialServer(), .getLimboServerName(), .isServerOnline()]
+- "login_bharatlogin_bharatlogin_doprelogin": ".doPreLogin()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L535 | neighbors=[BharatLogin, .checkAlreadyOnline(), .debug(), .fetchPremiumUUID(), .getMap(), .onPreLogin()]
+- "login_bharatlogin_bharatlogin_findinitialserver": ".findInitialServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2127 | neighbors=[BharatLogin, .findServer(), .getLimboServerName(), .isServerOnline(), .onKickedFromServer(), .onPlayerChooseInitialServer()]
+- "login_bharatlogin_bharatlogin_findserver": ".findServer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2101 | neighbors=[BharatLogin, .applyGracePeriodIfEligible(), .findAuthFallbackServer(), .findInitialServer(), .getLimboServerName(), .isServerOnline()]
 
 ## Instructions
 

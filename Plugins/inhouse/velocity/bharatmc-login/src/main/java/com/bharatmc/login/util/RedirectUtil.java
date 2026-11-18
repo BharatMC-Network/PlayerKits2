@@ -16,29 +16,17 @@ public class RedirectUtil {
 
         // 1. Check grace period reconnection first
         String graceServer = plugin.getRedisManager().getGracePeriodServer(player.getUsername());
-        if (graceServer != null) {
-            Map<String, Object> graceCfg = (Map<String, Object>) plugin.getConfig().get("grace-period");
-            boolean graceEnabled = graceCfg != null && (boolean) graceCfg.getOrDefault("enabled", true);
-            if (graceEnabled) {
-                List<String> excluded = (List<String>) graceCfg.getOrDefault("excluded-servers", List.of());
-                List<String> allowed = (List<String>) graceCfg.getOrDefault("servers", List.of());
-
-                boolean isExcluded = excluded.stream().anyMatch(ex -> graceServer.toLowerCase().startsWith(ex.toLowerCase()));
-                boolean isAllowed = allowed.isEmpty() || allowed.stream().anyMatch(al -> graceServer.toLowerCase().startsWith(al.toLowerCase()));
-
-                if (!isExcluded && isAllowed) {
-                    Optional<?> target = plugin.getServer().getServer(graceServer);
-                    if (target.isPresent() && plugin.isServerOnline((RegisteredServer) target.get())) {
-                        plugin.getRedisManager().clearGracePeriod(player.getUsername());
-                        RegisteredServer targetServer = (RegisteredServer) target.get();
-                        if (plugin.getEmbeddedAuthServer() != null && plugin.getEmbeddedAuthServer().getCoordinator() != null) {
-                            plugin.getEmbeddedAuthServer().getCoordinator().releaseAndRedirect(player, targetServer);
-                        } else {
-                            player.createConnectionRequest(targetServer).connect();
-                        }
-                        return;
-                    }
+        if (graceServer != null && plugin.isGraceEligibleServer(graceServer)) {
+            Optional<?> target = plugin.getServer().getServer(graceServer);
+            if (target.isPresent() && plugin.isServerOnline((RegisteredServer) target.get())) {
+                plugin.getRedisManager().clearGracePeriod(player.getUsername());
+                RegisteredServer targetServer = (RegisteredServer) target.get();
+                if (plugin.getEmbeddedAuthServer() != null && plugin.getEmbeddedAuthServer().getCoordinator() != null) {
+                    plugin.getEmbeddedAuthServer().getCoordinator().releaseAndRedirect(player, targetServer);
+                } else {
+                    player.createConnectionRequest(targetServer).connect();
                 }
+                return;
             }
         }
 

@@ -1,4 +1,4 @@
-# Node Description Batch 17 of 126
+# Node Description Batch 17 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,8 +17,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
-- "login_bharatlogin_bharatlogin_isserveronline": ".isServerOnline()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1932 | neighbors=[BharatLogin, .findAuthFallbackServer(), .findInitialServer(), .findServer(), .onKickedFromServer(), .onPlayerChooseInitialServer()]
-- "login_bharatlogin_bharatlogin_onproxyinitialize": ".onProxyInitialize()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L185 | neighbors=[BharatLogin, .getMap(), .getProxyId(), .isDebugEnabled(), .isEmbeddedAuthEnabled(), .loadConfig()]
+- "login_bharatlogin_bharatlogin_isserveronline": ".isServerOnline()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2089 | neighbors=[BharatLogin, .findAuthFallbackServer(), .findInitialServer(), .findServer(), .onKickedFromServer(), .onPlayerChooseInitialServer()]
+- "login_bharatlogin_bharatlogin_onproxyinitialize": ".onProxyInitialize()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L199 | neighbors=[BharatLogin, .getMap(), .getProxyId(), .isDebugEnabled(), .isEmbeddedAuthEnabled(), .loadConfig()]
 - "managers_dependencymanager": "DependencyManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/DependencyManager.java:L1 | neighbors=[Economy, DependencyManager, PlayerKits2, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…, bukkit]
 - "managers_ignoremanager": "IgnoreManager.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/IgnoreManager.java:L1 | neighbors=[Cache, Logger, IgnoreManager, SocialApiClient, 756b8cd docs: add comprehensive documen…, e77f6ba Permanent backup of BharatMC V5…]
 - "managers_kitsmanager_kitsmanager_givekit": ".giveKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L153 | neighbors=[KitsManager, .giveFirstJoinKit(), .executeAction(), .getKitByName(), .passPrice(), .sendKitActions()]

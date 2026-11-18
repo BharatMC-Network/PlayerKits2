@@ -19,6 +19,7 @@ public class PlayerTrackingListener {
 
     private final BharatLogin plugin;
     private static final DateTimeFormatter ISO_FORMATTER = DateTimeFormatter.ISO_OFFSET_DATE_TIME;
+    private final java.util.concurrent.ConcurrentHashMap<java.util.UUID, String> activeSessionIds = new java.util.concurrent.ConcurrentHashMap<>();
 
     public PlayerTrackingListener(BharatLogin plugin) {
         this.plugin = plugin;
@@ -78,7 +79,13 @@ public class PlayerTrackingListener {
                     if (loginStatus == DisconnectEvent.LoginStatus.CONFLICTING_LOGIN) {
                         reason = "Conflicting Login (Logged in elsewhere)";
                     } else if (loginStatus == DisconnectEvent.LoginStatus.PRE_SERVER_JOIN) {
-                        reason = "Abandoned in Auth/Limbo (Never Joined Server)";
+                        boolean hadGameplayServer = serverName != null && !serverName.equals("proxy_drop")
+                                && !serverName.equalsIgnoreCase(plugin.getLimboServerName());
+                        if (hadGameplayServer) {
+                            reason = "User Cancelled / Quit";
+                        } else {
+                            reason = "Abandoned in Auth/Limbo (Never Joined Server)";
+                        }
                     } else {
                         reason = "Abandoned in Auth/Limbo";
                     }
@@ -158,6 +165,16 @@ public class PlayerTrackingListener {
 
         final String username = player.getUsername();
         final String uuid = player.getUniqueId().toString();
+        final String rawIp = (player.getRemoteAddress() != null && player.getRemoteAddress().getAddress() != null)
+                ? player.getRemoteAddress().getAddress().getHostAddress()
+                : null;
+        final int protocolVersion = player.getProtocolVersion() != null ? player.getProtocolVersion().getProtocol() : 0;
+        final String clientVersion = (player.getProtocolVersion() != null && player.getProtocolVersion().getVersionIntroducedIn() != null)
+                ? player.getProtocolVersion().getVersionIntroducedIn()
+                : (player.getProtocolVersion() != null ? player.getProtocolVersion().getName() : "Unknown");
+        final String clientBrand = (player.getClientBrand() != null && !player.getClientBrand().isEmpty())
+                ? player.getClientBrand()
+                : "vanilla";
 
         if ("disconnect".equalsIgnoreCase(action)) {
             // Directive requirement: Log disconnect event immediately at INFO level for console visibility
@@ -181,17 +198,65 @@ public class PlayerTrackingListener {
                 }
 
                 // Generate timestamp using configured timezone
+                long nowEpochMs = System.currentTimeMillis();
                 String istTime = ZonedDateTime.now(zone).format(ISO_FORMATTER);
 
-                // Unique session ID: sha1(uuid + istTime) so each login gets its own session
-                String sessionId = generateSessionId(uuid, istTime);
+                // Unique, stable session ID: sess_<uuid>_<randomHex>
+                // Genuinely unique even during rapid reconnects within the same millisecond.
+                // Persistent across server switches for the lifetime of this connection on this proxy.
+                String sessionId;
+                if ("login".equalsIgnoreCase(action)) {
+                    sessionId = "sess_" + uuid.replace("-", "") + "_" + java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 12);
+                    activeSessionIds.put(player.getUniqueId(), sessionId);
+                    // Also persist in Redis so a newly restarted proxy instance or alternate proxy can recover it if needed
+                    if (plugin.getRedisManager() != null && !plugin.getRedisManager().isClosed()) {
+                        final String sId = sessionId;
+                        plugin.getRedisManager().execute(cmd -> {
+                            cmd.setex("player:session:" + uuid, 86400, sId);
+                        });
+                    }
+                } else if ("disconnect".equalsIgnoreCase(action)) {
+                    String existing = activeSessionIds.remove(player.getUniqueId());
+                    if (existing == null && plugin.getRedisManager() != null && !plugin.getRedisManager().isClosed()) {
+                        // Attempt fallback recovery from Redis in case proxy restarted while player was connected
+                        try {
+                            existing = plugin.getRedisManager().withCommands(cmd -> cmd.get("player:session:" + uuid));
+                        } catch (Exception ignored) {}
+                    }
+                    sessionId = existing != null ? existing : ("sess_" + uuid.replace("-", "") + "_" + java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 12));
+                    if (plugin.getRedisManager() != null && !plugin.getRedisManager().isClosed()) {
+                        plugin.getRedisManager().execute(cmd -> {
+                            cmd.del("player:session:" + uuid);
+                        });
+                    }
+                } else {
+                    // server_switch or other intermediate actions
+                    sessionId = activeSessionIds.computeIfAbsent(player.getUniqueId(), k -> {
+                        String recovered = null;
+                        if (plugin.getRedisManager() != null && !plugin.getRedisManager().isClosed()) {
+                            try {
+                                recovered = plugin.getRedisManager().withCommands(cmd -> cmd.get("player:session:" + uuid));
+                            } catch (Exception ignored) {}
+                        }
+                        if (recovered != null) return recovered;
+                        String fresh = "sess_" + uuid.replace("-", "") + "_" + java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 12);
+                        if (plugin.getRedisManager() != null && !plugin.getRedisManager().isClosed()) {
+                            final String fId = fresh;
+                            plugin.getRedisManager().execute(cmd -> cmd.setex("player:session:" + uuid, 86400, fId));
+                        }
+                        return fresh;
+                    });
+                }
+                String eventId = "evt_" + java.util.UUID.randomUUID().toString().replace("-", "");
 
                 // Strip trailing dynamic node IDs for canonical group
                 String canonicalServer = server != null ? server.replaceAll("([\\d\\-]+|[0-9a-f]{4,8})$", "") : "lobby";
                 if (canonicalServer == null || canonicalServer.isEmpty()) canonicalServer = server;
 
+                String eventType = "server_switch".equalsIgnoreCase(action) ? "SERVER_SWITCH" : ("disconnect".equalsIgnoreCase(action) ? "DISCONNECT" : "LOGIN");
+
                 // Debug log — proves to you exactly what is being sent and when
-                plugin.debug("[SessionDebug] {} | player={} | server={} (canonical={}) | prev={} | time={} | uuid={} | type={} | session={}",
+                plugin.debug("[SessionDebug] {} | player={} | server={} (canonical={}) | prev={} | time={} | uuid={} | type={} | session={} | eventId={}",
                     action.toUpperCase(),
                     username,
                     server,
@@ -200,30 +265,41 @@ public class PlayerTrackingListener {
                     istTime,
                     uuid,
                     playerType,
-                    sessionId
+                    sessionId,
+                    eventId
                 );
 
                 JsonObject json = new JsonObject();
-                // Both keys provided for backwards compatibility and direct RedisService handling
+                // Complete unified event contract adhering to Phase A2
+                json.addProperty("event_id", eventId);
+                json.addProperty("version", "v1");
+                json.addProperty("event_type", eventType);
                 json.addProperty("action", action);
-                json.addProperty("type", "server_switch".equalsIgnoreCase(action) ? "SERVER_SWITCH" : ("disconnect".equalsIgnoreCase(action) ? "DISCONNECT" : "LOGIN"));
+                json.addProperty("type", eventType);
+                json.addProperty("timestamp", nowEpochMs);
+                json.addProperty("proxy_id", plugin.getProxyId());
+                json.addProperty("session_id", sessionId);
+                json.addProperty("player_uuid", uuid);
+                json.addProperty("uuid", uuid);
                 json.addProperty("username", username);
                 json.addProperty("player", username);
                 json.addProperty("minecraft_username", username);
+                json.addProperty("ip_address", rawIp);
+                json.addProperty("player_type", playerType);
+                json.addProperty("protocol_version", protocolVersion);
+                json.addProperty("client_version", clientVersion);
+                json.addProperty("client_brand", clientBrand);
                 json.addProperty("server", server);
                 json.addProperty("server_name", server);
                 json.addProperty("canonical_server", canonicalServer);
                 if (previousServer != null) {
                     json.addProperty("previous_server", previousServer);
                 }
-                json.addProperty("uuid", uuid);
-                json.addProperty("player_type", playerType);
-                json.addProperty("event_time_ist", istTime);
-                json.addProperty("timestamp", System.currentTimeMillis());
-                json.addProperty("session_id", sessionId);
                 if (reason != null) {
+                    json.addProperty("disconnect_reason", reason);
                     json.addProperty("reason", reason);
                 }
+                json.addProperty("event_time_ist", istTime);
 
                 if (plugin.isShuttingDown()) return;
 
@@ -234,10 +310,29 @@ public class PlayerTrackingListener {
                         if ("disconnect".equalsIgnoreCase(action) && reason != null) {
                             cmd.hincrby("analytics:churn_reasons", reason, 1);
                         }
-                        // 2. Publish the Event so backend and sync modules know they joined/switched/left
+                        // 2. Publish to durable Redis Stream with safe bounded payload (trimming managed by consumer progress)
+                        try {
+                            java.util.Map<String, String> streamBody = new java.util.HashMap<>();
+                            streamBody.put("event_id", eventId);
+                            streamBody.put("version", "v1");
+                            streamBody.put("event_type", eventType);
+                            streamBody.put("timestamp", String.valueOf(nowEpochMs));
+                            streamBody.put("proxy_id", plugin.getProxyId());
+                            streamBody.put("session_id", sessionId);
+                            streamBody.put("player_uuid", uuid);
+                            streamBody.put("username", username);
+                            streamBody.put("payload", payloadStr);
+
+                            // Safe append without aggressive arbitrary trimming that could drop unacked messages
+                            cmd.xadd("bharatmc:stream:sessions:v1", streamBody);
+                        } catch (Throwable streamErr) {
+                            plugin.getLogger().warn("[PlayerTracking] Failed to write to stream bharatmc:stream:sessions:v1: " + streamErr.getMessage());
+                        }
+
+                        // 3. Publish the Event via Pub/Sub so backend and sync modules know they joined/switched/left (realtime notification)
                         cmd.publish("bharatmc:login:events", payloadStr);
                         cmd.publish("bharatsync:login:events", payloadStr);
-                        // 3. Fast high-priority channel for routing state
+                        // 4. Fast high-priority channel for routing state
                         if ("server_switch".equalsIgnoreCase(action) || "login".equalsIgnoreCase(action)) {
                             cmd.publish("bharatsync:routing_updates", payloadStr);
                         }

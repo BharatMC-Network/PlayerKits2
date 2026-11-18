@@ -1,4 +1,4 @@
-# Node Description Batch 98 of 126
+# Node Description Batch 98 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,25 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "model_kit_kit_setonetime": ".setOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L108 | neighbors=[Kit]
+- "model_kit_kit_setpermissionrequired": ".setPermissionRequired()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L60 | neighbors=[Kit]
+- "model_kit_kit_setrequirements": ".setRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L148 | neighbors=[Kit]
+- "model_kit_kit_setsaveoriginalitems": ".setSaveOriginalItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/Kit.java:L164 | neighbors=[Kit]
+- "model_kitaction_kitaction_clone": ".clone()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L50 | neighbors=[KitAction]
+- "model_kitaction_kitaction_getaction": ".getAction()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L18 | neighbors=[KitAction]
+- "model_kitaction_kitaction_getdisplayitem": ".getDisplayItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L26 | neighbors=[KitAction]
+- "model_kitaction_kitaction_iscountasitem": ".isCountAsItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L42 | neighbors=[KitAction]
+- "model_kitaction_kitaction_isexecutebeforeitems": ".isExecuteBeforeItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L34 | neighbors=[KitAction]
+- "model_kitaction_kitaction_kitaction": ".KitAction()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L11 | neighbors=[KitAction]
+- "model_kitaction_kitaction_setaction": ".setAction()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L22 | neighbors=[KitAction]
+- "model_kitaction_kitaction_setcountasitem": ".setCountAsItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L46 | neighbors=[KitAction]
+- "model_kitaction_kitaction_setdisplayitem": ".setDisplayItem()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L30 | neighbors=[KitAction]
+- "model_kitaction_kitaction_setexecutebeforeitems": ".setExecuteBeforeItems()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitAction.java:L38 | neighbors=[KitAction]
+- "model_kitrequirements_kitrequirements_getactionsonbuy": ".getActionsOnBuy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L48 | neighbors=[KitRequirements]
+- "model_kitrequirements_kitrequirements_getextrarequirements": ".getExtraRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L64 | neighbors=[KitRequirements]
+- "model_kitrequirements_kitrequirements_getmessage": ".getMessage()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L40 | neighbors=[KitRequirements]
+- "model_kitrequirements_kitrequirements_getprice": ".getPrice()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L56 | neighbors=[KitRequirements]
+- "model_kitrequirements_kitrequirements_isonetimerequirements": ".isOneTimeRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L31 | neighbors=[KitRequirements]
 - "model_kitrequirements_kitrequirements_kitrequirements": ".KitRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L14 | neighbors=[KitRequirements]
 - "model_kitrequirements_kitrequirements_setactionsonbuy": ".setActionsOnBuy()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L52 | neighbors=[KitRequirements]
 - "model_kitrequirements_kitrequirements_setextrarequirements": ".setExtraRequirements()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/KitRequirements.java:L68 | neighbors=[KitRequirements]
@@ -38,25 +57,6 @@ one-sentence description — no prose, no markdown fences.
 - "model_playerdatakit_playerdatakit_isonetime": ".isOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerDataKit.java:L33 | neighbors=[PlayerDataKit]
 - "model_playerdatakit_playerdatakit_playerdatakit": ".PlayerDataKit()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerDataKit.java:L10 | neighbors=[PlayerDataKit]
 - "model_playerdatakit_playerdatakit_setbought": ".setBought()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerDataKit.java:L45 | neighbors=[PlayerDataKit]
-- "model_playerdatakit_playerdatakit_setcooldown": ".setCooldown()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerDataKit.java:L29 | neighbors=[PlayerDataKit]
-- "model_playerdatakit_playerdatakit_setname": ".setName()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerDataKit.java:L21 | neighbors=[PlayerDataKit]
-- "model_playerdatakit_playerdatakit_setonetime": ".setOneTime()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/model/PlayerDataKit.java:L37 | neighbors=[PlayerDataKit]
-- "offlineplayerjob": "OfflinePlayerJob" | kind=code-symbol | neighbors=[CommandJobManager]
-- "patch_checkout_content": "content" | kind=code-symbol | source=patch_checkout.js:L3 | neighbors=[patch_checkout.js]
-- "patch_checkout_fs": "fs" | kind=code-symbol | source=patch_checkout.js:L1 | neighbors=[patch_checkout.js]
-- "patch_checkout_lines_catchorderidx": "catchOrderIdx" | kind=code-symbol | source=patch_checkout_lines.js:L27 | neighbors=[patch_checkout_lines.js]
-- "patch_checkout_lines_catchpayuidx": "catchPayUIdx" | kind=code-symbol | source=patch_checkout_lines.js:L32 | neighbors=[patch_checkout_lines.js]
-- "patch_checkout_lines_content": "content" | kind=code-symbol | source=patch_checkout_lines.js:L3 | neighbors=[patch_checkout_lines.js]
-- "patch_checkout_lines_effectidx": "effectIdx" | kind=code-symbol | source=patch_checkout_lines.js:L15 | neighbors=[patch_checkout_lines.js]
-- "patch_checkout_lines_fs": "fs" | kind=code-symbol | source=patch_checkout_lines.js:L1 | neighbors=[patch_checkout_lines.js]
-- "patch_checkout_lines_handleidx": "handleIdx" | kind=code-symbol | source=patch_checkout_lines.js:L21 | neighbors=[patch_checkout_lines.js]
-- "patch_checkout_lines_iscrlf": "isCRLF" | kind=code-symbol | source=patch_checkout_lines.js:L4 | neighbors=[patch_checkout_lines.js]
-- "patch_checkout_lines_lines": "lines" | kind=code-symbol | source=patch_checkout_lines.js:L6 | neighbors=[patch_checkout_lines.js]
-- "patch_checkout_lines_refidx": "refIdx" | kind=code-symbol | source=patch_checkout_lines.js:L9 | neighbors=[patch_checkout_lines.js]
-- "patch_checkout_wallet_ui_content": "content" | kind=code-symbol | source=patch_checkout_wallet_ui.js:L3 | neighbors=[patch_checkout_wallet_ui.js]
-- "patch_checkout_wallet_ui_discountspanidx": "discountSpanIdx" | kind=code-symbol | source=patch_checkout_wallet_ui.js:L10 | neighbors=[patch_checkout_wallet_ui.js]
-- "patch_checkout_wallet_ui_fs": "fs" | kind=code-symbol | source=patch_checkout_wallet_ui.js:L1 | neighbors=[patch_checkout_wallet_ui.js]
-- "patch_checkout_wallet_ui_iscrlf": "isCRLF" | kind=code-symbol | source=patch_checkout_wallet_ui.js:L4 | neighbors=[patch_checkout_wallet_ui.js]
 
 ## Instructions
 

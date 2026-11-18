@@ -1,4 +1,4 @@
-# Node Description Batch 68 of 126
+# Node Description Batch 68 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -12,11 +12,38 @@ describing what it is or does. Use only the provided context.
 For a code symbol (kind=code-symbol — a function, class, or constant),
 describe what the function/symbol does based on its name, source location
 and neighbors — e.g. "Resolves the configured ontology profile from graphify.yaml.".
+For an entity node (any other kind — e.g. a person, place, event, object),
+describe what the entity is and its role, grounded in its type, its
+relations (neighbors) and the provided citations/evidence — e.g.
+"Lady Carfax, a wealthy heiress who disappears en route to Lausanne.".
+Ground entity descriptions in the citations/evidence when present; do not
+speculate beyond the context, so a node with no supporting context may be
+left out of the reply.
 Write every description in English (en). Do not switch languages.
 No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "tests_test_core_data_quality_testchartstypographyandicons_test_icon_semantics_are_explicit_and_imports_are_concrete": ".test_icon_semantics_are_explicit_and_imports_are_concrete()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L158 | neighbors=[TestChartsTypographyAndIcons, read_rows()]
+- "tests_test_core_data_quality_testchartstypographyandicons_test_mutated_accessibility_and_import_contracts_fail": ".test_mutated_accessibility_and_import_contracts_fail()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L104 | neighbors=[TestChartsTypographyAndIcons, read_rows()]
+- "tests_test_core_data_quality_testchartstypographyandicons_test_named_fonts_match_google_import_css_import_and_tailwind_config": ".test_named_fonts_match_google_import_css_import_and_tailwind_config()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L142 | neighbors=[TestChartsTypographyAndIcons, read_rows()]
+- "tests_test_core_data_quality_testcurrentreactguidance": "TestCurrentReactGuidance" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L186 | neighbors=[test_core_data_quality.py, .test_effect_event_is_scoped_and_commun…]
+- "tests_test_core_data_quality_testcurrentreactguidance_test_effect_event_is_scoped_and_community_use_latest_is_removed": ".test_effect_event_is_scoped_and_community_use_latest_is_removed()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L187 | neighbors=[TestCurrentReactGuidance, read_rows()]
+- "tests_test_core_data_quality_testsemanticcolors_test_declared_text_and_ui_pairs_meet_role_thresholds": ".test_declared_text_and_ui_pairs_meet_role_thresholds()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L40 | neighbors=[TestSemanticColors, read_rows()]
+- "tests_test_core_data_quality_testsemanticcolors_test_destructive_tokens_are_not_success_green": ".test_destructive_tokens_are_not_success_green()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py:L48 | neighbors=[TestSemanticColors, read_rows()]
+- "tests_test_data_contracts_testlandingandstackcontract_test_landing_sections_use_one_delimiter": ".test_landing_sections_use_one_delimiter()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L262 | neighbors=[TestLandingAndStackContract, read_rows()]
+- "tests_test_data_contracts_testlandingandstackcontract_test_provenance_rejects_bad_shapes_enums_and_hosts_without_crashing": ".test_provenance_rejects_bad_shapes_enums_and_hosts_without_crashing()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L290 | neighbors=[TestLandingAndStackContract, read_rows()]
+- "tests_test_data_contracts_testreasoningcontract_test_decision_rules_use_closed_array_grammar": ".test_decision_rules_use_closed_array_grammar()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L101 | neighbors=[TestReasoningContract, read_rows()]
+- "tests_test_data_contracts_testreasoningcontract_test_every_exact_product_label_resolves_to_itself": ".test_every_exact_product_label_resolves_to_itself()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L231 | neighbors=[TestReasoningContract, read_rows()]
+- "tests_test_data_contracts_testreasoningcontract_test_every_known_product_generates_a_traceable_landing_pattern": ".test_every_known_product_generates_a_traceable_landing_pattern()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L153 | neighbors=[TestReasoningContract, read_rows()]
+- "tests_test_data_contracts_testreasoningcontract_test_generator_matches_reasoning_exactly_and_defaults_only_for_unknown": ".test_generator_matches_reasoning_exactly_and_defaults_only_for_unknown()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L133 | neighbors=[TestReasoningContract, read_rows()]
+- "tests_test_data_contracts_testreasoningcontract_test_known_product_sets_match_exactly": ".test_known_product_sets_match_exactly()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L88 | neighbors=[TestReasoningContract, read_rows()]
+- "tests_test_data_contracts_testreasoningcontract_test_reasoning_patterns_reference_landing_identities": ".test_reasoning_patterns_reference_landing_identities()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L142 | neighbors=[TestReasoningContract, read_rows()]
+- "tests_test_data_contracts_testreasoningcontract_test_representative_new_products_generate_traceable_sources": ".test_representative_new_products_generate_traceable_sources()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L161 | neighbors=[TestReasoningContract, read_rows()]
+- "tests_test_data_contracts_teststyleidentitycontract_setup": ".setUp()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L42 | neighbors=[TestStyleIdentityContract, read_rows()]
+- "tests_test_data_contracts_teststyleidentitycontract_test_ids_aliases_status_and_parents_are_unambiguous": ".test_ids_aliases_status_and_parents_are_unambiguous()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py:L45 | neighbors=[TestStyleIdentityContract, split_values()]
+- "tests_test_design_system_mode_rationale_145": "The exact reproduction from issue #428." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L145 | neighbors=[DesignSystemGenerator, TestEndToEndCoherence]
+- "tests_test_design_system_mode_rationale_195": "A light result that avoids dark mode must not also call dark \"supported\"." | kind=entity | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py:L195 | neighbors=[DesignSystemGenerator, TestLightResultOutputCoherence]
 - "tests_test_design_system_stack": "test_design_system_stack.py" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L1 | neighbors=[TestStackFlagWithDesignSystem, 756b8cd docs: add comprehensive documen…]
 - "tests_test_design_system_stack_teststackflagwithdesignsystem_test_design_system_with_stack_succeeds_and_says_stack_is_ignored": ".test_design_system_with_stack_succeeds_and_says_stack_is_ignored()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L43 | neighbors=[TestStackFlagWithDesignSystem, .run_search()]
 - "tests_test_design_system_stack_teststackflagwithdesignsystem_test_design_system_without_stack_stays_quiet": ".test_design_system_without_stack_stays_quiet()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py:L49 | neighbors=[TestStackFlagWithDesignSystem, .run_search()]
@@ -37,26 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "tests_test_web_stack_freshness_testwebstackfreshness_test_stale_apis_are_not_recommended_by_active_rows": ".test_stale_apis_are_not_recommended_by_active_rows()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L145 | neighbors=[TestWebStackFreshness, _rows()]
 - "tests_test_web_stack_freshness_testwebstackfreshness_test_web_rows_have_explicit_freshness_metadata": ".test_web_rows_have_explicit_freshness_metadata()" | kind=code-symbol | source=.agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py:L38 | neighbors=[TestWebStackFreshness, _rows()]
 - "threadmanager": "ThreadManager" | kind=code-symbol | neighbors=[BharatSync.java, BharatSync]
-- "trackingservice": "TrackingService" | kind=code-symbol | neighbors=[BmcBountyPlugin.java, BmcBountyPlugin]
-- "util_asyncsaver_asyncsaver_flushall": ".flushAll()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L39 | neighbors=[AsyncSaver, .saveNow()]
-- "util_asyncsaver_asyncsaver_schedulesave": ".scheduleSave()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/AsyncSaver.java:L31 | neighbors=[AsyncSaver, .schedule()]
-- "util_authutils_authutils_getfloodgateplayer": ".getFloodgatePlayer()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L149 | neighbors=[AuthUtils, .isFloodgateConnection()]
-- "util_authutils_authutils_hashpassword": ".hashPassword()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L76 | neighbors=[AuthUtils, .hashPasswordAsync()]
-- "util_authutils_authutils_hashpasswordasync": ".hashPasswordAsync()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L35 | neighbors=[AuthUtils, .hashPassword()]
-- "util_authutils_authutils_isfloodgateuuid": ".isFloodgateUuid()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L275 | neighbors=[AuthUtils, .isFloodgateId()]
-- "util_authutils_authutils_sha256": ".sha256()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L121 | neighbors=[AuthUtils, .verifyJPremiumSHA256()]
-- "util_authutils_authutils_verifypasswordasync": ".verifyPasswordAsync()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/util/AuthUtils.java:L39 | neighbors=[AuthUtils, .verifyPassword()]
-- "util_debuglogger_debuglogger_apirequest": ".apiRequest()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L76 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_apiresponse": ".apiResponse()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L88 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_cache": ".cache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L461 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_config": ".config()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L470 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_database": ".database()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L443 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_lifecycle": ".lifecycle()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L477 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_loganalytics": ".logAnalytics()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L262 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_logbusiness": ".logBusiness()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L250 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_logcache": ".logCache()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L170 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_logcommand": ".logCommand()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L206 | neighbors=[DebugLogger, .info()]
-- "util_debuglogger_debuglogger_logconfig": ".logConfig()" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/util/DebugLogger.java:L276 | neighbors=[DebugLogger, .info()]
 
 ## Instructions
 

@@ -1,4 +1,4 @@
-# Node Description Batch 9 of 126
+# Node Description Batch 9 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -17,6 +17,7 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "gui_guimanager_guimanager_sound": ".sound()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L368 | neighbors=[GuiManager, .handleClick(), .openAdmin(), .openBounties(), .openHistory(), .openHunters()]
 - "guimanager": "GuiManager" | kind=code-symbol | neighbors=[BmcBountyPlugin.java, BmcBountyPlugin, CoinFlipPlugin.java, CoinFlipPlugin, BountyCommand.java, BountyCommand]
 - "hooks_bharatcorehook": "BharatCoreHook.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/hooks/BharatCoreHook.java:L1 | neighbors=[BharatSync, BharatCoreHook, ItemStack, Method, Player, Plugin]
 - "http_bmccoinapiclient": "BMCCoinApiClient.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/http/BMCCoinApiClient.java:L1 | neighbors=[ApiException, ConfigManager, Gson, BMCCoinApiClient, HttpClient, JsonObject]
@@ -25,7 +26,7 @@ one-sentence description — no prose, no markdown fences.
 - "jobs_orderinfo_orderinfo": "OrderInfo" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/jobs/OrderInfo.java:L10 | neighbors=[OrderInfo.java, CommandJob, .getAmount(), .getCommands(), .getItemsDisplay(), .getOrderId()]
 - "listeners_inventoryeditlistener": "InventoryEditListener.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/listeners/InventoryEditListener.java:L1 | neighbors=[InventoryEditManager, InventoryPlayer, Listener, InventoryEditListener, Player, PlayerKits2]
 - "listeners_playerjoinlistener_playerjoinlistener": "PlayerJoinListener" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/listeners/PlayerJoinListener.java:L22 | neighbors=[PlayerJoinListener.java, BharatSync, BMCCoinApiClient, CommandJobManager, Listener, .isApiCallAllowed()]
-- "login_bharatlogin_bharatlogin_getlimboservername": ".getLimboServerName()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1996 | neighbors=[BharatLogin, .captureToLimbo(), .findInitialServer(), .findServer(), .isPlayerInLimbo(), .onKickedFromServer()]
+- "login_bharatlogin_bharatlogin_onplayerdisconnect": ".onPlayerDisconnect()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L1159 | neighbors=[BharatLogin, .cancelExternalLimboTimeout(), .debug(), .getGraceCfg(), .getLimboServerName(), .getPlayer()]
 - "managers_inventoryrequirementsmanager": "InventoryRequirementsManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/InventoryRequirementsManager.java:L1 | neighbors=[InventoryPlayer, ItemMeta, ItemStack, Kit, KitRequirements, InventoryRequirementsManager]
 - "managers_migrationmanager": "MigrationManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/MigrationManager.java:L1 | neighbors=[KitItem, KitItemSkullData, KitsConfigManager, MigrationManager, PlayerKits2, PlayersConfigManager]
 - "managers_playercachemanager": "PlayerCacheManager.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/PlayerCacheManager.java:L1 | neighbors=[cff486a feat(perks): add zero-lag /getp…, efb57cb feat(social): tier-prioritized …, BharatMCSocial, Logger, PlayerCacheManager, Player]
@@ -53,10 +54,9 @@ one-sentence description — no prose, no markdown fences.
 - "broadcast_broadcastmanager": "BroadcastManager.java" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/broadcast/BroadcastManager.java:L1 | neighbors=[BharatSync, BroadcastManager, CachedEvent, FileConfiguration, MiniMessage, WrappedTask]
 - "chatcolor": "ChatColor" | kind=code-symbol | neighbors=[StaffProofCommand.java, PluginConfig.java, InventoryEditListener.java, MessagesManager.java, PinataConfigManager.java, PinataManager.java]
 - "cluster_clustercoordinator": "ClusterCoordinator.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/cluster/ClusterCoordinator.java:L1 | neighbors=[BharatLogin, ClusterCoordinator, JsonObject, LegacyComponentSerializer, Logger, Player]
-- "command_authcommand_authcommand_resolveuuid": ".resolveUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L1125 | neighbors=[AuthCommand, .handle2FAOff(), .handleAlts(), .handleForceAccountType(), .handleForceBlacklist(), .handleForceChangePassword()]
+- "command_authcommand_authcommand_resolveuuid": ".resolveUUID()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/AuthCommand.java:L1146 | neighbors=[AuthCommand, .handle2FAOff(), .handleAlts(), .handleForceAccountType(), .handleForceBlacklist(), .handleForceChangePassword()]
 - "command_baseauthcommand": "BaseAuthCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/BaseAuthCommand.java:L1 | neighbors=[BharatLogin, BaseAuthCommand, Player, SimpleCommand, 756b8cd docs: add comprehensive documen…, 8020bf4 feat(core): implement vanish pr…]
 - "commands_friendcommand_friendcommand_execute": ".execute()" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/FriendCommand.java:L26 | neighbors=[FriendCommand, .handleAccept(), .handleAdd(), .handleDeny(), .handleList(), .handleOnline()]
-- "commands_linkcommand": "LinkCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/commands/LinkCommand.java:L1 | neighbors=[BharatMCSocial, LinkCommand, Player, SimpleCommand, 9265454 feat(store): debounce reward re…, cfd4cbc chore(BharatMC V5.0): automated…]
 
 ## Instructions
 

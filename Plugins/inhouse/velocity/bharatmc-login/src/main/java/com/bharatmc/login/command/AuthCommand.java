@@ -290,7 +290,9 @@ public class AuthCommand implements SimpleCommand {
                 handleAlts(invocation, targetName);
                 break;
             case "forcehistory":
-                handleForceHistory(invocation, targetName);
+            case "iphistory":
+            case "seenips":
+                handleForceHistory(invocation, targetName, args);
                 break;
             case "forcekick":
                 handleForceKick(invocation, targetName, args);
@@ -730,40 +732,59 @@ public class AuthCommand implements SimpleCommand {
         });
     }
 
-    private void handleForceHistory(Invocation invocation, String targetName) {
-        java.util.List<java.util.Map<String, Object>> accountHistory = plugin.getDatabaseManager().getAccountHistory(targetName);
-        if (accountHistory.isEmpty()) {
-            invocation.source().sendMessage(AuthUtils.color("§cNo history found for player: " + targetName));
-            return;
+    private void handleForceHistory(Invocation invocation, String targetName, String[] args) {
+        int page = 1;
+        if (args.length > 1) {
+            try {
+                page = Math.max(1, Integer.parseInt(args[1]));
+            } catch (NumberFormatException ignored) {}
         }
+        final int targetPage = page;
+        final int pageSize = 8;
+        final int offset = (targetPage - 1) * pageSize;
 
-        java.util.List<java.util.Map<String, Object>> ipHistory = plugin.getDatabaseManager().getIpHistory(targetName);
+        plugin.getServer().getScheduler().buildTask(plugin, () -> {
+            int totalRecords = plugin.getDatabaseManager().getIpHistoryCount(targetName);
+            if (totalRecords == 0) {
+                invocation.source().sendMessage(AuthUtils.color("&cNo IP history found for player: " + targetName));
+                return;
+            }
 
-        invocation.source().sendMessage(AuthUtils.color("§8[§c!§8] §c§lAccount History for §f" + targetName));
-        
-        for (java.util.Map<String, Object> acc : accountHistory) {
-            int id = (int) acc.get("id");
-            String status = (String) acc.get("status");
-            String registered = acc.get("created_at") != null ? acc.get("created_at").toString() : "Unknown";
-            String unregistered = acc.get("updated_at") != null ? acc.get("updated_at").toString() : "N/A";
-            
-            String color = "deleted".equalsIgnoreCase(status) ? "§c" : "§a";
-            invocation.source().sendMessage(AuthUtils.color("§8[§e#" + id + "§8] " + color + "Status: " + status + " §7| Reg: §f" + registered + " §7| Unreg: §f" + unregistered));
-            
-            boolean hasIps = false;
-            for (java.util.Map<String, Object> ipRec : ipHistory) {
-                if ((int) ipRec.get("user_id") == id) {
-                    hasIps = true;
-                    String ip = (String) ipRec.get("ip_address");
-                    String firstSeen = ipRec.get("first_seen") != null ? ipRec.get("first_seen").toString() : "Unknown";
-                    String lastSeen = ipRec.get("last_seen") != null ? ipRec.get("last_seen").toString() : "Unknown";
-                    invocation.source().sendMessage(AuthUtils.color("  §8└─ §b" + ip + " §7(First: " + firstSeen + " | Last: " + lastSeen + ")"));
-                }
+            int totalPages = (int) Math.ceil((double) totalRecords / pageSize);
+            int safePage = Math.min(targetPage, totalPages);
+            int safeOffset = (safePage - 1) * pageSize;
+
+            java.util.List<java.util.Map<String, Object>> ipHistory = plugin.getDatabaseManager().getIpHistoryPaginated(targetName, pageSize, safeOffset);
+
+            invocation.source().sendMessage(AuthUtils.color("&8&m────────────────────────────────────────────────────"));
+            invocation.source().sendMessage(AuthUtils.color("&b&l  BHARATMC IP INTELLIGENCE &8| &f" + targetName));
+            invocation.source().sendMessage(AuthUtils.color("&7  Page &e" + safePage + "&7 of &e" + totalPages + " &8(&f" + totalRecords + " total records&8)"));
+            invocation.source().sendMessage(AuthUtils.color("&8&m────────────────────────────────────────────────────"));
+
+            boolean canViewFullIp = invocation.source().hasPermission("bharatmc.admin.ip.view");
+
+            for (java.util.Map<String, Object> rec : ipHistory) {
+                String ip = (String) rec.get("ip_address");
+                String masked = (String) rec.get("masked_ip");
+                String displayIp = canViewFullIp ? ip : (masked != null ? masked : AuthUtils.getMaskedIP(ip));
+                String lastSeen = rec.get("last_seen") != null ? rec.get("last_seen").toString() : "Unknown";
+                String firstSeen = rec.get("first_seen") != null ? rec.get("first_seen").toString() : "Unknown";
+
+                invocation.source().sendMessage(AuthUtils.color(" &8• &b" + displayIp + " &8| &7Last: &e" + lastSeen + " &8(First: " + firstSeen + ")"));
             }
-            if (!hasIps) {
-                invocation.source().sendMessage(AuthUtils.color("  §8└─ §cNo IPs recorded."));
+
+            invocation.source().sendMessage(AuthUtils.color("&8&m────────────────────────────────────────────────────"));
+            StringBuilder footer = new StringBuilder();
+            if (safePage > 1) {
+                footer.append("&a[/forcehistory ").append(targetName).append(" ").append(safePage - 1).append("] ");
             }
-        }
+            footer.append("&ePage ").append(safePage).append("/").append(totalPages);
+            if (safePage < totalPages) {
+                footer.append(" &a[/forcehistory ").append(targetName).append(" ").append(safePage + 1).append("]");
+            }
+            invocation.source().sendMessage(AuthUtils.color(footer.toString()));
+            invocation.source().sendMessage(AuthUtils.color("&8&m────────────────────────────────────────────────────"));
+        }).schedule();
     }
 
     private void handleForceKick(Invocation invocation, String targetName, String[] args) {

@@ -1,4 +1,4 @@
-# Node Description Batch 13 of 126
+# Node Description Batch 13 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -24,6 +24,8 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "velocity_voteredismanager_voteredismanager": "VoteRedisManager" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCVoteVelocity/src/main/java/net/bharatmc/vote/velocity/VoteRedisManager.java:L10 | neighbors=[VoteRedisManager.java, BharatMCVoteVelocity, Logger, .connect(), .isConnected(), .publishVote()]
+- "versions_nmsmanager": "NMSManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/versions/NMSManager.java:L1 | neighbors=[ItemMeta, ItemStack, NamespacedKey, PlayerKits2, ServerVersion, NMSManager]
 - "yamlconfiguration": "YamlConfiguration" | kind=code-symbol | neighbors=[BroadcastManager.java, ConfigManager.java, Metrics.java, KitSyncManager.java, MigrationManager.java, CommonConfig.java]
 - "ajneb97_playerkits2_playerkits2_onenable": ".onEnable()" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/PlayerKits2.java:L46 | neighbors=[PlayerKits2, .registerCommands(), .registerEvents(), .reloadPlayerDataSaveTask(), .setPrefix(), .setVersion()]
 - "api_transactionresult_transactionresult": "TransactionResult" | kind=code-symbol | source=Plugins/archived/BharatSync/src/main/java/net/bharatmc/sync/api/TransactionResult.java:L8 | neighbors=[TransactionResult.java, .getAmount(), .getMessage(), .getNewBalance(), .getTransactionId(), .isSuccess()]
@@ -62,8 +64,6 @@ one-sentence description — no prose, no markdown fences.
 - "gui_guimanager_guimanager_openconfirm": ".openConfirm()" | kind=code-symbol | source=Plugins/archived/coinFlip/coinFlip/src/main/java/com/example/coinflip/gui/GuiManager.java:L83 | neighbors=[GuiManager, .coinFlipItem(), .fill(), .namedItem(), .replace(), .safeSet()]
 - "gui_guimanager_guimanager_opensearch": ".openSearch()" | kind=code-symbol | source=Plugins/thirdparty/Bounty Plugin/src/main/java/com/sryel/bharatcore/bounty/gui/GuiManager.java:L104 | neighbors=[GuiManager, .decorate(), .formatTime(), .openBedrockSearch(), .sound(), .value()]
 - "http_enhancedapiclient_enhancedapiclient": "EnhancedApiClient" | kind=code-symbol | source=Plugins/archived/BharatSyncVelocity/src/main/java/net/bharatmc/store/common/http/EnhancedApiClient.java:L18 | neighbors=[EnhancedApiClient.java, Gson, .EnhancedApiClient(), .sendHeartbeat(), .sendStatusReport(), .testConnection()]
-- "impl_crackedcommand": "CrackedCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/CrackedCommand.java:L1 | neighbors=[BaseAuthCommand, BharatLogin, CrackedCommand, Player, 756b8cd docs: add comprehensive documen…, 85d4ed9 Add Data Import/Export feature]
-- "impl_premiumcommand": "PremiumCommand.java" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/command/impl/PremiumCommand.java:L1 | neighbors=[BaseAuthCommand, BharatLogin, PremiumCommand, Player, 756b8cd docs: add comprehensive documen…, 85d4ed9 Add Data Import/Export feature]
 
 ## Instructions
 

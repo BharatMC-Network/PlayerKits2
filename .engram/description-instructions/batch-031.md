@@ -1,4 +1,4 @@
-# Node Description Batch 32 of 126
+# Node Description Batch 32 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -23,6 +23,11 @@ No marketing language.
 Respond ONLY with a JSON object mapping each node id (as a string) to its
 one-sentence description — no prose, no markdown fences.
 
+- "commit:repo:github.com/brdshado/BharatMC@0d280e48d51417306579d57fd1b0ecd5ff960141": "0d280e4 chore(submodule): bump Bharat-core with interactive /showitem, /showinv…" | kind=Commit | source=git | neighbors=[BharatMC, 0454170 chore(submodule): update Bharat…, 4a2c580 chore(submodule): update bmc po…] | lang=en
+- "commit:repo:github.com/brdshado/BharatMC@0d9e0222af63adcf51f8ef5549e477dd0b949949": "0d9e022 fix(payment-status): update bmc submodule with polling and aligned fail…" | kind=Commit | source=git | neighbors=[BharatMC, 3fa6ff1 feat(admin): update bmc with re…, c103a89 chore(BharatMC V5.0): automated…] | lang=en
+- "commit:repo:github.com/brdshado/BharatMC@0e3294816c08c1669f8a2f21d8f1aef105064694": "0e32948 revert: remove SchedulerUtil BCTask shim (not needed)" | kind=Commit | source=git | neighbors=[BharatMC, b3ebde2 fix: team getBaseLimit uses cor…, 4456bcf fix: add SchedulerUtil.BCTask n…] | lang=en
+- "commit:repo:github.com/brdshado/BharatMC@0e4edadd1a8dc454e1727f89a45445b2c9516287": "0e4edad chore(submodule): update bmc with simplified PayU topup and quick links" | kind=Commit | source=git | neighbors=[BharatMC, b4562a8 chore(submodule): update bmc wi…, 58d687f chore(submodule): update bmc wi…] | lang=en
+- "commit:repo:github.com/brdshado/BharatMC@0ec74bf5b37840e130f4e3c553898acd385c7213": "0ec74bf chore(submodule): update bmc pointer with ultra-fast OG generator" | kind=Commit | source=git | neighbors=[BharatMC, 4c2a7e8 chore(submodule): update bmc po…, 61ac0de chore(submodule): update bmc po…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@0eec5bad3797c6b2d1e850e75895168bc6d1a017": "0eec5ba chore: update bmc submodule (lightweight forum pages)" | kind=Commit | source=git | neighbors=[BharatMC, 570be60 chore: update bmc submodule wit…, efb57cb feat(social): tier-prioritized …] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@0f3e0d7ceb2f82f0b0e600bc8ef5ee0f86585021": "0f3e0d7 chore: update bmc submodule with wallet history credit/debit sign fix" | kind=Commit | source=git | neighbors=[BharatMC, 7e5ebad chore: update bmc submodule wit…, 6041193 fix(build): run entire pipeline…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@109e09fc75e1c12f93866587d096f2074767060d": "109e09f chore(submodule): bump bmc pointer to ac6efadc (Minecraft chest GUI)" | kind=Commit | source=git | neighbors=[BharatMC, aaad62a chore(submodule): bump bmc poin…, 956363a fix(store): bump submodule poin…] | lang=en
@@ -58,11 +63,6 @@ one-sentence description — no prose, no markdown fences.
 - "commit:repo:github.com/brdshado/BharatMC@3165132965a41ae47aaafac733a6b6056182a6e2": "3165132 chore(submodule): bump bmc pointer to 529eddea" | kind=Commit | source=git | neighbors=[BharatMC, 86ea2ca chore(submodule): bump bmc poin…, e3491d6 chore(submodule): bump bmc poin…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@31ae42e20e0ae2b91b4feb8e33926d81cda30f53": "31ae42e chore(BharatMC V5.0): automated sync updates on 2026-11-04 00:21:11" | kind=Commit | source=git | neighbors=[BharatMC, f376b17 chore(submodule): update bmc re…, b24248b chore(BharatMC V5.0): automated…] | lang=en
 - "commit:repo:github.com/brdshado/BharatMC@322bc43f8e0b087e6da56d752b8f73396b4dcd64": "322bc43 chore(graph): update engram for instant TicketWebBridge startup" | kind=Commit | source=git | neighbors=[BharatMC, 56eb65c chore(graph): update engram for…, 40efca3 chore(graph): update engram & b…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@324e66fb1b89541683d2021c1059a97edab89220": "324e66f chore(rules): reinforce multi-repo auto-push mandate and task completio…" | kind=Commit | source=git | neighbors=[BharatMC, 9a95d9f chore: update bmc submodule poi…, c1c35a8 feat(core): implement hierarchi…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@347fb9e2f70f0028f91e78d06d345b1cdd4da4b5": "347fb9e chore: update bmc submodule reference with store fix and view on store …" | kind=Commit | source=git | neighbors=[BharatMC, cfe2dc1 chore: update bmc submodule to …, f3b613c Fix premium players who registe…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@3499aeb97ebc247190159051a1745638d94f9161": "3499aeb feat(bmc): update bmc submodule to latest tiers dynamic sync" | kind=Commit | source=git | neighbors=[BharatMC, cff6109 fix(bmc): update submodule with…, a04f25e chore: update Bharat-core submo…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@34e187c7a573362e96774b88512fc18d75466f95": "34e187c chore(submodule): update bmc pointer with creator modal fix" | kind=Commit | source=git | neighbors=[BharatMC, e4fe79e chore(submodule): update bmc re…, 6307c0d chore(BharatMC V5.0): automated…] | lang=en
-- "commit:repo:github.com/brdshado/BharatMC@363bbb51259716b3e3ae380f7c0c5e8460399d2e": "363bbb5 chore(submodule): bump bmc submodule to e661f80b" | kind=Commit | source=git | neighbors=[BharatMC, 521ebfe chore(submodule): bump bmc subm…, d3fb8ae chore(submodule): bump bmc subm…] | lang=en
 
 ## Instructions
 

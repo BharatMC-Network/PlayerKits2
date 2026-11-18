@@ -323,7 +323,6 @@
       "annotate_guide.py",
       "capture_guide.js",
       "capture_guide.py",
-      "check_coupon_debug.py",
       "debug_dossier.js",
       "debug_layout.js",
       "debug_vps_service.js",
@@ -2991,10 +2990,10 @@
       "short_video.mp4.webm"
     ]
   },
-  "total_files": 2981,
-  "total_words": 3932751,
+  "total_files": 2980,
+  "total_words": 3932234,
   "needs_graph": true,
-  "warning": "Large corpus: 2981 files · ~3,932,751 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.",
+  "warning": "Large corpus: 2980 files · ~3,932,234 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder, or use --no-semantic to run AST-only.",
   "skipped_sensitive": [
     ".agents/skills/iris-development/references/setup-auth-token.md",
     ".agents/skills/redis-search/references/text-tokenization.md",
@@ -3009,7 +3008,7 @@
   "graphifyignore_patterns": 23,
   "git": {
     "source_owner": "git",
-    "source_hash": "bed4ad72ae3c764ff0df6c79619f707bde84e21c",
+    "source_hash": "55952715bbff58f325b3cfe5c174522a95247f77",
     "branches": [
       "BharatMC",
       "core-split"
@@ -3023,13 +3022,13 @@
     "source": "default-auto",
     "root": ".",
     "git_root": ".",
-    "head": "bed4ad72ae3c764ff0df6c79619f707bde84e21c",
-    "candidate_count": 27991,
-    "included_count": 2981,
-    "excluded_untracked_count": 50,
-    "excluded_ignored_count": 7711,
+    "head": "55952715bbff58f325b3cfe5c174522a95247f77",
+    "candidate_count": 27948,
+    "included_count": 2980,
+    "excluded_untracked_count": 70,
+    "excluded_ignored_count": 7712,
     "excluded_sensitive_count": 9,
-    "missing_committed_count": 74,
+    "missing_committed_count": 32,
     "warnings": [],
     "recommendation": "Use --scope all or graphify.yaml inputs.corpus for a knowledge-base folder."
   }

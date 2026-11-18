@@ -1,4 +1,4 @@
-# Node Description Batch 4 of 126
+# Node Description Batch 4 of 127
 
 Engram is running in assistant/skill mode (no API key). You are the host
 assistant (Claude Code / Codex / Gemini CLI). Read the prompt below and write
@@ -49,7 +49,7 @@ one-sentence description — no prose, no markdown fences.
 - "database_redismanager_redismanager_isclosed": ".isClosed()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/database/RedisManager.java:L44 | neighbors=[RedisManager, .claimOwnership(), .close(), .deleteSessionIfOwner(), .delWithFallback(), .execute()]
 - "inventoryplayer": "InventoryPlayer" | kind=code-symbol | neighbors=[MainCommand.java, InventoryEditActionsEditManager.java, InventoryEditActionsManager.java, InventoryEditDisplayManager.java, InventoryEditKitItemsManager.java, InventoryEditManager.java]
 - "lang_langmanager_langmanager": "LangManager" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/lang/LangManager.java:L26 | neighbors=[LangManager.java, .exportResource(), .flatten(), .get(), .getAllMessages(), .getLanguage()]
-- "login_bharatlogin_bharatlogin_debug": ".debug()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2275 | neighbors=[BharatLogin, .applyGracePeriodIfEligible(), .checkAlreadyOnline(), .isDebugEnabled(), .doPreLogin(), .fetchPremiumUUID()]
+- "login_bharatlogin_bharatlogin_debug": ".debug()" | kind=code-symbol | source=Plugins/inhouse/velocity/bharatmc-login/src/main/java/com/bharatmc/login/BharatLogin.java:L2432 | neighbors=[BharatLogin, .applyGracePeriodIfEligible(), .checkAlreadyOnline(), .isDebugEnabled(), .doPreLogin(), .fetchPremiumUUID()]
 - "managers_kitsmanager": "KitsManager.java" | kind=code-symbol | source=Plugins/thirdparty/PlayerKits2/src/main/java/pk/ajneb97/managers/KitsManager.java:L1 | neighbors=[Economy, FileConfiguration, ItemStack, Kit, KitAction, KitInventory]
 - "managers_messagerouter": "MessageRouter.java" | kind=code-symbol | source=Plugins/inhouse/velocity/BharatMCSocial/src/main/java/net/bharatmc/social/managers/MessageRouter.java:L1 | neighbors=[51b5c06 feat(social): bridge in-game /m…, 9265454 feat(store): debounce reward re…, cb11ae4 feat(social): sync web online p…, BharatMCSocial, ECDHKeyManager, LegacyComponentSerializer]
 - "method": "Method" | kind=code-symbol | neighbors=[ActionBarAPI.java, Metrics.java, BharatCoreHook.java, BharatCoreHook, ExcellentCratesHook.java, ExcellentCratesHook]
