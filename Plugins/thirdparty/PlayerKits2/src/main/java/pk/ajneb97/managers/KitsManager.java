@@ -163,6 +163,16 @@ public class KitsManager {
 
         //Check properties
         if(!giveKitInstructions.isFromCommand()){
+            //Combat & Jail (Bharatcore)
+            if(plugin.getDependencyManager().isPlayerInCombat(player)){
+                sendKitActions(kit.getErrorActions(),player,false);
+                return PlayerKitsMessageResult.error(messagesFile.getString("combatError", "&cYou cannot claim kits while in combat!"));
+            }
+            if(plugin.getDependencyManager().isPlayerJailed(player)){
+                sendKitActions(kit.getErrorActions(),player,false);
+                return PlayerKitsMessageResult.error(messagesFile.getString("jailError", "&cYou cannot claim kits while jailed!"));
+            }
+
             //Permission
             if(!giveKitInstructions.isIgnorePermission() && !kit.playerHasPermission(player)){
                 sendKitActions(kit.getErrorActions(),player,false);
